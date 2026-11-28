@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Quoted-Printable 编码/解码器",
+      "description": "在本地转换 MIME 邮件正文，支持 UTF-8 文本、十六进制字节及软换行。",
+      "meta": {
+        "title": "Quoted-Printable 编码/解码器",
+        "description": "在本地转换 MIME 邮件正文，支持 UTF-8 文本、十六进制字节及软换行。",
+        "keywords": "quoted printable, MIME, 邮件编码, RFC 2045, UTF-8, 十六进制"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "操作",
+    "encode": "编码",
+    "decode": "解码",
+    "representation": "字节表示",
+    "text": "UTF-8 文本",
+    "hex": "十六进制字节",
+    "representationHint": "文本模式使用 UTF-8。十六进制模式可编码或查看任意字节；输入的字节对可用空格分隔。",
+    "data": "输入数据",
+    "hint": "最多 {limit} 个 UTF-16 代码单元。只粘贴 MIME 正文，不包含邮件头。",
+    "convert": "转换",
+    "byteCount": "字节数：{count}",
+    "output": "转换结果",
+    "emptyResult": "输入数据并转换以查看结果。",
+    "rules": "采用 RFC 2045 正文编码，不适用于 RFC 2047 邮件头。编码行不超过 76 个字符，空格及制表符转义，软换行使用 CRLF。文本换行规范为 CRLF；十六进制模式保留全部字节。",
+    "decodeRules": "解码接受 CRLF 或 LF 传输换行，移除软换行及行尾未编码的空格和制表符，将硬换行转换为 CRLF 字节。下划线保留原样。拒绝超过 76 字符的行和错误转义；非 UTF-8 邮件请用十六进制查看。",
+    "empty": "请输入要转换的数据。",
+    "inputLimit": "输入超过 {limit} 个 UTF-16 代码单元。",
+    "invalidHex": "请输入完整的十六进制字节对，可用空格、制表符或换行分隔。",
+    "invalidUnicode": "文本包含未配对的 Unicode 代理项。",
+    "invalidEscape": "第 {line} 行的 =XX 转义无效；软换行标记后必须有换行。",
+    "invalidCharacter": "第 {line} 行包含无效的原始字符；非 ASCII 字节必须使用 =XX 转义。",
+    "lineTooLong": "第 {line} 行超过 MIME 的 76 字符限制。",
+    "invalidNewline": "第 {line} 行存在单独的回车；请使用 CRLF 或 LF 换行。",
+    "invalidUtf8": "解码字节不是有效的 UTF-8。请选择十六进制字节查看其他字符集。"
+  }
+}

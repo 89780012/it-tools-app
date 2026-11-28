@@ -85,6 +85,7 @@ export const toolsConfig: ToolCategory[] = [
     ['xml-formatter', 'file-code'],
   ]),
   category('text', 'text', 'file-text', [
+    ['quoted-printable', 'code-xml'],
     ['unicode-normalizer', 'type'],
     ['text-diff', 'git-compare'],
     ['text-batch-processor', 'file-text'],

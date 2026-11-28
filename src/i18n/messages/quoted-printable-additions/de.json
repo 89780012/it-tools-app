@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Quoted-Printable-Encoder / -Decoder",
+      "description": "MIME-E-Mail-Nachrichten lokal mit UTF-8-Text, Hexadezimalbytes und weichen Zeilenumbrüchen umwandeln.",
+      "meta": {
+        "title": "Quoted-Printable-Encoder / -Decoder",
+        "description": "MIME-E-Mail-Nachrichten lokal mit UTF-8-Text, Hexadezimalbytes und weichen Zeilenumbrüchen umwandeln.",
+        "keywords": "Quoted-Printable, MIME, E-Mail-Kodierung, RFC 2045, UTF-8, Hex"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "Vorgang",
+    "encode": "Kodieren",
+    "decode": "Dekodieren",
+    "representation": "Bytedarstellung",
+    "text": "UTF-8-Text",
+    "hex": "Hexadezimalbytes",
+    "representationHint": "Der Textmodus verwendet UTF-8. Der Hexmodus kodiert oder zeigt beliebige Bytes; Bytepaare können durch Leerzeichen getrennt werden.",
+    "data": "Eingabedaten",
+    "hint": "Maximal {limit} UTF-16-Codeeinheiten. Nur den MIME-Nachrichtentext ohne E-Mail-Kopfzeilen einfügen.",
+    "convert": "Umwandeln",
+    "byteCount": "Byteanzahl: {count}",
+    "output": "Ergebnis",
+    "emptyResult": "Daten eingeben und umwandeln, um das Ergebnis zu sehen.",
+    "rules": "Nachrichtenkodierung nach RFC 2045, keine E-Mail-Kopfzeilen nach RFC 2047. Ausgabezeilen haben höchstens 76 Zeichen, Leerzeichen/Tabulatoren werden maskiert, weiche Umbrüche verwenden CRLF. Textumbrüche werden zu CRLF; Hex erhält jedes Byte.",
+    "decodeRules": "Die Dekodierung akzeptiert CRLF oder LF, entfernt weiche Umbrüche und unkodierte Leerzeichen/Tabulatoren am Zeilenende. Harte Umbrüche werden zu CRLF-Bytes. Unterstriche bleiben erhalten. Zeilen über 76 Zeichen und ungültige Escape-Sequenzen werden abgelehnt; für andere Zeichensätze Hex verwenden.",
+    "empty": "Daten zum Umwandeln eingeben.",
+    "inputLimit": "Die Eingabe überschreitet {limit} UTF-16-Codeeinheiten.",
+    "invalidHex": "Vollständige Hex-Bytepaare eingeben, optional durch Leerzeichen, Tabulatoren oder Zeilenumbrüche getrennt.",
+    "invalidUnicode": "Der Text enthält ein ungepaartes Unicode-Surrogat.",
+    "invalidEscape": "Ungültige =XX-Sequenz in Zeile {line}; ein weicher Umbruch benötigt einen folgenden Zeilenumbruch.",
+    "invalidCharacter": "Ungültiges Zeichen in Zeile {line}; Nicht-ASCII-Bytes müssen als =XX kodiert werden.",
+    "lineTooLong": "Zeile {line} überschreitet die MIME-Grenze von 76 Zeichen.",
+    "invalidNewline": "Einzelnes Wagenrücklaufzeichen in Zeile {line}; CRLF oder LF verwenden.",
+    "invalidUtf8": "Die dekodierten Bytes sind kein gültiges UTF-8. Für andere Zeichensätze Hexadezimalbytes wählen."
+  }
+}

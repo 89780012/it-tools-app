@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Codificador / decodificador Quoted-Printable",
+      "description": "Converta corpos de e-mail MIME localmente com texto UTF-8, bytes hexadecimais e quebras de linha suaves.",
+      "meta": {
+        "title": "Codificador / decodificador Quoted-Printable",
+        "description": "Converta corpos de e-mail MIME localmente com texto UTF-8, bytes hexadecimais e quebras de linha suaves.",
+        "keywords": "quoted printable, MIME, codificação email, RFC 2045, UTF-8, hexadecimal"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "Operação",
+    "encode": "Codificar",
+    "decode": "Decodificar",
+    "representation": "Representação de bytes",
+    "text": "Texto UTF-8",
+    "hex": "Bytes hexadecimais",
+    "representationHint": "O modo texto usa UTF-8. O modo hexadecimal codifica ou mostra quaisquer bytes; os pares podem ser separados por espaços.",
+    "data": "Dados de entrada",
+    "hint": "Máximo de {limit} unidades UTF-16. Cole apenas o corpo MIME, sem cabeçalhos de e-mail.",
+    "convert": "Converter",
+    "byteCount": "Quantidade de bytes: {count}",
+    "output": "Resultado da conversão",
+    "emptyResult": "Insira dados e converta para ver o resultado.",
+    "rules": "Codificação de corpo RFC 2045, sem cabeçalhos RFC 2047. As linhas têm até 76 caracteres, espaços/tabulações são codificados e as quebras suaves usam CRLF. Quebras no texto tornam-se CRLF; o modo hexadecimal preserva cada byte.",
+    "decodeRules": "A decodificação aceita CRLF ou LF, remove quebras suaves e espaços/tabulações não codificados no fim das linhas. Quebras rígidas tornam-se bytes CRLF. Sublinhados são preservados. Linhas com mais de 76 caracteres e escapes inválidos são rejeitados; use hexadecimal para outros conjuntos de caracteres.",
+    "empty": "Insira dados para converter.",
+    "inputLimit": "A entrada excede {limit} unidades UTF-16.",
+    "invalidHex": "Insira pares hexadecimais completos, separados opcionalmente por espaços, tabulações ou quebras de linha.",
+    "invalidUnicode": "O texto contém um substituto Unicode sem par.",
+    "invalidEscape": "Escape =XX inválido na linha {line}; uma quebra suave exige uma quebra de linha a seguir.",
+    "invalidCharacter": "Caractere literal inválido na linha {line}; bytes não ASCII devem usar escapes =XX.",
+    "lineTooLong": "A linha {line} excede o limite MIME de 76 caracteres.",
+    "invalidNewline": "Retorno de carro isolado na linha {line}; use CRLF ou LF.",
+    "invalidUtf8": "Os bytes decodificados não são UTF-8 válido. Selecione bytes hexadecimais para examinar outro conjunto de caracteres."
+  }
+}

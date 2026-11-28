@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'quoted-printable': 'MIME email RFC 2045 quoted printable UTF-8 hex soft line break 邮件 正文 编码 解码 软换行 乱码',
   'css-border-radius-generator': 'CSS border radius rounded corners elliptical ellipse blob px percent 圆角 边框 椭圆 有机形状',
   'css-gradient-generator': 'CSS linear gradient background color stops angle opacity 渐变 线性渐变 色标 背景 透明度',
   'json-key-sorter': 'JSON sort keys recursive alphabetical lexicographic ascending descending 排序 键排序 递归 字典序 配置',
@@ -59,6 +60,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['quoted-printable', 'base64-encoder-decoder', 'hex-encoder-decoder', 'unicode-normalizer', 'string-escape'],
   ['css-border-radius-generator', 'css-box-shadow-generator', 'css-gradient-generator', 'css-formatter', 'aspect-ratio-calculator'],
   ['json-key-sorter', 'json-formatter', 'json-diff', 'json-pointer', 'json-patch'],
   ['json-patch', 'json-merge-patch', 'json-pointer', 'json-diff', 'json-formatter'],

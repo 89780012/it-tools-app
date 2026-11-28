@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Encodeur / décodeur Quoted-Printable",
+      "description": "Convertissez localement les corps de messages MIME avec texte UTF-8, octets hexadécimaux et retours souples.",
+      "meta": {
+        "title": "Encodeur / décodeur Quoted-Printable",
+        "description": "Convertissez localement les corps de messages MIME avec texte UTF-8, octets hexadécimaux et retours souples.",
+        "keywords": "quoted printable, MIME, encodage courriel, RFC 2045, UTF-8, hexadécimal"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "Opération",
+    "encode": "Encoder",
+    "decode": "Décoder",
+    "representation": "Représentation des octets",
+    "text": "Texte UTF-8",
+    "hex": "Octets hexadécimaux",
+    "representationHint": "Le mode texte utilise UTF-8. Le mode hexadécimal encode ou affiche tout octet ; les paires peuvent être séparées par des espaces.",
+    "data": "Données d’entrée",
+    "hint": "Maximum : {limit} unités UTF-16. Collez uniquement le corps MIME, sans les en-têtes du message.",
+    "convert": "Convertir",
+    "byteCount": "Nombre d’octets : {count}",
+    "output": "Résultat de conversion",
+    "emptyResult": "Saisissez des données puis lancez la conversion.",
+    "rules": "Encodage du corps selon RFC 2045, sans en-têtes RFC 2047. Les lignes font au plus 76 caractères, les espaces/tabulations sont échappés et les retours souples utilisent CRLF. Les retours du texte deviennent CRLF ; le mode hexadécimal conserve chaque octet.",
+    "decodeRules": "Le décodage accepte CRLF ou LF, supprime les retours souples et les espaces/tabulations non encodés en fin de ligne. Les retours durs deviennent des octets CRLF. Les tirets bas sont conservés. Les lignes dépassant 76 caractères et les échappements incorrects sont refusés ; utilisez le mode hexadécimal pour les autres jeux de caractères.",
+    "empty": "Saisissez des données à convertir.",
+    "inputLimit": "L’entrée dépasse {limit} unités UTF-16.",
+    "invalidHex": "Saisissez des paires hexadécimales complètes, séparées éventuellement par des espaces, tabulations ou retours à la ligne.",
+    "invalidUnicode": "Le texte contient un substitut Unicode isolé.",
+    "invalidEscape": "Échappement =XX incorrect à la ligne {line} ; un retour souple doit être suivi d’un saut de ligne.",
+    "invalidCharacter": "Caractère brut incorrect à la ligne {line} ; les octets non ASCII doivent être échappés en =XX.",
+    "lineTooLong": "La ligne {line} dépasse la limite MIME de 76 caractères.",
+    "invalidNewline": "Retour chariot isolé à la ligne {line} ; utilisez CRLF ou LF.",
+    "invalidUtf8": "Les octets décodés ne sont pas en UTF-8 valide. Choisissez les octets hexadécimaux pour examiner un autre jeu de caractères."
+  }
+}

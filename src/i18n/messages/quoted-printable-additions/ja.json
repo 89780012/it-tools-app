@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Quoted-Printable エンコーダー / デコーダー",
+      "description": "MIME メール本文をローカルで変換。UTF-8 テキスト、16 進数バイト、ソフト改行に対応。",
+      "meta": {
+        "title": "Quoted-Printable エンコーダー / デコーダー",
+        "description": "MIME メール本文をローカルで変換。UTF-8 テキスト、16 進数バイト、ソフト改行に対応。",
+        "keywords": "quoted printable, MIME, メールエンコード, RFC 2045, UTF-8, 16進数"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "操作",
+    "encode": "エンコード",
+    "decode": "デコード",
+    "representation": "バイトの表現",
+    "text": "UTF-8 テキスト",
+    "hex": "16 進数バイト",
+    "representationHint": "テキストモードは UTF-8 を使用します。16 進数モードは任意のバイトを変換・表示し、入力のバイト対は空白で区切れます。",
+    "data": "入力データ",
+    "hint": "最大 {limit} UTF-16 コード単位。メールヘッダーを含めず MIME 本文のみを貼り付けてください。",
+    "convert": "変換",
+    "byteCount": "バイト数：{count}",
+    "output": "変換結果",
+    "emptyResult": "データを入力して変換すると結果が表示されます。",
+    "rules": "RFC 2045 の本文用です。RFC 2047 のメールヘッダーには対応しません。出力は 1 行 76 文字以内で、空白・タブをエスケープし、ソフト改行に CRLF を使用します。テキストの改行は CRLF に統一し、16 進数モードは全バイトを保持します。",
+    "decodeRules": "デコードは CRLF と LF を受け付け、ソフト改行と行末の未エンコードの空白・タブを削除します。通常の改行は CRLF バイトになります。アンダースコアはそのままです。76 文字超の行と不正なエスケープは拒否します。UTF-8 以外のメールは 16 進数で確認してください。",
+    "empty": "変換するデータを入力してください。",
+    "inputLimit": "入力が {limit} UTF-16 コード単位を超えています。",
+    "invalidHex": "完全な 16 進数バイト対を入力してください。空白、タブ、改行で区切れます。",
+    "invalidUnicode": "テキストに対になっていない Unicode サロゲートがあります。",
+    "invalidEscape": "{line} 行目に不正な =XX エスケープがあります。ソフト改行の後には改行が必要です。",
+    "invalidCharacter": "{line} 行目に不正な文字があります。非 ASCII バイトには =XX エスケープを使用してください。",
+    "lineTooLong": "{line} 行目が MIME の 76 文字制限を超えています。",
+    "invalidNewline": "{line} 行目に単独の CR があります。CRLF または LF を使用してください。",
+    "invalidUtf8": "デコードしたバイトは有効な UTF-8 ではありません。別の文字コードは 16 進数バイトで確認してください。"
+  }
+}

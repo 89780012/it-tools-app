@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Codificador / decodificador Quoted-Printable",
+      "description": "Convierte cuerpos de correo MIME localmente con texto UTF-8, bytes hexadecimales y saltos de línea suaves.",
+      "meta": {
+        "title": "Codificador / decodificador Quoted-Printable",
+        "description": "Convierte cuerpos de correo MIME localmente con texto UTF-8, bytes hexadecimales y saltos de línea suaves.",
+        "keywords": "quoted printable, MIME, codificación correo, RFC 2045, UTF-8, hexadecimal"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "Operación",
+    "encode": "Codificar",
+    "decode": "Decodificar",
+    "representation": "Representación de bytes",
+    "text": "Texto UTF-8",
+    "hex": "Bytes hexadecimales",
+    "representationHint": "El modo texto usa UTF-8. El modo hexadecimal codifica o muestra cualquier byte; puedes separar los pares con espacios.",
+    "data": "Datos de entrada",
+    "hint": "Máximo: {limit} unidades UTF-16. Pega solo el cuerpo MIME, sin las cabeceras del correo.",
+    "convert": "Convertir",
+    "byteCount": "Cantidad de bytes: {count}",
+    "output": "Resultado de conversión",
+    "emptyResult": "Introduce datos y conviértelos para ver el resultado.",
+    "rules": "Codificación del cuerpo según RFC 2045, sin cabeceras RFC 2047. Las líneas no superan 76 caracteres, los espacios/tabulaciones se escapan y los saltos suaves usan CRLF. Los saltos del texto pasan a CRLF; el modo hexadecimal conserva cada byte.",
+    "decodeRules": "La decodificación acepta CRLF o LF, elimina saltos suaves y espacios/tabulaciones sin codificar al final de línea. Los saltos duros se convierten en bytes CRLF. Los guiones bajos se conservan. Se rechazan líneas de más de 76 caracteres y escapes incorrectos; usa hexadecimal para otros juegos de caracteres.",
+    "empty": "Introduce datos para convertir.",
+    "inputLimit": "La entrada supera {limit} unidades UTF-16.",
+    "invalidHex": "Introduce pares hexadecimales completos, separados opcionalmente por espacios, tabulaciones o saltos de línea.",
+    "invalidUnicode": "El texto contiene un sustituto Unicode sin pareja.",
+    "invalidEscape": "Escape =XX incorrecto en la línea {line}; un salto suave requiere un salto de línea posterior.",
+    "invalidCharacter": "Carácter literal incorrecto en la línea {line}; los bytes no ASCII deben usar escapes =XX.",
+    "lineTooLong": "La línea {line} supera el límite MIME de 76 caracteres.",
+    "invalidNewline": "Retorno de carro aislado en la línea {line}; usa CRLF o LF.",
+    "invalidUtf8": "Los bytes decodificados no son UTF-8 válido. Selecciona bytes hexadecimales para examinar otro juego de caracteres."
+  }
+}

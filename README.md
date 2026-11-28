@@ -2,7 +2,7 @@
 
 A multilingual online toolbox for developers. The application uses **React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui** on the frontend and a standalone **Go 1.25+** API server.
 
-The catalog contains **92 tools in 12 categories**, with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+The catalog contains **93 tools in 12 categories**, with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
 
 The latest expansion adds local file checksums, list set operations, chmod permissions, QR image reading, CSV/TSV editing, SQL INSERT generation, DNS comparison, live TLS inspection and WebSocket/SSE debugging. Existing pages include JSON repair/JSON5 conversion, visual Cron schedules with IANA time zones, HTTP authentication/form uploads/cURL export, image cropping/rotation/batch ZIP export, Java/Python/C# models and JSON Schema generation, text naming conversion and statistics. Global search supports Ctrl/Cmd+K and task aliases, with related tools selected by workflow.
 
@@ -45,6 +45,8 @@ The [JSON Key Sorter](docs/hourly-tool-2026-11-29-02.md) at `/tools/json-key-sor
 The [CSS Linear Gradient Generator](docs/hourly-tool-2026-11-29-03.md) at `/tools/css-gradient-generator` (Chinese: `/zh/tools/css-gradient-generator`) previews linear gradients locally with 2–8 ordered color stops, angle, opacity, native color pickers and editable hex values. Changes update the CSS immediately; copy or download `gradient.css`, load a three-stop example, or clear all fields. Angles are integers from −360 to 360, colors use #RRGGBB, and positions/opacity are integers from 0 to 100. Equal positions create hard transitions. The checkerboard is only a transparency preview; CSS import is not supported.
 
 The [CSS Border Radius Generator](docs/hourly-tool-2026-11-29-04.md) at `/tools/css-border-radius-generator` (Chinese: `/zh/tools/css-border-radius-generator`) designs rounded corners and elliptical shapes locally, with four independent corners, optional separate vertical radii, a live preview and minimal CSS shorthand. Copy or download `border-radius.css`, load an organic-shape example or an ellipse preset, or clear the form. Radii accept 0–1000 px or 0–100%, with up to two decimal places. Percentages use the element’s width and height; browsers scale overlapping radii proportionally. Changing units keeps the numbers without conversion; CSS import is not supported.
+
+The [Quoted-Printable Encoder / Decoder](docs/hourly-tool-2026-11-29-05.md) at `/tools/quoted-printable` (Chinese: `/zh/tools/quoted-printable`) converts MIME email bodies locally using RFC 2045, with UTF-8 text or hexadecimal bytes, example, clear, copy and download. Encoding uses uppercase escapes, encoded spaces/tabs and lines of at most 76 characters. Text newlines become CRLF; hex mode preserves every byte. Decoding accepts CRLF/LF transport lines, removes soft breaks and unencoded trailing whitespace, and canonicalizes hard breaks to CRLF bytes. Malformed escapes, overlong lines and invalid UTF-8 produce errors; hex output supports other charsets. Limit: 100,000 UTF-16 input units per conversion. RFC 2047 headers are not supported; underscores remain literal.
 
 ## Requirements
 
@@ -103,7 +105,7 @@ bash deploy.sh down     # 停止并移除本项目容器和网络
 - 翻译和语言检测需要配置全部三个 `I18N_TRANSLATE_API_*` 变量；其中 URL 必须是兼容 OpenAI 的完整 chat-completions 地址。未配置时接口明确返回 503，i18n JSON 翻译菜单入口已暂时隐藏。
 - 构建时若无法连接 `proxy.golang.org`，可在 `.env` 中设置 `GOPROXY=https://goproxy.cn`。该值仅传入 Go 构建阶段，模块校验仍然开启；依赖下载层按 `go.mod`/`go.sum` 缓存。
 
-`Dockerfile` 分别构建前端和 Go，前端构建包含 1128 个 SEO 页面预渲染。最终镜像仅包含 Go 程序、静态页面和运行所需文件，以普通用户运行；Compose 配置健康检查、自动重启和日志轮转。SEO 正式域名继续保持 `https://www.toolkitpub.com`。
+`Dockerfile` 分别构建前端和 Go，前端构建包含 1140 个 SEO 页面预渲染。最终镜像仅包含 Go 程序、静态页面和运行所需文件，以普通用户运行；Compose 配置健康检查、自动重启和日志轮转。SEO 正式域名继续保持 `https://www.toolkitpub.com`。
 
 翻译及语言检测需要在 `.env` 中填写 `I18N_TRANSLATE_API_URL`、`I18N_TRANSLATE_API_KEY`、`I18N_TRANSLATE_API_MODEL`；未配置时其余工具照常使用，这两个 API 返回 503。`.env` 不进入 Git 或镜像，只在容器运行时注入。
 

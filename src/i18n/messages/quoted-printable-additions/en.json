@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Quoted-Printable Encoder / Decoder",
+      "description": "Encode and decode MIME email bodies locally, with UTF-8 text, hexadecimal bytes and soft line breaks.",
+      "meta": {
+        "title": "Quoted-Printable Encoder / Decoder",
+        "description": "Encode and decode MIME email bodies locally, with UTF-8 text, hexadecimal bytes and soft line breaks.",
+        "keywords": "quoted printable, MIME, email encoding, RFC 2045, UTF-8, hex"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "Operation",
+    "encode": "Encode",
+    "decode": "Decode",
+    "representation": "Byte representation",
+    "text": "UTF-8 text",
+    "hex": "Hexadecimal bytes",
+    "representationHint": "Text mode uses UTF-8. Hex mode encodes or displays arbitrary bytes; separate input byte pairs with spaces if needed.",
+    "data": "Input data",
+    "hint": "Maximum {limit} UTF-16 input units. Paste the MIME body only, without email headers.",
+    "convert": "Convert",
+    "byteCount": "Byte count: {count}",
+    "output": "Conversion result",
+    "emptyResult": "Enter data and convert to see the result.",
+    "rules": "RFC 2045 body encoding, not RFC 2047 email headers. Encoding wraps lines at 76 characters, escapes spaces/tabs and uses CRLF soft breaks. Text line endings become CRLF; hex mode preserves every byte.",
+    "decodeRules": "Decoding accepts CRLF or LF transport lines, removes soft breaks and unencoded trailing spaces/tabs, and converts hard line breaks to CRLF bytes. Underscores stay literal. Lines over 76 characters and malformed escapes are rejected; use hex for non-UTF-8 mail.",
+    "empty": "Enter data to convert.",
+    "inputLimit": "Input exceeds {limit} UTF-16 units.",
+    "invalidHex": "Enter complete hexadecimal byte pairs, optionally separated by spaces, tabs or newlines.",
+    "invalidUnicode": "Text contains an unpaired Unicode surrogate.",
+    "invalidEscape": "Invalid =XX escape on line {line}; a soft break requires a following newline.",
+    "invalidCharacter": "Invalid literal character on line {line}; non-ASCII bytes must use =XX escapes.",
+    "lineTooLong": "Line {line} exceeds the 76-character MIME limit.",
+    "invalidNewline": "Bare carriage return on line {line}; use CRLF or LF line breaks.",
+    "invalidUtf8": "Decoded bytes are not valid UTF-8. Select hexadecimal bytes to inspect another charset."
+  }
+}

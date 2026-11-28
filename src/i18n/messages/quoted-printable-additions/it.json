@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "quoted-printable": {
+      "name": "Codificatore / decodificatore Quoted-Printable",
+      "description": "Converti localmente i corpi email MIME con testo UTF-8, byte esadecimali e interruzioni di riga flessibili.",
+      "meta": {
+        "title": "Codificatore / decodificatore Quoted-Printable",
+        "description": "Converti localmente i corpi email MIME con testo UTF-8, byte esadecimali e interruzioni di riga flessibili.",
+        "keywords": "quoted printable, MIME, codifica email, RFC 2045, UTF-8, esadecimale"
+      }
+    }
+  },
+  "quotedPrintable": {
+    "operation": "Operazione",
+    "encode": "Codifica",
+    "decode": "Decodifica",
+    "representation": "Rappresentazione dei byte",
+    "text": "Testo UTF-8",
+    "hex": "Byte esadecimali",
+    "representationHint": "La modalità testo usa UTF-8. La modalità esadecimale codifica o mostra qualsiasi byte; puoi separare le coppie con spazi.",
+    "data": "Dati in ingresso",
+    "hint": "Massimo {limit} unità UTF-16. Incolla solo il corpo MIME, senza intestazioni email.",
+    "convert": "Converti",
+    "byteCount": "Numero di byte: {count}",
+    "output": "Risultato della conversione",
+    "emptyResult": "Inserisci i dati e converti per vedere il risultato.",
+    "rules": "Codifica del corpo RFC 2045, non intestazioni RFC 2047. Le righe hanno al massimo 76 caratteri, spazi/tabulazioni vengono codificati e le interruzioni flessibili usano CRLF. Le interruzioni del testo diventano CRLF; la modalità esadecimale conserva ogni byte.",
+    "decodeRules": "La decodifica accetta CRLF o LF, elimina interruzioni flessibili e spazi/tabulazioni non codificati a fine riga. Le interruzioni rigide diventano byte CRLF. I trattini bassi restano invariati. Righe oltre 76 caratteri ed escape errati sono rifiutati; usa l’esadecimale per altri set di caratteri.",
+    "empty": "Inserisci i dati da convertire.",
+    "inputLimit": "L’ingresso supera {limit} unità UTF-16.",
+    "invalidHex": "Inserisci coppie esadecimali complete, separate facoltativamente da spazi, tabulazioni o ritorni a capo.",
+    "invalidUnicode": "Il testo contiene un surrogato Unicode non accoppiato.",
+    "invalidEscape": "Escape =XX non valido alla riga {line}; un’interruzione flessibile richiede un ritorno a capo successivo.",
+    "invalidCharacter": "Carattere letterale non valido alla riga {line}; i byte non ASCII richiedono escape =XX.",
+    "lineTooLong": "La riga {line} supera il limite MIME di 76 caratteri.",
+    "invalidNewline": "Ritorno carrello isolato alla riga {line}; usa CRLF o LF.",
+    "invalidUtf8": "I byte decodificati non sono UTF-8 valido. Seleziona i byte esadecimali per esaminare un altro set di caratteri."
+  }
+}

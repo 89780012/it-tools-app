@@ -108,10 +108,12 @@ export function Output({
   value,
   filename = 'result.txt',
   label,
+  allowEmpty = false,
 }: {
   value: string
   filename?: string
   label?: string
+  allowEmpty?: boolean
 }) {
   const t = useTranslations('workbench')
   const [notice, setNotice] = useState('')
@@ -133,7 +135,7 @@ export function Output({
         <Button
           type="button"
           variant="outline"
-          disabled={!value}
+          disabled={!allowEmpty && !value}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(value)
@@ -149,7 +151,7 @@ export function Output({
         <Button
           type="button"
           variant="outline"
-          disabled={!value}
+          disabled={!allowEmpty && !value}
           onClick={() => downloadText(value, filename)}
         >
           <Download className="me-2 size-4" />
