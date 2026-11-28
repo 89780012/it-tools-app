@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "JSON Flatten / Unflatten",
+      "description": "Flatten nested JSON objects into a JSON Pointer map and restore them locally, preserving arrays and exact numbers.",
+      "meta": {
+        "title": "JSON Flatten / Unflatten",
+        "description": "Flatten nested JSON objects into a JSON Pointer map and restore them locally, preserving arrays and exact numbers.",
+        "keywords": "JSON flatten, unflatten, JSON Pointer, nested objects, configuration"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "Operation",
+    "flatten": "Flatten",
+    "unflatten": "Unflatten",
+    "indent": "Output format",
+    "two": "2 spaces",
+    "four": "4 spaces",
+    "compact": "Compact",
+    "data": "Input JSON",
+    "hint": "Input: up to {limit} UTF-16 units. Input/output depth: {depth} containers. Paths: {path} units. Output: {output} units.",
+    "convert": "Convert",
+    "summary": "Path entries: {count}",
+    "output": "Result JSON",
+    "emptyResult": "Enter JSON and convert to see the result.",
+    "rules": "Only objects are flattened; arrays stay intact, including objects inside them. Numbers retain their exact spelling. Paths use JSON Pointer: ~ becomes ~0, / becomes ~1, and an empty path selects the root. Numeric path segments always create object keys.",
+    "mapRules": "Unflatten accepts a JSON object mapping paths to scalars, arrays or empty objects. Non-empty object values, duplicate keys and overlapping paths are rejected. An empty map restores {}. Dot paths and URI fragments are not supported.",
+    "empty": "Enter JSON to convert.",
+    "invalidJson": "Invalid JSON. Check quotes, commas and brackets.",
+    "duplicateKey": "Duplicate object keys are not allowed.",
+    "inputLimit": "Input exceeds {limit} UTF-16 units.",
+    "depthLimit": "Input or result exceeds {depth} container levels.",
+    "pathLimit": "A path exceeds {pathLimit} UTF-16 units.",
+    "outputLimit": "Result exceeds {output} UTF-16 units.",
+    "invalidMap": "Unflatten requires a JSON object mapping paths to values.",
+    "invalidPointer": "Invalid JSON Pointer at {path}. Use an empty path or /-prefixed paths with ~0 and ~1 escapes.",
+    "invalidLeaf": "Value at {path} is a non-empty object. Flatten it first; arrays and empty objects are allowed.",
+    "conflict": "Overlapping paths at {path}. A value cannot also have child paths."
+  }
+}

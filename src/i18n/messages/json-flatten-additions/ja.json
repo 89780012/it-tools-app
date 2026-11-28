@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "JSON フラット化 / 復元",
+      "description": "ネストした JSON オブジェクトを JSON Pointer のマップに変換し、配列と数値の精度を保ってローカルで復元します。",
+      "meta": {
+        "title": "JSON フラット化 / 復元",
+        "description": "ネストした JSON オブジェクトを JSON Pointer のマップに変換し、配列と数値の精度を保ってローカルで復元します。",
+        "keywords": "JSON フラット化, JSON 復元, JSON Pointer, ネストしたオブジェクト, 設定"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "操作",
+    "flatten": "フラット化",
+    "unflatten": "復元",
+    "indent": "出力形式",
+    "two": "2 スペース",
+    "four": "4 スペース",
+    "compact": "コンパクト",
+    "data": "入力 JSON",
+    "hint": "入力は最大 {limit} UTF-16 単位。入出力は最大 {depth} 階層のコンテナー。パスは {path} 単位、出力は {output} 単位まで。",
+    "convert": "変換",
+    "summary": "パスの件数：{count}",
+    "output": "結果 JSON",
+    "emptyResult": "JSON を入力して変換すると結果が表示されます。",
+    "rules": "オブジェクトのみを展開し、配列とその内部のオブジェクトは保持します。数値は元の表記を保持します。JSON Pointer では ~ を ~0、/ を ~1 に変換し、空のパスはルートを表します。数字のパス要素は常にオブジェクトのキーになります。",
+    "mapRules": "復元にはパスをスカラー、配列、空のオブジェクトに対応させた JSON オブジェクトを使います。空でないオブジェクト値、重複キー、重なるパスは拒否します。空のマップは {} に復元します。ドット区切りパスと URI フラグメントは非対応です。",
+    "empty": "変換する JSON を入力してください。",
+    "invalidJson": "JSON が無効です。引用符、カンマ、括弧を確認してください。",
+    "duplicateKey": "オブジェクトの重複キーは使用できません。",
+    "inputLimit": "入力が {limit} UTF-16 単位を超えています。",
+    "depthLimit": "入力または結果が {depth} 階層のコンテナーを超えています。",
+    "pathLimit": "パスが {pathLimit} UTF-16 単位を超えています。",
+    "outputLimit": "結果が {output} UTF-16 単位を超えています。",
+    "invalidMap": "復元にはパスと値を対応させた JSON オブジェクトが必要です。",
+    "invalidPointer": "{path} の JSON Pointer が無効です。空のパス、または / で始まり ~0 と ~1 を使うパスを指定してください。",
+    "invalidLeaf": "{path} の値は空でないオブジェクトです。先にフラット化してください。配列と空のオブジェクトは使用できます。",
+    "conflict": "{path} でパスが重なっています。値に子パスを同時に設定することはできません。"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "JSON 평탄화 / 복원",
+      "description": "중첩 JSON 객체를 JSON Pointer 맵으로 변환하고 배열과 정확한 숫자를 보존하여 로컬에서 복원합니다.",
+      "meta": {
+        "title": "JSON 평탄화 / 복원",
+        "description": "중첩 JSON 객체를 JSON Pointer 맵으로 변환하고 배열과 정확한 숫자를 보존하여 로컬에서 복원합니다.",
+        "keywords": "JSON 평탄화, JSON 복원, JSON Pointer, 중첩 객체, 설정"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "작업",
+    "flatten": "평탄화",
+    "unflatten": "복원",
+    "indent": "출력 형식",
+    "two": "공백 2개",
+    "four": "공백 4개",
+    "compact": "압축",
+    "data": "입력 JSON",
+    "hint": "입력: 최대 {limit} UTF-16 단위. 입력/출력 깊이: 컨테이너 {depth}단계. 경로: {path}단위. 출력: {output}단위.",
+    "convert": "변환",
+    "summary": "경로 항목: {count}",
+    "output": "결과 JSON",
+    "emptyResult": "JSON을 입력하고 변환하면 결과가 표시됩니다.",
+    "rules": "객체만 평탄화하며 배열과 배열 내부 객체는 그대로 유지합니다. 숫자는 원래 표기를 보존합니다. JSON Pointer 경로에서 ~는 ~0, /는 ~1이 되며 빈 경로는 루트를 선택합니다. 숫자 경로 요소는 항상 객체 키를 만듭니다.",
+    "mapRules": "복원에는 경로를 스칼라, 배열 또는 빈 객체에 매핑한 JSON 객체를 사용합니다. 비어 있지 않은 객체 값, 중복 키, 겹치는 경로는 거부합니다. 빈 맵은 {}로 복원됩니다. 점 구분 경로와 URI 프래그먼트는 지원하지 않습니다.",
+    "empty": "변환할 JSON을 입력하세요.",
+    "invalidJson": "잘못된 JSON입니다. 따옴표, 쉼표, 괄호를 확인하세요.",
+    "duplicateKey": "중복 객체 키는 허용되지 않습니다.",
+    "inputLimit": "입력이 {limit} UTF-16 단위를 초과합니다.",
+    "depthLimit": "입력 또는 결과가 컨테이너 {depth}단계를 초과합니다.",
+    "pathLimit": "경로가 {pathLimit} UTF-16 단위를 초과합니다.",
+    "outputLimit": "결과가 {output} UTF-16 단위를 초과합니다.",
+    "invalidMap": "복원하려면 경로를 값에 매핑하는 JSON 객체가 필요합니다.",
+    "invalidPointer": "{path}의 JSON Pointer가 잘못되었습니다. 빈 경로 또는 /로 시작하고 ~0, ~1 이스케이프를 사용하는 경로를 입력하세요.",
+    "invalidLeaf": "{path}의 값은 비어 있지 않은 객체입니다. 먼저 평탄화하세요. 배열과 빈 객체는 허용됩니다.",
+    "conflict": "{path}에서 경로가 겹칩니다. 값에 하위 경로를 동시에 지정할 수 없습니다."
+  }
+}

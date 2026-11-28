@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "Aplatir / reconstruire JSON",
+      "description": "Transformez les objets JSON imbriqués en une table JSON Pointer et restaurez-les localement en préservant tableaux et nombres exacts.",
+      "meta": {
+        "title": "Aplatir / reconstruire JSON",
+        "description": "Transformez les objets JSON imbriqués en une table JSON Pointer et restaurez-les localement en préservant tableaux et nombres exacts.",
+        "keywords": "aplatir JSON, reconstruire JSON, JSON Pointer, objets imbriqués, configuration"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "Opération",
+    "flatten": "Aplatir",
+    "unflatten": "Reconstruire",
+    "indent": "Format de sortie",
+    "two": "2 espaces",
+    "four": "4 espaces",
+    "compact": "Compact",
+    "data": "JSON en entrée",
+    "hint": "Entrée : {limit} unités UTF-16 maximum. Profondeur entrée/sortie : {depth} conteneurs. Chemins : {path} unités. Sortie : {output} unités.",
+    "convert": "Convertir",
+    "summary": "Entrées de chemin : {count}",
+    "output": "JSON résultant",
+    "emptyResult": "Saisissez du JSON et convertissez-le pour voir le résultat.",
+    "rules": "Seuls les objets sont aplatis ; les tableaux, y compris leurs objets internes, restent intacts. Les nombres conservent leur écriture exacte. Chemins JSON Pointer : ~ devient ~0, / devient ~1 et un chemin vide sélectionne la racine. Les segments numériques créent toujours des clés d’objet.",
+    "mapRules": "La reconstruction accepte un objet JSON associant des chemins à des scalaires, tableaux ou objets vides. Objets non vides, clés dupliquées et chemins qui se chevauchent sont refusés. Une table vide restaure {}. Les chemins à points et fragments URI ne sont pas pris en charge.",
+    "empty": "Saisissez du JSON à convertir.",
+    "invalidJson": "JSON invalide. Vérifiez guillemets, virgules et crochets.",
+    "duplicateKey": "Les clés d’objet dupliquées ne sont pas autorisées.",
+    "inputLimit": "L’entrée dépasse {limit} unités UTF-16.",
+    "depthLimit": "L’entrée ou le résultat dépasse {depth} niveaux de conteneurs.",
+    "pathLimit": "Un chemin dépasse {pathLimit} unités UTF-16.",
+    "outputLimit": "Le résultat dépasse {output} unités UTF-16.",
+    "invalidMap": "La reconstruction nécessite un objet JSON associant des chemins à des valeurs.",
+    "invalidPointer": "JSON Pointer invalide à {path}. Utilisez un chemin vide ou commençant par / avec les échappements ~0 et ~1.",
+    "invalidLeaf": "La valeur à {path} est un objet non vide. Aplatissez-le d’abord ; tableaux et objets vides sont autorisés.",
+    "conflict": "Chemins en conflit à {path}. Une valeur ne peut pas aussi avoir des chemins enfants."
+  }
+}

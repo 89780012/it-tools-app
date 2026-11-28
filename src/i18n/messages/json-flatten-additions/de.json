@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "JSON abflachen / wiederherstellen",
+      "description": "Verschachtelte JSON-Objekte lokal in eine JSON-Pointer-Zuordnung umwandeln und wiederherstellen; Arrays und exakte Zahlen bleiben erhalten.",
+      "meta": {
+        "title": "JSON abflachen / wiederherstellen",
+        "description": "Verschachtelte JSON-Objekte lokal in eine JSON-Pointer-Zuordnung umwandeln und wiederherstellen; Arrays und exakte Zahlen bleiben erhalten.",
+        "keywords": "JSON abflachen, wiederherstellen, JSON Pointer, verschachtelte Objekte, Konfiguration"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "Aktion",
+    "flatten": "Abflachen",
+    "unflatten": "Wiederherstellen",
+    "indent": "Ausgabeformat",
+    "two": "2 Leerzeichen",
+    "four": "4 Leerzeichen",
+    "compact": "Kompakt",
+    "data": "JSON-Eingabe",
+    "hint": "Eingabe: bis {limit} UTF-16-Einheiten. Ein-/Ausgabetiefe: {depth} Container. Pfade: {path} Einheiten. Ausgabe: {output} Einheiten.",
+    "convert": "Umwandeln",
+    "summary": "Pfadeinträge: {count}",
+    "output": "JSON-Ergebnis",
+    "emptyResult": "JSON eingeben und umwandeln, um das Ergebnis zu sehen.",
+    "rules": "Nur Objekte werden abgeflacht; Arrays einschließlich enthaltener Objekte bleiben unverändert. Zahlen behalten ihre exakte Schreibweise. JSON-Pointer-Pfade: ~ wird ~0, / wird ~1, der leere Pfad wählt die Wurzel. Numerische Segmente erzeugen immer Objektschlüssel.",
+    "mapRules": "Die Wiederherstellung akzeptiert ein JSON-Objekt mit Pfaden zu Skalaren, Arrays oder leeren Objekten. Nicht leere Objekte, doppelte Schlüssel und überlappende Pfade werden abgelehnt. Eine leere Zuordnung ergibt {}. Punktpfade und URI-Fragmente werden nicht unterstützt.",
+    "empty": "JSON zum Umwandeln eingeben.",
+    "invalidJson": "Ungültiges JSON. Anführungszeichen, Kommas und Klammern prüfen.",
+    "duplicateKey": "Doppelte Objektschlüssel sind nicht erlaubt.",
+    "inputLimit": "Die Eingabe überschreitet {limit} UTF-16-Einheiten.",
+    "depthLimit": "Eingabe oder Ergebnis überschreitet {depth} Containerebenen.",
+    "pathLimit": "Ein Pfad überschreitet {pathLimit} UTF-16-Einheiten.",
+    "outputLimit": "Das Ergebnis überschreitet {output} UTF-16-Einheiten.",
+    "invalidMap": "Die Wiederherstellung erfordert ein JSON-Objekt mit Pfad-Wert-Zuordnungen.",
+    "invalidPointer": "Ungültiger JSON Pointer bei {path}. Leeren Pfad oder mit / beginnende Pfade mit ~0 und ~1 verwenden.",
+    "invalidLeaf": "Der Wert bei {path} ist ein nicht leeres Objekt. Zuerst abflachen; Arrays und leere Objekte sind erlaubt.",
+    "conflict": "Überlappende Pfade bei {path}. Ein Wert kann nicht gleichzeitig untergeordnete Pfade haben."
+  }
+}

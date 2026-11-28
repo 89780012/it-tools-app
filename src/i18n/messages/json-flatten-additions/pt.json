@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "Achatar / reconstruir JSON",
+      "description": "Converta objetos JSON aninhados em um mapa JSON Pointer e restaure-os localmente, preservando arrays e números exatos.",
+      "meta": {
+        "title": "Achatar / reconstruir JSON",
+        "description": "Converta objetos JSON aninhados em um mapa JSON Pointer e restaure-os localmente, preservando arrays e números exatos.",
+        "keywords": "achatar JSON, reconstruir JSON, JSON Pointer, objetos aninhados, configuração"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "Operação",
+    "flatten": "Achatar",
+    "unflatten": "Reconstruir",
+    "indent": "Formato de saída",
+    "two": "2 espaços",
+    "four": "4 espaços",
+    "compact": "Compacto",
+    "data": "JSON de entrada",
+    "hint": "Entrada: até {limit} unidades UTF-16. Profundidade de entrada/saída: {depth} contêineres. Caminhos: {path} unidades. Saída: {output} unidades.",
+    "convert": "Converter",
+    "summary": "Entradas de caminho: {count}",
+    "output": "JSON resultante",
+    "emptyResult": "Insira JSON e converta para ver o resultado.",
+    "rules": "Apenas objetos são achatados; arrays e seus objetos internos ficam intactos. Os números mantêm a escrita exata. Caminhos JSON Pointer: ~ vira ~0, / vira ~1 e um caminho vazio seleciona a raiz. Segmentos numéricos sempre criam chaves de objeto.",
+    "mapRules": "A reconstrução aceita um objeto JSON de caminhos para escalares, arrays ou objetos vazios. Objetos não vazios, chaves duplicadas e caminhos sobrepostos são rejeitados. Um mapa vazio restaura {}. Caminhos com pontos e fragmentos URI não são aceitos.",
+    "empty": "Insira JSON para converter.",
+    "invalidJson": "JSON inválido. Verifique aspas, vírgulas e colchetes.",
+    "duplicateKey": "Chaves de objeto duplicadas não são permitidas.",
+    "inputLimit": "A entrada excede {limit} unidades UTF-16.",
+    "depthLimit": "A entrada ou o resultado excede {depth} níveis de contêineres.",
+    "pathLimit": "Um caminho excede {pathLimit} unidades UTF-16.",
+    "outputLimit": "O resultado excede {output} unidades UTF-16.",
+    "invalidMap": "A reconstrução exige um objeto JSON que mapeie caminhos para valores.",
+    "invalidPointer": "JSON Pointer inválido em {path}. Use um caminho vazio ou iniciado por / com escapes ~0 e ~1.",
+    "invalidLeaf": "O valor em {path} é um objeto não vazio. Achate-o primeiro; arrays e objetos vazios são permitidos.",
+    "conflict": "Caminhos sobrepostos em {path}. Um valor não pode também ter caminhos filhos."
+  }
+}

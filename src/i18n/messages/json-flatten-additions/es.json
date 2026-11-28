@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "Aplanar / reconstruir JSON",
+      "description": "Convierte objetos JSON anidados en un mapa JSON Pointer y restáuralos localmente, conservando arrays y números exactos.",
+      "meta": {
+        "title": "Aplanar / reconstruir JSON",
+        "description": "Convierte objetos JSON anidados en un mapa JSON Pointer y restáuralos localmente, conservando arrays y números exactos.",
+        "keywords": "aplanar JSON, reconstruir JSON, JSON Pointer, objetos anidados, configuración"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "Operación",
+    "flatten": "Aplanar",
+    "unflatten": "Reconstruir",
+    "indent": "Formato de salida",
+    "two": "2 espacios",
+    "four": "4 espacios",
+    "compact": "Compacto",
+    "data": "JSON de entrada",
+    "hint": "Entrada: hasta {limit} unidades UTF-16. Profundidad de entrada/salida: {depth} contenedores. Rutas: {path} unidades. Salida: {output} unidades.",
+    "convert": "Convertir",
+    "summary": "Entradas de ruta: {count}",
+    "output": "JSON resultante",
+    "emptyResult": "Introduce JSON y conviértelo para ver el resultado.",
+    "rules": "Solo se aplanan objetos; los arrays y sus objetos internos se conservan. Los números mantienen su escritura exacta. Rutas JSON Pointer: ~ pasa a ~0, / a ~1 y la ruta vacía selecciona la raíz. Los segmentos numéricos siempre crean claves de objeto.",
+    "mapRules": "La reconstrucción acepta un objeto JSON de rutas a escalares, arrays u objetos vacíos. Se rechazan objetos no vacíos, claves duplicadas y rutas superpuestas. Un mapa vacío restaura {}. No se admiten rutas con puntos ni fragmentos URI.",
+    "empty": "Introduce JSON para convertir.",
+    "invalidJson": "JSON no válido. Revisa comillas, comas y corchetes.",
+    "duplicateKey": "No se permiten claves de objeto duplicadas.",
+    "inputLimit": "La entrada supera {limit} unidades UTF-16.",
+    "depthLimit": "La entrada o el resultado supera {depth} niveles de contenedores.",
+    "pathLimit": "Una ruta supera {pathLimit} unidades UTF-16.",
+    "outputLimit": "El resultado supera {output} unidades UTF-16.",
+    "invalidMap": "La reconstrucción requiere un objeto JSON que asigne rutas a valores.",
+    "invalidPointer": "JSON Pointer no válido en {path}. Usa una ruta vacía o rutas que empiecen por / con escapes ~0 y ~1.",
+    "invalidLeaf": "El valor en {path} es un objeto no vacío. Aplánalo primero; se permiten arrays y objetos vacíos.",
+    "conflict": "Rutas superpuestas en {path}. Un valor no puede tener también rutas hijas."
+  }
+}

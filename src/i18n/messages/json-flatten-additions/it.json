@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "json-flatten": {
+      "name": "Appiattisci / ricostruisci JSON",
+      "description": "Trasforma oggetti JSON annidati in una mappa JSON Pointer e ripristinali localmente, preservando array e numeri esatti.",
+      "meta": {
+        "title": "Appiattisci / ricostruisci JSON",
+        "description": "Trasforma oggetti JSON annidati in una mappa JSON Pointer e ripristinali localmente, preservando array e numeri esatti.",
+        "keywords": "appiattire JSON, ricostruire JSON, JSON Pointer, oggetti annidati, configurazione"
+      }
+    }
+  },
+  "jsonFlatten": {
+    "operation": "Operazione",
+    "flatten": "Appiattisci",
+    "unflatten": "Ricostruisci",
+    "indent": "Formato di output",
+    "two": "2 spazi",
+    "four": "4 spazi",
+    "compact": "Compatto",
+    "data": "JSON di input",
+    "hint": "Input: fino a {limit} unità UTF-16. Profondità input/output: {depth} contenitori. Percorsi: {path} unità. Output: {output} unità.",
+    "convert": "Converti",
+    "summary": "Voci di percorso: {count}",
+    "output": "JSON risultante",
+    "emptyResult": "Inserisci JSON e convertilo per vedere il risultato.",
+    "rules": "Si appiattiscono solo gli oggetti; gli array e gli oggetti al loro interno restano intatti. I numeri mantengono la scrittura esatta. Percorsi JSON Pointer: ~ diventa ~0, / diventa ~1 e il percorso vuoto seleziona la radice. I segmenti numerici creano sempre chiavi di oggetto.",
+    "mapRules": "La ricostruzione accetta un oggetto JSON che associa percorsi a scalari, array o oggetti vuoti. Oggetti non vuoti, chiavi duplicate e percorsi sovrapposti sono rifiutati. Una mappa vuota ripristina {}. Percorsi con punti e frammenti URI non sono supportati.",
+    "empty": "Inserisci JSON da convertire.",
+    "invalidJson": "JSON non valido. Controlla virgolette, virgole e parentesi.",
+    "duplicateKey": "Le chiavi di oggetto duplicate non sono consentite.",
+    "inputLimit": "L’input supera {limit} unità UTF-16.",
+    "depthLimit": "L’input o il risultato supera {depth} livelli di contenitori.",
+    "pathLimit": "Un percorso supera {pathLimit} unità UTF-16.",
+    "outputLimit": "Il risultato supera {output} unità UTF-16.",
+    "invalidMap": "La ricostruzione richiede un oggetto JSON che associ percorsi a valori.",
+    "invalidPointer": "JSON Pointer non valido in {path}. Usa un percorso vuoto o con prefisso / ed escape ~0 e ~1.",
+    "invalidLeaf": "Il valore in {path} è un oggetto non vuoto. Appiattiscilo prima; array e oggetti vuoti sono consentiti.",
+    "conflict": "Percorsi sovrapposti in {path}. Un valore non può avere anche percorsi figli."
+  }
+}
