@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "base58-encoder-decoder": {
+      "name": "Codificador / descodificador Base58",
+      "description": "Codifique e descodifique localmente texto UTF-8 e bytes hexadecimais com os alfabetos Base58 Bitcoin ou Flickr, preservando os bytes zero iniciais.",
+      "meta": {
+        "title": "Codificador / descodificador Base58",
+        "description": "Codifique e descodifique localmente texto UTF-8 e bytes hexadecimais com os alfabetos Base58 Bitcoin ou Flickr, preservando os bytes zero iniciais.",
+        "keywords": "Codificador / descodificador Base58, Base58, Bitcoin, Flickr, UTF-8, hex"
+      }
+    }
+  },
+  "base58": {
+    "operation": "Operação",
+    "encode": "Codificar",
+    "decode": "Decodificar",
+    "representation": "Representação de bytes",
+    "text": "Texto UTF-8",
+    "hex": "Bytes hexadecimais",
+    "representationHint": "O modo texto usa UTF-8. O modo hexadecimal codifica ou mostra quaisquer bytes; os pares podem ser separados por espaços.",
+    "data": "Dados de entrada",
+    "convert": "Converter",
+    "byteCount": "Quantidade de bytes: {count}",
+    "output": "Resultado da conversão",
+    "emptyResult": "Insira dados e converta para ver o resultado.",
+    "empty": "Insira dados para converter.",
+    "inputLimit": "A entrada excede {limit} unidades UTF-16.",
+    "invalidHex": "Insira pares hexadecimais completos, separados opcionalmente por espaços, tabulações ou quebras de linha.",
+    "invalidUnicode": "O texto contém um substituto Unicode sem par.",
+    "invalidUtf8": "Os bytes decodificados não são UTF-8 válido. Selecione bytes hexadecimais para examinar outro conjunto de caracteres.",
+    "alphabet": "Alfabeto",
+    "hint": "Máximo de {limit} unidades UTF-16 de entrada e {bytes} bytes por conversão.",
+    "rules": "Apenas Base58 simples, sem validação Base58Check ou somas de verificação. Os alfabetos distinguem maiúsculas e não são detetados automaticamente. A descodificação rejeita espaços, 0, O, I e l. Os bytes zero iniciais tornam-se caracteres 1; as quebras de linha do texto não mudam.",
+    "byteLimit": "Os dados excedem o limite de {bytes} bytes.",
+    "invalidCharacter": "O caráter na posição {position} não pertence ao alfabeto Base58 escolhido. Não são permitidos espaços.",
+    "invalidAlphabet": "Selecione um alfabeto compatível."
+  }
+}

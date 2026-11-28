@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "base58-encoder-decoder": {
+      "name": "Base58-Encoder / -Decoder",
+      "description": "UTF-8-Text und Hexadezimalbytes lokal mit Bitcoin- oder Flickr-Base58 kodieren und dekodieren. Führende Nullbytes bleiben erhalten.",
+      "meta": {
+        "title": "Base58-Encoder / -Decoder",
+        "description": "UTF-8-Text und Hexadezimalbytes lokal mit Bitcoin- oder Flickr-Base58 kodieren und dekodieren. Führende Nullbytes bleiben erhalten.",
+        "keywords": "Base58-Encoder / -Decoder, Base58, Bitcoin, Flickr, UTF-8, hex"
+      }
+    }
+  },
+  "base58": {
+    "operation": "Vorgang",
+    "encode": "Kodieren",
+    "decode": "Dekodieren",
+    "representation": "Bytedarstellung",
+    "text": "UTF-8-Text",
+    "hex": "Hexadezimalbytes",
+    "representationHint": "Der Textmodus verwendet UTF-8. Der Hexmodus kodiert oder zeigt beliebige Bytes; Bytepaare können durch Leerzeichen getrennt werden.",
+    "data": "Eingabedaten",
+    "convert": "Umwandeln",
+    "byteCount": "Byteanzahl: {count}",
+    "output": "Ergebnis",
+    "emptyResult": "Daten eingeben und umwandeln, um das Ergebnis zu sehen.",
+    "empty": "Daten zum Umwandeln eingeben.",
+    "inputLimit": "Die Eingabe überschreitet {limit} UTF-16-Codeeinheiten.",
+    "invalidHex": "Vollständige Hex-Bytepaare eingeben, optional durch Leerzeichen, Tabulatoren oder Zeilenumbrüche getrennt.",
+    "invalidUnicode": "Der Text enthält ein ungepaartes Unicode-Surrogat.",
+    "invalidUtf8": "Die dekodierten Bytes sind kein gültiges UTF-8. Für andere Zeichensätze Hexadezimalbytes wählen.",
+    "alphabet": "Alphabet",
+    "hint": "Maximal {limit} UTF-16-Einheiten Eingabe und {bytes} Bytes je Umwandlung.",
+    "rules": "Nur einfaches Base58, ohne Base58Check-Prüfung oder Prüfsummen. Alphabete beachten Groß- und Kleinschreibung und werden nicht automatisch erkannt. Dekodieren lehnt Leerraum, 0, O, I und l ab. Führende Nullbytes werden als 1 erhalten; Textzeilenumbrüche bleiben unverändert.",
+    "byteLimit": "Die Daten überschreiten das Limit von {bytes} Bytes.",
+    "invalidCharacter": "Das Zeichen an Position {position} gehört nicht zum gewählten Base58-Alphabet. Leerraum ist nicht erlaubt.",
+    "invalidAlphabet": "Ein unterstütztes Alphabet wählen."
+  }
+}

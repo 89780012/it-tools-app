@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "base58-encoder-decoder": {
+      "name": "Base58 编码／解码器",
+      "description": "使用 Bitcoin 或 Flickr 的 Base58 字母表，在本地编码或解码 UTF-8 文本及十六进制字节，保留前导零字节。",
+      "meta": {
+        "title": "Base58 编码／解码器",
+        "description": "使用 Bitcoin 或 Flickr 的 Base58 字母表，在本地编码或解码 UTF-8 文本及十六进制字节，保留前导零字节。",
+        "keywords": "Base58 编码／解码器, Base58, Bitcoin, Flickr, UTF-8, hex"
+      }
+    }
+  },
+  "base58": {
+    "operation": "操作",
+    "encode": "编码",
+    "decode": "解码",
+    "representation": "字节表示",
+    "text": "UTF-8 文本",
+    "hex": "十六进制字节",
+    "representationHint": "文本模式使用 UTF-8。十六进制模式可编码或查看任意字节；输入的字节对可用空格分隔。",
+    "data": "输入数据",
+    "convert": "转换",
+    "byteCount": "字节数：{count}",
+    "output": "转换结果",
+    "emptyResult": "输入数据并转换以查看结果。",
+    "empty": "请输入要转换的数据。",
+    "inputLimit": "输入超过 {limit} 个 UTF-16 代码单元。",
+    "invalidHex": "请输入完整的十六进制字节对，可用空格、制表符或换行分隔。",
+    "invalidUnicode": "文本包含未配对的 Unicode 代理项。",
+    "invalidUtf8": "解码字节不是有效的 UTF-8。请选择十六进制字节查看其他字符集。",
+    "alphabet": "字母表",
+    "hint": "输入最多 {limit} 个 UTF-16 单元，每次换算最多 {bytes} 字节。",
+    "rules": "仅处理普通 Base58，不验证 Base58Check 或校验和。字母表区分大小写，无法自动识别。解码拒绝空白及 0、O、I、l。前导零字节编码为字符 1；文本换行保持不变。",
+    "byteLimit": "数据超过 {bytes} 字节的限制。",
+    "invalidCharacter": "第 {position} 个字符不在所选 Base58 字母表中。不允许空白。",
+    "invalidAlphabet": "请选择支持的字母表。"
+  }
+}

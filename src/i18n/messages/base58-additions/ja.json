@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "base58-encoder-decoder": {
+      "name": "Base58 エンコーダー／デコーダー",
+      "description": "Bitcoin または Flickr の Base58 文字集合で UTF-8 テキストや16進バイトをローカル変換。先頭のゼロバイトを保持します。",
+      "meta": {
+        "title": "Base58 エンコーダー／デコーダー",
+        "description": "Bitcoin または Flickr の Base58 文字集合で UTF-8 テキストや16進バイトをローカル変換。先頭のゼロバイトを保持します。",
+        "keywords": "Base58 エンコーダー／デコーダー, Base58, Bitcoin, Flickr, UTF-8, hex"
+      }
+    }
+  },
+  "base58": {
+    "operation": "操作",
+    "encode": "エンコード",
+    "decode": "デコード",
+    "representation": "バイトの表現",
+    "text": "UTF-8 テキスト",
+    "hex": "16 進数バイト",
+    "representationHint": "テキストモードは UTF-8 を使用します。16 進数モードは任意のバイトを変換・表示し、入力のバイト対は空白で区切れます。",
+    "data": "入力データ",
+    "convert": "変換",
+    "byteCount": "バイト数：{count}",
+    "output": "変換結果",
+    "emptyResult": "データを入力して変換すると結果が表示されます。",
+    "empty": "変換するデータを入力してください。",
+    "inputLimit": "入力が {limit} UTF-16 コード単位を超えています。",
+    "invalidHex": "完全な 16 進数バイト対を入力してください。空白、タブ、改行で区切れます。",
+    "invalidUnicode": "テキストに対になっていない Unicode サロゲートがあります。",
+    "invalidUtf8": "デコードしたバイトは有効な UTF-8 ではありません。別の文字コードは 16 進数バイトで確認してください。",
+    "alphabet": "文字集合",
+    "hint": "入力は最大 {limit} UTF-16 単位、1 回の変換は最大 {bytes} バイトです。",
+    "rules": "通常の Base58 のみ。Base58Check やチェックサムの検証は行いません。文字集合は大文字と小文字を区別し、自動判別できません。デコード時は空白と 0、O、I、l を拒否します。先頭のゼロバイトは文字 1 として保持し、テキストの改行は変更しません。",
+    "byteLimit": "データが {bytes} バイトの上限を超えています。",
+    "invalidCharacter": "位置 {position} の文字は選択した Base58 文字集合にありません。空白は使用できません。",
+    "invalidAlphabet": "対応する文字集合を選択してください。"
+  }
+}

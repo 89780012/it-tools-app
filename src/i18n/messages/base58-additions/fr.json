@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "base58-encoder-decoder": {
+      "name": "Encodeur / décodeur Base58",
+      "description": "Encodez et décodez localement du texte UTF-8 et des octets hexadécimaux avec les alphabets Base58 Bitcoin ou Flickr, en conservant les octets nuls initiaux.",
+      "meta": {
+        "title": "Encodeur / décodeur Base58",
+        "description": "Encodez et décodez localement du texte UTF-8 et des octets hexadécimaux avec les alphabets Base58 Bitcoin ou Flickr, en conservant les octets nuls initiaux.",
+        "keywords": "Encodeur / décodeur Base58, Base58, Bitcoin, Flickr, UTF-8, hex"
+      }
+    }
+  },
+  "base58": {
+    "operation": "Opération",
+    "encode": "Encoder",
+    "decode": "Décoder",
+    "representation": "Représentation des octets",
+    "text": "Texte UTF-8",
+    "hex": "Octets hexadécimaux",
+    "representationHint": "Le mode texte utilise UTF-8. Le mode hexadécimal encode ou affiche tout octet ; les paires peuvent être séparées par des espaces.",
+    "data": "Données d’entrée",
+    "convert": "Convertir",
+    "byteCount": "Nombre d’octets : {count}",
+    "output": "Résultat de conversion",
+    "emptyResult": "Saisissez des données puis lancez la conversion.",
+    "empty": "Saisissez des données à convertir.",
+    "inputLimit": "L’entrée dépasse {limit} unités UTF-16.",
+    "invalidHex": "Saisissez des paires hexadécimales complètes, séparées éventuellement par des espaces, tabulations ou retours à la ligne.",
+    "invalidUnicode": "Le texte contient un substitut Unicode isolé.",
+    "invalidUtf8": "Les octets décodés ne sont pas en UTF-8 valide. Choisissez les octets hexadécimaux pour examiner un autre jeu de caractères.",
+    "alphabet": "Alphabet",
+    "hint": "Maximum {limit} unités UTF-16 en entrée et {bytes} octets par conversion.",
+    "rules": "Base58 simple uniquement, sans validation Base58Check ni somme de contrôle. Les alphabets sont sensibles à la casse et ne sont pas détectés automatiquement. Le décodage refuse les espaces, 0, O, I et l. Les octets nuls initiaux deviennent des caractères 1 ; les fins de ligne du texte sont conservées.",
+    "byteLimit": "Les données dépassent la limite de {bytes} octets.",
+    "invalidCharacter": "Le caractère à la position {position} n’appartient pas à l’alphabet Base58 choisi. Les espaces sont interdits.",
+    "invalidAlphabet": "Choisissez un alphabet pris en charge."
+  }
+}

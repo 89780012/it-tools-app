@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "base58-encoder-decoder": {
+      "name": "Base58 Encoder / Decoder",
+      "description": "Encode or decode UTF-8 text and hexadecimal bytes locally with Bitcoin or Flickr Base58 alphabets, preserving leading zero bytes.",
+      "meta": {
+        "title": "Base58 Encoder / Decoder",
+        "description": "Encode or decode UTF-8 text and hexadecimal bytes locally with Bitcoin or Flickr Base58 alphabets, preserving leading zero bytes.",
+        "keywords": "Base58 Encoder / Decoder, Base58, Bitcoin, Flickr, UTF-8, hex"
+      }
+    }
+  },
+  "base58": {
+    "operation": "Operation",
+    "encode": "Encode",
+    "decode": "Decode",
+    "representation": "Byte representation",
+    "text": "UTF-8 text",
+    "hex": "Hexadecimal bytes",
+    "representationHint": "Text mode uses UTF-8. Hex mode encodes or displays arbitrary bytes; separate input byte pairs with spaces if needed.",
+    "data": "Input data",
+    "convert": "Convert",
+    "byteCount": "Byte count: {count}",
+    "output": "Conversion result",
+    "emptyResult": "Enter data and convert to see the result.",
+    "empty": "Enter data to convert.",
+    "inputLimit": "Input exceeds {limit} UTF-16 units.",
+    "invalidHex": "Enter complete hexadecimal byte pairs, optionally separated by spaces, tabs or newlines.",
+    "invalidUnicode": "Text contains an unpaired Unicode surrogate.",
+    "invalidUtf8": "Decoded bytes are not valid UTF-8. Select hexadecimal bytes to inspect another charset.",
+    "alphabet": "Alphabet",
+    "hint": "Maximum {limit} UTF-16 input units and {bytes} bytes per conversion.",
+    "rules": "Plain Base58 only, without Base58Check validation or checksums. Alphabets are case-sensitive and cannot be detected automatically. Decoding rejects whitespace, 0, O, I and l. Leading zero bytes are preserved as 1 characters; text line endings are unchanged.",
+    "byteLimit": "Data exceeds the {bytes}-byte limit.",
+    "invalidCharacter": "Character at position {position} is not in the selected Base58 alphabet. Whitespace is not allowed.",
+    "invalidAlphabet": "Select a supported alphabet."
+  }
+}
