@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "iban-validator": {
+      "name": "IBAN Validator",
+      "description": "Check IBAN country length and MOD 97 check digits locally; normalize spacing and export a diagnostic report.",
+      "meta": {
+        "title": "IBAN Validator — Length & MOD 97 Checksum",
+        "description": "Validate IBAN format, supported country length and MOD 97 check digits in your browser. View grouped formatting and diagnostic digits, then copy or download the report.",
+        "keywords": "IBAN validator, international bank account number, MOD 97, check digits, IBAN checksum, bank account format"
+      }
+    }
+  },
+  "iban": {
+    "input": "IBAN",
+    "run": "Validate",
+    "compact": "Compact IBAN",
+    "grouped": "Grouped IBAN",
+    "country": "Country code",
+    "length": "Length",
+    "checkDigits": "Entered check digits",
+    "expectedDigits": "Expected check digits",
+    "remainder": "MOD 97 remainder",
+    "valid": "Format, length and checksum pass.",
+    "invalid": "Checksum does not match the expected check digits.",
+    "summary": "Copyable report",
+    "empty": "Enter one IBAN, then validate.",
+    "supported": "Supported country codes and lengths ({count})",
+    "hint": "ASCII lowercase is accepted. Spaces, tabs, line breaks and non-breaking spaces are removed. Other punctuation and Unicode letters are rejected. Maximum input: 200 characters. Press Enter to validate.",
+    "scope": "Checks basic alphanumeric format, the listed country length and MOD 97-10 checksum only. National BBAN patterns, bank identifiers, account existence and payment eligibility are not checked. Input stays on this page; tool history saves only the tool name.",
+    "diagnostic": "Expected digits are diagnostic for the supplied account characters, not a correction of the account number. A passing checksum does not confirm the recipient.",
+    "registry": "Coverage is limited to the country codes below. An unlisted country is unsupported, not proof of an invalid IBAN. Lengths follow the SWIFT IBAN Registry; verify current national rules with your bank.",
+    "errors": {
+      "empty": "Enter an IBAN.",
+      "inputLimit": "Input exceeds 200 characters.",
+      "syntax": "Use two ASCII country letters, two check digits and an alphanumeric account part, without punctuation.",
+      "country": "This country code is not in the supported table. Check the coverage list.",
+      "length": "Expected {expected} characters for this country; received {actual}."
+    }
+  }
+}

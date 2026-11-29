@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "iban-validator": {
+      "name": "Validador de IBAN",
+      "description": "Verifique localmente o comprimento por país e os dígitos MOD 97 do IBAN, normalize os espaços e exporte um relatório.",
+      "meta": {
+        "title": "Validador de IBAN: comprimento e dígitos MOD 97",
+        "description": "Valide no navegador o formato do IBAN, o comprimento dos países aceitos e os dígitos MOD 97. Veja o formato agrupado e copie ou baixe o relatório.",
+        "keywords": "validador IBAN, conta bancária internacional, dígitos verificadores, MOD 97, comprimento IBAN"
+      }
+    }
+  },
+  "iban": {
+    "input": "IBAN",
+    "run": "Validar",
+    "compact": "IBAN sem espaços",
+    "grouped": "IBAN agrupado",
+    "country": "Código do país",
+    "length": "Comprimento",
+    "checkDigits": "Dígitos informados",
+    "expectedDigits": "Dígitos esperados",
+    "remainder": "Resto MOD 97",
+    "valid": "Formato, comprimento e verificação corretos.",
+    "invalid": "A soma de verificação não corresponde aos dígitos esperados.",
+    "summary": "Relatório para copiar",
+    "empty": "Insira um IBAN e clique em Validar.",
+    "supported": "Códigos de país e comprimentos aceitos ({count})",
+    "hint": "Aceita letras ASCII minúsculas. Remove espaços, tabulações, quebras de linha e espaços inseparáveis. Outros sinais e letras Unicode são rejeitados. Máximo: 200 caracteres. Pressione Enter para validar.",
+    "scope": "Verifica apenas o formato alfanumérico básico, o comprimento do país listado e MOD 97-10. Não verifica padrões nacionais de BBAN, códigos bancários, existência da conta ou possibilidade de receber pagamentos. Os dados ficam nesta página; o histórico salva apenas o nome da ferramenta.",
+    "diagnostic": "Os dígitos esperados servem para diagnosticar os caracteres de conta fornecidos, não para corrigir o número da conta. Uma verificação correta não confirma o destinatário.",
+    "registry": "Aceita apenas os códigos de país abaixo. A ausência de um país não prova que o IBAN é inválido. Os comprimentos seguem o registro IBAN da SWIFT; confirme as regras nacionais atuais com seu banco.",
+    "errors": {
+      "empty": "Insira um IBAN.",
+      "inputLimit": "A entrada ultrapassa 200 caracteres.",
+      "syntax": "Use duas letras ASCII para o país, dois dígitos verificadores e uma parte de conta alfanumérica, sem pontuação.",
+      "country": "Este código de país não consta na tabela. Consulte a lista de países aceitos.",
+      "length": "Este país exige {expected} caracteres; foram recebidos {actual}."
+    }
+  }
+}

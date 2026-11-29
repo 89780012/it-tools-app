@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'iban-validator': 'IBAN international bank account number MOD97 mod 97 ISO 13616 ISO 7064 check digits checksum banking 国际银行账号 校验位 银行 转账',
   'coordinate-distance-calculator': 'great circle distance haversine GPS latitude longitude coordinates spherical midpoint initial bearing nautical miles 经纬度 坐标 大圆距离 方位角 球面 中点 海里',
   'geohash-converter': 'geohash latitude longitude coordinates GPS GIS spatial grid bounding box bbox GeoJSON 经纬度 地理编码 坐标 网格 边界 地理哈希',
   'mac-address-converter': 'MAC address hardware physical Ethernet EUI48 EUI-48 modified EUI-64 Cisco dotted multicast unicast locally administered 地址 格式 硬件 物理 网卡 组播 单播',
@@ -75,6 +76,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['iban-validator', 'luhn-checker', 'isbn-converter', 'text-batch-processor'],
   ['coordinate-distance-calculator', 'geohash-converter', 'csv-table-editor'],
   ['geohash-converter', 'json-formatter', 'csv-table-editor', 'number-base-converter'],
   ['mac-address-converter', 'ipv6-subnet-calculator', 'subnet-calculator', 'number-base-converter'],

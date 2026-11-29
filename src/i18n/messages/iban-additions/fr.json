@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "iban-validator": {
+      "name": "Validateur IBAN",
+      "description": "Vérifiez localement la longueur par pays et la clé MOD 97 d’un IBAN, normalisez les espaces et exportez un rapport.",
+      "meta": {
+        "title": "Validation IBAN : longueur et clé MOD 97",
+        "description": "Vérifiez le format IBAN, la longueur des pays pris en charge et la clé MOD 97 dans votre navigateur. Consultez le format groupé, puis copiez ou téléchargez le rapport.",
+        "keywords": "validation IBAN, compte bancaire international, clé IBAN, MOD 97, longueur IBAN"
+      }
+    }
+  },
+  "iban": {
+    "input": "IBAN",
+    "run": "Vérifier",
+    "compact": "IBAN sans espaces",
+    "grouped": "IBAN groupé",
+    "country": "Code pays",
+    "length": "Longueur",
+    "checkDigits": "Clé saisie",
+    "expectedDigits": "Clé attendue",
+    "remainder": "Reste MOD 97",
+    "valid": "Format, longueur et somme de contrôle corrects.",
+    "invalid": "La somme de contrôle ne correspond pas à la clé attendue.",
+    "summary": "Rapport à copier",
+    "empty": "Saisissez un IBAN, puis lancez la vérification.",
+    "supported": "Codes pays et longueurs pris en charge ({count})",
+    "hint": "Les minuscules ASCII sont acceptées. Les espaces, tabulations, sauts de ligne et espaces insécables sont retirés. Les autres signes et lettres Unicode sont refusés. Maximum : 200 caractères. Appuyez sur Entrée pour vérifier.",
+    "scope": "Vérifie uniquement le format alphanumérique de base, la longueur du pays indiqué et MOD 97-10. Les structures BBAN nationales, les identifiants bancaires, l’existence du compte et son aptitude à recevoir un paiement ne sont pas vérifiés. La saisie reste sur cette page ; l’historique conserve seulement le nom de l’outil.",
+    "diagnostic": "La clé attendue sert au diagnostic des caractères de compte saisis, pas à corriger le numéro de compte. Une somme correcte ne confirme pas le bénéficiaire.",
+    "registry": "Seuls les codes pays ci-dessous sont pris en charge. Un pays absent ne prouve pas qu’un IBAN est invalide. Les longueurs suivent le registre IBAN de SWIFT ; vérifiez les règles nationales actuelles auprès de votre banque.",
+    "errors": {
+      "empty": "Saisissez un IBAN.",
+      "inputLimit": "La saisie dépasse 200 caractères.",
+      "syntax": "Utilisez deux lettres ASCII de pays, deux chiffres de clé et une partie compte alphanumérique, sans ponctuation.",
+      "country": "Ce code pays ne figure pas dans la table. Consultez les pays pris en charge.",
+      "length": "Ce pays exige {expected} caractères ; {actual} ont été saisis."
+    }
+  }
+}

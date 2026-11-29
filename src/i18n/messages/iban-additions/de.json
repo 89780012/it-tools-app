@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "iban-validator": {
+      "name": "IBAN-Prüfer",
+      "description": "IBAN-Länderlänge und MOD-97-Prüfziffern lokal prüfen, Schreibweise vereinheitlichen und einen Prüfbericht exportieren.",
+      "meta": {
+        "title": "IBAN prüfen: Länge und MOD-97-Prüfziffern",
+        "description": "Prüfen Sie IBAN-Format, unterstützte Länderlängen und MOD-97-Prüfziffern im Browser. Gruppierte Schreibweise anzeigen und den Prüfbericht kopieren oder herunterladen.",
+        "keywords": "IBAN prüfen, IBAN Prüfziffer, internationale Bankkontonummer, MOD 97, IBAN Länge"
+      }
+    }
+  },
+  "iban": {
+    "input": "IBAN",
+    "run": "Prüfen",
+    "compact": "IBAN ohne Leerzeichen",
+    "grouped": "Gruppierte IBAN",
+    "country": "Ländercode",
+    "length": "Länge",
+    "checkDigits": "Eingegebene Prüfziffern",
+    "expectedDigits": "Erwartete Prüfziffern",
+    "remainder": "MOD-97-Rest",
+    "valid": "Format, Länge und Prüfsumme stimmen.",
+    "invalid": "Die Prüfsumme entspricht nicht den erwarteten Prüfziffern.",
+    "summary": "Kopierbarer Bericht",
+    "empty": "Eine IBAN eingeben und prüfen.",
+    "supported": "Unterstützte Ländercodes und Längen ({count})",
+    "hint": "ASCII-Kleinbuchstaben sind erlaubt. Leerzeichen, Tabulatoren, Zeilenumbrüche und geschützte Leerzeichen werden entfernt. Andere Satzzeichen und Unicode-Buchstaben werden abgelehnt. Höchstens 200 Zeichen. Mit Eingabe prüfen.",
+    "scope": "Prüft nur das grundlegende alphanumerische Format, die aufgeführte Länderlänge und MOD 97-10. Nationale BBAN-Muster, Bankkennungen, Kontoexistenz und Zahlungseignung werden nicht geprüft. Die Eingabe bleibt auf dieser Seite; der Verlauf speichert nur den Werkzeugnamen.",
+    "diagnostic": "Die erwarteten Ziffern dienen der Diagnose der eingegebenen Kontozeichen, nicht der Korrektur der Kontonummer. Eine passende Prüfsumme bestätigt keinen Empfänger.",
+    "registry": "Unterstützt werden nur die unten aufgeführten Ländercodes. Ein fehlendes Land bedeutet nicht, dass die IBAN ungültig ist. Die Längen folgen dem SWIFT-IBAN-Register; aktuelle nationale Regeln bitte bei der Bank prüfen.",
+    "errors": {
+      "empty": "Eine IBAN eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 200 Zeichen.",
+      "syntax": "Zwei ASCII-Länderbuchstaben, zwei Prüfziffern und einen alphanumerischen Kontoteil ohne Satzzeichen verwenden.",
+      "country": "Dieser Ländercode ist nicht in der unterstützten Tabelle. Bitte die Liste prüfen.",
+      "length": "Für dieses Land sind {expected} Zeichen erforderlich; eingegeben: {actual}."
+    }
+  }
+}

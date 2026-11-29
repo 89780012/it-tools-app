@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "iban-validator": {
+      "name": "Validatore IBAN",
+      "description": "Controlla localmente lunghezza nazionale e cifre MOD 97 dell’IBAN, normalizza gli spazi ed esporta un rapporto.",
+      "meta": {
+        "title": "Validatore IBAN: lunghezza e controllo MOD 97",
+        "description": "Verifica nel browser formato IBAN, lunghezza dei paesi supportati e cifre di controllo MOD 97. Visualizza il formato raggruppato e copia o scarica il rapporto.",
+        "keywords": "validatore IBAN, conto bancario internazionale, cifre di controllo, MOD 97, lunghezza IBAN"
+      }
+    }
+  },
+  "iban": {
+    "input": "IBAN",
+    "run": "Verifica",
+    "compact": "IBAN senza spazi",
+    "grouped": "IBAN raggruppato",
+    "country": "Codice paese",
+    "length": "Lunghezza",
+    "checkDigits": "Cifre inserite",
+    "expectedDigits": "Cifre attese",
+    "remainder": "Resto MOD 97",
+    "valid": "Formato, lunghezza e controllo corretti.",
+    "invalid": "Il controllo non corrisponde alle cifre attese.",
+    "summary": "Rapporto da copiare",
+    "empty": "Inserisci un IBAN e avvia la verifica.",
+    "supported": "Codici paese e lunghezze supportati ({count})",
+    "hint": "Sono ammesse le minuscole ASCII. Spazi, tabulazioni, a capo e spazi non separabili vengono rimossi. Altri segni e lettere Unicode vengono rifiutati. Massimo 200 caratteri. Premi Invio per verificare.",
+    "scope": "Controlla solo il formato alfanumerico di base, la lunghezza del paese in elenco e MOD 97-10. Non controlla gli schemi BBAN nazionali, i codici bancari, l’esistenza del conto o la possibilità di ricevere pagamenti. I dati restano nella pagina; la cronologia salva solo il nome dello strumento.",
+    "diagnostic": "Le cifre attese servono a diagnosticare i caratteri del conto inseriti, non a correggere il numero di conto. Un controllo superato non conferma il beneficiario.",
+    "registry": "Sono supportati solo i codici paese qui sotto. Un paese assente non indica un IBAN non valido. Le lunghezze seguono il registro IBAN SWIFT; verifica le regole nazionali attuali con la banca.",
+    "errors": {
+      "empty": "Inserisci un IBAN.",
+      "inputLimit": "L’input supera 200 caratteri.",
+      "syntax": "Usa due lettere ASCII per il paese, due cifre di controllo e una parte conto alfanumerica, senza punteggiatura.",
+      "country": "Questo codice paese non è nella tabella supportata. Consulta l’elenco.",
+      "length": "Per questo paese sono richiesti {expected} caratteri; inseriti: {actual}."
+    }
+  }
+}
