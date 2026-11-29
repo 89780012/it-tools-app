@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "data-url-parser": {
+      "name": "Analyseur d’URL de données",
+      "description": "Analysez les URL de données en local : type de média, paramètres, Base64 ou encodage pour cent, octets et téléchargement du contenu original.",
+      "meta": {
+        "title": "Analyseur d’URL de données",
+        "description": "Analysez les URL de données en local : type de média, paramètres, Base64 ou encodage pour cent, octets et téléchargement du contenu original.",
+        "keywords": "analyseur URL de données,URI de données,RFC 2397,type MIME,Base64,encodage pour cent,octets"
+      }
+    }
+  },
+  "dataUrl": {
+    "input": "URL de données",
+    "hint": "Collez une URL complète sans espaces autour. Maximum : 200000 unités UTF-16 ; métadonnées : 2048 caractères et 50 paramètres.",
+    "run": "Analyser l’URL",
+    "mediaType": "Type de média",
+    "charset": "Jeu de caractères déclaré ou par défaut",
+    "encoding": "Encodage du contenu",
+    "size": "Octets du contenu",
+    "parameters": "Paramètres explicites",
+    "none": "Aucun",
+    "unspecified": "Non précisé",
+    "base64": "Base64",
+    "percent": "Octets encodés pour cent",
+    "text": "Interprétation UTF-8",
+    "hex": "Octets hexadécimaux",
+    "base64Output": "Contenu en Base64",
+    "report": "Rapport d’analyse",
+    "downloadBytes": "Télécharger les octets originaux",
+    "binary": "Ces octets ne forment pas un texte UTF-8 valide. Utilisez la sortie hexadécimale/Base64 ou téléchargez les octets originaux.",
+    "empty": "Saisissez une URL de données à analyser.",
+    "helpTitle": "Format pris en charge et interprétation",
+    "formatHelp": "Accepte data:[type/subtype][;name=value][;base64],payload. Le marqueur Base64 doit être placé à la fin. Le schéma, le type et les noms des paramètres sont insensibles à la casse ; les noms en double sont refusés. Sans type, text/plain et US-ASCII sont utilisés, sauf remplacement explicite du charset. Les valeurs doivent être en ASCII imprimable non vide après décodage pour cent ; les chaînes MIME entre guillemets ne sont pas interprétées.",
+    "textHelp": "Les séquences pour cent donnent les octets exacts ; + reste +. Base64 exige l’alphabet standard, le bourrage nécessaire et des bits de bourrage nuls ; les séquences pour cent sont décodées en premier. Un contenu vide est valide. La vue texte interprète toujours UTF-8, indépendamment du charset déclaré, et conserve le BOM. Un UTF-8 invalide n’empêche pas l’export des octets.",
+    "scopeHelp": "Profil strict d’URL RFC 2397. Encodez en %HH les espaces, caractères non ASCII, # littéral et caractères hors du jeu URL de RFC 2396 ; les sauts de ligne bruts, fragments et espaces autour sont refusés. Le contenu est affiché uniquement comme texte : aucun rendu HTML, chargement d’image, exécution de script ni requête URL. Le téléchargement conserve les octets sous data-url-payload.bin ; le type de média et la sécurité du fichier ne sont pas vérifiés.",
+    "errors": {
+      "required": "Saisissez une URL de données.",
+      "limit": "Limites : 200000 unités UTF-16, 2048 caractères de métadonnées et 50 paramètres.",
+      "scheme": "L’URL doit commencer par data:.",
+      "comma": "Une virgule doit séparer les métadonnées du contenu.",
+      "characters": "Utilisez uniquement des caractères URL ; encodez pour cent les espaces, Unicode, # et autres caractères non pris en charge.",
+      "escape": "Chaque séquence doit être % suivi de deux chiffres hexadécimaux.",
+      "metadata": "Utilisez type/subtype et des paramètres name=value uniques avec des valeurs ASCII imprimables non vides ; ;base64 doit être à la fin.",
+      "base64": "Utilisez le Base64 standard canonique avec le bourrage requis et des bits de bourrage nuls."
+    }
+  }
+}

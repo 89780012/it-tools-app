@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "data-url-parser": {
+      "name": "Data URL 분석기",
+      "description": "Data URL을 로컬에서 분석하여 미디어 유형, 매개변수, Base64 또는 퍼센트 인코딩, 바이트 수를 확인하고 원본 데이터를 다운로드합니다.",
+      "meta": {
+        "title": "Data URL 분석기",
+        "description": "Data URL을 로컬에서 분석하여 미디어 유형, 매개변수, Base64 또는 퍼센트 인코딩, 바이트 수를 확인하고 원본 데이터를 다운로드합니다.",
+        "keywords": "Data URL 분석,데이터 URI,RFC 2397,MIME 유형,Base64,퍼센트 인코딩,바이트"
+      }
+    }
+  },
+  "dataUrl": {
+    "input": "Data URL",
+    "hint": "앞뒤 공백 없이 전체 URL을 붙여 넣으세요. 최대: UTF-16 200000단위, 메타데이터 2048자, 매개변수 50개.",
+    "run": "URL 분석",
+    "mediaType": "미디어 유형",
+    "charset": "선언된 문자 집합 또는 기본값",
+    "encoding": "데이터 인코딩",
+    "size": "데이터 바이트 수",
+    "parameters": "명시적 매개변수",
+    "none": "없음",
+    "unspecified": "지정되지 않음",
+    "base64": "Base64",
+    "percent": "퍼센트 인코딩 바이트",
+    "text": "UTF-8로 해석",
+    "hex": "16진수 바이트",
+    "base64Output": "데이터 Base64",
+    "report": "분석 보고서",
+    "downloadBytes": "원본 바이트 다운로드",
+    "binary": "이 바이트는 유효한 UTF-8이 아닙니다. 16진수/Base64 출력을 사용하거나 원본 바이트를 다운로드하세요.",
+    "empty": "분석할 Data URL을 입력하세요.",
+    "helpTitle": "지원 형식과 해석 방식",
+    "formatHelp": "data:[type/subtype][;name=value][;base64],payload를 지원합니다. Base64 표시는 마지막에 와야 합니다. 스킴, 유형, 매개변수 이름은 대소문자를 구분하지 않으며 중복 이름은 거부합니다. 유형을 생략하면 text/plain, 문자 집합을 따로 지정하지 않으면 US-ASCII가 기본값입니다. 매개변수 값은 퍼센트 디코딩 후 비어 있지 않은 출력 가능한 ASCII여야 하며 MIME 따옴표 문자열 문법은 해석하지 않습니다.",
+    "textHelp": "퍼센트 이스케이프는 정확한 바이트로 디코딩되며 +는 그대로 유지됩니다. Base64는 표준 알파벳, 필수 패딩, 0인 패딩 비트가 필요하며 퍼센트 이스케이프를 먼저 디코딩합니다. 빈 데이터도 유효합니다. 텍스트 보기는 charset 선언과 관계없이 항상 UTF-8로 해석하며 BOM을 유지합니다. 잘못된 UTF-8도 바이트로 내보낼 수 있습니다.",
+    "scopeHelp": "엄격한 RFC 2397 URL 하위 집합입니다. 공백, 비 ASCII 문자, 리터럴 #, RFC 2396 URL 문자 집합 밖의 문자는 %HH로 인코딩하세요. 원시 줄바꿈, 프래그먼트, 앞뒤 공백은 거부합니다. 내용은 텍스트로만 표시하며 HTML 렌더링, 이미지 로드, 스크립트 실행, URL 요청을 하지 않습니다. 다운로드는 바이트를 data-url-payload.bin으로 보존합니다. 미디어 유형이나 파일 안전성은 검증하지 않습니다.",
+    "errors": {
+      "required": "Data URL을 입력하세요.",
+      "limit": "제한: UTF-16 200000단위, 메타데이터 2048자, 매개변수 50개.",
+      "scheme": "URL은 data:로 시작해야 합니다.",
+      "comma": "메타데이터와 데이터를 구분하는 쉼표가 필요합니다.",
+      "characters": "URL 문자만 사용하고 공백, Unicode, # 등 지원하지 않는 문자는 퍼센트 인코딩하세요.",
+      "escape": "각 이스케이프는 % 뒤에 두 자리 16진수가 와야 합니다.",
+      "metadata": "type/subtype과 중복되지 않는 name=value 매개변수를 사용하세요. 값은 비어 있지 않은 출력 가능 ASCII여야 하며 ;base64는 마지막에 와야 합니다.",
+      "base64": "필수 패딩과 0인 패딩 비트를 포함한 정규 표준 Base64를 사용하세요."
+    }
+  }
+}

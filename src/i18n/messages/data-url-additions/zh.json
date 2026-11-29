@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "data-url-parser": {
+      "name": "Data URL 解析器",
+      "description": "在本地解析 Data URL，检查媒体类型、参数、Base64 或百分号编码、字节数，并下载原始载荷。",
+      "meta": {
+        "title": "Data URL 解析器",
+        "description": "在本地解析 Data URL，检查媒体类型、参数、Base64 或百分号编码、字节数，并下载原始载荷。",
+        "keywords": "Data URL解析,数据URI,RFC 2397,媒体类型,Base64,百分号编码,原始字节"
+      }
+    }
+  },
+  "dataUrl": {
+    "input": "Data URL",
+    "hint": "粘贴完整 URL，不要添加首尾空白。上限：200000 个 UTF-16 单元；元数据 2048 个字符、50 个参数。",
+    "run": "解析 URL",
+    "mediaType": "媒体类型",
+    "charset": "声明或默认字符集",
+    "encoding": "载荷编码",
+    "size": "载荷字节数",
+    "parameters": "显式参数",
+    "none": "无",
+    "unspecified": "未指定",
+    "base64": "Base64",
+    "percent": "百分号编码字节",
+    "text": "按 UTF-8 解读",
+    "hex": "十六进制字节",
+    "base64Output": "载荷 Base64",
+    "report": "解析报告",
+    "downloadBytes": "下载原始字节",
+    "binary": "这些字节不是有效的 UTF-8。请查看十六进制、Base64 或下载原始字节。",
+    "empty": "输入要解析的 Data URL。",
+    "helpTitle": "支持的格式与解读方式",
+    "formatHelp": "支持 data:[type/subtype][;name=value][;base64],payload。Base64 标记必须位于元数据末尾。协议名、媒体类型和参数名不区分大小写；拒绝重复参数名。省略媒体类型时默认为 text/plain，字符集默认为 US-ASCII，可由显式参数覆盖。参数值经百分号解码后须为非空的可打印 ASCII；不解释 MIME 引号字符串语法。",
+    "textHelp": "百分号转义解码为原始字节，+ 保持为 +。Base64 须使用标准字母表、必要填充和为零的填充位；其中的百分号转义会先解码。允许空载荷。文本视图始终按 UTF-8 解读字节，不受字符集声明影响，并保留 BOM。UTF-8 无效时仍可导出字节。",
+    "scopeHelp": "采用严格的 RFC 2397 URL 子集。空格、非 ASCII 字符、字面量 # 及 RFC 2396 URL 字符集以外的字符须编码为 %HH；拒绝原始换行、片段和首尾空白。内容仅作为文本展示，不渲染 HTML、不加载图片、不执行脚本、不请求 URL。原始字节下载为 data-url-payload.bin；本工具不验证媒体类型或文件安全性。",
+    "errors": {
+      "required": "请输入 Data URL。",
+      "limit": "上限：200000 个 UTF-16 输入单元、2048 个元数据字符及 50 个参数。",
+      "scheme": "URL 必须以 data: 开头。",
+      "comma": "Data URL 必须用逗号分隔元数据与载荷。",
+      "characters": "请仅使用 URL 字符；空格、Unicode、# 等字符须使用百分号编码。",
+      "escape": "百分号转义须为 % 后接两位十六进制数字。",
+      "metadata": "请使用 type/subtype 和不重名的 name=value 参数，值须为非空可打印 ASCII；;base64 必须在末尾。",
+      "base64": "请使用标准 Base64，包含必要填充，且填充位为零。"
+    }
+  }
+}

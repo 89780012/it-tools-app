@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "data-url-parser": {
+      "name": "Analizador de URL de datos",
+      "description": "Analiza URL de datos localmente: tipo de medio, parámetros, Base64 o codificación porcentual, bytes y descarga del contenido original.",
+      "meta": {
+        "title": "Analizador de URL de datos",
+        "description": "Analiza URL de datos localmente: tipo de medio, parámetros, Base64 o codificación porcentual, bytes y descarga del contenido original.",
+        "keywords": "analizador URL de datos,URI de datos,RFC 2397,tipo MIME,Base64,codificación porcentual,bytes"
+      }
+    }
+  },
+  "dataUrl": {
+    "input": "URL de datos",
+    "hint": "Pega una URL completa sin espacios alrededor. Máximo: 200000 unidades UTF-16; metadatos: 2048 caracteres y 50 parámetros.",
+    "run": "Analizar URL",
+    "mediaType": "Tipo de medio",
+    "charset": "Juego de caracteres declarado o predeterminado",
+    "encoding": "Codificación del contenido",
+    "size": "Bytes del contenido",
+    "parameters": "Parámetros explícitos",
+    "none": "Ninguno",
+    "unspecified": "Sin especificar",
+    "base64": "Base64",
+    "percent": "Bytes con codificación porcentual",
+    "text": "Interpretación UTF-8",
+    "hex": "Bytes hexadecimales",
+    "base64Output": "Contenido en Base64",
+    "report": "Informe del análisis",
+    "downloadBytes": "Descargar bytes originales",
+    "binary": "Estos bytes no son UTF-8 válido. Usa la salida hexadecimal/Base64 o descarga los bytes originales.",
+    "empty": "Introduce una URL de datos para analizarla.",
+    "helpTitle": "Formato admitido e interpretación",
+    "formatHelp": "Admite data:[type/subtype][;name=value][;base64],payload. El marcador Base64 debe ir al final. El esquema, el tipo y los nombres de parámetros no distinguen mayúsculas; se rechazan nombres duplicados. Sin tipo se usa text/plain y, salvo que se indique otro, US-ASCII. Los valores deben ser ASCII imprimible no vacío tras decodificar los porcentajes; no se interpreta la sintaxis MIME de cadenas entre comillas.",
+    "textHelp": "Los escapes porcentuales se convierten en bytes exactos; + sigue siendo +. Base64 exige el alfabeto estándar, el relleno necesario y bits de relleno a cero; primero se decodifican los escapes porcentuales. Se admite contenido vacío. La vista de texto siempre interpreta UTF-8, independientemente del charset declarado, y conserva el BOM. Un UTF-8 no válido permite exportar los bytes.",
+    "scopeHelp": "Perfil estricto de URL RFC 2397. Codifica como %HH los espacios, caracteres no ASCII, # literal y caracteres ajenos al conjunto URL de RFC 2396; se rechazan saltos de línea sin codificar, fragmentos y espacios alrededor. El contenido solo se muestra como texto: no se renderiza HTML, cargan imágenes, ejecutan scripts ni solicitan URL. La descarga conserva los bytes como data-url-payload.bin; no se comprueba el tipo de medio ni la seguridad del archivo.",
+    "errors": {
+      "required": "Introduce una URL de datos.",
+      "limit": "Límite: 200000 unidades UTF-16, 2048 caracteres de metadatos y 50 parámetros.",
+      "scheme": "La URL debe comenzar por data:.",
+      "comma": "Se necesita una coma entre los metadatos y el contenido.",
+      "characters": "Usa solo caracteres de URL; codifica con porcentajes espacios, Unicode, # y otros caracteres no admitidos.",
+      "escape": "Cada escape debe ser % seguido de dos dígitos hexadecimales.",
+      "metadata": "Usa type/subtype y parámetros name=value únicos con valores ASCII imprimibles no vacíos; ;base64 debe ir al final.",
+      "base64": "Usa Base64 estándar canónico con el relleno necesario y bits de relleno a cero."
+    }
+  }
+}

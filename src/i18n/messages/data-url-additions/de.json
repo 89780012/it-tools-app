@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "data-url-parser": {
+      "name": "Data-URL-Analyse",
+      "description": "Data-URLs lokal prüfen: Medientyp, Parameter, Base64- oder Prozentkodierung, Byteanzahl und unveränderte Nutzdaten herunterladen.",
+      "meta": {
+        "title": "Data-URL-Analyse",
+        "description": "Data-URLs lokal prüfen: Medientyp, Parameter, Base64- oder Prozentkodierung, Byteanzahl und unveränderte Nutzdaten herunterladen.",
+        "keywords": "Data-URL analysieren,Data-URI,RFC 2397,Medientyp,Base64,Prozentkodierung,Nutzdaten"
+      }
+    }
+  },
+  "dataUrl": {
+    "input": "Data-URL",
+    "hint": "Eine vollständige URL ohne umgebende Leerzeichen einfügen. Maximal 200000 UTF-16-Einheiten; Metadaten: 2048 Zeichen und 50 Parameter.",
+    "run": "URL analysieren",
+    "mediaType": "Medientyp",
+    "charset": "Angegebener oder voreingestellter Zeichensatz",
+    "encoding": "Nutzdatenkodierung",
+    "size": "Nutzdaten in Bytes",
+    "parameters": "Explizite Parameter",
+    "none": "Keine",
+    "unspecified": "Nicht angegeben",
+    "base64": "Base64",
+    "percent": "Prozentkodierte Bytes",
+    "text": "UTF-8-Interpretation",
+    "hex": "Hexadezimale Bytes",
+    "base64Output": "Nutzdaten als Base64",
+    "report": "Analysebericht",
+    "downloadBytes": "Originalbytes herunterladen",
+    "binary": "Diese Bytes sind kein gültiges UTF-8. Hex-/Base64-Ausgabe oder Download der Originalbytes verwenden.",
+    "empty": "Eine Data-URL zur Analyse eingeben.",
+    "helpTitle": "Unterstütztes Format und Interpretation",
+    "formatHelp": "Akzeptiert data:[type/subtype][;name=value][;base64],payload. Der Base64-Marker muss am Ende stehen. Schema, Medientyp und Parameternamen ignorieren Groß-/Kleinschreibung; doppelte Namen werden abgelehnt. Ohne Medientyp gelten text/plain und, sofern nicht überschrieben, US-ASCII. Parameterwerte müssen nach Prozentdekodierung nichtleeres druckbares ASCII sein; MIME-Zeichenfolgen in Anführungszeichen werden nicht interpretiert.",
+    "textHelp": "Prozentsequenzen ergeben exakte Bytes; + bleibt +. Base64 erfordert das Standardalphabet, notwendiges Padding und Nullbits im Padding; Prozentsequenzen werden zuerst dekodiert. Leere Nutzdaten sind gültig. Die Textansicht interpretiert unabhängig vom angegebenen Zeichensatz immer UTF-8 und erhält eine BOM. Ungültiges UTF-8 verhindert keine Byteexporte.",
+    "scopeHelp": "Striktes RFC-2397-URL-Profil. Leerzeichen, Nicht-ASCII-Zeichen, ein wörtliches # und Zeichen außerhalb des RFC-2396-URL-Zeichensatzes als %HH kodieren. Unkodierte Zeilenumbrüche, Fragmente und umgebende Leerzeichen werden abgelehnt. Inhalte erscheinen nur als Text; HTML, Bilder und Skripte werden nicht ausgeführt oder geladen, URLs nicht abgerufen. Downloads erhalten die Bytes als data-url-payload.bin; Medientyp und Dateisicherheit werden nicht geprüft.",
+    "errors": {
+      "required": "Eine Data-URL eingeben.",
+      "limit": "Grenzen: 200000 UTF-16-Einheiten, 2048 Metadatenzeichen und 50 Parameter.",
+      "scheme": "Die URL muss mit data: beginnen.",
+      "comma": "Metadaten und Nutzdaten müssen durch ein Komma getrennt sein.",
+      "characters": "Nur URL-Zeichen verwenden; Leerzeichen, Unicode, # und andere unzulässige Zeichen prozentkodieren.",
+      "escape": "Jede Prozentsequenz muss aus % und zwei Hexadezimalziffern bestehen.",
+      "metadata": "type/subtype und eindeutige name=value-Parameter mit nichtleeren druckbaren ASCII-Werten verwenden; ;base64 muss zuletzt stehen.",
+      "base64": "Kanonisches Standard-Base64 mit notwendigem Padding und Nullbits verwenden."
+    }
+  }
+}

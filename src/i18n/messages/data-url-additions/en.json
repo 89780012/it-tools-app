@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "data-url-parser": {
+      "name": "Data URL Inspector",
+      "description": "Inspect Data URLs locally: media type, parameters, Base64 or percent decoding, byte counts and exact payload downloads.",
+      "meta": {
+        "title": "Data URL Inspector",
+        "description": "Inspect Data URLs locally: media type, parameters, Base64 or percent decoding, byte counts and exact payload downloads.",
+        "keywords": "Data URL inspector, data URI parser, RFC 2397, MIME type, Base64, percent encoding, payload bytes"
+      }
+    }
+  },
+  "dataUrl": {
+    "input": "Data URL",
+    "hint": "Paste one complete URL without surrounding whitespace. Maximum: 200000 UTF-16 units; metadata: 2048 characters and 50 parameters.",
+    "run": "Inspect URL",
+    "mediaType": "Media type",
+    "charset": "Declared or default charset",
+    "encoding": "Payload encoding",
+    "size": "Payload bytes",
+    "parameters": "Explicit parameters",
+    "none": "None",
+    "unspecified": "Not specified",
+    "base64": "Base64",
+    "percent": "Percent-encoded bytes",
+    "text": "UTF-8 interpretation",
+    "hex": "Hexadecimal bytes",
+    "base64Output": "Payload Base64",
+    "report": "Inspection report",
+    "downloadBytes": "Download original bytes",
+    "binary": "These bytes are not valid UTF-8. Use the hex/Base64 output or download the original bytes.",
+    "empty": "Enter a Data URL to inspect.",
+    "helpTitle": "Supported format and interpretation",
+    "formatHelp": "Accepts data:[type/subtype][;name=value][;base64],payload. The Base64 marker must be last. Scheme, media type and parameter names are case-insensitive; duplicate parameter names are rejected. Omitted media type defaults to text/plain and, unless overridden, US-ASCII. Parameter values are nonempty printable ASCII after percent decoding; MIME quoted-string syntax is not interpreted.",
+    "textHelp": "Percent escapes decode exact bytes; + remains +. Base64 must use the standard alphabet, required padding and zero pad bits; percent escapes in Base64 are decoded first. Empty payloads are valid. The text view always interprets bytes as UTF-8, independently of the charset declaration, and preserves a BOM. Invalid UTF-8 still allows byte exports.",
+    "scopeHelp": "This is a strict RFC 2397 URL profile. Encode spaces, non-ASCII characters, literal # and other characters outside the RFC 2396 URL character set as %HH; raw line breaks, fragments and surrounding whitespace are rejected. Content is displayed as text only, without rendering HTML, loading images, executing scripts or fetching URLs. Downloads preserve bytes as data-url-payload.bin; the tool does not verify the media type or file safety.",
+    "errors": {
+      "required": "Enter a Data URL.",
+      "limit": "Limit: 200000 UTF-16 input units, 2048 metadata characters and 50 parameters.",
+      "scheme": "The URL must begin with data:.",
+      "comma": "A Data URL needs a comma separating metadata and payload.",
+      "characters": "Use URL characters only; percent-encode spaces, Unicode, # and other unsupported characters.",
+      "escape": "Every percent escape must be % followed by two hexadecimal digits.",
+      "metadata": "Use type/subtype and unique name=value parameters with nonempty printable ASCII values; ;base64 must be last.",
+      "base64": "Use canonical standard Base64 with required padding and zero pad bits."
+    }
+  }
+}
