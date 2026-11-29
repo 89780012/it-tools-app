@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "basic-auth-converter": {
+      "name": "Codificatore e decodificatore HTTP Basic Auth",
+      "description": "Crea intestazioni HTTP Basic Authorization o decodifica credenziali UTF-8 localmente. Copia o scarica l’intestazione e un rapporto leggibile.",
+      "meta": {
+        "title": "Codificatore e decodificatore HTTP Basic Auth",
+        "description": "Crea intestazioni HTTP Basic Authorization o decodifica credenziali UTF-8 localmente. Copia o scarica l’intestazione e un rapporto leggibile.",
+        "keywords": "autenticazione HTTP Basic, intestazione Authorization, credenziali, UTF-8, Base64, codifica, decodifica"
+      }
+    }
+  },
+  "basicAuth": {
+    "mode": "Operazione",
+    "encode": "Codifica credenziali",
+    "decode": "Decodifica intestazione",
+    "username": "Nome utente",
+    "password": "Password",
+    "header": "Intestazione o valore Authorization",
+    "outputHeader": "Intestazione di richiesta Authorization",
+    "report": "Rapporto credenziali",
+    "empty": "Inserisci credenziali o un’intestazione Basic, oppure carica l’esempio.",
+    "complete": "Conversione completata.",
+    "privacy": "L’autenticazione Basic usa Base64 reversibile, senza cifratura. Input e risultati mostrano la password; i file copiati o scaricati contengono credenziali. L’elaborazione avviene nel browser senza inviare richieste. Usa HTTPS per inviare credenziali reali.",
+    "credentialsHint": "Fino a 4096 unità UTF-16 per campo. Valori vuoti e spazi vengono mantenuti. La password è visibile.",
+    "headerHint": "Un valore Basic, con prefisso Authorization: facoltativo. Fino a 40000 caratteri, senza interruzioni di riga.",
+    "helpTitle": "Codifica, sintassi e limiti",
+    "encodingHelp": "Solo UTF-8. Maiuscole, spazi e forma di normalizzazione Unicode sono mantenuti; non viene applicata NFC. Le credenziali non ASCII richiedono il supporto UTF-8 del server. I byte Latin-1 legacy non vengono decodificati come UTF-8.",
+    "formatHelp": "Il nome utente non può contenere due punti; la password sì. La decodifica separa al primo due punti. Controlli C0 e DEL sono rifiutati in entrambi i campi. Nome utente e password vuoti sono validi. Ogni campo è limitato a 4096 unità UTF-16.",
+    "scopeHelp": "Accetta un solo schema Basic senza distinzione tra maiuscole e minuscole, con Base64 standard canonico e padding necessario. Spazi e tabulazioni sono ammessi attorno al valore e tra schema e token. Rifiuta Base64 per URL, intestazioni ripiegate, altri schemi e intestazioni multiple. Non verifica credenziali, non si connette a server e non genera richieste di autenticazione.",
+    "errors": {
+      "limit": "Usa al massimo 4096 unità UTF-16 per campo delle credenziali e 40000 caratteri per l’intestazione.",
+      "colon": "Il nome utente non può contenere due punti (:). La password può contenerli.",
+      "control": "Le credenziali non possono contenere controlli C0 (incluse tabulazioni e nuove righe) o DEL.",
+      "unicode": "Sostituisci i surrogati UTF-16 isolati con caratteri Unicode validi.",
+      "syntax": "Inserisci un solo valore Basic, con Authorization: facoltativo. Nessuna nuova riga o altro schema.",
+      "base64": "Usa Base64 standard canonico con padding corretto e bit inutilizzati a zero.",
+      "utf8": "I byte decodificati non sono UTF-8 valido. Le codifiche legacy non sono supportate.",
+      "separator": "Le credenziali decodificate devono contenere due punti tra nome utente e password."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "basic-auth-converter": {
+      "name": "Codificador e descodificador de autenticação HTTP Basic",
+      "description": "Crie cabeçalhos HTTP Basic Authorization ou descodifique credenciais UTF-8 localmente. Copie ou descarregue o cabeçalho e um relatório legível.",
+      "meta": {
+        "title": "Codificador e descodificador de autenticação HTTP Basic",
+        "description": "Crie cabeçalhos HTTP Basic Authorization ou descodifique credenciais UTF-8 localmente. Copie ou descarregue o cabeçalho e um relatório legível.",
+        "keywords": "autenticação HTTP Basic, cabeçalho Authorization, credenciais, UTF-8, Base64, codificar, descodificar"
+      }
+    }
+  },
+  "basicAuth": {
+    "mode": "Operação",
+    "encode": "Codificar credenciais",
+    "decode": "Descodificar cabeçalho",
+    "username": "Nome de utilizador",
+    "password": "Palavra-passe",
+    "header": "Cabeçalho ou valor Authorization",
+    "outputHeader": "Cabeçalho de pedido Authorization",
+    "report": "Relatório de credenciais",
+    "empty": "Introduza credenciais ou um cabeçalho Basic, ou carregue o exemplo.",
+    "complete": "Conversão concluída.",
+    "privacy": "A autenticação Basic usa Base64 reversível, sem encriptação. As entradas e os resultados mostram a palavra-passe; os ficheiros copiados ou descarregados contêm credenciais. O processamento ocorre neste navegador sem enviar pedidos. Use HTTPS ao enviar credenciais reais.",
+    "credentialsHint": "Até 4096 unidades UTF-16 por campo. Valores vazios e espaços são preservados. A palavra-passe fica visível.",
+    "headerHint": "Um valor Basic, com prefixo Authorization: opcional. Até 40000 caracteres, sem quebras de linha.",
+    "helpTitle": "Codificação, sintaxe e limites",
+    "encodingHelp": "Apenas UTF-8. Preserva maiúsculas, espaços e a forma de normalização Unicode; não aplica NFC. Credenciais não ASCII exigem suporte a UTF-8 no servidor. Bytes Latin-1 antigos não são descodificados como UTF-8.",
+    "formatHelp": "O nome de utilizador não pode conter dois pontos; a palavra-passe pode. A descodificação separa nos primeiros dois pontos. Controlos C0 e DEL são rejeitados nos dois campos. Valores vazios são válidos. Cada campo aceita até 4096 unidades UTF-16.",
+    "scopeHelp": "Aceita um único esquema Basic sem distinguir maiúsculas, com Base64 padrão canónico e preenchimento necessário. Espaços e tabulações são permitidos à volta do valor e entre esquema e token. Rejeita Base64 para URL, cabeçalhos dobrados, outros esquemas e múltiplos cabeçalhos. Não verifica credenciais, não liga a servidores nem gera desafios de autenticação.",
+    "errors": {
+      "limit": "Use no máximo 4096 unidades UTF-16 por campo de credenciais e 40000 caracteres no cabeçalho.",
+      "colon": "O nome de utilizador não pode conter dois pontos (:). A palavra-passe pode contê-los.",
+      "control": "As credenciais não podem conter controlos C0 (incluindo tabulações e quebras de linha) nem DEL.",
+      "unicode": "Substitua substitutos UTF-16 isolados por caracteres Unicode válidos.",
+      "syntax": "Introduza um único valor Basic, com Authorization: opcional. Sem quebras de linha ou outros esquemas.",
+      "base64": "Use Base64 padrão canónico com preenchimento correto e bits não utilizados a zero.",
+      "utf8": "Os bytes descodificados não são UTF-8 válido. Codificações antigas não são suportadas.",
+      "separator": "As credenciais descodificadas devem conter dois pontos entre utilizador e palavra-passe."
+    }
+  }
+}

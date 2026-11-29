@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "basic-auth-converter": {
+      "name": "Encodeur et décodeur d’authentification HTTP Basic",
+      "description": "Créez des en-têtes HTTP Basic Authorization ou décodez des identifiants UTF-8 localement. Copiez ou téléchargez l’en-tête et un rapport lisible.",
+      "meta": {
+        "title": "Encodeur et décodeur d’authentification HTTP Basic",
+        "description": "Créez des en-têtes HTTP Basic Authorization ou décodez des identifiants UTF-8 localement. Copiez ou téléchargez l’en-tête et un rapport lisible.",
+        "keywords": "authentification HTTP Basic, en-tête Authorization, identifiants, UTF-8, Base64, encodage, décodage"
+      }
+    }
+  },
+  "basicAuth": {
+    "mode": "Opération",
+    "encode": "Encoder les identifiants",
+    "decode": "Décoder l’en-tête",
+    "username": "Nom d’utilisateur",
+    "password": "Mot de passe",
+    "header": "En-tête ou valeur Authorization",
+    "outputHeader": "En-tête de requête Authorization",
+    "report": "Rapport des identifiants",
+    "empty": "Saisissez des identifiants ou un en-tête Basic, ou chargez l’exemple.",
+    "complete": "Conversion terminée.",
+    "privacy": "L’authentification Basic utilise un Base64 réversible, sans chiffrement. Les saisies et résultats révèlent le mot de passe ; les fichiers copiés ou téléchargés contiennent les identifiants. Le traitement reste dans ce navigateur et n’envoie aucune requête. Utilisez HTTPS pour transmettre de vrais identifiants.",
+    "credentialsHint": "4096 unités UTF-16 par champ au maximum. Les valeurs vides et espaces sont conservés. Le mot de passe est visible.",
+    "headerHint": "Une valeur Basic, précédée éventuellement de Authorization:. 40000 caractères au maximum, sans saut de ligne.",
+    "helpTitle": "Encodage, syntaxe et limites",
+    "encodingHelp": "UTF-8 uniquement. La casse, les espaces et la forme de normalisation Unicode sont conservés ; aucune normalisation NFC n’est appliquée. Les identifiants non ASCII nécessitent la prise en charge d’UTF-8 par le serveur. Les anciens octets Latin-1 ne sont pas décodés comme UTF-8.",
+    "formatHelp": "Le nom d’utilisateur ne peut pas contenir de deux-points, contrairement au mot de passe. Le décodage sépare au premier deux-points. Les contrôles C0 et DEL sont refusés dans les deux champs. Les valeurs vides sont valides. Chaque champ est limité à 4096 unités UTF-16.",
+    "scopeHelp": "Accepte un schéma Basic sans distinction de casse avec Base64 standard canonique et remplissage requis. Espaces et tabulations sont autorisés autour de la valeur et entre schéma et jeton. Base64 pour URL, en-têtes repliés, autres schémas et en-têtes multiples sont refusés. Ne vérifie pas les identifiants, ne contacte aucun serveur et ne génère pas de défi d’authentification.",
+    "errors": {
+      "limit": "Utilisez au plus 4096 unités UTF-16 par champ d’identifiants et 40000 caractères pour l’en-tête.",
+      "colon": "Le nom d’utilisateur ne peut pas contenir de deux-points (:). Le mot de passe peut en contenir.",
+      "control": "Les identifiants ne peuvent pas contenir de contrôles C0 (tabulations et sauts de ligne inclus) ni DEL.",
+      "unicode": "Remplacez les substituts UTF-16 isolés par des caractères Unicode valides.",
+      "syntax": "Saisissez une seule valeur Basic, avec Authorization: facultatif. Aucun saut de ligne ni autre schéma.",
+      "base64": "Utilisez du Base64 standard canonique avec remplissage correct et bits inutilisés à zéro.",
+      "utf8": "Les octets décodés ne sont pas du UTF-8 valide. Les anciens encodages ne sont pas pris en charge.",
+      "separator": "Les identifiants décodés doivent contenir un deux-points entre utilisateur et mot de passe."
+    }
+  }
+}

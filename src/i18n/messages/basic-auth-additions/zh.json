@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "basic-auth-converter": {
+      "name": "HTTP Basic 认证编码/解码器",
+      "description": "在本地生成 HTTP Basic Authorization 请求头或解码 UTF-8 凭据，支持复制、下载请求头及易读的凭据报告。",
+      "meta": {
+        "title": "HTTP Basic 认证编码/解码器",
+        "description": "在本地生成 HTTP Basic Authorization 请求头或解码 UTF-8 凭据，支持复制、下载请求头及易读的凭据报告。",
+        "keywords": "HTTP Basic认证,基本认证,Authorization请求头,凭据,UTF-8,Base64,编码,解码"
+      }
+    }
+  },
+  "basicAuth": {
+    "mode": "操作",
+    "encode": "编码凭据",
+    "decode": "解码请求头",
+    "username": "用户名",
+    "password": "密码",
+    "header": "Authorization 请求头或值",
+    "outputHeader": "Authorization 请求头",
+    "report": "凭据报告",
+    "empty": "输入凭据或 Basic 请求头，也可以载入示例。",
+    "complete": "转换完成。",
+    "privacy": "Basic 认证使用可逆的 Base64，并非加密。输入和结果会显示密码，复制或下载的文件含凭据。处理仅在当前浏览器进行，不发送请求。发送真实凭据时请使用 HTTPS。",
+    "credentialsHint": "每项最多 4096 个 UTF-16 单元，保留空值和空格。密码以明文显示。",
+    "headerHint": "输入一项 Basic 值，可带 Authorization: 前缀。最多 40000 个字符，不可换行。",
+    "helpTitle": "编码、语法和限制",
+    "encodingHelp": "仅使用 UTF-8，保留大小写、空格和 Unicode 规范化形式，不执行 NFC 规范化。非 ASCII 凭据需要服务器支持 UTF-8。不会将旧式 Latin-1 字节按 UTF-8 解码。",
+    "formatHelp": "用户名不可包含冒号，密码可以包含冒号；解码以第一个冒号为分隔符。两项均拒绝 C0 控制字符和 DEL。允许空用户名和空密码，每项限 4096 个 UTF-16 单元。",
+    "scopeHelp": "接受单个 Basic 认证值，认证方案不区分大小写。Base64 必须使用标准字母表、规范编码和必要填充。值前后及方案与令牌之间可用空格或制表符。不支持 URL 安全 Base64、折行、其他认证方案或多个请求头。不验证凭据、不连接服务器，也不生成认证质询。",
+    "errors": {
+      "limit": "凭据每项最多 4096 个 UTF-16 单元，请求头最多 40000 个字符。",
+      "colon": "用户名不可包含冒号（:），密码可以包含冒号。",
+      "control": "凭据不可包含 C0 控制字符（包括制表符、换行）或 DEL。",
+      "unicode": "请将未配对的 UTF-16 代理项替换为有效的 Unicode 字符。",
+      "syntax": "请输入一个 Basic 值，可带 Authorization: 前缀。不可换行或使用其他认证方案。",
+      "base64": "请使用规范的标准 Base64，确保填充正确，未使用的位为零。",
+      "utf8": "解码字节不是有效的 UTF-8，不支持旧式字符编码。",
+      "separator": "解码凭据必须包含用于分隔用户名和密码的冒号。"
+    }
+  }
+}

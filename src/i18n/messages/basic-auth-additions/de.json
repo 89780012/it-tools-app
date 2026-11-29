@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "basic-auth-converter": {
+      "name": "HTTP-Basic-Auth-Kodierer und -Dekodierer",
+      "description": "HTTP-Basic-Authorization-Header lokal erstellen oder UTF-8-Zugangsdaten dekodieren. Header und lesbaren Bericht kopieren oder herunterladen.",
+      "meta": {
+        "title": "HTTP-Basic-Auth-Kodierer und -Dekodierer",
+        "description": "HTTP-Basic-Authorization-Header lokal erstellen oder UTF-8-Zugangsdaten dekodieren. Header und lesbaren Bericht kopieren oder herunterladen.",
+        "keywords": "HTTP Basic Auth, Authorization-Header, Zugangsdaten, UTF-8, Base64, kodieren, dekodieren"
+      }
+    }
+  },
+  "basicAuth": {
+    "mode": "Vorgang",
+    "encode": "Zugangsdaten kodieren",
+    "decode": "Header dekodieren",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "header": "Authorization-Header oder Wert",
+    "outputHeader": "Authorization-Anfrageheader",
+    "report": "Bericht zu Zugangsdaten",
+    "empty": "Zugangsdaten oder einen Basic-Header eingeben oder das Beispiel laden.",
+    "complete": "Umwandlung abgeschlossen.",
+    "privacy": "Basic-Authentifizierung verwendet umkehrbares Base64, keine Verschlüsselung. Eingaben und Ergebnisse zeigen das Passwort; kopierte oder heruntergeladene Dateien enthalten Zugangsdaten. Die Verarbeitung erfolgt im Browser ohne Anfragen. Echte Zugangsdaten nur über HTTPS senden.",
+    "credentialsHint": "Bis zu 4096 UTF-16-Einheiten pro Feld. Leere Werte und Leerzeichen bleiben erhalten. Das Passwort ist sichtbar.",
+    "headerHint": "Ein Basic-Wert, optional mit Authorization: davor. Bis zu 40000 Zeichen, ohne Zeilenumbrüche.",
+    "helpTitle": "Kodierung, Syntax und Grenzen",
+    "encodingHelp": "Nur UTF-8. Großschreibung, Leerzeichen und Unicode-Normalisierungsform bleiben erhalten; keine NFC-Normalisierung. Nicht-ASCII-Zugangsdaten erfordern UTF-8-Unterstützung des Servers. Ältere Latin-1-Bytes werden nicht als UTF-8 dekodiert.",
+    "formatHelp": "Der Benutzername darf keinen Doppelpunkt enthalten, das Passwort schon. Dekodiert wird am ersten Doppelpunkt getrennt. C0-Steuerzeichen und DEL sind in beiden Feldern unzulässig. Leere Benutzernamen und Passwörter sind gültig. Pro Feld höchstens 4096 UTF-16-Einheiten.",
+    "scopeHelp": "Akzeptiert ein Basic-Schema ohne Beachtung der Großschreibung mit kanonischem Standard-Base64 und nötiger Auffüllung. Leerzeichen und Tabs sind außen und zwischen Schema und Token erlaubt. URL-sicheres Base64, gefaltete Header, andere Schemata und mehrere Header werden abgelehnt. Keine Prüfung der Zugangsdaten, Serververbindung oder Erzeugung einer Authentifizierungsaufforderung.",
+    "errors": {
+      "limit": "Höchstens 4096 UTF-16-Einheiten je Zugangsdatenfeld und 40000 Zeichen im Header verwenden.",
+      "colon": "Der Benutzername darf keinen Doppelpunkt (:) enthalten. Im Passwort sind Doppelpunkte erlaubt.",
+      "control": "Zugangsdaten dürfen keine C0-Steuerzeichen (auch Tabs oder Zeilenumbrüche) oder DEL enthalten.",
+      "unicode": "Ungepaarte UTF-16-Surrogate durch gültige Unicode-Zeichen ersetzen.",
+      "syntax": "Einen Basic-Wert eingeben, optional mit Authorization: davor. Keine Zeilenumbrüche oder anderen Schemata.",
+      "base64": "Kanonisches Standard-Base64 mit korrekter Auffüllung und ungenutzten Nullbits verwenden.",
+      "utf8": "Die dekodierten Bytes sind kein gültiges UTF-8. Ältere Kodierungen werden nicht unterstützt.",
+      "separator": "Die dekodierten Zugangsdaten müssen einen Doppelpunkt zwischen Benutzername und Passwort enthalten."
+    }
+  }
+}

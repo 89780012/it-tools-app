@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "basic-auth-converter": {
+      "name": "HTTP Basic Auth Encoder/Decoder",
+      "description": "Build HTTP Basic Authorization headers or decode UTF-8 credentials locally. Copy or download the header and a readable credential report.",
+      "meta": {
+        "title": "HTTP Basic Auth Encoder/Decoder",
+        "description": "Build HTTP Basic Authorization headers or decode UTF-8 credentials locally. Copy or download the header and a readable credential report.",
+        "keywords": "HTTP Basic auth, Authorization header, credentials, UTF-8, Base64, authentication encoder, decoder"
+      }
+    }
+  },
+  "basicAuth": {
+    "mode": "Operation",
+    "encode": "Encode credentials",
+    "decode": "Decode header",
+    "username": "Username",
+    "password": "Password",
+    "header": "Authorization header or value",
+    "outputHeader": "Authorization request header",
+    "report": "Credential report",
+    "empty": "Enter credentials or a Basic header, or load the example.",
+    "complete": "Conversion complete.",
+    "privacy": "Basic authentication is reversible Base64, not encryption. Inputs and results expose the password; copied or downloaded files contain credentials. Processing stays in this browser and sends no requests. Use HTTPS when sending real credentials.",
+    "credentialsHint": "Up to 4096 UTF-16 units per field. Empty values and spaces are preserved. Password text is visible.",
+    "headerHint": "One Basic value, optionally prefixed with Authorization:. Up to 40000 characters; no line breaks.",
+    "helpTitle": "Encoding, syntax and limits",
+    "encodingHelp": "Uses UTF-8 only. Case, spaces and Unicode normalization are preserved; no NFC normalization is applied. Non-ASCII credentials require server support for UTF-8. Legacy Latin-1 bytes are not decoded as UTF-8.",
+    "formatHelp": "Username cannot contain a colon. Password may contain colons; decoding splits at the first colon. C0 controls and DEL are rejected in both fields. Empty username and password are valid. Each field is limited to 4096 UTF-16 units.",
+    "scopeHelp": "Accepts one Basic scheme (case-insensitive) with standard canonical Base64, including required padding. Spaces/tabs may surround the value and separate the scheme from the token. URL-safe Base64, folded headers, other schemes and multiple headers are rejected. Does not verify credentials, connect to a server or generate a challenge.",
+    "errors": {
+      "limit": "Use at most 4096 UTF-16 units per credential field and 40000 characters for the header.",
+      "colon": "Username cannot contain a colon (:). Colons are allowed in the password.",
+      "control": "Credentials cannot contain C0 control characters (including tabs or newlines) or DEL.",
+      "unicode": "Replace unpaired UTF-16 surrogates with valid Unicode characters.",
+      "syntax": "Enter one Basic header value, optionally starting with Authorization:. No line breaks or other schemes.",
+      "base64": "Use canonical standard Base64 with correct padding and zero unused bits.",
+      "utf8": "The decoded bytes are not valid UTF-8. Legacy encodings are not supported.",
+      "separator": "The decoded credentials must contain a colon separating username and password."
+    }
+  }
+}
