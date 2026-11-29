@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "srt-time-shifter": {
+      "name": "Ajustador de tiempos de subtítulos SRT",
+      "description": "Adelanta o retrasa los tiempos de subtítulos SRT localmente. Conserva el texto y la numeración, revisa el nuevo intervalo y copia o descarga el archivo SRT.",
+      "meta": {
+        "description": "Adelanta o retrasa los tiempos de subtítulos SRT localmente. Conserva el texto y la numeración, revisa el nuevo intervalo y copia o descarga el archivo SRT.",
+        "keywords": "ajustar tiempos SRT, sincronizar subtítulos, retraso de subtítulos, editor SubRip, desplazar subtítulos",
+        "title": "Ajustador de tiempos de subtítulos SRT"
+      }
+    }
+  },
+  "srtTimeShifter": {
+    "source": "Subtítulos SRT",
+    "offset": "Desplazamiento (milisegundos)",
+    "run": "Ajustar tiempos",
+    "sourceHint": "Pega texto SRT: hasta 200.000 unidades UTF-16 y 1.000 bloques. Los tiempos deben usar HH:MM:SS,mmm.",
+    "offsetHint": "Los valores positivos retrasan los subtítulos; los negativos los adelantan. Usa milisegundos enteros entre −86.400.000 y +86.400.000 (24 horas).",
+    "applied": "Desplazamiento aplicado (ms)",
+    "earliest": "Inicio más temprano tras el ajuste",
+    "latest": "Final más tardío tras el ajuste",
+    "output": "Subtítulos SRT ajustados",
+    "empty": "Pega subtítulos o carga el ejemplo.",
+    "helpTitle": "Reglas de formato y ajuste",
+    "syntaxHelp": "Cada bloque necesita un identificador positivo de 1 a 9 dígitos ASCII, una línea de tiempos y texto no vacío. Las horas tienen dos dígitos; minutos y segundos van de 00 a 59. Separa bloques con líneas vacías. CRLF se convierte en LF y se elimina el BOM inicial. Se conservan identificadores, orden, solapamientos, espacios del texto y etiquetas; las etiquetas no se renderizan. No se admiten WebVTT ni extensiones de posición.",
+    "shiftHelp": "El mismo desplazamiento entero se suma a cada inicio y final. Se permite duración cero, pero el final no puede preceder al inicio. Todos los tiempos ajustados deben quedar entre 00:00:00,000 y 99:59:59,999. Un bloque inválido cancela toda la operación; no se recortan tiempos ni se descartan bloques. La salida usa LF y un salto de línea final.",
+    "privacyHelp": "El procesamiento se realiza en el navegador. No se abre ningún vídeo ni se suben o guardan subtítulos; la sincronización no se detecta automáticamente. La copia y la descarga incluyen todo el texto.",
+    "success": "Bloques procesados: {count}.",
+    "errors": {
+      "empty": "Pega subtítulos SRT.",
+      "length": "Usa como máximo 200.000 unidades UTF-16 de texto.",
+      "characters": "Elimina los controles no admitidos o los sustitutos Unicode sin pareja. Usa saltos de línea LF o CRLF.",
+      "count": "Usa como máximo 1.000 bloques de subtítulos.",
+      "format": "Bloque {cue}: se requiere un identificador positivo de 1 a 9 dígitos, una línea HH:MM:SS,mmm --> HH:MM:SS,mmm y texto no vacío.",
+      "order": "Bloque {cue}: el final no puede preceder al inicio.",
+      "bounds": "Bloque {cue}: el ajuste saldría del intervalo 00:00:00,000–99:59:59,999. Cambia el desplazamiento.",
+      "offset": "Introduce milisegundos enteros ASCII entre −86.400.000 y +86.400.000, con signo opcional. Máximo 200 caracteres; se permiten espacios ASCII en los extremos."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "srt-time-shifter": {
+      "name": "Décalage temporel des sous-titres SRT",
+      "description": "Avancez ou retardez les sous-titres SRT localement. Conservez le texte et la numérotation, vérifiez la nouvelle plage horaire, puis copiez ou téléchargez le fichier SRT.",
+      "meta": {
+        "description": "Avancez ou retardez les sous-titres SRT localement. Conservez le texte et la numérotation, vérifiez la nouvelle plage horaire, puis copiez ou téléchargez le fichier SRT.",
+        "keywords": "décalage SRT, synchroniser sous-titres, retard sous-titres, éditeur temporel SubRip, avancer sous-titres",
+        "title": "Décalage temporel des sous-titres SRT"
+      }
+    }
+  },
+  "srtTimeShifter": {
+    "source": "Sous-titres SRT",
+    "offset": "Décalage (millisecondes)",
+    "run": "Décaler les temps",
+    "sourceHint": "Collez du texte SRT : au maximum 200 000 unités UTF-16 et 1 000 blocs. Les temps doivent suivre HH:MM:SS,mmm.",
+    "offsetHint": "Un nombre positif retarde les sous-titres ; un nombre négatif les avance. Millisecondes entières de −86 400 000 à +86 400 000 (24 heures).",
+    "applied": "Décalage appliqué (ms)",
+    "earliest": "Début décalé le plus précoce",
+    "latest": "Fin décalée la plus tardive",
+    "output": "Sous-titres SRT décalés",
+    "empty": "Collez des sous-titres ou chargez l’exemple.",
+    "helpTitle": "Format et règles de décalage",
+    "syntaxHelp": "Chaque bloc nécessite un identifiant positif de 1 à 9 chiffres ASCII, une ligne de temps et du texte non vide. Les heures ont deux chiffres ; minutes et secondes vont de 00 à 59. Des lignes vides séparent les blocs. CRLF devient LF et le BOM initial est retiré. Identifiants, ordre, chevauchements, espaces du texte et balises sont conservés ; les balises ne sont pas rendues. WebVTT et les extensions de position ne sont pas pris en charge.",
+    "shiftHelp": "Le même décalage entier est ajouté à chaque début et fin. Une durée nulle est admise, mais la fin ne peut précéder le début. Tous les temps décalés doivent rester entre 00:00:00,000 et 99:59:59,999. Un bloc invalide annule toute l’opération ; aucun temps n’est tronqué ni aucun bloc supprimé. La sortie utilise LF et un saut de ligne final.",
+    "privacyHelp": "Le traitement reste dans le navigateur. Aucune vidéo n’est ouverte et les sous-titres ne sont ni envoyés ni enregistrés. La synchronisation n’est pas détectée automatiquement. La copie et le téléchargement contiennent tout le texte.",
+    "success": "Blocs traités : {count}.",
+    "errors": {
+      "empty": "Collez des sous-titres SRT.",
+      "length": "Limitez le texte à 200 000 unités UTF-16.",
+      "characters": "Supprimez les caractères de contrôle non pris en charge ou les substituts Unicode isolés. Utilisez des fins de ligne LF ou CRLF.",
+      "count": "Limitez le fichier à 1 000 blocs de sous-titres.",
+      "format": "Bloc {cue} : un identifiant positif de 1 à 9 chiffres, une ligne HH:MM:SS,mmm --> HH:MM:SS,mmm et du texte non vide sont requis.",
+      "order": "Bloc {cue} : la fin ne doit pas précéder le début.",
+      "bounds": "Bloc {cue} : le décalage sortirait de 00:00:00,000–99:59:59,999. Modifiez le décalage.",
+      "offset": "Saisissez des millisecondes entières ASCII de −86 400 000 à +86 400 000, avec un signe facultatif. Maximum 200 caractères ; les espaces ASCII aux extrémités sont autorisés."
+    }
+  }
+}

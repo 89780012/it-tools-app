@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "srt-time-shifter": {
+      "name": "SRT Subtitle Time Shifter",
+      "description": "Shift SRT subtitle timestamps forward or backward locally. Preserve cue text and numbering, inspect the new time range, then copy or download an SRT file.",
+      "meta": {
+        "description": "Shift SRT subtitle timestamps forward or backward locally. Preserve cue text and numbering, inspect the new time range, then copy or download an SRT file.",
+        "keywords": "SRT time shifter, subtitle synchronization, subtitle delay, SubRip timestamp editor, shift subtitles",
+        "title": "SRT Subtitle Time Shifter"
+      }
+    }
+  },
+  "srtTimeShifter": {
+    "source": "SRT subtitles",
+    "offset": "Time offset (milliseconds)",
+    "run": "Shift timestamps",
+    "sourceHint": "Paste SRT text: at most 200,000 UTF-16 units and 1,000 cues. Timestamps must use HH:MM:SS,mmm.",
+    "offsetHint": "Positive values delay subtitles; negative values show them earlier. Use whole milliseconds from −86,400,000 to +86,400,000 (24 hours).",
+    "applied": "Applied offset (ms)",
+    "earliest": "Earliest shifted start",
+    "latest": "Latest shifted end",
+    "output": "Shifted SRT subtitles",
+    "empty": "Paste subtitles or load the example.",
+    "helpTitle": "Format and shifting rules",
+    "syntaxHelp": "Each cue needs a positive 1–9 digit ASCII identifier, a timing line and nonblank text. Hours use two digits; minutes and seconds range from 00 to 59. Blank lines separate cues. CRLF becomes LF and an initial BOM is removed. Identifiers, cue order, overlapping cues, text whitespace and markup are preserved; markup is not rendered. WebVTT and positioning extensions are not supported.",
+    "shiftHelp": "The same exact integer offset is added to every start and end. A cue may have zero duration, but its end cannot precede its start. All shifted times must stay between 00:00:00,000 and 99:59:59,999. Any invalid cue rejects the whole operation; times are never clipped and cues are never dropped. Output uses LF line endings and a final newline.",
+    "privacyHelp": "Processing stays in your browser. No video is opened, subtitles are not uploaded or saved, and synchronization is not detected automatically. Copy and download include all subtitle text.",
+    "success": "Cues processed: {count}.",
+    "errors": {
+      "empty": "Paste SRT subtitles.",
+      "length": "Use at most 200,000 UTF-16 units of subtitle text.",
+      "characters": "Remove unsupported control characters or unpaired Unicode surrogates. Use LF or CRLF line endings.",
+      "count": "Use at most 1,000 subtitle cues.",
+      "format": "Cue {cue}: expected a positive 1–9 digit identifier, an HH:MM:SS,mmm --> HH:MM:SS,mmm timing line and nonblank text.",
+      "order": "Cue {cue}: the end time must not precede the start time.",
+      "bounds": "Cue {cue}: shifting would produce a time outside 00:00:00,000–99:59:59,999. Adjust the offset.",
+      "offset": "Enter whole ASCII milliseconds from −86,400,000 to +86,400,000, optionally signed. At most 200 characters; surrounding ASCII whitespace is allowed."
+    }
+  }
+}

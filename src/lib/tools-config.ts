@@ -116,6 +116,7 @@ export const toolsConfig: ToolCategory[] = [
     ['xml-formatter', 'file-code'],
   ]),
   category('text', 'text', 'file-text', [
+    ['srt-time-shifter', 'clock-8'],
     ['levenshtein-calculator', 'git-compare'],
     ['unicode-inspector', 'type'],
     ['email-header-decoder', 'file-text'],

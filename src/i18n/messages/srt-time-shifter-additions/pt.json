@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "srt-time-shifter": {
+      "name": "Ajuste de tempo de legendas SRT",
+      "description": "Adiante ou atrase legendas SRT localmente. Preserve o texto e a numeração, confira o novo intervalo e copie ou baixe o arquivo SRT.",
+      "meta": {
+        "description": "Adiante ou atrase legendas SRT localmente. Preserve o texto e a numeração, confira o novo intervalo e copie ou baixe o arquivo SRT.",
+        "keywords": "ajustar tempo SRT, sincronizar legendas, atraso de legendas, editor de tempo SubRip, adiantar legendas",
+        "title": "Ajuste de tempo de legendas SRT"
+      }
+    }
+  },
+  "srtTimeShifter": {
+    "source": "Legendas SRT",
+    "offset": "Deslocamento (milissegundos)",
+    "run": "Ajustar tempos",
+    "sourceHint": "Cole o texto SRT: no máximo 200.000 unidades UTF-16 e 1.000 blocos. Os tempos devem usar HH:MM:SS,mmm.",
+    "offsetHint": "Valores positivos atrasam as legendas; negativos as adiantam. Use milissegundos inteiros entre −86.400.000 e +86.400.000 (24 horas).",
+    "applied": "Deslocamento aplicado (ms)",
+    "earliest": "Início mais cedo após o ajuste",
+    "latest": "Fim mais tarde após o ajuste",
+    "output": "Legendas SRT ajustadas",
+    "empty": "Cole as legendas ou carregue o exemplo.",
+    "helpTitle": "Formato e regras de ajuste",
+    "syntaxHelp": "Cada bloco precisa de um identificador positivo de 1 a 9 dígitos ASCII, uma linha de tempos e texto não vazio. As horas têm dois dígitos; minutos e segundos vão de 00 a 59. Linhas vazias separam os blocos. CRLF vira LF e o BOM inicial é removido. Identificadores, ordem, sobreposições, espaços do texto e marcações são preservados; as marcações não são renderizadas. WebVTT e extensões de posicionamento não são aceitos.",
+    "shiftHelp": "O mesmo deslocamento inteiro é somado a cada início e fim. A duração pode ser zero, mas o fim não pode vir antes do início. Todos os tempos ajustados devem ficar entre 00:00:00,000 e 99:59:59,999. Um bloco inválido cancela toda a operação; os tempos não são cortados e os blocos não são removidos. A saída usa LF e uma quebra de linha final.",
+    "privacyHelp": "O processamento fica no navegador. Nenhum vídeo é aberto, as legendas não são enviadas nem salvas e a sincronização não é detectada automaticamente. A cópia e o download incluem todo o texto.",
+    "success": "Blocos processados: {count}.",
+    "errors": {
+      "empty": "Cole legendas SRT.",
+      "length": "Use no máximo 200.000 unidades UTF-16 de texto.",
+      "characters": "Remova controles não aceitos ou substitutos Unicode sem par. Use quebras de linha LF ou CRLF.",
+      "count": "Use no máximo 1.000 blocos de legendas.",
+      "format": "Bloco {cue}: é necessário um identificador positivo de 1 a 9 dígitos, uma linha HH:MM:SS,mmm --> HH:MM:SS,mmm e texto não vazio.",
+      "order": "Bloco {cue}: o fim não pode vir antes do início.",
+      "bounds": "Bloco {cue}: o ajuste sairia de 00:00:00,000–99:59:59,999. Altere o deslocamento.",
+      "offset": "Digite milissegundos inteiros ASCII entre −86.400.000 e +86.400.000, com sinal opcional. Máximo de 200 caracteres; espaços ASCII nas extremidades são permitidos."
+    }
+  }
+}

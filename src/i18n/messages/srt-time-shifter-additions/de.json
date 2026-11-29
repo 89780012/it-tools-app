@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "srt-time-shifter": {
+      "name": "SRT-Untertitel zeitlich verschieben",
+      "description": "Verschiebe SRT-Untertitel lokal nach vorn oder hinten. Text und Nummerierung bleiben erhalten. Prüfe den neuen Zeitbereich und kopiere oder lade die SRT-Datei herunter.",
+      "meta": {
+        "description": "Verschiebe SRT-Untertitel lokal nach vorn oder hinten. Text und Nummerierung bleiben erhalten. Prüfe den neuen Zeitbereich und kopiere oder lade die SRT-Datei herunter.",
+        "keywords": "SRT Zeitversatz, Untertitel synchronisieren, Untertitel verzögern, SubRip Zeitstempel bearbeiten, Untertitel verschieben",
+        "title": "SRT-Untertitel zeitlich verschieben"
+      }
+    }
+  },
+  "srtTimeShifter": {
+    "source": "SRT-Untertitel",
+    "offset": "Zeitversatz (Millisekunden)",
+    "run": "Zeitstempel verschieben",
+    "sourceHint": "SRT-Text einfügen: höchstens 200.000 UTF-16-Einheiten und 1.000 Untertitelblöcke. Zeitformat: HH:MM:SS,mmm.",
+    "offsetHint": "Positive Werte verzögern die Untertitel, negative zeigen sie früher. Ganze Millisekunden von −86.400.000 bis +86.400.000 (24 Stunden).",
+    "applied": "Angewandter Versatz (ms)",
+    "earliest": "Frühester verschobener Beginn",
+    "latest": "Spätestes verschobenes Ende",
+    "output": "Verschobene SRT-Untertitel",
+    "empty": "Untertitel einfügen oder das Beispiel laden.",
+    "helpTitle": "Format und Verschiebungsregeln",
+    "syntaxHelp": "Jeder Block benötigt eine positive Kennung aus 1–9 ASCII-Ziffern, eine Zeitzeile und nicht leeren Text. Stunden sind zweistellig; Minuten und Sekunden liegen zwischen 00 und 59. Leerzeilen trennen die Blöcke. CRLF wird zu LF, eine anfängliche BOM wird entfernt. Kennungen, Reihenfolge, Überlappungen, Leerraum im Text und Markierungen bleiben erhalten; Markierungen werden nicht gerendert. WebVTT und Positionserweiterungen werden nicht unterstützt.",
+    "shiftHelp": "Derselbe ganzzahlige Versatz wird zu jedem Beginn und Ende addiert. Eine Dauer von null ist erlaubt, das Ende darf jedoch nicht vor dem Beginn liegen. Alle verschobenen Zeiten müssen zwischen 00:00:00,000 und 99:59:59,999 bleiben. Ein ungültiger Block bricht den gesamten Vorgang ab; Zeiten werden nicht begrenzt und Blöcke nicht entfernt. Die Ausgabe nutzt LF und einen abschließenden Zeilenumbruch.",
+    "privacyHelp": "Die Verarbeitung erfolgt im Browser. Es wird kein Video geöffnet; Untertitel werden weder hochgeladen noch gespeichert. Der Synchronisationsfehler wird nicht automatisch erkannt. Kopie und Download enthalten den gesamten Untertiteltext.",
+    "success": "Verarbeitete Untertitelblöcke: {count}.",
+    "errors": {
+      "empty": "Bitte SRT-Untertitel einfügen.",
+      "length": "Höchstens 200.000 UTF-16-Einheiten Untertiteltext verwenden.",
+      "characters": "Nicht unterstützte Steuerzeichen oder ungepaarte Unicode-Surrogate entfernen. LF oder CRLF als Zeilenumbruch verwenden.",
+      "count": "Höchstens 1.000 Untertitelblöcke verwenden.",
+      "format": "Block {cue}: erwartet werden eine positive Kennung aus 1–9 Ziffern, eine Zeitzeile HH:MM:SS,mmm --> HH:MM:SS,mmm und nicht leerer Text.",
+      "order": "Block {cue}: das Ende darf nicht vor dem Beginn liegen.",
+      "bounds": "Block {cue}: die Verschiebung überschreitet 00:00:00,000–99:59:59,999. Den Versatz anpassen.",
+      "offset": "Ganze ASCII-Millisekunden von −86.400.000 bis +86.400.000 mit optionalem Vorzeichen eingeben. Höchstens 200 Zeichen; umgebender ASCII-Leerraum ist erlaubt."
+    }
+  }
+}

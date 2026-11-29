@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "srt-time-shifter": {
+      "name": "Spostamento temporale dei sottotitoli SRT",
+      "description": "Anticipa o ritarda i sottotitoli SRT localmente. Conserva testo e numerazione, controlla il nuovo intervallo e copia o scarica il file SRT.",
+      "meta": {
+        "description": "Anticipa o ritarda i sottotitoli SRT localmente. Conserva testo e numerazione, controlla il nuovo intervallo e copia o scarica il file SRT.",
+        "keywords": "spostamento tempi SRT, sincronizzare sottotitoli, ritardo sottotitoli, editor tempi SubRip, anticipare sottotitoli",
+        "title": "Spostamento temporale dei sottotitoli SRT"
+      }
+    }
+  },
+  "srtTimeShifter": {
+    "source": "Sottotitoli SRT",
+    "offset": "Spostamento (millisecondi)",
+    "run": "Sposta i tempi",
+    "sourceHint": "Incolla testo SRT: massimo 200.000 unità UTF-16 e 1.000 blocchi. I tempi devono usare HH:MM:SS,mmm.",
+    "offsetHint": "I valori positivi ritardano i sottotitoli; quelli negativi li anticipano. Usa millisecondi interi da −86.400.000 a +86.400.000 (24 ore).",
+    "applied": "Spostamento applicato (ms)",
+    "earliest": "Inizio spostato più precoce",
+    "latest": "Fine spostata più tarda",
+    "output": "Sottotitoli SRT modificati",
+    "empty": "Incolla i sottotitoli o carica l’esempio.",
+    "helpTitle": "Formato e regole di spostamento",
+    "syntaxHelp": "Ogni blocco richiede un identificatore positivo di 1–9 cifre ASCII, una riga dei tempi e testo non vuoto. Le ore hanno due cifre; minuti e secondi vanno da 00 a 59. I blocchi sono separati da righe vuote. CRLF diventa LF e il BOM iniziale viene rimosso. Identificatori, ordine, sovrapposizioni, spazi nel testo e tag restano invariati; i tag non vengono visualizzati come HTML. WebVTT ed estensioni di posizionamento non sono supportati.",
+    "shiftHelp": "Lo stesso spostamento intero viene aggiunto a ogni inizio e fine. La durata può essere zero, ma la fine non può precedere l’inizio. Tutti i tempi modificati devono restare tra 00:00:00,000 e 99:59:59,999. Un blocco non valido annulla l’intera operazione; i tempi non vengono troncati e i blocchi non vengono eliminati. L’output usa LF e un ritorno a capo finale.",
+    "privacyHelp": "L’elaborazione avviene nel browser. Nessun video viene aperto e i sottotitoli non vengono caricati o salvati. La sincronizzazione non viene rilevata automaticamente. Copia e download includono tutto il testo.",
+    "success": "Blocchi elaborati: {count}.",
+    "errors": {
+      "empty": "Incolla sottotitoli SRT.",
+      "length": "Usa al massimo 200.000 unità UTF-16 di testo.",
+      "characters": "Rimuovi i caratteri di controllo non supportati o i surrogati Unicode isolati. Usa terminatori di riga LF o CRLF.",
+      "count": "Usa al massimo 1.000 blocchi di sottotitoli.",
+      "format": "Blocco {cue}: sono richiesti un identificatore positivo di 1–9 cifre, una riga HH:MM:SS,mmm --> HH:MM:SS,mmm e testo non vuoto.",
+      "order": "Blocco {cue}: la fine non può precedere l’inizio.",
+      "bounds": "Blocco {cue}: lo spostamento supererebbe 00:00:00,000–99:59:59,999. Modifica lo spostamento.",
+      "offset": "Inserisci millisecondi interi ASCII da −86.400.000 a +86.400.000, con segno facoltativo. Massimo 200 caratteri; gli spazi ASCII iniziali e finali sono consentiti."
+    }
+  }
+}
