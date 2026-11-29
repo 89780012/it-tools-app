@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "transfer-time-calculator": {
+      "name": "Calculadora de tempo de transferência",
+      "description": "Estime o tempo de download ou upload pelo tamanho, largura de banda e utilização efetiva. Compare bits e bytes por segundo, veja os segundos exatos e copie ou baixe um relatório.",
+      "meta": {
+        "title": "Calculadora de tempo de transferência",
+        "description": "Estime o tempo de download ou upload pelo tamanho, largura de banda e utilização efetiva. Compare bits e bytes por segundo, veja os segundos exatos e copie ou baixe um relatório.",
+        "keywords": "tempo de transferência,tempo de download,tempo de upload,calculadora de largura de banda,vazão,Mbps,MiB,utilização"
+      }
+    }
+  },
+  "transferTime": {
+    "size": "Tamanho dos dados",
+    "sizeUnit": "Unidade de tamanho",
+    "rate": "Velocidade do enlace",
+    "rateUnit": "Unidade de velocidade",
+    "efficiency": "Utilização efetiva (%)",
+    "durationTitle": "Duração estimada",
+    "duration": "{days} d {hours} h {minutes} min {seconds} s",
+    "seconds": "Duração em segundos",
+    "exactSeconds": "Duração exata em segundos (fração)",
+    "effective": "Vazão efetiva",
+    "hint": "Use dígitos ASCII e ponto decimal. O tamanho pode ser zero; a velocidade deve ser positiva. A utilização deve ser maior que 0 e no máximo 100%.",
+    "run": "Calcular tempo",
+    "helpTitle": "Premissas, unidades e precisão",
+    "unitsHelp": "1 B = 8 b. As unidades SI usam potências de 1000 (kB, MB, GB); as IEC usam potências de 1024 (KiB, MiB, GiB). Mbps significa 1.000.000 bits/s; MB/s significa 1.000.000 bytes/s. Maiúsculas e minúsculas importam.",
+    "efficiencyHelp": "Vazão efetiva = velocidade × utilização / 100. Tempo = tamanho em bits / vazão efetiva. A utilização é a média que você supõe; nenhum teste de rede é realizado.",
+    "roundingHelp": "Segundos e vazão exibem até 12 casas decimais, arredondadas para o mais próximo e para cima em caso de empate. ≈ marca valores alterados, inclusive os arredondados para zero. A fração é exata. A duração legível é arredondada para o próximo milissegundo.",
+    "scopeHelp": "A estimativa supõe velocidade constante. Conexão, latência, novas tentativas, compressão e variações não são modeladas separadamente; ajuste a utilização ao seu caso. Frações de bits e bytes são aceitas. Nenhum arquivo é transferido.",
+    "empty": "Informe tamanho, velocidade e utilização para estimar o tempo.",
+    "report": "Relatório de tempo de transferência",
+    "errors": {
+      "required": "Digite um valor no campo destacado.",
+      "format": "Use um decimal não negativo apenas com dígitos e ponto; sem sinais, separadores, unidades ou expoentes.",
+      "limit": "Cada campo aceita até 200 caracteres, 60 dígitos no total e 30 casas decimais.",
+      "positive": "A velocidade deve ser maior que zero.",
+      "efficiency": "A utilização deve ser maior que 0 e no máximo 100%.",
+      "unit": "Escolha uma unidade compatível."
+    }
+  }
+}

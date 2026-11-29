@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "transfer-time-calculator": {
+      "name": "Calcolatore del tempo di trasferimento",
+      "description": "Stima i tempi di download o upload in base a dimensioni, banda e utilizzo effettivo. Confronta bit e byte al secondo, consulta i secondi esatti e copia o scarica un rapporto.",
+      "meta": {
+        "title": "Calcolatore del tempo di trasferimento",
+        "description": "Stima i tempi di download o upload in base a dimensioni, banda e utilizzo effettivo. Confronta bit e byte al secondo, consulta i secondi esatti e copia o scarica un rapporto.",
+        "keywords": "tempo trasferimento,tempo download,tempo upload,calcolo larghezza banda,velocità effettiva,Mbps,MiB,utilizzo"
+      }
+    }
+  },
+  "transferTime": {
+    "size": "Dimensione dei dati",
+    "sizeUnit": "Unità di dimensione",
+    "rate": "Velocità del collegamento",
+    "rateUnit": "Unità di velocità",
+    "efficiency": "Utilizzo effettivo (%)",
+    "durationTitle": "Durata stimata",
+    "duration": "{days} g {hours} h {minutes} min {seconds} s",
+    "seconds": "Durata in secondi",
+    "exactSeconds": "Durata esatta in secondi (frazione)",
+    "effective": "Velocità effettiva",
+    "hint": "Usa cifre ASCII e il punto decimale. La dimensione può essere zero; la velocità deve essere positiva. L’utilizzo deve essere maggiore di 0 e non superare il 100%.",
+    "run": "Calcola tempo",
+    "helpTitle": "Ipotesi, unità e precisione",
+    "unitsHelp": "1 B = 8 b. Le unità SI usano potenze di 1000 (kB, MB, GB); le IEC potenze di 1024 (KiB, MiB, GiB). Mbps indica 1.000.000 bit/s; MB/s indica 1.000.000 byte/s. Le maiuscole contano.",
+    "efficiencyHelp": "Velocità effettiva = velocità del collegamento × utilizzo / 100. Tempo = dimensione in bit / velocità effettiva. L’utilizzo è la media ipotizzata; non viene eseguito alcun test di rete.",
+    "roundingHelp": "Secondi e velocità mostrano fino a 12 decimali, arrotondati al più vicino e per eccesso a parità. ≈ indica valori modificati, anche se arrotondati a zero. La frazione è esatta. La durata leggibile viene arrotondata al millisecondo superiore.",
+    "scopeHelp": "La stima assume una velocità costante. Connessione, latenza, tentativi, compressione e variazioni non sono modellati separatamente; adatta l’utilizzo al tuo caso. Sono ammesse frazioni di bit e byte. Nessun file viene trasferito.",
+    "empty": "Inserisci dimensione, velocità e utilizzo per stimare il tempo.",
+    "report": "Rapporto sul tempo di trasferimento",
+    "errors": {
+      "required": "Inserisci un valore nel campo evidenziato.",
+      "format": "Usa un decimale non negativo con sole cifre e punto; senza segni, separatori, unità o esponenti.",
+      "limit": "Ogni campo ammette fino a 200 caratteri, 60 cifre totali e 30 decimali.",
+      "positive": "La velocità deve essere maggiore di zero.",
+      "efficiency": "L’utilizzo deve essere maggiore di 0 e non superare il 100%.",
+      "unit": "Scegli un’unità supportata."
+    }
+  }
+}

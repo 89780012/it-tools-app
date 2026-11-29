@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "transfer-time-calculator": {
+      "name": "Rechner für Dateiübertragungszeiten",
+      "description": "Schätzen Sie Download- und Uploadzeiten aus Datengröße, Bandbreite und Auslastung. Vergleichen Sie Bit- und Byteraten, prüfen Sie exakte Sekunden und exportieren Sie einen Bericht.",
+      "meta": {
+        "title": "Rechner für Dateiübertragungszeiten",
+        "description": "Schätzen Sie Download- und Uploadzeiten aus Datengröße, Bandbreite und Auslastung. Vergleichen Sie Bit- und Byteraten, prüfen Sie exakte Sekunden und exportieren Sie einen Bericht.",
+        "keywords": "Dateiübertragungszeit,Downloadzeit,Uploadzeit,Bandbreitenrechner,Durchsatz,Mbps,MiB,Auslastung"
+      }
+    }
+  },
+  "transferTime": {
+    "size": "Datengröße",
+    "sizeUnit": "Größeneinheit",
+    "rate": "Verbindungsgeschwindigkeit",
+    "rateUnit": "Geschwindigkeitseinheit",
+    "efficiency": "Effektive Auslastung (%)",
+    "durationTitle": "Geschätzte Dauer",
+    "duration": "{days} T {hours} Std {minutes} Min {seconds} s",
+    "seconds": "Dauer in Sekunden",
+    "exactSeconds": "Exakte Dauer in Sekunden (Bruch)",
+    "effective": "Effektiver Durchsatz",
+    "hint": "ASCII-Ziffern und Dezimalpunkt verwenden. Größe darf null sein, Geschwindigkeit muss positiv sein. Auslastung: größer als 0 und höchstens 100 %.",
+    "run": "Dauer berechnen",
+    "helpTitle": "Annahmen, Einheiten und Genauigkeit",
+    "unitsHelp": "1 B = 8 b. SI-Einheiten verwenden Potenzen von 1000 (kB, MB, GB), IEC-Einheiten Potenzen von 1024 (KiB, MiB, GiB). Mbps bedeutet 1.000.000 Bit/s, MB/s bedeutet 1.000.000 Byte/s. Groß- und Kleinschreibung zählt.",
+    "efficiencyHelp": "Effektiver Durchsatz = Geschwindigkeit × Auslastung / 100. Dauer = Datenmenge in Bit / effektiver Durchsatz. Die Auslastung ist Ihr angenommener Durchschnitt; es erfolgt kein Netzwerktest.",
+    "roundingHelp": "Sekunden und Durchsatz werden auf bis zu 12 Nachkommastellen kaufmännisch gerundet; ≈ markiert veränderte Werte, auch bei Rundung auf null. Der Bruch ist exakt. Die lesbare Dauer wird auf Millisekunden aufgerundet.",
+    "scopeHelp": "Die Schätzung setzt konstante Geschwindigkeit voraus. Verbindungsaufbau, Latenz, Wiederholungen, Komprimierung und Schwankungen werden nicht einzeln modelliert; passen Sie die Auslastung an. Bruchteile von Bits und Bytes sind erlaubt. Es werden keine Dateien übertragen.",
+    "empty": "Datengröße, Geschwindigkeit und Auslastung eingeben, um die Dauer zu schätzen.",
+    "report": "Bericht zur Übertragungszeit",
+    "errors": {
+      "required": "Im markierten Feld einen Wert eingeben.",
+      "format": "Eine nichtnegative Dezimalzahl nur mit Ziffern und Dezimalpunkt verwenden; ohne Vorzeichen, Trennzeichen, Einheiten oder Exponenten.",
+      "limit": "Pro Feld höchstens 200 Zeichen, insgesamt 60 Ziffern und 30 Nachkommastellen.",
+      "positive": "Die Verbindungsgeschwindigkeit muss größer als null sein.",
+      "efficiency": "Die Auslastung muss größer als 0 und höchstens 100 % sein.",
+      "unit": "Eine unterstützte Einheit wählen."
+    }
+  }
+}

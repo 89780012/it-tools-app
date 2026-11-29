@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "transfer-time-calculator": {
+      "name": "Calculateur de temps de transfert",
+      "description": "Estimez la durée de téléchargement ou d’envoi selon la taille, la bande passante et son utilisation. Comparez bits et octets par seconde, consultez la durée exacte et exportez un rapport.",
+      "meta": {
+        "title": "Calculateur de temps de transfert",
+        "description": "Estimez la durée de téléchargement ou d’envoi selon la taille, la bande passante et son utilisation. Comparez bits et octets par seconde, consultez la durée exacte et exportez un rapport.",
+        "keywords": "temps de transfert,durée téléchargement,durée envoi,calcul bande passante,débit,Mbps,MiB,utilisation"
+      }
+    }
+  },
+  "transferTime": {
+    "size": "Taille des données",
+    "sizeUnit": "Unité de taille",
+    "rate": "Débit de la liaison",
+    "rateUnit": "Unité de débit",
+    "efficiency": "Utilisation effective (%)",
+    "durationTitle": "Durée estimée",
+    "duration": "{days} j {hours} h {minutes} min {seconds} s",
+    "seconds": "Durée en secondes",
+    "exactSeconds": "Durée exacte en secondes (fraction)",
+    "effective": "Débit effectif",
+    "hint": "Utilisez des chiffres ASCII et un point décimal. La taille peut être nulle ; le débit doit être positif. L’utilisation doit dépasser 0 sans dépasser 100 %.",
+    "run": "Calculer la durée",
+    "helpTitle": "Hypothèses, unités et précision",
+    "unitsHelp": "1 B = 8 b. Les unités SI utilisent des puissances de 1000 (kB, MB, GB), les IEC des puissances de 1024 (KiB, MiB, GiB). Mbps désigne 1 000 000 bits/s ; MB/s désigne 1 000 000 octets/s. La casse compte.",
+    "efficiencyHelp": "Débit effectif = débit de liaison × utilisation / 100. Durée = taille en bits / débit effectif. L’utilisation est la moyenne que vous supposez ; aucun test réseau n’est effectué.",
+    "roundingHelp": "Secondes et débit affichent jusqu’à 12 décimales, arrondies au plus proche et vers le haut en cas d’égalité. ≈ indique une valeur modifiée, même arrondie à zéro. La fraction est exacte. La durée lisible est arrondie à la milliseconde supérieure.",
+    "scopeHelp": "L’estimation suppose un débit constant. Connexion, latence, retransmissions, compression et variations ne sont pas modélisées séparément ; adaptez l’utilisation. Les fractions de bits et d’octets sont acceptées. Aucun fichier n’est transféré.",
+    "empty": "Saisissez taille, débit et utilisation pour estimer la durée.",
+    "report": "Rapport de temps de transfert",
+    "errors": {
+      "required": "Saisissez une valeur dans le champ indiqué.",
+      "format": "Utilisez un nombre décimal positif ou nul avec seulement des chiffres et un point ; sans signe, séparateur, unité ni exposant.",
+      "limit": "Chaque champ accepte au plus 200 caractères, 60 chiffres au total et 30 décimales.",
+      "positive": "Le débit de la liaison doit être supérieur à zéro.",
+      "efficiency": "L’utilisation doit dépasser 0 sans dépasser 100 %.",
+      "unit": "Choisissez une unité prise en charge."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "transfer-time-calculator": {
+      "name": "File Transfer Time Calculator",
+      "description": "Estimate file download or upload time from data size, bandwidth and effective utilization. Compare bit and byte rates, inspect exact seconds, and copy or download a report.",
+      "meta": {
+        "title": "File Transfer Time Calculator",
+        "description": "Estimate file download or upload time from data size, bandwidth and effective utilization. Compare bit and byte rates, inspect exact seconds, and copy or download a report.",
+        "keywords": "file transfer time,download time,upload time,bandwidth calculator,throughput,Mbps,MiB,efficiency"
+      }
+    }
+  },
+  "transferTime": {
+    "size": "Data size",
+    "sizeUnit": "Size unit",
+    "rate": "Link speed",
+    "rateUnit": "Speed unit",
+    "efficiency": "Effective utilization (%)",
+    "durationTitle": "Estimated duration",
+    "duration": "{days} d {hours} h {minutes} min {seconds} s",
+    "seconds": "Duration in seconds",
+    "exactSeconds": "Exact duration in seconds (fraction)",
+    "effective": "Effective throughput",
+    "hint": "Use ASCII digits and a decimal point. Size may be zero; speed must be positive. Utilization must be greater than 0 and at most 100%.",
+    "run": "Calculate time",
+    "helpTitle": "Assumptions, units and precision",
+    "unitsHelp": "1 B = 8 b. SI units use powers of 1000 (kB, MB, GB); IEC units use powers of 1024 (KiB, MiB, GiB). Mbps means 1,000,000 bits/s; MB/s means 1,000,000 bytes/s. Symbols are case-sensitive.",
+    "efficiencyHelp": "Effective throughput = link speed × utilization / 100. Time = data size in bits / effective throughput. Utilization is your assumed average; no network test is performed.",
+    "roundingHelp": "Seconds and throughput use up to 12 decimal places, rounded half up; ≈ marks a changed value, including rounding to zero. The fraction is exact. Readable duration rounds up to the next millisecond.",
+    "scopeHelp": "This is a constant-speed estimate. Connection setup, latency, retries, compression and changing speeds are not modeled separately; choose utilization to reflect your scenario. Fractional bits and bytes are allowed. No files are uploaded or transferred.",
+    "empty": "Enter a data size, speed and utilization to estimate the transfer time.",
+    "report": "Transfer time report",
+    "errors": {
+      "required": "Enter a value in the highlighted field.",
+      "format": "Use a nonnegative decimal with digits and a decimal point only; no signs, separators, units or exponents.",
+      "limit": "Each field allows up to 200 characters, 60 digits total and 30 fractional digits.",
+      "positive": "Link speed must be greater than zero.",
+      "efficiency": "Utilization must be greater than 0 and at most 100%.",
+      "unit": "Choose a supported unit."
+    }
+  }
+}

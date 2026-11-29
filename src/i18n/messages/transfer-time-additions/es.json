@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "transfer-time-calculator": {
+      "name": "Calculadora de tiempo de transferencia",
+      "description": "Estima el tiempo de descarga o subida según el tamaño, el ancho de banda y la utilización efectiva. Compara bits y bytes por segundo, consulta segundos exactos y exporta un informe.",
+      "meta": {
+        "title": "Calculadora de tiempo de transferencia",
+        "description": "Estima el tiempo de descarga o subida según el tamaño, el ancho de banda y la utilización efectiva. Compara bits y bytes por segundo, consulta segundos exactos y exporta un informe.",
+        "keywords": "tiempo de transferencia,tiempo de descarga,tiempo de subida,calculadora de ancho de banda,rendimiento,Mbps,MiB,utilización"
+      }
+    }
+  },
+  "transferTime": {
+    "size": "Tamaño de datos",
+    "sizeUnit": "Unidad de tamaño",
+    "rate": "Velocidad del enlace",
+    "rateUnit": "Unidad de velocidad",
+    "efficiency": "Utilización efectiva (%)",
+    "durationTitle": "Duración estimada",
+    "duration": "{days} d {hours} h {minutes} min {seconds} s",
+    "seconds": "Duración en segundos",
+    "exactSeconds": "Duración exacta en segundos (fracción)",
+    "effective": "Rendimiento efectivo",
+    "hint": "Usa dígitos ASCII y punto decimal. El tamaño puede ser cero; la velocidad debe ser positiva. La utilización debe ser mayor que 0 y no superar el 100 %.",
+    "run": "Calcular tiempo",
+    "helpTitle": "Supuestos, unidades y precisión",
+    "unitsHelp": "1 B = 8 b. Las unidades SI usan potencias de 1000 (kB, MB, GB); las IEC, de 1024 (KiB, MiB, GiB). Mbps significa 1.000.000 bits/s; MB/s, 1.000.000 bytes/s. Las mayúsculas importan.",
+    "efficiencyHelp": "Rendimiento efectivo = velocidad × utilización / 100. Tiempo = tamaño en bits / rendimiento efectivo. La utilización es el promedio que supones; no se realiza una prueba de red.",
+    "roundingHelp": "Los segundos y el rendimiento muestran hasta 12 decimales, redondeados al más cercano y hacia arriba en los empates. ≈ marca cambios, incluso al redondear a cero. La fracción es exacta. La duración legible se redondea hacia arriba al milisegundo.",
+    "scopeHelp": "Se supone una velocidad constante. No se modelan por separado la conexión, la latencia, los reintentos, la compresión ni las fluctuaciones; ajusta la utilización a tu caso. Se admiten fracciones de bits y bytes. No se transfieren archivos.",
+    "empty": "Introduce tamaño, velocidad y utilización para estimar el tiempo.",
+    "report": "Informe de tiempo de transferencia",
+    "errors": {
+      "required": "Introduce un valor en el campo señalado.",
+      "format": "Usa un decimal no negativo solo con dígitos y punto; sin signos, separadores, unidades ni exponentes.",
+      "limit": "Cada campo admite hasta 200 caracteres, 60 dígitos en total y 30 decimales.",
+      "positive": "La velocidad debe ser mayor que cero.",
+      "efficiency": "La utilización debe ser mayor que 0 y no superar el 100 %.",
+      "unit": "Elige una unidad compatible."
+    }
+  }
+}
