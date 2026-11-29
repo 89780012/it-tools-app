@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "Resolutor de rutas POSIX",
+      "description": "Resuelve rutas POSIX localmente desde un directorio base. Normaliza segmentos de punto y barras repetidas, calcula rutas relativas y exporta texto o JSON.",
+      "meta": {
+        "title": "Resolutor de rutas POSIX",
+        "description": "Resuelve rutas POSIX localmente desde un directorio base. Normaliza segmentos de punto y barras repetidas, calcula rutas relativas y exporta texto o JSON.",
+        "keywords": "resolver rutas POSIX, normalizar ruta Unix, calcular rutas relativas, rutas Linux"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "Directorio base absoluto",
+    "input": "Rutas, una por línea",
+    "run": "Resolver rutas",
+    "baseHint": "Se requiere un directorio POSIX absoluto; máximo 4096 unidades UTF-16. La base siempre se trata como un directorio.",
+    "hint": "Máximo 20 000 unidades UTF-16, 100 líneas físicas incluidas las vacías y 4096 unidades por ruta. Se omiten líneas vacías; se conservan espacios.",
+    "normalizedBase": "Directorio base normalizado",
+    "table": "Rutas resueltas en orden de entrada",
+    "original": "Ruta original",
+    "absolute": "Ruta absoluta",
+    "relative": "Relativa a la base",
+    "absoluteOutput": "Rutas absolutas",
+    "relativeOutput": "Rutas relativas",
+    "json": "Resultados JSON",
+    "empty": "Introduce rutas o carga el ejemplo.",
+    "complete": "Se han resuelto {count} rutas.",
+    "helpTitle": "Reglas y limitaciones",
+    "syntaxHelp": "Solo / separa componentes. Las barras repetidas (incluido // inicial) se convierten en /; se elimina . y .. elimina el componente anterior sin superar la raíz. Se quitan las barras finales salvo en la raíz. Las entradas absolutas ignoran la base. Si la ruta coincide con la base, el resultado relativo es .; se conservan el orden y los duplicados.",
+    "scopeHelp": "Es una resolución léxica, no realpath: no accede al sistema de archivos ni comprueba existencia o enlaces simbólicos. No comprueba el confinamiento en un entorno aislado. No cambia mayúsculas ni normalización Unicode. Barras inversas, comillas, ~, $ y secuencias % son literales; no interpreta unidades Windows, expansiones de shell ni URL.",
+    "privacyHelp": "El procesamiento permanece en esta página; no se guardan las entradas. CRLF separa líneas; se rechazan CR aislado, otros controles C0, DEL y sustitutos UTF-16 sin pareja. Las rutas pueden incluir nombres privados; la exportación incluye la base y las rutas de entrada.",
+    "atLine": "Línea {line}.",
+    "errors": {
+      "limit": "Usa como máximo {limit} unidades UTF-16 en este campo.",
+      "characters": "No se admiten caracteres de control, DEL ni sustitutos UTF-16 sin pareja.",
+      "baseAbsolute": "Introduce un directorio base absoluto que empiece por /.",
+      "empty": "Introduce al menos una ruta no vacía.",
+      "lines": "Usa como máximo 100 líneas físicas, incluidas las vacías.",
+      "pathLength": "Cada ruta debe tener como máximo 4096 unidades UTF-16."
+    },
+    "tableHint": "Las celdas muestran una vista previa de hasta tres líneas. Las rutas completas están en las listas y el JSON de abajo."
+  }
+}

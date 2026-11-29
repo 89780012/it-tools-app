@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "Résolveur de chemins POSIX",
+      "description": "Résolvez localement des chemins POSIX depuis un répertoire de base. Normalisez les points et les barres obliques, calculez les chemins relatifs et exportez en texte ou JSON.",
+      "meta": {
+        "title": "Résolveur de chemins POSIX",
+        "description": "Résolvez localement des chemins POSIX depuis un répertoire de base. Normalisez les points et les barres obliques, calculez les chemins relatifs et exportez en texte ou JSON.",
+        "keywords": "résolution de chemins POSIX, normaliser chemin Unix, calcul chemin relatif, chemins Linux"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "Répertoire de base absolu",
+    "input": "Chemins, un par ligne",
+    "run": "Résoudre les chemins",
+    "baseHint": "Répertoire POSIX absolu requis ; 4 096 unités UTF-16 au maximum. La base est toujours considérée comme un répertoire.",
+    "hint": "20 000 unités UTF-16, 100 lignes physiques vides comprises et 4 096 unités par chemin au maximum. Les lignes vides sont ignorées ; les espaces sont conservés.",
+    "normalizedBase": "Répertoire de base normalisé",
+    "table": "Chemins résolus dans l’ordre de saisie",
+    "original": "Chemin d’origine",
+    "absolute": "Chemin absolu",
+    "relative": "Relatif à la base",
+    "absoluteOutput": "Chemins absolus",
+    "relativeOutput": "Chemins relatifs",
+    "json": "Résultats JSON",
+    "empty": "Saisissez des chemins ou chargez l’exemple.",
+    "complete": "{count} chemins résolus.",
+    "helpTitle": "Règles et limites",
+    "syntaxHelp": "Seul / sépare les composants. Les barres répétées (y compris // initial) deviennent / ; . est supprimé et .. retire le composant précédent sans dépasser la racine. Les barres finales sont supprimées sauf à la racine. Les chemins absolus ignorent la base. Si le chemin est égal à la base, le résultat relatif est . ; ordre et doublons sont conservés.",
+    "scopeHelp": "Résolution lexicale, pas realpath : aucun accès au système de fichiers, contrôle d’existence ou résolution de liens symboliques. Ce n’est pas un contrôle de confinement. La casse et la normalisation Unicode restent inchangées. Antislashs, guillemets, ~, $ et séquences % sont littéraux ; lecteurs Windows, expansions shell et URL ne sont pas interprétés.",
+    "privacyHelp": "Le traitement reste sur cette page ; les entrées ne sont pas enregistrées. CRLF sépare les lignes ; CR isolé, autres contrôles C0, DEL et substituts UTF-16 non appariés sont refusés. Les chemins peuvent contenir des noms privés ; les exports incluent la base et les chemins saisis.",
+    "atLine": "Ligne {line}.",
+    "errors": {
+      "limit": "Utilisez au maximum {limit} unités UTF-16 dans ce champ.",
+      "characters": "Les caractères de contrôle, DEL et substituts UTF-16 non appariés ne sont pas acceptés.",
+      "baseAbsolute": "Saisissez un répertoire de base absolu commençant par /.",
+      "empty": "Saisissez au moins un chemin non vide.",
+      "lines": "Utilisez au maximum 100 lignes physiques, lignes vides comprises.",
+      "pathLength": "Chaque chemin doit contenir au maximum 4 096 unités UTF-16."
+    },
+    "tableHint": "Les cellules affichent un aperçu de trois lignes maximum. Les chemins complets figurent dans les listes et le JSON ci-dessous."
+  }
+}

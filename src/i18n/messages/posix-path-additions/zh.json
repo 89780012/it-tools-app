@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "POSIX 路径解析器",
+      "description": "在本地按基准目录解析 POSIX 路径，规范化点段和重复斜杠，计算相对路径，并复制或下载文本和 JSON。",
+      "meta": {
+        "title": "POSIX 路径解析器",
+        "description": "在本地按基准目录解析 POSIX 路径，规范化点段和重复斜杠，计算相对路径，并复制或下载文本和 JSON。",
+        "keywords": "POSIX 路径解析, Unix 路径规范化, 相对路径计算, Linux 路径, 点段处理"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "绝对基准目录",
+    "input": "路径（每行一条）",
+    "run": "解析路径",
+    "baseHint": "必须是绝对 POSIX 目录，最多 4096 个 UTF-16 单元。基准路径始终视为目录。",
+    "hint": "最多 20000 个 UTF-16 单元、100 个物理行（含空行），每条路径最多 4096 个单元。跳过空行，保留空格。",
+    "normalizedBase": "规范化基准目录",
+    "table": "按输入顺序排列的解析结果",
+    "original": "原始路径",
+    "absolute": "绝对路径",
+    "relative": "相对于基准目录",
+    "absoluteOutput": "绝对路径列表",
+    "relativeOutput": "相对路径列表",
+    "json": "JSON 结果",
+    "empty": "请输入路径或加载示例。",
+    "complete": "已解析 {count} 条路径。",
+    "helpTitle": "规则与限制",
+    "syntaxHelp": "只有 / 用于分隔路径。重复斜杠（包括开头的 //）合并为 /；移除 .，.. 移除前一个路径段，到根目录为止。除根目录外，末尾斜杠会移除。绝对输入忽略基准目录。路径等于基准目录时，相对结果为 .；保留顺序和重复项。",
+    "scopeHelp": "这是词法解析，不是 realpath：不访问文件系统，不检查是否存在，也不解析符号链接。不可用于判断路径是否安全地处于沙箱内。保留大小写和 Unicode 规范化形式。反斜杠、引号、~、$ 和 % 序列按字面处理；不解释 Windows 盘符、Shell 展开或 URL。",
+    "privacyHelp": "仅在本页处理，不保存输入。CRLF 视为换行分隔符；拒绝单独的 CR、其他 C0 控制字符、DEL 及未配对的 UTF-16 代理项。路径可能含私人名称；导出包含基准目录和输入路径。",
+    "atLine": "第 {line} 行。",
+    "errors": {
+      "limit": "此字段最多允许 {limit} 个 UTF-16 单元。",
+      "characters": "不支持控制字符、DEL 或未配对的 UTF-16 代理项。",
+      "baseAbsolute": "请输入以 / 开头的绝对基准目录。",
+      "empty": "请至少输入一条非空路径。",
+      "lines": "最多允许 100 个物理行，包含空行。",
+      "pathLength": "每条路径最多允许 4096 个 UTF-16 单元。"
+    },
+    "tableHint": "表格单元格最多预览三行，完整路径见下方列表和 JSON。"
+  }
+}

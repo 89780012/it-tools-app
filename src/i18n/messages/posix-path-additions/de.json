@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "POSIX-Pfadauflösung",
+      "description": "POSIX-Pfade lokal aus einem Basisverzeichnis auflösen, Punktsegmente und mehrfache Schrägstriche bereinigen und relative Pfade als Text oder JSON exportieren.",
+      "meta": {
+        "title": "POSIX-Pfadauflösung",
+        "description": "POSIX-Pfade lokal aus einem Basisverzeichnis auflösen, Punktsegmente und mehrfache Schrägstriche bereinigen und relative Pfade als Text oder JSON exportieren.",
+        "keywords": "POSIX Pfadauflösung, Unix Pfad normalisieren, relative Pfade berechnen, Linux Pfade"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "Absolutes Basisverzeichnis",
+    "input": "Pfade, einer pro Zeile",
+    "run": "Pfade auflösen",
+    "baseHint": "Absolutes POSIX-Verzeichnis erforderlich; höchstens 4.096 UTF-16-Einheiten. Die Basis gilt immer als Verzeichnis.",
+    "hint": "Höchstens 20.000 UTF-16-Einheiten, 100 Zeilen einschließlich Leerzeilen und 4.096 Einheiten pro Pfad. Leerzeilen werden übersprungen, Leerzeichen bleiben erhalten.",
+    "normalizedBase": "Normalisiertes Basisverzeichnis",
+    "table": "Aufgelöste Pfade in Eingabereihenfolge",
+    "original": "Ursprünglicher Pfad",
+    "absolute": "Absoluter Pfad",
+    "relative": "Relativ zur Basis",
+    "absoluteOutput": "Absolute Pfade",
+    "relativeOutput": "Relative Pfade",
+    "json": "JSON-Ergebnisse",
+    "empty": "Pfade eingeben oder das Beispiel laden.",
+    "complete": "{count} Pfade aufgelöst.",
+    "helpTitle": "Regeln und Grenzen",
+    "syntaxHelp": "Nur / trennt Komponenten. Mehrfache Schrägstriche (auch führendes //) werden zu /; . entfällt, .. entfernt die vorherige Komponente, höchstens bis zur Wurzel. Abschließende Schrägstriche entfallen außer an der Wurzel. Absolute Eingaben ignorieren die Basis. Bei gleicher Basis ist das relative Ergebnis .; Reihenfolge und Duplikate bleiben erhalten.",
+    "scopeHelp": "Dies ist eine lexikalische Auflösung, kein realpath: kein Dateisystemzugriff, keine Existenzprüfung oder Symlink-Auflösung. Keine Prüfung auf Sandbox-Grenzen. Großschreibung und Unicode-Normalisierung bleiben unverändert. Rückwärtsschrägstriche, Anführungszeichen, ~, $ und %-Sequenzen sind wörtlich; Windows-Laufwerke, Shell-Erweiterungen und URLs werden nicht interpretiert.",
+    "privacyHelp": "Die Verarbeitung bleibt auf dieser Seite; Eingaben werden nicht gespeichert. CRLF trennt Zeilen; einzelnes CR, andere C0-Steuerzeichen, DEL und ungepaarte UTF-16-Surrogate werden abgelehnt. Pfade können private Namen enthalten; Exporte enthalten Basis und Eingabepfade.",
+    "atLine": "Zeile {line}.",
+    "errors": {
+      "limit": "Höchstens {limit} UTF-16-Einheiten in diesem Feld verwenden.",
+      "characters": "Steuerzeichen, DEL und ungepaarte UTF-16-Surrogate werden nicht unterstützt.",
+      "baseAbsolute": "Ein absolutes Basisverzeichnis mit / am Anfang eingeben.",
+      "empty": "Mindestens einen nicht leeren Pfad eingeben.",
+      "lines": "Höchstens 100 Zeilen einschließlich Leerzeilen verwenden.",
+      "pathLength": "Jeder Pfad darf höchstens 4.096 UTF-16-Einheiten enthalten."
+    },
+    "tableHint": "Tabellenzellen zeigen höchstens drei Zeilen als Vorschau. Vollständige Pfade stehen in den Listen und im JSON darunter."
+  }
+}

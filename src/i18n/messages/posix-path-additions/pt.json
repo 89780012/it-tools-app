@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "Resolvedor de caminhos POSIX",
+      "description": "Resolva caminhos POSIX localmente a partir de um diretório base. Normalize pontos e barras repetidas, calcule caminhos relativos e exporte texto ou JSON.",
+      "meta": {
+        "title": "Resolvedor de caminhos POSIX",
+        "description": "Resolva caminhos POSIX localmente a partir de um diretório base. Normalize pontos e barras repetidas, calcule caminhos relativos e exporte texto ou JSON.",
+        "keywords": "resolver caminhos POSIX, normalizar caminho Unix, calcular caminhos relativos, caminhos Linux"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "Diretório base absoluto",
+    "input": "Caminhos, um por linha",
+    "run": "Resolver caminhos",
+    "baseHint": "É necessário um diretório POSIX absoluto; máximo de 4096 unidades UTF-16. A base é sempre tratada como diretório.",
+    "hint": "Máximo de 20 000 unidades UTF-16, 100 linhas físicas incluindo vazias e 4096 unidades por caminho. Linhas vazias são ignoradas; espaços são preservados.",
+    "normalizedBase": "Diretório base normalizado",
+    "table": "Caminhos resolvidos na ordem de entrada",
+    "original": "Caminho original",
+    "absolute": "Caminho absoluto",
+    "relative": "Relativo à base",
+    "absoluteOutput": "Caminhos absolutos",
+    "relativeOutput": "Caminhos relativos",
+    "json": "Resultados JSON",
+    "empty": "Introduza caminhos ou carregue o exemplo.",
+    "complete": "{count} caminhos resolvidos.",
+    "helpTitle": "Regras e limites",
+    "syntaxHelp": "Apenas / separa componentes. Barras repetidas (incluindo // inicial) tornam-se /; . é removido e .. remove o componente anterior, parando na raiz. Barras finais são removidas, exceto na raiz. Entradas absolutas ignoram a base. Um caminho igual à base tem resultado relativo .; a ordem e os duplicados são preservados.",
+    "scopeHelp": "Resolução lexical, não realpath: sem acesso ao sistema de ficheiros, verificação de existência ou resolução de ligações simbólicas. Não verifica o confinamento numa sandbox. Maiúsculas e normalização Unicode não mudam. Barras invertidas, aspas, ~, $ e sequências % são literais; unidades Windows, expansões da shell e URL não são interpretados.",
+    "privacyHelp": "O processamento fica nesta página; as entradas não são guardadas. CRLF separa linhas; CR isolado, outros controlos C0, DEL e substitutos UTF-16 sem par são rejeitados. Os caminhos podem conter nomes privados; as exportações incluem a base e os caminhos introduzidos.",
+    "atLine": "Linha {line}.",
+    "errors": {
+      "limit": "Use no máximo {limit} unidades UTF-16 neste campo.",
+      "characters": "Caracteres de controlo, DEL e substitutos UTF-16 sem par não são suportados.",
+      "baseAbsolute": "Introduza um diretório base absoluto que comece por /.",
+      "empty": "Introduza pelo menos um caminho não vazio.",
+      "lines": "Use no máximo 100 linhas físicas, incluindo vazias.",
+      "pathLength": "Cada caminho deve conter no máximo 4096 unidades UTF-16."
+    },
+    "tableHint": "As células mostram uma pré-visualização de até três linhas. Os caminhos completos estão nas listas e no JSON abaixo."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "POSIX Path Resolver",
+      "description": "Resolve POSIX paths against a base directory locally. Normalize dot segments and repeated slashes, calculate relative paths, and copy or download text and JSON.",
+      "meta": {
+        "title": "POSIX Path Resolver",
+        "description": "Resolve POSIX paths against a base directory locally. Normalize dot segments and repeated slashes, calculate relative paths, and copy or download text and JSON.",
+        "keywords": "POSIX path resolver, normalize Unix path, relative path calculator, Linux paths, dot segments"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "Absolute base directory",
+    "input": "Paths, one per line",
+    "run": "Resolve paths",
+    "baseHint": "Required absolute POSIX directory; at most 4,096 UTF-16 units. The base is always treated as a directory.",
+    "hint": "At most 20,000 UTF-16 units, 100 physical lines including blanks, and 4,096 units per path. Empty lines are skipped; spaces are preserved.",
+    "normalizedBase": "Normalized base directory",
+    "table": "Resolved paths in input order",
+    "original": "Original path",
+    "absolute": "Absolute path",
+    "relative": "Relative to base",
+    "absoluteOutput": "Absolute paths",
+    "relativeOutput": "Relative paths",
+    "json": "JSON results",
+    "empty": "Enter paths or load the example.",
+    "complete": "Resolved {count} paths.",
+    "helpTitle": "Rules and limitations",
+    "syntaxHelp": "Only / separates components. Repeated slashes (including leading //) become /; . is removed and .. removes a preceding component, stopping at root. Trailing slashes are removed except at root. Absolute input ignores the base. A path equal to the base has relative result .; order and duplicates are preserved.",
+    "scopeHelp": "This is lexical resolution, not realpath: no filesystem access, existence check or symlink resolution. It is not a sandbox containment check. Case and Unicode normalization stay unchanged. Backslashes, quotes, ~, $ and % sequences are literal; Windows drives, shell expansions and URLs are not interpreted.",
+    "privacyHelp": "Processing stays on this page and inputs are not saved. CRLF becomes a line separator; lone CR, other C0 controls, DEL and unpaired UTF-16 surrogates are rejected. Paths may contain private names; exports include the base and input paths.",
+    "atLine": "Line {line}.",
+    "errors": {
+      "limit": "Use at most {limit} UTF-16 units in this field.",
+      "characters": "Control characters, DEL and unpaired UTF-16 surrogates are not supported.",
+      "baseAbsolute": "Enter an absolute base directory starting with /.",
+      "empty": "Enter at least one nonempty path.",
+      "lines": "Use at most 100 physical lines, including empty lines.",
+      "pathLength": "Each path must contain at most 4,096 UTF-16 units."
+    },
+    "tableHint": "Table cells preview up to three lines. Full paths are available in the lists and JSON below."
+  }
+}

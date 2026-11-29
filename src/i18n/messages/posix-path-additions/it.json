@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "posix-path-resolver": {
+      "name": "Risolutore di percorsi POSIX",
+      "description": "Risolvi localmente percorsi POSIX da una directory base. Normalizza punti e barre ripetute, calcola percorsi relativi ed esporta testo o JSON.",
+      "meta": {
+        "title": "Risolutore di percorsi POSIX",
+        "description": "Risolvi localmente percorsi POSIX da una directory base. Normalizza punti e barre ripetute, calcola percorsi relativi ed esporta testo o JSON.",
+        "keywords": "risoluzione percorsi POSIX, normalizzare percorso Unix, calcolare percorsi relativi, percorsi Linux"
+      }
+    }
+  },
+  "posixPath": {
+    "base": "Directory base assoluta",
+    "input": "Percorsi, uno per riga",
+    "run": "Risolvi percorsi",
+    "baseHint": "È richiesta una directory POSIX assoluta; massimo 4096 unità UTF-16. La base viene sempre trattata come directory.",
+    "hint": "Massimo 20.000 unità UTF-16, 100 righe fisiche comprese quelle vuote e 4096 unità per percorso. Le righe vuote vengono saltate; gli spazi restano.",
+    "normalizedBase": "Directory base normalizzata",
+    "table": "Percorsi risolti in ordine di inserimento",
+    "original": "Percorso originale",
+    "absolute": "Percorso assoluto",
+    "relative": "Relativo alla base",
+    "absoluteOutput": "Percorsi assoluti",
+    "relativeOutput": "Percorsi relativi",
+    "json": "Risultati JSON",
+    "empty": "Inserisci i percorsi o carica l’esempio.",
+    "complete": "Risolti {count} percorsi.",
+    "helpTitle": "Regole e limiti",
+    "syntaxHelp": "Solo / separa i componenti. Le barre ripetute (anche // iniziale) diventano /; . viene eliminato e .. rimuove il componente precedente senza oltrepassare la radice. Le barre finali vengono eliminate tranne alla radice. I percorsi assoluti ignorano la base. Se il percorso coincide con la base, il risultato relativo è .; ordine e duplicati restano invariati.",
+    "scopeHelp": "Risoluzione lessicale, non realpath: nessun accesso al file system, controllo di esistenza o risoluzione di link simbolici. Non verifica il confinamento in una sandbox. Maiuscole e normalizzazione Unicode restano invariate. Barre inverse, virgolette, ~, $ e sequenze % sono letterali; unità Windows, espansioni shell e URL non vengono interpretati.",
+    "privacyHelp": "L’elaborazione resta su questa pagina; i dati non vengono salvati. CRLF separa le righe; CR isolato, altri controlli C0, DEL e surrogati UTF-16 non appaiati vengono rifiutati. I percorsi possono contenere nomi privati; le esportazioni includono base e percorsi inseriti.",
+    "atLine": "Riga {line}.",
+    "errors": {
+      "limit": "Usa al massimo {limit} unità UTF-16 in questo campo.",
+      "characters": "Caratteri di controllo, DEL e surrogati UTF-16 non appaiati non sono supportati.",
+      "baseAbsolute": "Inserisci una directory base assoluta che inizi con /.",
+      "empty": "Inserisci almeno un percorso non vuoto.",
+      "lines": "Usa al massimo 100 righe fisiche, comprese quelle vuote.",
+      "pathLength": "Ogni percorso deve contenere al massimo 4096 unità UTF-16."
+    },
+    "tableHint": "Le celle mostrano un’anteprima di massimo tre righe. I percorsi completi sono negli elenchi e nel JSON qui sotto."
+  }
+}
