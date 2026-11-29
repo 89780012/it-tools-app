@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "coordinate-distance-calculator": {
+      "name": "Coordinate Distance Calculator",
+      "description": "Calculate great-circle distance, initial bearings and the spherical midpoint between two GPS coordinates locally.",
+      "meta": {
+        "title": "Great-circle Distance & Bearing Calculator",
+        "description": "Find the shortest spherical distance between latitude/longitude pairs in kilometers, miles and nautical miles. Inspect bearings and midpoint, then copy or download the summary.",
+        "keywords": "coordinate distance calculator, great circle distance, GPS distance, latitude longitude, initial bearing, spherical midpoint, nautical miles"
+      }
+    }
+  },
+  "coordinateDistance": {
+    "pointA": "Point A",
+    "pointB": "Point B",
+    "latitudeA": "Latitude A (°)",
+    "longitudeA": "Longitude A (°)",
+    "latitudeB": "Latitude B (°)",
+    "longitudeB": "Longitude B (°)",
+    "run": "Calculate",
+    "swap": "Swap points",
+    "kilometers": "Distance (km)",
+    "miles": "Distance (mi)",
+    "nauticalMiles": "Distance (nmi)",
+    "angle": "Central angle (°)",
+    "bearingAB": "Initial bearing A → B (°)",
+    "bearingBA": "Initial bearing B → A (°)",
+    "midLatitude": "Midpoint latitude (°)",
+    "midLongitude": "Midpoint longitude (°)",
+    "unavailable": "Undefined",
+    "summary": "Copyable summary",
+    "empty": "Enter both coordinate pairs, then calculate.",
+    "hint": "Use decimal degrees with a dot: latitude −90 to 90, longitude −180 to 180. Negative means south or west. No DMS or scientific notation. Limit: 100 characters per field. Ctrl/Cmd+Enter calculates.",
+    "model": "Uses a spherical Earth with mean radius 6371.0088 km. Distances follow the shortest great-circle arc, not roads, terrain or an ellipsoid. Altitude is ignored; displayed precision does not imply measurement accuracy.",
+    "degenerate": "Bearings are clockwise from true north. Coincident or nearly antipodal points have no stable bearing; bearings at poles are omitted. Antipodal points have no unique midpoint. Midpoint longitude at a pole is shown as 0°.",
+    "errors": {
+      "latitude": "Enter a decimal latitude from −90 to 90.",
+      "longitude": "Enter a decimal longitude from −180 to 180.",
+      "inputLimit": "This field exceeds 100 characters."
+    }
+  }
+}

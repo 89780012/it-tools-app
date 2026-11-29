@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "coordinate-distance-calculator": {
+      "name": "Koordinaten-Entfernungsrechner",
+      "description": "Großkreisentfernung, Anfangspeilungen und Kugelmittelpunkt zwischen zwei GPS-Koordinaten lokal berechnen.",
+      "meta": {
+        "title": "Großkreisentfernung und Peilung berechnen",
+        "description": "Kürzeste Kugelentfernung zwischen zwei Koordinatenpaaren in Kilometern, Meilen und Seemeilen berechnen. Peilungen und Mittelpunkt anzeigen, Ergebnis kopieren oder herunterladen.",
+        "keywords": "Koordinaten Entfernung, Großkreisentfernung, GPS Abstand, Breitengrad Längengrad, Anfangspeilung, Kugelmittelpunkt, Seemeilen"
+      }
+    }
+  },
+  "coordinateDistance": {
+    "pointA": "Punkt A",
+    "pointB": "Punkt B",
+    "latitudeA": "Breitengrad A (°)",
+    "longitudeA": "Längengrad A (°)",
+    "latitudeB": "Breitengrad B (°)",
+    "longitudeB": "Längengrad B (°)",
+    "run": "Berechnen",
+    "swap": "Punkte tauschen",
+    "kilometers": "Entfernung (km)",
+    "miles": "Entfernung (mi)",
+    "nauticalMiles": "Entfernung (nmi)",
+    "angle": "Zentriwinkel (°)",
+    "bearingAB": "Anfangspeilung A → B (°)",
+    "bearingBA": "Anfangspeilung B → A (°)",
+    "midLatitude": "Mittelpunkt: Breitengrad (°)",
+    "midLongitude": "Mittelpunkt: Längengrad (°)",
+    "unavailable": "Nicht definiert",
+    "summary": "Kopierbare Zusammenfassung",
+    "empty": "Beide Koordinatenpaare eingeben und berechnen.",
+    "hint": "Dezimalgrad mit Punkt eingeben: Breitengrad −90 bis 90, Längengrad −180 bis 180. Negative Werte bedeuten Süd oder West. Keine Grad-Minuten-Sekunden oder Exponentialschreibweise. Maximal 100 Zeichen je Feld. Berechnen mit Strg/Cmd+Enter.",
+    "model": "Kugelförmige Erde mit mittlerem Radius von 6371.0088 km. Die Entfernung folgt dem kürzesten Großkreisbogen, keinen Straßen, Geländeformen oder einem Ellipsoid. Höhe bleibt unberücksichtigt; Nachkommastellen sind keine Genauigkeitsangabe.",
+    "degenerate": "Peilungen verlaufen im Uhrzeigersinn ab geografisch Nord. Bei gleichen oder nahezu antipodalen Punkten ist keine stabile Peilung möglich; an Polen wird sie ausgelassen. Antipoden haben keinen eindeutigen Mittelpunkt. Am Pol wird dessen Längengrad als 0° angezeigt.",
+    "errors": {
+      "latitude": "Dezimalen Breitengrad von −90 bis 90 eingeben.",
+      "longitude": "Dezimalen Längengrad von −180 bis 180 eingeben.",
+      "inputLimit": "Dieses Feld überschreitet 100 Zeichen."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "coordinate-distance-calculator": {
+      "name": "Calculateur de distance entre coordonnées",
+      "description": "Calculez localement la distance orthodromique, les caps initiaux et le point médian sphérique entre deux coordonnées GPS.",
+      "meta": {
+        "title": "Calcul de distance orthodromique et de cap",
+        "description": "Calculez la plus courte distance sphérique entre deux couples latitude/longitude en kilomètres, milles et milles marins. Consultez les caps et le point médian, puis copiez ou téléchargez le résumé.",
+        "keywords": "distance entre coordonnées, orthodromie, distance GPS, latitude longitude, cap initial, point médian sphérique, milles marins"
+      }
+    }
+  },
+  "coordinateDistance": {
+    "pointA": "Point A",
+    "pointB": "Point B",
+    "latitudeA": "Latitude A (°)",
+    "longitudeA": "Longitude A (°)",
+    "latitudeB": "Latitude B (°)",
+    "longitudeB": "Longitude B (°)",
+    "run": "Calculer",
+    "swap": "Inverser les points",
+    "kilometers": "Distance (km)",
+    "miles": "Distance (mi)",
+    "nauticalMiles": "Distance (nmi)",
+    "angle": "Angle au centre (°)",
+    "bearingAB": "Cap initial A → B (°)",
+    "bearingBA": "Cap initial B → A (°)",
+    "midLatitude": "Latitude du point médian (°)",
+    "midLongitude": "Longitude du point médian (°)",
+    "unavailable": "Non défini",
+    "summary": "Résumé à copier",
+    "empty": "Saisissez les deux couples de coordonnées, puis calculez.",
+    "hint": "Utilisez des degrés décimaux avec un point : latitude de −90 à 90, longitude de −180 à 180. Les valeurs négatives indiquent le sud ou l’ouest. Ni degrés-minutes-secondes ni notation scientifique. Limite : 100 caractères par champ. Ctrl/Cmd+Entrée lance le calcul.",
+    "model": "La Terre est modélisée par une sphère de rayon moyen 6371.0088 km. La distance suit le plus court arc de grand cercle, sans tenir compte des routes, du relief ou d’un ellipsoïde. L’altitude est ignorée ; les décimales affichées ne garantissent pas la précision.",
+    "degenerate": "Les caps sont mesurés dans le sens horaire depuis le nord vrai. Les points confondus ou presque antipodaux n’ont pas de cap stable ; les caps aux pôles sont omis. Les antipodes n’ont pas de point médian unique. Au pôle, sa longitude est affichée à 0°.",
+    "errors": {
+      "latitude": "Saisissez une latitude décimale de −90 à 90.",
+      "longitude": "Saisissez une longitude décimale de −180 à 180.",
+      "inputLimit": "Ce champ dépasse 100 caractères."
+    }
+  }
+}

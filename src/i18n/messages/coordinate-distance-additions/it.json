@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "coordinate-distance-calculator": {
+      "name": "Calcolatore di distanza tra coordinate",
+      "description": "Calcola localmente la distanza ortodromica, le rotte iniziali e il punto medio sferico tra due coordinate GPS.",
+      "meta": {
+        "title": "Calcolo della distanza ortodromica e della rotta",
+        "description": "Trova la distanza sferica più breve tra due coppie di latitudine e longitudine in chilometri, miglia e miglia nautiche. Consulta rotte e punto medio, copia o scarica il riepilogo.",
+        "keywords": "distanza tra coordinate, distanza ortodromica, distanza GPS, latitudine longitudine, rotta iniziale, punto medio sferico, miglia nautiche"
+      }
+    }
+  },
+  "coordinateDistance": {
+    "pointA": "Punto A",
+    "pointB": "Punto B",
+    "latitudeA": "Latitudine A (°)",
+    "longitudeA": "Longitudine A (°)",
+    "latitudeB": "Latitudine B (°)",
+    "longitudeB": "Longitudine B (°)",
+    "run": "Calcola",
+    "swap": "Scambia i punti",
+    "kilometers": "Distanza (km)",
+    "miles": "Distanza (mi)",
+    "nauticalMiles": "Distanza (nmi)",
+    "angle": "Angolo al centro (°)",
+    "bearingAB": "Rotta iniziale A → B (°)",
+    "bearingBA": "Rotta iniziale B → A (°)",
+    "midLatitude": "Latitudine del punto medio (°)",
+    "midLongitude": "Longitudine del punto medio (°)",
+    "unavailable": "Non definito",
+    "summary": "Riepilogo da copiare",
+    "empty": "Inserisci entrambe le coppie di coordinate, poi calcola.",
+    "hint": "Usa gradi decimali con il punto: latitudine da −90 a 90, longitudine da −180 a 180. I negativi indicano sud o ovest. Niente gradi-minuti-secondi o notazione scientifica. Massimo 100 caratteri per campo. Ctrl/Cmd+Invio avvia il calcolo.",
+    "model": "Usa una Terra sferica con raggio medio di 6371.0088 km. La distanza segue l’arco di cerchio massimo più breve, non strade, rilievi o un ellissoide. L’altitudine è ignorata; i decimali non indicano l’accuratezza della misura.",
+    "degenerate": "Le rotte si misurano in senso orario dal nord vero. Punti coincidenti o quasi antipodali non hanno una rotta stabile; le rotte ai poli sono omesse. Gli antipodi non hanno un punto medio unico. Se il punto medio è un polo, la sua longitudine è indicata come 0°.",
+    "errors": {
+      "latitude": "Inserisci una latitudine decimale da −90 a 90.",
+      "longitude": "Inserisci una longitudine decimale da −180 a 180.",
+      "inputLimit": "Questo campo supera i 100 caratteri."
+    }
+  }
+}

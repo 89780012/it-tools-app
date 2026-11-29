@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "coordinate-distance-calculator": {
+      "name": "Calculadora de distancia entre coordenadas",
+      "description": "Calcula localmente la distancia de círculo máximo, los rumbos iniciales y el punto medio esférico entre dos coordenadas GPS.",
+      "meta": {
+        "title": "Calcular distancia geodésica esférica y rumbo",
+        "description": "Obtén la distancia esférica más corta entre dos pares de latitud y longitud en kilómetros, millas y millas náuticas. Consulta los rumbos y el punto medio, copia o descarga el resumen.",
+        "keywords": "distancia entre coordenadas, círculo máximo, distancia GPS, latitud longitud, rumbo inicial, punto medio esférico, millas náuticas"
+      }
+    }
+  },
+  "coordinateDistance": {
+    "pointA": "Punto A",
+    "pointB": "Punto B",
+    "latitudeA": "Latitud A (°)",
+    "longitudeA": "Longitud A (°)",
+    "latitudeB": "Latitud B (°)",
+    "longitudeB": "Longitud B (°)",
+    "run": "Calcular",
+    "swap": "Intercambiar puntos",
+    "kilometers": "Distancia (km)",
+    "miles": "Distancia (mi)",
+    "nauticalMiles": "Distancia (nmi)",
+    "angle": "Ángulo central (°)",
+    "bearingAB": "Rumbo inicial A → B (°)",
+    "bearingBA": "Rumbo inicial B → A (°)",
+    "midLatitude": "Latitud del punto medio (°)",
+    "midLongitude": "Longitud del punto medio (°)",
+    "unavailable": "No definido",
+    "summary": "Resumen para copiar",
+    "empty": "Introduce ambos pares de coordenadas y calcula.",
+    "hint": "Usa grados decimales con punto: latitud de −90 a 90 y longitud de −180 a 180. Los negativos indican sur u oeste. No se admiten grados-minutos-segundos ni notación científica. Máximo 100 caracteres por campo. Ctrl/Cmd+Enter calcula.",
+    "model": "Utiliza una Tierra esférica con radio medio de 6371.0088 km. La distancia sigue el arco de círculo máximo más corto, no carreteras, relieve ni un elipsoide. Se ignora la altitud; los decimales no indican precisión de medida.",
+    "degenerate": "Los rumbos se miden desde el norte verdadero en sentido horario. Los puntos coincidentes o casi antípodas no tienen un rumbo estable; se omiten los rumbos en los polos. Los antípodas no tienen un punto medio único. Si el punto medio es un polo, su longitud se muestra como 0°.",
+    "errors": {
+      "latitude": "Introduce una latitud decimal de −90 a 90.",
+      "longitude": "Introduce una longitud decimal de −180 a 180.",
+      "inputLimit": "Este campo supera los 100 caracteres."
+    }
+  }
+}

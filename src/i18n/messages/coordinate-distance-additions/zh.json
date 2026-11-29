@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "coordinate-distance-calculator": {
+      "name": "地理坐标距离计算器",
+      "description": "在浏览器本地计算两组 GPS 经纬度之间的大圆距离、初始方位角和球面中点。",
+      "meta": {
+        "title": "经纬度距离与方位角计算器",
+        "description": "输入两组经纬度，计算最短球面距离，支持千米、英里和海里；查看初始方位角与球面中点，复制或下载完整摘要。",
+        "keywords": "经纬度距离计算器,大圆距离,GPS距离,初始方位角,球面中点,海里,地理坐标"
+      }
+    }
+  },
+  "coordinateDistance": {
+    "pointA": "点 A",
+    "pointB": "点 B",
+    "latitudeA": "纬度 A（°）",
+    "longitudeA": "经度 A（°）",
+    "latitudeB": "纬度 B（°）",
+    "longitudeB": "经度 B（°）",
+    "run": "计算",
+    "swap": "交换两点",
+    "kilometers": "距离（km）",
+    "miles": "距离（mi）",
+    "nauticalMiles": "距离（nmi）",
+    "angle": "球心角（°）",
+    "bearingAB": "初始方位角 A → B（°）",
+    "bearingBA": "初始方位角 B → A（°）",
+    "midLatitude": "中点纬度（°）",
+    "midLongitude": "中点经度（°）",
+    "unavailable": "未定义",
+    "summary": "可复制摘要",
+    "empty": "输入两组经纬度，然后计算。",
+    "hint": "使用小数点表示十进制度数：纬度 −90 至 90，经度 −180 至 180。负数表示南纬或西经。不支持度分秒或科学计数法。每项最多 100 个字符。Ctrl/Cmd+Enter 可计算。",
+    "model": "采用平均半径为 6371.0088 km 的球形地球模型。距离沿最短大圆弧计算，不代表道路、地形或椭球距离，不考虑海拔；显示的小数位数不代表测量精度。",
+    "degenerate": "方位角从真北顺时针计算。重合或接近对跖的两点没有稳定的方位角，极点的方位角也不显示。对跖点没有唯一中点；中点位于极点时，经度显示为 0°。",
+    "errors": {
+      "latitude": "请输入 −90 至 90 的十进制纬度。",
+      "longitude": "请输入 −180 至 180 的十进制经度。",
+      "inputLimit": "此项超过 100 个字符。"
+    }
+  }
+}
