@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "http-link-parser": {
+      "name": "HTTP Link Header Parser",
+      "description": "Inspect pagination and preload links in an HTTP Link header locally. View targets and parameters, then copy or download a normalized value and JSON.",
+      "meta": {
+        "title": "HTTP Link Header Parser",
+        "description": "Inspect pagination and preload links in an HTTP Link header locally. View targets and parameters, then copy or download a normalized value and JSON.",
+        "keywords": "HTTP Link header, Link parser, pagination links, preload, rel parameter, RFC 8288"
+      }
+    }
+  },
+  "httpLink": {
+    "header": "Link header or field value",
+    "run": "Parse Link header",
+    "hint": "One field value, optionally prefixed with Link:. ASCII only; at most 16,384 characters, 100 links and 50 parameters per link.",
+    "links": "Parsed links",
+    "target": "Target reference",
+    "relation": "Relation (rel)",
+    "emptyTarget": "Empty reference",
+    "none": "No value",
+    "emptyValue": "Empty value",
+    "normalized": "Normalized Link value",
+    "json": "JSON results",
+    "empty": "Paste a Link header or load the example.",
+    "count": "Links parsed: {count}",
+    "helpTitle": "Input rules and scope",
+    "syntaxHelp": "Separate links with commas and wrap each target in <…>. Commas and semicolons inside targets or quoted parameter values stay intact. Use one line; folded headers, empty list members and trailing separators are rejected.",
+    "valuesHelp": "Parameter names become lowercase; target text, parameter values, order and repeated targets are preserved. Quoted escapes are decoded and quoting is normalized. Duplicate names within a link are rejected ignoring case. Valueless parameters are allowed; JSON uses null for them and \"\" for empty quoted values.",
+    "scopeHelp": "Checks field structure, URI characters and percent escapes only. Empty and relative references are accepted. No URI resolution, full URI validation, relation registration checks, extended-parameter decoding or preload behavior checks. Targets are not opened or fetched; inputs are not saved or sent. JSON uses links, target, parameters, name, value and normalized fields.",
+    "errors": {
+      "required": "Enter a Link field value.",
+      "length": "Use at most 16,384 input characters.",
+      "ascii": "Use printable ASCII and tabs only; line breaks and non-ASCII text are not accepted.",
+      "syntax": "Character {position}: invalid Link field structure or unfinished quoted value.",
+      "target": "Character {position}: invalid target character or percent escape.",
+      "duplicate": "Character {position}: duplicate parameter name in this link.",
+      "links": "Use at most 100 links.",
+      "parameters": "Use at most 50 parameters per link."
+    }
+  }
+}

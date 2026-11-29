@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "http-link-parser": {
+      "name": "HTTP-Link-Header analysieren",
+      "description": "Paginierungs- und Preload-Links aus einem HTTP-Link-Header lokal analysieren. Ziele und Parameter prüfen und den normalisierten Wert sowie JSON kopieren oder herunterladen.",
+      "meta": {
+        "title": "HTTP-Link-Header analysieren",
+        "description": "Paginierungs- und Preload-Links aus einem HTTP-Link-Header lokal analysieren. Ziele und Parameter prüfen und den normalisierten Wert sowie JSON kopieren oder herunterladen.",
+        "keywords": "HTTP Link Header, Link Analyse, Paginierung, Preload, rel Parameter, RFC 8288"
+      }
+    }
+  },
+  "httpLink": {
+    "header": "Link-Header oder Feldwert",
+    "run": "Link-Header analysieren",
+    "hint": "Ein Feldwert, optional mit Link: davor. Nur ASCII; höchstens 16.384 Zeichen, 100 Links und 50 Parameter je Link.",
+    "links": "Analysierte Links",
+    "target": "Zielreferenz",
+    "relation": "Beziehung (rel)",
+    "emptyTarget": "Leere Referenz",
+    "none": "Ohne Wert",
+    "emptyValue": "Leerer Wert",
+    "normalized": "Normalisierter Link-Wert",
+    "json": "JSON-Ergebnisse",
+    "empty": "Link-Header einfügen oder Beispiel laden.",
+    "count": "Analysierte Links: {count}",
+    "helpTitle": "Eingaberegeln und Funktionsumfang",
+    "syntaxHelp": "Links durch Kommas trennen und jedes Ziel in <…> einschließen. Kommas und Semikolons in Zielen oder in Anführungszeichen bleiben erhalten. Nur eine Zeile verwenden; gefaltete Header, leere Listenelemente und abschließende Trennzeichen werden abgelehnt.",
+    "valuesHelp": "Parameternamen werden kleingeschrieben; Zieltext, Werte, Reihenfolge und wiederholte Ziele bleiben erhalten. Escapes in Anführungszeichen werden aufgelöst und Anführungszeichen normalisiert. Doppelte Namen je Link werden unabhängig von der Großschreibung abgelehnt. Wertlose Parameter sind erlaubt: JSON verwendet dafür null und für leere Zeichenketten \"\".",
+    "scopeHelp": "Prüft nur Feldstruktur, URI-Zeichen und Prozent-Escapes. Leere und relative Referenzen sind erlaubt. Keine URI-Auflösung oder vollständige URI-Prüfung, keine Prüfung registrierter Beziehungen oder des Preload-Verhaltens und keine Dekodierung erweiterter Parameter. Ziele werden nicht geöffnet oder abgerufen; Eingaben werden nicht gespeichert oder gesendet. JSON-Felder: links, target, parameters, name, value und normalized.",
+    "errors": {
+      "required": "Bitte einen Link-Feldwert eingeben.",
+      "length": "Höchstens 16.384 Zeichen verwenden.",
+      "ascii": "Nur druckbares ASCII und Tabulatoren verwenden; Zeilenumbrüche und Nicht-ASCII-Text sind nicht erlaubt.",
+      "syntax": "Zeichen {position}: ungültige Link-Struktur oder nicht geschlossener Wert in Anführungszeichen.",
+      "target": "Zeichen {position}: ungültiges Zielzeichen oder Prozent-Escape.",
+      "duplicate": "Zeichen {position}: doppelter Parametername in diesem Link.",
+      "links": "Höchstens 100 Links verwenden.",
+      "parameters": "Höchstens 50 Parameter je Link verwenden."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "http-link-parser": {
+      "name": "Analyseur d’en-têtes HTTP Link",
+      "description": "Analysez localement les liens de pagination et de préchargement d’un en-tête HTTP Link. Consultez les cibles et paramètres, puis copiez ou téléchargez la valeur normalisée et le JSON.",
+      "meta": {
+        "title": "Analyseur d’en-têtes HTTP Link",
+        "description": "Analysez localement les liens de pagination et de préchargement d’un en-tête HTTP Link. Consultez les cibles et paramètres, puis copiez ou téléchargez la valeur normalisée et le JSON.",
+        "keywords": "en-tête HTTP Link, analyse Link, liens de pagination, préchargement, paramètre rel, RFC 8288"
+      }
+    }
+  },
+  "httpLink": {
+    "header": "En-tête Link ou valeur du champ",
+    "run": "Analyser l’en-tête Link",
+    "hint": "Une valeur de champ, avec le préfixe Link: facultatif. ASCII uniquement ; au plus 16 384 caractères, 100 liens et 50 paramètres par lien.",
+    "links": "Liens analysés",
+    "target": "Référence cible",
+    "relation": "Relation (rel)",
+    "emptyTarget": "Référence vide",
+    "none": "Sans valeur",
+    "emptyValue": "Valeur vide",
+    "normalized": "Valeur Link normalisée",
+    "json": "Résultats JSON",
+    "empty": "Collez un en-tête Link ou chargez l’exemple.",
+    "count": "Liens analysés : {count}",
+    "helpTitle": "Règles de saisie et portée",
+    "syntaxHelp": "Séparez les liens par des virgules et placez chaque cible entre <…>. Les virgules et points-virgules dans les cibles ou les valeurs entre guillemets sont conservés. Utilisez une seule ligne ; les en-têtes repliés, éléments vides et séparateurs finaux sont refusés.",
+    "valuesHelp": "Les noms de paramètres passent en minuscules ; les cibles, valeurs, ordre et cibles répétées sont conservés. Les échappements entre guillemets sont décodés et les guillemets normalisés. Les noms dupliqués dans un lien sont refusés sans distinction de casse. Les paramètres sans valeur sont acceptés : JSON utilise null pour ceux-ci et \"\" pour une chaîne vide entre guillemets.",
+    "scopeHelp": "Vérifie uniquement la structure du champ, les caractères URI et les échappements en pourcentage. Accepte les références vides et relatives. Ne résout pas les URI, ne les valide pas entièrement, ne vérifie ni les relations enregistrées ni le préchargement et ne décode pas les paramètres étendus. Aucune cible n’est ouverte ou demandée ; les saisies ne sont ni enregistrées ni envoyées. Champs JSON : links, target, parameters, name, value et normalized.",
+    "errors": {
+      "required": "Saisissez une valeur de champ Link.",
+      "length": "Utilisez au plus 16 384 caractères.",
+      "ascii": "Utilisez uniquement de l’ASCII imprimable et des tabulations ; les sauts de ligne et les caractères non ASCII sont refusés.",
+      "syntax": "Caractère {position} : structure Link incorrecte ou guillemet non fermé.",
+      "target": "Caractère {position} : caractère de cible ou échappement en pourcentage incorrect.",
+      "duplicate": "Caractère {position} : nom de paramètre dupliqué dans ce lien.",
+      "links": "Utilisez au plus 100 liens.",
+      "parameters": "Utilisez au plus 50 paramètres par lien."
+    }
+  }
+}

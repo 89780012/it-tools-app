@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "http-link-parser": {
+      "name": "Analisador de cabeçalhos HTTP Link",
+      "description": "Analise localmente links de paginação e pré-carregamento de um cabeçalho HTTP Link. Veja destinos e parâmetros e copie ou baixe o valor normalizado e o JSON.",
+      "meta": {
+        "title": "Analisador de cabeçalhos HTTP Link",
+        "description": "Analise localmente links de paginação e pré-carregamento de um cabeçalho HTTP Link. Veja destinos e parâmetros e copie ou baixe o valor normalizado e o JSON.",
+        "keywords": "cabeçalho HTTP Link, analisar Link, links de paginação, pré-carregamento, parâmetro rel, RFC 8288"
+      }
+    }
+  },
+  "httpLink": {
+    "header": "Cabeçalho Link ou valor do campo",
+    "run": "Analisar cabeçalho Link",
+    "hint": "Um valor de campo, com prefixo Link: opcional. Apenas ASCII; no máximo 16.384 caracteres, 100 links e 50 parâmetros por link.",
+    "links": "Links analisados",
+    "target": "Referência de destino",
+    "relation": "Relação (rel)",
+    "emptyTarget": "Referência vazia",
+    "none": "Sem valor",
+    "emptyValue": "Valor vazio",
+    "normalized": "Valor Link normalizado",
+    "json": "Resultados JSON",
+    "empty": "Cole um cabeçalho Link ou carregue o exemplo.",
+    "count": "Links analisados: {count}",
+    "helpTitle": "Regras de entrada e escopo",
+    "syntaxHelp": "Separe os links com vírgulas e coloque cada destino entre <…>. Vírgulas e pontos e vírgulas em destinos ou valores entre aspas são preservados. Use uma só linha; cabeçalhos com continuação, itens vazios e separadores finais são rejeitados.",
+    "valuesHelp": "Os nomes dos parâmetros passam a minúsculas; destinos, valores, ordem e destinos repetidos são preservados. Os escapes entre aspas são decodificados e as aspas normalizadas. Nomes duplicados no mesmo link são rejeitados sem distinguir maiúsculas. Parâmetros sem valor são aceitos: o JSON usa null para eles e \"\" para valores vazios entre aspas.",
+    "scopeHelp": "Verifica apenas a estrutura do campo, caracteres URI e escapes percentuais. Aceita referências vazias e relativas. Não resolve nem valida completamente URIs, não verifica relações registradas ou o pré-carregamento e não decodifica parâmetros estendidos. Não abre nem solicita destinos; não salva nem envia entradas. Campos JSON: links, target, parameters, name, value e normalized.",
+    "errors": {
+      "required": "Insira um valor do campo Link.",
+      "length": "Use no máximo 16.384 caracteres.",
+      "ascii": "Use apenas ASCII imprimível e tabulações; quebras de linha e texto não ASCII não são aceitos.",
+      "syntax": "Caractere {position}: estrutura Link inválida ou valor entre aspas não fechado.",
+      "target": "Caractere {position}: caractere de destino ou escape percentual inválido.",
+      "duplicate": "Caractere {position}: nome de parâmetro duplicado neste link.",
+      "links": "Use no máximo 100 links.",
+      "parameters": "Use no máximo 50 parâmetros por link."
+    }
+  }
+}

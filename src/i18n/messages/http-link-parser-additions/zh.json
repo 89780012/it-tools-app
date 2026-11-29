@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "http-link-parser": {
+      "name": "HTTP Link 响应头解析器",
+      "description": "在本地解析 HTTP Link 头中的分页和预加载链接，查看目标与参数，复制或下载规范化头值和 JSON。",
+      "meta": {
+        "title": "HTTP Link 响应头解析器",
+        "description": "在本地解析 HTTP Link 头中的分页和预加载链接，查看目标与参数，复制或下载规范化头值和 JSON。",
+        "keywords": "HTTP Link响应头, Link解析, 分页链接, 预加载, rel参数, RFC 8288"
+      }
+    }
+  },
+  "httpLink": {
+    "header": "Link 响应头或字段值",
+    "run": "解析 Link 头",
+    "hint": "输入一个字段值，可带 Link: 前缀。仅限 ASCII；最多 16,384 个字符、100 个链接，每个链接最多 50 个参数。",
+    "links": "解析出的链接",
+    "target": "目标引用",
+    "relation": "关系（rel）",
+    "emptyTarget": "空引用",
+    "none": "无值",
+    "emptyValue": "空值",
+    "normalized": "规范化 Link 头值",
+    "json": "JSON 结果",
+    "empty": "粘贴 Link 头或载入示例。",
+    "count": "已解析 {count} 个链接",
+    "helpTitle": "输入规则与适用范围",
+    "syntaxHelp": "用逗号分隔链接，目标放在 <…> 中。目标内部或带引号的参数值中的逗号和分号保持原样。仅接受单行；拒绝折行头、空列表项和末尾分隔符。",
+    "valuesHelp": "参数名转为小写；保留目标文本、参数值、顺序和重复目标。解码引号内的转义并规范化引号。单个链接中不允许参数名重复，比较时忽略大小写。允许无值参数，JSON 用 null 表示无值，用 \"\" 表示带引号的空值。",
+    "scopeHelp": "仅检查头字段结构、URI 字符和百分号转义。接受空引用和相对引用。不解析相对地址、不完整验证 URI、不检查关系注册或预加载行为，也不解码扩展参数。不会打开或请求目标，不保存或发送输入。JSON 固定字段为 links、target、parameters、name、value 和 normalized。",
+    "errors": {
+      "required": "请输入 Link 字段值。",
+      "length": "输入最多 16,384 个字符。",
+      "ascii": "仅允许可打印 ASCII 和制表符，不接受换行和非 ASCII 文本。",
+      "syntax": "第 {position} 个字符：Link 头结构无效或引号未闭合。",
+      "target": "第 {position} 个字符：目标字符或百分号转义无效。",
+      "duplicate": "第 {position} 个字符：此链接的参数名重复。",
+      "links": "最多输入 100 个链接。",
+      "parameters": "每个链接最多 50 个参数。"
+    }
+  }
+}

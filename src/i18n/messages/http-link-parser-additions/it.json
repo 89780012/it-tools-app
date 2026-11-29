@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "http-link-parser": {
+      "name": "Analizzatore di intestazioni HTTP Link",
+      "description": "Analizza localmente i link di paginazione e precaricamento di un’intestazione HTTP Link. Esamina destinazioni e parametri, poi copia o scarica il valore normalizzato e il JSON.",
+      "meta": {
+        "title": "Analizzatore di intestazioni HTTP Link",
+        "description": "Analizza localmente i link di paginazione e precaricamento di un’intestazione HTTP Link. Esamina destinazioni e parametri, poi copia o scarica il valore normalizzato e il JSON.",
+        "keywords": "intestazione HTTP Link, analisi Link, link di paginazione, precaricamento, parametro rel, RFC 8288"
+      }
+    }
+  },
+  "httpLink": {
+    "header": "Intestazione Link o valore del campo",
+    "run": "Analizza intestazione Link",
+    "hint": "Un valore di campo, con prefisso Link: facoltativo. Solo ASCII; massimo 16.384 caratteri, 100 link e 50 parametri per link.",
+    "links": "Link analizzati",
+    "target": "Riferimento di destinazione",
+    "relation": "Relazione (rel)",
+    "emptyTarget": "Riferimento vuoto",
+    "none": "Senza valore",
+    "emptyValue": "Valore vuoto",
+    "normalized": "Valore Link normalizzato",
+    "json": "Risultati JSON",
+    "empty": "Incolla un’intestazione Link o carica l’esempio.",
+    "count": "Link analizzati: {count}",
+    "helpTitle": "Regole di inserimento e ambito",
+    "syntaxHelp": "Separa i link con virgole e racchiudi ogni destinazione tra <…>. Virgole e punti e virgola nelle destinazioni o nei valori tra virgolette restano invariati. Usa una sola riga; intestazioni ripiegate, elementi vuoti e separatori finali vengono rifiutati.",
+    "valuesHelp": "I nomi dei parametri diventano minuscoli; testo delle destinazioni, valori, ordine e destinazioni ripetute sono preservati. Gli escape tra virgolette vengono decodificati e le virgolette normalizzate. Nomi duplicati nello stesso link vengono rifiutati senza distinguere maiuscole e minuscole. Sono ammessi parametri senza valore: JSON usa null per questi e \"\" per valori vuoti tra virgolette.",
+    "scopeHelp": "Controlla solo struttura del campo, caratteri URI ed escape percentuali. Accetta riferimenti vuoti e relativi. Non risolve né convalida completamente gli URI, non verifica relazioni registrate o precaricamento e non decodifica parametri estesi. Le destinazioni non vengono aperte o richieste; gli input non vengono salvati o inviati. Campi JSON: links, target, parameters, name, value e normalized.",
+    "errors": {
+      "required": "Inserisci un valore del campo Link.",
+      "length": "Usa al massimo 16.384 caratteri.",
+      "ascii": "Usa solo ASCII stampabile e tabulazioni; a capo e testo non ASCII non sono ammessi.",
+      "syntax": "Carattere {position}: struttura Link non valida o valore tra virgolette non chiuso.",
+      "target": "Carattere {position}: carattere di destinazione o escape percentuale non valido.",
+      "duplicate": "Carattere {position}: nome di parametro duplicato in questo link.",
+      "links": "Usa al massimo 100 link.",
+      "parameters": "Usa al massimo 50 parametri per link."
+    }
+  }
+}
