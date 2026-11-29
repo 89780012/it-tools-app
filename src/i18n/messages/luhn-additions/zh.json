@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "luhn-checker": {
+      "name": "Luhn 校验与校验位生成",
+      "description": "批量验证编号的 Luhn 校验和，或在本地为编号补齐校验位。保留前导零，可导出 TSV 结果。",
+      "meta": {
+        "title": "Luhn 校验器 — 批量验证与校验位生成",
+        "description": "在浏览器中验证 Luhn 模 10 校验和并生成校验位。支持批量编号、保留前导零、复制及下载 TSV 结果。",
+        "keywords": "Luhn校验, 校验位生成, 模10, 校验和验证, 编号校验"
+      }
+    }
+  },
+  "luhn": {
+    "mode": "操作",
+    "validate": "验证完整编号",
+    "generate": "生成并追加校验位",
+    "data": "编号，每行一个",
+    "run": "计算",
+    "output": "结果（TSV）",
+    "emptyResult": "输入编号并计算，即可查看结果。",
+    "hint": "最多 {limit} 个 UTF-16 输入单元、{rows} 个非空行。忽略空行和 ASCII 空格，移除连字符。",
+    "rules": "验证模式接受含末位校验位的 2–64 位 ASCII 数字；生成模式接受不含校验位的 1–63 位数字。保留前导零与重复行。拒绝制表符、其他分隔符及非 ASCII 数字。输出以制表符分列，行号对应原始输入。",
+    "scope": "Luhn 仅检查校验和。通过校验不代表编号已发行、归属明确或账户有效。全零编号也可能通过。测试时可使用示例编号。",
+    "checked": "已验证：{count}；通过：{valid}；未通过：{invalid}",
+    "generated": "已生成：{count}",
+    "lineHeader": "行号",
+    "numberHeader": "编号",
+    "actualHeader": "实际校验位",
+    "expectedHeader": "预期校验位",
+    "statusHeader": "校验结果",
+    "digitHeader": "校验位",
+    "completedHeader": "完整编号",
+    "valid": "通过",
+    "invalid": "未通过",
+    "line": "第 {line} 行：",
+    "empty": "请至少输入一个编号。",
+    "inputLimit": "输入超过 100,000 个 UTF-16 单元。",
+    "rowLimit": "输入超过 2,000 个非空行。",
+    "syntax": "仅接受 ASCII 数字、空格和连字符，每行必须含数字。",
+    "validateLength": "验证需要 2–64 位数字，含末位校验位。",
+    "generateLength": "生成需要 1–63 位数字，不含校验位。"
+  }
+}

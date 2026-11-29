@@ -43,6 +43,12 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(locale === 'en' ? '/' : `/${locale}`)
     await expect(page.locator('html')).toHaveAttribute('lang', locale)
+    if (locale === 'pt') {
+      await expect(page.getByRole('heading', { name: 'Todas as ferramentas', exact: true })).toBeVisible()
+      await expect(page.getByText(`${visibleTools.length} ferramentas no total`, { exact: true })).toBeVisible()
+      await page.getByTestId('tool-search').fill('zzzz-no-matching-tool')
+      await expect(page.getByText('Nenhuma ferramenta encontrada', { exact: true })).toBeVisible()
+    }
     await page.getByTestId('tool-search').fill(visibleTools.at(-1)!.id)
     await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(1)
     await page.locator('[data-testid^="tool-card-"] a').click()

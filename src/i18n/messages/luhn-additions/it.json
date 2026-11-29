@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "luhn-checker": {
+      "name": "Verifica Luhn e generatore di cifre di controllo",
+      "description": "Verifica le somme di controllo di più identificativi o aggiungi cifre Luhn in locale. Mantiene gli zeri iniziali ed esporta i risultati in TSV.",
+      "meta": {
+        "title": "Verifica Luhn — Verifica e genera cifre di controllo",
+        "description": "Verifica le somme Luhn modulo 10 e genera cifre di controllo nel browser. Elabora più numeri, conserva gli zeri iniziali, copia e scarica in TSV.",
+        "keywords": "verifica Luhn, cifra di controllo, modulo 10, somma di controllo, validazione identificativi"
+      }
+    }
+  },
+  "luhn": {
+    "mode": "Operazione",
+    "validate": "Verifica numeri completi",
+    "generate": "Genera e aggiungi una cifra di controllo",
+    "data": "Numeri, uno per riga",
+    "run": "Calcola",
+    "output": "Risultati (TSV)",
+    "emptyResult": "Inserisci i numeri e avvia il calcolo per vedere i risultati.",
+    "hint": "Fino a {limit} unità UTF-16 e {rows} righe non vuote. Le righe vuote e gli spazi ASCII vengono ignorati; i trattini rimossi.",
+    "rules": "La verifica accetta 2–64 cifre ASCII, inclusa la cifra di controllo finale. La generazione accetta 1–63 cifre senza di essa. Gli zeri iniziali e le righe duplicate sono mantenuti. Tabulazioni, altri separatori e cifre non ASCII non sono ammessi. Le colonne sono separate da tabulazioni; i numeri di riga si riferiscono al testo originale.",
+    "scope": "Luhn verifica solo una somma di controllo. Il superamento non conferma emissione, titolarità o validità del conto. Anche i numeri composti solo da zeri possono superarlo. Usa identificativi di esempio per i test.",
+    "checked": "Verificati: {count}; superati: {valid}; non superati: {invalid}",
+    "generated": "Generati: {count}",
+    "lineHeader": "Riga",
+    "numberHeader": "Numero",
+    "actualHeader": "Cifra di controllo presente",
+    "expectedHeader": "Cifra di controllo attesa",
+    "statusHeader": "Somma di controllo",
+    "digitHeader": "Cifra di controllo",
+    "completedHeader": "Numero completo",
+    "valid": "Superato",
+    "invalid": "Non superato",
+    "line": "Riga {line}:",
+    "empty": "Inserisci almeno un numero.",
+    "inputLimit": "Il testo supera 100.000 unità UTF-16.",
+    "rowLimit": "Il testo supera 2.000 righe non vuote.",
+    "syntax": "Usa solo cifre ASCII, spazi e trattini; ogni riga deve contenere una cifra.",
+    "validateLength": "La verifica richiede 2–64 cifre, inclusa quella di controllo.",
+    "generateLength": "La generazione richiede 1–63 cifre senza quella di controllo."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "luhn-checker": {
+      "name": "Luhn-Prüfung und Prüfzifferngenerator",
+      "description": "Prüfen Sie Nummern stapelweise oder ergänzen Sie Luhn-Prüfziffern lokal. Führende Nullen bleiben erhalten; Ergebnisse als TSV exportieren.",
+      "meta": {
+        "title": "Luhn-Prüfung — Prüfziffern prüfen und erzeugen",
+        "description": "Luhn-Prüfsummen nach Modulo 10 im Browser prüfen und Prüfziffern erzeugen. Stapelverarbeitung, führende Nullen, Kopieren und TSV-Download.",
+        "keywords": "Luhn-Prüfung, Prüfzifferngenerator, Modulo 10, Prüfsumme, Nummernprüfung"
+      }
+    }
+  },
+  "luhn": {
+    "mode": "Aktion",
+    "validate": "Vollständige Nummern prüfen",
+    "generate": "Prüfziffer erzeugen und anhängen",
+    "data": "Nummern, eine pro Zeile",
+    "run": "Berechnen",
+    "output": "Ergebnisse (TSV)",
+    "emptyResult": "Geben Sie Nummern ein und starten Sie die Berechnung.",
+    "hint": "Bis zu {limit} UTF-16-Einheiten und {rows} nicht leere Zeilen. Leerzeilen und ASCII-Leerzeichen werden ignoriert, Bindestriche entfernt.",
+    "rules": "Die Prüfung akzeptiert 2–64 ASCII-Ziffern einschließlich Prüfziffer, die Erzeugung 1–63 Ziffern ohne Prüfziffer. Führende Nullen und doppelte Zeilen bleiben erhalten. Tabulatoren, andere Trennzeichen und Nicht-ASCII-Ziffern werden abgelehnt. Die Ausgabe ist tabulatorgetrennt; Zeilennummern beziehen sich auf die Eingabe.",
+    "scope": "Luhn prüft nur die Prüfsumme. Ein Bestehen bestätigt weder Vergabe noch Inhaberschaft oder Kontogültigkeit. Auch reine Nullfolgen können bestehen. Verwenden Sie zum Testen Beispielnummern.",
+    "checked": "Geprüft: {count}; bestanden: {valid}; nicht bestanden: {invalid}",
+    "generated": "Erzeugt: {count}",
+    "lineHeader": "Zeile",
+    "numberHeader": "Nummer",
+    "actualHeader": "Vorhandene Prüfziffer",
+    "expectedHeader": "Erwartete Prüfziffer",
+    "statusHeader": "Prüfsumme",
+    "digitHeader": "Prüfziffer",
+    "completedHeader": "Vollständige Nummer",
+    "valid": "Bestanden",
+    "invalid": "Nicht bestanden",
+    "line": "Zeile {line}:",
+    "empty": "Geben Sie mindestens eine Nummer ein.",
+    "inputLimit": "Die Eingabe überschreitet 100.000 UTF-16-Einheiten.",
+    "rowLimit": "Die Eingabe überschreitet 2.000 nicht leere Zeilen.",
+    "syntax": "Nur ASCII-Ziffern, Leerzeichen und Bindestriche verwenden; jede Zeile muss eine Ziffer enthalten.",
+    "validateLength": "Zur Prüfung sind 2–64 Ziffern einschließlich Prüfziffer erforderlich.",
+    "generateLength": "Zur Erzeugung sind 1–63 Ziffern ohne Prüfziffer erforderlich."
+  }
+}

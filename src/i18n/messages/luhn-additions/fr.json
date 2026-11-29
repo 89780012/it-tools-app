@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "luhn-checker": {
+      "name": "Vérificateur Luhn et générateur de chiffres de contrôle",
+      "description": "Vérifiez des identifiants par lots ou ajoutez des chiffres de contrôle Luhn en local. Conservez les zéros initiaux et exportez en TSV.",
+      "meta": {
+        "title": "Vérificateur Luhn — Vérifier et générer des chiffres de contrôle",
+        "description": "Vérifiez les sommes de contrôle Luhn modulo 10 et générez des chiffres de contrôle dans le navigateur. Traitement par lots, copie et téléchargement TSV.",
+        "keywords": "vérificateur Luhn, chiffre de contrôle, modulo 10, somme de contrôle, validation identifiant"
+      }
+    }
+  },
+  "luhn": {
+    "mode": "Opération",
+    "validate": "Vérifier les numéros complets",
+    "generate": "Générer et ajouter un chiffre de contrôle",
+    "data": "Numéros, un par ligne",
+    "run": "Calculer",
+    "output": "Résultats (TSV)",
+    "emptyResult": "Saisissez des numéros et lancez le calcul pour afficher les résultats.",
+    "hint": "Au plus {limit} unités UTF-16 et {rows} lignes non vides. Les lignes vides et les espaces ASCII sont ignorés ; les tirets sont supprimés.",
+    "rules": "La vérification accepte de 2 à 64 chiffres ASCII, chiffre de contrôle final compris. La génération accepte de 1 à 63 chiffres sans celui-ci. Les zéros initiaux et les doublons sont conservés. Les tabulations, autres séparateurs et chiffres non ASCII sont refusés. La sortie est séparée par des tabulations ; les numéros de ligne correspondent à la saisie originale.",
+    "scope": "Luhn ne vérifie que la somme de contrôle. Un résultat positif ne confirme ni émission, ni propriété, ni validité du compte. Les numéros composés uniquement de zéros peuvent réussir. Utilisez des identifiants fictifs pour les tests.",
+    "checked": "Vérifiés : {count} ; réussites : {valid} ; échecs : {invalid}",
+    "generated": "Générés : {count}",
+    "lineHeader": "Ligne",
+    "numberHeader": "Numéro",
+    "actualHeader": "Chiffre de contrôle fourni",
+    "expectedHeader": "Chiffre de contrôle attendu",
+    "statusHeader": "Somme de contrôle",
+    "digitHeader": "Chiffre de contrôle",
+    "completedHeader": "Numéro complet",
+    "valid": "Réussite",
+    "invalid": "Échec",
+    "line": "Ligne {line} :",
+    "empty": "Saisissez au moins un numéro.",
+    "inputLimit": "La saisie dépasse 100 000 unités UTF-16.",
+    "rowLimit": "La saisie dépasse 2 000 lignes non vides.",
+    "syntax": "Utilisez uniquement des chiffres ASCII, espaces et tirets ; chaque ligne doit contenir un chiffre.",
+    "validateLength": "La vérification nécessite de 2 à 64 chiffres, chiffre de contrôle compris.",
+    "generateLength": "La génération nécessite de 1 à 63 chiffres sans le chiffre de contrôle."
+  }
+}

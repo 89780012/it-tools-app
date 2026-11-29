@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "luhn-checker": {
+      "name": "Validador Luhn e gerador de dígitos de controlo",
+      "description": "Valide somas de controlo de identificadores em lote ou acrescente dígitos Luhn localmente. Preserve zeros iniciais e exporte resultados TSV.",
+      "meta": {
+        "title": "Validador Luhn — Validar e gerar dígitos de controlo",
+        "description": "Verifique somas Luhn módulo 10 e gere dígitos de controlo no navegador. Processe lotes, preserve zeros iniciais, copie e descarregue TSV.",
+        "keywords": "validador Luhn, dígito de controlo, módulo 10, soma de controlo, validação de identificadores"
+      }
+    }
+  },
+  "luhn": {
+    "mode": "Operação",
+    "validate": "Validar números completos",
+    "generate": "Gerar e acrescentar um dígito de controlo",
+    "data": "Números, um por linha",
+    "run": "Calcular",
+    "output": "Resultados (TSV)",
+    "emptyResult": "Introduza números e calcule para ver os resultados.",
+    "hint": "Até {limit} unidades UTF-16 e {rows} linhas não vazias. As linhas vazias e os espaços ASCII são ignorados; os hífenes são removidos.",
+    "rules": "A validação aceita 2–64 dígitos ASCII, incluindo o dígito de controlo final. A geração aceita 1–63 dígitos sem ele. Os zeros iniciais e as linhas duplicadas são preservados. Tabulações, outros separadores e dígitos não ASCII são rejeitados. A saída usa colunas separadas por tabulações; os números de linha referem-se à entrada original.",
+    "scope": "Luhn verifica apenas uma soma de controlo. Passar não confirma a emissão, a titularidade nem a validade de uma conta. Números só com zeros podem passar. Use identificadores de exemplo nos testes.",
+    "checked": "Verificados: {count}; aprovados: {valid}; reprovados: {invalid}",
+    "generated": "Gerados: {count}",
+    "lineHeader": "Linha",
+    "numberHeader": "Número",
+    "actualHeader": "Dígito de controlo atual",
+    "expectedHeader": "Dígito de controlo esperado",
+    "statusHeader": "Soma de controlo",
+    "digitHeader": "Dígito de controlo",
+    "completedHeader": "Número completo",
+    "valid": "Aprovado",
+    "invalid": "Reprovado",
+    "line": "Linha {line}:",
+    "empty": "Introduza pelo menos um número.",
+    "inputLimit": "A entrada excede 100.000 unidades UTF-16.",
+    "rowLimit": "A entrada excede 2.000 linhas não vazias.",
+    "syntax": "Use apenas dígitos ASCII, espaços e hífenes; cada linha deve conter um dígito.",
+    "validateLength": "A validação requer 2–64 dígitos, incluindo o de controlo.",
+    "generateLength": "A geração requer 1–63 dígitos sem o de controlo."
+  }
+}

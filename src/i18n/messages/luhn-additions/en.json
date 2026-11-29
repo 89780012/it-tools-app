@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "luhn-checker": {
+      "name": "Luhn Checker & Check Digit Generator",
+      "description": "Validate identifier checksums in batches or append Luhn check digits locally. Preserve leading zeros and export TSV results.",
+      "meta": {
+        "title": "Luhn Checker — Validate & Generate Check Digits",
+        "description": "Check Luhn mod 10 checksums and generate check digits in your browser. Batch identifiers, preserve leading zeros, copy and download TSV results.",
+        "keywords": "Luhn checker, check digit generator, mod 10, checksum validator, identifier validation"
+      }
+    }
+  },
+  "luhn": {
+    "mode": "Operation",
+    "validate": "Validate complete numbers",
+    "generate": "Generate and append a check digit",
+    "data": "Numbers, one per line",
+    "run": "Calculate",
+    "output": "Results (TSV)",
+    "emptyResult": "Enter numbers and calculate to see the results.",
+    "hint": "Up to {limit} UTF-16 input units and {rows} non-empty lines. Blank lines and ASCII spaces are ignored; hyphens are removed.",
+    "rules": "Validation accepts 2–64 ASCII digits, including the final check digit. Generation accepts 1–63 digits without a check digit. Leading zeros and duplicate lines are preserved. Tabs, other separators and non-ASCII digits are rejected. Output uses tab-separated columns; line numbers refer to the original input.",
+    "scope": "Luhn checks only a checksum. A passing number does not establish issuance, ownership or account validity. All-zero numbers can pass. Use sample identifiers when testing.",
+    "checked": "Checked: {count}; passed: {valid}; failed: {invalid}",
+    "generated": "Generated: {count}",
+    "lineHeader": "Line",
+    "numberHeader": "Number",
+    "actualHeader": "Actual check digit",
+    "expectedHeader": "Expected check digit",
+    "statusHeader": "Checksum",
+    "digitHeader": "Check digit",
+    "completedHeader": "Completed number",
+    "valid": "Pass",
+    "invalid": "Fail",
+    "line": "Line {line}:",
+    "empty": "Enter at least one number.",
+    "inputLimit": "Input exceeds 100,000 UTF-16 units.",
+    "rowLimit": "Input exceeds 2,000 non-empty lines.",
+    "syntax": "Use ASCII digits, spaces and hyphens only; each line must contain a digit.",
+    "validateLength": "Validation requires 2–64 digits, including the check digit.",
+    "generateLength": "Generation requires 1–63 digits before the check digit."
+  }
+}

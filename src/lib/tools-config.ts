@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['luhn-checker', 'hash'],
     ['regex-tester', 'code'],
     ['sql-formatter', 'database'],
     ['data-to-sql', 'database'],

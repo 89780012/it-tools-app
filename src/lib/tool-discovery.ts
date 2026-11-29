@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'luhn-checker': 'Luhn mod 10 checksum check digit identifier validation generation 校验位 校验和 模10 编号 验证 生成',
   'http-header-parser': 'HTTP request response headers curl Set-Cookie JSON 请求头 响应头 报文 解析',
   'ini-json-converter': 'INI JSON config configuration sections properties 配置文件 节 转换',
   'base58-encoder-decoder': 'Base58 Bitcoin Flickr UTF-8 hex bytes encoding decoding leading zeros 编码 解码 字节 前导零',
@@ -64,6 +65,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['luhn-checker', 'number-base-converter', 'text-batch-processor', 'text-set-operations'],
   ['http-header-parser', 'curl-converter', 'jwt-decoder', 'url-parser', 'json-formatter'],
   ['ini-json-converter', 'json-to-toml', 'json-to-yaml', 'json-formatter', 'json-diff'],
   ['base58-encoder-decoder', 'base32-encoder-decoder', 'base64-encoder-decoder', 'hex-encoder-decoder'],
