@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "Derivazione di chiavi PBKDF2",
+      "description": "Deriva chiavi PBKDF2 localmente da password e sale. Scegli hash HMAC, iterazioni e lunghezza; esporta esadecimale, Base64 e rapporto.",
+      "meta": {
+        "title": "Derivazione di chiavi PBKDF2",
+        "description": "Deriva chiavi PBKDF2 localmente da password e sale. Scegli hash HMAC, iterazioni e lunghezza; esporta esadecimale, Base64 e rapporto.",
+        "keywords": "PBKDF2, derivazione chiavi, password, sale, HMAC, SHA-256, SHA-512"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "Password",
+    "salt": "Sale",
+    "saltFormat": "Codifica del sale",
+    "text": "Testo UTF-8",
+    "hexSalt": "Byte esadecimali",
+    "hash": "Funzione hash HMAC",
+    "iterations": "Iterazioni",
+    "length": "Lunghezza chiave (byte)",
+    "randomSalt": "Genera sale di 16 byte",
+    "saltBytes": "Numero di byte del sale",
+    "saltHex": "Sale esadecimale",
+    "hex": "Chiave derivata (esadecimale)",
+    "base64": "Chiave derivata (Base64)",
+    "report": "Rapporto di derivazione",
+    "run": "Deriva chiave",
+    "busy": "Derivazione in corso…",
+    "empty": "Inserisci i parametri per derivare una chiave.",
+    "complete": "Derivati {count} byte.",
+    "helpTitle": "Codifica, limiti e utilizzo",
+    "hint": "Password e sale: massimo 10000 unità UTF-16 ciascuno. Iterazioni: 1–1000000. Lunghezza: 1–64 byte. Password e sale vuoti sono consentiti.",
+    "encodingHelp": "Il testo usa UTF-8 senza rimuovere spazi né normalizzare Unicode; i fine riga del campo sale diventano LF. Il sale esadecimale accetta coppie di byte complete e spazi ASCII, tabulazioni, CR e LF, senza prefissi 0x. I surrogati UTF-16 isolati sono rifiutati. Il sale casuale usa 16 byte casuali crittografici.",
+    "scopeHelp": "Esecuzione locale con Web Crypto in un contesto sicuro (HTTPS o localhost). Rapporti e download non contengono la password. Chiavi e dati copiati restano sensibili. Esempio e valori iniziali servono ai test di interoperabilità, non sono consigli per memorizzare password. SHA-1 è disponibile per sistemi precedenti. Non cifra dati e non genera record di password per database.",
+    "errors": {
+      "passwordLimit": "La password supera 10000 unità UTF-16.",
+      "saltLimit": "Il sale supera 10000 unità UTF-16.",
+      "unicode": "Il testo contiene un surrogato UTF-16 isolato.",
+      "hex": "Inserisci coppie esadecimali complete, separate eventualmente da spazi ASCII.",
+      "iterations": "Inserisci un numero intero di iterazioni da 1 a 1000000 con cifre ASCII.",
+      "length": "Inserisci una lunghezza intera da 1 a 64 byte con cifre ASCII.",
+      "algorithm": "Scegli una funzione hash HMAC supportata.",
+      "format": "Scegli sale testuale o esadecimale.",
+      "unavailable": "Web Crypto non è disponibile. Apri la pagina tramite HTTPS o localhost.",
+      "failed": "Derivazione della chiave non riuscita. Verifica il supporto Web Crypto."
+    }
+  }
+}

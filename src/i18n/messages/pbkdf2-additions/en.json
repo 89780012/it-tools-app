@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "PBKDF2 Key Derivation",
+      "description": "Derive PBKDF2 keys locally from a password and salt. Choose HMAC digest, iterations and byte length; export hex, Base64 and a report.",
+      "meta": {
+        "title": "PBKDF2 Key Derivation",
+        "description": "Derive PBKDF2 keys locally from a password and salt. Choose HMAC digest, iterations and byte length; export hex, Base64 and a report.",
+        "keywords": "PBKDF2, key derivation, password, salt, HMAC, SHA-256, SHA-512, RFC 8018"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "Password",
+    "salt": "Salt",
+    "saltFormat": "Salt encoding",
+    "text": "UTF-8 text",
+    "hexSalt": "Hexadecimal bytes",
+    "hash": "HMAC digest",
+    "iterations": "Iterations",
+    "length": "Key length (bytes)",
+    "randomSalt": "Generate 16-byte salt",
+    "saltBytes": "Salt byte count",
+    "saltHex": "Salt in hexadecimal",
+    "hex": "Derived key (hex)",
+    "base64": "Derived key (Base64)",
+    "report": "Derivation report",
+    "run": "Derive key",
+    "busy": "Deriving key…",
+    "empty": "Enter parameters and derive a key.",
+    "complete": "Derived {count} bytes.",
+    "helpTitle": "Encoding, limits and usage",
+    "hint": "Password and salt: up to 10000 UTF-16 units each. Iterations: 1–1000000. Key length: 1–64 bytes. Empty password and salt are accepted.",
+    "encodingHelp": "Text uses UTF-8 without trimming or Unicode normalization; salt textarea line endings become LF. Hex salt accepts complete byte pairs and ASCII spaces, tabs, CR and LF, without 0x prefixes. Lone UTF-16 surrogates are rejected. Random salt uses 16 cryptographically random bytes.",
+    "scopeHelp": "Runs locally using Web Crypto in a secure context (HTTPS or localhost). Parameters and downloads contain no password. Keys and copied data remain sensitive. The example and default parameters are for interoperability testing, not a password storage recommendation. SHA-1 is provided for legacy compatibility; this tool does not encrypt data or generate a password database record.",
+    "errors": {
+      "passwordLimit": "Password exceeds 10000 UTF-16 units.",
+      "saltLimit": "Salt exceeds 10000 UTF-16 units.",
+      "unicode": "Text contains an unpaired UTF-16 surrogate.",
+      "hex": "Enter complete hexadecimal byte pairs, optionally separated by ASCII whitespace.",
+      "iterations": "Enter a whole iteration count from 1 to 1000000, using ASCII digits.",
+      "length": "Enter a whole key length from 1 to 64 bytes, using ASCII digits.",
+      "algorithm": "Choose a supported HMAC digest.",
+      "format": "Choose text or hexadecimal salt.",
+      "unavailable": "Web Crypto is unavailable. Open this page using HTTPS or localhost.",
+      "failed": "Key derivation failed in this browser. Check Web Crypto support."
+    }
+  }
+}

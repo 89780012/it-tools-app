@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "Derivação de chaves PBKDF2",
+      "description": "Derive chaves PBKDF2 localmente com palavra-passe e sal. Escolha o hash HMAC, as iterações e o tamanho; exporte hexadecimal, Base64 e relatório.",
+      "meta": {
+        "title": "Derivação de chaves PBKDF2",
+        "description": "Derive chaves PBKDF2 localmente com palavra-passe e sal. Escolha o hash HMAC, as iterações e o tamanho; exporte hexadecimal, Base64 e relatório.",
+        "keywords": "PBKDF2, derivação de chaves, palavra-passe, sal, HMAC, SHA-256, SHA-512"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "Palavra-passe",
+    "salt": "Sal",
+    "saltFormat": "Codificação do sal",
+    "text": "Texto UTF-8",
+    "hexSalt": "Bytes hexadecimais",
+    "hash": "Função hash HMAC",
+    "iterations": "Iterações",
+    "length": "Tamanho da chave (bytes)",
+    "randomSalt": "Gerar sal de 16 bytes",
+    "saltBytes": "Número de bytes do sal",
+    "saltHex": "Sal em hexadecimal",
+    "hex": "Chave derivada (hexadecimal)",
+    "base64": "Chave derivada (Base64)",
+    "report": "Relatório de derivação",
+    "run": "Derivar chave",
+    "busy": "A derivar chave…",
+    "empty": "Introduza os parâmetros para derivar uma chave.",
+    "complete": "Foram derivados {count} bytes.",
+    "helpTitle": "Codificação, limites e utilização",
+    "hint": "Palavra-passe e sal: até 10000 unidades UTF-16 cada. Iterações: 1–1000000. Tamanho: 1–64 bytes. São aceites palavra-passe e sal vazios.",
+    "encodingHelp": "O texto usa UTF-8 sem remover espaços nem normalizar Unicode; as quebras de linha no campo do sal passam a LF. O sal hexadecimal aceita pares completos de bytes e espaços ASCII, tabulações, CR e LF, sem prefixos 0x. Substitutos UTF-16 isolados são rejeitados. O sal aleatório usa 16 bytes criptograficamente aleatórios.",
+    "scopeHelp": "Executa localmente com Web Crypto num contexto seguro (HTTPS ou localhost). Os relatórios e transferências não incluem a palavra-passe. As chaves e os dados copiados continuam a ser sensíveis. O exemplo e os valores iniciais destinam-se a testes de interoperabilidade, não a recomendações para guardar palavras-passe. SHA-1 permite compatibilidade com sistemas antigos. Não cifra dados nem gera registos de palavras-passe para bases de dados.",
+    "errors": {
+      "passwordLimit": "A palavra-passe excede 10000 unidades UTF-16.",
+      "saltLimit": "O sal excede 10000 unidades UTF-16.",
+      "unicode": "O texto contém um substituto UTF-16 isolado.",
+      "hex": "Introduza pares hexadecimais completos, separados opcionalmente por espaços ASCII.",
+      "iterations": "Introduza um número inteiro de iterações entre 1 e 1000000 com algarismos ASCII.",
+      "length": "Introduza um tamanho inteiro de 1 a 64 bytes com algarismos ASCII.",
+      "algorithm": "Escolha uma função hash HMAC suportada.",
+      "format": "Escolha sal em texto ou hexadecimal.",
+      "unavailable": "Web Crypto não está disponível. Abra a página por HTTPS ou localhost.",
+      "failed": "A derivação falhou. Verifique o suporte de Web Crypto."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "Derivación de claves PBKDF2",
+      "description": "Deriva claves PBKDF2 localmente a partir de una contraseña y una sal. Elige el resumen HMAC, las iteraciones y la longitud; exporta hexadecimal, Base64 e informe.",
+      "meta": {
+        "title": "Derivación de claves PBKDF2",
+        "description": "Deriva claves PBKDF2 localmente a partir de una contraseña y una sal. Elige el resumen HMAC, las iteraciones y la longitud; exporta hexadecimal, Base64 e informe.",
+        "keywords": "PBKDF2, derivación de claves, contraseña, sal, HMAC, SHA-256, SHA-512"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "Contraseña",
+    "salt": "Sal",
+    "saltFormat": "Codificación de la sal",
+    "text": "Texto UTF-8",
+    "hexSalt": "Bytes hexadecimales",
+    "hash": "Función resumen HMAC",
+    "iterations": "Iteraciones",
+    "length": "Longitud de clave (bytes)",
+    "randomSalt": "Generar sal de 16 bytes",
+    "saltBytes": "Cantidad de bytes de sal",
+    "saltHex": "Sal en hexadecimal",
+    "hex": "Clave derivada (hexadecimal)",
+    "base64": "Clave derivada (Base64)",
+    "report": "Informe de derivación",
+    "run": "Derivar clave",
+    "busy": "Derivando clave…",
+    "empty": "Introduce los parámetros para derivar una clave.",
+    "complete": "Se han derivado {count} bytes.",
+    "helpTitle": "Codificación, límites y uso",
+    "hint": "Contraseña y sal: hasta 10000 unidades UTF-16 cada una. Iteraciones: 1–1000000. Longitud: 1–64 bytes. Se admiten contraseña y sal vacías.",
+    "encodingHelp": "El texto usa UTF-8 sin recortar espacios ni normalizar Unicode; los saltos de línea del campo de sal pasan a LF. La sal hexadecimal admite pares completos de bytes y espacios ASCII, tabulaciones, CR y LF, sin prefijos 0x. Se rechazan los sustitutos UTF-16 aislados. La sal aleatoria usa 16 bytes aleatorios criptográficos.",
+    "scopeHelp": "Se ejecuta localmente con Web Crypto en un contexto seguro (HTTPS o localhost). Los informes y las descargas no incluyen la contraseña. Las claves y los datos copiados siguen siendo sensibles. El ejemplo y los valores iniciales sirven para pruebas de interoperabilidad, no como recomendación de almacenamiento de contraseñas. SHA-1 permite compatibilidad con sistemas antiguos. No cifra datos ni genera registros de contraseñas para bases de datos.",
+    "errors": {
+      "passwordLimit": "La contraseña supera las 10000 unidades UTF-16.",
+      "saltLimit": "La sal supera las 10000 unidades UTF-16.",
+      "unicode": "El texto contiene un sustituto UTF-16 sin pareja.",
+      "hex": "Introduce pares hexadecimales completos, separados opcionalmente por espacios ASCII.",
+      "iterations": "Introduce un número entero de iteraciones entre 1 y 1000000 con dígitos ASCII.",
+      "length": "Introduce una longitud entera de 1 a 64 bytes con dígitos ASCII.",
+      "algorithm": "Elige una función resumen HMAC compatible.",
+      "format": "Elige sal de texto o hexadecimal.",
+      "unavailable": "Web Crypto no está disponible. Abre la página mediante HTTPS o localhost.",
+      "failed": "No se pudo derivar la clave. Comprueba la compatibilidad con Web Crypto."
+    }
+  }
+}

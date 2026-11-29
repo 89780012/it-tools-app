@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'pbkdf2-generator': 'PBKDF2 RFC 8018 RFC 6070 password key derivation salt HMAC SHA256 SHA512 密钥派生 密码 盐 迭代',
   'data-url-parser': 'Data URL URI RFC 2397 MIME media type charset embedded resource Base64 percent encoding bytes 数据地址 内嵌资源 媒体类型 字节 百分号编码 解析',
   'email-header-decoder': 'MIME RFC 2047 email mail header subject encoded word Base64 Q charset UTF-8 ISO-8859-1 Windows-1252 Shift_JIS 邮件 邮件头 主题 乱码 字符集 解码 correo courriel E-Mail メール 이메일 بريد ईमेल',
   'hsts-analyzer': 'HTTP HSTS Strict-Transport-Security max-age includeSubDomains preload HTTPS security header 安全 响应头 传输安全 子域 预加载',
@@ -97,6 +98,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['pbkdf2-generator', 'hmac-generator', 'password-generator', 'aes-encrypt-decrypt', 'hex-encoder-decoder'],
   ['data-url-parser', 'base64-file-converter', 'base64-encoder-decoder', 'hex-encoder-decoder', 'url-encoder-decoder'],
   ['email-header-decoder', 'quoted-printable', 'base64-encoder-decoder', 'hex-encoder-decoder', 'unicode-normalizer'],
   ['hsts-analyzer', 'http-header-parser', 'tls-checker', 'nginx-certificate-generator', 'nginx-cheatsheet'],

@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "Dérivation de clé PBKDF2",
+      "description": "Dérivez des clés PBKDF2 localement à partir d’un mot de passe et d’un sel. Choisissez le hachage HMAC, les itérations et la longueur, puis exportez les résultats.",
+      "meta": {
+        "title": "Dérivation de clé PBKDF2",
+        "description": "Dérivez des clés PBKDF2 localement à partir d’un mot de passe et d’un sel. Choisissez le hachage HMAC, les itérations et la longueur, puis exportez les résultats.",
+        "keywords": "PBKDF2, dérivation de clé, mot de passe, sel, HMAC, SHA-256, SHA-512"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "Mot de passe",
+    "salt": "Sel",
+    "saltFormat": "Encodage du sel",
+    "text": "Texte UTF-8",
+    "hexSalt": "Octets hexadécimaux",
+    "hash": "Fonction de hachage HMAC",
+    "iterations": "Itérations",
+    "length": "Longueur de clé (octets)",
+    "randomSalt": "Générer un sel de 16 octets",
+    "saltBytes": "Nombre d’octets du sel",
+    "saltHex": "Sel en hexadécimal",
+    "hex": "Clé dérivée (hexadécimal)",
+    "base64": "Clé dérivée (Base64)",
+    "report": "Rapport de dérivation",
+    "run": "Dériver la clé",
+    "busy": "Dérivation en cours…",
+    "empty": "Saisissez les paramètres pour dériver une clé.",
+    "complete": "{count} octets dérivés.",
+    "helpTitle": "Encodage, limites et utilisation",
+    "hint": "Mot de passe et sel : 10000 unités UTF-16 chacun au maximum. Itérations : 1–1000000. Longueur : 1–64 octets. Le mot de passe et le sel peuvent être vides.",
+    "encodingHelp": "Le texte est encodé en UTF-8 sans suppression d’espaces ni normalisation Unicode ; les fins de ligne du champ de sel deviennent LF. Le sel hexadécimal accepte des paires d’octets complètes et les espaces ASCII, tabulations, CR et LF, sans préfixe 0x. Les substituts UTF-16 isolés sont refusés. Le sel aléatoire utilise 16 octets aléatoires cryptographiques.",
+    "scopeHelp": "Exécution locale avec Web Crypto dans un contexte sécurisé (HTTPS ou localhost). Les rapports et téléchargements ne contiennent pas le mot de passe. Les clés et données copiées restent sensibles. L’exemple et les valeurs par défaut servent aux tests d’interopérabilité, sans recommandation pour le stockage des mots de passe. SHA-1 assure la compatibilité avec les anciens systèmes. Cet outil ne chiffre pas les données et ne crée pas d’enregistrement de mot de passe pour une base de données.",
+    "errors": {
+      "passwordLimit": "Le mot de passe dépasse 10000 unités UTF-16.",
+      "saltLimit": "Le sel dépasse 10000 unités UTF-16.",
+      "unicode": "Le texte contient un substitut UTF-16 isolé.",
+      "hex": "Saisissez des paires hexadécimales complètes, séparées au besoin par des espaces ASCII.",
+      "iterations": "Saisissez un nombre entier d’itérations de 1 à 1000000 en chiffres ASCII.",
+      "length": "Saisissez une longueur entière de 1 à 64 octets en chiffres ASCII.",
+      "algorithm": "Choisissez une fonction de hachage HMAC prise en charge.",
+      "format": "Choisissez un sel textuel ou hexadécimal.",
+      "unavailable": "Web Crypto est indisponible. Ouvrez cette page en HTTPS ou sur localhost.",
+      "failed": "La dérivation a échoué. Vérifiez la prise en charge de Web Crypto."
+    }
+  }
+}

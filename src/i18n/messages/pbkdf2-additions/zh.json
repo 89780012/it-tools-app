@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "PBKDF2 密钥派生工具",
+      "description": "在本地用密码和盐派生 PBKDF2 密钥。选择 HMAC 摘要、迭代次数和字节长度，导出十六进制、Base64 和参数报告。",
+      "meta": {
+        "title": "PBKDF2 密钥派生工具",
+        "description": "在本地用密码和盐派生 PBKDF2 密钥。选择 HMAC 摘要、迭代次数和字节长度，导出十六进制、Base64 和参数报告。",
+        "keywords": "PBKDF2,密钥派生,密码,盐,HMAC,SHA-256,SHA-512,RFC 8018"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "密码",
+    "salt": "盐",
+    "saltFormat": "盐的编码",
+    "text": "UTF-8 文本",
+    "hexSalt": "十六进制字节",
+    "hash": "HMAC 摘要算法",
+    "iterations": "迭代次数",
+    "length": "密钥长度（字节）",
+    "randomSalt": "生成 16 字节随机盐",
+    "saltBytes": "盐的字节数",
+    "saltHex": "盐的十六进制",
+    "hex": "派生密钥（十六进制）",
+    "base64": "派生密钥（Base64）",
+    "report": "派生报告",
+    "run": "派生密钥",
+    "busy": "正在派生密钥…",
+    "empty": "输入参数后派生密钥。",
+    "complete": "已派生 {count} 字节。",
+    "helpTitle": "编码、限制与使用说明",
+    "hint": "密码和盐各最多 10000 个 UTF-16 单元。迭代次数：1–1000000；密钥长度：1–64 字节。允许空密码和空盐。",
+    "encodingHelp": "文本按 UTF-8 编码，不去除首尾空白，也不做 Unicode 规范化；盐文本框的换行会变为 LF。十六进制盐接受完整的字节对及 ASCII 空格、制表符、CR 和 LF，不支持 0x 前缀。拒绝未配对的 UTF-16 代理项。随机盐采用 16 个密码学随机字节。",
+    "scopeHelp": "通过安全上下文（HTTPS 或 localhost）中的 Web Crypto 在本地运行。参数报告和下载不含密码。密钥及复制的数据仍需妥善保管。示例和默认参数用于互操作测试，不是密码存储方案建议。SHA-1 用于兼容旧系统；本工具不加密数据，也不生成密码数据库记录。",
+    "errors": {
+      "passwordLimit": "密码超过 10000 个 UTF-16 单元。",
+      "saltLimit": "盐超过 10000 个 UTF-16 单元。",
+      "unicode": "文本包含未配对的 UTF-16 代理项。",
+      "hex": "请输入完整的十六进制字节对，可用 ASCII 空白分隔。",
+      "iterations": "请输入 1 到 1000000 之间的迭代次数，仅使用 ASCII 数字。",
+      "length": "请输入 1 到 64 字节之间的整数长度，仅使用 ASCII 数字。",
+      "algorithm": "请选择支持的 HMAC 摘要算法。",
+      "format": "请选择文本盐或十六进制盐。",
+      "unavailable": "Web Crypto 不可用，请通过 HTTPS 或 localhost 打开页面。",
+      "failed": "浏览器派生密钥失败，请检查 Web Crypto 支持情况。"
+    }
+  }
+}

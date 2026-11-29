@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "pbkdf2-generator": {
+      "name": "PBKDF2-Schlüsselableitung",
+      "description": "PBKDF2-Schlüssel lokal aus Passwort und Salt ableiten. HMAC-Hash, Iterationen und Bytelänge wählen; Hex, Base64 und Bericht exportieren.",
+      "meta": {
+        "title": "PBKDF2-Schlüsselableitung",
+        "description": "PBKDF2-Schlüssel lokal aus Passwort und Salt ableiten. HMAC-Hash, Iterationen und Bytelänge wählen; Hex, Base64 und Bericht exportieren.",
+        "keywords": "PBKDF2, Schlüsselableitung, Passwort, Salt, HMAC, SHA-256, SHA-512"
+      }
+    }
+  },
+  "pbkdf2": {
+    "password": "Passwort",
+    "salt": "Salt",
+    "saltFormat": "Salt-Kodierung",
+    "text": "UTF-8-Text",
+    "hexSalt": "Hexadezimale Bytes",
+    "hash": "HMAC-Hashfunktion",
+    "iterations": "Iterationen",
+    "length": "Schlüssellänge (Bytes)",
+    "randomSalt": "16-Byte-Salt erzeugen",
+    "saltBytes": "Anzahl der Salt-Bytes",
+    "saltHex": "Salt als Hexadezimalwert",
+    "hex": "Abgeleiteter Schlüssel (Hex)",
+    "base64": "Abgeleiteter Schlüssel (Base64)",
+    "report": "Ableitungsbericht",
+    "run": "Schlüssel ableiten",
+    "busy": "Schlüssel wird abgeleitet…",
+    "empty": "Parameter eingeben und Schlüssel ableiten.",
+    "complete": "{count} Bytes abgeleitet.",
+    "helpTitle": "Kodierung, Grenzen und Verwendung",
+    "hint": "Passwort und Salt: je maximal 10000 UTF-16-Einheiten. Iterationen: 1–1000000. Schlüssellänge: 1–64 Bytes. Leeres Passwort und leeres Salt sind zulässig.",
+    "encodingHelp": "Text wird ohne Kürzung oder Unicode-Normalisierung als UTF-8 kodiert; Zeilenenden im Salt-Textfeld werden zu LF. Hex-Salt akzeptiert vollständige Bytepaare sowie ASCII-Leerzeichen, Tabulatoren, CR und LF, ohne 0x-Präfix. Einzelne UTF-16-Surrogate werden abgelehnt. Zufälliges Salt besteht aus 16 kryptografisch zufälligen Bytes.",
+    "scopeHelp": "Läuft lokal mit Web Crypto in einem sicheren Kontext (HTTPS oder localhost). Berichte und Downloads enthalten kein Passwort. Schlüssel und kopierte Daten bleiben vertraulich. Beispiel und Standardwerte dienen Interoperabilitätstests und sind keine Empfehlung zur Passwortspeicherung. SHA-1 dient der Kompatibilität mit Altsystemen. Das Werkzeug verschlüsselt keine Daten und erzeugt keinen Datenbankeintrag für Passwörter.",
+    "errors": {
+      "passwordLimit": "Das Passwort überschreitet 10000 UTF-16-Einheiten.",
+      "saltLimit": "Das Salt überschreitet 10000 UTF-16-Einheiten.",
+      "unicode": "Der Text enthält ein einzelnes UTF-16-Surrogat.",
+      "hex": "Vollständige hexadezimale Bytepaare eingeben, optional mit ASCII-Leerraum getrennt.",
+      "iterations": "Eine ganze Iterationszahl von 1 bis 1000000 mit ASCII-Ziffern eingeben.",
+      "length": "Eine ganze Schlüssellänge von 1 bis 64 Bytes mit ASCII-Ziffern eingeben.",
+      "algorithm": "Eine unterstützte HMAC-Hashfunktion wählen.",
+      "format": "Text oder Hexadezimal als Salt-Kodierung wählen.",
+      "unavailable": "Web Crypto ist nicht verfügbar. Die Seite über HTTPS oder localhost öffnen.",
+      "failed": "Die Schlüsselableitung ist fehlgeschlagen. Web-Crypto-Unterstützung prüfen."
+    }
+  }
+}
