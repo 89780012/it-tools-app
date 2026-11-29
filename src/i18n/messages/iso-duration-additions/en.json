@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "iso-duration-converter": {
+      "name": "ISO 8601 Duration Converter",
+      "description": "Convert fixed-length ISO 8601 durations to exact seconds and milliseconds, or build a duration from seconds, entirely in your browser.",
+      "meta": {
+        "title": "ISO 8601 Duration Converter — Exact Seconds",
+        "description": "Convert ISO 8601 durations and decimal seconds locally. Normalize weeks, days, hours, minutes and fractional seconds with exact arithmetic; copy or download JSON.",
+        "keywords": "ISO 8601 duration converter, duration to seconds, seconds to duration, milliseconds, PT duration"
+      }
+    }
+  },
+  "isoDuration": {
+    "mode": "Conversion direction",
+    "fromDuration": "Duration → seconds",
+    "fromSeconds": "Seconds → duration",
+    "durationInput": "ISO 8601 duration",
+    "secondsInput": "Total seconds",
+    "run": "Convert",
+    "duration": "Normalized duration",
+    "totalSeconds": "Total seconds",
+    "totalMilliseconds": "Total milliseconds",
+    "output": "Conversion details (JSON)",
+    "emptyResult": "Enter a duration or a number of seconds to convert.",
+    "hint": "Examples: P2W, P1DT2H, PT90M, -PT0.000001S. Limit: 200 UTF-16 units; up to six fractional digits in seconds. The absolute total must be less than 10²⁴ seconds.",
+    "rules": "Use uppercase P/W/D/T/H/M/S. Weeks must stand alone. Fractions are supported only on seconds (dot or comma in durations; dot in numeric seconds). A leading minus applies to the whole duration. Zero becomes PT0S; overflowing units are normalized.",
+    "scope": "Fixed elapsed time only: one day is 24 hours and one week is seven days. Years and calendar months need a start date and are rejected. This tool does not add durations to dates or account for daylight saving changes.",
+    "jsonHelp": "JSON uses exact decimal strings for all numeric values. Components are absolute; negative applies to all components. Totals retain precision without rounding.",
+    "errors": {
+      "empty": "Enter a duration or a number of seconds.",
+      "inputLimit": "Input exceeds 200 UTF-16 units.",
+      "calendar": "Years and calendar months have variable lengths. Use weeks, days or time units instead.",
+      "durationSyntax": "Invalid duration. Use P2W or P1DT2H3M4.5S, optionally with a leading minus. Only seconds may have a fraction of up to six digits.",
+      "secondsSyntax": "Enter plain decimal seconds, optionally with a leading minus and up to six fractional digits. Exponents and commas are not supported.",
+      "range": "The absolute total must be less than 10²⁴ seconds."
+    }
+  }
+}

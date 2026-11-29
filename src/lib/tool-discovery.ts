@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'iso-duration-converter': 'ISO 8601 duration seconds milliseconds microseconds P1D PT1H PT90M elapsed time 时长 持续时间 秒 毫秒 微秒 转换',
   'cache-control-analyzer': 'HTTP Cache-Control cache caching CDN max-age s-maxage no-cache no-store stale while revalidate 缓存 缓存控制 响应头 有效期 浏览器 共享缓存',
   'luhn-checker': 'Luhn mod 10 checksum check digit identifier validation generation 校验位 校验和 模10 编号 验证 生成',
   'http-header-parser': 'HTTP request response headers curl Set-Cookie JSON 请求头 响应头 报文 解析',
@@ -66,6 +67,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['iso-duration-converter', 'time-converter', 'date-duration-calculator', 'iso-week-calculator', 'cron-expression-parser'],
   ['cache-control-analyzer', 'http-header-parser', 'curl-converter', 'nginx-cheatsheet'],
   ['luhn-checker', 'number-base-converter', 'text-batch-processor', 'text-set-operations'],
   ['http-header-parser', 'curl-converter', 'jwt-decoder', 'url-parser', 'json-formatter'],

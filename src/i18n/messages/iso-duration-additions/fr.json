@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "iso-duration-converter": {
+      "name": "Convertisseur de durées ISO 8601",
+      "description": "Convertissez des durées ISO 8601 à unités fixes en secondes et millisecondes exactes, ou créez une durée à partir de secondes dans votre navigateur.",
+      "meta": {
+        "title": "Convertisseur de durées ISO 8601 — Secondes exactes",
+        "description": "Convertissez localement des durées ISO 8601 et des secondes décimales. Normalisez semaines, jours, heures, minutes et fractions de seconde ; exportez en JSON.",
+        "keywords": "convertisseur durée ISO 8601, durée en secondes, secondes en durée, millisecondes"
+      }
+    }
+  },
+  "isoDuration": {
+    "mode": "Sens de conversion",
+    "fromDuration": "Durée → secondes",
+    "fromSeconds": "Secondes → durée",
+    "durationInput": "Durée ISO 8601",
+    "secondsInput": "Total en secondes",
+    "run": "Convertir",
+    "duration": "Durée normalisée",
+    "totalSeconds": "Total en secondes",
+    "totalMilliseconds": "Total en millisecondes",
+    "output": "Détails de conversion (JSON)",
+    "emptyResult": "Saisissez une durée ou un nombre de secondes.",
+    "hint": "Exemples : P2W, P1DT2H, PT90M, -PT0.000001S. Limites : 200 unités UTF-16 et six décimales pour les secondes. La valeur absolue doit être inférieure à 10²⁴ secondes.",
+    "rules": "Utilisez les majuscules P/W/D/T/H/M/S. Les semaines doivent être seules. Seules les secondes acceptent des décimales (point ou virgule dans une durée ; point dans les secondes numériques). Le signe moins initial porte sur toute la durée. Zéro devient PT0S ; les unités sont normalisées.",
+    "scope": "Temps écoulé fixe uniquement : un jour vaut 24 heures et une semaine sept jours. Les années et mois calendaires nécessitent une date de départ et sont refusés. Cet outil ne calcule pas de date de fin et ne tient pas compte des changements d’heure.",
+    "jsonHelp": "Les valeurs numériques du JSON sont des chaînes décimales exactes. Les composantes sont absolues ; negative porte sur toutes. Les totaux ne sont pas arrondis.",
+    "errors": {
+      "empty": "Saisissez une durée ou un nombre de secondes.",
+      "inputLimit": "La saisie dépasse 200 unités UTF-16.",
+      "calendar": "Les années et mois calendaires ont des longueurs variables. Utilisez des semaines, jours ou unités de temps.",
+      "durationSyntax": "Durée invalide. Utilisez P2W ou P1DT2H3M4.5S, avec un signe moins initial facultatif. Seules les secondes acceptent jusqu’à six décimales.",
+      "secondsSyntax": "Saisissez des secondes décimales simples, avec un signe moins facultatif et six décimales au maximum. Exposants et virgules non acceptés.",
+      "range": "La valeur absolue du total doit être inférieure à 10²⁴ secondes."
+    }
+  }
+}

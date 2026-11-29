@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "iso-duration-converter": {
+      "name": "Conversor de duraciones ISO 8601",
+      "description": "Convierte duraciones ISO 8601 de longitud fija a segundos y milisegundos exactos, o crea una duración a partir de segundos en el navegador.",
+      "meta": {
+        "title": "Conversor de duraciones ISO 8601 — Segundos exactos",
+        "description": "Convierte duraciones ISO 8601 y segundos decimales localmente. Normaliza semanas, días, horas, minutos y fracciones de segundo; copia o descarga JSON.",
+        "keywords": "conversor de duraciones ISO 8601, duración a segundos, segundos a duración, milisegundos"
+      }
+    }
+  },
+  "isoDuration": {
+    "mode": "Sentido de conversión",
+    "fromDuration": "Duración → segundos",
+    "fromSeconds": "Segundos → duración",
+    "durationInput": "Duración ISO 8601",
+    "secondsInput": "Segundos totales",
+    "run": "Convertir",
+    "duration": "Duración normalizada",
+    "totalSeconds": "Segundos totales",
+    "totalMilliseconds": "Milisegundos totales",
+    "output": "Detalles de conversión (JSON)",
+    "emptyResult": "Introduce una duración o un número de segundos.",
+    "hint": "Ejemplos: P2W, P1DT2H, PT90M, -PT0.000001S. Límite: 200 unidades UTF-16 y seis decimales en los segundos. El valor absoluto debe ser menor que 10²⁴ segundos.",
+    "rules": "Usa P/W/D/T/H/M/S en mayúsculas. Las semanas no se combinan con otras unidades. Solo los segundos admiten decimales (punto o coma en duraciones; punto en segundos numéricos). El signo menos inicial afecta a toda la duración. El cero se convierte en PT0S y las unidades se normalizan.",
+    "scope": "Solo tiempo transcurrido fijo: un día equivale a 24 horas y una semana a siete días. Los años y meses naturales requieren una fecha inicial y se rechazan. No se suman duraciones a fechas ni se aplican cambios de horario de verano.",
+    "jsonHelp": "JSON representa todos los valores numéricos como cadenas decimales exactas. Los componentes son absolutos; negative se aplica a todos. Los totales no se redondean.",
+    "errors": {
+      "empty": "Introduce una duración o un número de segundos.",
+      "inputLimit": "La entrada supera las 200 unidades UTF-16.",
+      "calendar": "Los años y meses naturales tienen longitud variable. Usa semanas, días o unidades de tiempo.",
+      "durationSyntax": "Duración no válida. Usa P2W o P1DT2H3M4.5S, con signo menos inicial opcional. Solo los segundos admiten hasta seis decimales.",
+      "secondsSyntax": "Introduce segundos decimales sin exponente, con signo menos opcional y hasta seis decimales. No se admiten comas.",
+      "range": "El valor absoluto del total debe ser menor que 10²⁴ segundos."
+    }
+  }
+}

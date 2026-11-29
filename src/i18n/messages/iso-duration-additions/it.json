@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "iso-duration-converter": {
+      "name": "Convertitore di durate ISO 8601",
+      "description": "Converti durate ISO 8601 con unità fisse in secondi e millisecondi esatti oppure crea una durata dai secondi, direttamente nel browser.",
+      "meta": {
+        "title": "Convertitore di durate ISO 8601 — Secondi esatti",
+        "description": "Converti localmente durate ISO 8601 e secondi decimali. Normalizza settimane, giorni, ore, minuti e frazioni di secondo; copia o scarica il JSON.",
+        "keywords": "convertitore durata ISO 8601, durata in secondi, secondi in durata, millisecondi"
+      }
+    }
+  },
+  "isoDuration": {
+    "mode": "Direzione di conversione",
+    "fromDuration": "Durata → secondi",
+    "fromSeconds": "Secondi → durata",
+    "durationInput": "Durata ISO 8601",
+    "secondsInput": "Secondi totali",
+    "run": "Converti",
+    "duration": "Durata normalizzata",
+    "totalSeconds": "Secondi totali",
+    "totalMilliseconds": "Millisecondi totali",
+    "output": "Dettagli di conversione (JSON)",
+    "emptyResult": "Inserisci una durata o un numero di secondi.",
+    "hint": "Esempi: P2W, P1DT2H, PT90M, -PT0.000001S. Limite: 200 unità UTF-16 e sei cifre decimali nei secondi. Il valore assoluto deve essere inferiore a 10²⁴ secondi.",
+    "rules": "Usa P/W/D/T/H/M/S maiuscoli. Le settimane devono essere usate da sole. Solo i secondi ammettono decimali (punto o virgola nelle durate; punto nei secondi numerici). Il meno iniziale si applica all’intera durata. Lo zero diventa PT0S e le unità vengono normalizzate.",
+    "scope": "Solo tempo trascorso fisso: un giorno equivale a 24 ore e una settimana a sette giorni. Anni e mesi di calendario richiedono una data iniziale e vengono rifiutati. Lo strumento non somma durate a date e non considera i cambi dell’ora legale.",
+    "jsonHelp": "Nel JSON tutti i valori numerici sono stringhe decimali esatte. I componenti sono valori assoluti; negative si applica a tutti. I totali non vengono arrotondati.",
+    "errors": {
+      "empty": "Inserisci una durata o un numero di secondi.",
+      "inputLimit": "L’input supera le 200 unità UTF-16.",
+      "calendar": "Anni e mesi di calendario hanno lunghezza variabile. Usa settimane, giorni o unità di tempo.",
+      "durationSyntax": "Durata non valida. Usa P2W o P1DT2H3M4.5S, con meno iniziale facoltativo. Solo i secondi possono avere fino a sei decimali.",
+      "secondsSyntax": "Inserisci secondi decimali senza esponente, con meno facoltativo e fino a sei cifre decimali. Le virgole non sono ammesse.",
+      "range": "Il valore assoluto del totale deve essere inferiore a 10²⁴ secondi."
+    }
+  }
+}

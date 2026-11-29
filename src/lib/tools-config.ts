@@ -152,6 +152,7 @@ export const toolsConfig: ToolCategory[] = [
     ['tls-checker', 'shield-check'],
   ]),
   category('time', 'time', 'clock-8', [
+    ['iso-duration-converter', 'clock-8'],
     ['time-converter', 'history'],
     ['iso-week-calculator', 'clock-8'],
     ['date-duration-calculator', 'clock-8'],

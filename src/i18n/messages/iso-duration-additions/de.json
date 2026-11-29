@@ -1,0 +1,38 @@
+{
+  "tools": {
+    "iso-duration-converter": {
+      "name": "ISO-8601-Dauer umrechnen",
+      "description": "Rechne ISO-8601-Zeitspannen mit festen Einheiten in exakte Sekunden und Millisekunden um oder erstelle aus Sekunden eine Dauer — direkt im Browser.",
+      "meta": {
+        "title": "ISO-8601-Dauer umrechnen — Exakte Sekunden",
+        "description": "ISO-8601-Zeitspannen und Dezimalsekunden lokal umrechnen. Wochen, Tage, Stunden, Minuten und Sekundenbruchteile exakt normalisieren und als JSON exportieren.",
+        "keywords": "ISO 8601 Dauer umrechnen, Dauer in Sekunden, Sekunden in Dauer, Millisekunden"
+      }
+    }
+  },
+  "isoDuration": {
+    "mode": "Umrechnungsrichtung",
+    "fromDuration": "Dauer → Sekunden",
+    "fromSeconds": "Sekunden → Dauer",
+    "durationInput": "ISO-8601-Dauer",
+    "secondsInput": "Sekunden insgesamt",
+    "run": "Umrechnen",
+    "duration": "Normalisierte Dauer",
+    "totalSeconds": "Sekunden insgesamt",
+    "totalMilliseconds": "Millisekunden insgesamt",
+    "output": "Umrechnungsdetails (JSON)",
+    "emptyResult": "Gib eine Dauer oder eine Anzahl Sekunden ein.",
+    "hint": "Beispiele: P2W, P1DT2H, PT90M, -PT0.000001S. Höchstens 200 UTF-16-Einheiten und sechs Nachkommastellen bei Sekunden. Der Betrag muss unter 10²⁴ Sekunden liegen.",
+    "rules": "P/W/D/T/H/M/S großschreiben. Wochen dürfen nur allein stehen. Nur Sekunden dürfen Nachkommastellen haben (Punkt oder Komma in der Dauer; Punkt bei numerischen Sekunden). Ein vorangestelltes Minus gilt für die gesamte Dauer. Null wird zu PT0S; überlaufende Einheiten werden normalisiert.",
+    "scope": "Nur feste Zeitspannen: Ein Tag hat 24 Stunden, eine Woche sieben Tage. Jahre und Kalendermonate benötigen ein Startdatum und werden abgelehnt. Das Werkzeug addiert keine Dauer zu Datumswerten und berücksichtigt keine Sommerzeitwechsel.",
+    "jsonHelp": "Alle Zahlenwerte im JSON sind exakte Dezimalzeichenfolgen. Die Komponenten sind Beträge; negative gilt für alle Komponenten. Summen werden nicht gerundet.",
+    "errors": {
+      "empty": "Gib eine Dauer oder eine Anzahl Sekunden ein.",
+      "inputLimit": "Die Eingabe überschreitet 200 UTF-16-Einheiten.",
+      "calendar": "Jahre und Kalendermonate haben unterschiedliche Längen. Verwende Wochen, Tage oder Zeiteinheiten.",
+      "durationSyntax": "Ungültige Dauer. Verwende P2W oder P1DT2H3M4.5S, optional mit vorangestelltem Minus. Nur Sekunden dürfen bis zu sechs Nachkommastellen haben.",
+      "secondsSyntax": "Gib gewöhnliche Dezimalsekunden mit optionalem Minus und bis zu sechs Nachkommastellen ein. Exponenten und Kommas sind nicht zulässig.",
+      "range": "Der Betrag der Gesamtdauer muss unter 10²⁴ Sekunden liegen."
+    }
+  }
+}
