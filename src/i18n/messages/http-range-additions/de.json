@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "HTTP-Bytebereiche analysieren",
+      "description": "HTTP-Range-Anfragen anhand einer bekannten Dateigröße auflösen. Inklusive Byteintervalle, Suffixbereiche und Content-Range lokal prüfen.",
+      "meta": {
+        "title": "HTTP-Range-Analyse — Bytebereiche, 206 und 416",
+        "description": "Bytebereiche für fortsetzbare Downloads analysieren. Offene Intervalle und Suffixe auflösen, Content-Range und nicht erfüllbare Anfragen prüfen, JSON kopieren oder herunterladen.",
+        "keywords": "HTTP Range Analyse, Bytebereiche, Content-Range, 206 Teilinhalt, 416, Download fortsetzen, Suffixbereich"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "Range-Anfrageheader",
+    "size": "Gesamtlänge der Repräsentation in Byte",
+    "run": "Bereiche analysieren",
+    "output": "Analyse als JSON",
+    "emptyResult": "Range-Header und vollständige Länge der Repräsentation eingeben.",
+    "hint": "Eine bytes=-Bereichsliste einfügen, wahlweise mit Range:. Unterstützt start-ende, start- und -suffix. Maximal 2000 Zeichen, 50 Bereiche und 30 Ziffern je Position. Strg/Cmd+Enter startet die Analyse.",
+    "sizeHint": "Nicht negative Ganzzahl mit höchstens 30 Ziffern. Null bezeichnet eine leere Ressource. Die volle Länge der gewählten Repräsentation verwenden, nicht die Länge des Antwortkörpers.",
+    "rules": "Positionen beginnen bei null, beide Grenzen sind eingeschlossen. Zu große Endpositionen werden gekürzt. Ein zu großes Suffix wählt die ganze Ressource. Leere Listenelemente und umgekehrte Intervalle werden abgelehnt.",
+    "scope": "Reihenfolge und Überschneidungen bleiben erhalten; die Summe zählt Überschneidungen mehrfach. Berechnet werden Bereiche, keine Serverantwort: Server können Range ignorieren oder zu viele Bereiche ablehnen. Keine Anfrage und kein Multipart-Antwortkörper werden erzeugt.",
+    "partial": "Erfüllbare Bytebereiche — möglicher Status 206",
+    "unsatisfiable": "Kein erfüllbarer Bytebereich — möglicher Status 416",
+    "total": "Ausgewählte Bytes (mit Überschneidungen)",
+    "ignored": "Nicht erfüllbare Bereiche",
+    "multipart": "Mehrere gemeinsam ausgelieferte Bereiche benötigen multipart/byteranges. Content-Range gehört zu jedem Teil; es gibt hier keinen gemeinsamen Content-Range-Header.",
+    "requested": "Angefragtes Intervall",
+    "resolved": "Aufgelöstes Intervall und Bytezahl",
+    "errors": {
+      "empty": "Bitte einen Range-Header eingeben.",
+      "inputLimit": "Die Range-Eingabe überschreitet 2000 Zeichen.",
+      "size": "Eine nicht negative Gesamtlänge mit höchstens 30 ASCII-Ziffern eingeben (maximal 100 Eingabezeichen).",
+      "syntax": "bytes=start-ende, start- oder -suffix mit ASCII-Ziffern verwenden. Leere Elemente, andere Einheiten, weitere Header und Zeilenumbrüche sind nicht zulässig.",
+      "order": "Bereich {index}: Das Ende darf nicht vor dem Anfang liegen.",
+      "rangeLimit": "Höchstens 50 Bereiche verwenden.",
+      "digits": "Bereich {index}: Höchstens 30 Ziffern je Position oder Suffix verwenden."
+    }
+  }
+}

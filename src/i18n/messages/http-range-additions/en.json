@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "HTTP Byte Range Analyzer",
+      "description": "Resolve HTTP Range requests against a known file size. Inspect inclusive byte intervals, suffix ranges and Content-Range values locally.",
+      "meta": {
+        "title": "HTTP Range Analyzer — Byte Ranges, 206 and 416",
+        "description": "Analyze HTTP bytes ranges for resumable downloads. Resolve open-ended and suffix ranges, inspect Content-Range and unsatisfiable requests, then copy or download JSON.",
+        "keywords": "HTTP Range parser, byte ranges, Content-Range, 206 partial content, 416, resumable download, suffix range"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "Range request header",
+    "size": "Representation size in bytes",
+    "run": "Analyze ranges",
+    "output": "Analysis JSON",
+    "emptyResult": "Enter a Range header and the complete representation size.",
+    "hint": "Paste one bytes= range list, optionally prefixed with Range:. Supports start-end, start- and -suffix. Up to 2000 characters, 50 ranges and 30 digits per offset. Ctrl/Cmd+Enter analyzes.",
+    "sizeHint": "Use a non-negative integer, up to 30 digits. Zero represents an empty resource. Use the full selected representation length, not the response body length.",
+    "rules": "Offsets start at zero and both ends are inclusive. End positions beyond the size are clipped. An oversized suffix selects the whole resource. Empty list items and reversed intervals are rejected.",
+    "scope": "Order and overlapping ranges are preserved; totals count overlaps repeatedly. This is a range calculation, not a server response prediction: servers may ignore Range or reject excessive ranges. No request is sent and no multipart body is generated.",
+    "partial": "Satisfiable byte ranges — candidate 206",
+    "unsatisfiable": "No satisfiable byte range — candidate 416",
+    "total": "Selected bytes (including overlaps)",
+    "ignored": "Unsatisfiable items",
+    "multipart": "Multiple ranges require multipart/byteranges if served together. Content-Range belongs to each part; there is no single top-level Content-Range for this result.",
+    "requested": "Requested interval",
+    "resolved": "Resolved interval and byte count",
+    "errors": {
+      "empty": "Enter a Range header.",
+      "inputLimit": "The Range input exceeds 2000 characters.",
+      "size": "Enter a non-negative representation size using at most 30 ASCII digits (maximum 100 input characters).",
+      "syntax": "Use bytes=start-end, start- or -suffix with ASCII digits. Empty items, other units, extra headers and line breaks are not accepted.",
+      "order": "Range {index}: the end must not precede the start.",
+      "rangeLimit": "Use at most 50 range items.",
+      "digits": "Range {index}: use at most 30 digits per offset or suffix."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "Analyseur de plages HTTP",
+      "description": "Résolvez les requêtes HTTP Range à partir d’une taille de fichier connue. Examinez localement les intervalles inclusifs, suffixes et valeurs Content-Range.",
+      "meta": {
+        "title": "Analyseur HTTP Range — Plages d’octets, 206 et 416",
+        "description": "Analysez les plages d’octets pour reprendre un téléchargement. Résolvez les intervalles ouverts et suffixes, vérifiez Content-Range et les plages impossibles, puis copiez ou téléchargez le JSON.",
+        "keywords": "analyse HTTP Range, plages octets, Content-Range, 206 contenu partiel, 416, reprise téléchargement, plage suffixe"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "En-tête de requête Range",
+    "size": "Taille totale de la représentation en octets",
+    "run": "Analyser les plages",
+    "output": "Analyse JSON",
+    "emptyResult": "Saisissez un en-tête Range et la taille complète de la représentation.",
+    "hint": "Collez une liste bytes=, précédée éventuellement de Range:. Formats : début-fin, début- et -suffixe. Limites : 2000 caractères, 50 plages et 30 chiffres par position. Ctrl/Cmd+Entrée lance l’analyse.",
+    "sizeHint": "Entier positif ou nul, de 30 chiffres au maximum. Zéro désigne une ressource vide. Utilisez la longueur complète de la représentation choisie, pas celle du corps de la réponse.",
+    "rules": "Les positions commencent à zéro et les deux bornes sont incluses. Une fin dépassant la taille est tronquée. Un suffixe trop grand sélectionne toute la ressource. Les éléments vides et intervalles inversés sont refusés.",
+    "scope": "L’ordre et les chevauchements sont conservés ; les octets communs sont comptés plusieurs fois. Ce calcul ne prédit pas la réponse : un serveur peut ignorer Range ou refuser trop de plages. Aucune requête ni aucun corps multipart n’est généré.",
+    "partial": "Plages satisfaisables — statut possible 206",
+    "unsatisfiable": "Aucune plage satisfaisable — statut possible 416",
+    "total": "Octets sélectionnés (chevauchements inclus)",
+    "ignored": "Plages impossibles",
+    "multipart": "Plusieurs plages servies ensemble nécessitent multipart/byteranges. Chaque partie possède son Content-Range ; ce résultat n’a pas de Content-Range global unique.",
+    "requested": "Intervalle demandé",
+    "resolved": "Intervalle résolu et nombre d’octets",
+    "errors": {
+      "empty": "Saisissez un en-tête Range.",
+      "inputLimit": "La saisie Range dépasse 2000 caractères.",
+      "size": "Saisissez une taille entière positive ou nulle avec au plus 30 chiffres ASCII (100 caractères au maximum).",
+      "syntax": "Utilisez bytes=début-fin, début- ou -suffixe avec des chiffres ASCII. Les éléments vides, autres unités, en-têtes supplémentaires et sauts de ligne sont refusés.",
+      "order": "Plage {index} : la fin ne peut pas précéder le début.",
+      "rangeLimit": "Utilisez au maximum 50 plages.",
+      "digits": "Plage {index} : utilisez au plus 30 chiffres par position ou suffixe."
+    }
+  }
+}

@@ -53,6 +53,7 @@ export const toolsConfig: ToolCategory[] = [
     ['linux-log-helper', 'terminal-square'],
   ]),
   category('api', 'api', 'terminal', [
+    ['http-range-parser', 'file-text'],
     ['content-disposition-parser', 'file-text'],
     ['cache-control-analyzer', 'clock-8'],
     ['http-header-parser', 'file-text'],

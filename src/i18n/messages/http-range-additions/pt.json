@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "Analisador de intervalos HTTP",
+      "description": "Resolva solicitações HTTP Range com base em um tamanho de arquivo conhecido. Examine intervalos inclusivos, sufixos e valores Content-Range localmente.",
+      "meta": {
+        "title": "Analisador HTTP Range — Intervalos de bytes, 206 e 416",
+        "description": "Analise intervalos de bytes para retomar downloads. Resolva intervalos abertos e sufixos, confira Content-Range e intervalos impossíveis e copie ou baixe o JSON.",
+        "keywords": "analisador HTTP Range, intervalos bytes, Content-Range, 206 conteúdo parcial, 416, retomar download, intervalo sufixo"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "Cabeçalho de solicitação Range",
+    "size": "Tamanho total da representação em bytes",
+    "run": "Analisar intervalos",
+    "output": "Análise JSON",
+    "emptyResult": "Digite um cabeçalho Range e o tamanho completo da representação.",
+    "hint": "Cole uma lista bytes=, com o prefixo Range: opcional. Aceita início-fim, início- e -sufixo. Até 2000 caracteres, 50 intervalos e 30 dígitos por posição. Ctrl/Cmd+Enter inicia a análise.",
+    "sizeHint": "Use um inteiro não negativo com até 30 dígitos. Zero indica um recurso vazio. Use o comprimento completo da representação escolhida, não o do corpo da resposta.",
+    "rules": "As posições começam em zero e incluem os dois extremos. O fim é limitado ao tamanho do recurso. Um sufixo maior seleciona o recurso inteiro. Itens vazios e intervalos invertidos são rejeitados.",
+    "scope": "A ordem e as sobreposições são preservadas; os bytes sobrepostos são contados várias vezes. O cálculo não prevê a resposta: o servidor pode ignorar Range ou rejeitar intervalos demais. Nenhuma solicitação é enviada e nenhum corpo multipart é gerado.",
+    "partial": "Intervalos atendíveis — possível status 206",
+    "unsatisfiable": "Nenhum intervalo atendível — possível status 416",
+    "total": "Bytes selecionados (incluindo sobreposições)",
+    "ignored": "Intervalos não atendíveis",
+    "multipart": "Vários intervalos servidos juntos exigem multipart/byteranges. Cada parte tem seu Content-Range; este resultado não tem um único Content-Range global.",
+    "requested": "Intervalo solicitado",
+    "resolved": "Intervalo resolvido e número de bytes",
+    "errors": {
+      "empty": "Digite um cabeçalho Range.",
+      "inputLimit": "A entrada Range excede 2000 caracteres.",
+      "size": "Digite um tamanho não negativo com até 30 dígitos ASCII (máximo de 100 caracteres de entrada).",
+      "syntax": "Use bytes=início-fim, início- ou -sufixo com dígitos ASCII. Itens vazios, outras unidades, cabeçalhos extras e quebras de linha não são aceitos.",
+      "order": "Intervalo {index}: o fim não pode vir antes do início.",
+      "rangeLimit": "Use no máximo 50 intervalos.",
+      "digits": "Intervalo {index}: use até 30 dígitos por posição ou sufixo."
+    }
+  }
+}

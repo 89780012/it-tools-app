@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "HTTP 字节范围分析器",
+      "description": "根据已知文件大小解析 HTTP Range 请求，在本地计算包含端点的字节区间、后缀范围及 Content-Range。",
+      "meta": {
+        "title": "HTTP Range 分析器 — 字节范围、206 与 416",
+        "description": "分析断点续传的 HTTP 字节范围，解析开放区间与后缀范围，检查 Content-Range 和无法满足的请求，并复制或下载 JSON。",
+        "keywords": "HTTP Range解析, 字节范围, Content-Range, 206部分内容, 416, 断点续传, 后缀范围"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "Range 请求头",
+    "size": "表示内容总长度（字节）",
+    "run": "分析范围",
+    "output": "分析结果 JSON",
+    "emptyResult": "输入 Range 请求头及完整表示内容的字节长度。",
+    "hint": "粘贴一组 bytes= 范围列表，可带 Range: 前缀。支持 起点-终点、起点- 及 -后缀长度。上限 2000 个字符、50 个范围，每个偏移量最多 30 位。Ctrl/Cmd+Enter 可执行分析。",
+    "sizeHint": "输入最多 30 位的非负整数，0 表示空资源。应使用所选表示内容的完整长度，而非本次响应体的长度。",
+    "rules": "偏移量从 0 开始，起止端点均包含在内。超出长度的终点会被截断，过大的后缀选择整个资源。拒绝空列表项及终点早于起点的区间。",
+    "scope": "保留范围顺序及重叠区间，总字节数会重复计入重叠部分。这里只计算范围，不预测服务器响应；服务器可能忽略 Range 或拒绝过多区间。不发送请求，也不生成 multipart 响应体。",
+    "partial": "存在可满足范围 — 参考状态 206",
+    "unsatisfiable": "没有可满足范围 — 参考状态 416",
+    "total": "选中字节数（包含重复部分）",
+    "ignored": "无法满足的范围",
+    "multipart": "若一并返回多个范围，需要 multipart/byteranges。每个部分各自带 Content-Range，此结果没有单一的顶层 Content-Range。",
+    "requested": "请求区间",
+    "resolved": "实际区间及字节数",
+    "errors": {
+      "empty": "请输入 Range 请求头。",
+      "inputLimit": "Range 输入超过 2000 个字符。",
+      "size": "请输入最多 30 位 ASCII 数字组成的非负内容总长度（输入上限 100 个字符）。",
+      "syntax": "请使用 bytes=起点-终点、起点- 或 -后缀长度，数字须为 ASCII。不接受空列表项、其他单位、额外请求头或换行。",
+      "order": "第 {index} 个范围：终点不能早于起点。",
+      "rangeLimit": "最多允许 50 个范围。",
+      "digits": "第 {index} 个范围：偏移量或后缀长度最多 30 位数字。"
+    }
+  }
+}

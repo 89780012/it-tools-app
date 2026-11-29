@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "Analizador de rangos HTTP",
+      "description": "Resuelve solicitudes HTTP Range según un tamaño de archivo conocido. Examina intervalos inclusivos, sufijos y valores Content-Range localmente.",
+      "meta": {
+        "title": "Analizador HTTP Range — Rangos de bytes, 206 y 416",
+        "description": "Analiza rangos de bytes para reanudar descargas. Resuelve intervalos abiertos y sufijos, comprueba Content-Range y rangos no satisfacibles, y copia o descarga JSON.",
+        "keywords": "analizador HTTP Range, rangos bytes, Content-Range, 206 contenido parcial, 416, reanudar descarga, rango sufijo"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "Cabecera de solicitud Range",
+    "size": "Tamaño total de la representación en bytes",
+    "run": "Analizar rangos",
+    "output": "Análisis JSON",
+    "emptyResult": "Introduce una cabecera Range y el tamaño completo de la representación.",
+    "hint": "Pega una lista bytes=, con el prefijo Range: opcional. Admite inicio-fin, inicio- y -sufijo. Hasta 2000 caracteres, 50 rangos y 30 cifras por posición. Ctrl/Cmd+Intro analiza.",
+    "sizeHint": "Usa un entero no negativo de hasta 30 cifras. Cero indica un recurso vacío. Usa la longitud completa de la representación elegida, no la del cuerpo de respuesta.",
+    "rules": "Las posiciones empiezan en cero e incluyen ambos extremos. Los finales superiores al tamaño se recortan. Un sufijo demasiado grande selecciona todo el recurso. Se rechazan elementos vacíos e intervalos invertidos.",
+    "scope": "Se conservan el orden y los solapamientos; el total cuenta varias veces los bytes solapados. El cálculo no predice la respuesta: el servidor puede ignorar Range o rechazar demasiados rangos. No se envían solicitudes ni se genera un cuerpo multipart.",
+    "partial": "Rangos satisfacibles — estado posible 206",
+    "unsatisfiable": "Ningún rango satisfacible — estado posible 416",
+    "total": "Bytes seleccionados (incluidos solapamientos)",
+    "ignored": "Rangos no satisfacibles",
+    "multipart": "Varios rangos servidos juntos requieren multipart/byteranges. Cada parte tiene su Content-Range; este resultado no tiene un único Content-Range global.",
+    "requested": "Intervalo solicitado",
+    "resolved": "Intervalo resuelto y número de bytes",
+    "errors": {
+      "empty": "Introduce una cabecera Range.",
+      "inputLimit": "La entrada Range supera los 2000 caracteres.",
+      "size": "Introduce un tamaño no negativo con hasta 30 cifras ASCII (máximo 100 caracteres de entrada).",
+      "syntax": "Usa bytes=inicio-fin, inicio- o -sufijo con cifras ASCII. No se aceptan elementos vacíos, otras unidades, cabeceras adicionales ni saltos de línea.",
+      "order": "Rango {index}: el final no puede ser anterior al inicio.",
+      "rangeLimit": "Usa como máximo 50 rangos.",
+      "digits": "Rango {index}: usa hasta 30 cifras por posición o sufijo."
+    }
+  }
+}

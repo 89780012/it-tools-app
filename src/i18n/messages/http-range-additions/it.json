@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "http-range-parser": {
+      "name": "Analizzatore di intervalli HTTP",
+      "description": "Risolvi le richieste HTTP Range in base a una dimensione nota. Esamina localmente intervalli inclusivi, suffissi e valori Content-Range.",
+      "meta": {
+        "title": "Analizzatore HTTP Range — Intervalli di byte, 206 e 416",
+        "description": "Analizza intervalli di byte per riprendere i download. Risolvi intervalli aperti e suffissi, controlla Content-Range e richieste non soddisfacibili, poi copia o scarica il JSON.",
+        "keywords": "analisi HTTP Range, intervalli byte, Content-Range, 206 contenuto parziale, 416, ripresa download, intervallo suffisso"
+      }
+    }
+  },
+  "httpRange": {
+    "input": "Intestazione di richiesta Range",
+    "size": "Dimensione totale della rappresentazione in byte",
+    "run": "Analizza intervalli",
+    "output": "Analisi JSON",
+    "emptyResult": "Inserisci un’intestazione Range e la dimensione completa della rappresentazione.",
+    "hint": "Incolla un elenco bytes=, con prefisso Range: facoltativo. Supporta inizio-fine, inizio- e -suffisso. Massimo 2000 caratteri, 50 intervalli e 30 cifre per posizione. Ctrl/Cmd+Invio avvia l’analisi.",
+    "sizeHint": "Usa un intero non negativo di massimo 30 cifre. Zero indica una risorsa vuota. Usa la lunghezza completa della rappresentazione scelta, non quella del corpo della risposta.",
+    "rules": "Le posizioni iniziano da zero e includono entrambi gli estremi. Le posizioni finali oltre la dimensione vengono troncate. Un suffisso troppo grande seleziona l’intera risorsa. Elementi vuoti e intervalli invertiti vengono rifiutati.",
+    "scope": "Ordine e sovrapposizioni sono conservati; i byte sovrapposti sono contati più volte. Il calcolo non prevede la risposta: il server può ignorare Range o rifiutare troppi intervalli. Non vengono inviati richieste né generati corpi multipart.",
+    "partial": "Intervalli soddisfacibili — possibile stato 206",
+    "unsatisfiable": "Nessun intervallo soddisfacibile — possibile stato 416",
+    "total": "Byte selezionati (incluse sovrapposizioni)",
+    "ignored": "Intervalli non soddisfacibili",
+    "multipart": "Più intervalli restituiti insieme richiedono multipart/byteranges. Ogni parte ha il proprio Content-Range; il risultato non ha un unico Content-Range globale.",
+    "requested": "Intervallo richiesto",
+    "resolved": "Intervallo risolto e numero di byte",
+    "errors": {
+      "empty": "Inserisci un’intestazione Range.",
+      "inputLimit": "L’input Range supera 2000 caratteri.",
+      "size": "Inserisci una dimensione non negativa con massimo 30 cifre ASCII (limite di 100 caratteri in input).",
+      "syntax": "Usa bytes=inizio-fine, inizio- o -suffisso con cifre ASCII. Elementi vuoti, altre unità, intestazioni aggiuntive e ritorni a capo non sono ammessi.",
+      "order": "Intervallo {index}: la fine non può precedere l’inizio.",
+      "rangeLimit": "Usa al massimo 50 intervalli.",
+      "digits": "Intervallo {index}: usa al massimo 30 cifre per posizione o suffisso."
+    }
+  }
+}
