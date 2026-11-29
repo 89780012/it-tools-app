@@ -1,0 +1,25 @@
+[Unit]
+Description=Continuously generate, test and deploy IT Tools until 10000 tools
+Wants=network-online.target
+After=network-online.target docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/www/guhl/code/it-tools-app
+Environment=PATH=/root/.local/bin:/www/server/nodejs/v24.16.0/bin:/usr/local/bin:/usr/bin:/bin
+Environment=DAILY_TOOL_MODE=deploy
+Environment=DAILY_TOOL_TARGET=10000
+Environment=DAILY_TOOL_TIMEZONE=Asia/Shanghai
+Environment=CODEX_CI=1
+EnvironmentFile=-/etc/it-tools-daily.env
+ExecStart=/usr/bin/python3 /www/guhl/code/it-tools-app/script/continuous-tools.py
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=30
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

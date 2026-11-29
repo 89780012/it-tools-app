@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   Code,
   ChevronRight,
@@ -32,8 +32,6 @@ import {
   SquareDashed,
   History,
   Clock8,
-  ChevronsDownUp,
-  ChevronsUpDown,
   Palette,
   Terminal,
   TerminalSquare,
@@ -54,6 +52,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
+  useSidebar,
 } from "@/components/ui/sidebar"
 
 export const toolIconMap = {
@@ -101,29 +100,11 @@ export function AppSidebar() {
   const t = useTranslations()
   const locale = useLocale()
   const pathname = usePathname()
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
-    new Set(toolsConfig.map(category => category.id))
-  )
-
-  const toggleCategory = (categoryId: string) => {
-    const newExpanded = new Set(expandedCategories)
-    if (newExpanded.has(categoryId)) {
-      newExpanded.delete(categoryId)
-    } else {
-      newExpanded.add(categoryId)
-    }
-    setExpandedCategories(newExpanded)
-  }
-
-  const expandAll = () => {
-    setExpandedCategories(new Set(toolsConfig.map(category => category.id)))
-  }
-
-  const collapseAll = () => {
-    setExpandedCategories(new Set())
-  }
-
-  const isAllExpanded = expandedCategories.size === toolsConfig.length
+  const n = useTranslations('catalogNavigation')
+  const { setOpenMobile } = useSidebar()
+  const activeCategory = toolsConfig.find(category => category.tools.some(tool => tool.path === pathname))?.id ?? null
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(activeCategory)
+  useEffect(() => setExpandedCategory(activeCategory), [activeCategory])
 
   return (
     <Sidebar variant="inset" side={locale === 'ar' ? 'right' : 'left'}>
@@ -146,38 +127,29 @@ export function AppSidebar() {
               </span>
             </div>
           </Link>
-
-          {/* 右侧：全展开/收缩按钮 */}
-          <button
-            onClick={isAllExpanded ? collapseAll : expandAll}
-            className="flex items-center justify-center size-8 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-            title={t(isAllExpanded ? 'homeExtras.collapseAll' : 'homeExtras.expandAll')}
-            aria-label={t(isAllExpanded ? 'homeExtras.collapseAll' : 'homeExtras.expandAll')}
-          >
-            {isAllExpanded ? (
-              <ChevronsDownUp className="size-4" />
-            ) : (
-              <ChevronsUpDown className="size-4" />
-            )}
-          </button>
         </div>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarMenu className="gap-1">
           {toolsConfig.map((category) => {
-            const isExpanded = expandedCategories.has(category.id)
+            const isExpanded = expandedCategory === category.id
+            const currentTool = category.tools.find(tool => tool.path === pathname)
+            const preview = category.tools.slice(0, 8)
+            if (currentTool && !preview.includes(currentTool)) preview[preview.length - 1] = currentTool
 
             return (
               <div key={category.id}>
                 {/* 一级菜单 - 分类 */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
-                    onClick={() => toggleCategory(category.id)}
+                    onClick={() => setExpandedCategory(isExpanded ? null : category.id)}
+                    data-testid={`sidebar-category-${category.id}`}
                     aria-expanded={isExpanded}
                     className="h-9 font-medium hover:bg-accent"
                   >
                     <span className="flex-1 text-start">{t(category.nameKey)}</span>
+                    <span className="text-xs tabular-nums text-muted-foreground">{category.tools.length}</span>
                     <ChevronRight 
                       className={`size-4 shrink-0 transition-transform duration-200 ${
                         isExpanded ? 'rotate-90' : ''
@@ -188,9 +160,9 @@ export function AppSidebar() {
 
                 {/* 二级菜单 - 工具列表 */}
                 {isExpanded && (
-                  <div className="ml-2 border-l border-sidebar-border pl-2 my-1">
+                  <div className="ms-2 border-s border-sidebar-border ps-2 my-1">
                     {category.tools.length > 0 ? (
-                      category.tools.map((tool) => {
+                      preview.map((tool) => {
                         const toolPath = `/tools/${tool.id}`
                         const isActive = pathname === toolPath
                         const ToolIcon = toolIconMap[tool.icon as keyof typeof toolIconMap]
@@ -203,7 +175,7 @@ export function AppSidebar() {
                               tooltip={t(`tools.${tool.id}.name`)}
                               className="h-8"
                             >
-                              <Link href={toolPath}>
+                              <Link href={toolPath} aria-current={isActive ? "page" : undefined} onClick={() => setOpenMobile(false)}>
                                 {ToolIcon && <ToolIcon className="size-4" />}
                                 <span className="text-sm">{t(`tools.${tool.id}.name`)}</span>
                               </Link>
@@ -216,6 +188,13 @@ export function AppSidebar() {
                         {t('common.coming_soon')}
                       </div>
                     )}
+                    <SidebarMenuItem>
+                      <SidebarMenuButton asChild>
+                        <Link href={`/?category=${category.id}`} onClick={() => setOpenMobile(false)} data-testid={`sidebar-browse-${category.id}`}>
+                          <span className="text-xs text-primary">{n('browseCategory', { count: category.tools.length })}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
                   </div>
                 )}
               </div>

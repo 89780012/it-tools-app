@@ -1,5 +1,6 @@
 import { matchesTool } from '@/lib/tool-discovery'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslations } from '@/i18n/compat'
 import { visibleTools as allTools, visibleToolsConfig as toolsConfig } from '@/lib/tools-config'
 import { useToolPreferences } from '@/lib/tool-preferences'
@@ -20,8 +21,19 @@ type ToolView = 'all' | 'favorites' | 'recent'
 export default function Home() {
   const t = useTranslations()
   const x = useTranslations('homeExtras')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+  const n = useTranslations('catalogNavigation')
+  const [params, setParams] = useSearchParams()
+  const searchQuery = params.get('q') ?? ''
+  const selectedCategory = params.get('category')
+  const updateFilter = (key: string, value: string | null) => setParams(previous => {
+    const next = new URLSearchParams(previous)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    next.delete('page')
+    return next
+  }, { replace: true })
+  const setSearchQuery = (value: string) => updateFilter('q', value)
+  const setSelectedCategory = (value: string | null) => updateFilter('category', value)
   const [view, setView] = useState<ToolView>('all')
   const { favorites, recent, storageAvailable, toggleFavorite, clearRecent } =
     useToolPreferences()
@@ -38,6 +50,16 @@ export default function Home() {
         matchesTool(tool, query, t),
     )
   }, [searchQuery, selectedCategory, t, favorites, recent, view])
+  const pageSize = 36
+  const pages = Math.max(1, Math.ceil(filteredTools.length / pageSize))
+  const requestedPage = Number(params.get('page') ?? 1)
+  const page = Math.min(pages, Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1))
+  const pageTools = filteredTools.slice((page - 1) * pageSize, page * pageSize)
+  const changePage = (value: number) => setParams(previous => {
+    const next = new URLSearchParams(previous)
+    next.set('page', String(value))
+    return next
+  })
   const views = [
     { id: 'all', icon: Grid2X2 },
     { id: 'favorites', icon: Heart },
@@ -135,7 +157,7 @@ export default function Home() {
         ))}
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        {filteredTools.map((tool) => {
+        {pageTools.map((tool) => {
           const Icon = toolIconMap[tool.icon as keyof typeof toolIconMap]
           const saved = favorites.includes(tool.id)
           const name = t(tool.nameKey)
@@ -183,6 +205,13 @@ export default function Home() {
           )
         })}
       </div>
+      {pages > 1 && (
+        <nav aria-label={n('pagination')} className="flex flex-wrap items-center justify-center gap-4">
+          <Button variant="outline" disabled={page === 1} onClick={() => changePage(page - 1)}>{n('previous')}</Button>
+          <span role="status" className="text-sm tabular-nums text-muted-foreground">{n('page', { page, pages })}</span>
+          <Button variant="outline" disabled={page === pages} onClick={() => changePage(page + 1)}>{n('next')}</Button>
+        </nav>
+      )}
       {filteredTools.length === 0 && (
         <p className="py-12 text-center text-muted-foreground" role="status">
           {searchQuery || selectedCategory

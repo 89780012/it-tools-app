@@ -5,7 +5,7 @@ import Home from '../[locale]/page'
 import { LocaleProvider } from '@/i18n/compat'
 import { FAVORITES_KEY, RECENT_KEY } from '@/lib/tool-preferences'
 
-beforeEach(() => localStorage.clear())
+beforeEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/') })
 afterEach(cleanup)
 const mount = () =>
   render(
@@ -19,6 +19,7 @@ const mount = () =>
 describe('home workflows', () => {
   it('favorites a tool independently of navigation, filters it and persists after remount', () => {
     const first = mount()
+    fireEvent.change(screen.getByTestId('tool-search'), { target: { value: 'json-formatter' } })
     fireEvent.click(screen.getByTestId('favorite-json-formatter'))
     expect(screen.getByTestId('favorite-json-formatter')).toHaveAttribute(
       'aria-pressed',
@@ -30,6 +31,7 @@ describe('home workflows', () => {
     expect(
       screen.getByTestId('favorite-json-formatter').closest('a'),
     ).toBeNull()
+    fireEvent.change(screen.getByTestId('tool-search'), { target: { value: '' } })
     fireEvent.click(screen.getByTestId('view-favorites'))
     expect(screen.getAllByTestId(/^tool-card-/)).toHaveLength(1)
     first.unmount()
@@ -38,6 +40,26 @@ describe('home workflows', () => {
     expect(screen.getByTestId('tool-card-json-formatter')).toBeInTheDocument()
     fireEvent.click(screen.getByTestId('favorite-json-formatter'))
     expect(screen.getByText(/Save frequently used tools/)).toBeInTheDocument()
+  })
+  it('paginates the full catalog, restores the page and resets on filtering', () => {
+    const first = mount()
+    expect(screen.getAllByTestId(/^tool-card-/)).toHaveLength(36)
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(window.location.search).toContain('page=2')
+    const ids = screen.getAllByTestId(/^tool-card-/).map(card => card.dataset.testid)
+    first.unmount()
+    mount()
+    expect(screen.getAllByTestId(/^tool-card-/).map(card => card.dataset.testid)).toEqual(ids)
+    fireEvent.change(screen.getByTestId('tool-search'), { target: { value: 'docker-cheatsheet' } })
+    expect(screen.getAllByTestId(/^tool-card-/)).toHaveLength(1)
+    expect(window.location.search).not.toContain('page=')
+  })
+  it('accepts category links and clamps invalid page parameters', () => {
+    window.history.replaceState({}, '', '/?category=network&page=999999')
+    mount()
+    expect(screen.getByTestId('category-network')).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getAllByTestId(/^tool-card-/).length).toBeGreaterThan(0)
+    expect(screen.queryByTestId('tool-card-json-formatter')).toBeNull()
   })
   it('searches by tool ID and intersects category selection', () => {
     mount()

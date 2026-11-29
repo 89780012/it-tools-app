@@ -27,9 +27,10 @@ export function ToolSearch() {
     window.addEventListener('keydown', handle)
     return () => window.removeEventListener('keydown', handle)
   }, [])
-  const results = allTools
+  const matches = allTools
     .filter((tool) => matchesTool(tool, query, t))
-    .slice(0, 15)
+
+  const results = matches.slice(0, 15)
   return (
     <>
       <Button
@@ -69,6 +70,9 @@ export function ToolSearch() {
             ))}
             {!results.length && <p role="status">{t('home.no_tools_found')}</p>}
           </div>
+          {matches.length > 15 && <Link href={`/?q=${encodeURIComponent(query)}`} onClick={() => setOpen(false)} className="text-sm text-primary underline">
+            {t('catalogNavigation.allResults', { count: matches.length })}
+          </Link>}
         </DialogContent>
       </Dialog>
     </>

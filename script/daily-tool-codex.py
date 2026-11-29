@@ -86,7 +86,20 @@ def main():
     deadline = time.monotonic() + seconds(os.environ.get("DAILY_TOOL_AGENT_TIMEOUT", "90m"))
     prompt = (args.run_dir / "prompt.md").read_text()
     session = str(uuid.UUID(args.session_file.read_text().strip())) if args.session_file.exists() else None
+    process = None
+    stopping = False
+
+    def request_stop(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+        if process is not None:
+            stop_process(process)
+
+    signal.signal(signal.SIGTERM, request_stop)
+    signal.signal(signal.SIGINT, request_stop)
     for attempt in range(1, attempts + 1):
+        if stopping:
+            return 143
         events = args.run_dir / f"events.attempt-{attempt}.jsonl"
         stderr = args.run_dir / f"codex.attempt-{attempt}.stderr.log"
         summary = args.run_dir / "summary.md"
@@ -101,7 +114,7 @@ def main():
         command.append("-")
         attempt_prompt = args.run_dir / f"prompt.attempt-{attempt}.md"
         attempt_prompt.write_text((
-            "继续同一天的工具任务。上次执行中断，请先检查当前工作目录，保留已有实现，完成同一个工具，不要再选另一个工具。工作目录可能已快进同步主分支中的自动化修复。\n\n"
+            "继续同一编号的工具任务。上次执行中断，请先检查当前工作目录，保留已有实现，完成同一个工具，不要再选另一个工具。工作目录可能已快进同步主分支中的自动化修复。\n\n"
             if session else ""
         ) + prompt)
         print(f"Codex 第 {attempt}/{attempts} 次尝试；{'继续原会话' if session else '创建新会话'}。", flush=True)
@@ -134,6 +147,9 @@ def main():
             if destination.is_symlink():
                 destination.unlink()
             destination.symlink_to(target.name)
+        if stopping:
+            print("收到停止信号，已结束模型进程并保留会话和工作目录。", flush=True)
+            return 143
         if expired:
             print("Codex 总时限已用完，停止本次任务并保留会话。", flush=True)
             return 124

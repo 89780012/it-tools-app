@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { allTools } from '../src/lib/tools-config'
+import { visibleTools as allTools } from '../src/lib/tools-config'
 import { locales } from '../src/i18n/config'
 
 type Catalog = Record<string, unknown>
@@ -103,9 +103,11 @@ test('home: favorites, search, history, clipboard and downloads', async ({
   await page.evaluate(() => localStorage.clear())
   await page.reload()
   await expect(page.getByTestId('tool-home')).toBeVisible()
-  await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(allTools.length)
+  await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(Math.min(36, allTools.length))
+  await page.getByTestId('tool-search').fill('json-formatter')
   await page.getByTestId('favorite-json-formatter').click()
-  await expect(page).toHaveURL(/\/$/)
+  expect(new URL(page.url()).pathname).toBe('/')
+  await page.getByTestId('tool-search').fill('')
   await page.getByTestId('view-favorites').click()
   await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(1)
   await page.reload()
@@ -158,10 +160,10 @@ test('locales: every route has localized headings and metadata', async ({
       const route = `${prefix}${tool.path}`
       if (new URL(page.url()).pathname !== route) {
         // Exercise real React Router links rather than replacing application state.
-        const sidebarLink = page.locator(
-          `[data-slot="sidebar-container"] a[href="${route}"]`,
-        )
-        await sidebarLink.first().click()
+        await page.keyboard.press('Control+k')
+        const dialog = page.getByRole('dialog')
+        await dialog.getByRole('textbox').fill(tool.id)
+        await dialog.locator(`a[href="${route}"]`).click()
       }
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
       await expect(page).toHaveTitle(

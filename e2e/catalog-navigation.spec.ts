@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test'
+import { locales } from '../src/i18n/config'
+import { visibleTools, visibleToolsConfig } from '../src/lib/tools-config'
+
+test('catalog pages, category navigation and global search remain reachable', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/')
+  const sidebar = page.locator('[data-slot="sidebar-container"]')
+  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(0)
+  await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(Math.min(36, visibleTools.length))
+  if (visibleTools.length > 36) {
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(page).toHaveURL(/page=2/)
+    await expect(page.getByTestId(`tool-card-${visibleTools[36].id}`)).toBeVisible()
+    await page.reload()
+    await expect(page.getByTestId(`tool-card-${visibleTools[36].id}`)).toBeVisible()
+  }
+  const category = visibleToolsConfig.find(group => group.tools.length > 8)!
+  await sidebar.getByTestId(`sidebar-category-${category.id}`).click()
+  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
+  await sidebar.getByTestId(`sidebar-browse-${category.id}`).click()
+  await expect(page).toHaveURL(new RegExp(`category=${category.id}`))
+  await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(Math.min(36, category.tools.length))
+  const lastInCategory = category.tools.at(-1)!
+  await page.getByTestId('tool-search').fill(lastInCategory.id)
+  await page.getByTestId(`tool-card-${lastInCategory.id}`).getByRole('link').click()
+  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', lastInCategory.path)
+  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
+  const lastTool = visibleTools.at(-1)!
+  await page.goto('/')
+  await page.keyboard.press('Control+k')
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox').fill(lastTool.id)
+  await dialog.locator(`a[href="${lastTool.path}"]`).click()
+  await expect(page).toHaveURL(new RegExp(`${lastTool.path}$`))
+  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', lastTool.path)
+  expect(errors).toEqual([])
+})
+
+test('search beyond first page, mobile navigation, RTL and themes', async ({ page }, info) => {
+  for (const locale of locales) {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(locale === 'en' ? '/' : `/${locale}`)
+    await expect(page.locator('html')).toHaveAttribute('lang', locale)
+    await page.getByTestId('tool-search').fill(visibleTools.at(-1)!.id)
+    await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(1)
+    await page.locator('[data-testid^="tool-card-"] a').click()
+    await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
+    const sheet = page.getByRole('dialog')
+    const active = sheet.locator('a[aria-current="page"]')
+    await expect(active).toBeVisible()
+    await active.click()
+    await expect(sheet).toBeHidden()
+    await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    await page.goto(locale === 'en' ? '/' : `/${locale}`)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    await page.screenshot({ path: info.outputPath(`${locale}-mobile-home.png`) })
+    await page.getByRole('navigation').scrollIntoViewIfNeeded()
+    await page.screenshot({ path: info.outputPath(`${locale}-mobile-pagination.png`) })
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  for (const theme of ['Light', 'Dark']) {
+    await page.getByRole('button', { name: 'Toggle theme' }).click()
+    await page.getByRole('menuitem', { name: theme, exact: true }).click()
+    await expect(page.getByRole('menu')).toBeHidden()
+    await expect(page.locator('html')).toHaveClass(new RegExp(theme.toLowerCase()))
+    await page.screenshot({ path: info.outputPath(`${theme.toLowerCase()}-desktop.png`), fullPage: false })
+  }
+})

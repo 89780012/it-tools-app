@@ -94,6 +94,7 @@ else:
             (repo / "script").mkdir()
             for name in ["daily-tool.sh", "daily-tool-codex.py", "daily-tool-prompt.md"]:
                 shutil.copyfile(RUNNER.parent / name, repo / "script" / name)
+            (repo / "script/check-tool-seo.py").write_text('print("fixture SEO check")')
             page = repo / "src/app/[locale]/tools/existing/page.tsx"
             page.parent.mkdir(parents=True)
             page.write_text("existing")
@@ -103,7 +104,7 @@ else:
             git(repo, "remote", "add", "origin", str(remote))
             git(repo, "push", "-u", "origin", "main")
             initial = git(repo, "rev-parse", "HEAD")
-            for name in ["npm", "docker"]:
+            for name in ["npm", "npx", "docker"]:
                 mock = binary / name
                 mock.write_text('#!/bin/sh\nprintf "%s\\n" "$0 $*" >> "$FIXTURE_EVENTS"\n')
                 mock.chmod(0o755)
@@ -132,6 +133,12 @@ else:
     assert sys.argv[1]=='exec' and sys.argv[2]!='resume'
     page.parent.mkdir(parents=True)
 page.write_text('complete')
+review=Path('docs/tool-reviews')/(os.environ['FIXTURE_SLOT']+'.json')
+review.parent.mkdir(parents=True,exist_ok=True)
+review.write_text(json.dumps(dict.fromkeys(['navigation','search','mobile','performance','accessibility','conclusion'],'fixture checked')|{'layout_changed':False,'changes':[]}))
+browser=Path('e2e')/(tool+'.spec.ts')
+browser.parent.mkdir(exist_ok=True)
+browser.write_text('fixture spec')
 Path(sys.argv[sys.argv.index('--output-last-message')+1]).write_text('complete')
 print(json.dumps({'type':'turn.completed'}))
 ''')
@@ -147,14 +154,14 @@ print(json.dumps({'type':'turn.completed'}))
             self.assertNotIn("deploy\n", (root / "events").read_text())
             second = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
             self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
-            self.assertIn("继续本小时已有工作目录", second.stdout)
+            self.assertIn("继续已有工具工作目录", second.stdout)
             self.assertEqual(git(remote, "rev-parse", "main"), git(repo, "rev-parse", "HEAD"))
             self.assertNotEqual(git(repo, "rev-parse", "HEAD"), initial)
             self.assertTrue(git(repo, "log", "-1", "--format=%s").startswith("新增工具：fixture-tool"))
             self.assertEqual((root / "events").read_text().count("deploy\n"), 1)
             third = subprocess.run(command, env=env, capture_output=True, text=True, timeout=10)
             self.assertEqual(third.returncode, 0)
-            self.assertIn("本小时任务已完成", third.stdout)
+            self.assertIn("本工具任务已完成", third.stdout)
             self.assertEqual((root / "count").read_text(), "2")
             self.assertTrue((state / "2026-11-28-12.done").exists())
             env["FIXTURE_SLOT"] = "2026-11-28-13"
