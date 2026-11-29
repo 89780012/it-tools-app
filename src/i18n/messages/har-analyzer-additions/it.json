@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "har-analyzer": {
+      "name": "Analizzatore di log di rete HAR",
+      "description": "Esamina localmente richieste HAR, errori HTTP, risposte lente e dimensioni dei corpi. Importa un file o incolla JSON, poi copia o scarica il rapporto.",
+      "meta": {
+        "title": "Analizzatore di log di rete HAR",
+        "description": "Esamina localmente richieste HAR, errori HTTP, risposte lente e dimensioni dei corpi. Importa un file o incolla JSON, poi copia o scarica il rapporto.",
+        "keywords": "analizzatore HAR, archivio HTTP, log di rete, richieste lente, errori HTTP, dimensione risposta"
+      }
+    }
+  },
+  "har": {
+    "file": "Importa un file HAR o JSON",
+    "input": "JSON HAR",
+    "limits": "Massimo 2.000.000 di unità UTF-16 o 2.000.000 di byte per file, 1.000 richieste e 4.096 caratteri per URL. I file devono usare UTF-8.",
+    "loading": "Lettura del file…",
+    "loaded": "File caricato. Scegli «Analizza HAR» per esaminarlo.",
+    "privacy": "Nulla viene inviato o salvato. I rapporti includono URL completi che possono contenere token o dati personali. Controllali prima di condividerli.",
+    "run": "Analizza HAR",
+    "helpTitle": "Formato e interpretazione",
+    "formatHelp": "Legge request.url, request.method, response.status, response.bodySize e time da log.entries. Gli altri campi HAR vengono ignorati; non è una validazione completa dello schema HAR. Sono ammessi elenchi vuoti. Sono supportati solo URL HTTP(S) assoluti. Lo stato 0 indica nessuna risposta HTTP; 400–599 sono errori HTTP.",
+    "sizeHelp": "Le dimensioni provengono da response.bodySize in byte, escluse le intestazioni; non rappresentano il traffico totale né il contenuto decodificato. -1 significa sconosciuto. Le dimensioni note devono essere interi sicuri (0–9007199254740991); la somma esatta viene esportata come stringa decimale. I nomi host sono normalizzati e contati senza le porte.",
+    "timeHelp": "Ogni time deve essere un numero finito tra 0 e 86.400.000 millisecondi. Il massimo è la durata della singola richiesta più lenta, non il tempo di caricamento della pagina. Le richieste sovrapposte non vengono sommate. Non vengono analizzate cascata o fasi temporali.",
+    "exportHelp": "La tabella mostra prima le richieste più lente; a parità di durata conserva l’ordine originale. I filtri riguardano solo la tabella. Entrambe le esportazioni includono tutte le richieste nell’ordine originale, senza intestazioni, cookie o corpi. Le chiavi JSON sono fisse; le dimensioni sconosciute e la durata massima di un log vuoto sono null. Gli URL e le maiuscole dei metodi restano invariati. Nessun URL viene visitato.",
+    "requests": "Richieste",
+    "hosts": "Nomi host distinti",
+    "httpErrors": "Errori HTTP (400–599)",
+    "noResponse": "Senza risposta (0)",
+    "knownBodyBytes": "Byte dei corpi noti",
+    "unknownBodySizes": "Dimensioni dei corpi sconosciute",
+    "slowestMs": "Richiesta più lenta (ms)",
+    "unknown": "Sconosciuto",
+    "summary": "Analizzate {count} richieste.",
+    "filter": "Mostra richieste",
+    "all": "Tutte le richieste",
+    "filterErrors": "Solo errori HTTP",
+    "unanswered": "Solo senza risposta",
+    "tableHelp": "25 righe per pagina, le più lente prima. Su schermi stretti scorri la tabella in orizzontale. Le esportazioni includono sempre tutte le richieste nell’ordine originale.",
+    "table": "Richieste per durata",
+    "index": "N. originale",
+    "method": "Metodo",
+    "status": "Stato",
+    "time": "Durata (ms)",
+    "body": "Corpo (byte)",
+    "url": "URL",
+    "noRows": "Nessuna richiesta in questa vista.",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "page": "Pagina {page} di {pages} · {count} richieste",
+    "report": "Rapporto testuale",
+    "json": "Analisi JSON",
+    "empty": "Incolla JSON HAR, importa un file o carica l’esempio.",
+    "errors": {
+      "length": "Usa al massimo 2.000.000 di unità UTF-16.",
+      "json": "Inserisci JSON valido. È ammesso un singolo BOM UTF-8 iniziale.",
+      "structure": "Il JSON deve contenere un oggetto log con un array entries.",
+      "count": "Usa al massimo 1.000 richieste.",
+      "entry": "Richiesta {index}: è prevista una voce con gli oggetti request e response.",
+      "url": "Richiesta {index}: usa un URL HTTP(S) assoluto di massimo 4.096 caratteri, senza spazi, controlli, barre inverse o surrogati isolati.",
+      "method": "Richiesta {index}: il metodo deve essere un token HTTP di 1–32 caratteri ASCII.",
+      "status": "Richiesta {index}: lo stato deve essere 0 o un intero tra 100 e 599.",
+      "time": "Richiesta {index}: time deve essere un numero tra 0 e 86.400.000 millisecondi.",
+      "size": "Richiesta {index}: bodySize deve essere -1 o un intero tra 0 e 9007199254740991.",
+      "file": "Impossibile leggere il file come UTF-8. Scegli un file HAR o JSON UTF-8 valido.",
+      "fileSize": "Scegli un file di massimo 2.000.000 di byte."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "har-analyzer": {
+      "name": "HAR 网络日志分析器",
+      "description": "在本地分析 HAR 请求、HTTP 错误、慢响应及响应体大小。导入文件或粘贴 JSON，复制或下载分析报告。",
+      "meta": {
+        "title": "HAR 网络日志分析器",
+        "description": "在本地分析 HAR 请求、HTTP 错误、慢响应及响应体大小。导入文件或粘贴 JSON，复制或下载分析报告。",
+        "keywords": "HAR分析器, HTTP归档, 网络日志, 慢请求, HTTP错误, 响应体大小"
+      }
+    }
+  },
+  "har": {
+    "file": "导入 HAR 或 JSON 文件",
+    "input": "HAR JSON 内容",
+    "limits": "最多 2,000,000 个 UTF-16 输入单元或 2,000,000 字节的文件、1,000 条请求，每条 URL 最多 4,096 个字符。文件须为 UTF-8 编码。",
+    "loading": "正在读取文件…",
+    "loaded": "文件已载入。点击“分析 HAR”查看结果。",
+    "privacy": "内容不会上传或保存。报告包含完整 URL，可能带有令牌或个人信息，分享前请检查。",
+    "run": "分析 HAR",
+    "helpTitle": "格式与结果说明",
+    "formatHelp": "读取 log.entries 中的 request.url、request.method、response.status、response.bodySize 和 time，忽略其余 HAR 字段，不进行完整的 HAR 模式校验。允许空数组。仅支持绝对 HTTP(S) URL。状态 0 表示未收到 HTTP 响应，400–599 计为 HTTP 错误。",
+    "sizeHelp": "响应体大小取自 response.bodySize，单位为字节，不含响应头，也不等同于总网络流量或解码后的内容大小。-1 表示未知。已知大小须为安全整数（0–9007199254740991），总和精确计算并以十进制字符串导出。主机名规范化后去重，不区分端口。",
+    "timeHelp": "每条 time 须为 0–86,400,000 毫秒的有限数值。最慢耗时是单条请求时长的最大值，不代表页面加载时间；不将并行请求相加。不分析瀑布图或各阶段耗时。",
+    "exportHelp": "表格按耗时从高到低排列，相同时按原始序号排列。筛选只影响表格。两种导出均按原始顺序包含全部请求，不含请求头、Cookie 或正文。JSON 键名固定；未知响应体大小及空日志的最慢耗时为 null。保留 URL 和方法的大小写，不访问其中的 URL。",
+    "requests": "请求数",
+    "hosts": "不同主机名数",
+    "httpErrors": "HTTP 错误（400–599）",
+    "noResponse": "无响应（0）",
+    "knownBodyBytes": "已知响应体字节总数",
+    "unknownBodySizes": "大小未知的响应体数",
+    "slowestMs": "最慢请求（毫秒）",
+    "unknown": "未知",
+    "summary": "已分析 {count} 条请求。",
+    "filter": "筛选请求",
+    "all": "全部请求",
+    "filterErrors": "仅 HTTP 错误",
+    "unanswered": "仅无响应",
+    "tableHelp": "每页 25 条，耗时最长的排在前面。窄屏可横向滚动表格；导出始终按原始顺序包含全部请求。",
+    "table": "按耗时排列的请求",
+    "index": "原始序号",
+    "method": "方法",
+    "status": "状态码",
+    "time": "耗时（毫秒）",
+    "body": "响应体（字节）",
+    "url": "URL",
+    "noRows": "当前筛选没有匹配的请求。",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {page} / {pages} 页 · {count} 条请求",
+    "report": "文本报告",
+    "json": "JSON 分析结果",
+    "empty": "粘贴 HAR JSON、导入文件或载入示例。",
+    "errors": {
+      "length": "输入最多为 2,000,000 个 UTF-16 单元。",
+      "json": "请输入有效的 JSON，允许开头有一个 UTF-8 BOM。",
+      "structure": "JSON 必须包含 log 对象及其 entries 数组。",
+      "count": "最多支持 1,000 条请求。",
+      "entry": "第 {index} 条请求：条目须包含 request 和 response 对象。",
+      "url": "第 {index} 条请求：请输入不超过 4,096 字符的绝对 HTTP(S) URL，不得包含空格、控制字符、反斜杠或未配对的代理项。",
+      "method": "第 {index} 条请求：方法须为 1–32 个 ASCII 字符的 HTTP 标记。",
+      "status": "第 {index} 条请求：状态码须为 0 或 100–599 的整数。",
+      "time": "第 {index} 条请求：time 须为 0–86,400,000 毫秒的数值。",
+      "size": "第 {index} 条请求：bodySize 须为 -1 或 0–9007199254740991 的整数。",
+      "file": "无法以 UTF-8 读取此文件，请选择有效的 UTF-8 HAR 或 JSON 文件。",
+      "fileSize": "请选择不超过 2,000,000 字节的文件。"
+    }
+  }
+}

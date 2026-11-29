@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "har-analyzer": {
+      "name": "HAR-Netzwerkprotokoll analysieren",
+      "description": "HAR-Anfragen, HTTP-Fehler, langsame Antworten und Antwortgrößen lokal untersuchen. Datei importieren oder JSON einfügen und den Bericht kopieren oder herunterladen.",
+      "meta": {
+        "title": "HAR-Netzwerkprotokoll analysieren",
+        "description": "HAR-Anfragen, HTTP-Fehler, langsame Antworten und Antwortgrößen lokal untersuchen. Datei importieren oder JSON einfügen und den Bericht kopieren oder herunterladen.",
+        "keywords": "HAR Analyse, HTTP Archiv, Netzwerkprotokoll, langsame Anfragen, HTTP Fehler, Antwortgröße"
+      }
+    }
+  },
+  "har": {
+    "file": "HAR- oder JSON-Datei importieren",
+    "input": "HAR-JSON",
+    "limits": "Höchstens 2.000.000 UTF-16-Einheiten oder 2.000.000 Dateibytes, 1.000 Anfragen und 4.096 Zeichen je URL. Dateien müssen UTF-8 verwenden.",
+    "loading": "Datei wird gelesen…",
+    "loaded": "Datei geladen. Zur Auswertung „HAR analysieren“ wählen.",
+    "privacy": "Nichts wird hochgeladen oder gespeichert. Berichte enthalten vollständige URLs, möglicherweise mit Tokens oder personenbezogenen Daten. Vor dem Teilen prüfen.",
+    "run": "HAR analysieren",
+    "helpTitle": "Format und Auswertung",
+    "formatHelp": "Liest request.url, request.method, response.status, response.bodySize und time aus log.entries. Andere HAR-Felder werden ignoriert; keine vollständige HAR-Schemaprüfung. Leere Eintragslisten sind gültig. Nur absolute HTTP(S)-URLs werden unterstützt. Status 0 bedeutet keine HTTP-Antwort, 400–599 gelten als HTTP-Fehler.",
+    "sizeHelp": "Die Größe stammt aus response.bodySize in Bytes, ohne Header; sie entspricht weder dem gesamten Netzwerkverkehr noch der dekodierten Inhaltsgröße. -1 bedeutet unbekannt. Bekannte Größen müssen sichere Ganzzahlen sein (0–9007199254740991); ihre exakte Summe wird als Dezimalzeichenfolge exportiert. Hostnamen werden normalisiert und ohne Ports gezählt.",
+    "timeHelp": "Jeder time-Wert muss eine endliche Zahl von 0 bis 86.400.000 Millisekunden sein. Der höchste Wert ist die längste einzelne Anfrage, nicht die Seitenladezeit. Überlappende Anfragen werden nicht addiert. Keine Wasserfall- oder Phasenanalyse.",
+    "exportHelp": "Die Tabelle zeigt langsame Anfragen zuerst, bei Gleichstand in ursprünglicher Reihenfolge. Filter gelten nur für die Tabelle. Beide Exporte enthalten alle Anfragen in Originalreihenfolge, ohne Header, Cookies oder Inhalte. JSON-Schlüssel sind fest; unbekannte Größen und die längste Dauer bei leerem Protokoll sind null. URLs und Methodenschreibweise bleiben erhalten. URLs werden nicht abgerufen.",
+    "requests": "Anfragen",
+    "hosts": "Eindeutige Hostnamen",
+    "httpErrors": "HTTP-Fehler (400–599)",
+    "noResponse": "Keine Antwort (0)",
+    "knownBodyBytes": "Bekannte Antwortbytes",
+    "unknownBodySizes": "Unbekannte Antwortgrößen",
+    "slowestMs": "Langsamste Anfrage (ms)",
+    "unknown": "Unbekannt",
+    "summary": "{count} Anfragen analysiert.",
+    "filter": "Anfragen anzeigen",
+    "all": "Alle Anfragen",
+    "filterErrors": "Nur HTTP-Fehler",
+    "unanswered": "Nur ohne Antwort",
+    "tableHelp": "25 Zeilen je Seite, langsamste zuerst. Auf schmalen Bildschirmen die Tabelle horizontal scrollen. Exporte enthalten immer alle Anfragen in Originalreihenfolge.",
+    "table": "Anfragen nach Dauer",
+    "index": "Original-Nr.",
+    "method": "Methode",
+    "status": "Status",
+    "time": "Dauer (ms)",
+    "body": "Antwortinhalt (Bytes)",
+    "url": "URL",
+    "noRows": "Keine Anfragen in dieser Ansicht.",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {page} von {pages} · {count} Anfragen",
+    "report": "Textbericht",
+    "json": "JSON-Auswertung",
+    "empty": "HAR-JSON einfügen, eine Datei importieren oder das Beispiel laden.",
+    "errors": {
+      "length": "Höchstens 2.000.000 UTF-16-Einheiten eingeben.",
+      "json": "Gültiges JSON eingeben. Eine einzelne UTF-8-BOM am Anfang ist zulässig.",
+      "structure": "Das JSON muss ein Objekt log mit einem Array entries enthalten.",
+      "count": "Höchstens 1.000 Anfragen verwenden.",
+      "entry": "Anfrage {index}: Eintrag mit den Objekten request und response erwartet.",
+      "url": "Anfrage {index}: Absolute HTTP(S)-URL mit höchstens 4.096 Zeichen verwenden, ohne Leerzeichen, Steuerzeichen, Rückstriche oder ungepaarte Surrogate.",
+      "method": "Anfrage {index}: Die Methode muss ein HTTP-Token aus 1–32 ASCII-Zeichen sein.",
+      "status": "Anfrage {index}: Der Status muss 0 oder eine Ganzzahl von 100 bis 599 sein.",
+      "time": "Anfrage {index}: time muss eine Zahl von 0 bis 86.400.000 Millisekunden sein.",
+      "size": "Anfrage {index}: bodySize muss -1 oder eine Ganzzahl von 0 bis 9007199254740991 sein.",
+      "file": "Datei nicht als UTF-8 lesbar. Eine gültige HAR- oder JSON-Datei in UTF-8 wählen.",
+      "fileSize": "Eine Datei mit höchstens 2.000.000 Bytes wählen."
+    }
+  }
+}

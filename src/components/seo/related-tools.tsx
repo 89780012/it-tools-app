@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { relatedToolsFor } from '@/lib/tool-discovery'
 import { visibleToolsConfig as toolsConfig } from "@/lib/tools-config"
 import { Link } from "@/i18n/navigation"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink, Link as LinkIcon } from "lucide-react"
 
 interface RelatedToolsProps {
   toolId: string
@@ -44,7 +44,7 @@ export function RelatedTools({ toolId, className, maxItems = 6 }: RelatedToolsPr
     <Card className={className}>
       <CardHeader>
         <h2 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
-          <span className="text-2xl">🔗</span>
+          <LinkIcon className="size-6 shrink-0" aria-hidden="true" />
           {t('seo.related_tools')}
         </h2>
       </CardHeader>
