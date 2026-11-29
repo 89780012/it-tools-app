@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "http-header-parser": {
+      "name": "Analisador de cabeçalhos HTTP",
+      "description": "Analise localmente cabeçalhos de pedidos ou respostas HTTP. Preserve campos repetidos e exporte JSON ordenado ou agrupado.",
+      "meta": {
+        "title": "Analisador de cabeçalhos HTTP — Cabeçalhos para JSON",
+        "description": "Converta cabeçalhos HTTP para JSON localmente, preservando campos Set-Cookie repetidos. Examine a linha de pedido ou estado, copie e descarregue os resultados.",
+        "keywords": "analisador cabeçalhos HTTP, cabeçalhos para JSON, pedido, resposta, Set-Cookie, curl"
+      }
+    }
+  },
+  "httpHeaders": {
+    "data": "Cabeçalhos HTTP originais",
+    "format": "Estrutura JSON",
+    "ordered": "Campos ordenados (nomes originais)",
+    "grouped": "Campos agrupados (nomes em minúsculas)",
+    "parse": "Analisar cabeçalhos",
+    "output": "Cabeçalhos JSON",
+    "emptyResult": "Cole um bloco de cabeçalhos e analise-o para ver o resultado.",
+    "hint": "Máximo de {limit} unidades UTF-16 e {fields} campos. Aceita fins de linha CRLF ou LF.",
+    "line": "Linha {line}:",
+    "count": "Campos: {count}; nomes distintos: {unique}",
+    "rules": "A primeira linha pode ser uma linha de pedido/estado HTTP/1.0, HTTP/1.1, HTTP/2 ou HTTP/3 (também 2.0/3.0). Cada campo usa Nome: valor, com caracteres token HTTP ASCII no nome e sem espaços antes dos dois-pontos. Espaços/tabulações nas extremidades dos valores são removidos; valores vazios, espaços internos, dois-pontos e vírgulas são preservados. A saída ordenada mantém ordem e maiúsculas. A agrupada usa nomes em minúsculas e um array por nome, preservando a ordem de valores repetidos sem os separar ou unir por vírgulas.",
+    "scope": "Cole apenas um bloco: uma linha vazia termina os cabeçalhos. Corpos, múltiplos blocos de resposta, antigas linhas continuadas e pseudocabeçalhos HTTP/2/3 são rejeitados. Esta ferramenta analisa texto; não envia pedidos nem valida a semântica de cada campo. Os valores não são descodificados nem ocultados.",
+    "empty": "Introduza um bloco de cabeçalhos HTTP.",
+    "inputLimit": "A entrada excede 100.000 unidades UTF-16.",
+    "fieldLimit": "O bloco excede 2.000 campos.",
+    "control": "Caracteres de controlo ou fins de linha CR isolados não são permitidos.",
+    "folded": "Linhas iniciadas com espaço ou tabulação não são suportadas. Coloque cada campo numa linha própria.",
+    "syntax": "Esperado Nome: valor com nome token HTTP ASCII, ou uma linha de pedido/estado suportada no início.",
+    "extraContent": "Apenas um bloco é aceite. Remova o corpo ou blocos adicionais após a linha vazia."
+  }
+}

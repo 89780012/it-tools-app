@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "http-header-parser": {
+      "name": "HTTP 头部解析器",
+      "description": "在本地解析粘贴的 HTTP 请求头或响应头，保留重复字段，导出按顺序或按名称分组的 JSON。",
+      "meta": {
+        "title": "HTTP 头部解析器 — 请求头与响应头转 JSON",
+        "description": "在本地将原始 HTTP 头部转换为 JSON，保留重复的 Set-Cookie 字段，查看请求行或状态行，复制并下载结果。",
+        "keywords": "HTTP 头部解析器, 请求头, 响应头, 头部转 JSON, Set-Cookie, curl"
+      }
+    }
+  },
+  "httpHeaders": {
+    "data": "原始 HTTP 头部",
+    "format": "JSON 结构",
+    "ordered": "按原始顺序（保留名称大小写）",
+    "grouped": "按名称分组（名称转小写）",
+    "parse": "解析头部",
+    "output": "头部 JSON",
+    "emptyResult": "粘贴一个头部块并解析，即可查看结果。",
+    "hint": "最多 {limit} 个 UTF-16 输入单元、{fields} 个头部字段，支持 CRLF 或 LF 换行。",
+    "line": "第 {line} 行：",
+    "count": "头部字段：{count}；不同名称：{unique}",
+    "rules": "首行可选 HTTP/1.0、HTTP/1.1、HTTP/2 或 HTTP/3 请求行／状态行，也接受 2.0／3.0。每个字段使用 Name: value，名称仅允许 ASCII HTTP token 字符，冒号前不可有空白。去除值两端的空格和制表符，保留空值、内部空白、冒号和逗号。按顺序输出保留字段顺序和大小写；分组输出使用小写名称，每个名称对应数组，保留重复值的顺序，不按逗号拆分或合并。",
+    "scope": "每次仅粘贴一个头部块，空行表示头部结束。拒绝正文、多个响应块、旧式折叠续行及 HTTP/2/3 伪头部。本工具仅检查文本，不发送请求，也不验证各字段的特定语义。字段值按粘贴文本处理，不解码或脱敏。",
+    "empty": "请输入一个 HTTP 头部块。",
+    "inputLimit": "输入超过 100,000 个 UTF-16 单元限制。",
+    "fieldLimit": "头部块超过 2,000 个字段限制。",
+    "control": "不允许控制字符或单独的 CR 换行。",
+    "folded": "不支持以空格或制表符开头的续行，请将每个字段单独放在一行。",
+    "syntax": "应使用 ASCII HTTP token 名称的 Name: value 字段，或在首行提供支持的请求行／状态行。",
+    "extraContent": "只接受一个头部块，请移除空行后的正文或其他头部块。"
+  }
+}

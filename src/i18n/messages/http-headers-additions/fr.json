@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "http-header-parser": {
+      "name": "Analyseur d’en-têtes HTTP",
+      "description": "Analysez localement les en-têtes HTTP de requête ou de réponse. Conservez les champs répétés et exportez du JSON ordonné ou regroupé.",
+      "meta": {
+        "title": "Analyseur d’en-têtes HTTP — En-têtes vers JSON",
+        "description": "Convertissez les en-têtes HTTP en JSON localement en conservant les champs Set-Cookie répétés. Examinez la ligne de requête ou de statut, copiez et téléchargez le résultat.",
+        "keywords": "analyseur d’en-têtes HTTP, en-têtes vers JSON, requête, réponse, Set-Cookie, curl"
+      }
+    }
+  },
+  "httpHeaders": {
+    "data": "En-têtes HTTP bruts",
+    "format": "Structure JSON",
+    "ordered": "Champs ordonnés (noms d’origine)",
+    "grouped": "Champs regroupés (noms en minuscules)",
+    "parse": "Analyser les en-têtes",
+    "output": "En-têtes JSON",
+    "emptyResult": "Collez un bloc d’en-têtes puis analysez-le pour afficher le résultat.",
+    "hint": "Au maximum {limit} unités UTF-16 et {fields} champs. Fins de ligne CRLF ou LF acceptées.",
+    "line": "Ligne {line} :",
+    "count": "Champs : {count} ; noms distincts : {unique}",
+    "rules": "Une ligne de requête/statut HTTP/1.0, HTTP/1.1, HTTP/2 ou HTTP/3 peut figurer en premier (2.0/3.0 aussi acceptés). Chaque champ utilise Nom: valeur avec un nom composé de caractères token HTTP ASCII, sans espace avant les deux-points. Les espaces/tabulations autour des valeurs sont retirés ; valeurs vides, espaces internes, deux-points et virgules sont conservés. La sortie ordonnée conserve l’ordre et la casse. La sortie regroupée utilise des noms en minuscules et un tableau pour chaque nom, en conservant l’ordre des valeurs répétées sans séparation ni fusion par virgule.",
+    "scope": "Collez un seul bloc : une ligne vide termine les en-têtes. Corps, blocs de réponse multiples, anciennes lignes repliées et pseudo-en-têtes HTTP/2/3 sont refusés. Cet outil analyse du texte ; il n’envoie pas de requêtes et ne valide pas la sémantique propre à chaque champ. Les valeurs ne sont ni décodées ni masquées.",
+    "empty": "Saisissez un bloc d’en-têtes HTTP.",
+    "inputLimit": "L’entrée dépasse 100 000 unités UTF-16.",
+    "fieldLimit": "Le bloc dépasse 2 000 champs.",
+    "control": "Les caractères de contrôle et les fins de ligne CR isolées sont interdits.",
+    "folded": "Les lignes commençant par une espace ou une tabulation ne sont pas prises en charge. Placez chaque champ sur sa propre ligne.",
+    "syntax": "Format attendu : Nom: valeur avec un nom token HTTP ASCII, ou une ligne de requête/statut prise en charge au début.",
+    "extraContent": "Un seul bloc est accepté. Retirez le corps ou tout bloc supplémentaire après la ligne vide."
+  }
+}

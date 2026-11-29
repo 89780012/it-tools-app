@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "http-header-parser": {
+      "name": "HTTP-Header-Parser",
+      "description": "Eingefügte HTTP-Anfrage- oder Antwortheader lokal analysieren. Wiederholte Felder erhalten und geordnetes oder gruppiertes JSON exportieren.",
+      "meta": {
+        "title": "HTTP-Header-Parser — Header in JSON",
+        "description": "Rohe HTTP-Header lokal in JSON umwandeln, wiederholte Set-Cookie-Felder erhalten, Anfrage- oder Statuszeilen prüfen und Ergebnisse kopieren oder herunterladen.",
+        "keywords": "HTTP-Header-Parser, Header in JSON, Anfrageheader, Antwortheader, Set-Cookie, curl"
+      }
+    }
+  },
+  "httpHeaders": {
+    "data": "Rohe HTTP-Header",
+    "format": "JSON-Struktur",
+    "ordered": "Geordnete Felder (Originalnamen)",
+    "grouped": "Gruppierte Felder (Kleinbuchstaben)",
+    "parse": "Header analysieren",
+    "output": "Header als JSON",
+    "emptyResult": "Einen Headerblock einfügen und analysieren, um das Ergebnis zu sehen.",
+    "hint": "Maximal {limit} UTF-16-Einheiten und {fields} Headerfelder. CRLF- oder LF-Zeilenenden werden akzeptiert.",
+    "line": "Zeile {line}:",
+    "count": "Headerfelder: {count}; unterschiedliche Namen: {unique}",
+    "rules": "Optional darf die erste Zeile eine Anfrage-/Statuszeile für HTTP/1.0, HTTP/1.1, HTTP/2 oder HTTP/3 sein (auch 2.0/3.0). Felder verwenden Name: Wert mit ASCII-HTTP-Tokenzeichen im Namen, ohne Leerraum vor dem Doppelpunkt. Äußere Leerzeichen/Tabulatoren werden entfernt; leere Werte, innerer Leerraum, Doppelpunkte und Kommas bleiben erhalten. Geordnete Ausgabe erhält Reihenfolge und Schreibweise. Gruppierte Ausgabe verwendet kleingeschriebene Namen und stets Arrays, erhält die Reihenfolge wiederholter Werte und trennt oder verbindet nicht an Kommas.",
+    "scope": "Nur einen Block einfügen: Eine Leerzeile beendet die Header. Nachrichtentext, mehrere Antwortblöcke, veraltete Fortsetzungszeilen und HTTP/2/3-Pseudoheader werden abgelehnt. Das Werkzeug prüft Text, sendet keine Anfragen und validiert keine feldspezifische Semantik. Werte werden weder dekodiert noch geschwärzt.",
+    "empty": "Einen HTTP-Headerblock eingeben.",
+    "inputLimit": "Die Eingabe überschreitet 100.000 UTF-16-Einheiten.",
+    "fieldLimit": "Der Headerblock überschreitet 2.000 Felder.",
+    "control": "Steuerzeichen oder einzelne CR-Zeilenenden sind nicht erlaubt.",
+    "folded": "Zeilen mit führendem Leerzeichen oder Tabulator werden nicht unterstützt. Jedes Feld muss auf einer eigenen Zeile stehen.",
+    "syntax": "Erwartet wird Name: Wert mit einem ASCII-HTTP-Tokennamen oder eine unterstützte Anfrage-/Statuszeile am Anfang.",
+    "extraContent": "Nur ein Headerblock ist zulässig. Nachrichtentext oder weitere Blöcke nach der Leerzeile entfernen."
+  }
+}

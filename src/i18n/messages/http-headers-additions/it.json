@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "http-header-parser": {
+      "name": "Analizzatore di header HTTP",
+      "description": "Analizza localmente header di richieste o risposte HTTP. Conserva i campi ripetuti ed esporta JSON ordinato o raggruppato.",
+      "meta": {
+        "title": "Analizzatore di header HTTP — Header in JSON",
+        "description": "Converti header HTTP in JSON localmente mantenendo i campi Set-Cookie ripetuti. Esamina la riga di richiesta o stato, copia e scarica i risultati.",
+        "keywords": "analizzatore header HTTP, header in JSON, richiesta, risposta, Set-Cookie, curl"
+      }
+    }
+  },
+  "httpHeaders": {
+    "data": "Header HTTP originali",
+    "format": "Struttura JSON",
+    "ordered": "Campi ordinati (nomi originali)",
+    "grouped": "Campi raggruppati (nomi minuscoli)",
+    "parse": "Analizza header",
+    "output": "Header JSON",
+    "emptyResult": "Incolla un blocco di header e analizzalo per vedere il risultato.",
+    "hint": "Massimo {limit} unità UTF-16 e {fields} campi. Accetta terminazioni di riga CRLF o LF.",
+    "line": "Riga {line}:",
+    "count": "Campi: {count}; nomi distinti: {unique}",
+    "rules": "La prima riga può essere una riga di richiesta/stato HTTP/1.0, HTTP/1.1, HTTP/2 o HTTP/3 (anche 2.0/3.0). Ogni campo usa Nome: valore con un nome composto da caratteri token HTTP ASCII, senza spazi prima dei due punti. Spazi/tabulazioni esterni ai valori vengono rimossi; valori vuoti, spazi interni, due punti e virgole restano invariati. L’output ordinato conserva ordine e maiuscole. Quello raggruppato usa nomi minuscoli e un array per nome, mantenendo l’ordine dei valori ripetuti senza dividerli o unirli sulle virgole.",
+    "scope": "Incolla un solo blocco: una riga vuota termina gli header. Corpi, risposte multiple, vecchie righe ripiegate e pseudo-header HTTP/2/3 sono rifiutati. Questo strumento esamina testo; non invia richieste e non verifica la semantica dei singoli campi. I valori non vengono decodificati né oscurati.",
+    "empty": "Inserisci un blocco di header HTTP.",
+    "inputLimit": "L’input supera 100.000 unità UTF-16.",
+    "fieldLimit": "Il blocco supera 2.000 campi.",
+    "control": "Caratteri di controllo e terminazioni CR isolate non sono consentiti.",
+    "folded": "Le righe che iniziano con spazio o tabulazione non sono supportate. Metti ogni campo su una riga separata.",
+    "syntax": "È richiesto Nome: valore con un nome token HTTP ASCII, oppure una riga di richiesta/stato supportata all’inizio.",
+    "extraContent": "È accettato un solo blocco. Rimuovi il corpo o i blocchi aggiuntivi dopo la riga vuota."
+  }
+}

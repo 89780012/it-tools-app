@@ -1,0 +1,34 @@
+{
+  "tools": {
+    "http-header-parser": {
+      "name": "HTTP Header Parser",
+      "description": "Parse pasted HTTP request or response headers locally. Preserve repeated fields and export ordered or grouped JSON.",
+      "meta": {
+        "title": "HTTP Header Parser — Headers to JSON",
+        "description": "Convert raw HTTP headers to JSON locally, preserving repeated Set-Cookie fields. Inspect request or status lines, copy and download results.",
+        "keywords": "HTTP header parser, headers to JSON, request headers, response headers, Set-Cookie, curl"
+      }
+    }
+  },
+  "httpHeaders": {
+    "data": "Raw HTTP headers",
+    "format": "JSON structure",
+    "ordered": "Ordered fields (original names)",
+    "grouped": "Grouped fields (lowercase names)",
+    "parse": "Parse headers",
+    "output": "Headers JSON",
+    "emptyResult": "Paste one header block and parse it to see the result.",
+    "hint": "Maximum {limit} UTF-16 input units and {fields} header fields. Accepts CRLF or LF line endings.",
+    "line": "Line {line}:",
+    "count": "Header fields: {count}; distinct names: {unique}",
+    "rules": "An optional HTTP/1.0, HTTP/1.1, HTTP/2 or HTTP/3 request/status line may appear first (2.0/3.0 also accepted). Each field uses Name: value. Names use ASCII HTTP token characters; whitespace before the colon is rejected. Surrounding spaces/tabs in values are trimmed; empty values, internal whitespace, colons and commas are preserved. Ordered output retains field order and case. Grouped output uses lowercase names and an array for every field, preserving repeated-value order without comma splitting or merging.",
+    "scope": "Paste one block only: a blank line ends the headers. Bodies, multiple response blocks, obsolete folded lines and HTTP/2/3 pseudo-headers are rejected. This tool inspects text; it does not send requests or validate header-specific semantics. Header values are treated as pasted text, without decoding or redaction.",
+    "empty": "Enter an HTTP header block.",
+    "inputLimit": "Input exceeds the 100,000 UTF-16 unit limit.",
+    "fieldLimit": "Header block exceeds 2,000 fields.",
+    "control": "Control characters or bare CR line endings are not allowed.",
+    "folded": "Lines beginning with a space or tab are not supported. Put each field on its own line.",
+    "syntax": "Expected Name: value with an ASCII HTTP token name, or a supported request/status line at the start.",
+    "extraContent": "Only one header block is accepted. Remove any body or additional block after the blank line."
+  }
+}
