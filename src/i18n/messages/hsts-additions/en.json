@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "HSTS Header Analyzer",
+      "description": "Analyze Strict-Transport-Security syntax, exact max-age, subdomain coverage and preload directives locally in your browser.",
+      "meta": {
+        "title": "HSTS Header Analyzer",
+        "description": "Analyze Strict-Transport-Security syntax, exact max-age, subdomain coverage and preload directives locally in your browser.",
+        "keywords": "HSTS analyzer, Strict-Transport-Security, max-age, includeSubDomains, preload, HTTPS security header"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Strict-Transport-Security value",
+    "hint": "Paste one header value only, without the header name or line breaks.",
+    "run": "Analyze policy",
+    "helpTitle": "Syntax and policy interpretation",
+    "formatHelp": "Accepts ASCII header values up to 8192 UTF-16 units, 50 nonempty directives and 100 max-age digits. Names are case-insensitive; duplicate names invalidate the policy. Quoted values, backslash escapes and empty semicolon members are supported. Unknown directives are preserved and ignored for HSTS.",
+    "semanticsHelp": "A positive max-age asks browsers to remember HTTPS for a domain after a valid HTTPS response; browsers may cap the duration. Zero removes this host’s dynamic policy. It does not remove a parent’s inherited policy or a preload entry. includeSubDomains has no effect when max-age is zero.",
+    "preloadHelp": "The header-only preload check requires max-age ≥ 31536000, includeSubDomains and a bare preload directive. Passing these checks does not prove preload eligibility or enrollment: valid certificates, redirects, all subdomains and other submission requirements need separate checks. preload with a value does not pass the bare-directive check.",
+    "scopeHelp": "No request is sent. This checks pasted text only; it does not verify the live server, transport, browser state or preload list. It does not generate a deployment recommendation.",
+    "empty": "Enter a header value to inspect the policy.",
+    "enabled": "Positive max-age: requests a remembered HTTPS policy.",
+    "disabled": "Zero max-age: requests removal of this host’s dynamic policy.",
+    "seconds": "max-age (exact seconds)",
+    "duration": "Duration (24-hour days)",
+    "durationValue": "{days} d, {hours} h, {minutes} min, {seconds} s",
+    "subdomains": "includeSubDomains present",
+    "minimumAge": "max-age is at least one year (31536000 seconds)",
+    "preload": "Bare preload directive present",
+    "eligibility": "All three preload header conditions met",
+    "extensions": "Extension directives (ignored for HSTS)",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "normalized": "Normalized header value",
+    "report": "Policy report",
+    "errors": {
+      "required": "Enter a Strict-Transport-Security value.",
+      "limit": "Limit: 8192 UTF-16 units, 50 directives and 100 max-age digits.",
+      "syntax": "Use one ASCII header value with valid tokens and balanced quoted strings; no header name, line breaks or comma-joined headers.",
+      "duplicate": "A directive name appears more than once; duplicates are case-insensitive and invalidate the policy.",
+      "maxAge": "Include exactly one max-age with a nonnegative whole number of seconds using ASCII digits.",
+      "subdomains": "includeSubDomains must be a bare directive without a value."
+    }
+  }
+}

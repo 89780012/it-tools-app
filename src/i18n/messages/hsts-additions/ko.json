@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "HSTS 헤더 분석기",
+      "description": "브라우저에서 Strict-Transport-Security 문법, 정확한 max-age, 하위 도메인 범위와 사전 로드 지시문을 분석합니다.",
+      "meta": {
+        "title": "HSTS 헤더 분석기",
+        "description": "브라우저에서 Strict-Transport-Security 문법, 정확한 max-age, 하위 도메인 범위와 사전 로드 지시문을 분석합니다.",
+        "keywords": "HSTS 분석기, Strict-Transport-Security, max-age, includeSubDomains, 사전 로드, HTTPS 보안 헤더"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Strict-Transport-Security 값",
+    "hint": "헤더 이름이나 줄바꿈 없이 헤더 값 하나만 붙여 넣으세요.",
+    "run": "정책 분석",
+    "helpTitle": "문법과 정책 해석",
+    "formatHelp": "ASCII 값만 허용하며 최대 UTF-16 8192단위, 비어 있지 않은 지시문 50개, max-age 100자리까지 지원합니다. 이름은 대소문자를 구분하지 않으며 중복되면 정책이 무효가 됩니다. 따옴표 값, 역슬래시 이스케이프, 세미콜론 사이의 빈 항목을 지원합니다. 알 수 없는 지시문은 보존하지만 HSTS 처리에서는 무시합니다.",
+    "semanticsHelp": "양수 max-age는 유효한 HTTPS 응답을 받은 후 도메인의 HTTPS 정책을 기억하도록 요청합니다. 브라우저가 기간을 제한할 수 있습니다. 0은 이 호스트의 동적 정책 삭제를 요청하며, 상위 도메인에서 상속한 정책이나 사전 로드 항목은 제거하지 않습니다. max-age가 0이면 includeSubDomains는 효력이 없습니다.",
+    "preloadHelp": "헤더의 사전 로드 조건은 max-age ≥ 31536000, includeSubDomains, 값 없는 preload입니다. 조건을 만족해도 자격이나 등록 여부가 입증되지는 않습니다. 인증서, 리디렉션, 모든 하위 도메인 및 기타 제출 요건은 별도로 확인해야 합니다. 값이 있는 preload는 이 조건을 충족하지 않습니다.",
+    "scopeHelp": "네트워크 요청을 보내지 않고 붙여 넣은 텍스트만 검사합니다. 실제 서버, 전송 방식, 브라우저 상태나 사전 로드 목록은 확인하지 않습니다. 배포 권장 설정을 생성하지 않습니다.",
+    "empty": "헤더 값을 입력하여 정책을 확인하세요.",
+    "enabled": "양수 max-age: HTTPS 정책을 기억하도록 요청합니다.",
+    "disabled": "max-age 0: 이 호스트의 동적 정책 삭제를 요청합니다.",
+    "seconds": "max-age (정확한 초)",
+    "duration": "기간 (하루 24시간 기준)",
+    "durationValue": "{days}일 {hours}시간 {minutes}분 {seconds}초",
+    "subdomains": "includeSubDomains 포함",
+    "minimumAge": "max-age가 1년 이상 (31536000초)",
+    "preload": "값 없는 preload 포함",
+    "eligibility": "헤더의 사전 로드 조건 3개 모두 충족",
+    "extensions": "확장 지시문 (HSTS에서 무시)",
+    "none": "없음",
+    "yes": "예",
+    "no": "아니요",
+    "normalized": "정규화된 헤더 값",
+    "report": "정책 보고서",
+    "errors": {
+      "required": "Strict-Transport-Security 값을 입력하세요.",
+      "limit": "제한: UTF-16 8192단위, 지시문 50개, max-age 100자리입니다.",
+      "syntax": "올바른 토큰과 닫힌 따옴표를 사용한 ASCII 값 하나를 입력하세요. 헤더 이름, 줄바꿈, 쉼표로 연결한 여러 헤더는 허용하지 않습니다.",
+      "duplicate": "지시문 이름이 중복되었습니다. 대소문자를 구분하지 않으며 중복은 정책을 무효로 만듭니다.",
+      "maxAge": "ASCII 숫자로 된 0 이상의 정수 초를 가진 max-age를 하나만 포함하세요.",
+      "subdomains": "includeSubDomains에는 값을 지정할 수 없습니다."
+    }
+  }
+}

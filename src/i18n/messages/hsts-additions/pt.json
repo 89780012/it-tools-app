@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "Analisador de cabeçalhos HSTS",
+      "description": "Analise localmente a sintaxe de Strict-Transport-Security, o max-age exato, os subdomínios e as diretivas de pré-carregamento.",
+      "meta": {
+        "title": "Analisador de cabeçalhos HSTS",
+        "description": "Analise localmente a sintaxe de Strict-Transport-Security, o max-age exato, os subdomínios e as diretivas de pré-carregamento.",
+        "keywords": "analisador HSTS, Strict-Transport-Security, max-age, includeSubDomains, pré-carregamento, cabeçalho de segurança HTTPS"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Valor de Strict-Transport-Security",
+    "hint": "Cole apenas o valor de um cabeçalho, sem o nome nem quebras de linha.",
+    "run": "Analisar política",
+    "helpTitle": "Sintaxe e interpretação",
+    "formatHelp": "Aceita valores ASCII com até 8192 unidades UTF-16, 50 diretivas não vazias e 100 dígitos em max-age. Os nomes não diferenciam maiúsculas e minúsculas; duplicados invalidam a política. Aceita valores entre aspas, escapes com barra invertida e itens vazios entre pontos e vírgulas. Diretivas desconhecidas são preservadas e ignoradas para HSTS.",
+    "semanticsHelp": "Um max-age positivo solicita que o navegador memorize HTTPS para um domínio após uma resposta HTTPS válida; o navegador pode limitar a duração. Zero solicita a remoção da política dinâmica deste host, sem remover a herdada de um domínio pai nem uma entrada de pré-carregamento. includeSubDomains não tem efeito com max-age zero.",
+    "preloadHelp": "A verificação de pré-carregamento do cabeçalho exige max-age ≥ 31536000, includeSubDomains e preload sem valor. Passar não comprova elegibilidade nem inclusão: certificados, redirecionamentos, todos os subdomínios e outros requisitos de envio precisam de verificação separada. preload com valor não satisfaz esta condição.",
+    "scopeHelp": "Nenhuma solicitação é enviada. Somente o texto colado é analisado, sem verificar servidor real, transporte, estado do navegador ou lista de pré-carregamento. Não são geradas recomendações de implantação.",
+    "empty": "Insira um cabeçalho para examinar a política.",
+    "enabled": "max-age positivo: solicita memorizar uma política HTTPS.",
+    "disabled": "max-age zero: solicita remover a política dinâmica deste host.",
+    "seconds": "max-age (segundos exatos)",
+    "duration": "Duração (dias de 24 horas)",
+    "durationValue": "{days} d, {hours} h, {minutes} min, {seconds} s",
+    "subdomains": "includeSubDomains presente",
+    "minimumAge": "max-age de pelo menos um ano (31536000 segundos)",
+    "preload": "preload presente sem valor",
+    "eligibility": "As três condições de pré-carregamento do cabeçalho foram atendidas",
+    "extensions": "Diretivas de extensão (ignoradas pelo HSTS)",
+    "none": "Nenhuma",
+    "yes": "Sim",
+    "no": "Não",
+    "normalized": "Valor normalizado do cabeçalho",
+    "report": "Relatório da política",
+    "errors": {
+      "required": "Insira um valor de Strict-Transport-Security.",
+      "limit": "Limite: 8192 unidades UTF-16, 50 diretivas e 100 dígitos em max-age.",
+      "syntax": "Use um único valor ASCII com tokens válidos e aspas fechadas; sem nome de cabeçalho, quebras de linha ou cabeçalhos unidos por vírgulas.",
+      "duplicate": "Um nome de diretiva está repetido; a comparação ignora maiúsculas e minúsculas e duplicados invalidam a política.",
+      "maxAge": "Inclua um único max-age com segundos inteiros não negativos escritos em dígitos ASCII.",
+      "subdomains": "includeSubDomains deve aparecer sem valor."
+    }
+  }
+}

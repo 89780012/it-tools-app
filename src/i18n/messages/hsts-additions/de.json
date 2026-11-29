@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "HSTS-Header analysieren",
+      "description": "Strict-Transport-Security lokal auf Syntax, exakte max-age-Dauer, Subdomains und Preload-Direktiven prüfen.",
+      "meta": {
+        "title": "HSTS-Header analysieren",
+        "description": "Strict-Transport-Security lokal auf Syntax, exakte max-age-Dauer, Subdomains und Preload-Direktiven prüfen.",
+        "keywords": "HSTS Analyse, Strict-Transport-Security, max-age, includeSubDomains, Preload, HTTPS Sicherheitsheader"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Wert von Strict-Transport-Security",
+    "hint": "Nur einen Headerwert einfügen, ohne Headernamen oder Zeilenumbrüche.",
+    "run": "Richtlinie analysieren",
+    "helpTitle": "Syntax und Bedeutung",
+    "formatHelp": "Erlaubt sind ASCII-Werte mit höchstens 8192 UTF-16-Einheiten, 50 nicht leeren Direktiven und 100 max-age-Ziffern. Namen sind unabhängig von Großschreibung; doppelte Namen machen die Richtlinie ungültig. Anführungszeichen, Backslash-Escapes und leere Semikolon-Einträge werden unterstützt. Unbekannte Direktiven bleiben erhalten und werden für HSTS ignoriert.",
+    "semanticsHelp": "Ein positiver max-age-Wert fordert Browser auf, HTTPS nach einer gültigen HTTPS-Antwort für eine Domain zu speichern; Browser können die Dauer begrenzen. Null fordert das Löschen der dynamischen Richtlinie dieses Hosts an. Geerbte Richtlinien übergeordneter Domains und Preload-Einträge bleiben bestehen. Bei max-age null wirkt includeSubDomains nicht.",
+    "preloadHelp": "Die reine Headerprüfung für Preload verlangt max-age ≥ 31536000, includeSubDomains und preload ohne Wert. Das beweist weder Eignung noch Aufnahme: Zertifikate, Weiterleitungen, alle Subdomains und weitere Einreichungsbedingungen sind separat zu prüfen. preload mit Wert erfüllt die Bedingung nicht.",
+    "scopeHelp": "Es werden keine Anfragen gesendet. Geprüft wird nur der eingefügte Text, nicht der Live-Server, Transport, Browserzustand oder die Preload-Liste. Es wird keine Empfehlung zur Bereitstellung erstellt.",
+    "empty": "Headerwert eingeben, um die Richtlinie zu prüfen.",
+    "enabled": "Positives max-age: fordert das Speichern einer HTTPS-Richtlinie an.",
+    "disabled": "max-age null: fordert das Löschen der dynamischen Richtlinie dieses Hosts an.",
+    "seconds": "max-age (exakte Sekunden)",
+    "duration": "Dauer (Tage zu 24 Stunden)",
+    "durationValue": "{days} T, {hours} Std, {minutes} Min, {seconds} Sek",
+    "subdomains": "includeSubDomains vorhanden",
+    "minimumAge": "max-age mindestens ein Jahr (31536000 Sekunden)",
+    "preload": "preload ohne Wert vorhanden",
+    "eligibility": "Alle drei Preload-Headerbedingungen erfüllt",
+    "extensions": "Erweiterungsdirektiven (für HSTS ignoriert)",
+    "none": "Keine",
+    "yes": "Ja",
+    "no": "Nein",
+    "normalized": "Normalisierter Headerwert",
+    "report": "Richtlinienbericht",
+    "errors": {
+      "required": "Einen Strict-Transport-Security-Wert eingeben.",
+      "limit": "Grenze: 8192 UTF-16-Einheiten, 50 Direktiven und 100 max-age-Ziffern.",
+      "syntax": "Einen ASCII-Headerwert mit gültigen Tokens und geschlossenen Anführungszeichen verwenden; keine Headernamen, Zeilenumbrüche oder durch Kommas verbundenen Header.",
+      "duplicate": "Ein Direktivenname ist mehrfach vorhanden; Großschreibung spielt dabei keine Rolle. Die Richtlinie ist ungültig.",
+      "maxAge": "Genau ein max-age mit einer nicht negativen ganzen Sekundenzahl in ASCII-Ziffern angeben.",
+      "subdomains": "includeSubDomains muss ohne Wert stehen."
+    }
+  }
+}

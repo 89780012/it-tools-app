@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'hsts-analyzer': 'HTTP HSTS Strict-Transport-Security max-age includeSubDomains preload HTTPS security header 安全 响应头 传输安全 子域 预加载',
   'mailto-link-builder': 'mailto email link builder compose recipient subject body cc bcc HTML 邮件 邮箱 链接 收件人 抄送 密送 correo courriel E-Mail メール 이메일 بريد ईमेल',
   'retry-after-calculator': 'HTTP Retry-After retry delay seconds HTTP date 429 503 rate limit throttling backoff 重试 等待 限流 响应头 重试时间',
   'transfer-time-calculator': 'file transfer time download upload duration bandwidth throughput speed Mbps Gbps MB/s MiB/s efficiency 文件传输 耗时 下载 上传 带宽 速率 利用率',
@@ -94,6 +95,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['hsts-analyzer', 'http-header-parser', 'tls-checker', 'nginx-certificate-generator', 'nginx-cheatsheet'],
   ['mailto-link-builder', 'url-parser', 'url-encoder-decoder', 'idn-converter', 'string-escape'],
   ['retry-after-calculator', 'http-header-parser', 'curl-converter', 'time-converter', 'cache-control-analyzer'],
   ['transfer-time-calculator', 'number-base-converter', 'file-hash', 'image-compressor'],

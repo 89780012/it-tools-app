@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "HSTS 响应头分析器",
+      "description": "在浏览器本地检查 Strict-Transport-Security 语法、精确有效期、子域规则及 preload 指令条件。",
+      "meta": {
+        "title": "HSTS 响应头分析器",
+        "description": "在浏览器本地检查 Strict-Transport-Security 语法、精确有效期、子域规则及 preload 指令条件。",
+        "keywords": "HSTS分析器, Strict-Transport-Security, max-age, includeSubDomains, preload, HTTPS安全响应头, 传输安全"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Strict-Transport-Security 值",
+    "hint": "仅粘贴单个响应头的值，不含头部名称或换行。",
+    "run": "分析策略",
+    "helpTitle": "语法与策略含义",
+    "formatHelp": "接受 ASCII 头部值，最多 8192 个 UTF-16 单元、50 条非空指令，max-age 最多 100 位数字。指令名不区分大小写，重复会使策略无效。支持引号值、反斜杠转义及分号间的空项。未知指令会保留，但不参与 HSTS 策略处理。",
+    "semanticsHelp": "正的 max-age 要求浏览器在收到有效 HTTPS 响应后记住域名的 HTTPS 策略；浏览器可能限制有效期。零值要求删除当前主机的动态策略，不会移除继承自父域的策略或预加载条目。max-age 为零时 includeSubDomains 不生效。",
+    "preloadHelp": "仅针对头部的 preload 检查要求 max-age ≥ 31536000、includeSubDomains 和不带值的 preload 指令。通过不代表符合预加载资格或已被收录；证书、重定向、所有子域及其他提交要求需另行检查。带值的 preload 不满足此指令条件。",
+    "scopeHelp": "不发送网络请求，仅检查粘贴文本；不验证线上服务器、传输方式、浏览器状态或预加载列表，也不生成部署建议。",
+    "empty": "输入响应头值以查看策略。",
+    "enabled": "max-age 为正：请求浏览器记住 HTTPS 策略。",
+    "disabled": "max-age 为零：请求删除当前主机的动态策略。",
+    "seconds": "max-age（精确秒数）",
+    "duration": "时长（每天 24 小时）",
+    "durationValue": "{days} 天 {hours} 小时 {minutes} 分 {seconds} 秒",
+    "subdomains": "包含 includeSubDomains",
+    "minimumAge": "max-age 至少一年（31536000 秒）",
+    "preload": "包含不带值的 preload",
+    "eligibility": "满足全部三项 preload 头部条件",
+    "extensions": "扩展指令（HSTS 忽略）",
+    "none": "无",
+    "yes": "是",
+    "no": "否",
+    "normalized": "规范化响应头值",
+    "report": "策略报告",
+    "errors": {
+      "required": "请输入 Strict-Transport-Security 值。",
+      "limit": "上限：8192 个 UTF-16 单元、50 条指令、max-age 100 位数字。",
+      "syntax": "请输入语法正确的单个 ASCII 头部值，使用合法标记和配对引号；不要包含头部名称、换行或用逗号拼接的多个头部。",
+      "duplicate": "指令名重复；大小写不同仍视为重复，会使策略无效。",
+      "maxAge": "必须包含唯一的 max-age，值为 ASCII 数字表示的非负整数秒数。",
+      "subdomains": "includeSubDomains 必须独立出现，不能带值。"
+    }
+  }
+}

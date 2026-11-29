@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "Analizzatore di intestazioni HSTS",
+      "description": "Analizza localmente sintassi di Strict-Transport-Security, max-age esatto, sottodomini e direttive di precaricamento.",
+      "meta": {
+        "title": "Analizzatore di intestazioni HSTS",
+        "description": "Analizza localmente sintassi di Strict-Transport-Security, max-age esatto, sottodomini e direttive di precaricamento.",
+        "keywords": "analizzatore HSTS, Strict-Transport-Security, max-age, includeSubDomains, precaricamento, intestazione sicurezza HTTPS"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Valore di Strict-Transport-Security",
+    "hint": "Incolla solo il valore di una singola intestazione, senza nome né interruzioni di riga.",
+    "run": "Analizza criterio",
+    "helpTitle": "Sintassi e interpretazione",
+    "formatHelp": "Accetta valori ASCII fino a 8192 unità UTF-16, 50 direttive non vuote e 100 cifre per max-age. I nomi non distinguono maiuscole e minuscole; i duplicati invalidano il criterio. Sono ammessi valori tra virgolette, escape con barra inversa ed elementi vuoti tra punti e virgola. Le direttive sconosciute vengono conservate e ignorate per HSTS.",
+    "semanticsHelp": "Un max-age positivo chiede al browser di ricordare HTTPS per un dominio dopo una risposta HTTPS valida; il browser può limitare la durata. Zero richiede la rimozione del criterio dinamico di questo host, senza eliminare quello ereditato da un dominio padre o una voce precaricata. includeSubDomains non ha effetto con max-age zero.",
+    "preloadHelp": "Il controllo delle sole direttive di precaricamento richiede max-age ≥ 31536000, includeSubDomains e preload senza valore. Superarlo non dimostra idoneità o inclusione: certificati, reindirizzamenti, tutti i sottodomini e altri requisiti di invio vanno verificati separatamente. preload con un valore non soddisfa la condizione.",
+    "scopeHelp": "Non vengono inviate richieste. Si verifica solo il testo incollato, senza controllare server reale, trasporto, stato del browser o elenco di precaricamento. Non vengono generati consigli di distribuzione.",
+    "empty": "Inserisci un’intestazione per esaminare il criterio.",
+    "enabled": "max-age positivo: richiede di ricordare un criterio HTTPS.",
+    "disabled": "max-age zero: richiede di rimuovere il criterio dinamico di questo host.",
+    "seconds": "max-age (secondi esatti)",
+    "duration": "Durata (giorni di 24 ore)",
+    "durationValue": "{days} g, {hours} h, {minutes} min, {seconds} s",
+    "subdomains": "includeSubDomains presente",
+    "minimumAge": "max-age di almeno un anno (31536000 secondi)",
+    "preload": "preload presente senza valore",
+    "eligibility": "Tutte e tre le condizioni di precaricamento dell’intestazione soddisfatte",
+    "extensions": "Direttive di estensione (ignorate da HSTS)",
+    "none": "Nessuna",
+    "yes": "Sì",
+    "no": "No",
+    "normalized": "Valore normalizzato dell’intestazione",
+    "report": "Rapporto sul criterio",
+    "errors": {
+      "required": "Inserisci un valore di Strict-Transport-Security.",
+      "limit": "Limite: 8192 unità UTF-16, 50 direttive e 100 cifre per max-age.",
+      "syntax": "Usa un unico valore ASCII con token validi e virgolette chiuse; senza nome, interruzioni di riga o intestazioni unite da virgole.",
+      "duplicate": "Un nome di direttiva è ripetuto; il confronto ignora maiuscole e minuscole e i duplicati invalidano il criterio.",
+      "maxAge": "Includi un solo max-age con secondi interi non negativi scritti in cifre ASCII.",
+      "subdomains": "includeSubDomains deve comparire senza valore."
+    }
+  }
+}

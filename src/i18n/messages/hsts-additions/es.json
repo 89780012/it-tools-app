@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "Analizador de cabeceras HSTS",
+      "description": "Analiza localmente la sintaxis de Strict-Transport-Security, el max-age exacto, los subdominios y las directivas de precarga.",
+      "meta": {
+        "title": "Analizador de cabeceras HSTS",
+        "description": "Analiza localmente la sintaxis de Strict-Transport-Security, el max-age exacto, los subdominios y las directivas de precarga.",
+        "keywords": "analizador HSTS, Strict-Transport-Security, max-age, includeSubDomains, precarga, cabecera de seguridad HTTPS"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Valor de Strict-Transport-Security",
+    "hint": "Pega solo el valor de una cabecera, sin su nombre ni saltos de línea.",
+    "run": "Analizar política",
+    "helpTitle": "Sintaxis e interpretación",
+    "formatHelp": "Admite valores ASCII de hasta 8192 unidades UTF-16, 50 directivas no vacías y 100 dígitos en max-age. Los nombres no distinguen mayúsculas; repetirlos invalida la política. Admite valores entre comillas, escapes con barra inversa y elementos vacíos entre punto y coma. Las directivas desconocidas se conservan y se ignoran para HSTS.",
+    "semanticsHelp": "Un max-age positivo solicita recordar HTTPS para un dominio tras una respuesta HTTPS válida; el navegador puede limitar la duración. Cero solicita borrar la política dinámica de este host, sin eliminar la heredada de un dominio padre ni una entrada de precarga. includeSubDomains no tiene efecto con max-age cero.",
+    "preloadHelp": "La comprobación de precarga de la cabecera exige max-age ≥ 31536000, includeSubDomains y preload sin valor. Cumplirlo no demuestra elegibilidad ni inclusión: certificados, redirecciones, todos los subdominios y otros requisitos de envío deben comprobarse aparte. preload con valor no cumple esta condición.",
+    "scopeHelp": "No se envían solicitudes. Solo se analiza el texto pegado, sin verificar el servidor real, el transporte, el estado del navegador ni la lista de precarga. No se generan recomendaciones de despliegue.",
+    "empty": "Introduce una cabecera para examinar la política.",
+    "enabled": "max-age positivo: solicita recordar la política HTTPS.",
+    "disabled": "max-age cero: solicita borrar la política dinámica de este host.",
+    "seconds": "max-age (segundos exactos)",
+    "duration": "Duración (días de 24 horas)",
+    "durationValue": "{days} d, {hours} h, {minutes} min, {seconds} s",
+    "subdomains": "Contiene includeSubDomains",
+    "minimumAge": "max-age de al menos un año (31536000 segundos)",
+    "preload": "Contiene preload sin valor",
+    "eligibility": "Cumple las tres condiciones de precarga de la cabecera",
+    "extensions": "Directivas de extensión (ignoradas por HSTS)",
+    "none": "Ninguna",
+    "yes": "Sí",
+    "no": "No",
+    "normalized": "Valor normalizado de la cabecera",
+    "report": "Informe de la política",
+    "errors": {
+      "required": "Introduce un valor de Strict-Transport-Security.",
+      "limit": "Límite: 8192 unidades UTF-16, 50 directivas y 100 dígitos en max-age.",
+      "syntax": "Usa un único valor ASCII con tokens válidos y comillas equilibradas; sin nombre de cabecera, saltos de línea ni cabeceras unidas por comas.",
+      "duplicate": "Se repite un nombre de directiva; las repeticiones ignoran mayúsculas e invalidan la política.",
+      "maxAge": "Incluye un único max-age con segundos enteros no negativos escritos con dígitos ASCII.",
+      "subdomains": "includeSubDomains debe aparecer sin valor."
+    }
+  }
+}

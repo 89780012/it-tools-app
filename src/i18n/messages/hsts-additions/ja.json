@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "HSTS ヘッダー解析ツール",
+      "description": "Strict-Transport-Security の構文、正確な max-age、サブドメインの適用範囲、プリロード指令をブラウザー内で解析します。",
+      "meta": {
+        "title": "HSTS ヘッダー解析ツール",
+        "description": "Strict-Transport-Security の構文、正確な max-age、サブドメインの適用範囲、プリロード指令をブラウザー内で解析します。",
+        "keywords": "HSTS解析, Strict-Transport-Security, max-age, includeSubDomains, プリロード, HTTPSセキュリティヘッダー"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Strict-Transport-Security の値",
+    "hint": "ヘッダー名や改行を含めず、ヘッダーの値を1つだけ貼り付けてください。",
+    "run": "ポリシーを解析",
+    "helpTitle": "構文とポリシーの解釈",
+    "formatHelp": "ASCII の値に対応し、上限は UTF-16 で8192単位、空でない指令50個、max-age は100桁です。指令名の大文字と小文字は区別せず、重複はポリシーを無効にします。引用符付きの値、バックスラッシュによるエスケープ、セミコロン間の空要素に対応します。未知の指令は保持し、HSTS の処理では無視します。",
+    "semanticsHelp": "正の max-age は、有効な HTTPS 応答を受けた後にドメインの HTTPS ポリシーを記憶するよう求めます。ブラウザーは期間を制限する場合があります。ゼロはこのホストの動的ポリシーの削除を求めますが、親ドメインから継承したポリシーやプリロード項目は削除しません。ゼロの場合 includeSubDomains は効果を持ちません。",
+    "preloadHelp": "ヘッダー内のプリロード条件は max-age ≥ 31536000、includeSubDomains、値なしの preload です。条件を満たしても登録資格や登録済みであることの証明にはなりません。証明書、リダイレクト、すべてのサブドメインなどの申請条件は別途確認が必要です。値付きの preload はこの条件を満たしません。",
+    "scopeHelp": "ネットワーク要求は送信せず、貼り付けたテキストのみを解析します。実際のサーバー、通信方式、ブラウザーの状態、プリロードリストは確認しません。デプロイの推奨設定も生成しません。",
+    "empty": "ヘッダー値を入力してポリシーを確認してください。",
+    "enabled": "正の max-age：HTTPS ポリシーの記憶を要求します。",
+    "disabled": "max-age がゼロ：このホストの動的ポリシーの削除を要求します。",
+    "seconds": "max-age（正確な秒数）",
+    "duration": "期間（1日24時間）",
+    "durationValue": "{days}日 {hours}時間 {minutes}分 {seconds}秒",
+    "subdomains": "includeSubDomains あり",
+    "minimumAge": "max-age が1年以上（31536000秒）",
+    "preload": "値なしの preload あり",
+    "eligibility": "ヘッダー内のプリロード条件3項目をすべて満たす",
+    "extensions": "拡張指令（HSTS では無視）",
+    "none": "なし",
+    "yes": "はい",
+    "no": "いいえ",
+    "normalized": "正規化したヘッダー値",
+    "report": "ポリシーレポート",
+    "errors": {
+      "required": "Strict-Transport-Security の値を入力してください。",
+      "limit": "上限は UTF-16 で8192単位、指令50個、max-age 100桁です。",
+      "syntax": "有効なトークンと閉じた引用符を使い、ASCII の値を1つ入力してください。ヘッダー名、改行、複数ヘッダーのカンマ結合は使用できません。",
+      "duplicate": "指令名が重複しています。大文字と小文字は区別されず、ポリシーが無効になります。",
+      "maxAge": "max-age を1つ指定し、ASCII 数字でゼロ以上の整数秒を入力してください。",
+      "subdomains": "includeSubDomains に値を付けないでください。"
+    }
+  }
+}

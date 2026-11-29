@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "hsts-analyzer": {
+      "name": "Analyseur d’en-tête HSTS",
+      "description": "Analysez localement la syntaxe de Strict-Transport-Security, la durée max-age exacte, les sous-domaines et les directives de préchargement.",
+      "meta": {
+        "title": "Analyseur d’en-tête HSTS",
+        "description": "Analysez localement la syntaxe de Strict-Transport-Security, la durée max-age exacte, les sous-domaines et les directives de préchargement.",
+        "keywords": "analyseur HSTS, Strict-Transport-Security, max-age, includeSubDomains, préchargement, en-tête de sécurité HTTPS"
+      }
+    }
+  },
+  "hsts": {
+    "header": "Valeur de Strict-Transport-Security",
+    "hint": "Collez uniquement la valeur d’un en-tête, sans son nom ni saut de ligne.",
+    "run": "Analyser la politique",
+    "helpTitle": "Syntaxe et interprétation",
+    "formatHelp": "Accepte des valeurs ASCII de 8192 unités UTF-16, 50 directives non vides et 100 chiffres pour max-age au maximum. Les noms sont insensibles à la casse ; les doublons invalident la politique. Les valeurs entre guillemets, les échappements par barre oblique inverse et les éléments vides entre points-virgules sont acceptés. Les directives inconnues sont conservées et ignorées pour HSTS.",
+    "semanticsHelp": "Un max-age positif demande au navigateur de mémoriser HTTPS pour un domaine après une réponse HTTPS valide ; le navigateur peut limiter la durée. Zéro demande d’effacer la politique dynamique de cet hôte, sans supprimer celle héritée d’un domaine parent ni une entrée préchargée. includeSubDomains est sans effet si max-age vaut zéro.",
+    "preloadHelp": "Le contrôle de préchargement de l’en-tête exige max-age ≥ 31536000, includeSubDomains et preload sans valeur. Le réussir ne prouve ni l’éligibilité ni l’inscription : certificats, redirections, tous les sous-domaines et autres critères doivent être vérifiés séparément. preload avec une valeur ne satisfait pas ce contrôle.",
+    "scopeHelp": "Aucune requête n’est envoyée. Seul le texte collé est analysé, sans vérifier le serveur réel, le transport, l’état du navigateur ou la liste de préchargement. Aucune recommandation de déploiement n’est produite.",
+    "empty": "Saisissez un en-tête pour examiner la politique.",
+    "enabled": "max-age positif : demande de mémoriser une politique HTTPS.",
+    "disabled": "max-age nul : demande d’effacer la politique dynamique de cet hôte.",
+    "seconds": "max-age (secondes exactes)",
+    "duration": "Durée (jours de 24 heures)",
+    "durationValue": "{days} j, {hours} h, {minutes} min, {seconds} s",
+    "subdomains": "includeSubDomains présent",
+    "minimumAge": "max-age d’au moins un an (31536000 secondes)",
+    "preload": "preload présent sans valeur",
+    "eligibility": "Les trois conditions de préchargement de l’en-tête sont remplies",
+    "extensions": "Directives d’extension (ignorées par HSTS)",
+    "none": "Aucune",
+    "yes": "Oui",
+    "no": "Non",
+    "normalized": "Valeur normalisée de l’en-tête",
+    "report": "Rapport de politique",
+    "errors": {
+      "required": "Saisissez une valeur de Strict-Transport-Security.",
+      "limit": "Limite : 8192 unités UTF-16, 50 directives et 100 chiffres pour max-age.",
+      "syntax": "Utilisez une seule valeur ASCII avec des jetons valides et des guillemets fermés ; sans nom d’en-tête, saut de ligne ni en-têtes réunis par des virgules.",
+      "duplicate": "Un nom de directive est répété ; la comparaison ignore la casse et les doublons invalident la politique.",
+      "maxAge": "Incluez un seul max-age contenant un nombre entier positif ou nul de secondes en chiffres ASCII.",
+      "subdomains": "includeSubDomains doit apparaître sans valeur."
+    }
+  }
+}
