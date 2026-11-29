@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "floating-point-converter": {
+      "name": "Convertitore in virgola mobile IEEE 754",
+      "description": "Converti decimali in bit IEEE 754 a 32 o 64 bit e decodifica parole esadecimali o binarie. Esamina segno, esponente, frazione e valori speciali nel browser.",
+      "meta": {
+        "title": "Convertitore in virgola mobile IEEE 754",
+        "description": "Converti decimali in bit IEEE 754 a 32 o 64 bit e decodifica parole esadecimali o binarie. Esamina segno, esponente, frazione e valori speciali nel browser.",
+        "keywords": "convertitore IEEE 754,virgola mobile,float32,float64,esadecimale a float,esponente,mantissa,NaN"
+      }
+    }
+  },
+  "floatingPoint": {
+    "width": "Precisione",
+    "float32": "Precisione singola a 32 bit",
+    "float64": "Precisione doppia a 64 bit",
+    "mode": "Formato di ingresso",
+    "input": "Valore in ingresso",
+    "run": "Converti",
+    "decimal": "Valore decimale",
+    "hex": "Parola esadecimale",
+    "binary": "Parola binaria",
+    "kind": "Classificazione",
+    "sign": "Bit di segno",
+    "exponentBits": "Bit dell’esponente",
+    "storedExponent": "Esponente memorizzato",
+    "exponent": "Esponente senza bias",
+    "fractionBits": "Bit della frazione",
+    "significand": "Significando binario",
+    "na": "Non applicabile",
+    "report": "Copia o scarica il rapporto",
+    "empty": "Inserisci un valore e convertilo per vedere i bit memorizzati.",
+    "hint": "Il decimale accetta punto, notazione scientifica, NaN e ±Infinity (con + o -). Servono esattamente 8 o 16 cifre esadecimali oppure 32 o 64 bit. Sono ammessi prefissi 0x/0b, maiuscole e spazi esterni, ma non separatori interni. Limite: 200 unità UTF-16.",
+    "help": "Il decimale viene prima interpretato come binary64 JavaScript, poi arrotondato a binary32 se selezionato (al più vicino, parità al numero pari). Valori molto piccoli possono diventare zero; l’overflow binary32 produce infinito. I letterali decimali fuori dall’intervallo finito binary64 sono rifiutati. Il decimale mostrato ricostruisce il valore, ma non è un’espansione decimale esatta. La decodifica conserva i bit di NaN; la codifica usa un NaN silenzioso fisso.",
+    "formula": "Le parole iniziano con il byte/bit più significativo, indipendentemente dal dispositivo. Valore finito non nullo = (−1)^segno × significando × 2^esponente. I normali iniziano per 1; i subnormali per 0, con esponente −126 o −1022. Qui l’esponente non si applica a zero o ai valori speciali.",
+    "kinds": {
+      "normal": "Normale",
+      "subnormal": "Subnormale",
+      "zero": "Zero",
+      "infinity": "Infinito",
+      "nan": "NaN (non è un numero)"
+    },
+    "errors": {
+      "empty": "Inserisci un valore.",
+      "limit": "Usa al massimo 200 unità UTF-16.",
+      "decimal": "Inserisci un decimale nell’intervallo finito binary64, NaN, Infinity o -Infinity. Usa il punto decimale.",
+      "hex": "Inserisci 8 cifre esadecimali per 32 bit o 16 per 64 bit; 0x è facoltativo.",
+      "binary": "Inserisci esattamente 32 o 64 bit per la precisione scelta; 0b è facoltativo."
+    }
+  }
+}

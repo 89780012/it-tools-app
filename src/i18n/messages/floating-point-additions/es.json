@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "floating-point-converter": {
+      "name": "Conversor de coma flotante IEEE 754",
+      "description": "Convierte decimales a bits IEEE 754 de 32 o 64 bits y decodifica palabras hexadecimales o binarias. Examina signo, exponente, fracción y valores especiales en tu navegador.",
+      "meta": {
+        "title": "Conversor de coma flotante IEEE 754",
+        "description": "Convierte decimales a bits IEEE 754 de 32 o 64 bits y decodifica palabras hexadecimales o binarias. Examina signo, exponente, fracción y valores especiales en tu navegador.",
+        "keywords": "conversor IEEE 754,coma flotante,float32,float64,hexadecimal a flotante,exponente,mantisa,NaN"
+      }
+    }
+  },
+  "floatingPoint": {
+    "width": "Precisión",
+    "float32": "Precisión simple de 32 bits",
+    "float64": "Precisión doble de 64 bits",
+    "mode": "Formato de entrada",
+    "input": "Valor de entrada",
+    "run": "Convertir",
+    "decimal": "Valor decimal",
+    "hex": "Palabra hexadecimal",
+    "binary": "Palabra binaria",
+    "kind": "Clasificación",
+    "sign": "Bit de signo",
+    "exponentBits": "Bits del exponente",
+    "storedExponent": "Exponente almacenado",
+    "exponent": "Exponente sin sesgo",
+    "fractionBits": "Bits de la fracción",
+    "significand": "Significando binario",
+    "na": "No aplicable",
+    "report": "Copiar o descargar informe",
+    "empty": "Introduce un valor y conviértelo para ver los bits almacenados.",
+    "hint": "El decimal admite punto, notación científica, NaN y ±Infinity (usa + o -). El hexadecimal requiere 8 o 16 dígitos; el binario, 32 o 64 bits. Se permiten prefijos 0x/0b, mayúsculas y espacios exteriores, pero no separadores internos. Límite: 200 unidades UTF-16.",
+    "help": "El decimal se interpreta primero como binary64 de JavaScript y después, si se elige, se redondea a binary32 (al más cercano, empates al par). Valores muy pequeños pueden volverse cero; el desbordamiento de binary32 produce infinito. Se rechazan literales decimales fuera del rango finito de binary64. El decimal mostrado permite recuperar el valor, pero no es una expansión decimal exacta. Al decodificar se conservan los bits de NaN; al codificar se usa un NaN silencioso fijo.",
+    "formula": "Las palabras se muestran con el byte/bit más significativo primero, sin depender del dispositivo. Valor finito no nulo = (−1)^signo × significando × 2^exponente. Los normales empiezan por 1; los subnormales por 0 y usan exponente −126 o −1022. Aquí el exponente no se aplica al cero ni a los valores especiales.",
+    "kinds": {
+      "normal": "Normal",
+      "subnormal": "Subnormal",
+      "zero": "Cero",
+      "infinity": "Infinito",
+      "nan": "NaN (no es un número)"
+    },
+    "errors": {
+      "empty": "Introduce un valor.",
+      "limit": "Usa como máximo 200 unidades UTF-16.",
+      "decimal": "Introduce un decimal en el rango finito de binary64, NaN, Infinity o -Infinity. Usa punto decimal.",
+      "hex": "Introduce 8 dígitos hexadecimales para 32 bits o 16 para 64 bits; el prefijo 0x es opcional.",
+      "binary": "Introduce exactamente 32 o 64 bits según la precisión elegida; el prefijo 0b es opcional."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "floating-point-converter": {
+      "name": "IEEE-754-Gleitkomma-Konverter",
+      "description": "Dezimalzahlen in IEEE-754-Bitmuster mit 32 oder 64 Bit umwandeln und Hexadezimal- oder Binärwörter dekodieren. Vorzeichen, Exponent, Bruchteil und Sonderwerte lokal untersuchen.",
+      "meta": {
+        "title": "IEEE-754-Gleitkomma-Konverter",
+        "description": "Dezimalzahlen in IEEE-754-Bitmuster mit 32 oder 64 Bit umwandeln und Hexadezimal- oder Binärwörter dekodieren. Vorzeichen, Exponent, Bruchteil und Sonderwerte lokal untersuchen.",
+        "keywords": "IEEE 754 Konverter,Gleitkommazahl,float32,float64,Hex zu Float,Exponent,Mantisse,NaN"
+      }
+    }
+  },
+  "floatingPoint": {
+    "width": "Genauigkeit",
+    "float32": "32 Bit, einfache Genauigkeit",
+    "float64": "64 Bit, doppelte Genauigkeit",
+    "mode": "Eingabeformat",
+    "input": "Eingabewert",
+    "run": "Umwandeln",
+    "decimal": "Dezimalwert",
+    "hex": "Hexadezimalwort",
+    "binary": "Binärwort",
+    "kind": "Klassifikation",
+    "sign": "Vorzeichenbit",
+    "exponentBits": "Exponentenbits",
+    "storedExponent": "Gespeicherter Exponent",
+    "exponent": "Exponent ohne Bias",
+    "fractionBits": "Bits des Bruchteils",
+    "significand": "Binärer Signifikand",
+    "na": "Nicht anwendbar",
+    "report": "Bericht kopieren oder herunterladen",
+    "empty": "Wert eingeben und umwandeln, um die gespeicherten Bits zu sehen.",
+    "hint": "Dezimal erlaubt Punkt, wissenschaftliche Schreibweise, NaN und ±Infinity (mit + oder -). Hex benötigt genau 8 oder 16 Stellen, binär 32 oder 64 Bits. Präfixe 0x/0b, Groß-/Kleinschreibung und äußere Leerzeichen sind erlaubt, innere Trennzeichen nicht. Grenze: 200 UTF-16-Einheiten.",
+    "help": "Dezimal wird zuerst als JavaScript-binary64 gelesen und bei Bedarf auf binary32 gerundet (zum nächsten Wert, bei Gleichstand zur geraden Zahl). Sehr kleine Werte können null werden; binary32-Überlauf ergibt unendlich. Dezimalliterale außerhalb des endlichen binary64-Bereichs werden abgelehnt. Die angezeigte Dezimaldarstellung stellt den Wert beim erneuten Einlesen wieder her, ist aber keine exakte Dezimalentwicklung. Dekodieren erhält NaN-Nutzbits; Kodieren verwendet ein festes stilles NaN.",
+    "formula": "Wörter zeigen das höchstwertige Byte/Bit zuerst, unabhängig vom Gerät. Endlicher Wert ungleich null = (−1)^Vorzeichen × Signifikand × 2^Exponent. Normale Werte beginnen mit 1; subnormale mit 0 und Exponent −126 oder −1022. Für null und Sonderwerte ist hier kein Exponent anwendbar.",
+    "kinds": {
+      "normal": "Normal",
+      "subnormal": "Subnormal",
+      "zero": "Null",
+      "infinity": "Unendlich",
+      "nan": "NaN (keine Zahl)"
+    },
+    "errors": {
+      "empty": "Bitte einen Wert eingeben.",
+      "limit": "Höchstens 200 UTF-16-Einheiten eingeben.",
+      "decimal": "Dezimalzahl im endlichen binary64-Bereich, NaN, Infinity oder -Infinity eingeben. Dezimalpunkt verwenden.",
+      "hex": "Genau 8 Hexstellen für 32 Bit oder 16 für 64 Bit eingeben; 0x ist optional.",
+      "binary": "Genau 32 oder 64 Binärstellen passend zur Genauigkeit eingeben; 0b ist optional."
+    }
+  }
+}

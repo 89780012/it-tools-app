@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "floating-point-converter": {
+      "name": "IEEE 754 Floating Point Converter",
+      "description": "Convert decimal numbers to IEEE 754 float32 or float64 bits and decode hexadecimal or binary words. Inspect signs, exponents, fractions and special values locally.",
+      "meta": {
+        "title": "IEEE 754 Floating Point Converter",
+        "description": "Convert decimal numbers to IEEE 754 float32 or float64 bits and decode hexadecimal or binary words. Inspect signs, exponents, fractions and special values locally.",
+        "keywords": "IEEE 754 converter,float32,float64,floating point,hex to float,binary exponent,mantissa,NaN"
+      }
+    }
+  },
+  "floatingPoint": {
+    "width": "Precision",
+    "float32": "32-bit single precision",
+    "float64": "64-bit double precision",
+    "mode": "Input format",
+    "input": "Input value",
+    "run": "Convert",
+    "decimal": "Decimal value",
+    "hex": "Hexadecimal word",
+    "binary": "Binary word",
+    "kind": "Classification",
+    "sign": "Sign bit",
+    "exponentBits": "Exponent bits",
+    "storedExponent": "Stored exponent",
+    "exponent": "Unbiased exponent",
+    "fractionBits": "Fraction bits",
+    "significand": "Binary significand",
+    "na": "Not applicable",
+    "report": "Copy or download report",
+    "empty": "Enter a value and convert it to inspect the stored bits.",
+    "hint": "Decimal accepts a dot, scientific notation, NaN and ±Infinity (use + or -). Hex requires exactly 8 or 16 digits; binary requires 32 or 64 bits. Optional 0x/0b prefixes, case and outer whitespace are accepted. No internal separators. Limit: 200 UTF-16 units.",
+    "help": "Decimal input is first parsed as a JavaScript binary64 number, then rounded to binary32 when selected (nearest, ties to even). Extremely small decimal values may become zero; binary32 overflow becomes infinity. Decimal literals beyond the finite binary64 range are rejected. The displayed decimal is a round-trip representation, not an exact decimal expansion. Decoding preserves NaN payload bits; encoding NaN uses a fixed quiet NaN.",
+    "formula": "Words use most significant byte/bit first, independent of device byte order. Finite nonzero value = (−1)^sign × significand × 2^exponent. Normal values have a leading 1; subnormal values have a leading 0 and exponent −126 or −1022. Zero and special values have no applicable exponent here.",
+    "kinds": {
+      "normal": "Normal",
+      "subnormal": "Subnormal",
+      "zero": "Zero",
+      "infinity": "Infinity",
+      "nan": "NaN (not a number)"
+    },
+    "errors": {
+      "empty": "Enter a value.",
+      "limit": "Use at most 200 UTF-16 input units.",
+      "decimal": "Enter a decimal number within the finite binary64 range, NaN, Infinity or -Infinity. Use a dot for decimals.",
+      "hex": "Enter exactly 8 hexadecimal digits for 32 bits or 16 for 64 bits, with optional 0x.",
+      "binary": "Enter exactly 32 or 64 binary digits for the selected precision, with optional 0b."
+    }
+  }
+}

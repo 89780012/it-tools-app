@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "floating-point-converter": {
+      "name": "Conversor de ponto flutuante IEEE 754",
+      "description": "Converta decimais em bits IEEE 754 de 32 ou 64 bits e decodifique palavras hexadecimais ou binárias. Examine sinal, expoente, fração e valores especiais localmente.",
+      "meta": {
+        "title": "Conversor de ponto flutuante IEEE 754",
+        "description": "Converta decimais em bits IEEE 754 de 32 ou 64 bits e decodifique palavras hexadecimais ou binárias. Examine sinal, expoente, fração e valores especiais localmente.",
+        "keywords": "conversor IEEE 754,ponto flutuante,float32,float64,hexadecimal para float,expoente,mantissa,NaN"
+      }
+    }
+  },
+  "floatingPoint": {
+    "width": "Precisão",
+    "float32": "Precisão simples de 32 bits",
+    "float64": "Precisão dupla de 64 bits",
+    "mode": "Formato de entrada",
+    "input": "Valor de entrada",
+    "run": "Converter",
+    "decimal": "Valor decimal",
+    "hex": "Palavra hexadecimal",
+    "binary": "Palavra binária",
+    "kind": "Classificação",
+    "sign": "Bit de sinal",
+    "exponentBits": "Bits do expoente",
+    "storedExponent": "Expoente armazenado",
+    "exponent": "Expoente sem viés",
+    "fractionBits": "Bits da fração",
+    "significand": "Significando binário",
+    "na": "Não se aplica",
+    "report": "Copiar ou baixar relatório",
+    "empty": "Digite um valor e converta para examinar os bits armazenados.",
+    "hint": "O decimal aceita ponto, notação científica, NaN e ±Infinity (use + ou -). O hexadecimal exige 8 ou 16 dígitos; o binário, 32 ou 64 bits. Aceita prefixos 0x/0b, maiúsculas e espaços externos, sem separadores internos. Limite: 200 unidades UTF-16.",
+    "help": "O decimal é primeiro interpretado como binary64 do JavaScript e depois arredondado para binary32, se selecionado (ao mais próximo, empates para o par). Valores muito pequenos podem virar zero; o estouro de binary32 produz infinito. Literais decimais fora da faixa finita de binary64 são rejeitados. O decimal exibido recupera o valor ao ser lido, mas não é uma expansão decimal exata. A decodificação preserva os bits de NaN; a codificação usa um NaN silencioso fixo.",
+    "formula": "As palavras começam pelo byte/bit mais significativo, independentemente do dispositivo. Valor finito diferente de zero = (−1)^sinal × significando × 2^expoente. Normais começam com 1; subnormais com 0 e expoente −126 ou −1022. Aqui o expoente não se aplica a zero nem a valores especiais.",
+    "kinds": {
+      "normal": "Normal",
+      "subnormal": "Subnormal",
+      "zero": "Zero",
+      "infinity": "Infinito",
+      "nan": "NaN (não é um número)"
+    },
+    "errors": {
+      "empty": "Digite um valor.",
+      "limit": "Use no máximo 200 unidades UTF-16.",
+      "decimal": "Digite um decimal na faixa finita de binary64, NaN, Infinity ou -Infinity. Use ponto decimal.",
+      "hex": "Digite 8 dígitos hexadecimais para 32 bits ou 16 para 64 bits; 0x é opcional.",
+      "binary": "Digite exatamente 32 ou 64 bits conforme a precisão escolhida; 0b é opcional."
+    }
+  }
+}

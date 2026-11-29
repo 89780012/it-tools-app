@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "floating-point-converter": {
+      "name": "Convertisseur de flottants IEEE 754",
+      "description": "Convertissez des décimaux en bits IEEE 754 sur 32 ou 64 bits et décodez des mots hexadécimaux ou binaires. Examinez signe, exposant, fraction et valeurs spéciales localement.",
+      "meta": {
+        "title": "Convertisseur de flottants IEEE 754",
+        "description": "Convertissez des décimaux en bits IEEE 754 sur 32 ou 64 bits et décodez des mots hexadécimaux ou binaires. Examinez signe, exposant, fraction et valeurs spéciales localement.",
+        "keywords": "convertisseur IEEE 754,virgule flottante,float32,float64,hexadécimal en flottant,exposant,mantisse,NaN"
+      }
+    }
+  },
+  "floatingPoint": {
+    "width": "Précision",
+    "float32": "Simple précision sur 32 bits",
+    "float64": "Double précision sur 64 bits",
+    "mode": "Format de saisie",
+    "input": "Valeur saisie",
+    "run": "Convertir",
+    "decimal": "Valeur décimale",
+    "hex": "Mot hexadécimal",
+    "binary": "Mot binaire",
+    "kind": "Classification",
+    "sign": "Bit de signe",
+    "exponentBits": "Bits de l’exposant",
+    "storedExponent": "Exposant stocké",
+    "exponent": "Exposant sans biais",
+    "fractionBits": "Bits de la fraction",
+    "significand": "Significande binaire",
+    "na": "Sans objet",
+    "report": "Copier ou télécharger le rapport",
+    "empty": "Saisissez une valeur et convertissez-la pour examiner les bits stockés.",
+    "hint": "Le décimal accepte le point, la notation scientifique, NaN et ±Infinity (avec + ou -). Il faut exactement 8 ou 16 chiffres hexadécimaux, ou 32 ou 64 bits. Préfixes 0x/0b, casse et espaces extérieurs sont acceptés, sans séparateurs internes. Limite : 200 unités UTF-16.",
+    "help": "Le décimal est d’abord interprété en binary64 JavaScript, puis arrondi en binary32 si choisi (au plus proche, égalités vers le pair). Les très petites valeurs peuvent devenir zéro ; le dépassement binary32 donne l’infini. Les littéraux décimaux hors de la plage finie binary64 sont refusés. Le décimal affiché permet de retrouver la valeur, sans être un développement décimal exact. Le décodage conserve les bits de NaN ; le codage utilise un NaN silencieux fixe.",
+    "formula": "Les mots commencent par l’octet/bit de poids fort, quel que soit l’appareil. Valeur finie non nulle = (−1)^signe × significande × 2^exposant. Les valeurs normales commencent par 1 ; les subnormales par 0, avec un exposant de −126 ou −1022. Ici, l’exposant ne s’applique pas au zéro ni aux valeurs spéciales.",
+    "kinds": {
+      "normal": "Normal",
+      "subnormal": "Subnormal",
+      "zero": "Zéro",
+      "infinity": "Infini",
+      "nan": "NaN (pas un nombre)"
+    },
+    "errors": {
+      "empty": "Saisissez une valeur.",
+      "limit": "Limitez la saisie à 200 unités UTF-16.",
+      "decimal": "Saisissez un décimal dans la plage finie binary64, NaN, Infinity ou -Infinity. Utilisez un point décimal.",
+      "hex": "Saisissez 8 chiffres hexadécimaux pour 32 bits ou 16 pour 64 bits ; 0x est facultatif.",
+      "binary": "Saisissez exactement 32 ou 64 bits selon la précision choisie ; 0b est facultatif."
+    }
+  }
+}
