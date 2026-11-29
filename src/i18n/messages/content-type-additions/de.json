@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "HTTP-Content-Type-Parser",
+      "description": "HTTP-Content-Type lokal analysieren: Medientyp, Suffix und Parameter in Anführungszeichen prüfen sowie normalisierten Wert und Bericht kopieren oder herunterladen.",
+      "meta": {
+        "title": "HTTP-Content-Type-Parser",
+        "description": "HTTP-Content-Type lokal analysieren: Medientyp, Suffix und Parameter in Anführungszeichen prüfen sowie normalisierten Wert und Bericht kopieren oder herunterladen.",
+        "keywords": "Content-Type, HTTP, MIME, Medientyp, Zeichensatz, Boundary, Parameter, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Content-Type-Header oder Wert",
+    "run": "Header analysieren",
+    "mediaType": "Medientyp",
+    "type": "Typ",
+    "subtype": "Untertyp",
+    "suffix": "Strukturiertes Suffix",
+    "parameters": "Parameter",
+    "none": "Keine",
+    "emptyValue": "Leere Zeichenfolge",
+    "normalized": "Normalisierter Headerwert",
+    "report": "Analysebericht",
+    "empty": "Geben Sie einen Content-Type-Wert zur Analyse ein.",
+    "complete": "Erfolgreich analysiert: {count} Parameter.",
+    "helpTitle": "Syntax, Normalisierung und Grenzen",
+    "hint": "Ein ASCII-Headerwert, optional mit Content-Type: als Präfix. Höchstens 8192 Zeichen und 50 Parameter.",
+    "formatHelp": "Unterstützt HTTP-Tokens und Parameter in Anführungszeichen, einschließlich maskierter Zeichen und eingeschlossener Semikolons. Leere Semikolon-Einträge werden ignoriert. Leerzeichen um / oder = sind unzulässig.",
+    "valuesHelp": "Typ, Untertyp und Parameternamen werden kleingeschrieben; Reihenfolge und dekodierte Werte bleiben erhalten. Doppelte Namen werden unabhängig von der Großschreibung abgelehnt. Leere Werte in Anführungszeichen sind gültig. Das Suffix folgt auf das letzte +.",
+    "scopeHelp": "Prüft nur die Syntax, weder Registrierung noch Zeichensatzunterstützung, Multipart-Boundary oder Inhalt. Kein Standardzeichensatz und keine Prozentdekodierung erweiterter Parameter. Nur ASCII; veraltete Zeilenfaltung und Accept-Platzhalter werden nicht unterstützt.",
+    "errors": {
+      "required": "Geben Sie einen Content-Type-Wert ein.",
+      "limit": "Verwenden Sie höchstens 8192 Zeichen und 50 Parameter.",
+      "syntax": "Ungültige Syntax. Ein ASCII-Medientyp mit Name=Wert-Parametern ist erforderlich. Prüfen Sie Anführungszeichen und Trennzeichen. Keine Leerzeichen um / oder = und keine Zeilenumbrüche.",
+      "duplicate": "Parameternamen müssen unabhängig von der Großschreibung eindeutig sein.",
+      "wildcard": "Content-Type erfordert einen konkreten Typ und Untertyp; Platzhalter sind unzulässig."
+    }
+  }
+}

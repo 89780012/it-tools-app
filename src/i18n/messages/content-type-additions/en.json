@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "HTTP Content-Type Parser",
+      "description": "Parse an HTTP Content-Type header locally. Inspect the media type, suffix and quoted parameters, then copy or download a normalized value and report.",
+      "meta": {
+        "title": "HTTP Content-Type Parser",
+        "description": "Parse an HTTP Content-Type header locally. Inspect the media type, suffix and quoted parameters, then copy or download a normalized value and report.",
+        "keywords": "Content-Type, HTTP, MIME, media type, charset, boundary, parameters, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Content-Type header or value",
+    "run": "Parse header",
+    "mediaType": "Media type",
+    "type": "Type",
+    "subtype": "Subtype",
+    "suffix": "Structured suffix",
+    "parameters": "Parameters",
+    "none": "None",
+    "emptyValue": "Empty string",
+    "normalized": "Normalized header value",
+    "report": "Parsing report",
+    "empty": "Enter a Content-Type value to inspect.",
+    "complete": "Parsed successfully: {count} parameters.",
+    "helpTitle": "Syntax, normalization and limits",
+    "hint": "One ASCII header value, optionally prefixed with Content-Type:. Up to 8192 characters and 50 parameters.",
+    "formatHelp": "Accepts HTTP token and quoted-string parameters, including escaped characters and semicolons inside quotes. Empty semicolon members are ignored. Spaces around / or = are rejected.",
+    "valuesHelp": "Type, subtype and parameter names become lowercase; parameter order and decoded values are preserved. Duplicate names are rejected ignoring case. Empty quoted values are valid. The suffix is the text after the last +.",
+    "scopeHelp": "Checks syntax only, not media-type registration, charset support, multipart boundary validity or body content. No default charset is assumed; extended parameter values are not percent-decoded. ASCII-only profile; obsolete folded lines and Accept wildcards are unsupported.",
+    "errors": {
+      "required": "Enter a Content-Type value.",
+      "limit": "Use at most 8192 characters and 50 parameters.",
+      "syntax": "Invalid syntax. Use one ASCII media type with name=value parameters; check quotes and separators. Spaces around / or = and line breaks are not allowed.",
+      "duplicate": "Parameter names must be unique, ignoring case.",
+      "wildcard": "Content-Type requires a concrete type and subtype; wildcards are not accepted."
+    }
+  }
+}

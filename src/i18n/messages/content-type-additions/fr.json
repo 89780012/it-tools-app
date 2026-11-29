@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "Analyseur de Content-Type HTTP",
+      "description": "Analysez Content-Type localement : type de média, suffixe et paramètres entre guillemets. Copiez ou téléchargez la valeur normalisée et le rapport.",
+      "meta": {
+        "title": "Analyseur de Content-Type HTTP",
+        "description": "Analysez Content-Type localement : type de média, suffixe et paramètres entre guillemets. Copiez ou téléchargez la valeur normalisée et le rapport.",
+        "keywords": "Content-Type, HTTP, MIME, type de média, jeu de caractères, boundary, paramètres, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "En-tête Content-Type ou valeur",
+    "run": "Analyser l’en-tête",
+    "mediaType": "Type de média",
+    "type": "Type",
+    "subtype": "Sous-type",
+    "suffix": "Suffixe structuré",
+    "parameters": "Paramètres",
+    "none": "Aucun",
+    "emptyValue": "Chaîne vide",
+    "normalized": "Valeur d’en-tête normalisée",
+    "report": "Rapport d’analyse",
+    "empty": "Saisissez une valeur Content-Type à analyser.",
+    "complete": "Analyse réussie : {count} paramètres.",
+    "helpTitle": "Syntaxe, normalisation et limites",
+    "hint": "Une valeur d’en-tête ASCII, précédée facultativement de Content-Type:. Jusqu’à 8192 caractères et 50 paramètres.",
+    "formatHelp": "Accepte les jetons HTTP et les paramètres entre guillemets, y compris les caractères échappés et les points-virgules entre guillemets. Ignore les éléments vides entre points-virgules. Les espaces autour de / ou = sont interdits.",
+    "valuesHelp": "Le type, le sous-type et les noms de paramètres passent en minuscules ; l’ordre et les valeurs décodées sont conservés. Les noms en double sont rejetés sans distinction de casse. Les valeurs vides entre guillemets sont valides. Le suffixe suit le dernier +.",
+    "scopeHelp": "Vérifie uniquement la syntaxe, sans vérifier l’enregistrement du type, les jeux de caractères, la validité des délimiteurs multipart ou le corps. Aucun jeu de caractères implicite ni décodage des pourcentages des paramètres étendus. ASCII uniquement ; pas de repli de ligne ancien ni de jokers Accept.",
+    "errors": {
+      "required": "Saisissez une valeur Content-Type.",
+      "limit": "Limitez la saisie à 8192 caractères et 50 paramètres.",
+      "syntax": "Syntaxe incorrecte. Utilisez un seul type de média ASCII avec des paramètres nom=valeur ; vérifiez guillemets et séparateurs. Aucun espace autour de / ou =, ni retour à la ligne.",
+      "duplicate": "Les noms de paramètres doivent être uniques, sans distinction de casse.",
+      "wildcard": "Content-Type exige un type et un sous-type précis ; les jokers sont interdits."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "Analizador de Content-Type HTTP",
+      "description": "Analiza Content-Type localmente. Inspecciona el tipo de medio, el sufijo y los parámetros entre comillas; copia o descarga el valor normalizado y el informe.",
+      "meta": {
+        "title": "Analizador de Content-Type HTTP",
+        "description": "Analiza Content-Type localmente. Inspecciona el tipo de medio, el sufijo y los parámetros entre comillas; copia o descarga el valor normalizado y el informe.",
+        "keywords": "Content-Type, HTTP, MIME, tipo de medio, juego de caracteres, boundary, parámetros, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Cabecera Content-Type o valor",
+    "run": "Analizar cabecera",
+    "mediaType": "Tipo de medio",
+    "type": "Tipo",
+    "subtype": "Subtipo",
+    "suffix": "Sufijo estructurado",
+    "parameters": "Parámetros",
+    "none": "Ninguno",
+    "emptyValue": "Cadena vacía",
+    "normalized": "Valor normalizado de la cabecera",
+    "report": "Informe del análisis",
+    "empty": "Introduce un valor Content-Type para analizarlo.",
+    "complete": "Análisis correcto: {count} parámetros.",
+    "helpTitle": "Sintaxis, normalización y límites",
+    "hint": "Un valor de cabecera ASCII, con el prefijo Content-Type: opcional. Hasta 8192 caracteres y 50 parámetros.",
+    "formatHelp": "Admite tokens HTTP y parámetros entre comillas, incluidos caracteres escapados y puntos y coma dentro de las comillas. Ignora los elementos vacíos entre puntos y coma. No permite espacios alrededor de / o =.",
+    "valuesHelp": "Convierte el tipo, subtipo y nombres de parámetros a minúsculas; conserva el orden y los valores decodificados. Rechaza nombres duplicados sin distinguir mayúsculas. Admite valores vacíos entre comillas. El sufijo es el texto tras el último +.",
+    "scopeHelp": "Solo comprueba la sintaxis, no el registro del tipo, la compatibilidad del juego de caracteres, la validez del límite multipart ni el cuerpo. No asume un juego de caracteres ni decodifica porcentajes en parámetros extendidos. Solo ASCII; no admite líneas plegadas antiguas ni comodines de Accept.",
+    "errors": {
+      "required": "Introduce un valor Content-Type.",
+      "limit": "Usa como máximo 8192 caracteres y 50 parámetros.",
+      "syntax": "Sintaxis no válida. Usa un solo tipo de medio ASCII con parámetros nombre=valor; revisa comillas y separadores. No se permiten espacios alrededor de / o = ni saltos de línea.",
+      "duplicate": "Los nombres de los parámetros deben ser únicos, sin distinguir mayúsculas.",
+      "wildcard": "Content-Type requiere un tipo y subtipo concretos; no admite comodines."
+    }
+  }
+}

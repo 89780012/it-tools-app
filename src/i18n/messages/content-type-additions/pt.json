@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "Analisador de Content-Type HTTP",
+      "description": "Analise Content-Type localmente. Veja o tipo de mídia, o sufixo e os parâmetros entre aspas, depois copie ou baixe o valor normalizado e o relatório.",
+      "meta": {
+        "title": "Analisador de Content-Type HTTP",
+        "description": "Analise Content-Type localmente. Veja o tipo de mídia, o sufixo e os parâmetros entre aspas, depois copie ou baixe o valor normalizado e o relatório.",
+        "keywords": "Content-Type, HTTP, MIME, tipo de mídia, conjunto de caracteres, boundary, parâmetros, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Cabeçalho Content-Type ou valor",
+    "run": "Analisar cabeçalho",
+    "mediaType": "Tipo de mídia",
+    "type": "Tipo",
+    "subtype": "Subtipo",
+    "suffix": "Sufixo estruturado",
+    "parameters": "Parâmetros",
+    "none": "Nenhum",
+    "emptyValue": "String vazia",
+    "normalized": "Valor normalizado do cabeçalho",
+    "report": "Relatório de análise",
+    "empty": "Insira um valor Content-Type para analisar.",
+    "complete": "Análise concluída: {count} parâmetros.",
+    "helpTitle": "Sintaxe, normalização e limites",
+    "hint": "Um valor de cabeçalho ASCII, com prefixo Content-Type: opcional. Até 8192 caracteres e 50 parâmetros.",
+    "formatHelp": "Aceita tokens HTTP e parâmetros entre aspas, incluindo caracteres escapados e ponto e vírgula dentro das aspas. Ignora itens vazios entre pontos e vírgulas. Não permite espaços ao redor de / ou =.",
+    "valuesHelp": "Tipo, subtipo e nomes dos parâmetros passam para minúsculas; a ordem e os valores decodificados são preservados. Nomes duplicados são rejeitados sem diferenciar maiúsculas. Valores vazios entre aspas são válidos. O sufixo é o texto após o último +.",
+    "scopeHelp": "Verifica apenas a sintaxe, sem validar o registro do tipo, o suporte ao conjunto de caracteres, o delimitador multipart ou o corpo. Não assume um conjunto de caracteres nem decodifica percentuais em parâmetros estendidos. Apenas ASCII; sem linhas dobradas antigas ou curingas de Accept.",
+    "errors": {
+      "required": "Insira um valor Content-Type.",
+      "limit": "Use no máximo 8192 caracteres e 50 parâmetros.",
+      "syntax": "Sintaxe inválida. Use um único tipo de mídia ASCII com parâmetros nome=valor; confira aspas e separadores. Não são permitidos espaços ao redor de / ou = nem quebras de linha.",
+      "duplicate": "Os nomes dos parâmetros devem ser únicos, sem diferenciar maiúsculas.",
+      "wildcard": "Content-Type exige um tipo e subtipo específicos; curingas não são aceitos."
+    }
+  }
+}

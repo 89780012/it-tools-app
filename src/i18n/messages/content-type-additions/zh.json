@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "HTTP Content-Type 解析器",
+      "description": "在本地解析 HTTP Content-Type 头，查看媒体类型、结构化后缀和带引号的参数，复制或下载规范化头值及解析报告。",
+      "meta": {
+        "title": "HTTP Content-Type 解析器",
+        "description": "在本地解析 HTTP Content-Type 头，查看媒体类型、结构化后缀和带引号的参数，复制或下载规范化头值及解析报告。",
+        "keywords": "Content-Type, HTTP, MIME, 媒体类型, 字符集, boundary, 参数解析, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Content-Type 头或头值",
+    "run": "解析头值",
+    "mediaType": "媒体类型",
+    "type": "主类型",
+    "subtype": "子类型",
+    "suffix": "结构化后缀",
+    "parameters": "参数",
+    "none": "无",
+    "emptyValue": "空字符串",
+    "normalized": "规范化头值",
+    "report": "解析报告",
+    "empty": "输入 Content-Type 头值以查看详情。",
+    "complete": "解析成功：共 {count} 个参数。",
+    "helpTitle": "语法、规范化与限制",
+    "hint": "输入单个 ASCII 头值，可带 Content-Type: 前缀。最多 8192 个字符和 50 个参数。",
+    "formatHelp": "支持 HTTP 标记和带引号的参数值，包括转义字符及引号内的分号。忽略分号之间的空项。/ 或 = 两侧不允许空格。",
+    "valuesHelp": "主类型、子类型和参数名转为小写；保留参数顺序与解码后的值。参数名不区分大小写，不得重复。允许引号内为空。后缀取最后一个 + 后的文本。",
+    "scopeHelp": "仅检查语法，不验证媒体类型注册、字符集支持、multipart 边界合法性或正文内容。不假定默认字符集，不对扩展参数值进行百分号解码。仅支持 ASCII，不支持旧式折行或 Accept 通配符。",
+    "errors": {
+      "required": "请输入 Content-Type 头值。",
+      "limit": "最多允许 8192 个字符和 50 个参数。",
+      "syntax": "语法无效。请输入单个 ASCII 媒体类型，参数使用 名称=值；请检查引号及分隔符。/ 或 = 两侧不得有空格，不允许换行。",
+      "duplicate": "参数名不得重复，比较时不区分大小写。",
+      "wildcard": "Content-Type 必须包含具体的主类型和子类型，不接受通配符。"
+    }
+  }
+}

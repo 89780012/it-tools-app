@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "HTTP Content-Type 분석기",
+      "description": "Content-Type을 로컬에서 분석합니다. 미디어 유형, 접미사와 따옴표 매개변수를 확인하고 정규화된 값과 보고서를 복사하거나 다운로드하세요.",
+      "meta": {
+        "title": "HTTP Content-Type 분석기",
+        "description": "Content-Type을 로컬에서 분석합니다. 미디어 유형, 접미사와 따옴표 매개변수를 확인하고 정규화된 값과 보고서를 복사하거나 다운로드하세요.",
+        "keywords": "Content-Type, HTTP, MIME, 미디어 유형, 문자 집합, boundary, 매개변수, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Content-Type 헤더 또는 값",
+    "run": "헤더 분석",
+    "mediaType": "미디어 유형",
+    "type": "유형",
+    "subtype": "하위 유형",
+    "suffix": "구조화된 접미사",
+    "parameters": "매개변수",
+    "none": "없음",
+    "emptyValue": "빈 문자열",
+    "normalized": "정규화된 헤더 값",
+    "report": "분석 보고서",
+    "empty": "분석할 Content-Type 값을 입력하세요.",
+    "complete": "분석 완료: 매개변수 {count}개.",
+    "helpTitle": "문법, 정규화 및 제한",
+    "hint": "ASCII 헤더 값 하나를 입력하세요. Content-Type: 접두사는 선택 사항입니다. 최대 8192자, 매개변수 50개를 허용합니다.",
+    "formatHelp": "HTTP 토큰과 따옴표로 묶인 값, 이스케이프 문자 및 따옴표 안의 세미콜론을 지원합니다. 세미콜론 사이의 빈 항목은 무시합니다. / 또는 = 앞뒤의 공백은 허용하지 않습니다.",
+    "valuesHelp": "유형, 하위 유형 및 매개변수 이름은 소문자로 변환하며 순서와 디코딩된 값은 유지합니다. 이름은 대소문자 구분 없이 중복을 거부합니다. 따옴표 안의 빈 값은 유효합니다. 접미사는 마지막 + 뒤의 문자열입니다.",
+    "scopeHelp": "문법만 확인하며 유형 등록, 문자 집합 지원, multipart 경계의 유효성이나 본문은 검사하지 않습니다. 기본 문자 집합을 가정하거나 확장 매개변수의 퍼센트 인코딩을 해제하지 않습니다. ASCII만 지원하며 이전 방식의 줄 접기 및 Accept 와일드카드는 지원하지 않습니다.",
+    "errors": {
+      "required": "Content-Type 값을 입력하세요.",
+      "limit": "최대 8192자, 매개변수 50개까지 입력하세요.",
+      "syntax": "문법이 잘못되었습니다. ASCII 미디어 유형 하나와 이름=값 형식의 매개변수를 사용하고 따옴표 및 구분자를 확인하세요. / 또는 = 앞뒤 공백과 줄바꿈은 허용하지 않습니다.",
+      "duplicate": "매개변수 이름은 대소문자 구분 없이 고유해야 합니다.",
+      "wildcard": "Content-Type에는 구체적인 유형과 하위 유형이 필요합니다. 와일드카드는 허용하지 않습니다."
+    }
+  }
+}

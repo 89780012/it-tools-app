@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "content-type-parser": {
+      "name": "Analizzatore Content-Type HTTP",
+      "description": "Analizza Content-Type in locale. Esamina tipo di contenuto, suffisso e parametri tra virgolette, poi copia o scarica il valore normalizzato e il rapporto.",
+      "meta": {
+        "title": "Analizzatore Content-Type HTTP",
+        "description": "Analizza Content-Type in locale. Esamina tipo di contenuto, suffisso e parametri tra virgolette, poi copia o scarica il valore normalizzato e il rapporto.",
+        "keywords": "Content-Type, HTTP, MIME, tipo di contenuto, charset, boundary, parametri, RFC 9110"
+      }
+    }
+  },
+  "contentType": {
+    "header": "Intestazione Content-Type o valore",
+    "run": "Analizza intestazione",
+    "mediaType": "Tipo di contenuto",
+    "type": "Tipo",
+    "subtype": "Sottotipo",
+    "suffix": "Suffisso strutturato",
+    "parameters": "Parametri",
+    "none": "Nessuno",
+    "emptyValue": "Stringa vuota",
+    "normalized": "Valore normalizzato dell’intestazione",
+    "report": "Rapporto di analisi",
+    "empty": "Inserisci un valore Content-Type da analizzare.",
+    "complete": "Analisi completata: {count} parametri.",
+    "helpTitle": "Sintassi, normalizzazione e limiti",
+    "hint": "Un solo valore ASCII, facoltativamente preceduto da Content-Type:. Fino a 8192 caratteri e 50 parametri.",
+    "formatHelp": "Accetta token HTTP e parametri tra virgolette, inclusi caratteri con escape e punti e virgola nelle virgolette. Ignora gli elementi vuoti tra punti e virgola. Gli spazi attorno a / o = non sono ammessi.",
+    "valuesHelp": "Tipo, sottotipo e nomi dei parametri diventano minuscoli; ordine e valori decodificati sono preservati. I nomi duplicati sono rifiutati senza distinzione tra maiuscole e minuscole. Sono validi valori vuoti tra virgolette. Il suffisso segue l’ultimo +.",
+    "scopeHelp": "Controlla solo la sintassi, non la registrazione del tipo, il supporto del charset, la validità del delimitatore multipart o il corpo. Nessun charset predefinito e nessuna decodifica percentuale dei parametri estesi. Solo ASCII; righe ripiegate obsolete e caratteri jolly di Accept non supportati.",
+    "errors": {
+      "required": "Inserisci un valore Content-Type.",
+      "limit": "Usa al massimo 8192 caratteri e 50 parametri.",
+      "syntax": "Sintassi non valida. Usa un solo tipo ASCII con parametri nome=valore; controlla virgolette e separatori. Vietati spazi attorno a / o = e interruzioni di riga.",
+      "duplicate": "I nomi dei parametri devono essere univoci, senza distinzione tra maiuscole e minuscole.",
+      "wildcard": "Content-Type richiede tipo e sottotipo specifici; i caratteri jolly non sono ammessi."
+    }
+  }
+}
