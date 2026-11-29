@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "gcd-lcm-calculator": {
+      "name": "Calculateur de PGCD et PPCM",
+      "description": "Calculez localement le plus grand commun diviseur et le plus petit commun multiple de plusieurs entiers, y compris les nombres négatifs et zéro. Copiez ou téléchargez les résultats exacts et les rapports.",
+      "meta": {
+        "title": "Calculateur de PGCD et PPCM",
+        "description": "Calculez localement le plus grand commun diviseur et le plus petit commun multiple de plusieurs entiers, y compris les nombres négatifs et zéro. Copiez ou téléchargez les résultats exacts et les rapports.",
+        "keywords": "calculateur PGCD, calculateur PPCM, plus grand commun diviseur, plus petit commun multiple, grands entiers, algorithme Euclide"
+      }
+    }
+  },
+  "gcdLcm": {
+    "input": "Entiers, un par ligne",
+    "run": "Calculer le PGCD et le PPCM",
+    "hint": "Saisissez 2 à 50 entiers, un par ligne. Limites : 100 chiffres par entier, 50 lignes vides comprises et 12 000 unités UTF-16 au total.",
+    "numbers": "Entiers normalisés",
+    "gcd": "Plus grand commun diviseur (PGCD)",
+    "lcm": "Plus petit commun multiple (PPCM)",
+    "report": "Rapport texte",
+    "json": "Résultats JSON",
+    "empty": "Saisissez des entiers ou chargez l’exemple.",
+    "count": "Entiers traités : {count}",
+    "helpTitle": "Règles de saisie et calcul",
+    "syntaxHelp": "Utilisez des chiffres décimaux ASCII avec un signe + ou - facultatif. Les espaces et tabulations aux extrémités sont supprimés ; les lignes vides sont ignorées. Les zéros initiaux sont acceptés et comptent dans la limite de 100 chiffres. Virgules, fractions, exposants et chiffres non ASCII sont refusés. Les numéros de ligne incluent les lignes vides.",
+    "mathHelp": "Les résultats sont non négatifs et reposent sur les valeurs absolues. Le PGCD est le plus grand commun diviseur ; PGCD(0, 0) vaut 0 par convention. Sans zéro, le PPCM est le plus petit multiple commun strictement positif. Toute entrée nulle donne un PPCM de 0. Réduction euclidienne : PPCM(a, b) = |a ÷ PGCD(a, b) × b| pour a et b non nuls.",
+    "privacyHelp": "Les calculs exacts BigInt sont effectués dans le navigateur. Aucune saisie n’est enregistrée ni envoyée. Les rapports contiennent les entiers signés normalisés, dans leur ordre initial, doublons compris. JSON utilise les champs fixes numbers, gcd et lcm ; tous les entiers sont des chaînes pour préserver la précision.",
+    "errors": {
+      "length": "Ne dépassez pas 12 000 unités UTF-16.",
+      "lines": "Ne dépassez pas 50 lignes, lignes vides comprises.",
+      "count": "Saisissez au moins deux entiers.",
+      "integer": "Ligne {line} : saisissez un entier en chiffres ASCII avec un signe facultatif.",
+      "digits": "Ligne {line} : utilisez au plus 100 chiffres, sans compter le signe."
+    }
+  }
+}

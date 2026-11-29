@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "gcd-lcm-calculator": {
+      "name": "Calcolatore di MCD e mcm",
+      "description": "Calcola localmente il massimo comune divisore e il minimo comune multiplo di più interi, inclusi numeri negativi e zero. Copia o scarica risultati esatti e resoconti.",
+      "meta": {
+        "title": "Calcolatore di MCD e mcm",
+        "description": "Calcola localmente il massimo comune divisore e il minimo comune multiplo di più interi, inclusi numeri negativi e zero. Copia o scarica risultati esatti e resoconti.",
+        "keywords": "calcolatore MCD, calcolatore mcm, massimo comune divisore, minimo comune multiplo, interi grandi, algoritmo di Euclide"
+      }
+    }
+  },
+  "gcdLcm": {
+    "input": "Numeri interi, uno per riga",
+    "run": "Calcola MCD e mcm",
+    "hint": "Inserisci da 2 a 50 interi, uno per riga. Massimo 100 cifre per intero, 50 righe comprese quelle vuote e 12.000 unità UTF-16 totali.",
+    "numbers": "Interi normalizzati",
+    "gcd": "Massimo comune divisore (MCD)",
+    "lcm": "Minimo comune multiplo (mcm)",
+    "report": "Resoconto testuale",
+    "json": "Risultati JSON",
+    "empty": "Inserisci gli interi o carica l’esempio.",
+    "count": "Interi elaborati: {count}",
+    "helpTitle": "Regole di inserimento e calcolo",
+    "syntaxHelp": "Usa cifre decimali ASCII con segno + o - facoltativo. Gli spazi e le tabulazioni ai bordi vengono rimossi; le righe vuote vengono ignorate. Gli zeri iniziali sono ammessi e contano nel limite di 100 cifre. Virgole, frazioni, esponenti e cifre non ASCII non sono ammessi. I numeri di riga includono le righe vuote.",
+    "mathHelp": "I risultati sono non negativi e si basano sui valori assoluti. Il MCD è il massimo comune divisore; per convenzione MCD(0, 0) = 0. Senza zeri, il mcm è il più piccolo multiplo comune positivo. Se un valore è zero, il mcm è 0. Riduzione euclidea: mcm(a, b) = |a ÷ MCD(a, b) × b| per a e b diversi da zero.",
+    "privacyHelp": "I calcoli esatti BigInt avvengono nel browser. Gli input non vengono salvati né inviati. I resoconti contengono gli interi normalizzati con segno nell’ordine originale, duplicati inclusi. JSON usa i campi fissi numbers, gcd e lcm; tutti gli interi sono stringhe per preservare la precisione.",
+    "errors": {
+      "length": "Usa al massimo 12.000 unità UTF-16.",
+      "lines": "Usa al massimo 50 righe, comprese quelle vuote.",
+      "count": "Inserisci almeno due interi.",
+      "integer": "Riga {line}: inserisci un intero con cifre ASCII e segno facoltativo.",
+      "digits": "Riga {line}: usa al massimo 100 cifre, escluso il segno."
+    }
+  }
+}

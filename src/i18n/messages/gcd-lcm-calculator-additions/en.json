@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "gcd-lcm-calculator": {
+      "name": "GCD and LCM Calculator",
+      "description": "Calculate the greatest common divisor and least common multiple of multiple integers locally, including negative numbers and zero. Copy or download exact results and reports.",
+      "meta": {
+        "title": "GCD and LCM Calculator",
+        "description": "Calculate the greatest common divisor and least common multiple of multiple integers locally, including negative numbers and zero. Copy or download exact results and reports.",
+        "keywords": "GCD calculator, LCM calculator, greatest common divisor, least common multiple, big integers, Euclidean algorithm"
+      }
+    }
+  },
+  "gcdLcm": {
+    "input": "Integers, one per line",
+    "run": "Calculate GCD and LCM",
+    "hint": "Enter 2–50 integers, one per line. Up to 100 digits per integer, 50 lines including blanks and 12,000 UTF-16 input units.",
+    "numbers": "Normalized integers",
+    "gcd": "Greatest common divisor (GCD)",
+    "lcm": "Least common multiple (LCM)",
+    "report": "Text report",
+    "json": "JSON results",
+    "empty": "Enter integers or load the example.",
+    "count": "Integers processed: {count}",
+    "helpTitle": "Input rules and mathematics",
+    "syntaxHelp": "Use ASCII decimal digits with an optional + or - sign. Surrounding spaces and tabs are removed; blank lines are skipped. Leading zeros are accepted and count toward the 100-digit limit. Commas, fractions, exponents and non-ASCII digits are rejected. Line numbers include blank lines.",
+    "mathHelp": "Results are nonnegative and use absolute values. GCD is the greatest common divisor; GCD(0, 0) is defined as 0. LCM is the least positive common multiple when all inputs are nonzero; any zero makes LCM 0. Euclidean reduction uses LCM(a, b) = |a ÷ GCD(a, b) × b| for nonzero a and b.",
+    "privacyHelp": "Exact BigInt arithmetic runs in your browser. Inputs are not saved or sent. Reports include normalized signed inputs in their original order, including duplicates. JSON uses stable fields numbers, gcd and lcm; all integers are strings to preserve precision.",
+    "errors": {
+      "length": "Use at most 12,000 UTF-16 input units.",
+      "lines": "Use at most 50 lines, including blank lines.",
+      "count": "Enter at least two integers.",
+      "integer": "Line {line}: enter one integer using ASCII digits and an optional sign.",
+      "digits": "Line {line}: use at most 100 digits, excluding the sign."
+    }
+  }
+}

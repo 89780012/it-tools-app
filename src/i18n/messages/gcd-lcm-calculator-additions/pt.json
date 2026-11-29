@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "gcd-lcm-calculator": {
+      "name": "Calculadora de MDC e MMC",
+      "description": "Calcule localmente o máximo divisor comum e o mínimo múltiplo comum de vários inteiros, incluindo números negativos e zero. Copie ou baixe resultados exatos e relatórios.",
+      "meta": {
+        "title": "Calculadora de MDC e MMC",
+        "description": "Calcule localmente o máximo divisor comum e o mínimo múltiplo comum de vários inteiros, incluindo números negativos e zero. Copie ou baixe resultados exatos e relatórios.",
+        "keywords": "calculadora MDC, calculadora MMC, máximo divisor comum, mínimo múltiplo comum, inteiros grandes, algoritmo de Euclides"
+      }
+    }
+  },
+  "gcdLcm": {
+    "input": "Inteiros, um por linha",
+    "run": "Calcular MDC e MMC",
+    "hint": "Insira de 2 a 50 inteiros, um por linha. Limites: 100 dígitos por inteiro, 50 linhas incluindo as vazias e 12.000 unidades UTF-16 no total.",
+    "numbers": "Inteiros normalizados",
+    "gcd": "Máximo divisor comum (MDC)",
+    "lcm": "Mínimo múltiplo comum (MMC)",
+    "report": "Relatório de texto",
+    "json": "Resultados JSON",
+    "empty": "Insira inteiros ou carregue o exemplo.",
+    "count": "Inteiros processados: {count}",
+    "helpTitle": "Regras de entrada e cálculo",
+    "syntaxHelp": "Use dígitos decimais ASCII com sinal + ou - opcional. Espaços e tabulações nas extremidades são removidos; linhas vazias são ignoradas. Zeros à esquerda são aceitos e contam para o limite de 100 dígitos. Vírgulas, frações, expoentes e dígitos não ASCII são rejeitados. A numeração inclui as linhas vazias.",
+    "mathHelp": "Os resultados são não negativos e usam valores absolutos. O MDC é o máximo divisor comum; define-se MDC(0, 0) = 0. Sem zeros, o MMC é o menor múltiplo comum positivo. Qualquer zero torna o MMC igual a 0. Redução euclidiana: MMC(a, b) = |a ÷ MDC(a, b) × b| para a e b diferentes de zero.",
+    "privacyHelp": "A aritmética exata BigInt é executada no navegador. As entradas não são salvas nem enviadas. Os relatórios incluem inteiros normalizados com sinal, na ordem original e com duplicatas. JSON usa os campos fixos numbers, gcd e lcm; todos os inteiros são strings para preservar a precisão.",
+    "errors": {
+      "length": "Use no máximo 12.000 unidades UTF-16.",
+      "lines": "Use no máximo 50 linhas, incluindo as vazias.",
+      "count": "Insira pelo menos dois inteiros.",
+      "integer": "Linha {line}: insira um inteiro com dígitos ASCII e sinal opcional.",
+      "digits": "Linha {line}: use no máximo 100 dígitos, sem contar o sinal."
+    }
+  }
+}

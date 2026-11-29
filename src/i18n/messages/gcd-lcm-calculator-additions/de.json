@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "gcd-lcm-calculator": {
+      "name": "ggT- und kgV-Rechner",
+      "description": "Berechnen Sie den größten gemeinsamen Teiler und das kleinste gemeinsame Vielfache mehrerer ganzer Zahlen lokal, auch mit negativen Zahlen und Null. Exakte Ergebnisse und Berichte lassen sich kopieren oder herunterladen.",
+      "meta": {
+        "title": "ggT- und kgV-Rechner",
+        "description": "Berechnen Sie den größten gemeinsamen Teiler und das kleinste gemeinsame Vielfache mehrerer ganzer Zahlen lokal, auch mit negativen Zahlen und Null. Exakte Ergebnisse und Berichte lassen sich kopieren oder herunterladen.",
+        "keywords": "ggT Rechner, kgV Rechner, größter gemeinsamer Teiler, kleinstes gemeinsames Vielfaches, große Ganzzahlen, euklidischer Algorithmus"
+      }
+    }
+  },
+  "gcdLcm": {
+    "input": "Ganze Zahlen, eine pro Zeile",
+    "run": "ggT und kgV berechnen",
+    "hint": "Geben Sie 2–50 ganze Zahlen ein, eine pro Zeile. Höchstens 100 Ziffern je Zahl, 50 Zeilen einschließlich Leerzeilen und 12.000 UTF-16-Einheiten insgesamt.",
+    "numbers": "Normalisierte Zahlen",
+    "gcd": "Größter gemeinsamer Teiler (ggT)",
+    "lcm": "Kleinstes gemeinsames Vielfaches (kgV)",
+    "report": "Textbericht",
+    "json": "JSON-Ergebnisse",
+    "empty": "Geben Sie Zahlen ein oder laden Sie das Beispiel.",
+    "count": "Verarbeitete Zahlen: {count}",
+    "helpTitle": "Eingaberegeln und Berechnung",
+    "syntaxHelp": "Erlaubt sind ASCII-Dezimalziffern mit optionalem + oder -. Leerzeichen und Tabulatoren am Zeilenrand werden entfernt, leere Zeilen übersprungen. Führende Nullen sind erlaubt und zählen zur Grenze von 100 Ziffern. Kommas, Brüche, Exponenten und andere Ziffernsysteme sind ungültig. Zeilennummern zählen Leerzeilen mit.",
+    "mathHelp": "Die Ergebnisse sind nichtnegativ und werden aus den Beträgen berechnet. Der ggT ist der größte gemeinsame Teiler; ggT(0, 0) wird als 0 definiert. Ohne Null ist das kgV das kleinste positive gemeinsame Vielfache. Sobald eine Eingabe Null ist, gilt kgV = 0. Euklidische Reduktion: kgV(a, b) = |a ÷ ggT(a, b) × b| für a und b ungleich Null.",
+    "privacyHelp": "Die exakte BigInt-Berechnung erfolgt im Browser. Eingaben werden weder gespeichert noch gesendet. Berichte enthalten normalisierte Zahlen mit Vorzeichen in ursprünglicher Reihenfolge, auch Duplikate. JSON verwendet die festen Felder numbers, gcd und lcm; alle ganzen Zahlen bleiben für volle Genauigkeit Zeichenketten.",
+    "errors": {
+      "length": "Verwenden Sie höchstens 12.000 UTF-16-Einheiten.",
+      "lines": "Verwenden Sie höchstens 50 Zeilen einschließlich Leerzeilen.",
+      "count": "Geben Sie mindestens zwei ganze Zahlen ein.",
+      "integer": "Zeile {line}: eine ganze Zahl aus ASCII-Ziffern mit optionalem Vorzeichen eingeben.",
+      "digits": "Zeile {line}: höchstens 100 Ziffern ohne Vorzeichen verwenden."
+    }
+  }
+}

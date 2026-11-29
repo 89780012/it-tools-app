@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "gcd-lcm-calculator": {
+      "name": "Calculadora de MCD y MCM",
+      "description": "Calcula localmente el máximo común divisor y el mínimo común múltiplo de varios enteros, incluidos números negativos y cero. Copia o descarga resultados exactos e informes.",
+      "meta": {
+        "title": "Calculadora de MCD y MCM",
+        "description": "Calcula localmente el máximo común divisor y el mínimo común múltiplo de varios enteros, incluidos números negativos y cero. Copia o descarga resultados exactos e informes.",
+        "keywords": "calculadora MCD, calculadora MCM, máximo común divisor, mínimo común múltiplo, enteros grandes, algoritmo de Euclides"
+      }
+    }
+  },
+  "gcdLcm": {
+    "input": "Enteros, uno por línea",
+    "run": "Calcular MCD y MCM",
+    "hint": "Introduce de 2 a 50 enteros, uno por línea. Máximo: 100 dígitos por entero, 50 líneas incluidas las vacías y 12.000 unidades UTF-16 en total.",
+    "numbers": "Enteros normalizados",
+    "gcd": "Máximo común divisor (MCD)",
+    "lcm": "Mínimo común múltiplo (MCM)",
+    "report": "Informe de texto",
+    "json": "Resultados JSON",
+    "empty": "Introduce enteros o carga el ejemplo.",
+    "count": "Enteros procesados: {count}",
+    "helpTitle": "Reglas de entrada y cálculo",
+    "syntaxHelp": "Usa dígitos decimales ASCII con un signo + o - opcional. Se eliminan espacios y tabulaciones de los extremos y se omiten líneas vacías. Se admiten ceros iniciales, que cuentan para el límite de 100 dígitos. Se rechazan comas, fracciones, exponentes y dígitos no ASCII. Los números de línea incluyen las líneas vacías.",
+    "mathHelp": "Los resultados son no negativos y se calculan con valores absolutos. El MCD es el máximo común divisor; se define MCD(0, 0) = 0. Sin ceros, el MCM es el menor múltiplo común positivo. Cualquier cero hace que el MCM sea 0. Reducción euclídea: MCM(a, b) = |a ÷ MCD(a, b) × b| para a y b distintos de cero.",
+    "privacyHelp": "La aritmética exacta BigInt se ejecuta en el navegador. Las entradas no se guardan ni se envían. Los informes incluyen los enteros normalizados con signo, en el orden original y con duplicados. JSON usa los campos fijos numbers, gcd y lcm; todos los enteros son cadenas para conservar la precisión.",
+    "errors": {
+      "length": "Usa como máximo 12.000 unidades UTF-16.",
+      "lines": "Usa como máximo 50 líneas, incluidas las vacías.",
+      "count": "Introduce al menos dos enteros.",
+      "integer": "Línea {line}: introduce un entero con dígitos ASCII y un signo opcional.",
+      "digits": "Línea {line}: usa como máximo 100 dígitos, sin contar el signo."
+    }
+  }
+}
