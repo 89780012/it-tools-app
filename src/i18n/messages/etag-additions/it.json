@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "Verifica delle richieste condizionali ETag",
+      "description": "Confronta gli ETag per If-Match e If-None-Match e verifica corrispondenze forti o deboli ed esiti 304 e 412.",
+      "meta": {
+        "title": "Verifica delle richieste condizionali ETag",
+        "description": "Confronta gli ETag per If-Match e If-None-Match e verifica corrispondenze forti o deboli ed esiti 304 e 412.",
+        "keywords": "ETag,If-Match,If-None-Match,richiesta condizionale,confronto forte,confronto debole,304,412"
+      }
+    }
+  },
+  "etag": {
+    "exists": "La risorsa esiste e ha un ETag",
+    "current": "ETag attuale del server",
+    "condition": "Condizione della richiesta",
+    "method": "Metodo della richiesta",
+    "other": "Altri metodi (POST, PUT…)",
+    "header": "Valore dell’intestazione condizionale",
+    "hint": "Inserisci solo i valori, senza nomi delle intestazioni. Usa tag tra virgolette, W/ facoltativo o * da solo. Le maiuscole sono significative.",
+    "run": "Verifica condizione",
+    "help": "If-Match usa il confronto forte: nessun tag può essere debole. If-None-Match usa il confronto debole e ignora W/. Una corrispondenza produce 304 per GET/HEAD e 412 per gli altri metodi.",
+    "scope": "Valuta una sola condizione secondo RFC 9110, non una risposta HTTP completa. Deseleziona l’esistenza per provare una risorsa assente. Massimo 100 tag, 512 caratteri per tag e 8192 per campo; gli elementi vuoti sono rifiutati. Il JSON usa nomi e valori tecnici.",
+    "proceed": "Condizione soddisfatta: proseguire la richiesta",
+    "notModified": "304 Non modificato",
+    "preconditionFailed": "412 Precondizione non soddisfatta",
+    "comparison": "Modalità di confronto",
+    "strong": "Confronto forte",
+    "weak": "Confronto debole",
+    "matched": "Un tag corrisponde (oppure * corrisponde all’esistenza)",
+    "yes": "Sì",
+    "no": "No",
+    "statusNote": "Proseguire non implica un 200: valgono anche altre precondizioni, autorizzazioni e il comportamento del server.",
+    "report": "Rapporto di confronto JSON",
+    "empty": "Inserisci i tag e verifica la condizione per vedere il risultato.",
+    "errors": {
+      "limit": "Ogni campo è limitato a 8192 caratteri.",
+      "current": "Inserisci un ETag attuale valido tra virgolette, con W/ facoltativo (massimo 512 caratteri).",
+      "header": "Inserisci ETag tra virgolette separati da virgole o * da solo. Non sono ammessi elementi vuoti, ritorni a capo, spazi nei tag ed escape con barra inversa.",
+      "count": "Usa al massimo 100 ETag."
+    }
+  }
+}

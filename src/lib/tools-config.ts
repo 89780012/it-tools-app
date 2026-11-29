@@ -61,6 +61,7 @@ export const toolsConfig: ToolCategory[] = [
     ['linux-log-helper', 'terminal-square'],
   ]),
   category('api', 'api', 'terminal', [
+    ['etag-checker', 'git-compare'],
     ['accept-language-analyzer', 'languages'],
     ['http-range-parser', 'file-text'],
     ['content-disposition-parser', 'file-text'],

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'etag-checker': 'HTTP ETag entity tag If-Match If-None-Match strong weak comparison conditional request 304 412 cache 实体标签 条件请求 强比较 弱比较 缓存 乐观锁',
   'chinese-remainder-calculator': 'Chinese remainder theorem CRT simultaneous congruences modular equations noncoprime lcm number theory 中国剩余定理 孙子定理 同余方程 同余式 模运算 最小公倍数',
   'accept-language-analyzer': 'HTTP Accept-Language language range quality weight qvalue RFC 9110 RFC 4647 localization locale preference 语言偏好 语言范围 权重 内容协商 请求头',
   'modular-inverse-calculator': 'modular multiplicative inverse extended Euclidean algorithm Bezout coprime gcd modular division number theory 模逆 模反元素 模逆元 扩展欧几里得 贝祖等式 互质 最大公约数',
@@ -81,6 +82,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['etag-checker', 'http-header-parser', 'cache-control-analyzer', 'curl-converter'],
   ['chinese-remainder-calculator', 'modular-inverse-calculator', 'number-base-converter', 'fraction-calculator'],
   ['accept-language-analyzer', 'http-header-parser', 'curl-converter'],
   ['modular-inverse-calculator', 'number-base-converter', 'fraction-calculator'],

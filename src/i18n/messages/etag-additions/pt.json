@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "Verificador de pedidos condicionais ETag",
+      "description": "Compare ETags de If-Match e If-None-Match e examine correspondências fortes ou fracas e resultados 304 e 412.",
+      "meta": {
+        "title": "Verificador de pedidos condicionais ETag",
+        "description": "Compare ETags de If-Match e If-None-Match e examine correspondências fortes ou fracas e resultados 304 e 412.",
+        "keywords": "ETag,If-Match,If-None-Match,pedido condicional,comparação forte,comparação fraca,304,412"
+      }
+    }
+  },
+  "etag": {
+    "exists": "O recurso existe e tem um ETag",
+    "current": "ETag atual do servidor",
+    "condition": "Condição do pedido",
+    "method": "Método do pedido",
+    "other": "Outros métodos (POST, PUT…)",
+    "header": "Valor do cabeçalho condicional",
+    "hint": "Introduza apenas os valores, sem nomes de cabeçalhos. Use etiquetas entre aspas, W/ opcional ou * isolado. Maiúsculas e minúsculas são distintas.",
+    "run": "Verificar condição",
+    "help": "If-Match usa comparação forte: nenhuma etiqueta pode ser fraca. If-None-Match usa comparação fraca e ignora W/. Uma correspondência resulta em 304 para GET/HEAD e 412 para outros métodos.",
+    "scope": "Avalia uma condição isolada segundo a RFC 9110, não uma resposta HTTP completa. Desmarque a existência para testar um recurso ausente. Máximo: 100 etiquetas, 512 caracteres por etiqueta e 8192 por campo; elementos vazios são rejeitados. O JSON usa nomes e valores técnicos.",
+    "proceed": "Condição satisfeita: continuar o processamento",
+    "notModified": "304 Não modificado",
+    "preconditionFailed": "412 Falha na pré-condição",
+    "comparison": "Modo de comparação",
+    "strong": "Comparação forte",
+    "weak": "Comparação fraca",
+    "matched": "Alguma etiqueta corresponde (ou * corresponde à existência)",
+    "yes": "Sim",
+    "no": "Não",
+    "statusNote": "Continuar não implica um 200: outras pré-condições, permissões e o comportamento do servidor continuam a aplicar-se.",
+    "report": "Relatório de comparação JSON",
+    "empty": "Introduza etiquetas e verifique a condição para ver o resultado.",
+    "errors": {
+      "limit": "Cada campo está limitado a 8192 caracteres.",
+      "current": "Introduza um ETag atual válido entre aspas, com W/ opcional (até 512 caracteres).",
+      "header": "Introduza ETags entre aspas separados por vírgulas ou * isolado. Elementos vazios, quebras de linha, espaços nas etiquetas e escapes com barra invertida não são aceites.",
+      "count": "Use no máximo 100 ETags."
+    }
+  }
+}

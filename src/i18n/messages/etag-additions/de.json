@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "Prüfer für bedingte HTTP-Anfragen mit ETag",
+      "description": "Vergleiche ETags für If-Match und If-None-Match und prüfe starke oder schwache Übereinstimmung sowie 304 und 412.",
+      "meta": {
+        "title": "Prüfer für bedingte HTTP-Anfragen mit ETag",
+        "description": "Vergleiche ETags für If-Match und If-None-Match und prüfe starke oder schwache Übereinstimmung sowie 304 und 412.",
+        "keywords": "ETag,If-Match,If-None-Match,bedingte Anfrage,starker Vergleich,schwacher Vergleich,304,412"
+      }
+    }
+  },
+  "etag": {
+    "exists": "Die Ressource existiert und hat einen ETag",
+    "current": "Aktueller ETag des Servers",
+    "condition": "Anfragebedingung",
+    "method": "Anfragemethode",
+    "other": "Andere Methoden (POST, PUT…)",
+    "header": "Wert des Bedingungsheaders",
+    "hint": "Nur Werte ohne Headernamen eingeben. Tags in Anführungszeichen mit optionalem W/ oder * allein verwenden. Groß- und Kleinschreibung wird beachtet.",
+    "run": "Bedingung prüfen",
+    "help": "If-Match vergleicht stark: Kein Tag darf schwach sein. If-None-Match vergleicht schwach und ignoriert W/. Bei Übereinstimmung folgt 304 für GET/HEAD und 412 für andere Methoden.",
+    "scope": "Prüft eine einzelne Bedingung nach RFC 9110, keine vollständige HTTP-Antwort. Für eine fehlende Ressource das Häkchen entfernen. Maximal 100 Tags, 512 Zeichen je Tag und 8192 je Feld; leere Listeneinträge werden abgelehnt. JSON verwendet technische Feldnamen und Werte.",
+    "proceed": "Bedingung erfüllt – Anfrage weiterverarbeiten",
+    "notModified": "304 Nicht geändert",
+    "preconditionFailed": "412 Vorbedingung fehlgeschlagen",
+    "comparison": "Vergleichsart",
+    "strong": "Starker Vergleich",
+    "weak": "Schwacher Vergleich",
+    "matched": "Ein Tag stimmt überein (oder * bei vorhandener Ressource)",
+    "yes": "Ja",
+    "no": "Nein",
+    "statusNote": "Weiterverarbeiten bedeutet nicht automatisch 200: Weitere Vorbedingungen, Berechtigungen und Serververhalten gelten weiterhin.",
+    "report": "JSON-Vergleichsbericht",
+    "empty": "Tags eingeben und die Bedingung prüfen, um das Ergebnis zu sehen.",
+    "errors": {
+      "limit": "Jedes Feld ist auf 8192 Zeichen begrenzt.",
+      "current": "Einen gültigen aktuellen ETag in Anführungszeichen eingeben, optional mit W/ (höchstens 512 Zeichen).",
+      "header": "Tags in Anführungszeichen durch Kommas trennen oder * allein eingeben. Leere Einträge, Zeilenumbrüche, Leerzeichen im Tag und Backslash-Escapes werden nicht unterstützt.",
+      "count": "Höchstens 100 ETags verwenden."
+    }
+  }
+}

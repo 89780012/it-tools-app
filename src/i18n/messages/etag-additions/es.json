@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "Comprobador de solicitudes condicionales ETag",
+      "description": "Compara ETags de If-Match e If-None-Match y consulta coincidencias fuertes o débiles y resultados 304 y 412.",
+      "meta": {
+        "title": "Comprobador de solicitudes condicionales ETag",
+        "description": "Compara ETags de If-Match e If-None-Match y consulta coincidencias fuertes o débiles y resultados 304 y 412.",
+        "keywords": "ETag,If-Match,If-None-Match,solicitud condicional,comparación fuerte,comparación débil,304,412"
+      }
+    }
+  },
+  "etag": {
+    "exists": "El recurso existe y tiene un ETag",
+    "current": "ETag actual del servidor",
+    "condition": "Condición de la solicitud",
+    "method": "Método de la solicitud",
+    "other": "Otros métodos (POST, PUT…)",
+    "header": "Valor de la cabecera condicional",
+    "hint": "Introduce solo valores, sin nombres de cabecera. Usa etiquetas entre comillas, W/ opcional o * solo. Se distinguen mayúsculas y minúsculas.",
+    "run": "Comprobar condición",
+    "help": "If-Match usa comparación fuerte: ninguna etiqueta puede ser débil. If-None-Match usa comparación débil e ignora W/. Una coincidencia devuelve 304 para GET/HEAD y 412 para otros métodos.",
+    "scope": "Evalúa una condición aislada (RFC 9110), no una respuesta HTTP completa. Desmarca la existencia para probar un recurso ausente. Máximo: 100 etiquetas, 512 caracteres por etiqueta y 8192 por campo; no se admiten miembros vacíos. El JSON usa nombres y valores técnicos.",
+    "proceed": "Condición cumplida: continuar el procesamiento",
+    "notModified": "304 No modificado",
+    "preconditionFailed": "412 Falló la precondición",
+    "comparison": "Tipo de comparación",
+    "strong": "Comparación fuerte",
+    "weak": "Comparación débil",
+    "matched": "Coincide alguna etiqueta (o * con la existencia)",
+    "yes": "Sí",
+    "no": "No",
+    "statusNote": "Continuar no implica un 200: también influyen otras precondiciones, permisos y el servidor.",
+    "report": "Informe de comparación JSON",
+    "empty": "Introduce etiquetas y comprueba la condición para ver el resultado.",
+    "errors": {
+      "limit": "Cada campo admite como máximo 8192 caracteres.",
+      "current": "Introduce un ETag actual válido entre comillas, con W/ opcional (hasta 512 caracteres).",
+      "header": "Introduce ETags entre comillas separados por comas o * solo. No se admiten miembros vacíos, saltos de línea, espacios dentro de las etiquetas ni escapes con barra inversa.",
+      "count": "Usa como máximo 100 ETags."
+    }
+  }
+}

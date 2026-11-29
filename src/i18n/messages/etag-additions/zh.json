@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "HTTP ETag 条件请求检查器",
+      "description": "比较 If-Match 和 If-None-Match 的实体标签，检查强弱匹配及 304、412 判断结果。",
+      "meta": {
+        "title": "HTTP ETag 条件请求检查器",
+        "description": "比较 If-Match 和 If-None-Match 的实体标签，检查强弱匹配及 304、412 判断结果。",
+        "keywords": "ETag,实体标签,If-Match,If-None-Match,条件请求,强比较,弱比较,304,412,缓存"
+      }
+    }
+  },
+  "etag": {
+    "exists": "资源存在且具有 ETag",
+    "current": "服务端当前 ETag",
+    "condition": "请求条件",
+    "method": "请求方法",
+    "other": "其他方法（POST、PUT 等）",
+    "header": "条件请求头的值",
+    "hint": "只填写值，不带请求头名称。标签需用双引号包围，可加 W/ 前缀，也可单独使用 *。标签区分大小写。",
+    "run": "检查条件",
+    "help": "If-Match 使用强比较：双方都不能是弱标签。If-None-Match 使用弱比较：忽略 W/。If-None-Match 匹配时，GET/HEAD 返回 304，其他方法返回 412。",
+    "scope": "按 RFC 9110 单独判断一个条件，不模拟完整 HTTP 响应。取消资源存在选项可检查资源不存在的情况。最多 100 个标签、每个标签 512 字符、每个输入框 8192 字符；拒绝空列表成员。JSON 使用技术字段名和值。",
+    "proceed": "条件满足，可继续处理请求",
+    "notModified": "304 未修改",
+    "preconditionFailed": "412 前置条件失败",
+    "comparison": "比较方式",
+    "strong": "强比较",
+    "weak": "弱比较",
+    "matched": "存在匹配标签（或 * 匹配资源存在）",
+    "yes": "是",
+    "no": "否",
+    "statusNote": "继续处理不代表状态码为 200：其他前置条件、权限和服务器行为仍会影响响应。",
+    "report": "JSON 比较报告",
+    "empty": "输入标签并检查条件以查看结果。",
+    "errors": {
+      "limit": "每个输入框最多 8192 个字符。",
+      "current": "请输入一个带双引号的有效当前 ETag，可加 W/ 前缀，最多 512 字符。",
+      "header": "请输入逗号分隔的双引号标签，或单独的 *。不接受空成员、换行、标签内空格和反斜杠转义。",
+      "count": "最多输入 100 个 ETag。"
+    }
+  }
+}

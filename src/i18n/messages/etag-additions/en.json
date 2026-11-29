@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "HTTP ETag Conditional Request Checker",
+      "description": "Compare ETags for If-Match and If-None-Match and inspect strong or weak matching, 304 and 412 outcomes.",
+      "meta": {
+        "title": "HTTP ETag Conditional Request Checker",
+        "description": "Compare ETags for If-Match and If-None-Match and inspect strong or weak matching, 304 and 412 outcomes.",
+        "keywords": "ETag,If-Match,If-None-Match,conditional request,strong comparison,weak comparison,304,412"
+      }
+    }
+  },
+  "etag": {
+    "exists": "The resource exists and has an ETag",
+    "current": "Current server ETag",
+    "condition": "Request condition",
+    "method": "Request method",
+    "other": "Other methods (POST, PUT…)",
+    "header": "Condition header value",
+    "hint": "Enter values only, without header names. Use quoted tags, optional W/, or * alone. Quotes are required; tags are case-sensitive.",
+    "run": "Check condition",
+    "help": "If-Match uses strong comparison: neither tag may be weak. If-None-Match uses weak comparison: W/ is ignored. A matching If-None-Match yields 304 for GET/HEAD and 412 for other methods.",
+    "scope": "Evaluates one condition in isolation (RFC 9110), not a complete HTTP response. Uncheck resource existence to test a missing resource. Up to 100 tags, 512 characters per tag and 8192 per field; empty list members are rejected. JSON uses technical field names and values.",
+    "proceed": "Condition satisfied — continue request processing",
+    "notModified": "304 Not Modified",
+    "preconditionFailed": "412 Precondition Failed",
+    "comparison": "Comparison mode",
+    "strong": "Strong comparison",
+    "weak": "Weak comparison",
+    "matched": "Any tag matches (or * matches existence)",
+    "yes": "Yes",
+    "no": "No",
+    "statusNote": "Continue does not imply 200: other preconditions, authorization and server behavior still apply.",
+    "report": "JSON comparison report",
+    "empty": "Enter tags and check the condition to see the result.",
+    "errors": {
+      "limit": "Each field is limited to 8192 characters.",
+      "current": "Enter one valid current ETag in quotes, optionally prefixed with W/ (up to 512 characters).",
+      "header": "Enter quoted ETags separated by commas, or * alone. Empty members, line breaks, spaces inside tags and backslash escapes are not supported.",
+      "count": "Use at most 100 ETags."
+    }
+  }
+}

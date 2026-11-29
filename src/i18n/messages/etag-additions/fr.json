@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "etag-checker": {
+      "name": "Vérificateur de requêtes conditionnelles ETag",
+      "description": "Comparez les ETags pour If-Match et If-None-Match et examinez les correspondances fortes ou faibles et les résultats 304 et 412.",
+      "meta": {
+        "title": "Vérificateur de requêtes conditionnelles ETag",
+        "description": "Comparez les ETags pour If-Match et If-None-Match et examinez les correspondances fortes ou faibles et les résultats 304 et 412.",
+        "keywords": "ETag,If-Match,If-None-Match,requête conditionnelle,comparaison forte,comparaison faible,304,412"
+      }
+    }
+  },
+  "etag": {
+    "exists": "La ressource existe et possède un ETag",
+    "current": "ETag actuel du serveur",
+    "condition": "Condition de la requête",
+    "method": "Méthode de la requête",
+    "other": "Autres méthodes (POST, PUT…)",
+    "header": "Valeur de l’en-tête conditionnel",
+    "hint": "Saisissez uniquement les valeurs, sans nom d’en-tête. Utilisez des tags entre guillemets, avec W/ facultatif, ou * seul. La casse est significative.",
+    "run": "Vérifier la condition",
+    "help": "If-Match utilise une comparaison forte : aucun tag ne doit être faible. If-None-Match ignore W/ avec une comparaison faible. Une correspondance donne 304 pour GET/HEAD et 412 pour les autres méthodes.",
+    "scope": "Évalue une seule condition selon la RFC 9110, sans simuler une réponse HTTP complète. Décochez l’existence pour une ressource absente. Limites : 100 tags, 512 caractères par tag et 8192 par champ ; les éléments vides sont refusés. Le JSON utilise des noms et valeurs techniques.",
+    "proceed": "Condition satisfaite : poursuivre le traitement",
+    "notModified": "304 Non modifié",
+    "preconditionFailed": "412 Échec de la précondition",
+    "comparison": "Mode de comparaison",
+    "strong": "Comparaison forte",
+    "weak": "Comparaison faible",
+    "matched": "Un tag correspond (ou * correspond à l’existence)",
+    "yes": "Oui",
+    "no": "Non",
+    "statusNote": "Poursuivre ne garantit pas un code 200 : les autres préconditions, les autorisations et le serveur restent déterminants.",
+    "report": "Rapport de comparaison JSON",
+    "empty": "Saisissez les tags et vérifiez la condition pour afficher le résultat.",
+    "errors": {
+      "limit": "Chaque champ est limité à 8192 caractères.",
+      "current": "Saisissez un ETag actuel valide entre guillemets, avec W/ facultatif (512 caractères maximum).",
+      "header": "Séparez les ETags entre guillemets par des virgules, ou utilisez * seul. Éléments vides, sauts de ligne, espaces dans les tags et échappements par barre oblique inverse ne sont pas pris en charge.",
+      "count": "Utilisez au maximum 100 ETags."
+    }
+  }
+}
