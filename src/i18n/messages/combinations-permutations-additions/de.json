@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "combinations-permutations": {
+      "name": "Kombinationen und Permutationen berechnen",
+      "description": "Berechnen Sie ungeordnete Gruppen und geordnete Auswahlen exakt, mit oder ohne Wiederholung. Große Ganzzahlergebnisse und JSON lokal kopieren oder herunterladen.",
+      "meta": {
+        "title": "Kombinationen und Permutationen berechnen",
+        "description": "Berechnen Sie ungeordnete Gruppen und geordnete Auswahlen exakt, mit oder ohne Wiederholung. Große Ganzzahlergebnisse und JSON lokal kopieren oder herunterladen.",
+        "keywords": "Kombinationen berechnen, Permutationen berechnen, Binomialkoeffizient, Auswahl mit Wiederholung, exakte Ganzzahlen"
+      }
+    }
+  },
+  "counting": {
+    "n": "Anzahl verschiedener Optionen (n)",
+    "k": "Anzahl der Auswahlen (k)",
+    "nHint": "Eine ganze Zahl von 0 bis 1.000.000. Höchstens 100 Eingabezeichen.",
+    "kHint": "Eine ganze Zahl von 0 bis 1.000. Höchstens 100 Eingabezeichen.",
+    "repetition": "Wiederholung zulassen",
+    "repetitionHint": "Dieselbe Option darf dann mehrfach gewählt werden.",
+    "run": "Anzahlen berechnen",
+    "combinations": "Kombinationen – Reihenfolge egal",
+    "permutations": "Permutationen – Reihenfolge zählt",
+    "with": "Mit Wiederholung",
+    "without": "Ohne Wiederholung",
+    "report": "Berechnungsbericht",
+    "json": "JSON-Ergebnisse",
+    "empty": "Geben Sie n und k ein oder laden Sie das Beispiel mit fünf Karten.",
+    "helpTitle": "Zählregeln und Formeln",
+    "orderHelp": "Alle Optionen sind verschieden. Kombinationen zählen Gruppen: AB und BA sind gleich. Permutationen zählen geordnete Auswahlen: AB und BA unterscheiden sich. Für fünf Karten aus einem Kartenspiel mit 52 Karten ohne Zurücklegen gilt n = 52 und k = 5.",
+    "formulaHelp": "Ohne Wiederholung: C(n,k) = n! / (k! × (n−k)!) und P(n,k) = n! / (n−k)!. Mit Wiederholung: C(n+k−1,k) und n^k. Diese Formeln gelten für die unten beschriebenen nichtleeren Fälle; die Ergebnisse sind exakte Ganzzahlen ohne Rundung.",
+    "boundaryHelp": "Die Auswahl von null Elementen ergibt eine leere Auswahl, auch bei n = 0 (hier einschließlich 0^0). Bei n = 0 und k > 0 sind beide Anzahlen null. Ohne Wiederholung ergibt auch k > n null. Erlaubt sind ASCII-Ziffern sowie äußere Leerzeichen und Tabulatoren, keine Vorzeichen, Brüche, Exponenten oder Trennzeichen. Führende Nullen werden entfernt.",
+    "privacyHelp": "Berechnet nur Anzahlen, keine einzelnen Auswahlen oder Wahrscheinlichkeiten. Ununterscheidbare doppelte Ausgangselemente werden nicht modelliert. Nichts wird gesendet oder gespeichert. Im JSON sind n, k und die Anzahlen combinations/permutations Dezimalzeichenfolgen; repetition ist ein boolescher Wert.",
+    "summary": "n = {n}, k = {k} · {mode}",
+    "errors": {
+      "length": "Verwenden Sie höchstens 100 Eingabezeichen pro Feld.",
+      "integer": "Geben Sie eine nichtnegative ganze Zahl nur mit den Ziffern 0–9 ein.",
+      "range": "Geben Sie einen Wert von 0 bis {max} ein."
+    }
+  }
+}

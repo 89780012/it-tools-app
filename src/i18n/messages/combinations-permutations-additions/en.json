@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "combinations-permutations": {
+      "name": "Combinations and Permutations Calculator",
+      "description": "Count unordered groups and ordered selections exactly, with or without repetition. Copy or download large integer results and JSON locally.",
+      "meta": {
+        "title": "Combinations and Permutations Calculator",
+        "description": "Count unordered groups and ordered selections exactly, with or without repetition. Copy or download large integer results and JSON locally.",
+        "keywords": "combinations calculator, permutations calculator, n choose k, counting with repetition, exact integers, binomial coefficient"
+      }
+    }
+  },
+  "counting": {
+    "n": "Distinct options (n)",
+    "k": "Selections (k)",
+    "nHint": "An integer from 0 to 1,000,000. At most 100 input characters.",
+    "kHint": "An integer from 0 to 1,000. At most 100 input characters.",
+    "repetition": "Allow repetition",
+    "repetitionHint": "When enabled, the same option can be chosen more than once.",
+    "run": "Calculate counts",
+    "combinations": "Combinations — order ignored",
+    "permutations": "Permutations — order matters",
+    "with": "With repetition",
+    "without": "Without repetition",
+    "report": "Calculation report",
+    "json": "JSON results",
+    "empty": "Enter n and k or load the five-card example.",
+    "helpTitle": "Counting rules and formulas",
+    "orderHelp": "Options are distinct. Combinations count groups: AB and BA are the same. Permutations count ordered selections: AB and BA differ. For five cards from a 52-card deck without replacement, use n = 52 and k = 5.",
+    "formulaHelp": "Without repetition: C(n,k) = n! / (k! × (n−k)!) and P(n,k) = n! / (n−k)!. With repetition: C(n+k−1,k) and n^k. These formulas apply to the nonempty cases described below; results use exact integers, without rounding.",
+    "boundaryHelp": "Selecting zero items gives one empty selection, even when n = 0 (including 0^0 here). If n = 0 and k > 0, both counts are zero. Without repetition, k > n also gives zero. Inputs accept ASCII digits and surrounding spaces/tabs; signs, fractions, exponents and separators are rejected. Leading zeros are normalized.",
+    "privacyHelp": "Counts only; individual selections, probabilities and repeated indistinguishable input items are not generated or modeled. Nothing is sent or saved. JSON uses n, k and the two counts combinations/permutations as decimal strings; repetition is a boolean.",
+    "summary": "n = {n}, k = {k} · {mode}",
+    "errors": {
+      "length": "Use at most 100 input characters per field.",
+      "integer": "Enter a nonnegative integer using digits 0–9 only.",
+      "range": "Enter a value from 0 to {max}."
+    }
+  }
+}

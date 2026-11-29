@@ -15,6 +15,15 @@ test('catalog pages, category navigation and global search remain reachable', as
     await expect(page.getByTestId(`tool-card-${visibleTools[36].id}`)).toBeVisible()
     await page.reload()
     await expect(page.getByTestId(`tool-card-${visibleTools[36].id}`)).toBeVisible()
+    // The 145th visible tool creates a fifth page; verify the partially filled last page too.
+    const lastPage = Math.ceil(visibleTools.length / 36)
+    for (let current = 2; current < lastPage; current++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(page).toHaveURL(new RegExp(`page=${lastPage}`))
+    await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(visibleTools.length - (lastPage - 1) * 36)
+    await expect(page.getByTestId(`tool-card-${visibleTools.at(-1)!.id}`)).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled()
+    await page.reload()
+    await expect(page.getByTestId(`tool-card-${visibleTools.at(-1)!.id}`)).toBeVisible()
   }
   const category = visibleToolsConfig.find(group => group.tools.length > 8)!
   await sidebar.getByTestId(`sidebar-category-${category.id}`).click()

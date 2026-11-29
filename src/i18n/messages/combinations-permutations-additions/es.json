@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "combinations-permutations": {
+      "name": "Calculadora de combinaciones y permutaciones",
+      "description": "Cuenta exactamente grupos sin orden y selecciones ordenadas, con o sin repetición. Copia o descarga enteros grandes y resultados JSON de forma local.",
+      "meta": {
+        "title": "Calculadora de combinaciones y permutaciones",
+        "description": "Cuenta exactamente grupos sin orden y selecciones ordenadas, con o sin repetición. Copia o descarga enteros grandes y resultados JSON de forma local.",
+        "keywords": "calculadora combinaciones, calculadora permutaciones, coeficiente binomial, selección con repetición, enteros exactos"
+      }
+    }
+  },
+  "counting": {
+    "n": "Número de opciones distintas (n)",
+    "k": "Número de elecciones (k)",
+    "nHint": "Un entero de 0 a 1.000.000. Máximo 100 caracteres de entrada.",
+    "kHint": "Un entero de 0 a 1.000. Máximo 100 caracteres de entrada.",
+    "repetition": "Permitir repetición",
+    "repetitionHint": "La misma opción podrá elegirse más de una vez.",
+    "run": "Calcular cantidades",
+    "combinations": "Combinaciones — sin importar el orden",
+    "permutations": "Permutaciones — el orden importa",
+    "with": "Con repetición",
+    "without": "Sin repetición",
+    "report": "Informe del cálculo",
+    "json": "Resultados JSON",
+    "empty": "Introduce n y k o carga el ejemplo de cinco cartas.",
+    "helpTitle": "Reglas de conteo y fórmulas",
+    "orderHelp": "Las opciones son distintas. Las combinaciones cuentan grupos: AB y BA son iguales. Las permutaciones cuentan selecciones ordenadas: AB y BA son diferentes. Para sacar cinco cartas de una baraja de 52 sin devolverlas, usa n = 52 y k = 5.",
+    "formulaHelp": "Sin repetición: C(n,k) = n! / (k! × (n−k)!) y P(n,k) = n! / (n−k)!. Con repetición: C(n+k−1,k) y n^k. Estas fórmulas se aplican a los casos no vacíos descritos abajo; los resultados son enteros exactos, sin redondeo.",
+    "boundaryHelp": "Elegir cero elementos da una selección vacía, incluso si n = 0 (aquí se incluye 0^0). Si n = 0 y k > 0, ambas cantidades son cero. Sin repetición, k > n también da cero. Se aceptan dígitos ASCII y espacios o tabulaciones al principio y al final; no se admiten signos, fracciones, exponentes ni separadores. Se eliminan los ceros iniciales.",
+    "privacyHelp": "Solo calcula cantidades; no enumera selecciones, calcula probabilidades ni modela elementos de entrada repetidos indistinguibles. No se envía ni guarda nada. En JSON, n, k y las cantidades combinations/permutations son cadenas decimales; repetition es un booleano.",
+    "summary": "n = {n}, k = {k} · {mode}",
+    "errors": {
+      "length": "Usa como máximo 100 caracteres por campo.",
+      "integer": "Introduce un entero no negativo solo con dígitos 0–9.",
+      "range": "Introduce un valor de 0 a {max}."
+    }
+  }
+}

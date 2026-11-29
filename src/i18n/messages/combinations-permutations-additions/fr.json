@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "combinations-permutations": {
+      "name": "Calculateur de combinaisons et d’arrangements",
+      "description": "Calculez exactement les groupes sans ordre et les choix ordonnés, avec ou sans répétition. Copiez ou téléchargez les grands entiers et le JSON en local.",
+      "meta": {
+        "title": "Calculateur de combinaisons et d’arrangements",
+        "description": "Calculez exactement les groupes sans ordre et les choix ordonnés, avec ou sans répétition. Copiez ou téléchargez les grands entiers et le JSON en local.",
+        "keywords": "calcul combinaisons, calcul arrangements, permutations, coefficient binomial, choix avec répétition, entiers exacts"
+      }
+    }
+  },
+  "counting": {
+    "n": "Nombre d’options distinctes (n)",
+    "k": "Nombre de choix (k)",
+    "nHint": "Un entier de 0 à 1 000 000. Au plus 100 caractères par saisie.",
+    "kHint": "Un entier de 0 à 1 000. Au plus 100 caractères par saisie.",
+    "repetition": "Autoriser la répétition",
+    "repetitionHint": "Une même option peut alors être choisie plusieurs fois.",
+    "run": "Calculer les nombres de possibilités",
+    "combinations": "Combinaisons — sans tenir compte de l’ordre",
+    "permutations": "Arrangements — l’ordre compte",
+    "with": "Avec répétition",
+    "without": "Sans répétition",
+    "report": "Rapport de calcul",
+    "json": "Résultats JSON",
+    "empty": "Saisissez n et k ou chargez l’exemple des cinq cartes.",
+    "helpTitle": "Règles de dénombrement et formules",
+    "orderHelp": "Les options sont distinctes. Les combinaisons comptent les groupes : AB et BA sont identiques. Les arrangements comptent les choix ordonnés : AB et BA diffèrent. Pour tirer cinq cartes sans remise dans un jeu de 52 cartes, utilisez n = 52 et k = 5.",
+    "formulaHelp": "Sans répétition : C(n,k) = n! / (k! × (n−k)!) et P(n,k) = n! / (n−k)!. Avec répétition : C(n+k−1,k) et n^k. Ces formules s’appliquent aux cas non vides décrits ci-dessous ; les résultats sont des entiers exacts, sans arrondi.",
+    "boundaryHelp": "Choisir zéro élément donne un choix vide, même si n = 0 (y compris 0^0 ici). Si n = 0 et k > 0, les deux nombres valent zéro. Sans répétition, k > n donne aussi zéro. Seuls les chiffres ASCII et les espaces ou tabulations autour de la saisie sont acceptés, sans signe, fraction, exposant ni séparateur. Les zéros initiaux sont supprimés.",
+    "privacyHelp": "Seuls les nombres de possibilités sont calculés, sans énumération ni probabilités. Les éléments de départ identiques ne sont pas modélisés. Rien n’est envoyé ni enregistré. Dans le JSON, n, k et les nombres combinations/permutations sont des chaînes décimales ; repetition est un booléen.",
+    "summary": "n = {n}, k = {k} · {mode}",
+    "errors": {
+      "length": "Utilisez au plus 100 caractères par champ.",
+      "integer": "Saisissez un entier positif ou nul avec les chiffres 0–9 uniquement.",
+      "range": "Saisissez une valeur de 0 à {max}."
+    }
+  }
+}

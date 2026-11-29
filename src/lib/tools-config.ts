@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['combinations-permutations', 'hash'],
     ['gcd-lcm-calculator', 'hash'],
     ['prime-factorization', 'hash'],
     ['posix-path-resolver', 'file-text'],

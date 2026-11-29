@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "combinations-permutations": {
+      "name": "Calcolatore di combinazioni e disposizioni",
+      "description": "Conta esattamente gruppi senza ordine e selezioni ordinate, con o senza ripetizione. Copia o scarica grandi interi e risultati JSON in locale.",
+      "meta": {
+        "title": "Calcolatore di combinazioni e disposizioni",
+        "description": "Conta esattamente gruppi senza ordine e selezioni ordinate, con o senza ripetizione. Copia o scarica grandi interi e risultati JSON in locale.",
+        "keywords": "calcolo combinazioni, calcolo disposizioni, permutazioni, coefficiente binomiale, selezioni con ripetizione"
+      }
+    }
+  },
+  "counting": {
+    "n": "Numero di opzioni distinte (n)",
+    "k": "Numero di scelte (k)",
+    "nHint": "Un intero da 0 a 1.000.000. Massimo 100 caratteri in ingresso.",
+    "kHint": "Un intero da 0 a 1.000. Massimo 100 caratteri in ingresso.",
+    "repetition": "Consenti ripetizioni",
+    "repetitionHint": "La stessa opzione potrà essere scelta più volte.",
+    "run": "Calcola i conteggi",
+    "combinations": "Combinazioni — l’ordine non conta",
+    "permutations": "Disposizioni — l’ordine conta",
+    "with": "Con ripetizione",
+    "without": "Senza ripetizione",
+    "report": "Resoconto del calcolo",
+    "json": "Risultati JSON",
+    "empty": "Inserisci n e k oppure carica l’esempio delle cinque carte.",
+    "helpTitle": "Regole di conteggio e formule",
+    "orderHelp": "Le opzioni sono distinte. Le combinazioni contano i gruppi: AB e BA sono uguali. Le disposizioni contano le selezioni ordinate: AB e BA sono diverse. Per estrarre cinque carte da un mazzo di 52 senza reinserirle, usa n = 52 e k = 5.",
+    "formulaHelp": "Senza ripetizione: C(n,k) = n! / (k! × (n−k)!) e P(n,k) = n! / (n−k)!. Con ripetizione: C(n+k−1,k) e n^k. Queste formule si applicano ai casi non vuoti descritti sotto; i risultati sono interi esatti, senza arrotondamenti.",
+    "boundaryHelp": "Scegliere zero elementi dà una selezione vuota, anche se n = 0 (qui incluso 0^0). Se n = 0 e k > 0, entrambi i conteggi sono zero. Senza ripetizione, anche k > n dà zero. Sono accettate cifre ASCII e spazi o tabulazioni esterni, ma non segni, frazioni, esponenti o separatori. Gli zeri iniziali vengono rimossi.",
+    "privacyHelp": "Calcola solo i conteggi; non elenca le selezioni, non calcola probabilità e non modella elementi iniziali ripetuti indistinguibili. Nulla viene inviato o salvato. Nel JSON, n, k e i conteggi combinations/permutations sono stringhe decimali; repetition è un booleano.",
+    "summary": "n = {n}, k = {k} · {mode}",
+    "errors": {
+      "length": "Usa al massimo 100 caratteri per campo.",
+      "integer": "Inserisci un intero non negativo usando solo le cifre 0–9.",
+      "range": "Inserisci un valore da 0 a {max}."
+    }
+  }
+}
