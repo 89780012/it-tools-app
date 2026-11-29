@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "descriptive-statistics": {
+      "name": "Rechner für deskriptive Statistik",
+      "description": "Berechne Mittelwert, Median, Quartile, Varianz und Standardabweichung für Grundgesamtheit und Stichprobe sowie Ausreißer lokal. Bericht kopieren oder herunterladen.",
+      "meta": {
+        "title": "Rechner für deskriptive Statistik",
+        "description": "Berechne Mittelwert, Median, Quartile, Varianz und Standardabweichung für Grundgesamtheit und Stichprobe sowie Ausreißer lokal. Bericht kopieren oder herunterladen.",
+        "keywords": "Rechner für deskriptive Statistik, Mittelwert, Median, Erstes Quartil (Q1), Drittes Quartil (Q3), Interquartilsabstand (IQR), Populationsvarianz, Populationsstandardabweichung, Stichprobenvarianz, Stichprobenstandardabweichung"
+      }
+    }
+  },
+  "statistics": {
+    "input": "Zahlenliste",
+    "run": "Berechnen",
+    "summary": "Kopierbarer Bericht",
+    "empty": "Zahlen eingeben und berechnen.",
+    "unavailable": "Nicht verfügbar (mindestens 2 Werte erforderlich)",
+    "hint": "Werte durch Leerzeichen, Zeilenumbrüche, Kommas oder Semikolons trennen. Dezimalpunkt verwenden; 1,234 sind zwei Werte. Wissenschaftliche Schreibweise ist erlaubt. Höchstens 10.000 Werte und 200.000 Zeichen. Jeder Wert muss 0 sein oder einen Betrag von 1e-100 bis 1e100 haben. Berechnen mit Strg/Cmd+Enter.",
+    "method": "Quartile werden bei (n−1)×p linear interpoliert (R7). Die Populationsvarianz wird durch n, die Stichprobenvarianz durch n−1 geteilt. Ausreißer liegen strikt außerhalb von Q1−1.5×IQR und Q3+1.5×IQR. Wiederholungen zählen einzeln; Trennzeichen erzeugen keine fehlenden Werte.",
+    "precision": "Näherungsrechnung mit 64-Bit-Gleitkommazahlen; Anzeige mit bis zu 12 signifikanten Stellen. Sehr nahe beieinanderliegende oder große Zahlen können an Genauigkeit verlieren. Keine Gewichtung, Ersetzung fehlender Werte oder statistische Inferenz.",
+    "labels": {
+      "count": "Anzahl",
+      "sum": "Summe",
+      "mean": "Mittelwert",
+      "median": "Median",
+      "min": "Minimum",
+      "max": "Maximum",
+      "range": "Spannweite",
+      "q1": "Erstes Quartil (Q1)",
+      "q3": "Drittes Quartil (Q3)",
+      "iqr": "Interquartilsabstand (IQR)",
+      "populationVariance": "Populationsvarianz",
+      "populationStdDev": "Populationsstandardabweichung",
+      "sampleVariance": "Stichprobenvarianz",
+      "sampleStdDev": "Stichprobenstandardabweichung",
+      "outliers": "Anzahl der Ausreißer"
+    },
+    "errors": {
+      "empty": "Mindestens eine Zahl eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 200.000 Zeichen.",
+      "countLimit": "Höchstens 10.000 Werte verwenden.",
+      "syntax": "Wert {index} ist keine Dezimalzahl. Einen Dezimalpunkt verwenden.",
+      "range": "Wert {index} muss 0 sein oder einen Betrag von 1e-100 bis 1e100 haben."
+    }
+  }
+}

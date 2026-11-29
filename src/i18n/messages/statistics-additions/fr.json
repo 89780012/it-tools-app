@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "descriptive-statistics": {
+      "name": "Calculateur de statistiques descriptives",
+      "description": "Calculez localement moyenne, médiane, quartiles, variance et écart type de population et d’échantillon, ainsi que les valeurs aberrantes. Copiez ou téléchargez le rapport.",
+      "meta": {
+        "title": "Calculateur de statistiques descriptives",
+        "description": "Calculez localement moyenne, médiane, quartiles, variance et écart type de population et d’échantillon, ainsi que les valeurs aberrantes. Copiez ou téléchargez le rapport.",
+        "keywords": "Calculateur de statistiques descriptives, Moyenne, Médiane, Premier quartile (Q1), Troisième quartile (Q3), Écart interquartile (IQR), Variance de population, Écart type de population, Variance d’échantillon, Écart type d’échantillon"
+      }
+    }
+  },
+  "statistics": {
+    "input": "Liste de nombres",
+    "run": "Calculer",
+    "summary": "Rapport à copier",
+    "empty": "Saisissez des nombres, puis lancez le calcul.",
+    "unavailable": "Indisponible (au moins 2 valeurs nécessaires)",
+    "hint": "Séparez les valeurs par des espaces, retours à la ligne, virgules ou points-virgules. Utilisez le point décimal ; 1,234 représente deux valeurs. La notation scientifique est acceptée. Maximum : 10 000 valeurs et 200 000 caractères. Chaque valeur doit être 0 ou avoir une valeur absolue comprise entre 1e-100 et 1e100. Ctrl/Cmd+Entrée lance le calcul.",
+    "method": "Les quartiles utilisent une interpolation linéaire à (n−1)×p (R7). La variance de population divise par n, celle d’échantillon par n−1. Les valeurs strictement hors de Q1−1.5×IQR et Q3+1.5×IQR sont aberrantes. Les répétitions comptent séparément ; les séparateurs ne créent pas de données manquantes.",
+    "precision": "Calcul approché en virgule flottante sur 64 bits ; affichage limité à 12 chiffres significatifs. Les nombres très proches ou grands peuvent perdre en précision. Sans pondération, imputation ni inférence statistique.",
+    "labels": {
+      "count": "Effectif",
+      "sum": "Somme",
+      "mean": "Moyenne",
+      "median": "Médiane",
+      "min": "Minimum",
+      "max": "Maximum",
+      "range": "Étendue",
+      "q1": "Premier quartile (Q1)",
+      "q3": "Troisième quartile (Q3)",
+      "iqr": "Écart interquartile (IQR)",
+      "populationVariance": "Variance de population",
+      "populationStdDev": "Écart type de population",
+      "sampleVariance": "Variance d’échantillon",
+      "sampleStdDev": "Écart type d’échantillon",
+      "outliers": "Nombre de valeurs aberrantes"
+    },
+    "errors": {
+      "empty": "Saisissez au moins un nombre.",
+      "inputLimit": "La saisie dépasse 200 000 caractères.",
+      "countLimit": "Utilisez au maximum 10 000 valeurs.",
+      "syntax": "La valeur {index} n’est pas un nombre décimal. Utilisez le point décimal.",
+      "range": "La valeur {index} doit être 0 ou avoir une valeur absolue comprise entre 1e-100 et 1e100."
+    }
+  }
+}

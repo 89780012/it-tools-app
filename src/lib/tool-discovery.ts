@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'descriptive-statistics': 'statistics average mean median quartile variance standard deviation IQR outlier sample population 统计 平均值 中位数 四分位数 方差 标准差 异常值',
   'iban-validator': 'IBAN international bank account number MOD97 mod 97 ISO 13616 ISO 7064 check digits checksum banking 国际银行账号 校验位 银行 转账',
   'coordinate-distance-calculator': 'great circle distance haversine GPS latitude longitude coordinates spherical midpoint initial bearing nautical miles 经纬度 坐标 大圆距离 方位角 球面 中点 海里',
   'geohash-converter': 'geohash latitude longitude coordinates GPS GIS spatial grid bounding box bbox GeoJSON 经纬度 地理编码 坐标 网格 边界 地理哈希',
@@ -87,6 +88,7 @@ const workflows = [
   ['content-disposition-parser', 'http-header-parser', 'curl-converter', 'url-encoder-decoder', 'quoted-printable'],
   ['iso-duration-converter', 'time-converter', 'date-duration-calculator', 'iso-week-calculator', 'cron-expression-parser'],
   ['cache-control-analyzer', 'http-header-parser', 'curl-converter', 'nginx-cheatsheet'],
+  ['descriptive-statistics', 'csv-table-editor', 'text-batch-processor', 'number-base-converter'],
   ['luhn-checker', 'number-base-converter', 'text-batch-processor', 'text-set-operations'],
   ['http-header-parser', 'curl-converter', 'jwt-decoder', 'url-parser', 'json-formatter'],
   ['ini-json-converter', 'json-to-toml', 'json-to-yaml', 'json-formatter', 'json-diff'],

@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "descriptive-statistics": {
+      "name": "Calculadora de estadística descriptiva",
+      "description": "Calcula media, mediana, cuartiles, varianza poblacional y muestral, desviación estándar y valores atípicos en tu navegador. Copia o descarga el informe.",
+      "meta": {
+        "title": "Calculadora de estadística descriptiva",
+        "description": "Calcula media, mediana, cuartiles, varianza poblacional y muestral, desviación estándar y valores atípicos en tu navegador. Copia o descarga el informe.",
+        "keywords": "Calculadora de estadística descriptiva, Media, Mediana, Primer cuartil (Q1), Tercer cuartil (Q3), Rango intercuartílico (IQR), Varianza poblacional, Desviación estándar poblacional, Varianza muestral, Desviación estándar muestral"
+      }
+    }
+  },
+  "statistics": {
+    "input": "Lista de números",
+    "run": "Calcular",
+    "summary": "Informe para copiar",
+    "empty": "Introduce los números y calcula.",
+    "unavailable": "No disponible (se necesitan al menos 2 valores)",
+    "hint": "Separa los valores con espacios, saltos de línea, comas o punto y coma. Usa el punto decimal; 1,234 son dos valores. Se acepta notación científica. Máximo: 10 000 valores y 200 000 caracteres. Cada valor debe ser 0 o tener un valor absoluto entre 1e-100 y 1e100. Calcula con Ctrl/Cmd+Enter.",
+    "method": "Los cuartiles usan interpolación lineal en (n−1)×p (R7). La varianza poblacional divide entre n y la muestral entre n−1. Son atípicos los valores estrictamente fuera de Q1−1.5×IQR y Q3+1.5×IQR. Las repeticiones cuentan por separado; los separadores no crean datos ausentes.",
+    "precision": "Utiliza aritmética aproximada de coma flotante de 64 bits y muestra hasta 12 cifras significativas. Los números muy cercanos o grandes pueden perder precisión. Sin ponderaciones, imputación de datos ni inferencia estadística.",
+    "labels": {
+      "count": "Cantidad",
+      "sum": "Suma",
+      "mean": "Media",
+      "median": "Mediana",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "range": "Rango",
+      "q1": "Primer cuartil (Q1)",
+      "q3": "Tercer cuartil (Q3)",
+      "iqr": "Rango intercuartílico (IQR)",
+      "populationVariance": "Varianza poblacional",
+      "populationStdDev": "Desviación estándar poblacional",
+      "sampleVariance": "Varianza muestral",
+      "sampleStdDev": "Desviación estándar muestral",
+      "outliers": "Cantidad de valores atípicos"
+    },
+    "errors": {
+      "empty": "Introduce al menos un número.",
+      "inputLimit": "La entrada supera los 200 000 caracteres.",
+      "countLimit": "Usa como máximo 10 000 valores.",
+      "syntax": "El valor {index} no es un número decimal. Usa el punto decimal.",
+      "range": "El valor {index} debe ser 0 o tener un valor absoluto entre 1e-100 y 1e100."
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tools": {
+    "descriptive-statistics": {
+      "name": "Calcolatore di statistica descrittiva",
+      "description": "Calcola localmente media, mediana, quartili, varianza e deviazione standard di popolazione e campione e il numero di valori anomali. Copia o scarica il rapporto.",
+      "meta": {
+        "title": "Calcolatore di statistica descrittiva",
+        "description": "Calcola localmente media, mediana, quartili, varianza e deviazione standard di popolazione e campione e il numero di valori anomali. Copia o scarica il rapporto.",
+        "keywords": "Calcolatore di statistica descrittiva, Media, Mediana, Primo quartile (Q1), Terzo quartile (Q3), Intervallo interquartile (IQR), Varianza della popolazione, Deviazione standard della popolazione, Varianza campionaria, Deviazione standard campionaria"
+      }
+    }
+  },
+  "statistics": {
+    "input": "Elenco di numeri",
+    "run": "Calcola",
+    "summary": "Rapporto da copiare",
+    "empty": "Inserisci i numeri e avvia il calcolo.",
+    "unavailable": "Non disponibile (servono almeno 2 valori)",
+    "hint": "Separa i valori con spazi, ritorni a capo, virgole o punti e virgola. Usa il punto decimale; 1,234 indica due valori. È accettata la notazione scientifica. Massimo: 10.000 valori e 200.000 caratteri. Ogni valore deve essere 0 o avere valore assoluto tra 1e-100 e 1e100. Calcola con Ctrl/Cmd+Invio.",
+    "method": "I quartili usano l’interpolazione lineare in (n−1)×p (R7). La varianza della popolazione divide per n, quella campionaria per n−1. Sono anomali i valori strettamente esterni a Q1−1.5×IQR e Q3+1.5×IQR. Le ripetizioni contano separatamente; i separatori non creano dati mancanti.",
+    "precision": "Usa calcoli approssimati in virgola mobile a 64 bit e mostra fino a 12 cifre significative. Numeri molto vicini o grandi possono perdere precisione. Nessuna ponderazione, imputazione dei dati o inferenza statistica.",
+    "labels": {
+      "count": "Conteggio",
+      "sum": "Somma",
+      "mean": "Media",
+      "median": "Mediana",
+      "min": "Minimo",
+      "max": "Massimo",
+      "range": "Intervallo",
+      "q1": "Primo quartile (Q1)",
+      "q3": "Terzo quartile (Q3)",
+      "iqr": "Intervallo interquartile (IQR)",
+      "populationVariance": "Varianza della popolazione",
+      "populationStdDev": "Deviazione standard della popolazione",
+      "sampleVariance": "Varianza campionaria",
+      "sampleStdDev": "Deviazione standard campionaria",
+      "outliers": "Numero di valori anomali"
+    },
+    "errors": {
+      "empty": "Inserisci almeno un numero.",
+      "inputLimit": "L’input supera 200.000 caratteri.",
+      "countLimit": "Usa al massimo 10.000 valori.",
+      "syntax": "Il valore {index} non è un numero decimale. Usa il punto decimale.",
+      "range": "Il valore {index} deve essere 0 o avere valore assoluto tra 1e-100 e 1e100."
+    }
+  }
+}

@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['descriptive-statistics', 'hash'],
     ['iban-validator', 'hash'],
     ['coordinate-distance-calculator', 'map-pin'],
     ['geohash-converter', 'map-pin'],
