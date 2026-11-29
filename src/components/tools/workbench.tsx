@@ -129,6 +129,18 @@ export function Output({
           data-testid="tool-output"
           readOnly
           value={value}
+          onKeyDown={event => {
+            // Chromium can move a readonly textarea's caret without revealing
+            // it. Keep document-boundary shortcuts reliable; Shift combinations
+            // retain native selection behavior.
+            if (!event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || !['Home', 'End'].includes(event.key)) return
+            event.preventDefault()
+            const target = event.currentTarget
+            const start = event.key === 'Home'
+            const caret = start ? 0 : target.value.length
+            target.setSelectionRange(caret, caret)
+            target.scrollTo({ top: start ? 0 : target.scrollHeight, behavior: 'instant' })
+          }}
           className="min-h-64 font-mono text-sm"
           dir={dir}
         />

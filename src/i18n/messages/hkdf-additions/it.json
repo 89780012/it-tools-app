@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "hkdf-generator": {
+      "name": "Derivazione di chiavi HKDF",
+      "description": "Deriva chiavi localmente con HKDF (RFC 5869), SHA-256/384/512, sale e contesto. Copia o scarica la chiave esadecimale, Base64 e un rapporto.",
+      "meta": {
+        "title": "Derivazione di chiavi HKDF",
+        "description": "Deriva chiavi localmente con HKDF (RFC 5869), SHA-256/384/512, sale e contesto. Copia o scarica la chiave esadecimale, Base64 e un rapporto.",
+        "keywords": "HKDF, derivazione di chiavi, RFC 5869, HMAC, estrazione, espansione, sale, contesto"
+      }
+    }
+  },
+  "hkdf": {
+    "format": "Codifica di ingresso (tutti e tre i campi)",
+    "text": "Testo UTF-8",
+    "hexInput": "Byte esadecimali",
+    "ikm": "Materiale di chiave iniziale (IKM)",
+    "salt": "Sale (facoltativo)",
+    "info": "Contesto / info (facoltativo)",
+    "hash": "Hash HMAC",
+    "length": "Lunghezza di uscita (byte)",
+    "run": "Deriva chiave",
+    "busy": "Derivazione in corso…",
+    "hex": "Chiave esadecimale",
+    "base64": "Chiave Base64",
+    "report": "Rapporto di derivazione",
+    "ikmBytes": "Byte del materiale di chiave",
+    "saltBytes": "Byte del sale",
+    "infoBytes": "Byte del contesto",
+    "empty": "Inserisci il materiale di chiave e i parametri. I campi vuoti sono validi per i vettori di test.",
+    "complete": "Derivati {count} byte.",
+    "helpTitle": "Codifica, comportamento e limiti",
+    "hint": "Massimo 10000 unità UTF-16 per campo dati; uscita di 1–1024 byte. Richiede HTTPS o localhost. Il contesto / info non deve superare 1024 byte dopo la codifica.",
+    "encodingHelp": "La codifica si applica a IKM, sale e info. Il testo usa UTF-8 senza rimuovere spazi né normalizzare Unicode; le terminazioni di riga diventano LF. La codifica esadecimale accetta coppie di cifre e spazi ASCII, tabulazioni, CR e LF, senza prefisso 0x.",
+    "saltHelp": "Il sale vuoto equivale, secondo RFC 5869, a una sequenza di byte nulli lunga quanto l’hash. Il contesto può essere vuoto. Vengono eseguite sia estrazione sia espansione; non si accetta una PRK precalcolata. L’esempio è il caso di test 1 SHA-256 di RFC 5869.",
+    "scopeHelp": "HKDF deriva chiavi da materiale esistente; non rafforza password e non cifra dati. Usa sale, contesto e lunghezza previsti dal protocollo. Il rapporto esclude i contenuti inseriti ma include le chiavi derivate.",
+    "errors": {
+      "limit": "Usa al massimo 10000 unità UTF-16 in ogni campo dati.",
+      "unicode": "Il testo contiene un surrogato Unicode isolato. Sostituiscilo o usa byte esadecimali.",
+      "hex": "Inserisci coppie esadecimali complete separate solo da spazi ASCII, tabulazioni o interruzioni di riga.",
+      "format": "Scegli testo UTF-8 o ingresso esadecimale.",
+      "hash": "Scegli SHA-256, SHA-384 o SHA-512.",
+      "length": "Inserisci un numero intero di byte da 1 a 1024 usando al massimo quattro cifre ASCII.",
+      "unavailable": "Web Crypto non è disponibile. Apri la pagina tramite HTTPS o localhost in un browser compatibile.",
+      "failed": "Derivazione non riuscita. Verifica il supporto di Web Crypto e riprova.",
+      "infoLimit": "Il contesto / info non deve superare 1024 byte dopo la codifica."
+    }
+  }
+}

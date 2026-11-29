@@ -157,6 +157,7 @@ export const toolsConfig: ToolCategory[] = [
     ['image-to-dot-matrix', 'grid-3x3'],
   ]),
   category('crypto', 'crypto', 'shield', [
+    ['hkdf-generator', 'key'],
     ['pbkdf2-generator', 'key'],
     ['crc-calculator', 'fingerprint'],
     ['sri-generator', 'shield-check'],

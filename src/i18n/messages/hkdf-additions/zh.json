@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "hkdf-generator": {
+      "name": "HKDF 密钥派生工具",
+      "description": "在本地使用 HKDF（RFC 5869）、SHA-256/384/512、盐值和上下文派生密钥，支持复制或下载十六进制、Base64 及派生报告。",
+      "meta": {
+        "title": "HKDF 密钥派生工具",
+        "description": "在本地使用 HKDF（RFC 5869）、SHA-256/384/512、盐值和上下文派生密钥，支持复制或下载十六进制、Base64 及派生报告。",
+        "keywords": "HKDF, 密钥派生, RFC 5869, HMAC, 提取, 扩展, 盐值, 上下文, SHA-256"
+      }
+    }
+  },
+  "hkdf": {
+    "format": "输入编码（三个字段共用）",
+    "text": "UTF-8 文本",
+    "hexInput": "十六进制字节",
+    "ikm": "输入密钥材料（IKM）",
+    "salt": "盐值（可选）",
+    "info": "上下文 / info（可选）",
+    "hash": "HMAC 哈希算法",
+    "length": "输出长度（字节）",
+    "run": "派生密钥",
+    "busy": "正在派生…",
+    "hex": "十六进制密钥",
+    "base64": "Base64 密钥",
+    "report": "派生报告",
+    "ikmBytes": "输入密钥材料字节数",
+    "saltBytes": "盐值字节数",
+    "infoBytes": "上下文字节数",
+    "empty": "输入密钥材料并选择参数后派生。空字段可用于测试向量。",
+    "complete": "已派生 {count} 字节。",
+    "helpTitle": "编码、行为与限制",
+    "hint": "每个数据字段最多 10000 个 UTF-16 编码单元；输出长度为 1–1024 字节。需要 HTTPS 或 localhost。 上下文 / info 编码后不得超过 1024 字节。",
+    "encodingHelp": "编码同时应用于 IKM、盐值和 info。文本按 UTF-8 编码，不裁剪空白、不做 Unicode 规范化；文本框换行统一为 LF。十六进制接受成对数字和 ASCII 空格、制表符、CR、LF，不接受 0x 前缀。",
+    "saltHelp": "空盐值采用 RFC 5869 默认值，即与哈希长度相同的全零字节。上下文可为空。本工具执行提取和扩展两个步骤，不接受预计算的 PRK。示例为 RFC 5869 的 SHA-256 测试用例 1。",
+    "scopeHelp": "HKDF 从已有密钥材料派生密钥，不用于密码拉伸或加密。请使用协议规定的盐值、上下文和长度。报告不包含输入内容，但包含派生密钥。",
+    "errors": {
+      "limit": "每个数据字段最多输入 10000 个 UTF-16 编码单元。",
+      "unicode": "文本包含未配对的 Unicode 代理项，请替换该字符或使用十六进制字节。",
+      "hex": "请输入完整的十六进制字节对，分隔符仅支持 ASCII 空格、制表符或换行。",
+      "format": "请选择 UTF-8 文本或十六进制输入。",
+      "hash": "请选择 SHA-256、SHA-384 或 SHA-512。",
+      "length": "请输入 1–1024 的整数字节数，最多使用四位 ASCII 数字。",
+      "unavailable": "Web Crypto 不可用，请在支持的浏览器中通过 HTTPS 或 localhost 打开此页。",
+      "failed": "浏览器密钥派生失败，请检查 Web Crypto 支持情况后重试。",
+      "infoLimit": "上下文 / info 编码后不得超过 1024 字节。"
+    }
+  }
+}

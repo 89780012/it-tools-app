@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "hkdf-generator": {
+      "name": "Dérivation de clés HKDF",
+      "description": "Dérivez des clés localement avec HKDF (RFC 5869), SHA-256/384/512, un sel et un contexte. Copiez ou téléchargez la clé en hexadécimal, Base64 et un rapport.",
+      "meta": {
+        "title": "Dérivation de clés HKDF",
+        "description": "Dérivez des clés localement avec HKDF (RFC 5869), SHA-256/384/512, un sel et un contexte. Copiez ou téléchargez la clé en hexadécimal, Base64 et un rapport.",
+        "keywords": "HKDF, dérivation de clés, RFC 5869, HMAC, extraction, expansion, sel, contexte"
+      }
+    }
+  },
+  "hkdf": {
+    "format": "Encodage des entrées (les trois champs)",
+    "text": "Texte UTF-8",
+    "hexInput": "Octets hexadécimaux",
+    "ikm": "Matériau de clé initial (IKM)",
+    "salt": "Sel (facultatif)",
+    "info": "Contexte / info (facultatif)",
+    "hash": "Hachage HMAC",
+    "length": "Longueur de sortie (octets)",
+    "run": "Dériver la clé",
+    "busy": "Dérivation en cours…",
+    "hex": "Clé hexadécimale",
+    "base64": "Clé Base64",
+    "report": "Rapport de dérivation",
+    "ikmBytes": "Octets du matériau de clé",
+    "saltBytes": "Octets du sel",
+    "infoBytes": "Octets du contexte",
+    "empty": "Saisissez le matériau de clé et les paramètres. Les champs vides sont valides pour les vecteurs de test.",
+    "complete": "{count} octets dérivés.",
+    "helpTitle": "Encodage, fonctionnement et limites",
+    "hint": "Au plus 10000 unités UTF-16 par champ de données ; sortie de 1 à 1024 octets. HTTPS ou localhost requis. Le contexte / info ne doit pas dépasser 1024 octets après encodage.",
+    "encodingHelp": "L’encodage concerne IKM, le sel et info. Le texte est encodé en UTF-8 sans suppression des espaces ni normalisation Unicode ; les fins de ligne deviennent LF. L’hexadécimal accepte des paires de chiffres et les espaces ASCII, tabulations, CR et LF, sans préfixe 0x.",
+    "saltHelp": "Un sel vide correspond à une suite d’octets nuls de la longueur du hachage, selon RFC 5869. Le contexte peut être vide. Extraction et expansion sont effectuées ; les PRK précalculées ne sont pas acceptées. L’exemple est le cas de test 1 SHA-256 de RFC 5869.",
+    "scopeHelp": "HKDF dérive des clés à partir de matériau existant ; ce n’est ni une fonction de renforcement des mots de passe ni un chiffrement. Utilisez le sel, le contexte et la longueur du protocole. Le rapport exclut les contenus saisis mais inclut les clés dérivées.",
+    "errors": {
+      "limit": "Limitez chaque champ de données à 10000 unités UTF-16.",
+      "unicode": "Le texte contient un substitut Unicode isolé. Remplacez-le ou utilisez des octets hexadécimaux.",
+      "hex": "Saisissez des paires hexadécimales complètes, séparées uniquement par des espaces ASCII, tabulations ou sauts de ligne.",
+      "format": "Choisissez le texte UTF-8 ou l’entrée hexadécimale.",
+      "hash": "Choisissez SHA-256, SHA-384 ou SHA-512.",
+      "length": "Saisissez un nombre entier d’octets entre 1 et 1024 avec au plus quatre chiffres ASCII.",
+      "unavailable": "Web Crypto est indisponible. Ouvrez cette page en HTTPS ou sur localhost avec un navigateur compatible.",
+      "failed": "La dérivation a échoué. Vérifiez la prise en charge de Web Crypto et réessayez.",
+      "infoLimit": "Le contexte / info ne doit pas dépasser 1024 octets après encodage."
+    }
+  }
+}

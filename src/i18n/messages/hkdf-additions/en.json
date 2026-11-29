@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "hkdf-generator": {
+      "name": "HKDF Key Derivation",
+      "description": "Derive keys locally with HKDF (RFC 5869), SHA-256/384/512, salt and context. Copy or download hexadecimal, Base64 and a derivation report.",
+      "meta": {
+        "title": "HKDF Key Derivation",
+        "description": "Derive keys locally with HKDF (RFC 5869), SHA-256/384/512, salt and context. Copy or download hexadecimal, Base64 and a derivation report.",
+        "keywords": "HKDF, key derivation, RFC 5869, HMAC, extract, expand, salt, context, SHA-256"
+      }
+    }
+  },
+  "hkdf": {
+    "format": "Input encoding (all three fields)",
+    "text": "UTF-8 text",
+    "hexInput": "Hexadecimal bytes",
+    "ikm": "Input key material (IKM)",
+    "salt": "Salt (optional)",
+    "info": "Context / info (optional)",
+    "hash": "HMAC hash",
+    "length": "Output length (bytes)",
+    "run": "Derive key",
+    "busy": "Deriving…",
+    "hex": "Hexadecimal key",
+    "base64": "Base64 key",
+    "report": "Derivation report",
+    "ikmBytes": "Input key material bytes",
+    "saltBytes": "Salt bytes",
+    "infoBytes": "Context bytes",
+    "empty": "Enter key material, choose parameters, then derive. Empty fields are valid for test vectors.",
+    "complete": "Derived {count} bytes.",
+    "helpTitle": "Encoding, behavior and limits",
+    "hint": "Up to 10000 UTF-16 units per data field; output length: 1–1024 bytes. Requires HTTPS or localhost. Context / info must not exceed 1024 encoded bytes.",
+    "encodingHelp": "The encoding applies to IKM, salt and info. Text is UTF-8, with no trimming or Unicode normalization; textarea line endings become LF. Hex accepts pairs of digits and ASCII spaces, tabs, CR and LF, without 0x prefixes.",
+    "saltHelp": "Empty salt uses the RFC 5869 default of hash-length zero bytes. Empty context is valid. This performs both extract and expand; it does not accept a precomputed PRK. The example is RFC 5869 SHA-256 test case 1.",
+    "scopeHelp": "HKDF derives keys from existing key material; it is not a password stretching function or encryption. Use protocol-specified salt, context and length. Input contents are excluded from the report; derived keys are included.",
+    "errors": {
+      "limit": "Use at most 10000 UTF-16 units in each data field.",
+      "unicode": "Text contains an unpaired Unicode surrogate. Replace it or use hexadecimal bytes.",
+      "hex": "Enter complete hexadecimal byte pairs, with only ASCII spaces, tabs or line breaks as separators.",
+      "format": "Choose UTF-8 text or hexadecimal input.",
+      "hash": "Choose SHA-256, SHA-384 or SHA-512.",
+      "length": "Enter a whole number of bytes from 1 to 1024, using up to four ASCII digits.",
+      "unavailable": "Web Crypto is unavailable. Open this page over HTTPS or localhost in a supported browser.",
+      "failed": "Key derivation failed in this browser. Check Web Crypto support and try again.",
+      "infoLimit": "Context / info must not exceed 1024 encoded bytes."
+    }
+  }
+}

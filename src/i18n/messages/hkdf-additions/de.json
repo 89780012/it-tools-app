@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "hkdf-generator": {
+      "name": "HKDF-Schlüsselableitung",
+      "description": "Leite Schlüssel lokal mit HKDF (RFC 5869), SHA-256/384/512, Salt und Kontext ab. Kopiere oder lade Hexadezimalwerte, Base64 und einen Bericht herunter.",
+      "meta": {
+        "title": "HKDF-Schlüsselableitung",
+        "description": "Leite Schlüssel lokal mit HKDF (RFC 5869), SHA-256/384/512, Salt und Kontext ab. Kopiere oder lade Hexadezimalwerte, Base64 und einen Bericht herunter.",
+        "keywords": "HKDF, Schlüsselableitung, RFC 5869, HMAC, Extraktion, Expansion, Salt, Kontext"
+      }
+    }
+  },
+  "hkdf": {
+    "format": "Eingabekodierung (alle drei Felder)",
+    "text": "UTF-8-Text",
+    "hexInput": "Hexadezimale Bytes",
+    "ikm": "Eingangsschlüsselmaterial (IKM)",
+    "salt": "Salt (optional)",
+    "info": "Kontext / Info (optional)",
+    "hash": "HMAC-Hash",
+    "length": "Ausgabelänge (Bytes)",
+    "run": "Schlüssel ableiten",
+    "busy": "Wird abgeleitet…",
+    "hex": "Hexadezimaler Schlüssel",
+    "base64": "Base64-Schlüssel",
+    "report": "Ableitungsbericht",
+    "ikmBytes": "Bytes des Schlüsselmaterials",
+    "saltBytes": "Salt-Bytes",
+    "infoBytes": "Kontext-Bytes",
+    "empty": "Gib Schlüsselmaterial und Parameter ein. Leere Felder sind für Testvektoren gültig.",
+    "complete": "{count} Bytes abgeleitet.",
+    "helpTitle": "Kodierung, Verhalten und Grenzen",
+    "hint": "Höchstens 10000 UTF-16-Einheiten je Datenfeld; Ausgabe: 1–1024 Bytes. HTTPS oder localhost erforderlich. Kontext / Info darf kodiert höchstens 1024 Bytes umfassen.",
+    "encodingHelp": "Die Kodierung gilt für IKM, Salt und Info. Text wird ohne Entfernen von Leerzeichen oder Unicode-Normalisierung als UTF-8 kodiert; Zeilenenden werden zu LF. Hex akzeptiert Ziffernpaare und ASCII-Leerzeichen, Tabulatoren, CR und LF, ohne 0x-Präfix.",
+    "saltHelp": "Leeres Salt entspricht gemäß RFC 5869 einer Nullbytefolge in Hash-Länge. Der Kontext darf leer sein. Extraktion und Expansion werden beide ausgeführt; ein vorberechneter PRK wird nicht akzeptiert. Das Beispiel ist SHA-256-Testfall 1 aus RFC 5869.",
+    "scopeHelp": "HKDF leitet Schlüssel aus vorhandenem Schlüsselmaterial ab; es dient weder der Passwortverstärkung noch der Verschlüsselung. Verwende Salt, Kontext und Länge laut Protokoll. Der Bericht enthält keine Eingabeinhalte, aber die abgeleiteten Schlüssel.",
+    "errors": {
+      "limit": "Verwende höchstens 10000 UTF-16-Einheiten je Datenfeld.",
+      "unicode": "Der Text enthält ein einzelnes Unicode-Surrogat. Ersetze es oder verwende hexadezimale Bytes.",
+      "hex": "Gib vollständige Hex-Bytepaare ein, getrennt nur durch ASCII-Leerzeichen, Tabulatoren oder Zeilenumbrüche.",
+      "format": "Wähle UTF-8-Text oder hexadezimale Eingabe.",
+      "hash": "Wähle SHA-256, SHA-384 oder SHA-512.",
+      "length": "Gib eine ganze Byteanzahl von 1 bis 1024 mit höchstens vier ASCII-Ziffern ein.",
+      "unavailable": "Web Crypto ist nicht verfügbar. Öffne die Seite über HTTPS oder localhost in einem unterstützten Browser.",
+      "failed": "Die Schlüsselableitung ist fehlgeschlagen. Prüfe die Web-Crypto-Unterstützung und versuche es erneut.",
+      "infoLimit": "Kontext / Info darf kodiert höchstens 1024 Bytes umfassen."
+    }
+  }
+}

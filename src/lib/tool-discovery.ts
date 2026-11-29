@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'hkdf-generator': 'HKDF RFC5869 RFC 5869 HMAC extract expand key derivation SHA256 SHA384 SHA512 input key material salt info 密钥派生 提取 扩展 上下文',
   'unicode-inspector': 'Unicode code point UTF8 UTF16 surrogate emoji invisible character inspector zero width ZWJ 码点 字符 检查 不可见 零宽 编码 unidades caracteres caractères Zeichen 文字 문자 символ رموز अक्षर',
   'ipv4-cidr-subtractor': 'IPv4 CIDR subtract exclude difference address range firewall allowlist network prefix set 网段 差集 排除 白名单 防火墙 子网',
   'content-type-parser': 'HTTP Content-Type MIME media type charset boundary structured suffix RFC 9110 application json multipart 媒体类型 内容类型 字符集 参数',
@@ -104,6 +105,7 @@ const workflows = [
   ['unicode-inspector', 'unicode-normalizer', 'hex-encoder-decoder', 'string-escape', 'text-diff'],
   ['ipv4-cidr-subtractor', 'ipv4-cidr-aggregator', 'subnet-calculator', 'ipv6-subnet-calculator', 'firewall-cheatsheet'],
   ['content-type-parser', 'http-header-parser', 'content-disposition-parser', 'data-url-parser', 'curl-converter'],
+  ['hkdf-generator', 'pbkdf2-generator', 'hmac-generator', 'hex-encoder-decoder', 'aes-encrypt-decrypt'],
   ['pbkdf2-generator', 'hmac-generator', 'password-generator', 'aes-encrypt-decrypt', 'hex-encoder-decoder'],
   ['data-url-parser', 'base64-file-converter', 'base64-encoder-decoder', 'hex-encoder-decoder', 'url-encoder-decoder'],
   ['email-header-decoder', 'quoted-printable', 'base64-encoder-decoder', 'hex-encoder-decoder', 'unicode-normalizer'],
