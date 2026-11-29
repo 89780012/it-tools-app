@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Content-Disposition 解析器",
+      "description": "在本地检查下载响应头、解码国际化文件名，并导出解析后的参数。",
+      "meta": {
+        "title": "Content-Disposition 解析器 — 下载文件名解码",
+        "description": "本地解析 Content-Disposition 响应头，解码 UTF-8 和 ISO-8859-1 的 filename*，检查附件参数和格式错误，复制或下载 JSON。",
+        "keywords": "Content-Disposition 解析器, 文件名解码, filename*, 下载响应头, 附件参数, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Content-Disposition 响应头或字段值",
+    "run": "解析响应头",
+    "disposition": "处置类型",
+    "filename": "优先使用的文件名",
+    "filenameSource": "采用的文件名参数",
+    "charset": "扩展文件名字符集",
+    "language": "扩展文件名语言",
+    "absent": "未提供",
+    "emptyValue": "空字符串",
+    "output": "解析结果（JSON）",
+    "emptyResult": "粘贴响应头，查看处置类型、文件名和参数。",
+    "hint": "粘贴单个响应头，可省略 Content-Disposition:。最多 16,384 个 UTF-16 单元、64 个参数。按 Ctrl/Cmd+Enter 解析。",
+    "rules": "无论参数顺序如何，filename* 优先于 filename。支持未加引号的 RFC 8187 值、UTF-8 或 ISO-8859-1 字符集、百分号转义及可选语言标签。加号保持为加号。",
+    "scope": "严格解析：拒绝重名参数、错误引号、换行及无效编码。超出 Latin-1 的 Unicode 字符请使用 filename*。不模拟浏览器容错，也不解释分段续接参数。",
+    "filenameHelp": "文件名是不可信的响应头数据，不能直接作为安全文件路径。本工具不移除路径，也不检查扩展名。保存文件前请自行清理。",
+    "jsonHelp": "参数名和处置类型转为小写；保留参数顺序，去除引号转义。仅解码 filename*。null 表示未提供；空字符串仍保留为空。",
+    "errors": {
+      "empty": "请输入 Content-Disposition 响应头或字段值。",
+      "inputLimit": "输入超过 16,384 个 UTF-16 单元。",
+      "syntax": "响应头语法无效，请检查处置类型、分号、参数名、参数值和引号闭合。",
+      "duplicate": "参数名不可重复，大小写视为相同。",
+      "parameterLimit": "响应头超过 64 个参数。",
+      "extended": "filename* 格式无效。请使用不带引号的 字符集'语言'值，以及有效的百分号转义和允许的 ASCII 字符。",
+      "charset": "filename* 仅支持 UTF-8 或 ISO-8859-1。",
+      "encoding": "filename* 含有无效的 UTF-8 字节。",
+      "control": "响应头及解码后的文件名不能包含换行或控制字符。"
+    }
+  }
+}

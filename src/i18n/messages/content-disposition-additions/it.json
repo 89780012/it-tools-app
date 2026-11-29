@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Analizzatore Content-Disposition",
+      "description": "Esamina le intestazioni di download, decodifica i nomi internazionali ed esporta i parametri in locale.",
+      "meta": {
+        "title": "Analizzatore Content-Disposition — Decodifica nomi di file",
+        "description": "Analizza Content-Disposition in locale. Decodifica filename* in UTF-8 e ISO-8859-1, verifica i parametri e copia o scarica il JSON.",
+        "keywords": "analizzatore Content-Disposition, decodifica nome file, filename*, intestazione download, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Intestazione Content-Disposition o valore",
+    "run": "Analizza intestazione",
+    "disposition": "Tipo di disposizione",
+    "filename": "Nome file preferito",
+    "filenameSource": "Parametro del nome utilizzato",
+    "charset": "Codifica del nome esteso",
+    "language": "Lingua del nome esteso",
+    "absent": "Non specificato",
+    "emptyValue": "Stringa vuota",
+    "output": "Intestazione analizzata (JSON)",
+    "emptyResult": "Incolla un’intestazione per vedere tipo, nome del file e parametri.",
+    "hint": "Incolla una sola intestazione di risposta, con o senza Content-Disposition:. Limite: 16.384 unità UTF-16 e 64 parametri. Ctrl/Cmd+Invio avvia l’analisi.",
+    "rules": "filename* ha la precedenza su filename indipendentemente dall’ordine. Supporta valori RFC 8187 senza virgolette in UTF-8 o ISO-8859-1, escape percentuali e una lingua facoltativa. Il segno più resta invariato.",
+    "scope": "Analisi rigorosa: rifiuta nomi duplicati, virgolette errate, ritorni a capo e codifiche non valide. Usa filename* per Unicode fuori da Latin-1. Non interpreta il recupero dei browser né i parametri di continuazione.",
+    "filenameHelp": "Il nome è un dato non attendibile dell’intestazione, non un percorso sicuro. I percorsi non vengono rimossi e le estensioni non vengono controllate. Ripulisci il nome prima di salvare file.",
+    "jsonHelp": "I nomi dei parametri e il tipo diventano minuscoli; l’ordine resta invariato e gli escape tra virgolette vengono risolti. Viene decodificato solo filename*. null indica un valore assente; una stringa vuota resta vuota.",
+    "errors": {
+      "empty": "Inserisci un’intestazione Content-Disposition o il suo valore.",
+      "inputLimit": "L’input supera 16.384 unità UTF-16.",
+      "syntax": "Sintassi non valida. Controlla tipo, punti e virgola, nomi, valori e chiusura delle virgolette.",
+      "duplicate": "I nomi dei parametri devono essere univoci, senza distinzione tra maiuscole e minuscole.",
+      "parameterLimit": "L’intestazione supera 64 parametri.",
+      "extended": "filename* non valido. Usa charset'lingua'valore senza virgolette, con escape percentuali validi e caratteri ASCII consentiti.",
+      "charset": "filename* supporta solo UTF-8 o ISO-8859-1.",
+      "encoding": "filename* contiene byte UTF-8 non validi.",
+      "control": "Ritorni a capo e caratteri di controllo non sono consentiti nell’intestazione o nei nomi decodificati."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Content-Disposition 분석기",
+      "description": "다운로드 응답 헤더를 확인하고 국제화 파일 이름을 디코딩하며 매개변수를 로컬에서 내보냅니다.",
+      "meta": {
+        "title": "Content-Disposition 분석기 — 다운로드 파일 이름 디코딩",
+        "description": "Content-Disposition을 로컬에서 분석합니다. UTF-8 및 ISO-8859-1 filename* 디코딩, 매개변수 검증, JSON 복사와 다운로드를 지원합니다.",
+        "keywords": "Content-Disposition 분석기, 파일 이름 디코딩, filename*, 다운로드 헤더, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Content-Disposition 헤더 또는 값",
+    "run": "헤더 분석",
+    "disposition": "처리 유형",
+    "filename": "우선 파일 이름",
+    "filenameSource": "사용된 파일 이름 매개변수",
+    "charset": "확장 파일 이름 문자 인코딩",
+    "language": "확장 파일 이름 언어",
+    "absent": "제공되지 않음",
+    "emptyValue": "빈 문자열",
+    "output": "분석된 헤더 (JSON)",
+    "emptyResult": "헤더를 붙여 넣어 유형, 파일 이름, 매개변수를 확인하세요.",
+    "hint": "응답 헤더 하나를 붙여 넣으세요. Content-Disposition:은 생략할 수 있습니다. 최대 UTF-16 16,384단위 및 매개변수 64개입니다. Ctrl/Cmd+Enter로 분석합니다.",
+    "rules": "순서에 관계없이 filename*가 filename보다 우선합니다. 따옴표 없는 RFC 8187 값, UTF-8 또는 ISO-8859-1, 퍼센트 이스케이프 및 선택적 언어 태그를 지원합니다. 더하기 기호는 그대로 유지됩니다.",
+    "scope": "엄격하게 분석하며 중복 이름, 잘못된 따옴표, 줄바꿈, 잘못된 인코딩은 거부합니다. Latin-1 범위 밖의 Unicode에는 filename*를 사용하세요. 브라우저 오류 복구나 연속 매개변수는 해석하지 않습니다.",
+    "filenameHelp": "파일 이름은 신뢰할 수 없는 헤더 데이터이며 안전한 파일 경로가 아닙니다. 경로 제거와 확장자 검사는 수행하지 않습니다. 파일을 저장하기 전에 이름을 정리하세요.",
+    "jsonHelp": "매개변수 이름과 유형은 소문자로 변환하고 순서를 유지하며 따옴표 안의 이스케이프를 해제합니다. filename*만 디코딩합니다. null은 미제공을 의미하며 빈 문자열은 그대로 유지됩니다.",
+    "errors": {
+      "empty": "Content-Disposition 헤더 또는 값을 입력하세요.",
+      "inputLimit": "입력이 UTF-16 16,384단위를 초과합니다.",
+      "syntax": "헤더 구문이 잘못되었습니다. 유형, 세미콜론, 매개변수 이름, 값, 닫는 따옴표를 확인하세요.",
+      "duplicate": "매개변수 이름은 대소문자 구분 없이 고유해야 합니다.",
+      "parameterLimit": "헤더의 매개변수가 64개를 초과합니다.",
+      "extended": "filename*가 잘못되었습니다. 따옴표 없는 charset'언어'값 형식과 올바른 퍼센트 이스케이프 및 허용된 ASCII 문자를 사용하세요.",
+      "charset": "filename*는 UTF-8 또는 ISO-8859-1만 지원합니다.",
+      "encoding": "filename*에 잘못된 UTF-8 바이트가 포함되어 있습니다.",
+      "control": "헤더와 디코딩된 파일 이름에는 줄바꿈과 제어 문자를 사용할 수 없습니다."
+    }
+  }
+}

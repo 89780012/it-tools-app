@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Analisador de Content-Disposition",
+      "description": "Inspecione cabeçalhos de download, decodifique nomes internacionais e exporte os parâmetros localmente.",
+      "meta": {
+        "title": "Analisador de Content-Disposition — Decodificar nomes de arquivos",
+        "description": "Analise Content-Disposition localmente. Decodifique filename* em UTF-8 e ISO-8859-1, valide os parâmetros e copie ou baixe o JSON.",
+        "keywords": "analisador Content-Disposition, decodificar nome de arquivo, filename*, cabeçalho download, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Cabeçalho Content-Disposition ou valor",
+    "run": "Analisar cabeçalho",
+    "disposition": "Tipo de disposição",
+    "filename": "Nome de arquivo preferido",
+    "filenameSource": "Parâmetro de nome utilizado",
+    "charset": "Codificação do nome estendido",
+    "language": "Idioma do nome estendido",
+    "absent": "Não informado",
+    "emptyValue": "Texto vazio",
+    "output": "Cabeçalho analisado (JSON)",
+    "emptyResult": "Cole um cabeçalho para ver o tipo, o nome do arquivo e os parâmetros.",
+    "hint": "Cole um único cabeçalho de resposta, com ou sem Content-Disposition:. Limite: 16.384 unidades UTF-16 e 64 parâmetros. Ctrl/Cmd+Enter inicia a análise.",
+    "rules": "filename* tem prioridade sobre filename, independentemente da ordem. Aceita valores RFC 8187 sem aspas em UTF-8 ou ISO-8859-1, escapes percentuais e idioma opcional. O sinal de mais permanece inalterado.",
+    "scope": "Análise estrita: rejeita nomes duplicados, aspas incorretas, quebras de linha e codificações inválidas. Use filename* para Unicode fora de Latin-1. Não interpreta a recuperação dos navegadores nem parâmetros de continuação.",
+    "filenameHelp": "O nome é um dado não confiável do cabeçalho, não um caminho seguro. Caminhos não são removidos e extensões não são verificadas. Higienize o nome antes de salvar arquivos.",
+    "jsonHelp": "Os nomes dos parâmetros e o tipo ficam em minúsculas; a ordem é preservada e os escapes entre aspas são resolvidos. Apenas filename* é decodificado. null indica ausência; textos vazios continuam vazios.",
+    "errors": {
+      "empty": "Digite um cabeçalho Content-Disposition ou seu valor.",
+      "inputLimit": "A entrada excede 16.384 unidades UTF-16.",
+      "syntax": "Sintaxe inválida. Confira o tipo, os pontos e vírgulas, os nomes, os valores e o fechamento das aspas.",
+      "duplicate": "Os nomes dos parâmetros devem ser únicos, sem diferenciar maiúsculas de minúsculas.",
+      "parameterLimit": "O cabeçalho excede 64 parâmetros.",
+      "extended": "filename* inválido. Use charset'idioma'valor sem aspas, com escapes percentuais válidos e caracteres ASCII permitidos.",
+      "charset": "filename* aceita apenas UTF-8 ou ISO-8859-1.",
+      "encoding": "filename* contém bytes UTF-8 inválidos.",
+      "control": "Quebras de linha e caracteres de controle não são permitidos no cabeçalho ou nos nomes decodificados."
+    }
+  }
+}

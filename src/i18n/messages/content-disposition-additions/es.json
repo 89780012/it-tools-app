@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Analizador de Content-Disposition",
+      "description": "Inspecciona cabeceras de descarga, decodifica nombres internacionales y exporta los parámetros localmente.",
+      "meta": {
+        "title": "Analizador de Content-Disposition — Nombres de descarga",
+        "description": "Analiza Content-Disposition localmente. Decodifica filename* en UTF-8 e ISO-8859-1, valida los parámetros y copia o descarga el resultado en JSON.",
+        "keywords": "analizador Content-Disposition, decodificar nombre de archivo, filename*, cabecera de descarga, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Cabecera Content-Disposition o su valor",
+    "run": "Analizar cabecera",
+    "disposition": "Tipo de disposición",
+    "filename": "Nombre de archivo preferido",
+    "filenameSource": "Parámetro de nombre utilizado",
+    "charset": "Codificación del nombre extendido",
+    "language": "Idioma del nombre extendido",
+    "absent": "No indicado",
+    "emptyValue": "Cadena vacía",
+    "output": "Cabecera analizada (JSON)",
+    "emptyResult": "Pega una cabecera para ver el tipo, el nombre de archivo y los parámetros.",
+    "hint": "Pega una sola cabecera de respuesta, con o sin Content-Disposition:. Límite: 16.384 unidades UTF-16 y 64 parámetros. Ctrl/Cmd+Intro inicia el análisis.",
+    "rules": "filename* tiene prioridad sobre filename sin importar el orden. Admite valores RFC 8187 sin comillas en UTF-8 o ISO-8859-1, escapes porcentuales y una etiqueta de idioma opcional. El signo más se conserva.",
+    "scope": "Análisis estricto: rechaza nombres duplicados, comillas incorrectas, saltos de línea y codificaciones inválidas. Usa filename* para Unicode fuera de Latin-1. No interpreta la recuperación del navegador ni parámetros de continuación.",
+    "filenameHelp": "El nombre es un dato no confiable de la cabecera, no una ruta segura. No se eliminan rutas ni se comprueban extensiones. Sanea el nombre antes de guardar archivos.",
+    "jsonHelp": "Los nombres de parámetros y el tipo pasan a minúsculas; se conserva el orden y se resuelven los escapes entre comillas. Solo se decodifica filename*. null indica ausencia; las cadenas vacías siguen vacías.",
+    "errors": {
+      "empty": "Introduce una cabecera Content-Disposition o su valor.",
+      "inputLimit": "La entrada supera las 16.384 unidades UTF-16.",
+      "syntax": "Sintaxis inválida. Revisa el tipo, los puntos y coma, los nombres, los valores y el cierre de comillas.",
+      "duplicate": "Los nombres de parámetros no pueden repetirse, sin distinguir mayúsculas.",
+      "parameterLimit": "La cabecera supera los 64 parámetros.",
+      "extended": "filename* inválido. Usa charset'idioma'valor sin comillas, con escapes porcentuales válidos y caracteres ASCII permitidos.",
+      "charset": "filename* solo admite UTF-8 o ISO-8859-1.",
+      "encoding": "filename* contiene bytes UTF-8 inválidos.",
+      "control": "No se permiten saltos de línea ni caracteres de control en la cabecera ni en los nombres decodificados."
+    }
+  }
+}

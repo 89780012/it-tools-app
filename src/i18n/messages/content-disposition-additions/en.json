@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Content-Disposition Parser",
+      "description": "Inspect download response headers, decode international filenames and export the parsed parameters locally.",
+      "meta": {
+        "title": "Content-Disposition Parser — Decode Download Filenames",
+        "description": "Parse Content-Disposition headers locally. Decode UTF-8 and ISO-8859-1 filename*, inspect attachment parameters, validate errors and copy or download JSON.",
+        "keywords": "Content-Disposition parser, filename decoder, filename*, attachment header, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Content-Disposition header or value",
+    "run": "Parse header",
+    "disposition": "Disposition type",
+    "filename": "Preferred filename",
+    "filenameSource": "Filename parameter used",
+    "charset": "Extended filename charset",
+    "language": "Extended filename language",
+    "absent": "Not provided",
+    "emptyValue": "Empty string",
+    "output": "Parsed header (JSON)",
+    "emptyResult": "Paste a header to inspect its type, filename and parameters.",
+    "hint": "Paste one response header, with or without Content-Disposition:. Limit: 16,384 UTF-16 units and 64 parameters. Ctrl/Cmd+Enter parses the input.",
+    "rules": "filename* takes precedence over filename, regardless of order. Supports unquoted RFC 8187 values in UTF-8 or ISO-8859-1, percent escapes and an optional language tag. A plus sign stays a plus sign.",
+    "scope": "Strict parsing: duplicate names, malformed quoting, line breaks and invalid encodings are rejected. Use filename* for Unicode outside Latin-1. Browser recovery behavior and multipart continuation parameters are not interpreted.",
+    "filenameHelp": "The filename is untrusted header data, not a safe filesystem path. No path stripping or extension checks are performed. Sanitize it before saving files.",
+    "jsonHelp": "Parameter names and the disposition type are lowercased; order is preserved and quoted pairs are unescaped. Only filename* is decoded. null means absent; an empty string remains empty.",
+    "errors": {
+      "empty": "Enter a Content-Disposition header or value.",
+      "inputLimit": "Input exceeds 16,384 UTF-16 units.",
+      "syntax": "Invalid header syntax. Check the disposition token, semicolons, parameter names, values and closed quotes.",
+      "duplicate": "Parameter names must be unique, ignoring letter case.",
+      "parameterLimit": "The header exceeds 64 parameters.",
+      "extended": "Invalid filename*. Use unquoted charset'language'value with valid percent escapes and permitted ASCII characters.",
+      "charset": "filename* supports only UTF-8 or ISO-8859-1.",
+      "encoding": "filename* contains invalid UTF-8 bytes.",
+      "control": "Line breaks and control characters are not allowed in the header or decoded filenames."
+    }
+  }
+}

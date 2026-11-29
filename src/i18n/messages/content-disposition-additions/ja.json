@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Content-Disposition 解析ツール",
+      "description": "ダウンロード応答ヘッダーを確認し、国際化ファイル名をデコードして、パラメーターをローカルで出力します。",
+      "meta": {
+        "title": "Content-Disposition 解析 — ダウンロードファイル名のデコード",
+        "description": "Content-Disposition をローカルで解析。UTF-8 と ISO-8859-1 の filename* をデコードし、パラメーターやエラーを確認して JSON をコピー・保存できます。",
+        "keywords": "Content-Disposition 解析, ファイル名 デコード, filename*, ダウンロードヘッダー, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Content-Disposition ヘッダーまたは値",
+    "run": "ヘッダーを解析",
+    "disposition": "処理タイプ",
+    "filename": "優先ファイル名",
+    "filenameSource": "採用されたファイル名パラメーター",
+    "charset": "拡張ファイル名の文字コード",
+    "language": "拡張ファイル名の言語",
+    "absent": "指定なし",
+    "emptyValue": "空文字列",
+    "output": "解析結果（JSON）",
+    "emptyResult": "ヘッダーを貼り付けると、タイプ、ファイル名、パラメーターを確認できます。",
+    "hint": "応答ヘッダーを1つ貼り付けてください。Content-Disposition: は省略できます。上限は UTF-16 で16,384単位、64パラメーターです。Ctrl/Cmd+Enter で解析します。",
+    "rules": "順序に関係なく filename* が filename より優先されます。引用符なしの RFC 8187 値、UTF-8 または ISO-8859-1、パーセントエスケープ、任意の言語タグに対応します。プラス記号はそのまま保持します。",
+    "scope": "厳密に解析し、重複名、不正な引用符、改行、無効な文字コードは拒否します。Latin-1 の範囲外の Unicode には filename* を使用してください。ブラウザーのエラー回復や継続パラメーターは解釈しません。",
+    "filenameHelp": "ファイル名は信頼できないヘッダーデータであり、安全なファイルパスではありません。パスの除去や拡張子の確認は行いません。保存前に適切に処理してください。",
+    "jsonHelp": "パラメーター名とタイプは小文字化し、順序を保持して引用符内のエスケープを解除します。デコードするのは filename* のみです。null は未指定を表し、空文字列は空のままです。",
+    "errors": {
+      "empty": "Content-Disposition ヘッダーまたは値を入力してください。",
+      "inputLimit": "入力が UTF-16 で16,384単位を超えています。",
+      "syntax": "ヘッダーの構文が無効です。タイプ、セミコロン、パラメーター名、値、引用符の閉じ忘れを確認してください。",
+      "duplicate": "大文字と小文字を区別せず、パラメーター名は一意にしてください。",
+      "parameterLimit": "ヘッダーが64パラメーターを超えています。",
+      "extended": "filename* が無効です。引用符なしの charset'言語'値 と、有効なパーセントエスケープ・許可された ASCII 文字を使用してください。",
+      "charset": "filename* は UTF-8 または ISO-8859-1 のみ対応しています。",
+      "encoding": "filename* に無効な UTF-8 バイトが含まれています。",
+      "control": "ヘッダーとデコード後のファイル名に改行や制御文字は使用できません。"
+    }
+  }
+}

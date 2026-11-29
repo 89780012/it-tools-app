@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Content-Disposition-Parser",
+      "description": "Download-Antwortheader prüfen, internationale Dateinamen dekodieren und Parameter lokal exportieren.",
+      "meta": {
+        "title": "Content-Disposition-Parser — Download-Dateinamen dekodieren",
+        "description": "Content-Disposition lokal analysieren: UTF-8- und ISO-8859-1-Dateinamen dekodieren, Anhangparameter prüfen und JSON kopieren oder herunterladen.",
+        "keywords": "Content-Disposition Parser, Dateinamen dekodieren, filename*, Download Header, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "Content-Disposition-Header oder Feldwert",
+    "run": "Header analysieren",
+    "disposition": "Dispositionstyp",
+    "filename": "Bevorzugter Dateiname",
+    "filenameSource": "Verwendeter Dateinamenparameter",
+    "charset": "Zeichensatz des erweiterten Dateinamens",
+    "language": "Sprache des erweiterten Dateinamens",
+    "absent": "Nicht angegeben",
+    "emptyValue": "Leere Zeichenfolge",
+    "output": "Analysierter Header (JSON)",
+    "emptyResult": "Header einfügen, um Typ, Dateinamen und Parameter zu prüfen.",
+    "hint": "Einzelnen Antwortheader mit oder ohne Content-Disposition: einfügen. Maximal 16.384 UTF-16-Einheiten und 64 Parameter. Strg/Cmd+Enter startet die Analyse.",
+    "rules": "filename* hat unabhängig von der Reihenfolge Vorrang vor filename. Unterstützt RFC-8187-Werte ohne Anführungszeichen in UTF-8 oder ISO-8859-1, Prozentkodierung und optionale Sprachkennungen. Pluszeichen bleiben erhalten.",
+    "scope": "Strenge Analyse: Doppelte Namen, fehlerhafte Anführungszeichen, Zeilenumbrüche und ungültige Kodierungen werden abgelehnt. Für Unicode außerhalb von Latin-1 filename* verwenden. Browser-Fehlerkorrektur und Fortsetzungsparameter werden nicht interpretiert.",
+    "filenameHelp": "Der Dateiname stammt aus nicht vertrauenswürdigen Headerdaten und ist kein sicherer Dateipfad. Pfade und Dateiendungen werden nicht geprüft oder entfernt. Vor dem Speichern bereinigen.",
+    "jsonHelp": "Parameternamen und Typ werden kleingeschrieben; Reihenfolge bleibt erhalten, Escapezeichen in Anführungszeichen werden aufgelöst. Nur filename* wird dekodiert. null bedeutet fehlend; leere Zeichenfolgen bleiben leer.",
+    "errors": {
+      "empty": "Content-Disposition-Header oder Feldwert eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 16.384 UTF-16-Einheiten.",
+      "syntax": "Ungültige Headersyntax. Typ, Semikolons, Parameternamen, Werte und geschlossene Anführungszeichen prüfen.",
+      "duplicate": "Parameternamen müssen auch ohne Beachtung der Großschreibung eindeutig sein.",
+      "parameterLimit": "Der Header enthält mehr als 64 Parameter.",
+      "extended": "Ungültiges filename*. charset'sprache'wert ohne Anführungszeichen mit gültiger Prozentkodierung und zulässigen ASCII-Zeichen verwenden.",
+      "charset": "filename* unterstützt nur UTF-8 oder ISO-8859-1.",
+      "encoding": "filename* enthält ungültige UTF-8-Bytes.",
+      "control": "Zeilenumbrüche und Steuerzeichen sind im Header und in dekodierten Dateinamen nicht erlaubt."
+    }
+  }
+}

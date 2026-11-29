@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "content-disposition-parser": {
+      "name": "Analyseur Content-Disposition",
+      "description": "Inspectez les en-têtes de téléchargement, décodez les noms internationaux et exportez les paramètres en local.",
+      "meta": {
+        "title": "Analyseur Content-Disposition — Décodage des noms de fichiers",
+        "description": "Analysez Content-Disposition en local. Décodez filename* en UTF-8 ou ISO-8859-1, validez les paramètres et copiez ou téléchargez le JSON.",
+        "keywords": "analyseur Content-Disposition, décoder nom de fichier, filename*, en-tête téléchargement, RFC 6266, RFC 8187"
+      }
+    }
+  },
+  "contentDisposition": {
+    "input": "En-tête Content-Disposition ou sa valeur",
+    "run": "Analyser l’en-tête",
+    "disposition": "Type de disposition",
+    "filename": "Nom de fichier préféré",
+    "filenameSource": "Paramètre de nom utilisé",
+    "charset": "Encodage du nom étendu",
+    "language": "Langue du nom étendu",
+    "absent": "Non renseigné",
+    "emptyValue": "Chaîne vide",
+    "output": "En-tête analysé (JSON)",
+    "emptyResult": "Collez un en-tête pour consulter son type, son nom de fichier et ses paramètres.",
+    "hint": "Collez un seul en-tête de réponse, avec ou sans Content-Disposition:. Limite : 16 384 unités UTF-16 et 64 paramètres. Ctrl/Cmd+Entrée lance l’analyse.",
+    "rules": "filename* prévaut sur filename, quel que soit l’ordre. Accepte les valeurs RFC 8187 sans guillemets en UTF-8 ou ISO-8859-1, les échappements pour cent et une langue facultative. Le signe plus reste inchangé.",
+    "scope": "Analyse stricte : noms en double, guillemets incorrects, sauts de ligne et encodages invalides sont refusés. Utilisez filename* pour Unicode hors Latin-1. La récupération des navigateurs et les paramètres de continuation ne sont pas interprétés.",
+    "filenameHelp": "Le nom provient d’un en-tête non fiable et ne constitue pas un chemin sûr. Aucun chemin n’est supprimé et aucune extension n’est vérifiée. Nettoyez le nom avant d’enregistrer un fichier.",
+    "jsonHelp": "Les noms des paramètres et le type sont en minuscules ; l’ordre est conservé et les échappements entre guillemets sont résolus. Seul filename* est décodé. null indique une absence ; une chaîne vide reste vide.",
+    "errors": {
+      "empty": "Saisissez un en-tête Content-Disposition ou sa valeur.",
+      "inputLimit": "La saisie dépasse 16 384 unités UTF-16.",
+      "syntax": "Syntaxe invalide. Vérifiez le type, les points-virgules, les noms, les valeurs et les guillemets fermants.",
+      "duplicate": "Les noms de paramètres doivent être uniques, sans distinction de casse.",
+      "parameterLimit": "L’en-tête dépasse 64 paramètres.",
+      "extended": "filename* invalide. Utilisez charset'langue'valeur sans guillemets, avec des échappements pour cent valides et les caractères ASCII autorisés.",
+      "charset": "filename* accepte uniquement UTF-8 ou ISO-8859-1.",
+      "encoding": "filename* contient des octets UTF-8 invalides.",
+      "control": "Les sauts de ligne et caractères de contrôle sont interdits dans l’en-tête et les noms décodés."
+    }
+  }
+}
