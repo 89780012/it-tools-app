@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "modular-inverse-calculator": {
+      "name": "Modular Inverse Calculator",
+      "description": "Find an exact modular inverse, the greatest common divisor and Bézout coefficients for two integers.",
+      "meta": {
+        "title": "Modular Inverse Calculator — Extended Euclidean Algorithm",
+        "description": "Calculate modular multiplicative inverses locally with exact integers. Check coprimality, inspect Bézout identities and copy or download a report.",
+        "keywords": "modular inverse calculator, multiplicative inverse, extended Euclidean algorithm, Bezout identity, coprime, gcd"
+      }
+    }
+  },
+  "modularInverse": {
+    "value": "Integer (a)",
+    "modulus": "Modulus (m)",
+    "run": "Calculate",
+    "inverse": "Modular inverse",
+    "normalized": "Normalized a mod m",
+    "gcd": "Greatest common divisor",
+    "x": "Bézout coefficient x",
+    "y": "Bézout coefficient y",
+    "identity": "Bézout identity",
+    "verification": "Inverse check",
+    "report": "Copyable report",
+    "empty": "Enter an integer and a modulus to begin.",
+    "exists": "An inverse exists. The result is the unique representative from 0 to m − 1.",
+    "absent": "No inverse exists because a and m are not coprime. The gcd and Bézout identity are shown below.",
+    "hint": "Use ASCII decimal integers, with an optional + or − sign typed as + or -. The modulus must be at least 2. Maximum 200 digits and 500 characters per field, including whitespace. Press Enter to calculate.",
+    "help": "The inverse is a number b such that a × b ≡ 1 (mod m). It exists exactly when gcd(a, m) = 1. The coefficients satisfy a × x + m × y = gcd(a, m).",
+    "scope": "Uses exact BigInt arithmetic and the extended Euclidean algorithm locally. Negative a and leading zeros are accepted. Decimals, scientific notation, hexadecimal and expressions are not supported. Input stays on this page.",
+    "errors": {
+      "empty": "Enter an integer.",
+      "syntax": "Use a decimal integer with ASCII digits and an optional + or - sign.",
+      "inputLimit": "This field exceeds 500 characters.",
+      "digitLimit": "Use at most 200 digits per field.",
+      "modulus": "The modulus must be an integer of at least 2."
+    }
+  }
+}

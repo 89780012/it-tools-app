@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "modular-inverse-calculator": {
+      "name": "Calculateur d’inverse modulaire",
+      "description": "Calculez exactement un inverse modulaire, le plus grand commun diviseur et les coefficients de Bézout de deux entiers.",
+      "meta": {
+        "title": "Inverse modulaire — Algorithme d’Euclide étendu",
+        "description": "Calculez des inverses multiplicatifs modulaires localement et sans perte de précision. Vérifiez la primalité entre eux et l’identité de Bézout, puis copiez ou téléchargez le rapport.",
+        "keywords": "inverse modulaire, inverse multiplicatif, algorithme Euclide étendu, identité Bézout, premiers entre eux, PGCD"
+      }
+    }
+  },
+  "modularInverse": {
+    "value": "Entier (a)",
+    "modulus": "Module (m)",
+    "run": "Calculer",
+    "inverse": "Inverse modulaire",
+    "normalized": "Reste normalisé a mod m",
+    "gcd": "Plus grand commun diviseur",
+    "x": "Coefficient de Bézout x",
+    "y": "Coefficient de Bézout y",
+    "identity": "Identité de Bézout",
+    "verification": "Vérification de l’inverse",
+    "report": "Rapport à copier",
+    "empty": "Saisissez un entier et un module pour commencer.",
+    "exists": "Un inverse existe. Le résultat est l’unique représentant compris entre 0 et m − 1.",
+    "absent": "Aucun inverse n’existe car a et m ne sont pas premiers entre eux. Le PGCD et l’identité de Bézout restent affichés ci-dessous.",
+    "hint": "Utilisez des entiers décimaux en chiffres ASCII, précédés éventuellement de + ou -. Le module doit valoir au moins 2. Maximum : 200 chiffres et 500 caractères par champ, espaces compris. Entrée lance le calcul.",
+    "help": "L’inverse b vérifie a × b ≡ 1 (mod m). Il existe si et seulement si gcd(a, m) = 1. Les coefficients vérifient a × x + m × y = gcd(a, m).",
+    "scope": "Calcul exact en local avec BigInt et l’algorithme d’Euclide étendu. Les valeurs a négatives et les zéros initiaux sont acceptés. Décimaux, notation scientifique, hexadécimal et expressions ne sont pas pris en charge. Les saisies restent sur cette page.",
+    "errors": {
+      "empty": "Saisissez un entier.",
+      "syntax": "Utilisez des chiffres ASCII et un signe + ou - facultatif.",
+      "inputLimit": "Ce champ dépasse 500 caractères.",
+      "digitLimit": "Utilisez au maximum 200 chiffres par champ.",
+      "modulus": "Le module doit être un entier supérieur ou égal à 2."
+    }
+  }
+}

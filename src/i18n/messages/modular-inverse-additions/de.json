@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "modular-inverse-calculator": {
+      "name": "Rechner für modulare Inverse",
+      "description": "Berechnen Sie exakt die modulare Inverse, den größten gemeinsamen Teiler und die Bézout-Koeffizienten zweier ganzer Zahlen.",
+      "meta": {
+        "title": "Modulare Inverse berechnen — Erweiterter euklidischer Algorithmus",
+        "description": "Berechnen Sie modulare multiplikative Inverse lokal mit exakten ganzen Zahlen. Prüfen Sie Teilerfremdheit und Bézout-Identitäten und kopieren oder laden Sie den Bericht herunter.",
+        "keywords": "modulare Inverse, multiplikative Inverse, erweiterter euklidischer Algorithmus, Bézout Identität, teilerfremd, ggT"
+      }
+    }
+  },
+  "modularInverse": {
+    "value": "Ganze Zahl (a)",
+    "modulus": "Modul (m)",
+    "run": "Berechnen",
+    "inverse": "Modulare Inverse",
+    "normalized": "Normierter Rest a mod m",
+    "gcd": "Größter gemeinsamer Teiler",
+    "x": "Bézout-Koeffizient x",
+    "y": "Bézout-Koeffizient y",
+    "identity": "Bézout-Identität",
+    "verification": "Prüfung der Inversen",
+    "report": "Bericht zum Kopieren",
+    "empty": "Geben Sie eine ganze Zahl und einen Modul ein.",
+    "exists": "Eine Inverse existiert. Das Ergebnis ist der eindeutige Vertreter von 0 bis m − 1.",
+    "absent": "Es gibt keine Inverse, da a und m nicht teilerfremd sind. Der ggT und die Bézout-Identität werden unten angezeigt.",
+    "hint": "Verwenden Sie dezimale Ganzzahlen mit ASCII-Ziffern und optionalem + oder -. Der Modul muss mindestens 2 sein. Höchstens 200 Ziffern und 500 Zeichen je Feld, einschließlich Leerraum. Mit Enter berechnen.",
+    "help": "Die Inverse b erfüllt a × b ≡ 1 (mod m). Sie existiert genau dann, wenn gcd(a, m) = 1 gilt. Die Koeffizienten erfüllen a × x + m × y = gcd(a, m).",
+    "scope": "Exakte lokale Berechnung mit BigInt und dem erweiterten euklidischen Algorithmus. Negative a und führende Nullen sind erlaubt. Dezimalbrüche, wissenschaftliche Schreibweise, Hexadezimalzahlen und Ausdrücke werden nicht unterstützt. Eingaben bleiben auf dieser Seite.",
+    "errors": {
+      "empty": "Geben Sie eine ganze Zahl ein.",
+      "syntax": "Verwenden Sie ASCII-Ziffern mit optionalem Vorzeichen + oder -.",
+      "inputLimit": "Dieses Feld überschreitet 500 Zeichen.",
+      "digitLimit": "Verwenden Sie höchstens 200 Ziffern je Feld.",
+      "modulus": "Der Modul muss eine ganze Zahl von mindestens 2 sein."
+    }
+  }
+}

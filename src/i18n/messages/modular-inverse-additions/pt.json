@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "modular-inverse-calculator": {
+      "name": "Calculadora de inverso modular",
+      "description": "Calcule com exatidão um inverso modular, o máximo divisor comum e os coeficientes de Bézout de dois inteiros.",
+      "meta": {
+        "title": "Inverso modular — Algoritmo de Euclides estendido",
+        "description": "Calcule inversos multiplicativos modulares localmente com inteiros exatos. Verifique se são coprimos, consulte a identidade de Bézout e copie ou baixe o relatório.",
+        "keywords": "inverso modular, inverso multiplicativo, algoritmo Euclides estendido, identidade Bézout, coprimos, máximo divisor comum"
+      }
+    }
+  },
+  "modularInverse": {
+    "value": "Inteiro (a)",
+    "modulus": "Módulo (m)",
+    "run": "Calcular",
+    "inverse": "Inverso modular",
+    "normalized": "Resto normalizado a mod m",
+    "gcd": "Máximo divisor comum",
+    "x": "Coeficiente de Bézout x",
+    "y": "Coeficiente de Bézout y",
+    "identity": "Identidade de Bézout",
+    "verification": "Verificação do inverso",
+    "report": "Relatório para copiar",
+    "empty": "Insira um inteiro e um módulo para começar.",
+    "exists": "Existe um inverso. O resultado é o único representante entre 0 e m − 1.",
+    "absent": "Não existe inverso porque a e m não são coprimos. O MDC e a identidade de Bézout são mostrados abaixo.",
+    "hint": "Use inteiros decimais com dígitos ASCII e sinal + ou - opcional. O módulo deve ser no mínimo 2. Máximo de 200 dígitos e 500 caracteres por campo, incluindo espaços. Pressione Enter para calcular.",
+    "help": "O inverso b satisfaz a × b ≡ 1 (mod m). Ele existe se e somente se gcd(a, m) = 1. Os coeficientes satisfazem a × x + m × y = gcd(a, m).",
+    "scope": "Cálculo exato local com BigInt e o algoritmo de Euclides estendido. Aceita a negativo e zeros à esquerda. Não aceita decimais, notação científica, hexadecimal ou expressões. Os dados ficam nesta página.",
+    "errors": {
+      "empty": "Insira um inteiro.",
+      "syntax": "Use dígitos ASCII com um sinal inicial + ou - opcional.",
+      "inputLimit": "Este campo excede 500 caracteres.",
+      "digitLimit": "Use no máximo 200 dígitos por campo.",
+      "modulus": "O módulo deve ser um inteiro maior ou igual a 2."
+    }
+  }
+}

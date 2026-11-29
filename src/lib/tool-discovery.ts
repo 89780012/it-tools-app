@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'modular-inverse-calculator': 'modular multiplicative inverse extended Euclidean algorithm Bezout coprime gcd modular division number theory 模逆 模反元素 模逆元 扩展欧几里得 贝祖等式 互质 最大公约数',
   'fraction-calculator': 'fraction rational arithmetic numerator denominator simplify reduce mixed number recurring repeating decimal exact 分数 有理数 四则运算 约分 分子 分母 带分数 循环小数',
   'descriptive-statistics': 'statistics average mean median quartile variance standard deviation IQR outlier sample population 统计 平均值 中位数 四分位数 方差 标准差 异常值',
   'iban-validator': 'IBAN international bank account number MOD97 mod 97 ISO 13616 ISO 7064 check digits checksum banking 国际银行账号 校验位 银行 转账',
@@ -78,6 +79,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['modular-inverse-calculator', 'number-base-converter', 'fraction-calculator'],
   ['fraction-calculator', 'number-base-converter', 'descriptive-statistics', 'aspect-ratio-calculator'],
   ['iban-validator', 'luhn-checker', 'isbn-converter', 'text-batch-processor'],
   ['coordinate-distance-calculator', 'geohash-converter', 'csv-table-editor'],

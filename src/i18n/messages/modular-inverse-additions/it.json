@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "modular-inverse-calculator": {
+      "name": "Calcolatore dell’inverso modulare",
+      "description": "Calcola esattamente un inverso modulare, il massimo comune divisore e i coefficienti di Bézout di due interi.",
+      "meta": {
+        "title": "Inverso modulare — Algoritmo euclideo esteso",
+        "description": "Calcola inversi moltiplicativi modulari in locale con interi esatti. Verifica se i numeri sono coprimi, consulta l’identità di Bézout e copia o scarica il rapporto.",
+        "keywords": "inverso modulare, inverso moltiplicativo, algoritmo euclideo esteso, identità Bézout, coprimi, massimo comune divisore"
+      }
+    }
+  },
+  "modularInverse": {
+    "value": "Intero (a)",
+    "modulus": "Modulo (m)",
+    "run": "Calcola",
+    "inverse": "Inverso modulare",
+    "normalized": "Resto normalizzato a mod m",
+    "gcd": "Massimo comune divisore",
+    "x": "Coefficiente di Bézout x",
+    "y": "Coefficiente di Bézout y",
+    "identity": "Identità di Bézout",
+    "verification": "Verifica dell’inverso",
+    "report": "Rapporto da copiare",
+    "empty": "Inserisci un intero e un modulo per iniziare.",
+    "exists": "L’inverso esiste. Il risultato è l’unico rappresentante compreso tra 0 e m − 1.",
+    "absent": "L’inverso non esiste perché a e m non sono coprimi. Qui sotto sono riportati il MCD e l’identità di Bézout.",
+    "hint": "Usa interi decimali con cifre ASCII e segno + o - facoltativo. Il modulo deve essere almeno 2. Massimo 200 cifre e 500 caratteri per campo, spazi inclusi. Premi Invio per calcolare.",
+    "help": "L’inverso b soddisfa a × b ≡ 1 (mod m). Esiste se e solo se gcd(a, m) = 1. I coefficienti soddisfano a × x + m × y = gcd(a, m).",
+    "scope": "Calcolo esatto locale con BigInt e algoritmo euclideo esteso. Sono ammessi a negativi e zeri iniziali. Decimali, notazione scientifica, esadecimali ed espressioni non sono supportati. I dati restano in questa pagina.",
+    "errors": {
+      "empty": "Inserisci un intero.",
+      "syntax": "Usa cifre ASCII con un eventuale segno iniziale + o -.",
+      "inputLimit": "Questo campo supera 500 caratteri.",
+      "digitLimit": "Usa al massimo 200 cifre per campo.",
+      "modulus": "Il modulo deve essere un intero maggiore o uguale a 2."
+    }
+  }
+}

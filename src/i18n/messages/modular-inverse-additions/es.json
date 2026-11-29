@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "modular-inverse-calculator": {
+      "name": "Calculadora de inverso modular",
+      "description": "Calcula con exactitud un inverso modular, el máximo común divisor y los coeficientes de Bézout de dos enteros.",
+      "meta": {
+        "title": "Inverso modular — Algoritmo de Euclides extendido",
+        "description": "Calcula inversos multiplicativos modulares localmente con enteros exactos. Comprueba si son coprimos, consulta la identidad de Bézout y copia o descarga el informe.",
+        "keywords": "inverso modular, inverso multiplicativo, algoritmo Euclides extendido, identidad Bézout, coprimos, máximo común divisor"
+      }
+    }
+  },
+  "modularInverse": {
+    "value": "Entero (a)",
+    "modulus": "Módulo (m)",
+    "run": "Calcular",
+    "inverse": "Inverso modular",
+    "normalized": "Residuo normalizado a mod m",
+    "gcd": "Máximo común divisor",
+    "x": "Coeficiente de Bézout x",
+    "y": "Coeficiente de Bézout y",
+    "identity": "Identidad de Bézout",
+    "verification": "Comprobación del inverso",
+    "report": "Informe para copiar",
+    "empty": "Introduce un entero y un módulo para comenzar.",
+    "exists": "Existe un inverso. El resultado es el único representante entre 0 y m − 1.",
+    "absent": "No existe inverso porque a y m no son coprimos. Abajo se muestran el MCD y la identidad de Bézout.",
+    "hint": "Usa enteros decimales con dígitos ASCII y un signo + o - opcional. El módulo debe ser al menos 2. Máximo: 200 dígitos y 500 caracteres por campo, incluidos los espacios. Pulsa Intro para calcular.",
+    "help": "El inverso b cumple a × b ≡ 1 (mod m). Existe si y solo si gcd(a, m) = 1. Los coeficientes cumplen a × x + m × y = gcd(a, m).",
+    "scope": "Cálculo exacto local mediante BigInt y el algoritmo de Euclides extendido. Se aceptan valores a negativos y ceros iniciales. No se admiten decimales, notación científica, hexadecimal ni expresiones. Los datos permanecen en esta página.",
+    "errors": {
+      "empty": "Introduce un entero.",
+      "syntax": "Usa dígitos ASCII con un signo + o - opcional al principio.",
+      "inputLimit": "Este campo supera los 500 caracteres.",
+      "digitLimit": "Usa como máximo 200 dígitos por campo.",
+      "modulus": "El módulo debe ser un entero mayor o igual que 2."
+    }
+  }
+}
