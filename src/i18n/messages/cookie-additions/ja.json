@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "HTTP Cookie リクエストヘッダーパーサー",
+      "description": "Cookie リクエストヘッダーをローカルで解析。順序と重複名を保持し、整形したヘッダーと JSON をコピー・ダウンロードできます。",
+      "meta": {
+        "title": "HTTP Cookie リクエストヘッダーパーサー",
+        "description": "Cookie リクエストヘッダーをローカルで解析。順序と重複名を保持し、整形したヘッダーと JSON をコピー・ダウンロードできます。",
+        "keywords": "Cookie解析, HTTPリクエスト, 重複Cookie, Cookie JSON変換, RFC 6265, デバッグ"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cookie ヘッダーまたは値",
+    "run": "Cookie を解析",
+    "pairs": "Cookie の組数",
+    "duplicates": "重複する名前の数",
+    "table": "入力順の Cookie",
+    "name": "名前",
+    "value": "値",
+    "quoted": "二重引用符あり",
+    "yes": "はい",
+    "no": "いいえ",
+    "header": "整形したリクエストヘッダー",
+    "json": "順序を保持した JSON 配列",
+    "empty": "Cookie リクエストヘッダーを貼り付けるか、サンプルを読み込んでください。",
+    "complete": "Cookie ヘッダーを解析しました。",
+    "hint": "ASCII のみ。最大 16,384 文字、100 組。Cookie: 接頭辞は省略できます。",
+    "helpTitle": "構文・対象範囲・プライバシー",
+    "syntaxHelp": "名前には HTTP トークン文字を使用し、大文字と小文字を区別します。値には RFC 6265 の cookie-octet 文字を使用し、二重引用符で囲むこともできます。空の値や追加の等号も使えます。ヘッダーおよびセミコロンで区切った各組の前後には空白・タブを置けますが、名前や値の内部には置けません。空の項目、改行、カンマ区切り、バックスラッシュによるエスケープは拒否します。",
+    "scopeHelp": "JSON 配列は順序・重複・引用符の有無を保持します（name、value、quoted）。value の外側の引用符は取り除き、パーセント表記とプラス記号はそのまま残します。対象はリクエストの Cookie で、レスポンスの Set-Cookie ではありません。Domain、Path、有効期限、HttpOnly、Secure、SameSite はリクエストから判断できません。",
+    "privacyHelp": "処理はこのページ内で行い、ブラウザーの Cookie を読み取ったり変更したりしません。入力は保存しません。ヘッダーや出力ファイルにはセッション認証情報が含まれる場合があるため、共有には注意してください。",
+    "duplicateHelp": "同じ名前も大文字・小文字を区別してすべて保持します。異なるパスやドメインから送られた可能性があり、サーバーが使う値をこのツールで決定することはできません。",
+    "atPair": "{index} 組目。",
+    "errors": {
+      "limit": "16,384 文字以内で入力してください。",
+      "empty": "Cookie を少なくとも 1 組入力してください。",
+      "characters": "印字可能な ASCII とタブのみ使用できます。改行、制御文字、ASCII 以外の文字には対応していません。",
+      "count": "Cookie は 100 組以内で入力してください。",
+      "pair": "各項目に name=value が必要です。空の項目は使えません。",
+      "name": "Cookie 名は空でない HTTP トークンとし、空白を含めないでください。",
+      "value": "Cookie の値が無効です。RFC 6265 の cookie-octet 文字を使用し、必要に応じて対応する二重引用符で囲んでください。"
+    }
+  }
+}

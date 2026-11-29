@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "Analizzatore di intestazioni Cookie delle richieste HTTP",
+      "description": "Analizza localmente le intestazioni Cookie, conserva ordine e nomi duplicati e copia o scarica l’intestazione normalizzata e il JSON.",
+      "meta": {
+        "title": "Analizzatore di intestazioni Cookie delle richieste HTTP",
+        "description": "Analizza localmente le intestazioni Cookie, conserva ordine e nomi duplicati e copia o scarica l’intestazione normalizzata e il JSON.",
+        "keywords": "analizzatore Cookie, cookie richieste HTTP, cookie duplicati, Cookie in JSON, RFC 6265, debug"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Intestazione Cookie o valore",
+    "run": "Analizza cookie",
+    "pairs": "Coppie di cookie",
+    "duplicates": "Nomi ripetuti",
+    "table": "Cookie nell’ordine di inserimento",
+    "name": "Nome",
+    "value": "Valore",
+    "quoted": "Tra virgolette",
+    "yes": "Sì",
+    "no": "No",
+    "header": "Intestazione normalizzata",
+    "json": "Array JSON ordinato",
+    "empty": "Incolla un’intestazione Cookie o carica l’esempio.",
+    "complete": "Intestazione Cookie analizzata.",
+    "hint": "Solo ASCII; massimo 16.384 caratteri e 100 coppie. Il prefisso Cookie: è facoltativo.",
+    "helpTitle": "Sintassi, ambito e riservatezza",
+    "syntaxHelp": "I nomi usano caratteri token HTTP e distinguono maiuscole e minuscole. I valori usano i caratteri cookie-octet della RFC 6265, con virgolette doppie facoltative; sono ammessi valori vuoti e ulteriori segni uguale. Spazi e tabulazioni sono ammessi attorno all’intestazione e alle coppie separate da punto e virgola, ma non all’interno di nomi o valori. Sono rifiutati elementi vuoti, interruzioni di riga, separatori virgola ed escape con barra inversa.",
+    "scopeHelp": "L’array JSON conserva ordine, duplicati e virgolette (name, value, quoted). Le virgolette esterne sono rimosse da value; sequenze percentuali e segni più restano letterali. Analizza Cookie delle richieste, non Set-Cookie delle risposte. Domain, Path, scadenza, HttpOnly, Secure e SameSite non sono deducibili dalla richiesta.",
+    "privacyHelp": "L’elaborazione avviene in questa pagina; i cookie del browser non vengono letti o modificati. L’input non viene salvato. Intestazioni ed esportazioni possono contenere credenziali di sessione: condividile con cautela.",
+    "duplicateHelp": "I nomi ripetuti sono conservati esattamente, comprese maiuscole e minuscole. Possono provenire da percorsi o domini diversi; lo strumento non sceglie il valore che userà il server.",
+    "atPair": "Coppia {index}.",
+    "errors": {
+      "limit": "Usa al massimo 16.384 caratteri.",
+      "empty": "Inserisci almeno una coppia di cookie.",
+      "characters": "Usa solo ASCII stampabile e tabulazioni; non sono supportati interruzioni di riga, controlli e caratteri non ASCII.",
+      "count": "Usa al massimo 100 coppie di cookie.",
+      "pair": "Ogni elemento deve contenere name=value; gli elementi vuoti non sono ammessi.",
+      "name": "I nomi dei cookie devono essere token HTTP non vuoti e senza spazi.",
+      "value": "Valore del cookie non valido: usa caratteri cookie-octet della RFC 6265, con eventuali virgolette doppie abbinate."
+    }
+  }
+}

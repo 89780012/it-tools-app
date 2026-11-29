@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "HTTP Cookie Request Header Parser",
+      "description": "Inspect Cookie request headers locally: preserve ordered pairs and duplicate names, then copy or download a normalized header and JSON.",
+      "meta": {
+        "title": "HTTP Cookie Request Header Parser",
+        "description": "Inspect Cookie request headers locally: preserve ordered pairs and duplicate names, then copy or download a normalized header and JSON.",
+        "keywords": "Cookie parser, HTTP request cookies, duplicate cookies, cookie header to JSON, RFC 6265, debugging"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cookie header or value",
+    "run": "Parse cookies",
+    "pairs": "Cookie pairs",
+    "duplicates": "Repeated names",
+    "table": "Cookies in input order",
+    "name": "Name",
+    "value": "Value",
+    "quoted": "Quoted",
+    "yes": "Yes",
+    "no": "No",
+    "header": "Normalized request header",
+    "json": "Ordered JSON array",
+    "empty": "Paste a Cookie request header or load the example.",
+    "complete": "Cookie header parsed.",
+    "hint": "ASCII only; up to 16,384 characters and 100 pairs. A Cookie: prefix is optional.",
+    "helpTitle": "Syntax, scope and privacy",
+    "syntaxHelp": "Names use HTTP token characters and are case-sensitive. Values use RFC 6265 cookie-octet characters, optionally enclosed in double quotes; empty values and additional equals signs are allowed. Spaces and tabs are accepted around the header and semicolon-separated pairs, but not inside names or values. Empty members, line breaks, comma separators and backslash escapes are rejected.",
+    "scopeHelp": "The JSON array preserves order, duplicates and quoting (name, value, quoted). Quotes are removed from value; percent sequences and plus signs stay literal. This parses request Cookie headers, not Set-Cookie responses. Domain, Path, expiry, HttpOnly, Secure and SameSite cannot be inferred from a request header.",
+    "privacyHelp": "Processing stays on this page; browser cookies are never read or changed. Input is not saved. Headers and exports can contain session credentials: share them carefully.",
+    "duplicateHelp": "Repeated names are preserved exactly, including case. They can come from different paths or domains; this tool does not choose which value a server uses.",
+    "atPair": "Pair {index}.",
+    "errors": {
+      "limit": "Use at most 16,384 characters.",
+      "empty": "Enter at least one cookie pair.",
+      "characters": "Use printable ASCII and tabs only; line breaks, controls and non-ASCII characters are not supported.",
+      "count": "Use at most 100 cookie pairs.",
+      "pair": "Each member must contain name=value; empty members are not allowed.",
+      "name": "Cookie names must be nonempty HTTP tokens without spaces.",
+      "value": "Invalid cookie value: use RFC 6265 cookie-octet characters, with optional matching double quotes."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "HTTP Cookie 请求头解析器",
+      "description": "在本地检查 Cookie 请求头，保留键值顺序和重复名称，复制或下载规范请求头及 JSON。",
+      "meta": {
+        "title": "HTTP Cookie 请求头解析器",
+        "description": "在本地检查 Cookie 请求头，保留键值顺序和重复名称，复制或下载规范请求头及 JSON。",
+        "keywords": "Cookie解析, HTTP请求Cookie, 重复Cookie, Cookie转JSON, RFC 6265, 请求调试"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cookie 请求头或字段值",
+    "run": "解析 Cookie",
+    "pairs": "键值对数量",
+    "duplicates": "重复名称数量",
+    "table": "按输入顺序排列的 Cookie",
+    "name": "名称",
+    "value": "值",
+    "quoted": "双引号包裹",
+    "yes": "是",
+    "no": "否",
+    "header": "规范请求头",
+    "json": "有序 JSON 数组",
+    "empty": "粘贴 Cookie 请求头，或加载示例。",
+    "complete": "Cookie 请求头解析完成。",
+    "hint": "仅支持 ASCII，最多 16,384 个字符、100 个键值对。Cookie: 前缀可省略。",
+    "helpTitle": "语法、范围与隐私",
+    "syntaxHelp": "名称须使用 HTTP token 字符，区分大小写。值须使用 RFC 6265 cookie-octet 字符，可用一对双引号包裹；允许空值及额外的等号。请求头和分号分隔的键值对两端允许空格和制表符，名称和值内部不允许空白。拒绝空项、换行、逗号分隔和反斜杠转义。",
+    "scopeHelp": "JSON 数组保留顺序、重复项及引号状态（name、value、quoted）。value 去除外层引号，百分号序列和加号保持原样。仅解析请求 Cookie，不解析响应 Set-Cookie。无法从请求头推断 Domain、Path、有效期、HttpOnly、Secure 或 SameSite。",
+    "privacyHelp": "处理仅在当前页面进行，不读取或修改浏览器 Cookie，也不保存输入。请求头和导出文件可能含会话凭据，请谨慎分享。",
+    "duplicateHelp": "重复名称完整保留，区分大小写。它们可能来自不同路径或域；本工具不判断服务器会采用哪个值。",
+    "atPair": "第 {index} 个键值对。",
+    "errors": {
+      "limit": "最多输入 16,384 个字符。",
+      "empty": "请至少输入一个 Cookie 键值对。",
+      "characters": "仅支持可打印 ASCII 和制表符，不支持换行、控制字符和非 ASCII 字符。",
+      "count": "最多输入 100 个 Cookie 键值对。",
+      "pair": "每一项都必须包含 name=value，不允许空项。",
+      "name": "Cookie 名称须为非空 HTTP token，不能包含空格。",
+      "value": "Cookie 值无效：须使用 RFC 6265 cookie-octet 字符，可用配对双引号包裹。"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "Analyseur d’en-têtes Cookie de requêtes HTTP",
+      "description": "Analysez les en-têtes Cookie localement en conservant l’ordre et les noms répétés, puis copiez ou téléchargez l’en-tête normalisé et le JSON.",
+      "meta": {
+        "title": "Analyseur d’en-têtes Cookie de requêtes HTTP",
+        "description": "Analysez les en-têtes Cookie localement en conservant l’ordre et les noms répétés, puis copiez ou téléchargez l’en-tête normalisé et le JSON.",
+        "keywords": "analyseur Cookie, cookies de requête HTTP, cookies en double, Cookie vers JSON, RFC 6265, débogage"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "En-tête Cookie ou sa valeur",
+    "run": "Analyser les cookies",
+    "pairs": "Paires de cookies",
+    "duplicates": "Noms répétés",
+    "table": "Cookies dans l’ordre de saisie",
+    "name": "Nom",
+    "value": "Valeur",
+    "quoted": "Entre guillemets",
+    "yes": "Oui",
+    "no": "Non",
+    "header": "En-tête de requête normalisé",
+    "json": "Tableau JSON ordonné",
+    "empty": "Collez un en-tête Cookie ou chargez l’exemple.",
+    "complete": "En-tête Cookie analysé.",
+    "hint": "ASCII uniquement ; au plus 16 384 caractères et 100 paires. Le préfixe Cookie: est facultatif.",
+    "helpTitle": "Syntaxe, portée et confidentialité",
+    "syntaxHelp": "Les noms utilisent les caractères des jetons HTTP et sont sensibles à la casse. Les valeurs utilisent les caractères cookie-octet de la RFC 6265, avec des guillemets doubles facultatifs ; les valeurs vides et les signes égal supplémentaires sont admis. Espaces et tabulations sont acceptés autour de l’en-tête et des paires séparées par un point-virgule, mais pas à l’intérieur des noms ou valeurs. Les éléments vides, sauts de ligne, séparateurs virgules et échappements par barre oblique inverse sont refusés.",
+    "scopeHelp": "Le tableau JSON conserve l’ordre, les doublons et les guillemets (name, value, quoted). Les guillemets externes sont retirés de value ; séquences de pourcentage et signes plus restent inchangés. Analyse les requêtes Cookie, pas les réponses Set-Cookie. Domain, Path, expiration, HttpOnly, Secure et SameSite ne peuvent pas être déduits de la requête.",
+    "privacyHelp": "Le traitement reste sur cette page ; les cookies du navigateur ne sont ni lus ni modifiés. La saisie n’est pas enregistrée. Les en-têtes et exports peuvent contenir des identifiants de session : partagez-les avec prudence.",
+    "duplicateHelp": "Les noms répétés sont conservés exactement, avec leur casse. Ils peuvent provenir de chemins ou domaines différents ; l’outil ne choisit pas la valeur utilisée par le serveur.",
+    "atPair": "Paire {index}.",
+    "errors": {
+      "limit": "Utilisez au plus 16 384 caractères.",
+      "empty": "Saisissez au moins une paire de cookies.",
+      "characters": "Utilisez uniquement de l’ASCII imprimable et des tabulations ; sauts de ligne, contrôles et caractères non ASCII sont refusés.",
+      "count": "Utilisez au plus 100 paires de cookies.",
+      "pair": "Chaque élément doit contenir name=value ; les éléments vides sont refusés.",
+      "name": "Les noms doivent être des jetons HTTP non vides et sans espaces.",
+      "value": "Valeur de cookie invalide : utilisez les caractères cookie-octet de la RFC 6265, éventuellement entre deux guillemets doubles."
+    }
+  }
+}

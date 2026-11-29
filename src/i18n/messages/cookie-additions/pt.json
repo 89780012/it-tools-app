@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "Analisador de cabeçalhos Cookie de pedidos HTTP",
+      "description": "Analise cabeçalhos Cookie localmente, preserve a ordem e os nomes repetidos e copie ou descarregue o cabeçalho normalizado e o JSON.",
+      "meta": {
+        "title": "Analisador de cabeçalhos Cookie de pedidos HTTP",
+        "description": "Analise cabeçalhos Cookie localmente, preserve a ordem e os nomes repetidos e copie ou descarregue o cabeçalho normalizado e o JSON.",
+        "keywords": "analisador Cookie, cookies de pedidos HTTP, cookies duplicados, Cookie para JSON, RFC 6265, depuração"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cabeçalho Cookie ou valor",
+    "run": "Analisar cookies",
+    "pairs": "Pares de cookies",
+    "duplicates": "Nomes repetidos",
+    "table": "Cookies na ordem de entrada",
+    "name": "Nome",
+    "value": "Valor",
+    "quoted": "Entre aspas",
+    "yes": "Sim",
+    "no": "Não",
+    "header": "Cabeçalho normalizado",
+    "json": "Array JSON ordenado",
+    "empty": "Cole um cabeçalho Cookie ou carregue o exemplo.",
+    "complete": "Cabeçalho Cookie analisado.",
+    "hint": "Apenas ASCII; até 16.384 caracteres e 100 pares. O prefixo Cookie: é opcional.",
+    "helpTitle": "Sintaxe, âmbito e privacidade",
+    "syntaxHelp": "Os nomes usam caracteres de token HTTP e distinguem maiúsculas de minúsculas. Os valores usam caracteres cookie-octet da RFC 6265, com aspas duplas opcionais; são permitidos valores vazios e sinais de igual adicionais. São aceites espaços e tabulações em redor do cabeçalho e dos pares separados por ponto e vírgula, mas não dentro de nomes ou valores. São rejeitados elementos vazios, quebras de linha, separadores de vírgula e escapes com barra invertida.",
+    "scopeHelp": "O array JSON preserva a ordem, os duplicados e as aspas (name, value, quoted). As aspas exteriores são removidas de value; sequências percentuais e sinais de mais permanecem literais. Analisa Cookie de pedidos, não Set-Cookie de respostas. Domain, Path, validade, HttpOnly, Secure e SameSite não podem ser deduzidos do pedido.",
+    "privacyHelp": "O processamento decorre nesta página; os cookies do navegador não são lidos nem alterados. A entrada não é guardada. Os cabeçalhos e ficheiros exportados podem conter credenciais de sessão: partilhe-os com cuidado.",
+    "duplicateHelp": "Os nomes repetidos são preservados exatamente, incluindo maiúsculas e minúsculas. Podem vir de caminhos ou domínios diferentes; a ferramenta não escolhe o valor usado pelo servidor.",
+    "atPair": "Par {index}.",
+    "errors": {
+      "limit": "Use no máximo 16.384 caracteres.",
+      "empty": "Introduza pelo menos um par de cookies.",
+      "characters": "Use apenas ASCII imprimível e tabulações; não são suportados quebras de linha, controlos nem caracteres não ASCII.",
+      "count": "Use no máximo 100 pares de cookies.",
+      "pair": "Cada elemento deve conter name=value; não são permitidos elementos vazios.",
+      "name": "Os nomes dos cookies devem ser tokens HTTP não vazios e sem espaços.",
+      "value": "Valor de cookie inválido: use caracteres cookie-octet da RFC 6265, com aspas duplas emparelhadas opcionais."
+    }
+  }
+}

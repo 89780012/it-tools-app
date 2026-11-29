@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "HTTP Cookie 요청 헤더 분석기",
+      "description": "Cookie 요청 헤더를 로컬에서 분석하고 순서와 중복 이름을 유지하며, 정리된 헤더와 JSON을 복사하거나 다운로드합니다.",
+      "meta": {
+        "title": "HTTP Cookie 요청 헤더 분석기",
+        "description": "Cookie 요청 헤더를 로컬에서 분석하고 순서와 중복 이름을 유지하며, 정리된 헤더와 JSON을 복사하거나 다운로드합니다.",
+        "keywords": "Cookie 분석, HTTP 요청 쿠키, 중복 쿠키, Cookie JSON 변환, RFC 6265, 디버깅"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cookie 헤더 또는 값",
+    "run": "쿠키 분석",
+    "pairs": "쿠키 쌍 수",
+    "duplicates": "중복 이름 수",
+    "table": "입력 순서의 쿠키",
+    "name": "이름",
+    "value": "값",
+    "quoted": "큰따옴표 사용",
+    "yes": "예",
+    "no": "아니요",
+    "header": "정리된 요청 헤더",
+    "json": "순서를 유지한 JSON 배열",
+    "empty": "Cookie 요청 헤더를 붙여 넣거나 예제를 불러오세요.",
+    "complete": "Cookie 헤더를 분석했습니다.",
+    "hint": "ASCII만 지원하며 최대 16,384자, 100쌍입니다. Cookie: 접두사는 생략할 수 있습니다.",
+    "helpTitle": "구문, 범위 및 개인정보",
+    "syntaxHelp": "이름은 HTTP 토큰 문자를 사용하며 대소문자를 구분합니다. 값은 RFC 6265의 cookie-octet 문자를 사용하고 큰따옴표로 감쌀 수 있습니다. 빈 값과 추가 등호도 허용합니다. 헤더 및 세미콜론으로 구분된 각 쌍의 앞뒤에는 공백과 탭을 허용하지만 이름이나 값 내부에는 허용하지 않습니다. 빈 항목, 줄바꿈, 쉼표 구분 및 백슬래시 이스케이프는 거부합니다.",
+    "scopeHelp": "JSON 배열은 순서, 중복 및 따옴표 여부를 유지합니다(name, value, quoted). value에서 바깥 따옴표를 제거하며 퍼센트 시퀀스와 더하기 기호는 그대로 둡니다. 요청의 Cookie를 분석하며 응답의 Set-Cookie는 지원하지 않습니다. 요청 헤더로 Domain, Path, 만료, HttpOnly, Secure, SameSite를 추론할 수 없습니다.",
+    "privacyHelp": "처리는 이 페이지에서 이루어지며 브라우저 쿠키를 읽거나 변경하지 않습니다. 입력은 저장하지 않습니다. 헤더와 내보낸 파일에는 세션 인증 정보가 포함될 수 있으므로 신중하게 공유하세요.",
+    "duplicateHelp": "중복 이름은 대소문자를 구분하여 그대로 유지됩니다. 서로 다른 경로나 도메인에서 왔을 수 있으며 서버가 사용할 값을 이 도구가 선택하지 않습니다.",
+    "atPair": "{index}번째 쌍.",
+    "errors": {
+      "limit": "최대 16,384자까지 입력하세요.",
+      "empty": "쿠키 쌍을 하나 이상 입력하세요.",
+      "characters": "출력 가능한 ASCII와 탭만 사용하세요. 줄바꿈, 제어 문자 및 비ASCII 문자는 지원하지 않습니다.",
+      "count": "쿠키는 최대 100쌍까지 입력하세요.",
+      "pair": "각 항목은 name=value 형식이어야 하며 빈 항목은 허용되지 않습니다.",
+      "name": "쿠키 이름은 공백이 없는 비어 있지 않은 HTTP 토큰이어야 합니다.",
+      "value": "잘못된 쿠키 값입니다. RFC 6265 cookie-octet 문자를 사용하고 필요한 경우 짝이 맞는 큰따옴표로 감싸세요."
+    }
+  }
+}

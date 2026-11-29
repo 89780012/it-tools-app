@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "Parser für HTTP-Cookie-Anfrageheader",
+      "description": "Cookie-Anfrageheader lokal prüfen, Reihenfolge und doppelte Namen erhalten und normalisierte Header oder JSON kopieren und herunterladen.",
+      "meta": {
+        "title": "Parser für HTTP-Cookie-Anfrageheader",
+        "description": "Cookie-Anfrageheader lokal prüfen, Reihenfolge und doppelte Namen erhalten und normalisierte Header oder JSON kopieren und herunterladen.",
+        "keywords": "Cookie Parser, HTTP Anfrage Cookies, doppelte Cookies, Cookie zu JSON, RFC 6265, Fehlersuche"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cookie-Header oder Headerwert",
+    "run": "Cookies analysieren",
+    "pairs": "Cookie-Paare",
+    "duplicates": "Mehrfach vorkommende Namen",
+    "table": "Cookies in Eingabereihenfolge",
+    "name": "Name",
+    "value": "Wert",
+    "quoted": "In Anführungszeichen",
+    "yes": "Ja",
+    "no": "Nein",
+    "header": "Normalisierter Anfrageheader",
+    "json": "Geordnetes JSON-Array",
+    "empty": "Einen Cookie-Anfrageheader einfügen oder das Beispiel laden.",
+    "complete": "Cookie-Header analysiert.",
+    "hint": "Nur ASCII; höchstens 16.384 Zeichen und 100 Paare. Das Präfix Cookie: ist optional.",
+    "helpTitle": "Syntax, Umfang und Datenschutz",
+    "syntaxHelp": "Namen bestehen aus HTTP-Token-Zeichen; Groß- und Kleinschreibung wird unterschieden. Werte verwenden cookie-octet-Zeichen gemäß RFC 6265, optional in doppelten Anführungszeichen; leere Werte und weitere Gleichheitszeichen sind erlaubt. Leerzeichen und Tabulatoren sind um den Header und die durch Semikolon getrennten Paare erlaubt, aber nicht innerhalb von Namen oder Werten. Leere Elemente, Zeilenumbrüche, Kommatrennung und Backslash-Escapes werden abgelehnt.",
+    "scopeHelp": "Das JSON-Array erhält Reihenfolge, Duplikate und Anführungszeichen (name, value, quoted). In value entfallen äußere Anführungszeichen; Prozentfolgen und Pluszeichen bleiben unverändert. Verarbeitet Cookie-Anfragen, keine Set-Cookie-Antworten. Domain, Path, Ablaufzeit, HttpOnly, Secure und SameSite lassen sich daraus nicht ableiten.",
+    "privacyHelp": "Die Verarbeitung erfolgt auf dieser Seite. Browser-Cookies werden weder gelesen noch geändert; die Eingabe wird nicht gespeichert. Header und Exporte können Sitzungszugangsdaten enthalten. Bitte mit Bedacht weitergeben.",
+    "duplicateHelp": "Mehrfach vorkommende Namen bleiben samt Groß- und Kleinschreibung erhalten. Sie können aus verschiedenen Pfaden oder Domains stammen; das Tool bestimmt nicht, welchen Wert der Server verwendet.",
+    "atPair": "Paar {index}.",
+    "errors": {
+      "limit": "Höchstens 16.384 Zeichen verwenden.",
+      "empty": "Mindestens ein Cookie-Paar eingeben.",
+      "characters": "Nur druckbares ASCII und Tabulatoren verwenden; Zeilenumbrüche, Steuerzeichen und Nicht-ASCII-Zeichen sind nicht erlaubt.",
+      "count": "Höchstens 100 Cookie-Paare verwenden.",
+      "pair": "Jedes Element muss name=value enthalten; leere Elemente sind nicht erlaubt.",
+      "name": "Cookie-Namen müssen nichtleere HTTP-Tokens ohne Leerzeichen sein.",
+      "value": "Ungültiger Cookie-Wert: cookie-octet-Zeichen gemäß RFC 6265 verwenden, optional in passenden doppelten Anführungszeichen."
+    }
+  }
+}

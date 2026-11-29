@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "cookie-parser": {
+      "name": "Analizador de cabeceras Cookie de solicitudes HTTP",
+      "description": "Inspecciona cabeceras Cookie localmente, conserva el orden y los nombres repetidos y exporta la cabecera normalizada o JSON.",
+      "meta": {
+        "title": "Analizador de cabeceras Cookie de solicitudes HTTP",
+        "description": "Inspecciona cabeceras Cookie localmente, conserva el orden y los nombres repetidos y exporta la cabecera normalizada o JSON.",
+        "keywords": "analizador Cookie, cookies HTTP, cookies duplicadas, Cookie a JSON, RFC 6265, depuración"
+      }
+    }
+  },
+  "cookieParser": {
+    "input": "Cabecera Cookie o su valor",
+    "run": "Analizar cookies",
+    "pairs": "Pares de cookies",
+    "duplicates": "Nombres repetidos",
+    "table": "Cookies en el orden de entrada",
+    "name": "Nombre",
+    "value": "Valor",
+    "quoted": "Entre comillas",
+    "yes": "Sí",
+    "no": "No",
+    "header": "Cabecera normalizada",
+    "json": "Matriz JSON ordenada",
+    "empty": "Pega una cabecera Cookie o carga el ejemplo.",
+    "complete": "Cabecera Cookie analizada.",
+    "hint": "Solo ASCII; hasta 16.384 caracteres y 100 pares. El prefijo Cookie: es opcional.",
+    "helpTitle": "Sintaxis, alcance y privacidad",
+    "syntaxHelp": "Los nombres usan caracteres de token HTTP y distinguen mayúsculas. Los valores usan caracteres cookie-octet de RFC 6265, con comillas dobles opcionales; se permiten valores vacíos y signos igual adicionales. Se aceptan espacios y tabulaciones alrededor de la cabecera y de los pares separados por punto y coma, pero no dentro de nombres o valores. Se rechazan elementos vacíos, saltos de línea, separadores de coma y escapes con barra inversa.",
+    "scopeHelp": "La matriz JSON conserva el orden, los duplicados y las comillas (name, value, quoted). Se quitan las comillas de value; las secuencias de porcentaje y los signos más se conservan. Analiza Cookie de solicitudes, no Set-Cookie de respuestas. No permite deducir Domain, Path, caducidad, HttpOnly, Secure ni SameSite.",
+    "privacyHelp": "El procesamiento se realiza en esta página; no se leen ni cambian las cookies del navegador ni se guarda la entrada. Las cabeceras y los archivos exportados pueden contener credenciales de sesión: compártelos con cuidado.",
+    "duplicateHelp": "Los nombres repetidos se conservan exactamente, distinguiendo mayúsculas. Pueden proceder de rutas o dominios distintos; la herramienta no elige el valor que usará el servidor.",
+    "atPair": "Par {index}.",
+    "errors": {
+      "limit": "Usa como máximo 16.384 caracteres.",
+      "empty": "Introduce al menos un par de cookies.",
+      "characters": "Usa solo ASCII imprimible y tabulaciones; no se admiten saltos de línea, controles ni caracteres no ASCII.",
+      "count": "Usa como máximo 100 pares de cookies.",
+      "pair": "Cada elemento debe contener name=value; no se permiten elementos vacíos.",
+      "name": "Los nombres deben ser tokens HTTP no vacíos y sin espacios.",
+      "value": "Valor de cookie no válido: usa caracteres cookie-octet de RFC 6265, con comillas dobles emparejadas opcionales."
+    }
+  }
+}
