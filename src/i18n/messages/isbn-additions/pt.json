@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "isbn-converter": {
+      "name": "Validador e conversor de ISBN",
+      "description": "Valide ISBN-10 e ISBN-13, confira o dígito verificador e converta formatos compatíveis localmente.",
+      "meta": {
+        "title": "Validar e converter ISBN — ISBN-10 e ISBN-13",
+        "description": "Verifique os dígitos de ISBN-10 e ISBN-13 no navegador. Converta ISBN-10 para ISBN-13 e ISBN-13 com prefixo 978 para ISBN-10, copie ou baixe os resultados.",
+        "keywords": "validar ISBN, converter ISBN, ISBN-10, ISBN-13, número de livro, dígito verificador, 978, 979"
+      }
+    }
+  },
+  "isbn": {
+    "input": "ISBN do livro",
+    "run": "Validar e converter",
+    "format": "Formato de entrada",
+    "normalized": "ISBN sem separadores",
+    "checkDigit": "Dígito verificador",
+    "valid": "Formato e dígito verificador válidos",
+    "unavailable": "Indisponível",
+    "output": "Resumo da validação",
+    "emptyResult": "Insira um ISBN para verificar seu formato e convertê-lo.",
+    "hint": "Insira um ISBN de 10 ou 13 caracteres. Espaços ASCII e hífens são ignorados; x no final é aceito. Máximo: 100 caracteres. Pressione Enter para validar.",
+    "rules": "ISBN-10 usa módulo 11 (X vale 10); ISBN-13 alterna os pesos 1 e 3. A conversão recalcula o dígito verificador e preserva os zeros iniciais.",
+    "scope": "Verifica apenas formato e dígito, não a atribuição do número nem a existência do livro. Não consulta títulos nem adiciona hífens por grupo de registro. Omita o rótulo ISBN; ISBN-13 deve começar com 978 ou 979.",
+    "no10": "ISBN-13 com prefixo 979 não tem equivalente ISBN-10. O prefixo 979 sozinho não comprova que o número foi atribuído a um livro.",
+    "errors": {
+      "empty": "Insira um ISBN.",
+      "inputLimit": "A entrada excede 100 caracteres.",
+      "characters": "Use apenas dígitos ASCII, espaços e hífens; X só é permitido no final de ISBN-10.",
+      "length": "Após remover espaços e hífens, o ISBN deve ter 10 ou 13 caracteres.",
+      "prefix": "ISBN-13 deve começar com 978 ou 979.",
+      "checksum": "Dígito verificador incorreto. Último caractere esperado: {expected}."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'isbn-converter': 'ISBN ISBN10 ISBN13 book number checksum check digit convert 978 979 图书 书号 校验 转换 国际标准书号',
   'content-disposition-parser': 'HTTP Content-Disposition attachment inline filename filename* RFC 6266 RFC 8187 download international filename 下载 文件名 响应头 国际化 解析',
   'iso-duration-converter': 'ISO 8601 duration seconds milliseconds microseconds P1D PT1H PT90M elapsed time 时长 持续时间 秒 毫秒 微秒 转换',
   'cache-control-analyzer': 'HTTP Cache-Control cache caching CDN max-age s-maxage no-cache no-store stale while revalidate 缓存 缓存控制 响应头 有效期 浏览器 共享缓存',
@@ -68,6 +69,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['isbn-converter', 'luhn-checker', 'csv-table-editor', 'text-set-operations'],
   ['content-disposition-parser', 'http-header-parser', 'curl-converter', 'url-encoder-decoder', 'quoted-printable'],
   ['iso-duration-converter', 'time-converter', 'date-duration-calculator', 'iso-week-calculator', 'cron-expression-parser'],
   ['cache-control-analyzer', 'http-header-parser', 'curl-converter', 'nginx-cheatsheet'],

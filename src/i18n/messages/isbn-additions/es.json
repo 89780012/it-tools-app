@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "isbn-converter": {
+      "name": "Validador y conversor de ISBN",
+      "description": "Valida números de libros ISBN-10 e ISBN-13, comprueba el dígito de control y convierte formatos compatibles de forma local.",
+      "meta": {
+        "title": "Validador y conversor de ISBN — ISBN-10 e ISBN-13",
+        "description": "Comprueba el dígito de control de ISBN-10 e ISBN-13 en el navegador. Convierte ISBN-10 a ISBN-13 e ISBN-13 con prefijo 978 a ISBN-10; copia o descarga el resultado.",
+        "keywords": "validar ISBN, convertir ISBN, ISBN-10, ISBN-13, número de libro, dígito de control, 978, 979"
+      }
+    }
+  },
+  "isbn": {
+    "input": "Número ISBN del libro",
+    "run": "Validar y convertir",
+    "format": "Formato de entrada",
+    "normalized": "ISBN sin separadores",
+    "checkDigit": "Dígito de control",
+    "valid": "Formato y dígito de control válidos",
+    "unavailable": "No disponible",
+    "output": "Resumen de validación",
+    "emptyResult": "Introduce un ISBN para comprobar su formato y convertirlo.",
+    "hint": "Introduce un ISBN de 10 o 13 caracteres. Se ignoran espacios ASCII y guiones; se acepta x al final. Máximo: 100 caracteres. Pulsa Intro para validar.",
+    "rules": "ISBN-10 usa módulo 11 (X equivale a 10); ISBN-13 alterna pesos 1 y 3. La conversión recalcula el dígito de control y conserva los ceros iniciales.",
+    "scope": "Solo comprueba formato y dígito de control, no la asignación del número ni la existencia del libro. No busca títulos ni añade guiones por grupo registral. Omite la etiqueta ISBN; ISBN-13 debe empezar por 978 o 979.",
+    "no10": "Los ISBN-13 con 979 no tienen equivalente ISBN-10. El prefijo 979 por sí solo no demuestra que el número esté asignado a un libro.",
+    "errors": {
+      "empty": "Introduce un ISBN.",
+      "inputLimit": "La entrada supera los 100 caracteres.",
+      "characters": "Usa solo dígitos ASCII, espacios y guiones; X solo puede ir al final de un ISBN-10.",
+      "length": "Tras eliminar espacios y guiones, el ISBN debe tener 10 o 13 caracteres.",
+      "prefix": "ISBN-13 debe empezar por 978 o 979.",
+      "checksum": "Dígito de control incorrecto. Último carácter esperado: {expected}."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "isbn-converter": {
+      "name": "ISBN Validator & Converter",
+      "description": "Validate ISBN-10 and ISBN-13 book numbers, check their final digit and convert between compatible formats locally.",
+      "meta": {
+        "title": "ISBN Validator & Converter — Check ISBN-10 and ISBN-13",
+        "description": "Check ISBN-10 and ISBN-13 checksums in your browser. Convert ISBN-10 to ISBN-13 and 978 ISBN-13 to ISBN-10, then copy or download the results.",
+        "keywords": "ISBN validator, ISBN converter, ISBN-10, ISBN-13, book number, check digit, 978, 979"
+      }
+    }
+  },
+  "isbn": {
+    "input": "ISBN book number",
+    "run": "Validate and convert",
+    "format": "Input format",
+    "normalized": "Normalized ISBN",
+    "checkDigit": "Check digit",
+    "valid": "Format and checksum are valid",
+    "unavailable": "Not available",
+    "output": "Validation summary",
+    "emptyResult": "Enter an ISBN to check its format and convert it.",
+    "hint": "Enter one 10- or 13-character ISBN. ASCII spaces and hyphens are ignored; a final x is accepted. Maximum input: 100 characters. Press Enter to validate.",
+    "rules": "ISBN-10 uses modulo 11 (X means 10); ISBN-13 uses alternating weights 1 and 3. Conversion recalculates the check digit. Leading zeroes are preserved.",
+    "scope": "Checks format and checksum only, not whether a number is assigned or a book exists. No title lookup or registration-group hyphenation. Omit the ISBN label; ISBN-13 must start with 978 or 979.",
+    "no10": "979 ISBN-13 numbers have no ISBN-10 equivalent. The 979 prefix alone does not prove that a number is assigned to a book.",
+    "errors": {
+      "empty": "Enter an ISBN.",
+      "inputLimit": "Input exceeds 100 characters.",
+      "characters": "Use ASCII digits, spaces and hyphens only; X is allowed only as the last character of ISBN-10.",
+      "length": "After removing spaces and hyphens, the ISBN must contain 10 or 13 characters.",
+      "prefix": "ISBN-13 must start with 978 or 979.",
+      "checksum": "Incorrect check digit. Expected final character: {expected}."
+    }
+  }
+}

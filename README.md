@@ -2,7 +2,7 @@
 
 A multilingual online toolbox for developers. The application uses **React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui** on the frontend and a standalone **Go 1.25+** API server.
 
-The catalog contains **101 tools in 12 categories**, with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+The catalog contains **102 tools in 12 categories**, with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
 
 The latest expansion adds local file checksums, list set operations, chmod permissions, QR image reading, CSV/TSV editing, SQL INSERT generation, DNS comparison, live TLS inspection and WebSocket/SSE debugging. Existing pages include JSON repair/JSON5 conversion, visual Cron schedules with IANA time zones, HTTP authentication/form uploads/cURL export, image cropping/rotation/batch ZIP export, Java/Python/C# models and JSON Schema generation, text naming conversion and statistics. Global search supports Ctrl/Cmd+K and task aliases, with related tools selected by workflow.
 
@@ -153,6 +153,8 @@ openssl rand -hex 32
 在 `.env` 中配置 `CERTIFICATE_ISSUANCE_ENABLED=true`、`CERTIFICATE_ORIGIN`（工具站点的 HTTPS 来源，无尾部斜线，同时加入 `ALLOWED_ORIGINS`）、`CERTIFICATE_ACCESS_TOKEN`（随机口令）、`CERTIFICATE_ACME_EMAIL`、`CERTIFICATE_ACME_KEY_BASE64`（账户密钥的单行 Base64）和 `CERTIFICATE_ACME_ACCEPT_TOS=true`。将 `.env` 权限设为 `600`，重新运行 `bash deploy.sh`。先以 `CERTIFICATE_ACME_ENV=staging` 验证部署流程（测试证书不受浏览器信任），验证后切换为 `production` 并重新部署、创建新订单。
 
 请只通过可信的 HTTPS 工具站点签发，反向代理须保留 `Origin` 和 `Authorization` 请求头，不得记录这些凭证或缓存 `/api/certificates/` 的响应。该功能按单 Go 实例部署，订单和域名私钥仅在该实例内存中保留最多 30 分钟；刷新页面、过期或服务重启后需重新创建订单。ACME 账户密钥与下载的域名私钥不是同一个密钥。
+
+The ISBN Validator & Converter at `/tools/isbn-converter` (Chinese: `/zh/tools/isbn-converter`) checks ISBN-10/13 syntax and check digits locally, preserves leading zeroes, and converts ISBN-10 to ISBN-13 or 978 ISBN-13 to ISBN-10. It accepts ASCII spaces/hyphens and a lowercase final x; 979 numbers have no ISBN-10 equivalent. Includes example, clear, copy and summary download. Limit: 100 input characters. Validation does not confirm allocation or the existence of a book, perform title lookup, or add registration-group hyphenation. See [the implementation and verification record](docs/continuous-000102.md).
 
 ## Languages and SEO
 

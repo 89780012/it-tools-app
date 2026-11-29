@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "isbn-converter": {
+      "name": "Validatore e convertitore ISBN",
+      "description": "Verifica localmente ISBN-10 e ISBN-13, controlla la cifra finale e converte i formati compatibili.",
+      "meta": {
+        "title": "Verifica e conversione ISBN — ISBN-10 e ISBN-13",
+        "description": "Controlla le cifre di verifica ISBN-10 e ISBN-13 nel browser. Converti ISBN-10 in ISBN-13 e ISBN-13 con prefisso 978 in ISBN-10, poi copia o scarica i risultati.",
+        "keywords": "verifica ISBN, conversione ISBN, ISBN-10, ISBN-13, codice libro, cifra di controllo, 978, 979"
+      }
+    }
+  },
+  "isbn": {
+    "input": "Codice ISBN del libro",
+    "run": "Verifica e converti",
+    "format": "Formato di ingresso",
+    "normalized": "ISBN senza separatori",
+    "checkDigit": "Cifra di controllo",
+    "valid": "Formato e cifra di controllo validi",
+    "unavailable": "Non disponibile",
+    "output": "Riepilogo della verifica",
+    "emptyResult": "Inserisci un ISBN per verificarne il formato e convertirlo.",
+    "hint": "Inserisci un ISBN di 10 o 13 caratteri. Spazi ASCII e trattini vengono ignorati; è accettata una x finale. Massimo 100 caratteri. Premi Invio per verificare.",
+    "rules": "ISBN-10 usa il modulo 11 (X vale 10); ISBN-13 alterna i pesi 1 e 3. La conversione ricalcola la cifra di controllo e conserva gli zeri iniziali.",
+    "scope": "Controlla solo formato e cifra di controllo, non l’assegnazione del numero né l’esistenza del libro. Non cerca titoli e non aggiunge trattini per gruppo di registrazione. Ometti l’etichetta ISBN; ISBN-13 deve iniziare con 978 o 979.",
+    "no10": "Gli ISBN-13 con prefisso 979 non hanno un equivalente ISBN-10. Il solo prefisso 979 non dimostra che il numero sia assegnato a un libro.",
+    "errors": {
+      "empty": "Inserisci un ISBN.",
+      "inputLimit": "L’ingresso supera i 100 caratteri.",
+      "characters": "Usa solo cifre ASCII, spazi e trattini; X è ammessa solo alla fine di un ISBN-10.",
+      "length": "Rimossi spazi e trattini, l’ISBN deve contenere 10 o 13 caratteri.",
+      "prefix": "ISBN-13 deve iniziare con 978 o 979.",
+      "checksum": "Cifra di controllo errata. Ultimo carattere atteso: {expected}."
+    }
+  }
+}

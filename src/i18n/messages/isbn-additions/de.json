@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "isbn-converter": {
+      "name": "ISBN-Prüfer und -Konverter",
+      "description": "ISBN-10 und ISBN-13 lokal auf Format und Prüfziffer prüfen und zwischen kompatiblen Buchnummern umrechnen.",
+      "meta": {
+        "title": "ISBN prüfen und umrechnen — ISBN-10 und ISBN-13",
+        "description": "Prüfen Sie ISBN-10 und ISBN-13 im Browser. Wandeln Sie ISBN-10 in ISBN-13 und ISBN-13 mit 978 in ISBN-10 um und kopieren oder laden Sie die Ergebnisse herunter.",
+        "keywords": "ISBN prüfen, ISBN umrechnen, ISBN-10, ISBN-13, Buchnummer, Prüfziffer, 978, 979"
+      }
+    }
+  },
+  "isbn": {
+    "input": "ISBN des Buches",
+    "run": "Prüfen und umrechnen",
+    "format": "Eingabeformat",
+    "normalized": "ISBN ohne Trennzeichen",
+    "checkDigit": "Prüfziffer",
+    "valid": "Format und Prüfziffer sind gültig",
+    "unavailable": "Nicht verfügbar",
+    "output": "Prüfbericht",
+    "emptyResult": "Geben Sie eine ISBN ein, um sie zu prüfen und umzurechnen.",
+    "hint": "Eine ISBN mit 10 oder 13 Zeichen eingeben. ASCII-Leerzeichen und Bindestriche werden ignoriert; ein abschließendes x ist erlaubt. Höchstens 100 Zeichen. Mit Enter prüfen.",
+    "rules": "ISBN-10 verwendet Modulo 11 (X steht für 10), ISBN-13 abwechselnd die Gewichte 1 und 3. Die Umrechnung berechnet die Prüfziffer neu und erhält führende Nullen.",
+    "scope": "Geprüft werden nur Format und Prüfziffer, nicht die Vergabe der Nummer oder die Existenz eines Buches. Keine Titelsuche oder Bindestriche nach Registrierungsgruppe. Die Bezeichnung ISBN weglassen; ISBN-13 muss mit 978 oder 979 beginnen.",
+    "no10": "ISBN-13 mit 979 haben keine ISBN-10-Entsprechung. Das Präfix 979 allein belegt keine Vergabe an ein Buch.",
+    "errors": {
+      "empty": "Geben Sie eine ISBN ein.",
+      "inputLimit": "Die Eingabe überschreitet 100 Zeichen.",
+      "characters": "Nur ASCII-Ziffern, Leerzeichen und Bindestriche verwenden; X ist nur am Ende einer ISBN-10 erlaubt.",
+      "length": "Ohne Leerzeichen und Bindestriche muss die ISBN 10 oder 13 Zeichen enthalten.",
+      "prefix": "ISBN-13 muss mit 978 oder 979 beginnen.",
+      "checksum": "Falsche Prüfziffer. Erwartetes letztes Zeichen: {expected}."
+    }
+  }
+}

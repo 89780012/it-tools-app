@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "isbn-converter": {
+      "name": "Validateur et convertisseur ISBN",
+      "description": "Vérifiez localement les ISBN-10 et ISBN-13, contrôlez leur clé et convertissez les formats compatibles.",
+      "meta": {
+        "title": "Vérifier et convertir un ISBN — ISBN-10 et ISBN-13",
+        "description": "Vérifiez la clé des ISBN-10 et ISBN-13 dans le navigateur. Convertissez un ISBN-10 en ISBN-13 ou un ISBN-13 préfixé 978 en ISBN-10, puis copiez ou téléchargez le résultat.",
+        "keywords": "validation ISBN, conversion ISBN, ISBN-10, ISBN-13, numéro de livre, clé de contrôle, 978, 979"
+      }
+    }
+  },
+  "isbn": {
+    "input": "Numéro ISBN du livre",
+    "run": "Vérifier et convertir",
+    "format": "Format d’entrée",
+    "normalized": "ISBN sans séparateurs",
+    "checkDigit": "Clé de contrôle",
+    "valid": "Format et clé de contrôle valides",
+    "unavailable": "Indisponible",
+    "output": "Résumé de validation",
+    "emptyResult": "Saisissez un ISBN pour vérifier son format et le convertir.",
+    "hint": "Saisissez un ISBN de 10 ou 13 caractères. Les espaces ASCII et traits d’union sont ignorés ; le x final est accepté. Maximum : 100 caractères. Appuyez sur Entrée pour vérifier.",
+    "rules": "ISBN-10 utilise le modulo 11 (X vaut 10) ; ISBN-13 alterne les poids 1 et 3. La conversion recalcule la clé et conserve les zéros initiaux.",
+    "scope": "Vérifie uniquement le format et la clé, pas l’attribution du numéro ni l’existence du livre. Aucune recherche de titre ni séparation par groupe d’enregistrement. Omettez le libellé ISBN ; un ISBN-13 doit commencer par 978 ou 979.",
+    "no10": "Les ISBN-13 commençant par 979 n’ont pas d’équivalent ISBN-10. Le préfixe 979 seul ne prouve pas l’attribution du numéro à un livre.",
+    "errors": {
+      "empty": "Saisissez un ISBN.",
+      "inputLimit": "La saisie dépasse 100 caractères.",
+      "characters": "Utilisez uniquement des chiffres ASCII, espaces et traits d’union ; X est autorisé uniquement à la fin d’un ISBN-10.",
+      "length": "Après suppression des espaces et traits d’union, l’ISBN doit compter 10 ou 13 caractères.",
+      "prefix": "Un ISBN-13 doit commencer par 978 ou 979.",
+      "checksum": "Clé incorrecte. Dernier caractère attendu : {expected}."
+    }
+  }
+}
