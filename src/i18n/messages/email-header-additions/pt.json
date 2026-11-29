@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "Descodificador de cabeçalhos de email",
+      "description": "Descodifique localmente assuntos e nomes RFC 2047, com Base64, codificação Q e diagnóstico do conjunto de caracteres de cada palavra.",
+      "meta": {
+        "title": "Descodificador de cabeçalhos de email",
+        "description": "Descodifique localmente assuntos e nomes RFC 2047, com Base64, codificação Q e diagnóstico do conjunto de caracteres de cada palavra.",
+        "keywords": "descodificar cabeçalho email, RFC 2047, palavra codificada MIME, assunto, Base64, codificação Q, conjunto de caracteres"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "Valor do cabeçalho",
+    "hint": "Cole um assunto ou nome de apresentação. As linhas de continuação devem começar por espaço ou tabulação; o texto Unicode é preservado.",
+    "run": "Descodificar cabeçalho",
+    "decoded": "Texto descodificado",
+    "report": "Relatório de descodificação",
+    "count": "Palavras codificadas descodificadas: {count}",
+    "word": "Palavra codificada {index}",
+    "source": "Palavra original",
+    "charset": "Conjunto declarado → utilizado",
+    "encoding": "Codificação de transferência",
+    "bytes": "Bytes descodificados",
+    "empty": "Introduza um valor de cabeçalho para descodificar.",
+    "helpTitle": "Sintaxe e conjuntos de caracteres suportados",
+    "formatHelp": "Suporta palavras RFC 2047 =?charset?B?Base64?= e =?charset?Q?text?=. Em Q, o sublinhado representa um espaço e =HH um byte. Os espaços entre palavras codificadas adjacentes são removidos; o restante é preservado. Limites: 20000 unidades UTF-16, 100 palavras e 75 caracteres ASCII por palavra. Dados vazios e sequências malformadas são rejeitados, sem exportação parcial.",
+    "charsetHelp": "Utiliza o TextDecoder do navegador em modo estrito: UTF-8, Windows-1252, Shift_JIS, GB18030 e outras etiquetas suportadas. ASCII/us-ascii rejeita bytes superiores a 127. As restantes etiquetas seguem WHATWG: ISO-8859-1 é resolvido como Windows-1252. O relatório mostra ambas. Conjuntos não suportados e sequências inválidas geram erros; o BOM é preservado.",
+    "scopeHelp": "Descodifica apenas texto. Não analisa mensagens completas nem valida a posição das palavras codificadas na sintaxe de endereços ou cabeçalhos, não autentica remetentes, não apresenta HTML nem higieniza texto para cabeçalhos de saída. O quoted-printable do corpo MIME é um formato separado.",
+    "errors": {
+      "required": "Introduza um valor de cabeçalho.",
+      "limit": "Limite: 20000 unidades UTF-16 e 100 palavras codificadas.",
+      "newline": "Só são permitidas continuações iniciadas por espaço ou tabulação; remova as outras quebras de linha e controlos ASCII.",
+      "syntax": "Palavra {word}: utilize =?charset?B?data?= ou =?charset?Q?data?= com dados ASCII não vazios, sem espaços nem pontos de interrogação literais.",
+      "wordLength": "Palavra {word}: cada palavra codificada pode ter até 75 caracteres ASCII.",
+      "base64": "Palavra {word}: utilize Base64 padrão canónico com o preenchimento necessário e bits de preenchimento a zero.",
+      "q": "Palavra {word}: cada escape Q deve ser = seguido de dois dígitos hexadecimais.",
+      "charset": "Palavra {word}: o navegador não suporta esta etiqueta de conjunto de caracteres.",
+      "decode": "Palavra {word}: os bytes são inválidos para o conjunto de caracteres declarado."
+    }
+  }
+}

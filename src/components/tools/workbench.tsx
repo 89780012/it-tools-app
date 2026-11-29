@@ -109,11 +109,13 @@ export function Output({
   filename = 'result.txt',
   label,
   allowEmpty = false,
+  dir = 'ltr',
 }: {
   value: string
   filename?: string
   label?: string
   allowEmpty?: boolean
+  dir?: 'ltr' | 'rtl' | 'auto'
 }) {
   const t = useTranslations('workbench')
   const [notice, setNotice] = useState('')
@@ -128,7 +130,7 @@ export function Output({
           readOnly
           value={value}
           className="min-h-64 font-mono text-sm"
-          dir="ltr"
+          dir={dir}
         />
       </label>
       <div className="flex flex-wrap gap-2">

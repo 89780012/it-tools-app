@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "Decodificador de cabeceras de correo",
+      "description": "Decodifica asuntos y nombres RFC 2047 localmente, con Base64, codificación Q y diagnóstico del juego de caracteres de cada palabra.",
+      "meta": {
+        "title": "Decodificador de cabeceras de correo",
+        "description": "Decodifica asuntos y nombres RFC 2047 localmente, con Base64, codificación Q y diagnóstico del juego de caracteres de cada palabra.",
+        "keywords": "decodificar cabecera correo, RFC 2047, palabra codificada MIME, asunto, Base64, codificación Q, juego de caracteres"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "Valor de la cabecera",
+    "hint": "Pega un asunto o nombre para mostrar. Las continuaciones deben empezar con un espacio o tabulador; el texto Unicode se conserva.",
+    "run": "Decodificar cabecera",
+    "decoded": "Texto decodificado",
+    "report": "Informe de decodificación",
+    "count": "Palabras codificadas decodificadas: {count}",
+    "word": "Palabra codificada {index}",
+    "source": "Palabra original",
+    "charset": "Juego declarado → resuelto",
+    "encoding": "Codificación de transferencia",
+    "bytes": "Bytes decodificados",
+    "empty": "Introduce un valor de cabecera.",
+    "helpTitle": "Sintaxis y juegos de caracteres admitidos",
+    "formatHelp": "Admite palabras RFC 2047 =?charset?B?Base64?= y =?charset?Q?text?=. En Q, el guion bajo significa espacio y =HH representa un byte. Se omite el espacio entre palabras codificadas adyacentes; el resto se conserva. Límites: 20000 unidades UTF-16, 100 palabras y 75 caracteres ASCII por palabra. Se rechazan datos vacíos y secuencias mal formadas, sin exportar resultados parciales.",
+    "charsetHelp": "Usa TextDecoder del navegador con errores estrictos: UTF-8, Windows-1252, Shift_JIS, GB18030 y otras etiquetas compatibles. ASCII/us-ascii rechaza bytes superiores a 127. Las demás etiquetas siguen los mapeos WHATWG: ISO-8859-1 se resuelve como Windows-1252. El informe muestra ambas etiquetas. Los juegos no admitidos y los bytes inválidos generan errores; se conserva el BOM.",
+    "scopeHelp": "Solo decodifica texto. No analiza mensajes completos ni valida la ubicación de palabras codificadas en direcciones o cabeceras, autentica remitentes, muestra HTML ni sanea texto para enviarlo como cabecera. El quoted-printable del cuerpo MIME es otro formato.",
+    "errors": {
+      "required": "Introduce un valor de cabecera.",
+      "limit": "Límite: 20000 unidades UTF-16 y 100 palabras codificadas.",
+      "newline": "Solo se permiten continuaciones que empiecen con espacio o tabulador; elimina los demás saltos de línea y controles ASCII.",
+      "syntax": "Palabra {word}: usa =?charset?B?data?= o =?charset?Q?data?= con datos ASCII no vacíos, sin espacios ni signos de interrogación literales.",
+      "wordLength": "Palabra {word}: máximo 75 caracteres ASCII por palabra codificada.",
+      "base64": "Palabra {word}: usa Base64 estándar canónico con el relleno necesario y bits de relleno a cero.",
+      "q": "Palabra {word}: cada escape Q debe ser = seguido de dos dígitos hexadecimales.",
+      "charset": "Palabra {word}: el navegador no admite esta etiqueta de juego de caracteres.",
+      "decode": "Palabra {word}: los bytes no son válidos para el juego de caracteres declarado."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "Decodificatore di intestazioni email",
+      "description": "Decodifica localmente oggetti e nomi RFC 2047, con Base64, codifica Q e diagnostica del set di caratteri di ogni parola.",
+      "meta": {
+        "title": "Decodificatore di intestazioni email",
+        "description": "Decodifica localmente oggetti e nomi RFC 2047, con Base64, codifica Q e diagnostica del set di caratteri di ogni parola.",
+        "keywords": "decodifica intestazioni email, RFC 2047, parola codificata MIME, oggetto, Base64, codifica Q, set di caratteri"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "Valore dell’intestazione",
+    "hint": "Incolla un oggetto o un nome visualizzato. Le righe di continuazione devono iniziare con spazio o tabulazione; il normale testo Unicode viene conservato.",
+    "run": "Decodifica intestazione",
+    "decoded": "Testo decodificato",
+    "report": "Rapporto di decodifica",
+    "count": "Parole codificate decodificate: {count}",
+    "word": "Parola codificata {index}",
+    "source": "Parola originale",
+    "charset": "Set dichiarato → effettivo",
+    "encoding": "Codifica di trasferimento",
+    "bytes": "Byte decodificati",
+    "empty": "Inserisci un valore di intestazione da decodificare.",
+    "helpTitle": "Sintassi e set di caratteri supportati",
+    "formatHelp": "Supporta parole RFC 2047 =?charset?B?Base64?= e =?charset?Q?text?=. In Q, il trattino basso indica uno spazio e =HH un byte. Gli spazi tra parole codificate adiacenti vengono rimossi; il resto è conservato. Limiti: 20000 unità UTF-16, 100 parole e 75 caratteri ASCII per parola. Dati vuoti e sequenze malformate vengono rifiutati senza esportare risultati parziali.",
+    "charsetHelp": "Usa TextDecoder del browser in modalità rigorosa: UTF-8, Windows-1252, Shift_JIS, GB18030 e altre etichette supportate. ASCII/us-ascii rifiuta byte superiori a 127. Le altre etichette seguono WHATWG: ISO-8859-1 viene risolto in Windows-1252. Il rapporto mostra entrambe le etichette. Set non supportati e sequenze non valide generano errori; il BOM viene conservato.",
+    "scopeHelp": "Decodifica solo testo. Non analizza messaggi completi né verifica dove siano ammesse parole codificate nella sintassi di indirizzi o intestazioni, non autentica mittenti, non visualizza HTML e non ripulisce testo per intestazioni in uscita. Il quoted-printable del corpo MIME è un formato separato.",
+    "errors": {
+      "required": "Inserisci un valore di intestazione.",
+      "limit": "Limite: 20000 unità UTF-16 e 100 parole codificate.",
+      "newline": "Sono ammesse solo continuazioni che iniziano con spazio o tabulazione; rimuovi altri ritorni a capo e controlli ASCII.",
+      "syntax": "Parola {word}: usa =?charset?B?data?= o =?charset?Q?data?= con dati ASCII non vuoti, senza spazi o punti interrogativi letterali.",
+      "wordLength": "Parola {word}: una parola codificata può contenere al massimo 75 caratteri ASCII.",
+      "base64": "Parola {word}: usa Base64 standard canonico con il padding richiesto e bit di padding a zero.",
+      "q": "Parola {word}: ogni escape Q deve essere = seguito da due cifre esadecimali.",
+      "charset": "Parola {word}: il browser non supporta questa etichetta di set di caratteri.",
+      "decode": "Parola {word}: i byte non sono validi per il set di caratteri dichiarato."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "Email Header Decoder",
+      "description": "Decode RFC 2047 email subjects and display names locally, with Base64/Q encoding and per-word charset diagnostics.",
+      "meta": {
+        "title": "Email Header Decoder",
+        "description": "Decode RFC 2047 email subjects and display names locally, with Base64/Q encoding and per-word charset diagnostics.",
+        "keywords": "email header decoder, RFC 2047, MIME encoded word, subject, Base64, Q encoding, charset"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "Header value",
+    "hint": "Paste a subject or display-name value. Continuation lines must begin with a space or tab; ordinary Unicode text is preserved.",
+    "run": "Decode header",
+    "decoded": "Decoded text",
+    "report": "Decoding report",
+    "count": "Encoded words decoded: {count}",
+    "word": "Encoded word {index}",
+    "source": "Original word",
+    "charset": "Declared → resolved charset",
+    "encoding": "Transfer encoding",
+    "bytes": "Decoded bytes",
+    "empty": "Enter a header value to decode.",
+    "helpTitle": "Supported syntax and character sets",
+    "formatHelp": "Supports RFC 2047 =?charset?B?Base64?= and =?charset?Q?text?= words. In Q encoding, underscores mean spaces and =HH means one byte. Whitespace between adjacent encoded words is removed; other text and spacing are preserved. Limits: 20000 UTF-16 input units, 100 words, 75 ASCII characters per word. Empty encoded payloads and malformed candidates are rejected; no partial output is exported.",
+    "charsetHelp": "Uses the browser TextDecoder with fatal decoding: UTF-8, Windows-1252, Shift_JIS, GB18030 and other browser-supported labels. ASCII/us-ascii rejects bytes above 127. Other labels follow WHATWG mappings, so ISO-8859-1 resolves to Windows-1252. The report shows both labels. Unsupported charsets and invalid byte sequences are errors; BOM characters are preserved.",
+    "scopeHelp": "Decodes text only. It does not parse full messages or validate where encoded words are permitted in address/header grammar, authenticate senders, render HTML, or sanitize decoded text for reuse in outgoing headers. MIME body quoted-printable is a separate format.",
+    "errors": {
+      "required": "Enter a header value.",
+      "limit": "Limit: 20000 UTF-16 input units and 100 encoded words.",
+      "newline": "Only folded continuation lines starting with a space or tab are allowed; remove other line breaks and ASCII control characters.",
+      "syntax": "Word {word}: use a nonempty ASCII =?charset?B?data?= or =?charset?Q?data?= word without spaces or literal question marks in the payload.",
+      "wordLength": "Word {word}: an encoded word may contain at most 75 ASCII characters.",
+      "base64": "Word {word}: use canonical standard Base64, including required padding and zero pad bits.",
+      "q": "Word {word}: each Q escape must be = followed by two hexadecimal digits.",
+      "charset": "Word {word}: this charset label is unsupported by the browser.",
+      "decode": "Word {word}: the decoded bytes are invalid for the declared charset."
+    }
+  }
+}

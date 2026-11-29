@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "电子邮件头解码器",
+      "description": "在本地解码 RFC 2047 邮件主题和显示名称，支持 Base64、Q 编码及逐个编码词的字符集诊断。",
+      "meta": {
+        "title": "电子邮件头解码器",
+        "description": "在本地解码 RFC 2047 邮件主题和显示名称，支持 Base64、Q 编码及逐个编码词的字符集诊断。",
+        "keywords": "邮件头解码, RFC 2047, MIME编码词, 邮件主题乱码, Base64, Q编码, 字符集"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "邮件头字段值",
+    "hint": "粘贴主题或显示名称的字段值。续行必须以空格或制表符开头；普通 Unicode 文本会原样保留。",
+    "run": "解码邮件头",
+    "decoded": "解码文本",
+    "report": "解码报告",
+    "count": "已解码的编码词：{count} 个",
+    "word": "编码词 {index}",
+    "source": "原始编码词",
+    "charset": "声明字符集 → 实际字符集",
+    "encoding": "传输编码",
+    "bytes": "解码字节数",
+    "empty": "输入邮件头字段值开始解码。",
+    "helpTitle": "支持的语法与字符集",
+    "formatHelp": "支持 RFC 2047 的 =?charset?B?Base64?= 和 =?charset?Q?text?= 编码词。Q 编码中，下划线表示空格，=HH 表示一个字节。相邻编码词间的空白会被移除，其他文本和间距保留。限制：输入 20000 个 UTF-16 单元、100 个编码词，每词最多 75 个 ASCII 字符。不接受空载荷或格式错误的候选编码词，也不导出部分结果。",
+    "charsetHelp": "使用浏览器 TextDecoder 严格解码，支持 UTF-8、Windows-1252、Shift_JIS、GB18030 等浏览器可识别的标签。ASCII/us-ascii 不允许超过 127 的字节。其他标签遵循 WHATWG 映射，例如 ISO-8859-1 实际使用 Windows-1252；报告列出声明与实际字符集。不支持的字符集或无效字节序列会报错，BOM 字符保留。",
+    "scopeHelp": "仅解码文本，不解析整封邮件、不验证地址或邮件头语法中编码词的位置、不认证发件人、不渲染 HTML，也不将解码文本净化为可直接发送的邮件头。邮件正文的 quoted-printable 是另一种格式。",
+    "errors": {
+      "required": "请输入邮件头字段值。",
+      "limit": "上限：20000 个 UTF-16 输入单元和 100 个编码词。",
+      "newline": "仅允许以空格或制表符开头的折叠续行；请移除其他换行和 ASCII 控制字符。",
+      "syntax": "编码词 {word}：请使用非空 ASCII 格式 =?charset?B?data?= 或 =?charset?Q?data?=，载荷不能含空格或字面问号。",
+      "wordLength": "编码词 {word}：每个编码词最多 75 个 ASCII 字符。",
+      "base64": "编码词 {word}：请使用规范的标准 Base64，包含必要填充且填充位为零。",
+      "q": "编码词 {word}：Q 转义必须为等号后跟两位十六进制数字。",
+      "charset": "编码词 {word}：浏览器不支持此字符集标签。",
+      "decode": "编码词 {word}：解码字节不符合声明的字符集。"
+    }
+  }
+}

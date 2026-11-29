@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "E-Mail-Header-Decoder",
+      "description": "RFC-2047-Betreffzeilen und Anzeigenamen lokal dekodieren: Base64, Q-Kodierung und Zeichensatzdiagnose für jedes kodierte Wort.",
+      "meta": {
+        "title": "E-Mail-Header-Decoder",
+        "description": "RFC-2047-Betreffzeilen und Anzeigenamen lokal dekodieren: Base64, Q-Kodierung und Zeichensatzdiagnose für jedes kodierte Wort.",
+        "keywords": "E-Mail Header dekodieren, RFC 2047, MIME kodiertes Wort, Betreff, Base64, Q-Kodierung, Zeichensatz"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "Header-Wert",
+    "hint": "Betreff oder Anzeigenamen einfügen. Fortsetzungszeilen müssen mit Leerzeichen oder Tabulator beginnen; normaler Unicode-Text bleibt erhalten.",
+    "run": "Header dekodieren",
+    "decoded": "Dekodierter Text",
+    "report": "Dekodierungsbericht",
+    "count": "Dekodierte Wörter: {count}",
+    "word": "Kodiertes Wort {index}",
+    "source": "Ursprüngliches Wort",
+    "charset": "Angegebener → verwendeter Zeichensatz",
+    "encoding": "Übertragungskodierung",
+    "bytes": "Dekodierte Bytes",
+    "empty": "Einen Header-Wert zum Dekodieren eingeben.",
+    "helpTitle": "Unterstützte Syntax und Zeichensätze",
+    "formatHelp": "Unterstützt RFC-2047-Wörter wie =?charset?B?Base64?= und =?charset?Q?text?=. Bei Q steht der Unterstrich für ein Leerzeichen und =HH für ein Byte. Leerraum zwischen benachbarten kodierten Wörtern entfällt; sonstiger Text bleibt erhalten. Grenzen: 20000 UTF-16-Einheiten, 100 Wörter und 75 ASCII-Zeichen je Wort. Leere Nutzdaten und fehlerhafte Kandidaten werden ohne Teilausgabe abgewiesen.",
+    "charsetHelp": "Verwendet den TextDecoder des Browsers mit strikter Fehlerbehandlung: UTF-8, Windows-1252, Shift_JIS, GB18030 und weitere unterstützte Bezeichnungen. ASCII/us-ascii weist Bytes über 127 zurück. Sonstige Bezeichnungen folgen WHATWG-Zuordnungen: ISO-8859-1 wird zu Windows-1252. Der Bericht zeigt beide Namen. Unbekannte Zeichensätze und ungültige Bytefolgen führen zu Fehlern; BOM-Zeichen bleiben erhalten.",
+    "scopeHelp": "Dekodiert nur Text. Vollständige Nachrichten und die zulässige Position kodierter Wörter in Adressen oder Headern werden nicht geprüft. Absender werden nicht authentifiziert, HTML wird nicht gerendert und Text wird nicht für ausgehende Header bereinigt. Quoted-printable für MIME-Nachrichtentext ist ein eigenes Format.",
+    "errors": {
+      "required": "Einen Header-Wert eingeben.",
+      "limit": "Grenze: 20000 UTF-16-Einheiten und 100 kodierte Wörter.",
+      "newline": "Nur Fortsetzungszeilen mit führendem Leerzeichen oder Tabulator sind erlaubt; sonstige Umbrüche und ASCII-Steuerzeichen entfernen.",
+      "syntax": "Wort {word}: nichtleere ASCII-Daten in =?charset?B?data?= oder =?charset?Q?data?= verwenden, ohne Leerzeichen oder wörtliche Fragezeichen in den Nutzdaten.",
+      "wordLength": "Wort {word}: Ein kodiertes Wort darf höchstens 75 ASCII-Zeichen enthalten.",
+      "base64": "Wort {word}: kanonisches Standard-Base64 mit erforderlicher Auffüllung und Nullbits verwenden.",
+      "q": "Wort {word}: Auf jedes Q-Escape = müssen zwei Hexadezimalziffern folgen.",
+      "charset": "Wort {word}: Der Browser unterstützt diese Zeichensatzbezeichnung nicht.",
+      "decode": "Wort {word}: Die Bytes sind für den angegebenen Zeichensatz ungültig."
+    }
+  }
+}

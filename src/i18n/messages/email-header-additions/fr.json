@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "email-header-decoder": {
+      "name": "Décodeur d’en-têtes de courriel",
+      "description": "Décodez localement les objets et noms RFC 2047, avec Base64, encodage Q et diagnostic du jeu de caractères de chaque mot.",
+      "meta": {
+        "title": "Décodeur d’en-têtes de courriel",
+        "description": "Décodez localement les objets et noms RFC 2047, avec Base64, encodage Q et diagnostic du jeu de caractères de chaque mot.",
+        "keywords": "décodeur en-tête courriel, RFC 2047, mot encodé MIME, objet, Base64, encodage Q, jeu de caractères"
+      }
+    }
+  },
+  "emailHeader": {
+    "input": "Valeur de l’en-tête",
+    "hint": "Collez un objet ou un nom d’affichage. Les lignes de continuation doivent commencer par une espace ou une tabulation ; le texte Unicode est conservé.",
+    "run": "Décoder l’en-tête",
+    "decoded": "Texte décodé",
+    "report": "Rapport de décodage",
+    "count": "Mots encodés décodés : {count}",
+    "word": "Mot encodé {index}",
+    "source": "Mot d’origine",
+    "charset": "Jeu déclaré → utilisé",
+    "encoding": "Encodage de transfert",
+    "bytes": "Octets décodés",
+    "empty": "Saisissez une valeur d’en-tête à décoder.",
+    "helpTitle": "Syntaxe et jeux de caractères pris en charge",
+    "formatHelp": "Accepte les mots RFC 2047 =?charset?B?Base64?= et =?charset?Q?text?=. En Q, le soulignement représente une espace et =HH un octet. Les blancs entre mots encodés adjacents sont supprimés ; le reste est conservé. Limites : 20000 unités UTF-16, 100 mots et 75 caractères ASCII par mot. Les données vides et les candidats mal formés sont rejetés, sans export partiel.",
+    "charsetHelp": "Utilise TextDecoder du navigateur en mode strict : UTF-8, Windows-1252, Shift_JIS, GB18030 et autres libellés reconnus. ASCII/us-ascii refuse les octets supérieurs à 127. Les autres libellés suivent WHATWG : ISO-8859-1 est résolu en Windows-1252. Le rapport indique les deux libellés. Les jeux non pris en charge et les séquences invalides produisent une erreur ; le BOM est conservé.",
+    "scopeHelp": "Décode uniquement du texte. N’analyse pas les messages complets ni la position autorisée des mots encodés dans les adresses ou en-têtes, n’authentifie pas l’expéditeur, n’affiche pas de HTML et n’assainit pas le texte pour un en-tête sortant. Le quoted-printable du corps MIME est un format distinct.",
+    "errors": {
+      "required": "Saisissez une valeur d’en-tête.",
+      "limit": "Limite : 20000 unités UTF-16 et 100 mots encodés.",
+      "newline": "Seules les continuations commençant par une espace ou tabulation sont autorisées ; retirez les autres sauts de ligne et contrôles ASCII.",
+      "syntax": "Mot {word} : utilisez =?charset?B?data?= ou =?charset?Q?data?= avec des données ASCII non vides, sans espace ni point d’interrogation littéral.",
+      "wordLength": "Mot {word} : un mot encodé ne peut dépasser 75 caractères ASCII.",
+      "base64": "Mot {word} : utilisez du Base64 standard canonique avec le remplissage requis et des bits de remplissage nuls.",
+      "q": "Mot {word} : chaque échappement Q doit être = suivi de deux chiffres hexadécimaux.",
+      "charset": "Mot {word} : le navigateur ne reconnaît pas ce jeu de caractères.",
+      "decode": "Mot {word} : les octets ne sont pas valides pour le jeu de caractères déclaré."
+    }
+  }
+}
