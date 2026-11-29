@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "Convertisseur INI ↔ JSON",
+      "description": "Convertissez localement INI et JSON en conservant les chaînes et les sections, puis copiez ou téléchargez le résultat.",
+      "meta": {
+        "title": "Convertisseur INI ↔ JSON",
+        "description": "Convertissez localement INI et JSON en conservant les chaînes et les sections, puis copiez ou téléchargez le résultat.",
+        "keywords": "Convertisseur INI ↔ JSON, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "Sens de conversion",
+    "data": "Configuration source",
+    "convert": "Convertir",
+    "output": "Résultat de conversion",
+    "emptyResult": "Saisissez une configuration puis convertissez-la.",
+    "hint": "Maximum : {limit} unités UTF-16 et {entries} entrées, sections comprises.",
+    "line": "Ligne {line} :",
+    "count": "Entrées (sections comprises) : {count}",
+    "rules": "Dialecte INI : key=value, [section] et commentaires sur une ligne entière avec ; ou #. Les noms sont sensibles à la casse ; les points sont littéraux. Les valeurs restent des chaînes. Les espaces externes des valeurs sans guillemets sont retirés ; #, ; et les barres obliques inverses restent littéraux. Les valeurs entre guillemets doubles utilisent les échappements JSON. Les commentaires en fin de ligne ne sont pas interprétés. Les sections répétées et clés en double sont refusées ; commentaires et mise en forme sont perdus.",
+    "jsonRules": "JSON doit être un objet de chaînes et de sections contenant des chaînes. Nombres, booléens, null, tableaux et imbrications plus profondes sont refusés. Le fichier INI généré utilise des guillemets et échappements JSON pour chaque valeur ; vérifiez leur prise en charge par votre lecteur. Un objet JSON vide produit un INI contenant seulement un commentaire.",
+    "empty": "Saisissez une configuration.",
+    "inputLimit": "La source dépasse 100 000 unités UTF-16.",
+    "entryLimit": "La configuration dépasse 5 000 entrées, sections comprises.",
+    "syntax": "Format attendu : key=value, [section] ou chaîne JSON valide entre guillemets doubles sans texte final.",
+    "duplicate": "Clé en double, section répétée ou collision avec une clé globale.",
+    "invalidJson": "Saisissez un JSON valide.",
+    "shape": "Utilisez un objet JSON de chaînes ou un seul niveau de sections contenant uniquement des chaînes.",
+    "name": "Les noms doivent être non vides, sans espaces externes, caractères de contrôle, crochets, =, guillemets doubles, ; ou #."
+  }
+}

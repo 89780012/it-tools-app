@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "INI ↔ JSON 转换器",
+      "description": "在本地双向转换 INI 配置与 JSON，保留字符串值和配置节，支持复制及下载。",
+      "meta": {
+        "title": "INI ↔ JSON 转换器",
+        "description": "在本地双向转换 INI 配置与 JSON，保留字符串值和配置节，支持复制及下载。",
+        "keywords": "INI ↔ JSON 转换器, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "转换方向",
+    "data": "配置输入",
+    "convert": "转换",
+    "output": "转换结果",
+    "emptyResult": "输入配置并转换以查看结果。",
+    "hint": "最多 {limit} 个 UTF-16 输入单元、{entries} 个条目（含配置节）。",
+    "line": "第 {line} 行：",
+    "count": "条目数（含配置节）：{count}",
+    "rules": "INI 方言：支持 key=value、[section] 及整行 ; 或 # 注释。名称区分大小写，点号按字面处理。值均为字符串；未加引号的值去除首尾空白，其中的 #、; 和反斜杠均保留。双引号值使用 JSON 字符串转义。不解析行尾注释。拒绝重复配置节及重复键；不保留注释和原始排版。",
+    "jsonRules": "JSON 须为对象，值为字符串或仅含字符串的一级配置节对象。不接受数字、布尔值、null、数组或更深嵌套。生成的 INI 为所有值添加双引号并使用 JSON 转义，请确认目标 INI 读取器支持此方言。空 JSON 对象生成仅含注释的 INI 文件。",
+    "empty": "请输入配置。",
+    "inputLimit": "输入超过 100,000 个 UTF-16 单元。",
+    "entryLimit": "配置超过 5,000 个条目（含配置节）。",
+    "syntax": "应为 key=value、[section] 或无尾随文本的合法 JSON 双引号字符串。",
+    "duplicate": "存在重复键、重复配置节，或配置节与全局键重名。",
+    "invalidJson": "请输入合法 JSON。",
+    "shape": "请使用 JSON 对象，值为字符串或仅含字符串的一级配置节对象。",
+    "name": "名称不得为空或含首尾空白、控制字符、方括号、等号、双引号、; 或 #。"
+  }
+}

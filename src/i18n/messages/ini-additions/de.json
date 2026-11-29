@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "INI ↔ JSON Konverter",
+      "description": "INI-Konfigurationen und JSON lokal konvertieren, Zeichenketten und Abschnitte erhalten sowie Ergebnisse kopieren oder herunterladen.",
+      "meta": {
+        "title": "INI ↔ JSON Konverter",
+        "description": "INI-Konfigurationen und JSON lokal konvertieren, Zeichenketten und Abschnitte erhalten sowie Ergebnisse kopieren oder herunterladen.",
+        "keywords": "INI ↔ JSON Konverter, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "Konvertierungsrichtung",
+    "data": "Konfigurationseingabe",
+    "convert": "Konvertieren",
+    "output": "Konvertierungsergebnis",
+    "emptyResult": "Konfiguration eingeben und konvertieren.",
+    "hint": "Maximal {limit} UTF-16-Einheiten und {entries} Einträge einschließlich Abschnitten.",
+    "line": "Zeile {line}:",
+    "count": "Einträge (mit Abschnitten): {count}",
+    "rules": "INI-Dialekt: key=value, [section] und ganzzeilige Kommentare mit ; oder #. Namen unterscheiden Groß-/Kleinschreibung; Punkte sind wörtlich. Werte bleiben Zeichenketten. Unzitierte Werte werden außen getrimmt; #, ; und Backslashes bleiben im Wert erhalten. Doppelt zitierte Werte verwenden JSON-Escapes. Nachgestellte Kommentare werden nicht interpretiert. Wiederholte Abschnitte und doppelte Schlüssel werden abgelehnt; Kommentare und Formatierung entfallen.",
+    "jsonRules": "JSON muss ein Objekt aus Zeichenketten und Abschnittsobjekten mit Zeichenketten sein. Zahlen, boolesche Werte, null, Arrays und tiefere Verschachtelung sind unzulässig. Erzeugtes INI zitiert alle Werte mit JSON-Escapes; prüfen Sie die Unterstützung im Zielprogramm. Leere JSON-Objekte ergeben eine INI-Datei nur mit Kommentar.",
+    "empty": "Konfiguration eingeben.",
+    "inputLimit": "Eingabe überschreitet 100.000 UTF-16-Einheiten.",
+    "entryLimit": "Mehr als 5.000 Einträge einschließlich Abschnitten.",
+    "syntax": "Erwartet: key=value, [section] oder gültige JSON-Zeichenkette in doppelten Anführungszeichen ohne nachfolgenden Text.",
+    "duplicate": "Doppelter Schlüssel, wiederholter Abschnitt oder Namenskollision mit globalem Schlüssel.",
+    "invalidJson": "Gültiges JSON eingeben.",
+    "shape": "JSON-Objekt mit Zeichenketten oder einer Ebene von Abschnittsobjekten mit Zeichenketten verwenden.",
+    "name": "Namen dürfen nicht leer sein und keine äußeren Leerzeichen, Steuerzeichen, Klammern, =, doppelte Anführungszeichen, ; oder # enthalten."
+  }
+}

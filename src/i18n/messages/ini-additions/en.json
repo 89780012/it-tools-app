@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "INI ↔ JSON Converter",
+      "description": "Convert INI configuration files and JSON locally, preserving string values and sections. Copy or download either format.",
+      "meta": {
+        "title": "INI ↔ JSON Converter",
+        "description": "Convert INI configuration files and JSON locally, preserving string values and sections. Copy or download either format.",
+        "keywords": "INI ↔ JSON Converter, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "Conversion direction",
+    "data": "Configuration input",
+    "convert": "Convert",
+    "output": "Conversion result",
+    "emptyResult": "Enter a configuration and convert to see the result.",
+    "hint": "Maximum {limit} UTF-16 input units and {entries} entries, including sections.",
+    "line": "Line {line}:",
+    "count": "Entries (including sections): {count}",
+    "rules": "INI dialect: key=value, [section], and full-line ; or # comments. Names are case-sensitive; dots are literal. Values remain strings. Unquoted values are trimmed; #, ; and backslashes inside values are literal. Double-quoted values use JSON string escapes. Inline comments are not interpreted. Repeated sections and duplicate keys are rejected; comments and formatting are not retained.",
+    "jsonRules": "JSON must be an object of strings and section objects containing strings. Numbers, booleans, null, arrays and deeper nesting are rejected. Generated INI quotes all values using JSON escapes; check that your target INI reader supports this dialect. Empty JSON objects become a comment-only INI file.",
+    "empty": "Enter a configuration.",
+    "inputLimit": "Input exceeds the 100,000 UTF-16 unit limit.",
+    "entryLimit": "Configuration exceeds 5,000 entries, including sections.",
+    "syntax": "Expected key=value, [section], or a valid JSON double-quoted string without trailing text.",
+    "duplicate": "Duplicate key, repeated section or a section/global-key collision.",
+    "invalidJson": "Enter valid JSON.",
+    "shape": "Use a JSON object with string values or one level of section objects containing only strings.",
+    "name": "Names must be non-empty and trimmed, without control characters, brackets, =, double quotes, ; or #."
+  }
+}

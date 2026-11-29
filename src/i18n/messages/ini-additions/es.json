@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "Conversor INI ↔ JSON",
+      "description": "Convierte configuraciones INI y JSON localmente, conserva cadenas y secciones, y copia o descarga los resultados.",
+      "meta": {
+        "title": "Conversor INI ↔ JSON",
+        "description": "Convierte configuraciones INI y JSON localmente, conserva cadenas y secciones, y copia o descarga los resultados.",
+        "keywords": "Conversor INI ↔ JSON, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "Dirección de conversión",
+    "data": "Configuración de entrada",
+    "convert": "Convertir",
+    "output": "Resultado de conversión",
+    "emptyResult": "Introduce una configuración y conviértela.",
+    "hint": "Máximo {limit} unidades UTF-16 y {entries} entradas, incluidas las secciones.",
+    "line": "Línea {line}:",
+    "count": "Entradas (incluidas secciones): {count}",
+    "rules": "Dialecto INI: key=value, [section] y comentarios de línea completa con ; o #. Los nombres distinguen mayúsculas; los puntos son literales. Los valores son cadenas. Se recortan los extremos de valores sin comillas; #, ; y barras inversas son literales dentro del valor. Las comillas dobles usan escapes JSON. No se interpretan comentarios al final. Se rechazan secciones repetidas y claves duplicadas; no se conservan comentarios ni formato.",
+    "jsonRules": "JSON debe ser un objeto de cadenas y objetos de sección que contengan cadenas. Se rechazan números, booleanos, null, matrices y anidamiento más profundo. El INI generado entrecomilla todos los valores con escapes JSON; comprueba que tu lector admita este dialecto. Un objeto JSON vacío genera un INI con solo un comentario.",
+    "empty": "Introduce una configuración.",
+    "inputLimit": "La entrada supera 100.000 unidades UTF-16.",
+    "entryLimit": "La configuración supera 5.000 entradas, incluidas secciones.",
+    "syntax": "Se espera key=value, [section] o una cadena JSON válida entre comillas dobles sin texto posterior.",
+    "duplicate": "Clave duplicada, sección repetida o colisión entre sección y clave global.",
+    "invalidJson": "Introduce JSON válido.",
+    "shape": "Usa un objeto JSON con cadenas o un nivel de objetos de sección que contengan solo cadenas.",
+    "name": "Los nombres no pueden estar vacíos ni tener espacios externos, controles, corchetes, =, comillas dobles, ; o #."
+  }
+}

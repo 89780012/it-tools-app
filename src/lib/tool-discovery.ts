@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'ini-json-converter': 'INI JSON config configuration sections properties 配置文件 节 转换',
   'base58-encoder-decoder': 'Base58 Bitcoin Flickr UTF-8 hex bytes encoding decoding leading zeros 编码 解码 字节 前导零',
   'json-flatten': 'JSON flatten unflatten nested object flat map JSON Pointer configuration 扁平化 还原 嵌套对象 路径 配置',
   'quoted-printable': 'MIME email RFC 2045 quoted printable UTF-8 hex soft line break 邮件 正文 编码 解码 软换行 乱码',
@@ -62,6 +63,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['ini-json-converter', 'json-to-toml', 'json-to-yaml', 'json-formatter', 'json-diff'],
   ['base58-encoder-decoder', 'base32-encoder-decoder', 'base64-encoder-decoder', 'hex-encoder-decoder'],
   ['json-flatten', 'json-pointer', 'json-key-sorter', 'json-diff', 'json-formatter'],
   ['quoted-printable', 'base64-encoder-decoder', 'hex-encoder-decoder', 'unicode-normalizer', 'string-escape'],

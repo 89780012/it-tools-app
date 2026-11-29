@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "Conversor INI ↔ JSON",
+      "description": "Converta configurações INI e JSON localmente, preservando strings e seções. Copie ou baixe os resultados.",
+      "meta": {
+        "title": "Conversor INI ↔ JSON",
+        "description": "Converta configurações INI e JSON localmente, preservando strings e seções. Copie ou baixe os resultados.",
+        "keywords": "Conversor INI ↔ JSON, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "Direção da conversão",
+    "data": "Configuração de entrada",
+    "convert": "Converter",
+    "output": "Resultado da conversão",
+    "emptyResult": "Insira uma configuração e converta.",
+    "hint": "Máximo de {limit} unidades UTF-16 e {entries} entradas, incluindo seções.",
+    "line": "Linha {line}:",
+    "count": "Entradas (incluindo seções): {count}",
+    "rules": "Dialeto INI: key=value, [section] e comentários de linha inteira com ; ou #. Nomes diferenciam maiúsculas; pontos são literais. Valores permanecem strings. Espaços externos de valores sem aspas são removidos; #, ; e barras invertidas nos valores são literais. Aspas duplas usam escapes JSON. Comentários finais não são interpretados. Seções repetidas e chaves duplicadas são rejeitadas; comentários e formatação não são mantidos.",
+    "jsonRules": "JSON deve ser um objeto de strings e objetos de seção contendo strings. Números, booleanos, null, arrays e níveis adicionais são rejeitados. O INI gerado usa aspas e escapes JSON em todos os valores; confira o suporte no leitor de destino. Objetos JSON vazios geram um INI contendo apenas um comentário.",
+    "empty": "Insira uma configuração.",
+    "inputLimit": "A entrada excede 100.000 unidades UTF-16.",
+    "entryLimit": "A configuração excede 5.000 entradas, incluindo seções.",
+    "syntax": "Esperado key=value, [section] ou uma string JSON válida entre aspas duplas sem texto final.",
+    "duplicate": "Chave duplicada, seção repetida ou conflito entre seção e chave global.",
+    "invalidJson": "Insira JSON válido.",
+    "shape": "Use um objeto JSON com strings ou um nível de seções contendo apenas strings.",
+    "name": "Nomes não podem ser vazios nem conter espaços externos, controles, colchetes, =, aspas duplas, ; ou #."
+  }
+}

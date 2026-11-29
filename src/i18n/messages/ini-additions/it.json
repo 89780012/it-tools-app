@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "ini-json-converter": {
+      "name": "Convertitore INI ↔ JSON",
+      "description": "Converti configurazioni INI e JSON localmente, preservando stringhe e sezioni. Copia o scarica il risultato.",
+      "meta": {
+        "title": "Convertitore INI ↔ JSON",
+        "description": "Converti configurazioni INI e JSON localmente, preservando stringhe e sezioni. Copia o scarica il risultato.",
+        "keywords": "Convertitore INI ↔ JSON, INI, JSON, config, key=value"
+      }
+    }
+  },
+  "ini": {
+    "operation": "Direzione di conversione",
+    "data": "Configurazione in ingresso",
+    "convert": "Converti",
+    "output": "Risultato della conversione",
+    "emptyResult": "Inserisci una configurazione e convertila.",
+    "hint": "Massimo {limit} unità UTF-16 e {entries} voci, sezioni incluse.",
+    "line": "Riga {line}:",
+    "count": "Voci (sezioni incluse): {count}",
+    "rules": "Dialetto INI: key=value, [section] e commenti su riga intera con ; o #. I nomi distinguono maiuscole e minuscole; i punti sono letterali. I valori restano stringhe. Si eliminano gli spazi esterni dai valori senza virgolette; #, ; e barre inverse nei valori sono letterali. Le virgolette doppie usano escape JSON. I commenti finali non vengono interpretati. Sezioni ripetute e chiavi duplicate sono rifiutate; commenti e formattazione non sono conservati.",
+    "jsonRules": "JSON deve essere un oggetto di stringhe e sezioni contenenti stringhe. Numeri, booleani, null, array e ulteriori livelli non sono ammessi. INI generato racchiude tutti i valori tra virgolette con escape JSON; verifica il supporto nel lettore di destinazione. Gli oggetti JSON vuoti producono un INI con un solo commento.",
+    "empty": "Inserisci una configurazione.",
+    "inputLimit": "Superato il limite di 100.000 unità UTF-16.",
+    "entryLimit": "Superate 5.000 voci, sezioni incluse.",
+    "syntax": "Atteso key=value, [section] o una stringa JSON valida tra virgolette doppie senza testo finale.",
+    "duplicate": "Chiave duplicata, sezione ripetuta o conflitto con una chiave globale.",
+    "invalidJson": "Inserisci JSON valido.",
+    "shape": "Usa un oggetto JSON con stringhe o un livello di sezioni contenenti solo stringhe.",
+    "name": "I nomi non possono essere vuoti o contenere spazi esterni, controlli, parentesi quadre, =, virgolette doppie, ; o #."
+  }
+}
