@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "crc-calculator": {
+      "name": "Calcolatore di checksum CRC",
+      "description": "Calcola CRC-32 e CRC-32C localmente da testo UTF-8, byte esadecimali o un file. Controlla l’ordine dei byte, copia i checksum o scarica un rapporto.",
+      "meta": {
+        "title": "Calcolatore di checksum CRC",
+        "description": "Calcola CRC-32 e CRC-32C localmente da testo UTF-8, byte esadecimali o un file. Controlla l’ordine dei byte, copia i checksum o scarica un rapporto.",
+        "keywords": "calcolatore CRC,CRC-32,CRC-32C,Castagnoli,checksum,controllo ridondanza ciclica,file"
+      }
+    }
+  },
+  "crc": {
+    "mode": "Tipo di input",
+    "textMode": "Testo UTF-8",
+    "hexMode": "Byte esadecimali",
+    "fileMode": "File locale",
+    "textInput": "Testo",
+    "hexInput": "Input esadecimale",
+    "file": "Scegli un file",
+    "textHint": "Massimo 200.000 unità UTF-16. Il testo viene codificato in UTF-8 senza aggiungere un BOM; le interruzioni di riga nell’area di testo diventano LF.",
+    "hexHint": "Massimo 600.000 caratteri. Inserisci coppie di cifre esadecimali; spazi ASCII, tabulazioni, CR e LF vengono ignorati. Niente prefissi 0x o separatori.",
+    "fileHint": "Massimo 10 MiB. Sono inclusi tutti i byte, anche BOM e interruzioni di riga originali. Il file rimane nel browser.",
+    "run": "Calcola checksum",
+    "working": "Calcolo in corso…",
+    "bytes": "Byte elaborati",
+    "hex": "Esadecimale",
+    "decimal": "Decimale senza segno",
+    "bigEndian": "Byte in ordine big-endian",
+    "littleEndian": "Byte in ordine little-endian",
+    "export": "Contenuto da copiare o scaricare",
+    "report": "Rapporto completo",
+    "empty": "Scegli un input e avvia il calcolo per vedere entrambi i checksum.",
+    "helpTitle": "Regole e dettagli degli algoritmi",
+    "help": "Il CRC rileva alterazioni accidentali dei dati. Non protegge dalle modifiche intenzionali e non è un hash crittografico né una firma digitale. I due algoritmi usano polinomi diversi e producono checksum diversi.",
+    "parameters": "Entrambi gli algoritmi usano i seguenti parametri. L’ordine dei byte cambia solo la rappresentazione del checksum finale a 32 bit, non i byte di input.",
+    "emptyHelp": "Testo vuoto, input esadecimale con soli spazi bianchi e file da zero byte sono validi: entrambi i checksum sono 00000000. L’esempio è la stringa ASCII standard 123456789 (senza ritorno a capo finale): CRC-32 CBF43926, CRC-32C E3069283.",
+    "errors": {
+      "textLimit": "Usa al massimo 200.000 unità UTF-16 di testo.",
+      "hexLimit": "Usa al massimo 600.000 caratteri di input esadecimale.",
+      "hex": "Inserisci un numero pari di cifre esadecimali, separate solo da spazi bianchi ASCII.",
+      "unicode": "Il testo contiene un surrogato UTF-16 non appaiato. Sostituisci il carattere non valido.",
+      "size": "Il file o i dati superano 10 MiB.",
+      "fileRequired": "Scegli prima un file.",
+      "read": "Impossibile leggere il file. Selezionalo di nuovo."
+    }
+  }
+}

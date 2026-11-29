@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "crc-calculator": {
+      "name": "Calculadora de sumas CRC",
+      "description": "Calcula CRC-32 y CRC-32C en tu navegador a partir de texto UTF-8, bytes hexadecimales o un archivo. Consulta el orden de bytes, copia las sumas o descarga un informe.",
+      "meta": {
+        "title": "Calculadora de sumas CRC",
+        "description": "Calcula CRC-32 y CRC-32C en tu navegador a partir de texto UTF-8, bytes hexadecimales o un archivo. Consulta el orden de bytes, copia las sumas o descarga un informe.",
+        "keywords": "calculadora CRC,CRC-32,CRC-32C,Castagnoli,suma de comprobación,redundancia cíclica,archivo"
+      }
+    }
+  },
+  "crc": {
+    "mode": "Tipo de entrada",
+    "textMode": "Texto UTF-8",
+    "hexMode": "Bytes hexadecimales",
+    "fileMode": "Archivo local",
+    "textInput": "Texto",
+    "hexInput": "Entrada hexadecimal",
+    "file": "Seleccionar archivo",
+    "textHint": "Máximo: 200.000 unidades UTF-16. El texto se codifica en UTF-8 sin añadir un BOM; los saltos de línea del área de texto se normalizan a LF.",
+    "hexHint": "Máximo: 600.000 caracteres. Introduce pares de dígitos hexadecimales; se ignoran espacios ASCII, tabulaciones, CR y LF. Sin prefijos 0x ni separadores.",
+    "fileHint": "Máximo: 10 MiB. Se incluyen todos los bytes, el BOM y los saltos de línea originales. El archivo permanece en el navegador.",
+    "run": "Calcular sumas",
+    "working": "Calculando…",
+    "bytes": "Bytes procesados",
+    "hex": "Hexadecimal",
+    "decimal": "Decimal sin signo",
+    "bigEndian": "Bytes en orden big-endian",
+    "littleEndian": "Bytes en orden little-endian",
+    "export": "Contenido para copiar o descargar",
+    "report": "Informe completo",
+    "empty": "Selecciona una entrada y calcula para ver ambas sumas.",
+    "helpTitle": "Reglas y detalles de los algoritmos",
+    "help": "CRC detecta daños accidentales en los datos. No protege contra modificaciones deliberadas ni es un hash criptográfico o una firma digital. Los dos algoritmos usan polinomios distintos y generan sumas diferentes.",
+    "parameters": "Ambos algoritmos utilizan los siguientes parámetros. El orden de bytes solo cambia la representación de la suma final de 32 bits, no los bytes de entrada.",
+    "emptyHelp": "El texto vacío, la entrada hexadecimal con solo espacios en blanco y los archivos de cero bytes son válidos: ambas sumas son 00000000. El ejemplo es la cadena ASCII estándar 123456789 (sin salto final): CRC-32 CBF43926, CRC-32C E3069283.",
+    "errors": {
+      "textLimit": "Usa como máximo 200.000 unidades UTF-16 de texto.",
+      "hexLimit": "Usa como máximo 600.000 caracteres de entrada hexadecimal.",
+      "hex": "Introduce un número par de dígitos hexadecimales, separados únicamente por espacios en blanco ASCII.",
+      "unicode": "El texto contiene un sustituto UTF-16 sin pareja. Sustituye el carácter no válido.",
+      "size": "El archivo o los datos superan los 10 MiB.",
+      "fileRequired": "Selecciona primero un archivo.",
+      "read": "No se pudo leer el archivo. Vuelve a seleccionarlo."
+    }
+  }
+}

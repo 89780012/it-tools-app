@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "crc-calculator": {
+      "name": "CRC-Prüfsummenrechner",
+      "description": "Berechne CRC-32 und CRC-32C lokal aus UTF-8-Text, Hexadezimalbytes oder einer Datei. Prüfe die Byte-Reihenfolge, kopiere Prüfsummen oder lade einen Bericht herunter.",
+      "meta": {
+        "title": "CRC-Prüfsummenrechner",
+        "description": "Berechne CRC-32 und CRC-32C lokal aus UTF-8-Text, Hexadezimalbytes oder einer Datei. Prüfe die Byte-Reihenfolge, kopiere Prüfsummen oder lade einen Bericht herunter.",
+        "keywords": "CRC Rechner,CRC-32,CRC-32C,Castagnoli,Prüfsumme,zyklische Redundanzprüfung,Dateiprüfung"
+      }
+    }
+  },
+  "crc": {
+    "mode": "Eingabetyp",
+    "textMode": "UTF-8-Text",
+    "hexMode": "Hexadezimalbytes",
+    "fileMode": "Lokale Datei",
+    "textInput": "Text",
+    "hexInput": "Hexadezimale Eingabe",
+    "file": "Datei auswählen",
+    "textHint": "Bis zu 200.000 UTF-16-Einheiten. Der Text wird als UTF-8 kodiert, ohne eine BOM hinzuzufügen; Zeilenumbrüche im Textfeld werden zu LF.",
+    "hexHint": "Bis zu 600.000 Zeichen. Hexadezimalziffern paarweise eingeben; ASCII-Leerzeichen, Tabulatoren, CR und LF werden ignoriert. Keine 0x-Präfixe oder Trennzeichen.",
+    "fileHint": "Bis zu 10 MiB. Alle Bytes einschließlich BOM und ursprünglicher Zeilenumbrüche werden berücksichtigt. Die Datei bleibt im Browser.",
+    "run": "Prüfsummen berechnen",
+    "working": "Berechnung läuft…",
+    "bytes": "Verarbeitete Bytes",
+    "hex": "Hexadezimal",
+    "decimal": "Dezimal ohne Vorzeichen",
+    "bigEndian": "Bytes in Big-Endian-Reihenfolge",
+    "littleEndian": "Bytes in Little-Endian-Reihenfolge",
+    "export": "Inhalt zum Kopieren oder Herunterladen",
+    "report": "Vollständiger Bericht",
+    "empty": "Eingabe auswählen und berechnen, um beide Prüfsummen anzuzeigen.",
+    "helpTitle": "Regeln und Algorithmusdetails",
+    "help": "CRC erkennt unbeabsichtigte Datenfehler. Es schützt nicht vor gezielten Änderungen und ist weder kryptografischer Hash noch digitale Signatur. Die beiden Algorithmen verwenden unterschiedliche Polynome und liefern unterschiedliche Prüfsummen.",
+    "parameters": "Beide Algorithmen verwenden die folgenden Parameter. Die Byte-Reihenfolge ändert nur die Darstellung der fertigen 32-Bit-Prüfsumme, nicht die Eingabebytes.",
+    "emptyHelp": "Leerer Text, Hex-Eingaben nur aus Leerraum und Dateien mit null Bytes sind gültig: Beide Prüfsummen sind 00000000. Das Beispiel ist die Standard-ASCII-Testfolge 123456789 (ohne abschließenden Zeilenumbruch): CRC-32 CBF43926, CRC-32C E3069283.",
+    "errors": {
+      "textLimit": "Höchstens 200.000 UTF-16-Einheiten Text verwenden.",
+      "hexLimit": "Höchstens 600.000 Zeichen für die Hex-Eingabe verwenden.",
+      "hex": "Eine gerade Anzahl Hexadezimalziffern eingeben, dazwischen nur ASCII-Leerraum.",
+      "unicode": "Der Text enthält ein ungepaartes UTF-16-Surrogat. Ersetze das ungültige Zeichen.",
+      "size": "Die Datei oder die Daten überschreiten 10 MiB.",
+      "fileRequired": "Wähle zuerst eine Datei aus.",
+      "read": "Die Datei konnte nicht gelesen werden. Wähle sie erneut aus."
+    }
+  }
+}

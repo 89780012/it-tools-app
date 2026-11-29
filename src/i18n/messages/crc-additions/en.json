@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "crc-calculator": {
+      "name": "CRC Checksum Calculator",
+      "description": "Calculate CRC-32 and CRC-32C locally from UTF-8 text, hexadecimal bytes or a file. Inspect byte order, copy checksums or download a report.",
+      "meta": {
+        "title": "CRC Checksum Calculator",
+        "description": "Calculate CRC-32 and CRC-32C locally from UTF-8 text, hexadecimal bytes or a file. Inspect byte order, copy checksums or download a report.",
+        "keywords": "CRC calculator,CRC-32,CRC-32C,Castagnoli,checksum,cyclic redundancy check,file checksum"
+      }
+    }
+  },
+  "crc": {
+    "mode": "Input type",
+    "textMode": "UTF-8 text",
+    "hexMode": "Hexadecimal bytes",
+    "fileMode": "Local file",
+    "textInput": "Text",
+    "hexInput": "Hexadecimal input",
+    "file": "Choose a file",
+    "textHint": "Up to 200,000 UTF-16 units. Text is encoded as UTF-8 without adding a BOM; textarea line endings become LF.",
+    "hexHint": "Up to 600,000 characters. Enter pairs of hex digits; ASCII spaces, tabs, CR and LF are ignored. No 0x prefixes or separators.",
+    "fileHint": "Up to 10 MiB. Every byte is included, including any BOM and original line endings. The file stays in your browser.",
+    "run": "Calculate checksums",
+    "working": "Calculating…",
+    "bytes": "Bytes processed",
+    "hex": "Hexadecimal",
+    "decimal": "Unsigned decimal",
+    "bigEndian": "Big-endian bytes",
+    "littleEndian": "Little-endian bytes",
+    "export": "Content to copy or download",
+    "report": "Full report",
+    "empty": "Choose an input and calculate to inspect both checksums.",
+    "helpTitle": "Rules and algorithm details",
+    "help": "CRC detects accidental data corruption. It does not protect against deliberate changes and is not a cryptographic hash or digital signature. The two algorithms use different polynomials and produce different checksums.",
+    "parameters": "Both algorithms use the following parameters. Byte order only changes how the final 32-bit checksum is represented; it does not change the input bytes.",
+    "emptyHelp": "Empty text, whitespace-only hex and a zero-byte file are valid: both checksums are 00000000. The example is the standard ASCII test string 123456789 (no final newline): CRC-32 CBF43926, CRC-32C E3069283.",
+    "errors": {
+      "textLimit": "Use at most 200,000 UTF-16 units of text.",
+      "hexLimit": "Use at most 600,000 characters of hexadecimal input.",
+      "hex": "Enter an even number of hex digits, with only ASCII whitespace between them.",
+      "unicode": "The text contains an unpaired UTF-16 surrogate. Replace the invalid character.",
+      "size": "The file or data exceeds 10 MiB.",
+      "fileRequired": "Choose a file first.",
+      "read": "The file could not be read. Choose it again."
+    }
+  }
+}

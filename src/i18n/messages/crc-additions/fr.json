@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "crc-calculator": {
+      "name": "Calculateur de sommes CRC",
+      "description": "Calculez CRC-32 et CRC-32C localement à partir de texte UTF-8, d’octets hexadécimaux ou d’un fichier. Consultez l’ordre des octets, copiez les sommes ou téléchargez un rapport.",
+      "meta": {
+        "title": "Calculateur de sommes CRC",
+        "description": "Calculez CRC-32 et CRC-32C localement à partir de texte UTF-8, d’octets hexadécimaux ou d’un fichier. Consultez l’ordre des octets, copiez les sommes ou téléchargez un rapport.",
+        "keywords": "calculateur CRC,CRC-32,CRC-32C,Castagnoli,somme de contrôle,redondance cyclique,fichier"
+      }
+    }
+  },
+  "crc": {
+    "mode": "Type d’entrée",
+    "textMode": "Texte UTF-8",
+    "hexMode": "Octets hexadécimaux",
+    "fileMode": "Fichier local",
+    "textInput": "Texte",
+    "hexInput": "Entrée hexadécimale",
+    "file": "Choisir un fichier",
+    "textHint": "200 000 unités UTF-16 au maximum. Le texte est encodé en UTF-8 sans ajout de BOM ; les fins de ligne de la zone de texte sont normalisées en LF.",
+    "hexHint": "600 000 caractères au maximum. Saisissez des paires de chiffres hexadécimaux ; espaces ASCII, tabulations, CR et LF sont ignorés. Sans préfixe 0x ni séparateurs.",
+    "fileHint": "10 Mio au maximum. Tous les octets sont inclus, y compris le BOM et les fins de ligne d’origine. Le fichier reste dans votre navigateur.",
+    "run": "Calculer les sommes",
+    "working": "Calcul en cours…",
+    "bytes": "Octets traités",
+    "hex": "Hexadécimal",
+    "decimal": "Décimal non signé",
+    "bigEndian": "Octets en ordre gros-boutiste",
+    "littleEndian": "Octets en ordre petit-boutiste",
+    "export": "Contenu à copier ou à télécharger",
+    "report": "Rapport complet",
+    "empty": "Choisissez une entrée puis lancez le calcul pour voir les deux sommes.",
+    "helpTitle": "Règles et détails des algorithmes",
+    "help": "Le CRC détecte les altérations accidentelles des données. Il ne protège pas contre les modifications volontaires et ne constitue ni un hachage cryptographique ni une signature numérique. Les deux algorithmes utilisent des polynômes différents et produisent des sommes différentes.",
+    "parameters": "Les deux algorithmes utilisent les paramètres suivants. L’ordre des octets modifie uniquement la représentation de la somme finale de 32 bits, pas les octets d’entrée.",
+    "emptyHelp": "Un texte vide, une entrée hexadécimale ne contenant que des espaces blancs et un fichier de zéro octet sont valides : les deux sommes valent 00000000. L’exemple est la chaîne ASCII de référence 123456789 (sans saut de ligne final) : CRC-32 CBF43926, CRC-32C E3069283.",
+    "errors": {
+      "textLimit": "Limitez le texte à 200 000 unités UTF-16.",
+      "hexLimit": "Limitez l’entrée hexadécimale à 600 000 caractères.",
+      "hex": "Saisissez un nombre pair de chiffres hexadécimaux, avec uniquement des espaces blancs ASCII entre eux.",
+      "unicode": "Le texte contient un substitut UTF-16 isolé. Remplacez le caractère incorrect.",
+      "size": "Le fichier ou les données dépassent 10 Mio.",
+      "fileRequired": "Choisissez d’abord un fichier.",
+      "read": "Impossible de lire le fichier. Sélectionnez-le à nouveau."
+    }
+  }
+}
