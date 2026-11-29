@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "HTTP Retry-After 計算ツール",
+      "description": "Retry-After の秒数または HTTP 日付とレスポンス受信時刻から、待機時間と再試行時刻をブラウザー内で計算します。",
+      "meta": {
+        "title": "HTTP Retry-After 計算ツール",
+        "description": "Retry-After の秒数または HTTP 日付とレスポンス受信時刻から、待機時間と再試行時刻をブラウザー内で計算します。",
+        "keywords": "Retry-After計算, HTTP日付, 待機時間, 再試行, 429, 503, レート制限"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Retry-After の値",
+    "reference": "レスポンス受信時刻（UTC）",
+    "headerHint": "値のみを入力してください。0 以上の整数秒数、または IMF-fixdate（例：Sun, 29 Nov 2026 12:02:00 GMT）を使用します。",
+    "referenceHint": "YYYY-MM-DDTHH:mm:ss[.SSS]Z 形式、年は 0001〜9999。固定の基準時刻であり、自動更新されません。",
+    "now": "現在の UTC 時刻を使う",
+    "run": "再試行時刻を計算",
+    "helpTitle": "形式と計算方法",
+    "formatHelp": "秒数は ASCII 数字のみで、先頭の不要なゼロは除去されます。日付は厳密な英語の IMF-fixdate 形式、GMT、正しい曜日、1601〜9999 年が必要です。旧式の HTTP 日付、うるう秒、ヘッダー行全体、複数の値には対応しません。前後の空白やタブを含め、各欄は UTF-16 で 200 単位までです。",
+    "roundingHelp": "過去の日付では待機時間をゼロとします。ミリ秒は正確な値で、整数秒は端数を切り上げます。実際の再試行時刻には正確な待機時間を使用します。",
+    "scopeHelp": "相対秒数はレスポンス受信時刻から数えます。絶対日付は基準時計と直接比較し、サーバーの時刻ずれや通信遅延は補正しません。このツールはリクエストの送信、待機、再試行や再試行の安全性の判定を行いません。",
+    "empty": "値と受信時刻を入力すると結果を表示します。",
+    "report": "再試行時刻のレポート",
+    "kind": "値の形式",
+    "seconds": "待機秒数",
+    "date": "HTTP 日付",
+    "normalized": "正規化した値",
+    "referenceUtc": "基準時刻（UTC）",
+    "targetUtc": "ヘッダーの指定時刻（UTC）",
+    "retryUtc": "実際の再試行時刻（UTC）",
+    "delayMs": "待機時間（ミリ秒）",
+    "waitSeconds": "整数の待機秒数（切り上げ）",
+    "past": "指定日付は過去のため、待機は不要です。",
+    "due": "指定時刻と基準時刻が同じため、待機は不要です。",
+    "wait": "実際の再試行時刻まで待機してください。",
+    "errors": {
+      "required": "この欄に値を入力してください。",
+      "limit": "各欄は UTF-16 で 200 単位までです。",
+      "header": "0 以上の整数秒数、または曜日が正しい有効な IMF-fixdate を入力してください。",
+      "reference": "実在する UTC 日時を YYYY-MM-DDTHH:mm:ss[.SSS]Z 形式で入力してください。年は 0001〜9999 です。",
+      "range": "再試行時刻は 9999 年末までに収まる必要があります。"
+    }
+  }
+}

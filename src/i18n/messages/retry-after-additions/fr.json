@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "Calculateur HTTP Retry-After",
+      "description": "Calculez le moment d’une nouvelle tentative à partir de secondes ou d’une date HTTP et de l’heure de réception, dans votre navigateur.",
+      "meta": {
+        "title": "Calculateur HTTP Retry-After",
+        "description": "Calculez le moment d’une nouvelle tentative à partir de secondes ou d’une date HTTP et de l’heure de réception, dans votre navigateur.",
+        "keywords": "calculateur Retry-After, date HTTP, délai, nouvelle tentative, 429, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Valeur de Retry-After",
+    "reference": "Réponse reçue à (UTC)",
+    "headerHint": "Collez uniquement la valeur : secondes entières positives ou nulles, ou IMF-fixdate, par exemple Sun, 29 Nov 2026 12:02:00 GMT.",
+    "referenceHint": "Format YYYY-MM-DDTHH:mm:ss[.SSS]Z, années 0001–9999. Référence fixe, sans horloge en continu.",
+    "now": "Utiliser l’heure UTC actuelle",
+    "run": "Calculer le moment de réessayer",
+    "helpTitle": "Formats et interprétation",
+    "formatHelp": "Les secondes acceptent uniquement les chiffres ASCII ; les zéros initiaux sont normalisés. Une date exige le format anglais IMF-fixdate exact, GMT, le bon jour de la semaine et une année de 1601 à 9999. Les anciens formats HTTP, secondes intercalaires, lignes d’en-tête complètes et valeurs multiples sont exclus. Limite : 200 unités UTF-16 par champ, espaces et tabulations extérieurs compris.",
+    "roundingHelp": "Pour une date passée, le délai est nul. Les millisecondes sont exactes ; les secondes entières sont arrondies au supérieur. L’heure effective utilise le délai exact.",
+    "scopeHelp": "Les secondes relatives partent de la réception. Une date absolue est comparée directement à l’horloge de référence, sans correction du décalage serveur ni de la latence. Aucun envoi, attente ou nouvel essai n’est exécuté ; la sûreté d’une nouvelle tentative n’est pas évaluée.",
+    "empty": "Saisissez une valeur et l’heure de réception pour afficher le résultat.",
+    "report": "Rapport du délai de nouvelle tentative",
+    "kind": "Format de la valeur",
+    "seconds": "Délai en secondes",
+    "date": "Date HTTP",
+    "normalized": "Valeur normalisée",
+    "referenceUtc": "Heure de référence (UTC)",
+    "targetUtc": "Heure indiquée par l’en-tête (UTC)",
+    "retryUtc": "Heure effective de nouvelle tentative (UTC)",
+    "delayMs": "Attente en millisecondes",
+    "waitSeconds": "Secondes entières d’attente (au supérieur)",
+    "past": "La date est passée ; aucune attente restante.",
+    "due": "La cible correspond à la référence ; aucune attente.",
+    "wait": "Attendez l’heure effective de nouvelle tentative.",
+    "errors": {
+      "required": "Renseignez ce champ.",
+      "limit": "Chaque champ est limité à 200 unités UTF-16.",
+      "header": "Utilisez des secondes entières positives ou nulles, ou une IMF-fixdate valide avec le bon jour de la semaine.",
+      "reference": "Saisissez une date UTC réelle au format YYYY-MM-DDTHH:mm:ss[.SSS]Z, années 0001–9999.",
+      "range": "L’heure calculée ne doit pas dépasser la fin de l’année 9999."
+    }
+  }
+}

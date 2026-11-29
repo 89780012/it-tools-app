@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "HTTP Retry-After 重试时间计算器",
+      "description": "在浏览器中解析 Retry-After 等待秒数或 HTTP 日期，结合响应接收时间计算应等待多久及重试时刻。",
+      "meta": {
+        "title": "HTTP Retry-After 重试时间计算器",
+        "description": "在浏览器中解析 Retry-After 等待秒数或 HTTP 日期，结合响应接收时间计算应等待多久及重试时刻。",
+        "keywords": "Retry-After计算器, HTTP日期, 重试时间, 等待秒数, 429限流, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Retry-After 值",
+    "reference": "响应接收时间（UTC）",
+    "headerHint": "仅粘贴头字段的值：非负整数秒数或 IMF-fixdate，例如 Sun, 29 Nov 2026 12:02:00 GMT。",
+    "referenceHint": "格式为 YYYY-MM-DDTHH:mm:ss[.SSS]Z，年份 0001–9999。这是固定参考时刻，不会自动计时。",
+    "now": "使用当前 UTC 时间",
+    "run": "计算重试时间",
+    "helpTitle": "格式与计算规则",
+    "formatHelp": "秒数仅接受半角数字，并去除多余的前导零。日期须严格使用英文 IMF-fixdate、GMT、正确的星期和 1601–9999 年份。不支持旧式 HTTP 日期、闰秒、完整头字段行或多个值。每个字段最多 200 个 UTF-16 单元，包括首尾空格或制表符。",
+    "roundingHelp": "日期已过时，等待时长取零。毫秒结果精确；整数等待秒数向上取整，避免舍去不足一秒的等待时间。实际重试时刻使用精确时长计算。",
+    "scopeHelp": "相对秒数从响应接收时刻开始计算。绝对日期直接与参考时钟比较，不校正服务器时钟偏差或网络延迟。本工具不会发请求、等待或自动重试，也不判断重试是否安全。",
+    "empty": "输入头字段值和响应接收时间后查看结果。",
+    "report": "重试时间报告",
+    "kind": "值的格式",
+    "seconds": "等待秒数",
+    "date": "HTTP 日期",
+    "normalized": "规范化值",
+    "referenceUtc": "参考时刻（UTC）",
+    "targetUtc": "头字段指定时刻（UTC）",
+    "retryUtc": "实际重试时刻（UTC）",
+    "delayMs": "等待时长（毫秒）",
+    "waitSeconds": "整数等待秒数（向上取整）",
+    "past": "头字段日期已过，无需继续等待。",
+    "due": "目标时刻等于参考时刻，无需等待。",
+    "wait": "请等待至实际重试时刻。",
+    "errors": {
+      "required": "请填写此字段。",
+      "limit": "每个字段最多 200 个 UTF-16 单元。",
+      "header": "请输入非负整数秒数，或带正确星期的有效 IMF-fixdate。",
+      "reference": "请输入真实的 UTC 日期时间，格式为 YYYY-MM-DDTHH:mm:ss[.SSS]Z，年份 0001–9999。",
+      "range": "计算所得重试时间不能超过 9999 年末。"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "HTTP Retry-After 계산기",
+      "description": "Retry-After의 초 단위 값 또는 HTTP 날짜와 응답 수신 시각으로 대기 시간과 재시도 시각을 브라우저에서 계산합니다.",
+      "meta": {
+        "title": "HTTP Retry-After 계산기",
+        "description": "Retry-After의 초 단위 값 또는 HTTP 날짜와 응답 수신 시각으로 대기 시간과 재시도 시각을 브라우저에서 계산합니다.",
+        "keywords": "Retry-After 계산기, HTTP 날짜, 대기 시간, 재시도, 요청 제한, 429, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Retry-After 값",
+    "reference": "응답 수신 시각 (UTC)",
+    "headerHint": "값만 입력하세요. 0 이상의 정수 초 또는 IMF-fixdate(예: Sun, 29 Nov 2026 12:02:00 GMT)를 사용합니다.",
+    "referenceHint": "YYYY-MM-DDTHH:mm:ss[.SSS]Z 형식, 연도는 0001–9999입니다. 자동으로 흐르는 시계가 아닌 고정 기준 시각입니다.",
+    "now": "현재 UTC 시각 사용",
+    "run": "재시도 시각 계산",
+    "helpTitle": "형식과 계산 규칙",
+    "formatHelp": "초는 ASCII 숫자만 허용하며 불필요한 앞자리 0을 제거합니다. 날짜는 정확한 영문 IMF-fixdate 형식, GMT, 올바른 요일 및 1601–9999년을 사용해야 합니다. 구형 HTTP 날짜, 윤초, 전체 헤더 줄 및 여러 값은 지원하지 않습니다. 앞뒤 공백과 탭을 포함해 필드당 UTF-16 200단위까지 허용합니다.",
+    "roundingHelp": "과거 날짜의 대기 시간은 0입니다. 밀리초는 정확한 값이며 정수 초는 소수 부분을 올림합니다. 실제 재시도 시각은 정확한 대기 시간으로 계산합니다.",
+    "scopeHelp": "상대 초는 응답 수신 시점부터 셉니다. 절대 날짜는 기준 시계와 직접 비교하며 서버 시계 오차나 네트워크 지연을 보정하지 않습니다. 요청 전송, 대기, 자동 재시도 또는 재시도의 안전성 판단은 수행하지 않습니다.",
+    "empty": "값과 수신 시각을 입력하면 결과가 표시됩니다.",
+    "report": "재시도 시각 보고서",
+    "kind": "값 형식",
+    "seconds": "대기 초",
+    "date": "HTTP 날짜",
+    "normalized": "정규화된 값",
+    "referenceUtc": "기준 시각 (UTC)",
+    "targetUtc": "헤더가 지정한 시각 (UTC)",
+    "retryUtc": "실제 재시도 시각 (UTC)",
+    "delayMs": "대기 시간 (밀리초)",
+    "waitSeconds": "정수 대기 초 (올림)",
+    "past": "헤더의 날짜가 지났으므로 대기할 필요가 없습니다.",
+    "due": "목표와 기준 시각이 같으므로 대기할 필요가 없습니다.",
+    "wait": "실제 재시도 시각까지 기다리세요.",
+    "errors": {
+      "required": "이 필드에 값을 입력하세요.",
+      "limit": "각 필드는 UTF-16 200단위까지 허용합니다.",
+      "header": "0 이상의 정수 초 또는 요일이 올바른 유효한 IMF-fixdate를 입력하세요.",
+      "reference": "실제 UTC 날짜와 시각을 YYYY-MM-DDTHH:mm:ss[.SSS]Z 형식으로 입력하세요. 연도는 0001–9999입니다.",
+      "range": "재시도 시각은 9999년 말 이후가 될 수 없습니다."
+    }
+  }
+}

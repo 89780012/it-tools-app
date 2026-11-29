@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "HTTP Retry-After Calculator",
+      "description": "Calculate a retry time from Retry-After seconds or an HTTP date and the response receipt time, entirely in your browser.",
+      "meta": {
+        "title": "HTTP Retry-After Calculator",
+        "description": "Calculate a retry time from Retry-After seconds or an HTTP date and the response receipt time, entirely in your browser.",
+        "keywords": "Retry-After calculator, HTTP date, retry delay, 429, 503, rate limit"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Retry-After value",
+    "reference": "Response received at (UTC)",
+    "headerHint": "Paste only the value: nonnegative whole seconds or an IMF-fixdate, e.g. Sun, 29 Nov 2026 12:02:00 GMT.",
+    "referenceHint": "Use YYYY-MM-DDTHH:mm:ss[.SSS]Z, years 0001–9999. This is a fixed reference, not a running clock.",
+    "now": "Use current UTC time",
+    "run": "Calculate retry time",
+    "helpTitle": "Formats and interpretation",
+    "formatHelp": "Seconds contain ASCII digits only; leading zeros are normalized. Dates must use the exact English IMF-fixdate format, GMT, a matching weekday and years 1601–9999. Obsolete HTTP date forms, leap seconds, full header lines and multiple values are not supported. Each field allows 200 UTF-16 units, including surrounding spaces or tabs.",
+    "roundingHelp": "Delay is clamped to zero for past dates. Milliseconds are exact; whole wait seconds round up so a fractional second is never rounded down. The effective retry time uses the exact delay.",
+    "scopeHelp": "For relative seconds, the delay starts when the response is received. For an absolute date, this compares it directly with your reference clock; server clock skew and network latency are not corrected. This tool does not send requests, wait, retry or decide whether a retry is safe.",
+    "empty": "Enter a header value and receipt time to see the result.",
+    "report": "Retry timing report",
+    "kind": "Value format",
+    "seconds": "Delay in seconds",
+    "date": "HTTP date",
+    "normalized": "Normalized value",
+    "referenceUtc": "Reference time (UTC)",
+    "targetUtc": "Header target time (UTC)",
+    "retryUtc": "Effective retry time (UTC)",
+    "delayMs": "Wait duration (milliseconds)",
+    "waitSeconds": "Whole wait seconds (rounded up)",
+    "past": "The header date has passed; no wait remains.",
+    "due": "The target equals the reference time; no wait remains.",
+    "wait": "Wait until the effective retry time.",
+    "errors": {
+      "required": "Enter a value in this field.",
+      "limit": "Each field is limited to 200 UTF-16 units.",
+      "header": "Use whole nonnegative seconds or a valid IMF-fixdate with a matching weekday.",
+      "reference": "Enter a real UTC date and time as YYYY-MM-DDTHH:mm:ss[.SSS]Z, years 0001–9999.",
+      "range": "The resulting retry time must not exceed the end of year 9999."
+    }
+  }
+}

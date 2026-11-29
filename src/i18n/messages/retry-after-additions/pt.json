@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "Calculadora de HTTP Retry-After",
+      "description": "Calcule quando tentar novamente a partir de segundos ou de uma data HTTP e do horário de recebimento da resposta, no navegador.",
+      "meta": {
+        "title": "Calculadora de HTTP Retry-After",
+        "description": "Calcule quando tentar novamente a partir de segundos ou de uma data HTTP e do horário de recebimento da resposta, no navegador.",
+        "keywords": "calculadora Retry-After, data HTTP, espera, nova tentativa, 429, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Valor de Retry-After",
+    "reference": "Resposta recebida em (UTC)",
+    "headerHint": "Cole apenas o valor: segundos inteiros não negativos ou IMF-fixdate, por exemplo Sun, 29 Nov 2026 12:02:00 GMT.",
+    "referenceHint": "Use YYYY-MM-DDTHH:mm:ss[.SSS]Z, anos 0001–9999. É uma referência fixa, não um relógio em andamento.",
+    "now": "Usar horário UTC atual",
+    "run": "Calcular nova tentativa",
+    "helpTitle": "Formatos e interpretação",
+    "formatHelp": "Os segundos aceitam apenas dígitos ASCII; zeros iniciais são normalizados. As datas exigem o formato inglês IMF-fixdate exato, GMT, o dia da semana correto e anos 1601–9999. Formatos HTTP antigos, segundos intercalares, linhas de cabeçalho completas e vários valores não são aceitos. Limite de 200 unidades UTF-16 por campo, incluindo espaços e tabulações externos.",
+    "roundingHelp": "Para datas passadas, a espera é zero. Os milissegundos são exatos; os segundos inteiros são arredondados para cima. O horário efetivo usa a duração exata.",
+    "scopeHelp": "Os segundos relativos contam a partir do recebimento. Datas absolutas são comparadas diretamente com o relógio de referência, sem corrigir diferenças no relógio do servidor ou latência. A ferramenta não envia requisições, não espera nem tenta novamente, e não avalia se a repetição é segura.",
+    "empty": "Informe o valor e o horário de recebimento para ver o resultado.",
+    "report": "Relatório da nova tentativa",
+    "kind": "Formato do valor",
+    "seconds": "Espera em segundos",
+    "date": "Data HTTP",
+    "normalized": "Valor normalizado",
+    "referenceUtc": "Horário de referência (UTC)",
+    "targetUtc": "Horário indicado pelo cabeçalho (UTC)",
+    "retryUtc": "Horário efetivo da nova tentativa (UTC)",
+    "delayMs": "Espera em milissegundos",
+    "waitSeconds": "Segundos inteiros de espera (para cima)",
+    "past": "A data já passou; não resta espera.",
+    "due": "O horário coincide com a referência; nenhuma espera.",
+    "wait": "Aguarde até o horário efetivo da nova tentativa.",
+    "errors": {
+      "required": "Preencha este campo.",
+      "limit": "Cada campo aceita até 200 unidades UTF-16.",
+      "header": "Use segundos inteiros não negativos ou uma IMF-fixdate válida com o dia da semana correto.",
+      "reference": "Informe uma data UTC real no formato YYYY-MM-DDTHH:mm:ss[.SSS]Z, anos 0001–9999.",
+      "range": "O horário calculado não pode ultrapassar o fim do ano 9999."
+    }
+  }
+}

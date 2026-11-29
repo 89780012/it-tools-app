@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'retry-after-calculator': 'HTTP Retry-After retry delay seconds HTTP date 429 503 rate limit throttling backoff 重试 等待 限流 响应头 重试时间',
   'transfer-time-calculator': 'file transfer time download upload duration bandwidth throughput speed Mbps Gbps MB/s MiB/s efficiency 文件传输 耗时 下载 上传 带宽 速率 利用率',
   'crc-calculator': 'CRC CRC32 CRC-32 CRC32C CRC-32C Castagnoli ISO-HDLC IEEE checksum cyclic redundancy check hex file 校验和 循环冗余校验 文件 字节',
   'bitwise-calculator': 'bitwise AND OR XOR NOT shift left right arithmetic logical two complement bitmask bit mask integer binary hex 位运算 按位 与 或 异或 取反 移位 补码 掩码',
@@ -92,6 +93,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['retry-after-calculator', 'http-header-parser', 'curl-converter', 'time-converter', 'cache-control-analyzer'],
   ['transfer-time-calculator', 'number-base-converter', 'file-hash', 'image-compressor'],
   ['crc-calculator', 'file-hash', 'hex-encoder-decoder', 'sri-generator'],
   ['bitwise-calculator', 'number-base-converter', 'floating-point-converter', 'binary-encoder-decoder'],

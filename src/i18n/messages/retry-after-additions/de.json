@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "HTTP-Retry-After-Rechner",
+      "description": "Berechne den Wiederholungszeitpunkt aus Retry-After-Sekunden oder einem HTTP-Datum und der Empfangszeit der Antwort direkt im Browser.",
+      "meta": {
+        "title": "HTTP-Retry-After-Rechner",
+        "description": "Berechne den Wiederholungszeitpunkt aus Retry-After-Sekunden oder einem HTTP-Datum und der Empfangszeit der Antwort direkt im Browser.",
+        "keywords": "Retry-After Rechner, HTTP-Datum, Wartezeit, Wiederholung, 429, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Retry-After-Wert",
+    "reference": "Antwort empfangen um (UTC)",
+    "headerHint": "Nur den Wert einfügen: nichtnegative ganze Sekunden oder IMF-fixdate, z. B. Sun, 29 Nov 2026 12:02:00 GMT.",
+    "referenceHint": "Format YYYY-MM-DDTHH:mm:ss[.SSS]Z, Jahre 0001–9999. Fester Bezugszeitpunkt, keine laufende Uhr.",
+    "now": "Aktuelle UTC-Zeit verwenden",
+    "run": "Wiederholungszeit berechnen",
+    "helpTitle": "Formate und Auswertung",
+    "formatHelp": "Sekunden dürfen nur ASCII-Ziffern enthalten; führende Nullen werden entfernt. Datumswerte benötigen das exakte englische IMF-fixdate-Format, GMT, den passenden Wochentag und Jahre 1601–9999. Alte HTTP-Datumsformate, Schaltsekunden, vollständige Headerzeilen und mehrere Werte werden nicht unterstützt. Pro Feld maximal 200 UTF-16-Einheiten, einschließlich äußerer Leerzeichen und Tabulatoren.",
+    "roundingHelp": "Bei vergangenen Daten beträgt die Wartezeit null. Millisekunden sind exakt; ganze Wartesekunden werden aufgerundet. Der tatsächliche Wiederholungszeitpunkt verwendet die exakte Dauer.",
+    "scopeHelp": "Relative Sekunden zählen ab Empfang der Antwort. Absolute Daten werden direkt mit der Referenzuhr verglichen; Serveruhrabweichung und Netzwerklatenz werden nicht korrigiert. Das Werkzeug sendet keine Anfragen, wartet nicht und wiederholt nichts. Es bewertet nicht, ob eine Wiederholung sicher ist.",
+    "empty": "Wert und Empfangszeit eingeben, um das Ergebnis anzuzeigen.",
+    "report": "Bericht zur Wiederholungszeit",
+    "kind": "Wertformat",
+    "seconds": "Wartezeit in Sekunden",
+    "date": "HTTP-Datum",
+    "normalized": "Normalisierter Wert",
+    "referenceUtc": "Bezugszeitpunkt (UTC)",
+    "targetUtc": "Zielzeit im Header (UTC)",
+    "retryUtc": "Tatsächlicher Wiederholungszeitpunkt (UTC)",
+    "delayMs": "Wartezeit in Millisekunden",
+    "waitSeconds": "Ganze Wartesekunden (aufgerundet)",
+    "past": "Das Headerdatum liegt in der Vergangenheit; keine Wartezeit mehr.",
+    "due": "Ziel- und Bezugszeitpunkt sind gleich; keine Wartezeit.",
+    "wait": "Bis zum tatsächlichen Wiederholungszeitpunkt warten.",
+    "errors": {
+      "required": "Bitte dieses Feld ausfüllen.",
+      "limit": "Jedes Feld ist auf 200 UTF-16-Einheiten begrenzt.",
+      "header": "Nichtnegative ganze Sekunden oder ein gültiges IMF-fixdate mit passendem Wochentag eingeben.",
+      "reference": "Ein gültiges UTC-Datum im Format YYYY-MM-DDTHH:mm:ss[.SSS]Z mit Jahr 0001–9999 eingeben.",
+      "range": "Die Wiederholungszeit darf nicht nach Ende des Jahres 9999 liegen."
+    }
+  }
+}

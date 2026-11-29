@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "Calculadora de HTTP Retry-After",
+      "description": "Calcula cuándo reintentar a partir de segundos o una fecha HTTP y de la hora de recepción de la respuesta, en tu navegador.",
+      "meta": {
+        "title": "Calculadora de HTTP Retry-After",
+        "description": "Calcula cuándo reintentar a partir de segundos o una fecha HTTP y de la hora de recepción de la respuesta, en tu navegador.",
+        "keywords": "calculadora Retry-After, fecha HTTP, tiempo de espera, reintento, 429, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Valor de Retry-After",
+    "reference": "Respuesta recibida a las (UTC)",
+    "headerHint": "Pega solo el valor: segundos enteros no negativos o IMF-fixdate, por ejemplo Sun, 29 Nov 2026 12:02:00 GMT.",
+    "referenceHint": "Usa YYYY-MM-DDTHH:mm:ss[.SSS]Z, años 0001–9999. Es una referencia fija, no un reloj en marcha.",
+    "now": "Usar la hora UTC actual",
+    "run": "Calcular reintento",
+    "helpTitle": "Formatos e interpretación",
+    "formatHelp": "Los segundos solo admiten dígitos ASCII; se normalizan los ceros iniciales. Las fechas requieren el formato inglés IMF-fixdate exacto, GMT, el día de la semana correcto y años 1601–9999. No se admiten fechas HTTP antiguas, segundos intercalares, líneas de cabecera completas ni varios valores. Máximo: 200 unidades UTF-16 por campo, incluidos espacios y tabulaciones exteriores.",
+    "roundingHelp": "Para fechas pasadas, la espera es cero. Los milisegundos son exactos; los segundos enteros se redondean hacia arriba para conservar la espera fraccionaria. La hora efectiva usa la duración exacta.",
+    "scopeHelp": "Los segundos relativos cuentan desde la recepción. Las fechas absolutas se comparan directamente con el reloj de referencia, sin corregir desfases del servidor ni latencia. No se envían peticiones ni se ejecutan reintentos; tampoco se determina si son seguros.",
+    "empty": "Introduce un valor y la hora de recepción para ver el resultado.",
+    "report": "Informe del reintento",
+    "kind": "Formato del valor",
+    "seconds": "Espera en segundos",
+    "date": "Fecha HTTP",
+    "normalized": "Valor normalizado",
+    "referenceUtc": "Hora de referencia (UTC)",
+    "targetUtc": "Hora indicada en la cabecera (UTC)",
+    "retryUtc": "Hora efectiva de reintento (UTC)",
+    "delayMs": "Espera en milisegundos",
+    "waitSeconds": "Segundos enteros de espera (hacia arriba)",
+    "past": "La fecha ya pasó; no queda espera.",
+    "due": "La hora coincide con la referencia; no hay espera.",
+    "wait": "Espera hasta la hora efectiva de reintento.",
+    "errors": {
+      "required": "Introduce un valor en este campo.",
+      "limit": "Cada campo admite hasta 200 unidades UTF-16.",
+      "header": "Usa segundos enteros no negativos o una IMF-fixdate válida con el día de la semana correcto.",
+      "reference": "Introduce una fecha UTC real con formato YYYY-MM-DDTHH:mm:ss[.SSS]Z, años 0001–9999.",
+      "range": "La hora de reintento no puede superar el final del año 9999."
+    }
+  }
+}

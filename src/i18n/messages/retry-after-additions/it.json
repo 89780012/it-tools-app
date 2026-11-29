@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "retry-after-calculator": {
+      "name": "Calcolatore HTTP Retry-After",
+      "description": "Calcola quando riprovare da secondi o da una data HTTP e dall’ora di ricezione della risposta, direttamente nel browser.",
+      "meta": {
+        "title": "Calcolatore HTTP Retry-After",
+        "description": "Calcola quando riprovare da secondi o da una data HTTP e dall’ora di ricezione della risposta, direttamente nel browser.",
+        "keywords": "calcolatore Retry-After, data HTTP, attesa, nuovo tentativo, 429, 503"
+      }
+    }
+  },
+  "retryAfter": {
+    "header": "Valore di Retry-After",
+    "reference": "Risposta ricevuta alle (UTC)",
+    "headerHint": "Incolla solo il valore: secondi interi non negativi o IMF-fixdate, ad esempio Sun, 29 Nov 2026 12:02:00 GMT.",
+    "referenceHint": "Usa YYYY-MM-DDTHH:mm:ss[.SSS]Z, anni 0001–9999. È un riferimento fisso, non un orologio in esecuzione.",
+    "now": "Usa l’ora UTC attuale",
+    "run": "Calcola quando riprovare",
+    "helpTitle": "Formati e interpretazione",
+    "formatHelp": "I secondi accettano solo cifre ASCII; gli zeri iniziali vengono normalizzati. Le date richiedono il formato inglese IMF-fixdate esatto, GMT, il giorno della settimana corretto e anni 1601–9999. Non sono supportati vecchi formati HTTP, secondi intercalari, righe di intestazione complete o valori multipli. Limite di 200 unità UTF-16 per campo, inclusi spazi e tabulazioni esterni.",
+    "roundingHelp": "Per date passate l’attesa è zero. I millisecondi sono esatti; i secondi interi vengono arrotondati per eccesso. L’ora effettiva usa la durata esatta.",
+    "scopeHelp": "I secondi relativi decorrono dalla ricezione. Le date assolute vengono confrontate direttamente con l’orologio di riferimento, senza correggere lo scarto del server o la latenza. Lo strumento non invia richieste, non attende né riprova e non valuta se riprovare sia sicuro.",
+    "empty": "Inserisci un valore e l’ora di ricezione per vedere il risultato.",
+    "report": "Rapporto sul nuovo tentativo",
+    "kind": "Formato del valore",
+    "seconds": "Attesa in secondi",
+    "date": "Data HTTP",
+    "normalized": "Valore normalizzato",
+    "referenceUtc": "Ora di riferimento (UTC)",
+    "targetUtc": "Ora indicata dall’intestazione (UTC)",
+    "retryUtc": "Ora effettiva del nuovo tentativo (UTC)",
+    "delayMs": "Attesa in millisecondi",
+    "waitSeconds": "Secondi interi di attesa (per eccesso)",
+    "past": "La data è trascorsa; non resta attesa.",
+    "due": "L’ora coincide con il riferimento; nessuna attesa.",
+    "wait": "Attendi fino all’ora effettiva del nuovo tentativo.",
+    "errors": {
+      "required": "Compila questo campo.",
+      "limit": "Ogni campo accetta al massimo 200 unità UTF-16.",
+      "header": "Usa secondi interi non negativi o una IMF-fixdate valida con il giorno della settimana corretto.",
+      "reference": "Inserisci una data UTC reale nel formato YYYY-MM-DDTHH:mm:ss[.SSS]Z, anni 0001–9999.",
+      "range": "L’ora calcolata non può superare la fine dell’anno 9999."
+    }
+  }
+}
