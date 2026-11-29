@@ -1,0 +1,35 @@
+{
+  "tools": {
+    "accept-language-analyzer": {
+      "name": "Accept-Language Analyzer",
+      "description": "Inspect HTTP language preferences, validate q weights and export a normalized header with a JSON report.",
+      "meta": {
+        "title": "Accept-Language Analyzer",
+        "description": "Inspect HTTP language preferences, validate q weights and export a normalized header with a JSON report.",
+        "keywords": "Accept-Language, language preferences, q weights, HTTP header, language ranges"
+      }
+    }
+  },
+  "acceptLanguage": {
+    "input": "Accept-Language header or value",
+    "run": "Analyze",
+    "hint": "Paste one line, with or without “Accept-Language:”. Maximum 8,192 UTF-16 units and 100 non-empty comma-separated entries.",
+    "help": "Weights default to 1; q=0 means not acceptable. Weights must be 0–1 with at most three decimal places. Equal weights retain input order; duplicate ranges are preserved. Empty comma entries are ignored.",
+    "scope": "Validates RFC 4647 basic language-range syntax, not registered BCP 47 tags. Ranges are lowercased. This is a preference analysis, not server language negotiation; no language is automatically selected.",
+    "order": "Preferences in descending weight order",
+    "position": "Input #{item}",
+    "accepted": "Acceptable",
+    "excluded": "Not acceptable",
+    "normalized": "Normalized header",
+    "report": "JSON report",
+    "empty": "Enter a header and analyze its preferences.",
+    "errors": {
+      "empty": "Enter at least one language range.",
+      "length": "Input exceeds 8,192 UTF-16 units.",
+      "count": "Use at most 100 non-empty entries.",
+      "line": "Use a single line without control characters.",
+      "range": "Entry {item}: invalid basic language range.",
+      "weight": "Entry {item}: expected one q= weight from 0 to 1, with at most three decimal places."
+    }
+  }
+}

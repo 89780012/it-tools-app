@@ -1,0 +1,35 @@
+{
+  "tools": {
+    "accept-language-analyzer": {
+      "name": "Accept-Language-Analyse",
+      "description": "HTTP-Sprachpräferenzen prüfen, q-Gewichte validieren und einen normalisierten Header samt JSON-Bericht exportieren.",
+      "meta": {
+        "title": "Accept-Language-Analyse",
+        "description": "HTTP-Sprachpräferenzen prüfen, q-Gewichte validieren und einen normalisierten Header samt JSON-Bericht exportieren.",
+        "keywords": "Accept-Language, Sprachpräferenzen, q-Gewichte, HTTP-Header, Sprachbereiche"
+      }
+    }
+  },
+  "acceptLanguage": {
+    "input": "Accept-Language-Header oder Wert",
+    "run": "Analysieren",
+    "hint": "Eine Zeile mit oder ohne „Accept-Language:“ einfügen. Höchstens 8.192 UTF-16-Einheiten und 100 nicht leere, durch Kommas getrennte Einträge.",
+    "help": "Das Standardgewicht ist 1; q=0 bedeutet nicht akzeptabel. Erlaubt sind 0–1 mit bis zu drei Nachkommastellen. Bei gleichem Gewicht bleibt die Eingabereihenfolge erhalten. Duplikate bleiben bestehen, leere Einträge werden ignoriert.",
+    "scope": "Prüft die Syntax einfacher Sprachbereiche nach RFC 4647, keine registrierten BCP-47-Tags. Bereiche werden kleingeschrieben. Dies analysiert Präferenzen, führt aber keine serverseitige Sprachaushandlung oder automatische Sprachauswahl durch.",
+    "order": "Präferenzen nach absteigendem Gewicht",
+    "position": "Eingabe Nr. {item}",
+    "accepted": "Akzeptabel",
+    "excluded": "Nicht akzeptabel",
+    "normalized": "Normalisierter Header",
+    "report": "JSON-Bericht",
+    "empty": "Einen Header eingeben und die Präferenzen analysieren.",
+    "errors": {
+      "empty": "Mindestens einen Sprachbereich eingeben.",
+      "length": "Die Eingabe überschreitet 8.192 UTF-16-Einheiten.",
+      "count": "Höchstens 100 nicht leere Einträge verwenden.",
+      "line": "Eine einzelne Zeile ohne Steuerzeichen verwenden.",
+      "range": "Eintrag {item}: ungültiger einfacher Sprachbereich.",
+      "weight": "Eintrag {item}: genau ein q=-Gewicht von 0 bis 1 mit höchstens drei Nachkommastellen erwartet."
+    }
+  }
+}

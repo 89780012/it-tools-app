@@ -2,7 +2,9 @@
 
 A multilingual online toolbox for developers. The application uses **React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui** on the frontend and a standalone **Go 1.25+** API server.
 
-The catalog contains **112 tools in 12 categories**, with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+The catalog contains **113 tools in 12 categories**, with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+
+The [Accept-Language Analyzer](docs/continuous-000113.md) at `/tools/accept-language-analyzer` (Chinese: `/zh/tools/accept-language-analyzer`) validates HTTP language ranges and q weights locally, sorts preferences by descending weight while preserving ties and duplicates, and exports a normalized header with a copyable/downloadable JSON report. Includes example, clear and localized errors. Limits: one line, 8,192 UTF-16 units and 100 non-empty comma-separated entries. It checks RFC 4647 basic range syntax and RFC 9110 q values, not registered BCP 47 tags or server language negotiation.
 
 The [Modular Inverse Calculator](docs/continuous-000112.md) at `/tools/modular-inverse-calculator` (Chinese: `/zh/tools/modular-inverse-calculator`) calculates an exact modular multiplicative inverse with BigInt and the extended Euclidean algorithm. View the normalized residue, gcd, Bézout coefficients and identity, and verify the inverse; load an example, clear, copy or download a report. Noncoprime inputs show why no inverse exists. Each field accepts at most 200 ASCII decimal digits and 500 UTF-16 units including whitespace; a may be negative and the modulus must be at least 2. Decimals, scientific notation, hexadecimal and expressions are rejected.
 
@@ -145,7 +147,7 @@ cd backend
 go run .
 ```
 
-The build creates `dist/` with 1188 prerendered pages (97 tools, home and changelog in 12 languages), including complete initial HTML and metadata. robots.txt is retained; the 12 locale sitemaps and sitemap index are generated from the current catalog. The Go service serves `dist/` (or `../dist` when launched from `backend/`), routes `/api/*` to the API handlers, redirects explicit `/en` prefixes and trailing slashes, and returns HTTP 404 for missing routes. Set `WEB_DIST_DIR` to use another static directory.
+The build creates `dist/` with 1380 prerendered pages (113 tools, home and changelog in 12 languages), including complete initial HTML and metadata. robots.txt is retained; the 12 locale sitemaps and sitemap index are generated from the current catalog. The Go service serves `dist/` (or `../dist` when launched from `backend/`), routes `/api/*` to the API handlers, redirects explicit `/en` prefixes and trailing slashes, and returns HTTP 404 for missing routes. Set `WEB_DIST_DIR` to use another static directory.
 
 For a static host, deploy `dist/`, serve each route's `index.html` without adding a trailing slash, return 404 for missing routes, and route `/api/*` to the Go service. SEO URLs use the upstream production origin `https://www.toolkitpub.com`.
 

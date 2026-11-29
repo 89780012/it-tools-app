@@ -1,0 +1,35 @@
+{
+  "tools": {
+    "accept-language-analyzer": {
+      "name": "Analizador de Accept-Language",
+      "description": "Inspecciona las preferencias de idioma HTTP, valida los pesos q y exporta una cabecera normalizada con un informe JSON.",
+      "meta": {
+        "title": "Analizador de Accept-Language",
+        "description": "Inspecciona las preferencias de idioma HTTP, valida los pesos q y exporta una cabecera normalizada con un informe JSON.",
+        "keywords": "Accept-Language, preferencias de idioma, pesos q, cabecera HTTP, rangos de idioma"
+      }
+    }
+  },
+  "acceptLanguage": {
+    "input": "Cabecera Accept-Language o su valor",
+    "run": "Analizar",
+    "hint": "Pega una sola línea, con o sin «Accept-Language:». Máximo: 8192 unidades UTF-16 y 100 entradas no vacías separadas por comas.",
+    "help": "El peso predeterminado es 1; q=0 significa no aceptable. Se admiten valores de 0 a 1 con hasta tres decimales. Los empates mantienen el orden original; los duplicados se conservan y las entradas vacías se omiten.",
+    "scope": "Valida la sintaxis de rangos básicos de idioma de RFC 4647, no el registro de etiquetas BCP 47. Convierte los rangos a minúsculas. Analiza preferencias; no negocia ni selecciona automáticamente el idioma del servidor.",
+    "order": "Preferencias por peso descendente",
+    "position": "Entrada n.º {item}",
+    "accepted": "Aceptable",
+    "excluded": "No aceptable",
+    "normalized": "Cabecera normalizada",
+    "report": "Informe JSON",
+    "empty": "Introduce una cabecera para analizar sus preferencias.",
+    "errors": {
+      "empty": "Introduce al menos un rango de idioma.",
+      "length": "La entrada supera las 8192 unidades UTF-16.",
+      "count": "Utiliza como máximo 100 entradas no vacías.",
+      "line": "Utiliza una sola línea sin caracteres de control.",
+      "range": "Entrada {item}: rango básico de idioma no válido.",
+      "weight": "Entrada {item}: se espera un único peso q= de 0 a 1, con hasta tres decimales."
+    }
+  }
+}

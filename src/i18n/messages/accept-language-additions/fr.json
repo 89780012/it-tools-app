@@ -1,0 +1,35 @@
+{
+  "tools": {
+    "accept-language-analyzer": {
+      "name": "Analyseur Accept-Language",
+      "description": "Examinez les préférences linguistiques HTTP, validez les poids q et exportez un en-tête normalisé avec un rapport JSON.",
+      "meta": {
+        "title": "Analyseur Accept-Language",
+        "description": "Examinez les préférences linguistiques HTTP, validez les poids q et exportez un en-tête normalisé avec un rapport JSON.",
+        "keywords": "Accept-Language, préférences linguistiques, poids q, en-tête HTTP, plages de langue"
+      }
+    }
+  },
+  "acceptLanguage": {
+    "input": "En-tête Accept-Language ou sa valeur",
+    "run": "Analyser",
+    "hint": "Collez une seule ligne, avec ou sans « Accept-Language: ». Maximum : 8 192 unités UTF-16 et 100 entrées non vides séparées par des virgules.",
+    "help": "Le poids par défaut est 1 ; q=0 signifie non acceptable. Les poids vont de 0 à 1, avec trois décimales au maximum. Les égalités conservent l’ordre initial ; les doublons sont conservés et les entrées vides ignorées.",
+    "scope": "Vérifie la syntaxe des plages de langue de base selon RFC 4647, sans vérifier l’enregistrement des étiquettes BCP 47. Les plages passent en minuscules. Cette analyse ne négocie ni ne sélectionne automatiquement la langue du serveur.",
+    "order": "Préférences par poids décroissant",
+    "position": "Entrée n° {item}",
+    "accepted": "Acceptable",
+    "excluded": "Non acceptable",
+    "normalized": "En-tête normalisé",
+    "report": "Rapport JSON",
+    "empty": "Saisissez un en-tête pour analyser ses préférences.",
+    "errors": {
+      "empty": "Saisissez au moins une plage de langue.",
+      "length": "L’entrée dépasse 8 192 unités UTF-16.",
+      "count": "Utilisez au maximum 100 entrées non vides.",
+      "line": "Utilisez une seule ligne sans caractères de contrôle.",
+      "range": "Entrée {item} : plage de langue de base non valide.",
+      "weight": "Entrée {item} : un seul poids q= entre 0 et 1, avec trois décimales au maximum, est attendu."
+    }
+  }
+}

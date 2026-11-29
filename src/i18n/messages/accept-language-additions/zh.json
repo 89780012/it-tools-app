@@ -1,0 +1,35 @@
+{
+  "tools": {
+    "accept-language-analyzer": {
+      "name": "Accept-Language 分析器",
+      "description": "检查 HTTP 语言偏好、校验 q 权重，导出规范化请求头及 JSON 报告。",
+      "meta": {
+        "title": "Accept-Language 分析器",
+        "description": "检查 HTTP 语言偏好、校验 q 权重，导出规范化请求头及 JSON 报告。",
+        "keywords": "Accept-Language,语言偏好,q权重,HTTP请求头,语言范围"
+      }
+    }
+  },
+  "acceptLanguage": {
+    "input": "Accept-Language 请求头或字段值",
+    "run": "分析",
+    "hint": "粘贴一行，可包含 Accept-Language: 前缀。最多 8,192 个 UTF-16 单元、100 个以逗号分隔的非空条目。",
+    "help": "默认权重为 1；q=0 表示不接受。权重须为 0–1，最多三位小数。同权重保持输入顺序，重复范围原样保留，空逗号条目会忽略。",
+    "scope": "校验 RFC 4647 基本语言范围语法，不验证 BCP 47 标签是否已注册。范围统一为小写。本工具仅分析偏好，不模拟服务器语言协商，也不自动选择语言。",
+    "order": "按权重从高到低排列的偏好",
+    "position": "原始第 {item} 项",
+    "accepted": "可接受",
+    "excluded": "不接受",
+    "normalized": "规范化请求头",
+    "report": "JSON 报告",
+    "empty": "输入请求头后分析语言偏好。",
+    "errors": {
+      "empty": "请输入至少一个语言范围。",
+      "length": "输入超过 8,192 个 UTF-16 单元。",
+      "count": "最多允许 100 个非空条目。",
+      "line": "请使用单行文本，不要包含控制字符。",
+      "range": "第 {item} 项：基本语言范围格式无效。",
+      "weight": "第 {item} 项：须为单个 q= 权重，取值 0–1，最多三位小数。"
+    }
+  }
+}

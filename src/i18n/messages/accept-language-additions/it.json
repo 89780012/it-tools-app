@@ -1,0 +1,35 @@
+{
+  "tools": {
+    "accept-language-analyzer": {
+      "name": "Analizzatore Accept-Language",
+      "description": "Esamina le preferenze linguistiche HTTP, verifica i pesi q ed esporta un’intestazione normalizzata con un rapporto JSON.",
+      "meta": {
+        "title": "Analizzatore Accept-Language",
+        "description": "Esamina le preferenze linguistiche HTTP, verifica i pesi q ed esporta un’intestazione normalizzata con un rapporto JSON.",
+        "keywords": "Accept-Language, preferenze linguistiche, pesi q, intestazione HTTP, intervalli linguistici"
+      }
+    }
+  },
+  "acceptLanguage": {
+    "input": "Intestazione Accept-Language o valore",
+    "run": "Analizza",
+    "hint": "Incolla una sola riga, con o senza «Accept-Language:». Massimo 8192 unità UTF-16 e 100 voci non vuote separate da virgole.",
+    "help": "Il peso predefinito è 1; q=0 indica non accettabile. Sono ammessi valori da 0 a 1 con al massimo tre decimali. A parità di peso resta l’ordine originale; i duplicati vengono conservati e le voci vuote ignorate.",
+    "scope": "Verifica la sintassi degli intervalli linguistici di base RFC 4647, non la registrazione dei tag BCP 47. Gli intervalli diventano minuscoli. Non esegue la negoziazione del server né seleziona automaticamente una lingua.",
+    "order": "Preferenze in ordine di peso decrescente",
+    "position": "Voce originale {item}",
+    "accepted": "Accettabile",
+    "excluded": "Non accettabile",
+    "normalized": "Intestazione normalizzata",
+    "report": "Rapporto JSON",
+    "empty": "Inserisci un’intestazione per analizzarne le preferenze.",
+    "errors": {
+      "empty": "Inserisci almeno un intervallo linguistico.",
+      "length": "L’input supera 8192 unità UTF-16.",
+      "count": "Usa al massimo 100 voci non vuote.",
+      "line": "Usa una sola riga senza caratteri di controllo.",
+      "range": "Voce {item}: intervallo linguistico di base non valido.",
+      "weight": "Voce {item}: è richiesto un solo peso q= da 0 a 1, con al massimo tre decimali."
+    }
+  }
+}
