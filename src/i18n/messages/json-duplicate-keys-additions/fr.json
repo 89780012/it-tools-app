@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "json-duplicate-keys": {
+      "name": "Détecteur de clés JSON en double",
+      "description": "Repérez localement les clés répétées dans les objets JSON, y compris les échappements Unicode équivalents. Consultez les chemins JSON Pointer, lignes et colonnes, puis exportez le rapport.",
+      "meta": {
+        "title": "Détecteur de clés JSON en double",
+        "description": "Repérez localement les clés répétées dans les objets JSON, y compris les échappements Unicode équivalents. Consultez les chemins JSON Pointer, lignes et colonnes, puis exportez le rapport.",
+        "keywords": "clés JSON en double, propriétés répétées, validation JSON, JSON Pointer, position des clés"
+      }
+    }
+  },
+  "jsonDuplicateKeys": {
+    "input": "Source JSON",
+    "run": "Détecter les doublons",
+    "hint": "Limites : 50 000 unités UTF-16, 32 niveaux de conteneurs, 2 000 valeurs conteneurs compris et 1 024 unités UTF-16 par JSON Pointer.",
+    "duplicateKeyCount": "Groupes de clés répétées",
+    "extraOccurrences": "Occurrences supplémentaires",
+    "objectCount": "Objets analysés",
+    "valueCount": "Valeurs analysées",
+    "key": "Clé décodée",
+    "pointer": "JSON Pointer",
+    "object": "Début de l’objet",
+    "occurrences": "Toutes les positions de la clé",
+    "report": "Rapport texte",
+    "json": "Rapport JSON",
+    "empty": "Collez du JSON ou chargez l’exemple.",
+    "found": "Des clés en double ont été trouvées. Vérifiez chaque occurrence avant d’utiliser ce document.",
+    "clean": "Syntaxe JSON valide ; aucune clé d’objet en double.",
+    "position": "Ligne {line}, colonne {column}",
+    "helpTitle": "Règles de détection",
+    "syntaxHelp": "Accepte une seule valeur JSON stricte, même scalaire à la racine. Les commentaires, virgules finales et BOM initial sont refusés. Les clés sont comparées au sein de chaque objet après décodage des échappements JSON, sans modifier la casse ni la normalisation Unicode. Les valeurs sont parcourues sans conversion numérique ni écrasement des clés. Aucune réparation ou réécriture du JSON.",
+    "positionHelp": "Les positions indiquent le guillemet ouvrant des clés et l’accolade ouvrante des objets. Lignes et colonnes commencent à 1 ; les colonnes comptent les unités UTF-16 et les décalages JSON commencent à 0. Les positions concernent le texte affiché ; les retours du champ deviennent LF. JSON Pointer remplace ~ par ~0 et / par ~1. Des clés parentes répétées peuvent produire le même chemin : distinguez les groupes grâce à la position de l’objet. Le nombre de valeurs inclut racine, conteneurs et valeurs des membres ou éléments, mais pas les noms de clés.",
+    "privacyHelp": "Tout est traité dans le navigateur, sans enregistrement ni envoi. Les rapports contiennent les noms de clés décodés, chemins et positions, sans les valeurs des propriétés. L’export JSON utilise des noms de champs anglais stables. Seules la syntaxe et les répétitions sont vérifiées, pas le schéma ni la logique métier.",
+    "errors": {
+      "empty": "Saisissez une valeur JSON.",
+      "length": "Utilisez au plus 50 000 unités UTF-16.",
+      "syntax": "Syntaxe JSON incorrecte à cette position.",
+      "depth": "Utilisez au plus 32 niveaux de conteneurs imbriqués.",
+      "values": "Utilisez au plus 2 000 valeurs, conteneurs compris.",
+      "path": "Un JSON Pointer dépasse 1 024 unités UTF-16."
+    }
+  }
+}

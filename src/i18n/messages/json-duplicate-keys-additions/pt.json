@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "json-duplicate-keys": {
+      "name": "Detector de chaves JSON duplicadas",
+      "description": "Encontre localmente chaves repetidas em objetos JSON, inclusive com escapes Unicode equivalentes. Confira caminhos JSON Pointer, linhas e colunas e exporte os relatórios.",
+      "meta": {
+        "title": "Detector de chaves JSON duplicadas",
+        "description": "Encontre localmente chaves repetidas em objetos JSON, inclusive com escapes Unicode equivalentes. Confira caminhos JSON Pointer, linhas e colunas e exporte os relatórios.",
+        "keywords": "chaves JSON duplicadas, propriedades repetidas, validar JSON, JSON Pointer, localização de chaves"
+      }
+    }
+  },
+  "jsonDuplicateKeys": {
+    "input": "Código JSON",
+    "run": "Detectar chaves duplicadas",
+    "hint": "Limites: 50.000 unidades UTF-16, 32 níveis de contêineres, 2.000 valores incluindo contêineres e 1.024 unidades UTF-16 por JSON Pointer.",
+    "duplicateKeyCount": "Grupos de chaves duplicadas",
+    "extraOccurrences": "Ocorrências adicionais",
+    "objectCount": "Objetos analisados",
+    "valueCount": "Valores analisados",
+    "key": "Chave decodificada",
+    "pointer": "JSON Pointer",
+    "object": "Início do objeto",
+    "occurrences": "Todas as posições da chave",
+    "report": "Relatório de texto",
+    "json": "Relatório JSON",
+    "empty": "Cole JSON ou carregue o exemplo.",
+    "found": "Foram encontradas chaves duplicadas. Confira cada ocorrência antes de usar o documento.",
+    "clean": "Sintaxe JSON válida; nenhuma chave de objeto duplicada.",
+    "position": "Linha {line}, coluna {column}",
+    "helpTitle": "Como funciona a detecção",
+    "syntaxHelp": "Aceita um único valor JSON estrito, inclusive raiz escalar. Comentários, vírgulas finais e BOM inicial são rejeitados. As chaves são comparadas dentro de cada objeto após decodificar os escapes JSON, preservando maiúsculas e normalização Unicode. Os valores são percorridos sem converter números nem sobrescrever chaves. O JSON não é corrigido nem reescrito.",
+    "positionHelp": "As posições indicam as aspas iniciais das chaves e as chaves de abertura dos objetos. Linhas e colunas começam em 1; colunas contam unidades UTF-16 e deslocamentos JSON começam em 0. As posições se referem ao texto exibido; quebras no campo tornam-se LF. JSON Pointer substitui ~ por ~0 e / por ~1. Chaves pai repetidas podem gerar caminhos iguais: use a posição do objeto para distinguir os grupos. A contagem inclui raiz, contêineres e cada valor de membro ou elemento, mas exclui nomes de chaves.",
+    "privacyHelp": "O processamento ocorre no navegador, sem salvar nem enviar a entrada. Os relatórios contêm nomes de chaves decodificados, caminhos e posições, sem valores de propriedades. O JSON exportado usa nomes de campos estáveis em inglês. A verificação cobre sintaxe e nomes repetidos, não esquema nem semântica da aplicação.",
+    "errors": {
+      "empty": "Insira um valor JSON.",
+      "length": "Use no máximo 50.000 unidades UTF-16.",
+      "syntax": "Sintaxe JSON inválida nesta posição.",
+      "depth": "Use no máximo 32 níveis de contêineres aninhados.",
+      "values": "Use no máximo 2.000 valores, incluindo contêineres.",
+      "path": "Um JSON Pointer excede 1.024 unidades UTF-16."
+    }
+  }
+}

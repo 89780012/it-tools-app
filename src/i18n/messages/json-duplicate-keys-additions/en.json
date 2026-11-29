@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "json-duplicate-keys": {
+      "name": "JSON Duplicate Key Detector",
+      "description": "Find repeated keys in JSON objects locally, including equivalent Unicode escapes. Inspect JSON Pointer paths and line/column locations; copy or download detailed reports.",
+      "meta": {
+        "title": "JSON Duplicate Key Detector",
+        "description": "Find repeated keys in JSON objects locally, including equivalent Unicode escapes. Inspect JSON Pointer paths and line/column locations; copy or download detailed reports.",
+        "keywords": "JSON duplicate keys, repeated object keys, JSON validation, JSON Pointer, duplicate property detector"
+      }
+    }
+  },
+  "jsonDuplicateKeys": {
+    "input": "JSON source",
+    "run": "Check duplicate keys",
+    "hint": "Limits: 50,000 UTF-16 units, 32 container levels, 2,000 values including containers, and 1,024 UTF-16 units per JSON Pointer.",
+    "duplicateKeyCount": "Duplicate key groups",
+    "extraOccurrences": "Extra occurrences",
+    "objectCount": "Objects scanned",
+    "valueCount": "Values scanned",
+    "key": "Decoded key",
+    "pointer": "JSON Pointer",
+    "object": "Object starts at",
+    "occurrences": "All key locations",
+    "report": "Text report",
+    "json": "JSON report",
+    "empty": "Paste JSON or load the example.",
+    "found": "Duplicate keys found. Check every occurrence before using this document.",
+    "clean": "Valid JSON syntax; no duplicate object keys found.",
+    "position": "Line {line}, column {column}",
+    "helpTitle": "How detection works",
+    "syntaxHelp": "Accepts one strict JSON value, including scalar roots. Comments, trailing commas and a leading BOM are rejected. Keys are compared within each object after JSON escape decoding, with case and Unicode normalization preserved. Values are scanned without converting numbers or overwriting keys; this tool does not repair or rewrite JSON.",
+    "positionHelp": "Locations point to opening quotes of keys and opening braces of objects. Lines and columns start at 1; columns count UTF-16 units, and JSON offsets start at 0. Positions refer to the displayed input; textarea line endings become LF. JSON Pointer escapes ~ as ~0 and / as ~1. Repeated parent keys can produce identical paths: use the object location to distinguish groups. Value counts include the root, containers and each member/array value, but exclude key names.",
+    "privacyHelp": "Processing stays in your browser; input is not saved or uploaded. Reports contain decoded key names, paths and positions, without property values. The JSON export uses stable English field names. This checks syntax and duplicate names, not a schema or application semantics.",
+    "errors": {
+      "empty": "Enter a JSON value.",
+      "length": "Use at most 50,000 UTF-16 units.",
+      "syntax": "Invalid JSON syntax at this position.",
+      "depth": "Use at most 32 nested container levels.",
+      "values": "Use at most 2,000 values, including containers.",
+      "path": "A JSON Pointer exceeds 1,024 UTF-16 units."
+    }
+  }
+}

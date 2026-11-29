@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "json-duplicate-keys": {
+      "name": "JSON 重复键检测器",
+      "description": "在本地查找 JSON 对象中的重复键，识别转义后相同的键名。查看 JSON Pointer 路径及行列位置，复制或下载完整报告。",
+      "meta": {
+        "title": "JSON 重复键检测器",
+        "description": "在本地查找 JSON 对象中的重复键，识别转义后相同的键名。查看 JSON Pointer 路径及行列位置，复制或下载完整报告。",
+        "keywords": "JSON重复键,重复属性检测,JSON校验,JSON Pointer,重复键定位"
+      }
+    }
+  },
+  "jsonDuplicateKeys": {
+    "input": "JSON 原文",
+    "run": "检测重复键",
+    "hint": "限制：50,000 个 UTF-16 单元、32 层容器、2,000 个值（含容器），每条 JSON Pointer 最多 1,024 个 UTF-16 单元。",
+    "duplicateKeyCount": "重复键组数",
+    "extraOccurrences": "额外出现次数",
+    "objectCount": "已检查对象",
+    "valueCount": "已检查值",
+    "key": "解码后的键名",
+    "pointer": "JSON Pointer",
+    "object": "对象起始位置",
+    "occurrences": "键的全部位置",
+    "report": "文本报告",
+    "json": "JSON 报告",
+    "empty": "粘贴 JSON 或加载示例。",
+    "found": "发现重复键。使用此文档前，请检查每次出现的位置。",
+    "clean": "JSON 语法有效，未发现对象重复键。",
+    "position": "第 {line} 行，第 {column} 列",
+    "helpTitle": "检测规则与位置说明",
+    "syntaxHelp": "接受单个严格 JSON 值，包括标量根节点。不接受注释、尾随逗号或开头的 BOM。在同一对象内解码 JSON 转义后比较键名，区分大小写，不进行 Unicode 规范化。扫描值时不转换数字、不覆盖键；本工具不会自动修复或重写 JSON。",
+    "positionHelp": "键位置指向起始双引号，对象位置指向左花括号。行列从 1 开始，列按 UTF-16 单元计数；JSON 报告的偏移量从 0 开始。位置对应界面中的原文，文本框换行会转为 LF。JSON Pointer 将 ~ 转为 ~0，将 / 转为 ~1。重复父键可能导致相同路径，请通过对象位置区分。值数量包含根节点、容器及每个成员或数组元素的值，不包含键名。",
+    "privacyHelp": "全部处理在浏览器中完成，不保存或上传原文。报告包含解码后的键名、路径和位置，不包含属性值。JSON 导出采用稳定的英文字段名。仅检查语法和重复名称，不检查 Schema 或业务含义。",
+    "errors": {
+      "empty": "请输入一个 JSON 值。",
+      "length": "最多输入 50,000 个 UTF-16 单元。",
+      "syntax": "此位置的 JSON 语法无效。",
+      "depth": "容器嵌套最多 32 层。",
+      "values": "最多允许 2,000 个值，包含容器。",
+      "path": "某条 JSON Pointer 超过了 1,024 个 UTF-16 单元。"
+    }
+  }
+}

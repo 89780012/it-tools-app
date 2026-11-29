@@ -84,6 +84,7 @@ export const toolsConfig: ToolCategory[] = [
     ['stream-debugger', 'terminal'],
   ]),
   category('json-tools', 'json_tools', 'file-json', [
+    ['json-duplicate-keys', 'file-json'],
     ['json-flatten', 'file-json'],
     ['json-key-sorter', 'file-json'],
     ['json-formatter', 'code'],

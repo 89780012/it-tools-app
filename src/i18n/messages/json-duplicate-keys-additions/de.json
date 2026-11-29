@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "json-duplicate-keys": {
+      "name": "JSON-Prüfung auf doppelte Schlüssel",
+      "description": "Doppelte Schlüssel in JSON-Objekten lokal finden, auch bei gleichwertigen Unicode-Escapes. JSON-Pointer und Zeilenpositionen prüfen und Berichte kopieren oder herunterladen.",
+      "meta": {
+        "title": "JSON-Prüfung auf doppelte Schlüssel",
+        "description": "Doppelte Schlüssel in JSON-Objekten lokal finden, auch bei gleichwertigen Unicode-Escapes. JSON-Pointer und Zeilenpositionen prüfen und Berichte kopieren oder herunterladen.",
+        "keywords": "JSON doppelte Schlüssel, doppelte Eigenschaften, JSON prüfen, JSON Pointer, Schlüsselpositionen"
+      }
+    }
+  },
+  "jsonDuplicateKeys": {
+    "input": "JSON-Quelltext",
+    "run": "Doppelte Schlüssel prüfen",
+    "hint": "Grenzen: 50.000 UTF-16-Einheiten, 32 Containerebenen, 2.000 Werte einschließlich Container und 1.024 UTF-16-Einheiten je JSON-Pointer.",
+    "duplicateKeyCount": "Gruppen doppelter Schlüssel",
+    "extraOccurrences": "Zusätzliche Vorkommen",
+    "objectCount": "Geprüfte Objekte",
+    "valueCount": "Geprüfte Werte",
+    "key": "Dekodierter Schlüssel",
+    "pointer": "JSON-Pointer",
+    "object": "Objektbeginn",
+    "occurrences": "Alle Schlüsselpositionen",
+    "report": "Textbericht",
+    "json": "JSON-Bericht",
+    "empty": "JSON einfügen oder das Beispiel laden.",
+    "found": "Doppelte Schlüssel gefunden. Vor der Verwendung alle Vorkommen prüfen.",
+    "clean": "Gültige JSON-Syntax; keine doppelten Objektschlüssel gefunden.",
+    "position": "Zeile {line}, Spalte {column}",
+    "helpTitle": "So funktioniert die Prüfung",
+    "syntaxHelp": "Akzeptiert genau einen strengen JSON-Wert, auch einen skalaren Wurzelwert. Kommentare, nachgestellte Kommas und ein führendes BOM sind unzulässig. Schlüssel werden innerhalb desselben Objekts nach Dekodierung der JSON-Escapes verglichen; Großschreibung und Unicode-Normalisierung bleiben unverändert. Zahlen werden nicht konvertiert und Schlüssel nicht überschrieben. JSON wird weder repariert noch umgeschrieben.",
+    "positionHelp": "Positionen zeigen auf das öffnende Anführungszeichen eines Schlüssels bzw. die öffnende Objektklammer. Zeilen und Spalten beginnen bei 1, Spalten zählen UTF-16-Einheiten; JSON-Offsets beginnen bei 0. Bezug ist der angezeigte Text; Zeilenumbrüche im Textfeld werden zu LF. JSON-Pointer ersetzt ~ durch ~0 und / durch ~1. Doppelte übergeordnete Schlüssel können gleiche Pfade erzeugen: Die Objektposition unterscheidet die Gruppen. Die Wertezahl umfasst Wurzel, Container und jeden Mitglieds- oder Arraywert, jedoch keine Schlüsselnamen.",
+    "privacyHelp": "Alles läuft im Browser; Eingaben werden weder gespeichert noch hochgeladen. Berichte enthalten dekodierte Schlüsselnamen, Pfade und Positionen, keine Eigenschaftswerte. Der JSON-Export nutzt feste englische Feldnamen. Geprüft werden Syntax und doppelte Namen, kein Schema und keine Anwendungssemantik.",
+    "errors": {
+      "empty": "Bitte einen JSON-Wert eingeben.",
+      "length": "Höchstens 50.000 UTF-16-Einheiten verwenden.",
+      "syntax": "Ungültige JSON-Syntax an dieser Position.",
+      "depth": "Höchstens 32 verschachtelte Containerebenen verwenden.",
+      "values": "Höchstens 2.000 Werte einschließlich Container verwenden.",
+      "path": "Ein JSON-Pointer überschreitet 1.024 UTF-16-Einheiten."
+    }
+  }
+}
