@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Geohash Encoder / Decoder",
+      "description": "Convert latitude and longitude to Geohash, or inspect a hash’s grid center, bounds and GeoJSON polygon locally.",
+      "meta": {
+        "title": "Geohash Encoder / Decoder",
+        "description": "Encode GPS coordinates to Geohash or decode a spatial cell. Inspect exact bounds and center, copy the hash and download its GeoJSON polygon in your browser.",
+        "keywords": "geohash converter, geohash encoder decoder, latitude longitude, GPS, GIS, bounding box, GeoJSON polygon"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "Operation",
+    "encode": "Coordinates → Geohash",
+    "decode": "Geohash → grid cell",
+    "latitude": "Latitude (°)",
+    "longitude": "Longitude (°)",
+    "precision": "Hash length (1–12)",
+    "hash": "Geohash",
+    "run": "Convert",
+    "centerLatitude": "Center latitude (°)",
+    "centerLongitude": "Center longitude (°)",
+    "south": "South (°)",
+    "north": "North (°)",
+    "west": "West (°)",
+    "east": "East (°)",
+    "height": "Cell height (°)",
+    "width": "Cell width (°)",
+    "emptyResult": "Enter coordinates or a Geohash, then convert.",
+    "geojson": "GeoJSON cell polygon",
+    "encodeHint": "Use decimal degrees with a dot; negative means south or west. Latitude: −90 to 90, longitude: −180 to 180. No DMS or scientific notation. Ctrl/Cmd+Enter converts.",
+    "decodeHint": "Enter 1–12 standard Geohash characters. Uppercase and surrounding whitespace are accepted; internal spaces are not.",
+    "scope": "Runs locally with no map service or location request. Each input accepts at most 100 UTF-16 units. Hash length controls grid resolution, not GPS accuracy.",
+    "boundaryHelp": "Bits alternate longitude then latitude. A point exactly on a dividing line selects the upper interval. Both poles and ±180° are accepted without longitude wrapping.",
+    "centerHelp": "The center approximates the original point; decoding cannot recover its exact coordinates. Bounds and cell dimensions are in degrees, not meters.",
+    "geojsonHelp": "GeoJSON uses longitude, latitude order. The download is a counterclockwise, closed cell polygon with its bounding box, hash and center.",
+    "errors": {
+      "latitude": "Enter a decimal latitude from −90 to 90.",
+      "longitude": "Enter a decimal longitude from −180 to 180.",
+      "precision": "Enter a whole hash length from 1 to 12.",
+      "hash": "Enter 1–12 Geohash characters: digits or b c d e f g h j k m n p q r s t u v w x y z.",
+      "inputLimit": "This input exceeds 100 UTF-16 units."
+    }
+  }
+}

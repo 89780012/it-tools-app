@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Codificatore e decodificatore Geohash",
+      "description": "Converti latitudine e longitudine in Geohash o consulta centro, confini e poligono GeoJSON di una cella, tutto in locale.",
+      "meta": {
+        "title": "Codificatore e decodificatore Geohash",
+        "description": "Codifica coordinate GPS in Geohash o decodifica una cella geografica. Consulta centro e confini esatti, copia il codice e scarica il poligono GeoJSON dal browser.",
+        "keywords": "convertitore geohash, codifica decodifica geohash, latitudine longitudine, GPS, GIS, confini, poligono GeoJSON"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "Operazione",
+    "encode": "Coordinate → Geohash",
+    "decode": "Geohash → cella",
+    "latitude": "Latitudine (°)",
+    "longitude": "Longitudine (°)",
+    "precision": "Lunghezza del codice (1–12)",
+    "hash": "Geohash",
+    "run": "Converti",
+    "centerLatitude": "Latitudine del centro (°)",
+    "centerLongitude": "Longitudine del centro (°)",
+    "south": "Confine sud (°)",
+    "north": "Confine nord (°)",
+    "west": "Confine ovest (°)",
+    "east": "Confine est (°)",
+    "height": "Altezza della cella (°)",
+    "width": "Larghezza della cella (°)",
+    "emptyResult": "Inserisci coordinate o un Geohash, poi converti.",
+    "geojson": "Poligono GeoJSON della cella",
+    "encodeHint": "Usa gradi decimali con il punto; i valori negativi indicano sud o ovest. Latitudine: da −90 a 90; longitudine: da −180 a 180. Niente gradi/minuti/secondi o notazione scientifica. Ctrl/Cmd+Invio converte.",
+    "decodeHint": "Inserisci 1–12 caratteri Geohash standard. Sono ammesse maiuscole e spazi esterni, ma non spazi interni.",
+    "scope": "Funziona in locale, senza servizi di mappe né richiesta di posizione. Ogni campo accetta al massimo 100 unità UTF-16. La lunghezza determina la risoluzione della griglia, non la precisione GPS.",
+    "boundaryHelp": "I bit alternano longitudine e latitudine, iniziando dalla longitudine. Sulla linea divisoria si sceglie l’intervallo superiore. Entrambi i poli e ±180° sono accettati senza normalizzare la longitudine.",
+    "centerHelp": "Il centro approssima il punto originale; la decodifica non ne recupera le coordinate esatte. Confini e dimensioni sono in gradi, non in metri.",
+    "geojsonHelp": "GeoJSON usa l’ordine longitudine, latitudine. Il file contiene un poligono chiuso in senso antiorario, con riquadro di delimitazione, codice e centro.",
+    "errors": {
+      "latitude": "Inserisci una latitudine decimale tra −90 e 90.",
+      "longitude": "Inserisci una longitudine decimale tra −180 e 180.",
+      "precision": "Inserisci una lunghezza intera del codice tra 1 e 12.",
+      "hash": "Inserisci 1–12 caratteri Geohash: cifre o b c d e f g h j k m n p q r s t u v w x y z.",
+      "inputLimit": "Questo campo supera le 100 unità UTF-16."
+    }
+  }
+}

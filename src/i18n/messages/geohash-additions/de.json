@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Geohash-Kodierer und -Dekodierer",
+      "description": "Breiten- und Längengrade lokal in Geohash umwandeln oder Mittelpunkt, Grenzen und GeoJSON-Polygon einer Rasterzelle ermitteln.",
+      "meta": {
+        "title": "Geohash-Kodierer und -Dekodierer",
+        "description": "GPS-Koordinaten als Geohash kodieren oder eine Rasterzelle dekodieren. Exakte Grenzen und Mittelpunkt prüfen, den Code kopieren und das GeoJSON-Polygon herunterladen.",
+        "keywords": "Geohash Konverter, Geohash kodieren dekodieren, Breitengrad Längengrad, GPS, GIS, Begrenzungsrechteck, GeoJSON Polygon"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "Vorgang",
+    "encode": "Koordinaten → Geohash",
+    "decode": "Geohash → Rasterzelle",
+    "latitude": "Breitengrad (°)",
+    "longitude": "Längengrad (°)",
+    "precision": "Codelänge (1–12)",
+    "hash": "Geohash",
+    "run": "Umwandeln",
+    "centerLatitude": "Breitengrad des Mittelpunkts (°)",
+    "centerLongitude": "Längengrad des Mittelpunkts (°)",
+    "south": "Südgrenze (°)",
+    "north": "Nordgrenze (°)",
+    "west": "Westgrenze (°)",
+    "east": "Ostgrenze (°)",
+    "height": "Zellhöhe (°)",
+    "width": "Zellbreite (°)",
+    "emptyResult": "Koordinaten oder einen Geohash eingeben und umwandeln.",
+    "geojson": "GeoJSON-Polygon der Zelle",
+    "encodeHint": "Dezimalgrad mit Punkt verwenden; negative Werte bedeuten Süd oder West. Breite: −90 bis 90, Länge: −180 bis 180. Keine Grad-Minuten-Sekunden oder Exponentialschreibweise. Strg/Cmd+Enter wandelt um.",
+    "decodeHint": "1–12 Zeichen des Standard-Geohash eingeben. Großbuchstaben und äußere Leerzeichen sind erlaubt, innere Leerzeichen nicht.",
+    "scope": "Läuft lokal ohne Kartendienst oder Standortabfrage. Pro Eingabe maximal 100 UTF-16-Einheiten. Die Codelänge bestimmt die Rasterauflösung, nicht die GPS-Genauigkeit.",
+    "boundaryHelp": "Die Bits wechseln zwischen Länge und Breite, beginnend mit der Länge. Auf einer Trennlinie wird das obere Intervall gewählt. Beide Pole und ±180° werden ohne Längengradnormalisierung akzeptiert.",
+    "centerHelp": "Der Mittelpunkt nähert den ursprünglichen Punkt an; die exakten Koordinaten lassen sich nicht rekonstruieren. Grenzen und Zellmaße sind in Grad, nicht in Metern angegeben.",
+    "geojsonHelp": "GeoJSON verwendet die Reihenfolge Länge, Breite. Der Download enthält ein geschlossenes Polygon gegen den Uhrzeigersinn samt Begrenzungsrechteck, Code und Mittelpunkt.",
+    "errors": {
+      "latitude": "Einen dezimalen Breitengrad von −90 bis 90 eingeben.",
+      "longitude": "Einen dezimalen Längengrad von −180 bis 180 eingeben.",
+      "precision": "Eine ganzzahlige Codelänge von 1 bis 12 eingeben.",
+      "hash": "1–12 Geohash-Zeichen eingeben: Ziffern oder b c d e f g h j k m n p q r s t u v w x y z.",
+      "inputLimit": "Diese Eingabe überschreitet 100 UTF-16-Einheiten."
+    }
+  }
+}

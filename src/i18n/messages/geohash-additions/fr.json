@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Encodeur et décodeur Geohash",
+      "description": "Convertissez des coordonnées en Geohash ou consultez le centre, les limites et le polygone GeoJSON d’une cellule, en local.",
+      "meta": {
+        "title": "Encodeur et décodeur Geohash",
+        "description": "Encodez des coordonnées GPS en Geohash ou décodez une cellule géographique. Consultez ses limites et son centre, copiez le code et téléchargez son polygone GeoJSON.",
+        "keywords": "convertisseur geohash, encodeur décodeur geohash, latitude longitude, GPS, SIG, emprise, polygone GeoJSON"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "Opération",
+    "encode": "Coordonnées → Geohash",
+    "decode": "Geohash → cellule",
+    "latitude": "Latitude (°)",
+    "longitude": "Longitude (°)",
+    "precision": "Longueur du code (1–12)",
+    "hash": "Geohash",
+    "run": "Convertir",
+    "centerLatitude": "Latitude du centre (°)",
+    "centerLongitude": "Longitude du centre (°)",
+    "south": "Limite sud (°)",
+    "north": "Limite nord (°)",
+    "west": "Limite ouest (°)",
+    "east": "Limite est (°)",
+    "height": "Hauteur de la cellule (°)",
+    "width": "Largeur de la cellule (°)",
+    "emptyResult": "Saisissez des coordonnées ou un Geohash, puis convertissez.",
+    "geojson": "Polygone GeoJSON de la cellule",
+    "encodeHint": "Utilisez des degrés décimaux avec un point ; les valeurs négatives indiquent le sud ou l’ouest. Latitude : −90 à 90 ; longitude : −180 à 180. Ni degrés/minutes/secondes ni notation scientifique. Ctrl/Cmd+Entrée convertit.",
+    "decodeHint": "Saisissez 1 à 12 caractères Geohash standard. Les majuscules et les espaces autour sont acceptés, mais pas les espaces internes.",
+    "scope": "Traitement local sans service de cartes ni demande de position. Chaque saisie est limitée à 100 unités UTF-16. La longueur définit la résolution de la grille, pas la précision GPS.",
+    "boundaryHelp": "Les bits alternent longitude puis latitude. Un point exactement sur une séparation choisit l’intervalle supérieur. Les deux pôles et ±180° sont acceptés sans normaliser la longitude.",
+    "centerHelp": "Le centre est une approximation du point d’origine ; le décodage ne restitue pas ses coordonnées exactes. Les limites et dimensions sont en degrés, pas en mètres.",
+    "geojsonHelp": "GeoJSON utilise l’ordre longitude, latitude. Le fichier contient un polygone fermé orienté dans le sens antihoraire, avec son emprise, son code et son centre.",
+    "errors": {
+      "latitude": "Saisissez une latitude décimale entre −90 et 90.",
+      "longitude": "Saisissez une longitude décimale entre −180 et 180.",
+      "precision": "Saisissez une longueur de code entière entre 1 et 12.",
+      "hash": "Saisissez 1 à 12 caractères Geohash : chiffres ou b c d e f g h j k m n p q r s t u v w x y z.",
+      "inputLimit": "Cette saisie dépasse 100 unités UTF-16."
+    }
+  }
+}

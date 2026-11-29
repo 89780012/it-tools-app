@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Geohash 인코더 / 디코더",
+      "description": "위도와 경도를 Geohash로 변환하거나 코드에 해당하는 격자의 중심, 경계, GeoJSON 폴리곤을 로컬에서 확인하세요.",
+      "meta": {
+        "title": "Geohash 인코더 / 디코더",
+        "description": "GPS 좌표를 Geohash로 인코딩하거나 격자 정보로 디코딩합니다. 정확한 경계와 중심을 확인하고 코드를 복사하거나 GeoJSON 폴리곤을 다운로드하세요.",
+        "keywords": "Geohash 변환, Geohash 인코딩 디코딩, 위도 경도, GPS, GIS, 경계 상자, GeoJSON 폴리곤"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "작업",
+    "encode": "좌표 → Geohash",
+    "decode": "Geohash → 격자",
+    "latitude": "위도 (°)",
+    "longitude": "경도 (°)",
+    "precision": "코드 길이 (1–12)",
+    "hash": "Geohash",
+    "run": "변환",
+    "centerLatitude": "중심 위도 (°)",
+    "centerLongitude": "중심 경도 (°)",
+    "south": "남쪽 경계 (°)",
+    "north": "북쪽 경계 (°)",
+    "west": "서쪽 경계 (°)",
+    "east": "동쪽 경계 (°)",
+    "height": "격자 높이 (°)",
+    "width": "격자 너비 (°)",
+    "emptyResult": "좌표 또는 Geohash를 입력한 후 변환하세요.",
+    "geojson": "격자 GeoJSON 폴리곤",
+    "encodeHint": "소수점을 사용하는 십진 도 단위로 입력하세요. 음수는 남위 또는 서경입니다. 위도: −90~90, 경도: −180~180. 도분초와 지수 표기는 지원하지 않습니다. Ctrl/Cmd+Enter로 변환합니다.",
+    "decodeHint": "표준 Geohash 문자 1~12자를 입력하세요. 대문자와 앞뒤 공백은 허용하지만 내부 공백은 허용하지 않습니다.",
+    "scope": "지도 서비스나 위치 요청 없이 로컬에서 처리합니다. 각 입력은 UTF-16 기준 100단위까지 허용합니다. 코드 길이는 격자 해상도를 결정하며 GPS 정확도를 나타내지 않습니다.",
+    "boundaryHelp": "경도, 위도 순으로 비트를 번갈아 처리합니다. 분할선에 정확히 놓인 점은 값이 큰 구간을 선택합니다. 양극과 ±180°를 허용하며 경도를 순환 변환하지 않습니다.",
+    "centerHelp": "중심은 원래 위치의 근삿값입니다. 디코딩으로 원래의 정확한 좌표를 복원할 수 없습니다. 경계와 격자 크기는 미터가 아닌 도 단위입니다.",
+    "geojsonHelp": "GeoJSON은 경도, 위도 순서를 사용합니다. 파일에는 반시계 방향의 닫힌 격자 폴리곤과 경계 상자, 코드, 중심 좌표가 포함됩니다.",
+    "errors": {
+      "latitude": "−90~90 사이의 십진 위도를 입력하세요.",
+      "longitude": "−180~180 사이의 십진 경도를 입력하세요.",
+      "precision": "코드 길이를 1~12 사이의 정수로 입력하세요.",
+      "hash": "숫자 또는 b c d e f g h j k m n p q r s t u v w x y z를 사용하여 Geohash를 1~12자로 입력하세요.",
+      "inputLimit": "이 입력은 UTF-16 기준 100단위를 초과합니다."
+    }
+  }
+}

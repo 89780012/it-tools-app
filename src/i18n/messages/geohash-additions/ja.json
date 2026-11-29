@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Geohash エンコーダー／デコーダー",
+      "description": "緯度・経度を Geohash に変換し、コードからセルの中心・境界・GeoJSON ポリゴンをローカルで確認できます。",
+      "meta": {
+        "title": "Geohash エンコーダー／デコーダー",
+        "description": "GPS 座標を Geohash にエンコード、またはセル情報にデコード。正確な境界と中心を確認し、コードのコピーや GeoJSON ポリゴンのダウンロードができます。",
+        "keywords": "Geohash変換,Geohashエンコード,Geohashデコード,緯度経度,GPS,GIS,境界ボックス,GeoJSONポリゴン"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "操作",
+    "encode": "座標 → Geohash",
+    "decode": "Geohash → セル",
+    "latitude": "緯度（°）",
+    "longitude": "経度（°）",
+    "precision": "コード長（1–12）",
+    "hash": "Geohash",
+    "run": "変換",
+    "centerLatitude": "中心の緯度（°）",
+    "centerLongitude": "中心の経度（°）",
+    "south": "南端（°）",
+    "north": "北端（°）",
+    "west": "西端（°）",
+    "east": "東端（°）",
+    "height": "セルの高さ（°）",
+    "width": "セルの幅（°）",
+    "emptyResult": "座標または Geohash を入力して変換してください。",
+    "geojson": "セルの GeoJSON ポリゴン",
+    "encodeHint": "小数点を使った十進度で入力します。負数は南緯または西経を表します。緯度は −90〜90、経度は −180〜180。度分秒や指数表記には対応していません。Ctrl/Cmd+Enter で変換できます。",
+    "decodeHint": "標準 Geohash の文字を 1〜12 文字入力します。大文字と前後の空白は使用できますが、途中の空白は使用できません。",
+    "scope": "地図サービスや位置情報の取得を使わず、ローカルで処理します。各入力は UTF-16 で 100 単位までです。コード長はグリッドの分解能を決めるもので、GPS の精度ではありません。",
+    "boundaryHelp": "経度、緯度の順にビットを交互に処理します。分割線上の座標は値の大きい側の区間に入ります。両極と ±180° を受け付け、経度の折り返しは行いません。",
+    "centerHelp": "中心は元の地点の近似値です。デコードで元の正確な座標は復元できません。境界とセルの寸法はメートルではなく度で表示します。",
+    "geojsonHelp": "GeoJSON の座標順は経度、緯度です。ダウンロードには反時計回りの閉じたセルポリゴンと、境界ボックス・コード・中心座標が含まれます。",
+    "errors": {
+      "latitude": "緯度を −90〜90 の十進数で入力してください。",
+      "longitude": "経度を −180〜180 の十進数で入力してください。",
+      "precision": "コード長を 1〜12 の整数で入力してください。",
+      "hash": "数字または b c d e f g h j k m n p q r s t u v w x y z を使い、Geohash を 1〜12 文字で入力してください。",
+      "inputLimit": "この入力は UTF-16 で 100 単位を超えています。"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Geohash 编码／解码器",
+      "description": "在本地将经纬度转换为 Geohash，或查看编码对应网格的中心、边界和 GeoJSON 多边形。",
+      "meta": {
+        "title": "Geohash 编码／解码器",
+        "description": "将 GPS 经纬度编码为 Geohash，或解码地理网格。查看精确边界与中心，复制编码并在浏览器中下载网格的 GeoJSON 多边形。",
+        "keywords": "Geohash转换,Geohash编码解码,经纬度,GPS,GIS,地理网格,边界框,GeoJSON多边形"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "操作",
+    "encode": "经纬度 → Geohash",
+    "decode": "Geohash → 网格",
+    "latitude": "纬度（°）",
+    "longitude": "经度（°）",
+    "precision": "编码长度（1–12）",
+    "hash": "Geohash 编码",
+    "run": "转换",
+    "centerLatitude": "中心纬度（°）",
+    "centerLongitude": "中心经度（°）",
+    "south": "南界（°）",
+    "north": "北界（°）",
+    "west": "西界（°）",
+    "east": "东界（°）",
+    "height": "网格高度（°）",
+    "width": "网格宽度（°）",
+    "emptyResult": "输入经纬度或 Geohash 后进行转换。",
+    "geojson": "网格 GeoJSON 多边形",
+    "encodeHint": "使用小数点表示十进制度数，负值表示南纬或西经。纬度范围 −90 至 90，经度范围 −180 至 180。不接受度分秒或科学计数法。Ctrl/Cmd+Enter 转换。",
+    "decodeHint": "输入 1–12 个标准 Geohash 字符。接受大写并忽略首尾空白，不接受内部空格。",
+    "scope": "全部在本地处理，不调用地图服务或请求定位。每个输入最多 100 个 UTF-16 单元。编码长度决定网格分辨率，不代表 GPS 精度。",
+    "boundaryHelp": "依次交替编码经度位和纬度位。坐标恰好处于分割线上时选择较大值区间。接受两极和 ±180°，不对经度进行环绕归一化。",
+    "centerHelp": "网格中心是原始坐标的近似位置，解码无法恢复原始精确坐标。边界和网格尺寸均以度为单位，而非米。",
+    "geojsonHelp": "GeoJSON 使用经度、纬度的顺序。下载内容为逆时针闭合的网格多边形，包含边界框、编码及中心坐标。",
+    "errors": {
+      "latitude": "请输入 −90 至 90 之间的十进制纬度。",
+      "longitude": "请输入 −180 至 180 之间的十进制经度。",
+      "precision": "请输入 1 至 12 之间的整数编码长度。",
+      "hash": "请输入 1–12 个 Geohash 字符：数字或 b c d e f g h j k m n p q r s t u v w x y z。",
+      "inputLimit": "此项输入超过 100 个 UTF-16 单元。"
+    }
+  }
+}

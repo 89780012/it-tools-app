@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "geohash-converter": {
+      "name": "Codificador y decodificador Geohash",
+      "description": "Convierte latitud y longitud a Geohash o consulta el centro, los límites y el polígono GeoJSON de una celda localmente.",
+      "meta": {
+        "title": "Codificador y decodificador Geohash",
+        "description": "Codifica coordenadas GPS en Geohash o decodifica una celda espacial. Consulta su centro y límites exactos, copia el código y descarga el polígono GeoJSON.",
+        "keywords": "conversor geohash, codificar decodificar geohash, latitud longitud, GPS, SIG, límites, polígono GeoJSON"
+      }
+    }
+  },
+  "geohash": {
+    "mode": "Operación",
+    "encode": "Coordenadas → Geohash",
+    "decode": "Geohash → celda",
+    "latitude": "Latitud (°)",
+    "longitude": "Longitud (°)",
+    "precision": "Longitud del código (1–12)",
+    "hash": "Geohash",
+    "run": "Convertir",
+    "centerLatitude": "Latitud del centro (°)",
+    "centerLongitude": "Longitud del centro (°)",
+    "south": "Sur (°)",
+    "north": "Norte (°)",
+    "west": "Oeste (°)",
+    "east": "Este (°)",
+    "height": "Alto de la celda (°)",
+    "width": "Ancho de la celda (°)",
+    "emptyResult": "Introduce coordenadas o un Geohash y conviértelos.",
+    "geojson": "Polígono GeoJSON de la celda",
+    "encodeHint": "Usa grados decimales con punto; los negativos indican sur u oeste. Latitud: −90 a 90; longitud: −180 a 180. Sin grados/minutos/segundos ni notación científica. Ctrl/Cmd+Enter convierte.",
+    "decodeHint": "Introduce de 1 a 12 caracteres Geohash estándar. Se admiten mayúsculas y espacios exteriores, pero no interiores.",
+    "scope": "Se ejecuta localmente, sin mapas ni solicitud de ubicación. Cada entrada admite hasta 100 unidades UTF-16. La longitud determina la resolución de la cuadrícula, no la precisión GPS.",
+    "boundaryHelp": "Los bits alternan longitud y latitud, en ese orden. Un punto en la línea divisoria elige el intervalo superior. Se aceptan ambos polos y ±180° sin normalizar la longitud.",
+    "centerHelp": "El centro aproxima el punto original; la decodificación no recupera sus coordenadas exactas. Los límites y dimensiones se expresan en grados, no en metros.",
+    "geojsonHelp": "GeoJSON usa el orden longitud, latitud. La descarga contiene un polígono cerrado en sentido antihorario con sus límites, código y centro.",
+    "errors": {
+      "latitude": "Introduce una latitud decimal entre −90 y 90.",
+      "longitude": "Introduce una longitud decimal entre −180 y 180.",
+      "precision": "Introduce una longitud de código entera entre 1 y 12.",
+      "hash": "Introduce de 1 a 12 caracteres Geohash: dígitos o b c d e f g h j k m n p q r s t u v w x y z.",
+      "inputLimit": "Esta entrada supera las 100 unidades UTF-16."
+    }
+  }
+}
