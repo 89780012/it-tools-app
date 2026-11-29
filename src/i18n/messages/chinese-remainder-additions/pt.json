@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "chinese-remainder-calculator": {
+      "name": "Calculadora do teorema chinês dos restos",
+      "description": "Resolva congruências inteiras simultâneas com exatidão, incluindo módulos não coprimos compatíveis.",
+      "meta": {
+        "title": "Teorema chinês dos restos — Calculadora de congruências",
+        "description": "Resolva sistemas de congruências localmente com inteiros exatos. Encontre a menor solução não negativa e o período, detecte conflitos e copie ou baixe o relatório JSON.",
+        "keywords": "calculadora teorema chinês dos restos, congruências simultâneas, módulos não coprimos, equações modulares, mmc"
+      }
+    }
+  },
+  "crt": {
+    "input": "Congruências: resto, módulo",
+    "run": "Resolver sistema",
+    "solution": "Menor solução não negativa (r)",
+    "period": "Período de repetição (M)",
+    "family": "Todas as soluções: x = r + k × M, com k inteiro. M é o mínimo múltiplo comum de todos os módulos.",
+    "exists": "O sistema tem solução. As verificações usam o valor calculado de r.",
+    "absent": "O sistema não tem solução. As congruências normalizadas aparecem abaixo.",
+    "conflict": "A linha {line} é incompatível com as equações anteriores: a diferença dos restos Δ não é divisível pelo MDC dos módulos correspondentes.",
+    "normalized": "Congruências normalizadas",
+    "verification": "Congruências e verificação da solução",
+    "line": "Linha {line}",
+    "report": "Relatório JSON",
+    "empty": "Digite congruências ou carregue o exemplo para começar.",
+    "hint": "Uma equação por linha: resto, módulo (2, 3 significa x ≡ 2 mod 3). Um espaço ou tabulação pode substituir a vírgula. Linhas vazias são ignoradas.",
+    "help": "Use de 1 a 20 equações, inteiros decimais com dígitos ASCII e sinal + ou - opcional. Os restos podem ser negativos; os módulos devem ser pelo menos 2. Máximo de 100 dígitos por inteiro e 8192 caracteres no total.",
+    "scope": "Cálculo local com BigInt exato e o teorema chinês dos restos generalizado. Os módulos não precisam ser coprimos. Não aceita decimais, expressões, comentários nem outros formatos de equação.",
+    "errors": {
+      "empty": "Digite pelo menos uma congruência.",
+      "inputLimit": "A entrada excede 8192 caracteres.",
+      "rowLimit": "Use no máximo 20 linhas não vazias.",
+      "syntax": "Linha {line}: digite dois inteiros decimais separados por vírgula, espaço ou tabulação.",
+      "digitLimit": "Linha {line}: use no máximo 100 dígitos por inteiro.",
+      "modulus": "Linha {line}: o módulo deve ser pelo menos 2."
+    }
+  }
+}

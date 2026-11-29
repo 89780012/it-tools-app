@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "chinese-remainder-calculator": {
+      "name": "Rechner für den chinesischen Restsatz",
+      "description": "Löse ganzzahlige Kongruenzsysteme exakt, auch mit verträglichen, nicht teilerfremden Moduln.",
+      "meta": {
+        "title": "Chinesischer Restsatz — Kongruenzsysteme lösen",
+        "description": "Löse modulare Gleichungssysteme lokal mit exakten Ganzzahlen. Bestimme die kleinste nichtnegative Lösung und Periode, erkenne Widersprüche und exportiere JSON.",
+        "keywords": "chinesischer Restsatz Rechner, Kongruenzsystem, nicht teilerfremde Moduln, modulare Gleichungen, kgV"
+      }
+    }
+  },
+  "crt": {
+    "input": "Kongruenzen: Rest, Modul",
+    "run": "System lösen",
+    "solution": "Kleinste nichtnegative Lösung (r)",
+    "period": "Wiederholungsperiode (M)",
+    "family": "Alle Lösungen: x = r + k × M mit ganzzahligem k. M ist das kleinste gemeinsame Vielfache aller Moduln.",
+    "exists": "Das System ist lösbar. Die Prüfungen verwenden das berechnete r.",
+    "absent": "Das System hat keine Lösung. Unten stehen die normalisierten Kongruenzen.",
+    "conflict": "Zeile {line} widerspricht den vorherigen Gleichungen: Die Restdifferenz Δ ist nicht durch den ggT der zugehörigen Moduln teilbar.",
+    "normalized": "Normalisierte Kongruenzen",
+    "verification": "Kongruenzen und Lösungsprüfung",
+    "line": "Zeile {line}",
+    "report": "JSON-Bericht",
+    "empty": "Gib Kongruenzen ein oder lade das Beispiel.",
+    "hint": "Eine Gleichung pro Zeile: Rest, Modul (2, 3 bedeutet x ≡ 2 mod 3). Statt des Kommas sind Leerzeichen oder Tabulatoren möglich. Leere Zeilen werden ignoriert.",
+    "help": "1–20 Gleichungen mit dezimalen Ganzzahlen aus ASCII-Ziffern und optionalem + oder -. Reste dürfen negativ sein; Moduln müssen mindestens 2 sein. Höchstens 100 Ziffern pro Zahl und insgesamt 8192 Zeichen.",
+    "scope": "Lokale Berechnung mit exakten BigInt-Zahlen und dem verallgemeinerten chinesischen Restsatz. Moduln müssen nicht teilerfremd sein. Dezimalbrüche, Ausdrücke, Kommentare und andere Gleichungsformate werden nicht akzeptiert.",
+    "errors": {
+      "empty": "Gib mindestens eine Kongruenz ein.",
+      "inputLimit": "Die Eingabe überschreitet 8192 Zeichen.",
+      "rowLimit": "Verwende höchstens 20 nichtleere Zeilen.",
+      "syntax": "Zeile {line}: Gib genau zwei dezimale Ganzzahlen ein, getrennt durch Komma, Leerzeichen oder Tabulator.",
+      "digitLimit": "Zeile {line}: Höchstens 100 Ziffern pro Ganzzahl.",
+      "modulus": "Zeile {line}: Der Modul muss mindestens 2 sein."
+    }
+  }
+}

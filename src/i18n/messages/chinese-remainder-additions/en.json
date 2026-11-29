@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "chinese-remainder-calculator": {
+      "name": "Chinese Remainder Theorem Calculator",
+      "description": "Solve simultaneous integer congruences exactly, including compatible equations with noncoprime moduli.",
+      "meta": {
+        "title": "Chinese Remainder Calculator — Exact Congruence Solver",
+        "description": "Solve modular equation systems locally with exact integers. Find the least nonnegative solution and repetition period, detect conflicts, and copy or download JSON.",
+        "keywords": "Chinese remainder theorem calculator, CRT solver, simultaneous congruences, noncoprime moduli, modular equations, lcm"
+      }
+    }
+  },
+  "crt": {
+    "input": "Congruences: remainder, modulus",
+    "run": "Solve system",
+    "solution": "Least nonnegative solution (r)",
+    "period": "Repetition period (M)",
+    "family": "All solutions: x = r + k × M, where k is any integer. M is the least common multiple of all moduli.",
+    "exists": "The system has a solution. The checks below use the computed r.",
+    "absent": "The system has no solution. The normalized equations are shown below.",
+    "conflict": "Line {line} conflicts with the preceding equations: the residue difference Δ is not divisible by their modulus gcd.",
+    "normalized": "Normalized congruences",
+    "verification": "Congruences and solution checks",
+    "line": "Line {line}",
+    "report": "JSON report",
+    "empty": "Enter congruences or load the example to begin.",
+    "hint": "One equation per line: remainder, modulus (for example 2, 3 means x ≡ 2 mod 3). A space or tab may replace the comma. Blank lines are ignored.",
+    "help": "Use 1–20 equations, ASCII decimal integers and optional + or - signs. Remainders may be negative; moduli must be at least 2. Maximum 100 digits per integer and 8192 characters in total.",
+    "scope": "Uses exact BigInt arithmetic and the generalized Chinese remainder theorem locally. Moduli need not be coprime. Decimals, expressions, comments and other equation formats are not accepted.",
+    "errors": {
+      "empty": "Enter at least one congruence.",
+      "inputLimit": "Input exceeds 8192 characters.",
+      "rowLimit": "Use at most 20 nonempty lines.",
+      "syntax": "Line {line}: enter exactly two decimal integers separated by a comma, space or tab.",
+      "digitLimit": "Line {line}: use at most 100 digits per integer.",
+      "modulus": "Line {line}: the modulus must be at least 2."
+    }
+  }
+}

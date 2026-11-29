@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['chinese-remainder-calculator', 'hash'],
     ['modular-inverse-calculator', 'hash'],
     ['fraction-calculator', 'hash'],
     ['descriptive-statistics', 'hash'],

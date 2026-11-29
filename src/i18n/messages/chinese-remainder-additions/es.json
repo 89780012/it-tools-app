@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "chinese-remainder-calculator": {
+      "name": "Calculadora del teorema chino del resto",
+      "description": "Resuelve congruencias enteras simultáneas con exactitud, incluso con módulos no coprimos compatibles.",
+      "meta": {
+        "title": "Calculadora del resto chino — Sistemas de congruencias",
+        "description": "Resuelve sistemas de congruencias localmente con enteros exactos. Obtén la solución mínima no negativa y el período, detecta conflictos y exporta JSON.",
+        "keywords": "calculadora teorema chino del resto, congruencias simultáneas, módulos no coprimos, ecuaciones modulares, mcm"
+      }
+    }
+  },
+  "crt": {
+    "input": "Congruencias: resto, módulo",
+    "run": "Resolver sistema",
+    "solution": "Solución mínima no negativa (r)",
+    "period": "Período de repetición (M)",
+    "family": "Todas las soluciones: x = r + k × M, con k entero. M es el mínimo común múltiplo de todos los módulos.",
+    "exists": "El sistema tiene solución. Las comprobaciones usan el valor calculado de r.",
+    "absent": "El sistema no tiene solución. Abajo se muestran las congruencias normalizadas.",
+    "conflict": "La línea {line} contradice las ecuaciones anteriores: la diferencia de restos Δ no es divisible por el mcd de sus módulos.",
+    "normalized": "Congruencias normalizadas",
+    "verification": "Congruencias y comprobaciones",
+    "line": "Línea {line}",
+    "report": "Informe JSON",
+    "empty": "Introduce congruencias o carga el ejemplo para empezar.",
+    "hint": "Una ecuación por línea: resto, módulo (2, 3 significa x ≡ 2 mod 3). Puedes sustituir la coma por un espacio o tabulación. Se omiten las líneas vacías.",
+    "help": "Usa de 1 a 20 ecuaciones, enteros decimales con dígitos ASCII y signo + o - opcional. Los restos pueden ser negativos; los módulos deben ser ≥ 2. Máximo 100 dígitos por entero y 8192 caracteres en total.",
+    "scope": "Emplea BigInt exacto y el teorema chino del resto generalizado, localmente. Los módulos no tienen que ser coprimos. No admite decimales, expresiones, comentarios ni otros formatos de ecuación.",
+    "errors": {
+      "empty": "Introduce al menos una congruencia.",
+      "inputLimit": "La entrada supera los 8192 caracteres.",
+      "rowLimit": "Usa como máximo 20 líneas no vacías.",
+      "syntax": "Línea {line}: introduce dos enteros decimales separados por coma, espacio o tabulación.",
+      "digitLimit": "Línea {line}: usa como máximo 100 dígitos por entero.",
+      "modulus": "Línea {line}: el módulo debe ser al menos 2."
+    }
+  }
+}

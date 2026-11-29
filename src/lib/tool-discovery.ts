@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'chinese-remainder-calculator': 'Chinese remainder theorem CRT simultaneous congruences modular equations noncoprime lcm number theory 中国剩余定理 孙子定理 同余方程 同余式 模运算 最小公倍数',
   'accept-language-analyzer': 'HTTP Accept-Language language range quality weight qvalue RFC 9110 RFC 4647 localization locale preference 语言偏好 语言范围 权重 内容协商 请求头',
   'modular-inverse-calculator': 'modular multiplicative inverse extended Euclidean algorithm Bezout coprime gcd modular division number theory 模逆 模反元素 模逆元 扩展欧几里得 贝祖等式 互质 最大公约数',
   'fraction-calculator': 'fraction rational arithmetic numerator denominator simplify reduce mixed number recurring repeating decimal exact 分数 有理数 四则运算 约分 分子 分母 带分数 循环小数',
@@ -80,6 +81,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['chinese-remainder-calculator', 'modular-inverse-calculator', 'number-base-converter', 'fraction-calculator'],
   ['accept-language-analyzer', 'http-header-parser', 'curl-converter'],
   ['modular-inverse-calculator', 'number-base-converter', 'fraction-calculator'],
   ['fraction-calculator', 'number-base-converter', 'descriptive-statistics', 'aspect-ratio-calculator'],

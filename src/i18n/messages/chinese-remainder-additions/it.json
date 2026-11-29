@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "chinese-remainder-calculator": {
+      "name": "Calcolatrice del teorema cinese del resto",
+      "description": "Risolve esattamente congruenze intere simultanee, anche con moduli non coprimi compatibili.",
+      "meta": {
+        "title": "Teorema cinese del resto — Risolutore di congruenze",
+        "description": "Risolvi sistemi di congruenze localmente con interi esatti. Trova la soluzione minima non negativa e il periodo, rileva conflitti e copia o scarica il rapporto JSON.",
+        "keywords": "calcolatrice teorema cinese del resto, congruenze simultanee, moduli non coprimi, equazioni modulari, mcm"
+      }
+    }
+  },
+  "crt": {
+    "input": "Congruenze: resto, modulo",
+    "run": "Risolvi sistema",
+    "solution": "Soluzione minima non negativa (r)",
+    "period": "Periodo di ripetizione (M)",
+    "family": "Tutte le soluzioni: x = r + k × M, con k intero. M è il minimo comune multiplo di tutti i moduli.",
+    "exists": "Il sistema ammette una soluzione. Le verifiche usano il valore calcolato di r.",
+    "absent": "Il sistema non ha soluzione. Le congruenze normalizzate sono elencate sotto.",
+    "conflict": "La riga {line} è incompatibile con le equazioni precedenti: la differenza dei resti Δ non è divisibile per il MCD dei relativi moduli.",
+    "normalized": "Congruenze normalizzate",
+    "verification": "Congruenze e verifica della soluzione",
+    "line": "Riga {line}",
+    "report": "Rapporto JSON",
+    "empty": "Inserisci le congruenze o carica l’esempio per iniziare.",
+    "hint": "Un’equazione per riga: resto, modulo (2, 3 significa x ≡ 2 mod 3). Puoi sostituire la virgola con uno spazio o una tabulazione. Le righe vuote vengono ignorate.",
+    "help": "Usa 1–20 equazioni, interi decimali con cifre ASCII e segno + o - facoltativo. I resti possono essere negativi; i moduli devono essere almeno 2. Massimo 100 cifre per intero e 8192 caratteri totali.",
+    "scope": "Calcolo locale esatto con BigInt e il teorema cinese del resto generalizzato. I moduli non devono essere necessariamente coprimi. Decimali, espressioni, commenti e altri formati di equazione non sono accettati.",
+    "errors": {
+      "empty": "Inserisci almeno una congruenza.",
+      "inputLimit": "L’input supera 8192 caratteri.",
+      "rowLimit": "Usa al massimo 20 righe non vuote.",
+      "syntax": "Riga {line}: inserisci due interi decimali separati da virgola, spazio o tabulazione.",
+      "digitLimit": "Riga {line}: usa al massimo 100 cifre per intero.",
+      "modulus": "Riga {line}: il modulo deve essere almeno 2."
+    }
+  }
+}

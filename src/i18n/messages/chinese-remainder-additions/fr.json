@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "chinese-remainder-calculator": {
+      "name": "Calculatrice du théorème chinois des restes",
+      "description": "Résolvez exactement des congruences simultanées, même avec des modules non premiers entre eux mais compatibles.",
+      "meta": {
+        "title": "Théorème chinois des restes — Résolution de congruences",
+        "description": "Résolvez localement des systèmes de congruences en entiers exacts. Trouvez la plus petite solution positive ou nulle et la période, détectez les conflits et exportez en JSON.",
+        "keywords": "calculatrice théorème chinois des restes, congruences simultanées, modules non premiers entre eux, équations modulaires, ppcm"
+      }
+    }
+  },
+  "crt": {
+    "input": "Congruences : reste, module",
+    "run": "Résoudre le système",
+    "solution": "Plus petite solution positive ou nulle (r)",
+    "period": "Période de répétition (M)",
+    "family": "Toutes les solutions : x = r + k × M, où k est un entier. M est le plus petit commun multiple de tous les modules.",
+    "exists": "Le système admet une solution. Les vérifications utilisent la valeur calculée de r.",
+    "absent": "Le système ne possède aucune solution. Les congruences normalisées figurent ci-dessous.",
+    "conflict": "La ligne {line} contredit les équations précédentes : la différence des restes Δ n’est pas divisible par le PGCD des modules concernés.",
+    "normalized": "Congruences normalisées",
+    "verification": "Congruences et vérifications",
+    "line": "Ligne {line}",
+    "report": "Rapport JSON",
+    "empty": "Saisissez des congruences ou chargez l’exemple pour commencer.",
+    "hint": "Une équation par ligne : reste, module (2, 3 signifie x ≡ 2 mod 3). Un espace ou une tabulation peut remplacer la virgule. Les lignes vides sont ignorées.",
+    "help": "Utilisez 1 à 20 équations, des entiers décimaux en chiffres ASCII et un signe + ou - facultatif. Les restes peuvent être négatifs ; les modules doivent être ≥ 2. Maximum : 100 chiffres par entier et 8192 caractères au total.",
+    "scope": "Calcul local exact avec BigInt et le théorème chinois des restes généralisé. Les modules ne doivent pas nécessairement être premiers entre eux. Les nombres décimaux, expressions, commentaires et autres formats d’équation sont refusés.",
+    "errors": {
+      "empty": "Saisissez au moins une congruence.",
+      "inputLimit": "L’entrée dépasse 8192 caractères.",
+      "rowLimit": "Utilisez au maximum 20 lignes non vides.",
+      "syntax": "Ligne {line} : saisissez exactement deux entiers décimaux séparés par une virgule, un espace ou une tabulation.",
+      "digitLimit": "Ligne {line} : utilisez au maximum 100 chiffres par entier.",
+      "modulus": "Ligne {line} : le module doit être au moins égal à 2."
+    }
+  }
+}
