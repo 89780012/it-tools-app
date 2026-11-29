@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "prime-factorization": {
+      "name": "Primfaktorzerlegung",
+      "description": "Zerlege ganze Zahlen von 2 bis 1.000.000.000.000 lokal. Zeige Primzahlpotenzen, die Anzahl positiver Teiler und Eulers φ-Funktion an; kopiere oder lade Text und JSON herunter.",
+      "meta": {
+        "title": "Primfaktorzerlegung",
+        "description": "Zerlege ganze Zahlen von 2 bis 1.000.000.000.000 lokal. Zeige Primzahlpotenzen, die Anzahl positiver Teiler und Eulers φ-Funktion an; kopiere oder lade Text und JSON herunter.",
+        "keywords": "Primfaktorzerlegung, Primfaktoren, ganze Zahlen zerlegen, Teileranzahl, Eulersche Phi-Funktion"
+      }
+    }
+  },
+  "primeFactorization": {
+    "input": "Zu zerlegende ganze Zahl",
+    "run": "Zahl zerlegen",
+    "hint": "Dezimalziffern von 2 bis 1.000.000.000.000 eingeben. Höchstens 200 UTF-16-Einheiten einschließlich äußerer ASCII-Leerzeichen. Führende Nullen sind erlaubt.",
+    "number": "Zahl",
+    "powers": "Produkt der Primzahlpotenzen",
+    "expanded": "Ausgeschriebenes Produkt",
+    "classification": "Einordnung",
+    "prime": "Primzahl",
+    "composite": "Zusammengesetzte Zahl",
+    "divisorCount": "Anzahl positiver Teiler",
+    "totient": "Eulers φ(n)",
+    "factors": "Primfaktoren",
+    "factor": "Primfaktor",
+    "exponent": "Exponent",
+    "report": "Textbericht",
+    "json": "JSON-Ergebnis",
+    "empty": "Gib eine ganze Zahl ein oder lade das Beispiel.",
+    "helpTitle": "Regeln und Formeln",
+    "syntaxHelp": "Nur ASCII-Dezimalziffern sind zulässig. Äußere Leerzeichen, Tabulatoren und Zeilenumbrüche werden entfernt. Vorzeichen, Trennzeichen, Dezimalbrüche und Exponentialschreibweise sind unzulässig. Ergebnisse verwenden die normalisierte Zahl.",
+    "mathHelp": "Verschiedene Primfaktoren erscheinen aufsteigend. Die Teileranzahl enthält 1 und n und ist das Produkt aller (Exponent + 1). φ(n) zählt die zu n teilerfremden ganzen Zahlen von 1 bis n. Der Bericht enthält das ausgeschriebene Produkt; ^ steht für Potenzierung.",
+    "privacyHelp": "Die exakte Probedivision mit BigInt läuft lokal. Die Grenze 10¹² begrenzt den Rechenaufwand; das Werkzeug ist nicht zur Zerlegung kryptografischer Schlüssel gedacht. Eingaben werden weder gespeichert noch an einen Server gesendet.",
+    "errors": {
+      "empty": "Gib eine ganze Zahl ein.",
+      "length": "Verwende höchstens 200 UTF-16-Einheiten.",
+      "integer": "Verwende nur ASCII-Dezimalziffern ohne Vorzeichen oder Trennzeichen.",
+      "range": "Gib eine ganze Zahl von 2 bis einschließlich 1.000.000.000.000 ein."
+    }
+  }
+}

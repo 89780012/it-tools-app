@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "prime-factorization": {
+      "name": "Calculadora de factorización prima",
+      "description": "Descompón enteros de 2 a 1.000.000.000.000 localmente. Consulta potencias primas, número de divisores positivos y función φ de Euler; copia o descarga texto y JSON.",
+      "meta": {
+        "title": "Calculadora de factorización prima",
+        "description": "Descompón enteros de 2 a 1.000.000.000.000 localmente. Consulta potencias primas, número de divisores positivos y función φ de Euler; copia o descarga texto y JSON.",
+        "keywords": "factorización prima, factores primos, descomposición de enteros, número de divisores, función de Euler"
+      }
+    }
+  },
+  "primeFactorization": {
+    "input": "Entero que descomponer",
+    "run": "Descomponer entero",
+    "hint": "Introduce dígitos decimales de 2 a 1.000.000.000.000. Máximo 200 unidades UTF-16, incluidos los espacios ASCII de los extremos. Se admiten ceros iniciales.",
+    "number": "Número",
+    "powers": "Producto de potencias primas",
+    "expanded": "Producto desarrollado",
+    "classification": "Clasificación",
+    "prime": "Número primo",
+    "composite": "Número compuesto",
+    "divisorCount": "Número de divisores positivos",
+    "totient": "Función φ(n) de Euler",
+    "factors": "Factores primos",
+    "factor": "Factor primo",
+    "exponent": "Exponente",
+    "report": "Informe de texto",
+    "json": "Resultados JSON",
+    "empty": "Introduce un entero o carga el ejemplo.",
+    "helpTitle": "Reglas y fórmulas",
+    "syntaxHelp": "Solo se admiten dígitos decimales ASCII. Se eliminan espacios, tabulaciones y saltos de línea de los extremos. No se admiten signos, separadores, decimales ni notación científica. Los resultados usan el entero normalizado.",
+    "mathHelp": "Los factores primos distintos se muestran en orden creciente. El número de divisores incluye 1 y n y es el producto de (exponente + 1). φ(n) cuenta los enteros de 1 a n coprimos con n. El informe incluye el producto desarrollado; ^ indica una potencia.",
+    "privacyHelp": "La división por tanteo exacta con BigInt se ejecuta localmente. El límite de 10¹² acota el cálculo; esta herramienta no está pensada para factorizar claves criptográficas. Los datos no se guardan ni se envían a un servidor.",
+    "errors": {
+      "empty": "Introduce un entero.",
+      "length": "Usa como máximo 200 unidades UTF-16.",
+      "integer": "Usa solo dígitos decimales ASCII, sin signos ni separadores.",
+      "range": "Introduce un entero entre 2 y 1.000.000.000.000, ambos incluidos."
+    }
+  }
+}

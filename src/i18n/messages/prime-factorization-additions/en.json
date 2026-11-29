@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "prime-factorization": {
+      "name": "Prime Factorization Calculator",
+      "description": "Factor integers from 2 to 1,000,000,000,000 locally. View prime powers, positive divisor counts and Euler’s totient, then copy or download text and JSON.",
+      "meta": {
+        "title": "Prime Factorization Calculator",
+        "description": "Factor integers from 2 to 1,000,000,000,000 locally. View prime powers, positive divisor counts and Euler’s totient, then copy or download text and JSON.",
+        "keywords": "prime factorization calculator, prime factors, integer decomposition, divisor count, Euler totient"
+      }
+    }
+  },
+  "primeFactorization": {
+    "input": "Integer to factor",
+    "run": "Factor integer",
+    "hint": "Enter decimal digits from 2 to 1,000,000,000,000. At most 200 UTF-16 units, including surrounding ASCII whitespace. Leading zeros are accepted.",
+    "number": "Number",
+    "powers": "Prime powers",
+    "expanded": "Expanded product",
+    "classification": "Classification",
+    "prime": "Prime number",
+    "composite": "Composite number",
+    "divisorCount": "Positive divisor count",
+    "totient": "Euler’s totient φ(n)",
+    "factors": "Prime factors",
+    "factor": "Prime factor",
+    "exponent": "Exponent",
+    "report": "Text report",
+    "json": "JSON results",
+    "empty": "Enter an integer or load the example.",
+    "helpTitle": "Rules and formulas",
+    "syntaxHelp": "Only ASCII decimal digits are accepted. Surrounding spaces, tabs and line breaks are removed. Signs, separators, decimals and scientific notation are rejected. Results use the normalized integer.",
+    "mathHelp": "Unique prime factors appear in increasing order. The divisor count includes 1 and n and equals the product of (exponent + 1). Euler’s φ(n) counts the integers from 1 to n that are coprime to n. The report includes the expanded product; ^ denotes exponentiation.",
+    "privacyHelp": "Exact BigInt trial division runs locally. The 10¹² limit bounds computation; this tool is not intended to factor cryptographic keys. Inputs are not saved or sent to a server.",
+    "errors": {
+      "empty": "Enter an integer.",
+      "length": "Use at most 200 UTF-16 units.",
+      "integer": "Use ASCII decimal digits only, without signs or separators.",
+      "range": "Enter an integer between 2 and 1,000,000,000,000 inclusive."
+    }
+  }
+}

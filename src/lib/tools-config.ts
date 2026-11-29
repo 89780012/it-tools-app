@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['prime-factorization', 'hash'],
     ['posix-path-resolver', 'file-text'],
     ['bitwise-calculator', 'binary'],
     ['sql-in-list-builder', 'database'],

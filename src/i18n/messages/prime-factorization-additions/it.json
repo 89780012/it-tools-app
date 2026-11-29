@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "prime-factorization": {
+      "name": "Calcolatore di fattorizzazione in numeri primi",
+      "description": "Scomponi localmente interi da 2 a 1.000.000.000.000. Visualizza potenze prime, numero di divisori positivi e funzione φ di Eulero; copia o scarica testo e JSON.",
+      "meta": {
+        "title": "Calcolatore di fattorizzazione in numeri primi",
+        "description": "Scomponi localmente interi da 2 a 1.000.000.000.000. Visualizza potenze prime, numero di divisori positivi e funzione φ di Eulero; copia o scarica testo e JSON.",
+        "keywords": "fattorizzazione in primi, fattori primi, scomposizione interi, numero divisori, funzione di Eulero"
+      }
+    }
+  },
+  "primeFactorization": {
+    "input": "Intero da scomporre",
+    "run": "Scomponi intero",
+    "hint": "Inserisci cifre decimali da 2 a 1.000.000.000.000. Massimo 200 unità UTF-16, inclusi gli spazi ASCII iniziali e finali. Sono ammessi zeri iniziali.",
+    "number": "Numero",
+    "powers": "Prodotto di potenze prime",
+    "expanded": "Prodotto esteso",
+    "classification": "Classificazione",
+    "prime": "Numero primo",
+    "composite": "Numero composto",
+    "divisorCount": "Numero di divisori positivi",
+    "totient": "Funzione φ(n) di Eulero",
+    "factors": "Fattori primi",
+    "factor": "Fattore primo",
+    "exponent": "Esponente",
+    "report": "Rapporto di testo",
+    "json": "Risultati JSON",
+    "empty": "Inserisci un intero o carica l’esempio.",
+    "helpTitle": "Regole e formule",
+    "syntaxHelp": "Sono ammesse solo cifre decimali ASCII. Spazi, tabulazioni e ritorni a capo iniziali e finali vengono rimossi. Segni, separatori, decimali e notazione scientifica non sono ammessi. I risultati usano l’intero normalizzato.",
+    "mathHelp": "I fattori primi distinti sono in ordine crescente. Il numero di divisori include 1 e n ed è il prodotto degli (esponente + 1). φ(n) conta gli interi da 1 a n coprimi con n. Il rapporto include il prodotto esteso; ^ indica l’elevamento a potenza.",
+    "privacyHelp": "La divisione per tentativi esatta con BigInt avviene localmente. Il limite di 10¹² contiene il calcolo; lo strumento non è destinato a fattorizzare chiavi crittografiche. I dati non vengono salvati né inviati a un server.",
+    "errors": {
+      "empty": "Inserisci un intero.",
+      "length": "Usa al massimo 200 unità UTF-16.",
+      "integer": "Usa solo cifre decimali ASCII, senza segni o separatori.",
+      "range": "Inserisci un intero tra 2 e 1.000.000.000.000 inclusi."
+    }
+  }
+}

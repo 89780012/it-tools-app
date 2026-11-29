@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "prime-factorization": {
+      "name": "Calculateur de décomposition en facteurs premiers",
+      "description": "Décomposez localement les entiers de 2 à 1 000 000 000 000. Consultez les puissances premières, le nombre de diviseurs positifs et φ d’Euler, puis copiez ou téléchargez le texte et le JSON.",
+      "meta": {
+        "title": "Calculateur de décomposition en facteurs premiers",
+        "description": "Décomposez localement les entiers de 2 à 1 000 000 000 000. Consultez les puissances premières, le nombre de diviseurs positifs et φ d’Euler, puis copiez ou téléchargez le texte et le JSON.",
+        "keywords": "décomposition en facteurs premiers, facteurs premiers, décomposition entière, nombre de diviseurs, indicatrice d’Euler"
+      }
+    }
+  },
+  "primeFactorization": {
+    "input": "Entier à décomposer",
+    "run": "Décomposer l’entier",
+    "hint": "Saisissez des chiffres décimaux de 2 à 1 000 000 000 000. Maximum de 200 unités UTF-16, espaces ASCII aux extrémités compris. Les zéros initiaux sont acceptés.",
+    "number": "Nombre",
+    "powers": "Produit de puissances premières",
+    "expanded": "Produit développé",
+    "classification": "Classification",
+    "prime": "Nombre premier",
+    "composite": "Nombre composé",
+    "divisorCount": "Nombre de diviseurs positifs",
+    "totient": "Indicatrice d’Euler φ(n)",
+    "factors": "Facteurs premiers",
+    "factor": "Facteur premier",
+    "exponent": "Exposant",
+    "report": "Rapport texte",
+    "json": "Résultats JSON",
+    "empty": "Saisissez un entier ou chargez l’exemple.",
+    "helpTitle": "Règles et formules",
+    "syntaxHelp": "Seuls les chiffres décimaux ASCII sont acceptés. Les espaces, tabulations et sauts de ligne aux extrémités sont supprimés. Signes, séparateurs, décimales et notation scientifique sont refusés. Les résultats utilisent l’entier normalisé.",
+    "mathHelp": "Les facteurs premiers distincts sont classés par ordre croissant. Le nombre de diviseurs inclut 1 et n et vaut le produit des (exposant + 1). φ(n) compte les entiers de 1 à n premiers avec n. Le rapport inclut le produit développé ; ^ désigne une puissance.",
+    "privacyHelp": "La division par essais avec BigInt s’effectue localement et exactement. La limite de 10¹² borne le calcul ; cet outil ne sert pas à factoriser des clés cryptographiques. Les données ne sont ni enregistrées ni envoyées à un serveur.",
+    "errors": {
+      "empty": "Saisissez un entier.",
+      "length": "Utilisez au maximum 200 unités UTF-16.",
+      "integer": "Utilisez uniquement des chiffres décimaux ASCII, sans signe ni séparateur.",
+      "range": "Saisissez un entier entre 2 et 1 000 000 000 000 inclus."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "prime-factorization": {
+      "name": "Calculadora de fatoração em primos",
+      "description": "Fatore localmente inteiros de 2 a 1.000.000.000.000. Veja potências de primos, quantidade de divisores positivos e função φ de Euler; copie ou baixe texto e JSON.",
+      "meta": {
+        "title": "Calculadora de fatoração em primos",
+        "description": "Fatore localmente inteiros de 2 a 1.000.000.000.000. Veja potências de primos, quantidade de divisores positivos e função φ de Euler; copie ou baixe texto e JSON.",
+        "keywords": "fatoração em primos, fatores primos, decomposição de inteiros, quantidade de divisores, função de Euler"
+      }
+    }
+  },
+  "primeFactorization": {
+    "input": "Inteiro a fatorar",
+    "run": "Fatorar inteiro",
+    "hint": "Digite algarismos decimais de 2 a 1.000.000.000.000. Máximo de 200 unidades UTF-16, incluindo espaços ASCII nas extremidades. Zeros iniciais são aceitos.",
+    "number": "Número",
+    "powers": "Produto de potências de primos",
+    "expanded": "Produto expandido",
+    "classification": "Classificação",
+    "prime": "Número primo",
+    "composite": "Número composto",
+    "divisorCount": "Quantidade de divisores positivos",
+    "totient": "Função φ(n) de Euler",
+    "factors": "Fatores primos",
+    "factor": "Fator primo",
+    "exponent": "Expoente",
+    "report": "Relatório de texto",
+    "json": "Resultados JSON",
+    "empty": "Digite um inteiro ou carregue o exemplo.",
+    "helpTitle": "Regras e fórmulas",
+    "syntaxHelp": "Apenas algarismos decimais ASCII são aceitos. Espaços, tabulações e quebras de linha nas extremidades são removidos. Sinais, separadores, decimais e notação científica são rejeitados. Os resultados usam o inteiro normalizado.",
+    "mathHelp": "Os fatores primos distintos aparecem em ordem crescente. A quantidade de divisores inclui 1 e n e é o produto dos (expoente + 1). φ(n) conta os inteiros de 1 a n coprimos com n. O relatório inclui o produto expandido; ^ indica exponenciação.",
+    "privacyHelp": "A divisão por tentativa exata com BigInt é executada localmente. O limite de 10¹² restringe o cálculo; a ferramenta não se destina a fatorar chaves criptográficas. Os dados não são salvos nem enviados a um servidor.",
+    "errors": {
+      "empty": "Digite um inteiro.",
+      "length": "Use no máximo 200 unidades UTF-16.",
+      "integer": "Use apenas algarismos decimais ASCII, sem sinais ou separadores.",
+      "range": "Digite um inteiro entre 2 e 1.000.000.000.000, inclusive."
+    }
+  }
+}
