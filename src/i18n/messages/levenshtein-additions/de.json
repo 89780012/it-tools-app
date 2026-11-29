@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Levenshtein-Distanz berechnen",
+      "description": "Vergleiche zwei kurze Texte lokal: Berechne Editierdistanz und Ähnlichkeit, prüfe die Zeichenausrichtung und kopiere oder lade den Bericht herunter.",
+      "meta": {
+        "title": "Levenshtein-Distanz berechnen",
+        "description": "Vergleiche zwei kurze Texte lokal: Berechne Editierdistanz und Ähnlichkeit, prüfe die Zeichenausrichtung und kopiere oder lade den Bericht herunter.",
+        "keywords": "Levenshtein, Editierdistanz, Zeichenkettenähnlichkeit, Zeichenausrichtung, Rechtschreibung, Einfügen, Löschen, Ersetzen, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "Ausgangstext",
+    "target": "Zieltext",
+    "run": "Distanz berechnen",
+    "distance": "Editierdistanz",
+    "similarity": "Ähnlichkeit",
+    "alignment": "Zeichenausrichtung",
+    "operation": "Operation",
+    "gap": "Lücke",
+    "report": "Vergleichsbericht",
+    "empty": "Gib zwei Texte ein oder lade das Beispiel. Leere Texte sind erlaubt.",
+    "complete": "Vergleich abgeschlossen.",
+    "noSteps": "Beide Texte sind leer; keine Ausrichtungsschritte.",
+    "hint": "Bis zu 256 Unicode-Codepunkte je Text. Leerzeichen und Zeilenumbrüche zählen mit. Leere Texte sind erlaubt.",
+    "helpTitle": "Berechnungsregeln und Grenzen",
+    "rulesHelp": "Einfügen, Löschen oder Ersetzen kostet jeweils 1, gleiche Codepunkte kosten 0. Groß- und Kleinschreibung wird beachtet; Texte werden weder getrimmt noch normalisiert. Eine Vertauschung zählt nicht als einzelne Operation.",
+    "unicodeHelp": "Gezählt werden Unicode-Codepunkte, keine sichtbaren Zeichen oder UTF-16-Einheiten. Eine Emoji-Sequenz oder ein Akzentzeichen kann mehrere Codepunkte enthalten. Zeilenumbrüche im Textfeld werden zu LF.",
+    "scoreHelp": "Ähnlichkeit = 1 − Distanz / Codepunktlänge des längeren Textes, als Prozentwert mit bis zu zwei Nachkommastellen. Zwei leere Texte haben 100% Ähnlichkeit. Der Wert misst keine semantische oder sprachliche Ähnlichkeit.",
+    "alignmentHelp": "Die Ausrichtung zeigt einen optimalen Pfad von oben nach unten. Beim Rückverfolgen wird bei Gleichstand zuerst die Diagonale (gleich oder ersetzen), dann Löschen, dann Einfügen gewählt. Zeichen in Anführungszeichen verwenden JSON-Escapes; eine Lücke bedeutet kein Zeichen. Der Bericht enthält beide Eingabetexte.",
+    "operations": {
+      "equal": "Gleich",
+      "replace": "Ersetzen",
+      "delete": "Löschen",
+      "insert": "Einfügen"
+    },
+    "errors": {
+      "limit": "Verwende höchstens 256 Unicode-Codepunkte in diesem Text.",
+      "unicode": "Der Text enthält ein ungepaartes UTF-16-Surrogat. Ersetze es durch ein gültiges Unicode-Zeichen."
+    },
+    "sourceLength": "Codepunkte im Ausgangstext",
+    "targetLength": "Codepunkte im Zieltext"
+  }
+}

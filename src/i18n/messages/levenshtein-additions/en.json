@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Levenshtein Edit Distance Calculator",
+      "description": "Compare two short texts locally: calculate edit distance and similarity, inspect character alignment, then copy or download the report.",
+      "meta": {
+        "title": "Levenshtein Edit Distance Calculator",
+        "description": "Compare two short texts locally: calculate edit distance and similarity, inspect character alignment, then copy or download the report.",
+        "keywords": "Levenshtein, edit distance, string similarity, character alignment, spelling, insert, delete, replace, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "Source text",
+    "target": "Target text",
+    "run": "Calculate distance",
+    "distance": "Edit distance",
+    "similarity": "Similarity",
+    "alignment": "Alignment",
+    "operation": "Operation",
+    "gap": "Gap",
+    "report": "Comparison report",
+    "empty": "Enter two texts, or load the example. Empty texts are valid.",
+    "complete": "Comparison complete.",
+    "noSteps": "Both texts are empty; no alignment steps.",
+    "hint": "Up to 256 Unicode code points per text. Spaces and line breaks count. Empty text is allowed.",
+    "helpTitle": "Calculation rules and limits",
+    "rulesHelp": "Each insertion, deletion or replacement costs 1. Matching code points cost 0. Case matters; text is not trimmed or normalized. A transposition is not a single operation.",
+    "unicodeHelp": "Counts Unicode code points, not visible characters or UTF-16 units. An emoji sequence or accented character can contain several code points. Textarea line endings become LF.",
+    "scoreHelp": "Similarity = 1 − distance / the longer code-point length, displayed as a percentage rounded to two decimal places. Two empty texts have 100% similarity. This is not a semantic or linguistic similarity score.",
+    "alignmentHelp": "The alignment is one optimal path, read top to bottom. Ties prefer a diagonal match or replacement, then deletion, then insertion during backtracking. Quoted characters use JSON escaping; a gap means no character. The report includes both input texts.",
+    "operations": {
+      "equal": "Match",
+      "replace": "Replace",
+      "delete": "Delete",
+      "insert": "Insert"
+    },
+    "errors": {
+      "limit": "Use at most 256 Unicode code points in this text.",
+      "unicode": "This text contains an unpaired UTF-16 surrogate. Replace it with a valid Unicode character."
+    },
+    "sourceLength": "Source code points",
+    "targetLength": "Target code points"
+  }
+}

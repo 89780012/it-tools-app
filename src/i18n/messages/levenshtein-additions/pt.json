@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Calculadora de distância de Levenshtein",
+      "description": "Compare dois textos curtos localmente: calcule a distância de edição e a similaridade, veja o alinhamento e copie ou baixe o relatório.",
+      "meta": {
+        "title": "Calculadora de distância de Levenshtein",
+        "description": "Compare dois textos curtos localmente: calcule a distância de edição e a similaridade, veja o alinhamento e copie ou baixe o relatório.",
+        "keywords": "Levenshtein, distância de edição, similaridade de strings, alinhamento, ortografia, inserir, excluir, substituir, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "Texto de origem",
+    "target": "Texto de destino",
+    "run": "Calcular distância",
+    "distance": "Distância de edição",
+    "similarity": "Similaridade",
+    "alignment": "Alinhamento",
+    "operation": "Operação",
+    "gap": "Lacuna",
+    "report": "Relatório de comparação",
+    "empty": "Insira dois textos ou carregue o exemplo. Textos vazios são permitidos.",
+    "complete": "Comparação concluída.",
+    "noSteps": "Os dois textos estão vazios; não há etapas de alinhamento.",
+    "hint": "Até 256 pontos de código Unicode por texto. Espaços e quebras de linha contam. Texto vazio é permitido.",
+    "helpTitle": "Regras de cálculo e limites",
+    "rulesHelp": "Cada inserção, exclusão ou substituição custa 1. Pontos de código iguais custam 0. Maiúsculas e minúsculas são distintas; não há remoção de espaços nem normalização. Uma transposição não conta como uma única operação.",
+    "unicodeHelp": "O cálculo conta pontos de código Unicode, não caracteres visíveis ou unidades UTF-16. Uma sequência de emojis ou um caractere acentuado pode conter vários pontos. As quebras de linha dos campos se tornam LF.",
+    "scoreHelp": "Similaridade = 1 − distância / comprimento do texto mais longo em pontos de código, exibida como porcentagem arredondada a duas casas decimais. Dois textos vazios têm 100% de similaridade. Não é uma medida de similaridade semântica ou linguística.",
+    "alignmentHelp": "O alinhamento mostra um caminho ótimo, de cima para baixo. No retrocesso, os empates favorecem a diagonal (igualdade ou substituição), depois a exclusão e por fim a inserção. Caracteres entre aspas usam escapes JSON; uma lacuna indica ausência de caractere. O relatório inclui os dois textos.",
+    "operations": {
+      "equal": "Igual",
+      "replace": "Substituir",
+      "delete": "Excluir",
+      "insert": "Inserir"
+    },
+    "errors": {
+      "limit": "Use no máximo 256 pontos de código Unicode neste texto.",
+      "unicode": "O texto contém um substituto UTF-16 sem par. Troque-o por um caractere Unicode válido."
+    },
+    "sourceLength": "Pontos de código da origem",
+    "targetLength": "Pontos de código do destino"
+  }
+}

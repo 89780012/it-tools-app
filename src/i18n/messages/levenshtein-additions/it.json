@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Calcolatore della distanza di Levenshtein",
+      "description": "Confronta due testi brevi in locale: calcola distanza di modifica e somiglianza, esamina l’allineamento e copia o scarica il rapporto.",
+      "meta": {
+        "title": "Calcolatore della distanza di Levenshtein",
+        "description": "Confronta due testi brevi in locale: calcola distanza di modifica e somiglianza, esamina l’allineamento e copia o scarica il rapporto.",
+        "keywords": "Levenshtein, distanza di modifica, somiglianza stringhe, allineamento, ortografia, inserimento, eliminazione, sostituzione, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "Testo di origine",
+    "target": "Testo di destinazione",
+    "run": "Calcola distanza",
+    "distance": "Distanza di modifica",
+    "similarity": "Somiglianza",
+    "alignment": "Allineamento",
+    "operation": "Operazione",
+    "gap": "Vuoto",
+    "report": "Rapporto di confronto",
+    "empty": "Inserisci due testi o carica l’esempio. Sono ammessi testi vuoti.",
+    "complete": "Confronto completato.",
+    "noSteps": "Entrambi i testi sono vuoti; nessun passaggio di allineamento.",
+    "hint": "Massimo 256 punti di codice Unicode per testo. Spazi e ritorni a capo contano. Il testo vuoto è ammesso.",
+    "helpTitle": "Regole di calcolo e limiti",
+    "rulesHelp": "Ogni inserimento, eliminazione o sostituzione costa 1. I punti di codice uguali costano 0. Maiuscole e minuscole sono distinte; i testi non vengono rifilati né normalizzati. Una trasposizione non è una singola operazione.",
+    "unicodeHelp": "Si contano i punti di codice Unicode, non i caratteri visibili o le unità UTF-16. Una sequenza di emoji o un carattere accentato può contenere più punti. I ritorni a capo nei campi diventano LF.",
+    "scoreHelp": "Somiglianza = 1 − distanza / lunghezza del testo più lungo in punti di codice, espressa in percentuale e arrotondata a due decimali. Due testi vuoti hanno somiglianza del 100%. Il valore non misura la somiglianza semantica o linguistica.",
+    "alignmentHelp": "L’allineamento mostra un percorso ottimale dall’alto in basso. A parità di costo, risalendo si preferisce la diagonale (uguaglianza o sostituzione), poi l’eliminazione e infine l’inserimento. I caratteri tra virgolette usano gli escape JSON; un vuoto indica assenza di carattere. Il rapporto include entrambi i testi.",
+    "operations": {
+      "equal": "Uguale",
+      "replace": "Sostituisci",
+      "delete": "Elimina",
+      "insert": "Inserisci"
+    },
+    "errors": {
+      "limit": "Usa al massimo 256 punti di codice Unicode in questo testo.",
+      "unicode": "Il testo contiene un surrogato UTF-16 isolato. Sostituiscilo con un carattere Unicode valido."
+    },
+    "sourceLength": "Punti di codice di origine",
+    "targetLength": "Punti di codice di destinazione"
+  }
+}

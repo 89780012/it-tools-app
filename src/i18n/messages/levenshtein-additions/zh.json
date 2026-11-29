@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Levenshtein 编辑距离计算器",
+      "description": "在本地比较两段短文本，计算编辑距离与相似度，查看字符对齐，并复制或下载比较报告。",
+      "meta": {
+        "title": "Levenshtein 编辑距离计算器",
+        "description": "在本地比较两段短文本，计算编辑距离与相似度，查看字符对齐，并复制或下载比较报告。",
+        "keywords": "Levenshtein, 编辑距离, 字符串相似度, 字符对齐, 拼写, 插入, 删除, 替换, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "源文本",
+    "target": "目标文本",
+    "run": "计算编辑距离",
+    "distance": "编辑距离",
+    "similarity": "相似度",
+    "alignment": "字符对齐",
+    "operation": "操作",
+    "gap": "空位",
+    "report": "比较报告",
+    "empty": "输入两段文本，或加载示例。允许空文本。",
+    "complete": "比较完成。",
+    "noSteps": "两段文本均为空，没有对齐步骤。",
+    "hint": "每段文本最多 256 个 Unicode 码点。空格和换行也计数，允许空文本。",
+    "helpTitle": "计算规则与限制",
+    "rulesHelp": "插入、删除或替换一个码点的代价均为 1，相同码点的代价为 0。区分大小写，不去除首尾空白，也不进行规范化。交换两个字符不算一次操作。",
+    "unicodeHelp": "按 Unicode 码点计算，而非可见字符或 UTF-16 单元。一个表情序列或带重音的字符可能包含多个码点。文本框中的换行会变为 LF。",
+    "scoreHelp": "相似度 = 1 − 编辑距离 / 较长文本的码点数，以百分比显示，四舍五入至小数点后两位。两段空文本的相似度为 100%。此分数不代表语义或语言学相似度。",
+    "alignmentHelp": "对齐结果是一条最优路径，从上往下阅读。回溯遇到并列时，优先对角线匹配或替换，再选择删除，最后选择插入。引号中的字符使用 JSON 转义；空位表示没有字符。报告包含两段原始文本。",
+    "operations": {
+      "equal": "相同",
+      "replace": "替换",
+      "delete": "删除",
+      "insert": "插入"
+    },
+    "errors": {
+      "limit": "此文本最多允许 256 个 Unicode 码点。",
+      "unicode": "此文本包含未配对的 UTF-16 代理项，请替换为有效的 Unicode 字符。"
+    },
+    "sourceLength": "源码点数",
+    "targetLength": "目标码点数"
+  }
+}

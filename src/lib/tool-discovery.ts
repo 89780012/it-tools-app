@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'levenshtein-calculator': 'Levenshtein edit distance string similarity fuzzy spelling insert delete replace alignment 编辑距离 字符串相似度 拼写 插入 删除 替换 对齐',
   'hkdf-generator': 'HKDF RFC5869 RFC 5869 HMAC extract expand key derivation SHA256 SHA384 SHA512 input key material salt info 密钥派生 提取 扩展 上下文',
   'unicode-inspector': 'Unicode code point UTF8 UTF16 surrogate emoji invisible character inspector zero width ZWJ 码点 字符 检查 不可见 零宽 编码 unidades caracteres caractères Zeichen 文字 문자 символ رموز अक्षर',
   'ipv4-cidr-subtractor': 'IPv4 CIDR subtract exclude difference address range firewall allowlist network prefix set 网段 差集 排除 白名单 防火墙 子网',
@@ -102,6 +103,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['levenshtein-calculator', 'text-diff', 'unicode-inspector', 'unicode-normalizer', 'text-batch-processor'],
   ['unicode-inspector', 'unicode-normalizer', 'hex-encoder-decoder', 'string-escape', 'text-diff'],
   ['ipv4-cidr-subtractor', 'ipv4-cidr-aggregator', 'subnet-calculator', 'ipv6-subnet-calculator', 'firewall-cheatsheet'],
   ['content-type-parser', 'http-header-parser', 'content-disposition-parser', 'data-url-parser', 'curl-converter'],

@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Calculadora de distancia de Levenshtein",
+      "description": "Compara dos textos breves localmente: calcula su distancia de edición y similitud, revisa la alineación y copia o descarga el informe.",
+      "meta": {
+        "title": "Calculadora de distancia de Levenshtein",
+        "description": "Compara dos textos breves localmente: calcula su distancia de edición y similitud, revisa la alineación y copia o descarga el informe.",
+        "keywords": "Levenshtein, distancia de edición, similitud de cadenas, alineación, ortografía, insertar, eliminar, sustituir, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "Texto de origen",
+    "target": "Texto de destino",
+    "run": "Calcular distancia",
+    "distance": "Distancia de edición",
+    "similarity": "Similitud",
+    "alignment": "Alineación",
+    "operation": "Operación",
+    "gap": "Hueco",
+    "report": "Informe de comparación",
+    "empty": "Introduce dos textos o carga el ejemplo. Se permiten textos vacíos.",
+    "complete": "Comparación terminada.",
+    "noSteps": "Ambos textos están vacíos; no hay pasos de alineación.",
+    "hint": "Hasta 256 puntos de código Unicode por texto. Los espacios y saltos de línea cuentan. Se admite texto vacío.",
+    "helpTitle": "Reglas de cálculo y límites",
+    "rulesHelp": "Cada inserción, eliminación o sustitución cuesta 1. Los puntos de código iguales cuestan 0. Se distinguen mayúsculas; no se recortan ni normalizan los textos. Una transposición no es una sola operación.",
+    "unicodeHelp": "Se cuentan puntos de código Unicode, no caracteres visibles ni unidades UTF-16. Una secuencia de emojis o un carácter acentuado puede contener varios puntos. Los saltos de línea del campo se convierten en LF.",
+    "scoreHelp": "Similitud = 1 − distancia / longitud del texto más largo en puntos de código, como porcentaje redondeado a dos decimales. Dos textos vacíos tienen un 100% de similitud. No mide similitud semántica ni lingüística.",
+    "alignmentHelp": "La alineación muestra una ruta óptima de arriba abajo. Al retroceder, los empates favorecen la diagonal (coincidencia o sustitución), luego la eliminación y después la inserción. Los caracteres entre comillas usan escapes JSON; un hueco indica ausencia de carácter. El informe incluye ambos textos.",
+    "operations": {
+      "equal": "Igual",
+      "replace": "Sustituir",
+      "delete": "Eliminar",
+      "insert": "Insertar"
+    },
+    "errors": {
+      "limit": "Usa como máximo 256 puntos de código Unicode en este texto.",
+      "unicode": "El texto contiene un sustituto UTF-16 sin pareja. Cámbialo por un carácter Unicode válido."
+    },
+    "sourceLength": "Puntos de código del origen",
+    "targetLength": "Puntos de código del destino"
+  }
+}

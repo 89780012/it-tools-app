@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "levenshtein-calculator": {
+      "name": "Calculateur de distance de Levenshtein",
+      "description": "Comparez deux textes courts en local : calculez leur distance et leur similarité, examinez l’alignement, puis copiez ou téléchargez le rapport.",
+      "meta": {
+        "title": "Calculateur de distance de Levenshtein",
+        "description": "Comparez deux textes courts en local : calculez leur distance et leur similarité, examinez l’alignement, puis copiez ou téléchargez le rapport.",
+        "keywords": "Levenshtein, distance d’édition, similarité de chaînes, alignement, orthographe, insertion, suppression, remplacement, Unicode"
+      }
+    }
+  },
+  "levenshtein": {
+    "source": "Texte source",
+    "target": "Texte cible",
+    "run": "Calculer la distance",
+    "distance": "Distance d’édition",
+    "similarity": "Similarité",
+    "alignment": "Alignement",
+    "operation": "Opération",
+    "gap": "Vide",
+    "report": "Rapport de comparaison",
+    "empty": "Saisissez deux textes ou chargez l’exemple. Les textes vides sont acceptés.",
+    "complete": "Comparaison terminée.",
+    "noSteps": "Les deux textes sont vides ; aucune étape d’alignement.",
+    "hint": "256 points de code Unicode maximum par texte. Les espaces et sauts de ligne comptent. Le texte vide est accepté.",
+    "helpTitle": "Règles de calcul et limites",
+    "rulesHelp": "Chaque insertion, suppression ou remplacement coûte 1. Les points de code identiques coûtent 0. La casse est respectée ; aucun espace n’est retiré et aucune normalisation n’est appliquée. Une transposition ne compte pas comme une seule opération.",
+    "unicodeHelp": "Le calcul porte sur les points de code Unicode, et non les caractères visibles ou les unités UTF-16. Un emoji composé ou un caractère accentué peut contenir plusieurs points. Les sauts de ligne des champs deviennent LF.",
+    "scoreHelp": "Similarité = 1 − distance / longueur du texte le plus long en points de code, exprimée en pourcentage arrondi à deux décimales. Deux textes vides ont une similarité de 100 %. Ce score ne mesure pas la similarité sémantique ou linguistique.",
+    "alignmentHelp": "L’alignement présente un chemin optimal, de haut en bas. Lors du retour arrière, les égalités privilégient la diagonale (identité ou remplacement), puis la suppression, puis l’insertion. Les caractères entre guillemets utilisent les échappements JSON ; une case vide indique l’absence de caractère. Le rapport contient les deux textes saisis.",
+    "operations": {
+      "equal": "Identique",
+      "replace": "Remplacer",
+      "delete": "Supprimer",
+      "insert": "Insérer"
+    },
+    "errors": {
+      "limit": "Limitez ce texte à 256 points de code Unicode.",
+      "unicode": "Ce texte contient un substitut UTF-16 isolé. Remplacez-le par un caractère Unicode valide."
+    },
+    "sourceLength": "Points de code du texte source",
+    "targetLength": "Points de code du texte cible"
+  }
+}
