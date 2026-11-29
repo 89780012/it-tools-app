@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "mailto-link-builder": {
+      "name": "Generador de enlaces mailto",
+      "description": "Crea enlaces mailto y enlaces HTML de correo con destinatarios, copia, copia oculta, asunto y mensaje en tu navegador.",
+      "meta": {
+        "title": "Generador de enlaces mailto",
+        "description": "Crea enlaces mailto y enlaces HTML de correo con destinatarios, copia, copia oculta, asunto y mensaje en tu navegador.",
+        "keywords": "generador mailto, enlace correo, correo HTML, copia oculta, codificación porcentual"
+      }
+    }
+  },
+  "mailtoBuilder": {
+    "to": "Para",
+    "cc": "Copia (CC)",
+    "bcc": "Copia oculta (BCC)",
+    "subject": "Asunto",
+    "body": "Cuerpo del mensaje",
+    "addressHint": "Separa las direcciones con comas. Incluye al menos una dirección en Para, CC o BCC. Solo se admiten direcciones ASCII sin nombres; usa Punycode para dominios internacionales.",
+    "run": "Generar enlace de correo",
+    "linkText": "Redactar correo",
+    "helpTitle": "Reglas de direcciones y compatibilidad",
+    "formatHelp": "Usuarios ASCII en formato dot-atom: hasta 64 caracteres. Nombres DNS: hasta 63 caracteres por segmento; se permiten nombres de un solo segmento. Cada dirección admite 254 caracteres. No se admiten nombres visibles, usuarios entre comillas, dominios literales ni separadores de punto y coma. Límites: 100 destinatarios en total; 4000 unidades UTF-16 por campo de direcciones, 1000 para el asunto y 20000 para el cuerpo.",
+    "encodingHelp": "Introduce texto sin codificar. Los caracteres reservados y el texto Unicode se codifican por porcentajes con UTF-8. Los saltos de línea del cuerpo pasan a CRLF. Se conservan el orden, los duplicados y las mayúsculas del usuario; los dominios pasan a minúsculas. Las cabeceras rechazan saltos de línea y caracteres de control; el cuerpo permite tabulaciones y saltos de línea.",
+    "privacyHelp": "Cualquiera que pueda leer el enlace verá todo su contenido, incluidas las direcciones BCC. La copia oculta no oculta una dirección incrustada en una página web. No se envían mensajes ni se verifican direcciones.",
+    "summary": "Destinatarios: {count} · Tamaño del enlace: {bytes} bytes ASCII",
+    "clientHelp": "Se necesita un cliente de correo configurado. Los límites de longitud y los campos admitidos varían según el cliente; los mensajes largos pueden truncarse. No se admiten archivos adjuntos.",
+    "empty": "Introduce destinatarios y un mensaje opcional para generar un enlace.",
+    "uri": "URL mailto",
+    "html": "Código del enlace HTML",
+    "exampleSubject": "Avances del proyecto y próximos pasos",
+    "exampleBody": "Hola, equipo:\n\nRevisad las novedades del proyecto.\n¡Gracias!",
+    "errors": {
+      "required": "Introduce al menos un destinatario en Para, CC o BCC.",
+      "limit": "Este campo admite como máximo {limit} unidades UTF-16.",
+      "address": "Usa direcciones ASCII sin nombre, separadas por comas, con usuario dot-atom y nombre DNS válidos. No se permiten entradas vacías.",
+      "control": "Elimina los caracteres de control no admitidos o los saltos de línea de las cabeceras.",
+      "count": "No superes los 100 destinatarios entre Para, CC y BCC.",
+      "unicode": "Este campo contiene un sustituto Unicode sin pareja. Sustituye el carácter no válido."
+    }
+  }
+}

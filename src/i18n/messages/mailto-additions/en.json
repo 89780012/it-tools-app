@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "mailto-link-builder": {
+      "name": "Mailto Link Builder",
+      "description": "Build mailto links and HTML email links with recipients, CC, BCC, subject and body, locally in your browser.",
+      "meta": {
+        "title": "Mailto Link Builder",
+        "description": "Build mailto links and HTML email links with recipients, CC, BCC, subject and body, locally in your browser.",
+        "keywords": "mailto link builder, email link, HTML email, cc, bcc, percent encoding"
+      }
+    }
+  },
+  "mailtoBuilder": {
+    "to": "To",
+    "cc": "CC",
+    "bcc": "BCC",
+    "subject": "Subject",
+    "body": "Message body",
+    "addressHint": "Separate addresses with commas. At least one address is required across To, CC and BCC. Only bare ASCII addresses are accepted; use Punycode for international domain names.",
+    "run": "Build email link",
+    "linkText": "Compose email",
+    "helpTitle": "Address rules and compatibility",
+    "formatHelp": "Uses ASCII dot-atom usernames (up to 64 characters) and DNS hostnames (labels up to 63 characters, single labels allowed). Each address allows 254 characters. Display names, quoted usernames, domain literals and semicolon separators are unsupported. Limits: 100 recipients total; 4,000 UTF-16 units per address field, 1,000 for subject and 20,000 for body.",
+    "encodingHelp": "Enter plain text, not pre-encoded values. Reserved characters and Unicode text are percent-encoded as UTF-8. Body line endings become CRLF. Recipient order, duplicates and username case are preserved; domains become lowercase. Header line breaks and control characters are rejected; body permits tabs and line breaks.",
+    "privacyHelp": "The entire link is public to anyone who can read it, including BCC addresses. BCC does not conceal an address embedded in a web page. Nothing is sent and addresses are not verified.",
+    "summary": "Recipients: {count} · Link size: {bytes} ASCII bytes",
+    "clientHelp": "A configured email client is needed to use the link. URL length limits and field support vary between clients; long messages may be truncated. Attachments are not supported.",
+    "empty": "Enter recipients and optional message text to generate a link.",
+    "uri": "Mailto URL",
+    "html": "HTML link code",
+    "exampleSubject": "Project update & next steps",
+    "exampleBody": "Hello team,\n\nPlease review the update.\nThank you!",
+    "errors": {
+      "required": "Enter at least one recipient in To, CC or BCC.",
+      "limit": "Keep this field within {limit} UTF-16 units.",
+      "address": "Use comma-separated bare ASCII addresses with a valid dot-atom username and DNS hostname. Empty entries are not allowed.",
+      "control": "Remove unsupported control characters or header line breaks.",
+      "count": "Use no more than 100 recipients across To, CC and BCC.",
+      "unicode": "This field contains an unpaired Unicode surrogate. Replace the invalid character."
+    }
+  }
+}

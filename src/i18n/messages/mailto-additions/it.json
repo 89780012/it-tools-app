@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "mailto-link-builder": {
+      "name": "Generatore di link mailto",
+      "description": "Crea link mailto e link email HTML con destinatari, copia, copia nascosta, oggetto e messaggio direttamente nel browser.",
+      "meta": {
+        "title": "Generatore di link mailto",
+        "description": "Crea link mailto e link email HTML con destinatari, copia, copia nascosta, oggetto e messaggio direttamente nel browser.",
+        "keywords": "generatore mailto, link email, email HTML, copia nascosta, codifica percentuale"
+      }
+    }
+  },
+  "mailtoBuilder": {
+    "to": "A",
+    "cc": "Copia (CC)",
+    "bcc": "Copia nascosta (BCC)",
+    "subject": "Oggetto",
+    "body": "Corpo del messaggio",
+    "addressHint": "Separa gli indirizzi con virgole. Inserisci almeno un indirizzo in A, CC o BCC. Sono accettati solo indirizzi ASCII senza nome; usa Punycode per i domini internazionali.",
+    "run": "Crea link email",
+    "linkText": "Scrivi un’email",
+    "helpTitle": "Regole degli indirizzi e compatibilità",
+    "formatHelp": "Nomi utente ASCII in formato dot-atom: massimo 64 caratteri. Nomi DNS: massimo 63 caratteri per segmento; sono ammessi nomi con un solo segmento. Ogni indirizzo può contenere 254 caratteri. Non sono supportati nomi visualizzati, nomi utente tra virgolette, domini letterali e separatori punto e virgola. Limiti: 100 destinatari totali; 4000 unità UTF-16 per campo indirizzi, 1000 per l’oggetto e 20000 per il corpo.",
+    "encodingHelp": "Inserisci testo non codificato. I caratteri riservati e il testo Unicode vengono codificati in percentuale con UTF-8. Le interruzioni di riga del corpo diventano CRLF. Ordine, duplicati e maiuscole dei nomi utente sono mantenuti; i domini diventano minuscoli. Le intestazioni non ammettono interruzioni di riga o caratteri di controllo; il corpo ammette tabulazioni e interruzioni di riga.",
+    "privacyHelp": "Chiunque possa leggere il link vede tutto il contenuto, inclusi gli indirizzi BCC. La copia nascosta non nasconde un indirizzo inserito in una pagina web. Non vengono inviate email né verificati gli indirizzi.",
+    "summary": "Destinatari: {count} · Dimensione del link: {bytes} byte ASCII",
+    "clientHelp": "Per usare il link serve un programma di posta configurato. Limiti di lunghezza e campi supportati variano tra i programmi; i messaggi lunghi potrebbero essere troncati. Gli allegati non sono supportati.",
+    "empty": "Inserisci i destinatari e un messaggio facoltativo per creare un link.",
+    "uri": "URL mailto",
+    "html": "Codice del link HTML",
+    "exampleSubject": "Aggiornamento del progetto e prossimi passi",
+    "exampleBody": "Ciao a tutti,\n\nconsultate gli aggiornamenti del progetto.\nGrazie!",
+    "errors": {
+      "required": "Inserisci almeno un destinatario in A, CC o BCC.",
+      "limit": "Questo campo non può superare {limit} unità UTF-16.",
+      "address": "Usa indirizzi ASCII senza nome, separati da virgole, con nome utente dot-atom e nome DNS validi. Le voci vuote non sono ammesse.",
+      "control": "Rimuovi i caratteri di controllo non supportati o le interruzioni di riga nelle intestazioni.",
+      "count": "Non superare 100 destinatari complessivi in A, CC e BCC.",
+      "unicode": "Questo campo contiene un surrogato Unicode isolato. Sostituisci il carattere non valido."
+    }
+  }
+}

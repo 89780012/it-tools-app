@@ -130,6 +130,7 @@ export const toolsConfig: ToolCategory[] = [
     ['password-generator', 'key'],
   ]),
   category('frontend', 'frontend', 'palette', [
+    ['mailto-link-builder', 'link'],
     ['css-border-radius-generator', 'square-dashed'],
     ['css-gradient-generator', 'palette'],
     ['css-box-shadow-generator', 'square-dashed'],

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "mailto-link-builder": {
+      "name": "Gerador de links mailto",
+      "description": "Crie links mailto e links de email em HTML com destinatários, cópia, cópia oculta, assunto e mensagem no navegador.",
+      "meta": {
+        "title": "Gerador de links mailto",
+        "description": "Crie links mailto e links de email em HTML com destinatários, cópia, cópia oculta, assunto e mensagem no navegador.",
+        "keywords": "gerador mailto, link email, email HTML, cópia oculta, codificação percentual"
+      }
+    }
+  },
+  "mailtoBuilder": {
+    "to": "Para",
+    "cc": "Cópia (CC)",
+    "bcc": "Cópia oculta (BCC)",
+    "subject": "Assunto",
+    "body": "Corpo da mensagem",
+    "addressHint": "Separe os endereços por vírgulas. Preencha pelo menos um endereço em Para, CC ou BCC. Só são aceites endereços ASCII sem nome; use Punycode para domínios internacionais.",
+    "run": "Gerar link de email",
+    "linkText": "Escrever email",
+    "helpTitle": "Regras dos endereços e compatibilidade",
+    "formatHelp": "Nomes de utilizador ASCII no formato dot-atom: até 64 caracteres. Nomes DNS: até 63 caracteres por segmento; são permitidos nomes com um só segmento. Cada endereço admite 254 caracteres. Não são suportados nomes de apresentação, utilizadores entre aspas, domínios literais ou separadores de ponto e vírgula. Limites: 100 destinatários no total; 4000 unidades UTF-16 por campo de endereços, 1000 para o assunto e 20000 para o corpo.",
+    "encodingHelp": "Introduza texto simples, sem codificação prévia. Os caracteres reservados e o texto Unicode são codificados por percentagem em UTF-8. As quebras de linha do corpo passam a CRLF. A ordem, os duplicados e as maiúsculas dos utilizadores são preservados; os domínios ficam em minúsculas. Os cabeçalhos não permitem quebras de linha nem caracteres de controlo; o corpo permite tabulações e quebras de linha.",
+    "privacyHelp": "Quem puder ler o link verá todo o conteúdo, incluindo os endereços BCC. A cópia oculta não esconde um endereço incluído numa página web. Não são enviados emails nem verificados endereços.",
+    "summary": "Destinatários: {count} · Tamanho do link: {bytes} bytes ASCII",
+    "clientHelp": "É necessário um cliente de email configurado. Os limites de comprimento e os campos suportados variam entre clientes; mensagens longas podem ser truncadas. Anexos não são suportados.",
+    "empty": "Introduza destinatários e uma mensagem opcional para gerar um link.",
+    "uri": "URL mailto",
+    "html": "Código do link HTML",
+    "exampleSubject": "Novidades do projeto e próximos passos",
+    "exampleBody": "Olá, equipa,\n\nconsultem as novidades do projeto.\nObrigado!",
+    "errors": {
+      "required": "Introduza pelo menos um destinatário em Para, CC ou BCC.",
+      "limit": "Este campo não pode ultrapassar {limit} unidades UTF-16.",
+      "address": "Use endereços ASCII sem nome, separados por vírgulas, com utilizador dot-atom e nome DNS válidos. Não são permitidas entradas vazias.",
+      "control": "Remova caracteres de controlo não suportados ou quebras de linha nos cabeçalhos.",
+      "count": "Use no máximo 100 destinatários no conjunto de Para, CC e BCC.",
+      "unicode": "Este campo contém um substituto Unicode sem par. Substitua o carácter inválido."
+    }
+  }
+}

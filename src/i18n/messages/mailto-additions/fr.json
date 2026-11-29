@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "mailto-link-builder": {
+      "name": "Générateur de liens mailto",
+      "description": "Créez des liens mailto et des liens HTML avec destinataires, copie, copie cachée, objet et message, directement dans votre navigateur.",
+      "meta": {
+        "title": "Générateur de liens mailto",
+        "description": "Créez des liens mailto et des liens HTML avec destinataires, copie, copie cachée, objet et message, directement dans votre navigateur.",
+        "keywords": "générateur mailto, lien courriel, lien email HTML, copie cachée, encodage pourcent"
+      }
+    }
+  },
+  "mailtoBuilder": {
+    "to": "À",
+    "cc": "Copie (CC)",
+    "bcc": "Copie cachée (BCC)",
+    "subject": "Objet",
+    "body": "Corps du message",
+    "addressHint": "Séparez les adresses par des virgules. Renseignez au moins une adresse dans À, CC ou BCC. Seules les adresses ASCII sans nom sont acceptées ; utilisez Punycode pour les domaines internationaux.",
+    "run": "Créer le lien",
+    "linkText": "Rédiger un courriel",
+    "helpTitle": "Règles des adresses et compatibilité",
+    "formatHelp": "Identifiants ASCII au format dot-atom : 64 caractères au maximum. Noms DNS : 63 caractères par segment, les noms à un seul segment sont acceptés. Chaque adresse est limitée à 254 caractères. Noms affichés, identifiants entre guillemets, domaines littéraux et séparateurs point-virgule ne sont pas pris en charge. Limites : 100 destinataires au total ; 4 000 unités UTF-16 par champ d’adresses, 1 000 pour l’objet et 20 000 pour le corps.",
+    "encodingHelp": "Saisissez du texte brut, sans préencodage. Les caractères réservés et le texte Unicode sont encodés en pourcentage selon UTF-8. Les sauts de ligne du corps deviennent CRLF. L’ordre, les doublons et la casse des identifiants sont conservés ; les domaines passent en minuscules. Les en-têtes refusent les sauts de ligne et caractères de contrôle ; le corps autorise tabulations et sauts de ligne.",
+    "privacyHelp": "Toute personne pouvant lire le lien voit son contenu complet, y compris les adresses en copie cachée. BCC ne masque pas une adresse intégrée à une page web. Aucun message n’est envoyé et les adresses ne sont pas vérifiées.",
+    "summary": "Destinataires : {count} · Taille du lien : {bytes} octets ASCII",
+    "clientHelp": "Un logiciel de messagerie configuré est nécessaire. Les limites de longueur et les champs pris en charge varient selon le logiciel ; les longs messages peuvent être tronqués. Les pièces jointes ne sont pas prises en charge.",
+    "empty": "Saisissez les destinataires et, si besoin, un message pour créer un lien.",
+    "uri": "URL mailto",
+    "html": "Code du lien HTML",
+    "exampleSubject": "Point sur le projet et prochaines étapes",
+    "exampleBody": "Bonjour à tous,\n\nMerci de consulter les nouvelles du projet.\nBonne journée !",
+    "errors": {
+      "required": "Saisissez au moins un destinataire dans À, CC ou BCC.",
+      "limit": "Limitez ce champ à {limit} unités UTF-16.",
+      "address": "Utilisez des adresses ASCII sans nom, séparées par des virgules, avec un identifiant dot-atom et un nom DNS valides. Les entrées vides sont interdites.",
+      "control": "Supprimez les caractères de contrôle non autorisés ou les sauts de ligne des en-têtes.",
+      "count": "Ne dépassez pas 100 destinataires au total dans À, CC et BCC.",
+      "unicode": "Ce champ contient un substitut Unicode isolé. Remplacez le caractère incorrect."
+    }
+  }
+}

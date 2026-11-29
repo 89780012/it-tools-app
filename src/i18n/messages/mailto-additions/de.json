@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "mailto-link-builder": {
+      "name": "Mailto-Link-Generator",
+      "description": "Mailto-Links und HTML-E-Mail-Links mit Empfängern, CC, BCC, Betreff und Nachricht lokal im Browser erstellen.",
+      "meta": {
+        "title": "Mailto-Link-Generator",
+        "description": "Mailto-Links und HTML-E-Mail-Links mit Empfängern, CC, BCC, Betreff und Nachricht lokal im Browser erstellen.",
+        "keywords": "Mailto-Link erstellen, E-Mail-Link, HTML-E-Mail, CC, BCC, Prozentkodierung"
+      }
+    }
+  },
+  "mailtoBuilder": {
+    "to": "An",
+    "cc": "CC",
+    "bcc": "BCC",
+    "subject": "Betreff",
+    "body": "Nachricht",
+    "addressHint": "Adressen durch Kommas trennen. In An, CC oder BCC muss mindestens eine Adresse stehen. Nur reine ASCII-Adressen sind zulässig; internationale Domainnamen als Punycode eingeben.",
+    "run": "E-Mail-Link erstellen",
+    "linkText": "E-Mail verfassen",
+    "helpTitle": "Adressregeln und Kompatibilität",
+    "formatHelp": "Benutzernamen im ASCII-Dot-Atom-Format: höchstens 64 Zeichen. DNS-Hostnamen: höchstens 63 Zeichen je Abschnitt, auch einteilige Namen sind erlaubt. Je Adresse höchstens 254 Zeichen. Anzeigenamen, Benutzernamen in Anführungszeichen, Domainliterale und Semikolon-Trennzeichen werden nicht unterstützt. Grenzen: insgesamt 100 Empfänger; 4000 UTF-16-Einheiten je Adressfeld, 1000 für den Betreff und 20000 für die Nachricht.",
+    "encodingHelp": "Unkodierten Text eingeben. Reservierte Zeichen und Unicode-Text werden mit UTF-8 prozentkodiert. Zeilenumbrüche der Nachricht werden zu CRLF. Reihenfolge, Duplikate und Großschreibung der Benutzernamen bleiben erhalten; Domains werden kleingeschrieben. Kopfzeilen dürfen keine Umbrüche oder Steuerzeichen enthalten; die Nachricht erlaubt Tabulatoren und Zeilenumbrüche.",
+    "privacyHelp": "Wer den Link lesen kann, sieht seinen gesamten Inhalt, einschließlich BCC-Adressen. BCC verbirgt keine Adresse im Quelltext einer Webseite. Es werden keine E-Mails versendet und keine Adressen überprüft.",
+    "summary": "Empfänger: {count} · Linkgröße: {bytes} ASCII-Bytes",
+    "clientHelp": "Zur Verwendung ist ein eingerichtetes E-Mail-Programm nötig. Längenlimits und Feldunterstützung unterscheiden sich je nach Programm; lange Nachrichten können abgeschnitten werden. Anhänge werden nicht unterstützt.",
+    "empty": "Empfänger und optionalen Nachrichtentext eingeben, um einen Link zu erstellen.",
+    "uri": "Mailto-URL",
+    "html": "HTML-Linkcode",
+    "exampleSubject": "Projektstand & nächste Schritte",
+    "exampleBody": "Hallo zusammen,\n\nbitte prüft den aktuellen Projektstand.\nVielen Dank!",
+    "errors": {
+      "required": "Mindestens einen Empfänger in An, CC oder BCC eingeben.",
+      "limit": "Dieses Feld darf höchstens {limit} UTF-16-Einheiten enthalten.",
+      "address": "Kommagetrennte reine ASCII-Adressen mit gültigem Dot-Atom-Benutzernamen und DNS-Hostnamen verwenden. Leere Einträge sind nicht erlaubt.",
+      "control": "Unzulässige Steuerzeichen oder Zeilenumbrüche in Kopfzeilen entfernen.",
+      "count": "In An, CC und BCC zusammen höchstens 100 Empfänger verwenden.",
+      "unicode": "Dieses Feld enthält ein ungepaartes Unicode-Surrogat. Das ungültige Zeichen ersetzen."
+    }
+  }
+}
