@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "dependency-sorter": {
+      "name": "Ordinamento delle dipendenze",
+      "description": "Ordina localmente un grafo JSON in una sequenza di esecuzione e livelli paralleli, oppure individua dipendenze circolari.",
+      "meta": {
+        "title": "Ordinamento delle dipendenze",
+        "description": "Ordina localmente un grafo JSON in una sequenza di esecuzione e livelli paralleli, oppure individua dipendenze circolari.",
+        "keywords": "ordinamento topologico,grafo delle dipendenze,DAG,rilevamento cicli,ordine di compilazione,prerequisiti,livelli paralleli"
+      }
+    }
+  },
+  "dependency": {
+    "input": "Mappa delle dipendenze (JSON)",
+    "hint": "Usa un oggetto JSON: ogni chiave è un’attività e il suo array di stringhe elenca i prerequisiti. Dichiara tutte le attività; usa un array vuoto se non hanno prerequisiti.",
+    "run": "Ordina dipendenze",
+    "help": "I prerequisiti vengono prima. Le attività pronte a ogni passaggio formano un livello, ordinato per unità UTF-16. Maiuscole e spazi sono significativi. I prerequisiti ripetuti contano una volta. I livelli ignorano durata e conflitti di risorse; non viene eseguita alcuna attività.",
+    "limits": "Limiti: 1–200 attività, 2000 riferimenti prima della deduplicazione, 100 unità UTF-16 per nome e 50000 nell’input. Nomi vuoti, caratteri di controllo e chiavi JSON duplicate non sono ammessi.",
+    "success": "Ordine di esecuzione valido",
+    "cyclic": "Dipendenza circolare: nessun ordine completo",
+    "counts": "{nodes} attività · {edges} dipendenze uniche",
+    "order": "Ordine di esecuzione",
+    "layers": "Livelli paralleli",
+    "layer": "Livello {number}",
+    "cycle": "Un ciclo rilevato",
+    "cycleHelp": "Ogni freccia significa «richiede». Il nodo ripetuto chiude il ciclo. Correggilo e ripeti l’ordinamento; potrebbero esistere altri cicli.",
+    "report": "Rapporto JSON",
+    "reportHelp": "Il rapporto usa le chiavi tecniche nodes, edges, order, layers e cycle. In caso di cicli, order e layers sono null; non viene esportata una sequenza parziale.",
+    "empty": "Inserisci una mappa delle dipendenze e avvia l’ordinamento.",
+    "errors": {
+      "inputLimit": "L’input non può superare 50000 unità UTF-16.",
+      "json": "Inserisci JSON valido. Commenti e virgole finali non sono ammessi.",
+      "shape": "Usa un oggetto JSON con array di nomi di attività. Oggetti e array annidati non sono ammessi.",
+      "duplicate": "Le chiavi JSON duplicate non sono ammesse, neppure con sequenze di escape.",
+      "name": "I nomi devono contenere testo non vuoto, non superare 100 unità UTF-16 e non includere caratteri di controllo.",
+      "nodes": "Dichiara da 1 a 200 attività.",
+      "edges": "Usa al massimo 2000 riferimenti prima della deduplicazione.",
+      "missing": "Ogni prerequisito deve avere una propria voce. L’attività e il prerequisito mancante sono mostrati sotto."
+    }
+  }
+}

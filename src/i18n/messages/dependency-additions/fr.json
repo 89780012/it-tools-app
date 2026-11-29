@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "dependency-sorter": {
+      "name": "Tri des dépendances",
+      "description": "Trie localement un graphe JSON en ordre d’exécution et niveaux parallèles, ou repère une dépendance circulaire.",
+      "meta": {
+        "title": "Tri des dépendances",
+        "description": "Trie localement un graphe JSON en ordre d’exécution et niveaux parallèles, ou repère une dépendance circulaire.",
+        "keywords": "tri topologique,graphe de dépendances,DAG,détection de cycles,ordre de compilation,prérequis,niveaux parallèles"
+      }
+    }
+  },
+  "dependency": {
+    "input": "Table des dépendances (JSON)",
+    "hint": "Utilisez un objet JSON : chaque clé est une tâche et son tableau de chaînes liste les prérequis. Déclarez chaque tâche ; utilisez un tableau vide sans prérequis.",
+    "run": "Trier les dépendances",
+    "help": "Les prérequis passent en premier. Les tâches prêtes à chaque tour forment un niveau, trié par unités UTF-16. La casse et les espaces sont conservés. Les prérequis répétés comptent une fois. Durées et conflits de ressources sont ignorés ; aucune tâche n’est exécutée.",
+    "limits": "Limites : 1–200 tâches, 2000 références avant dédoublonnage, 100 unités UTF-16 par nom et 50000 dans la saisie. Les noms vides, caractères de contrôle et clés JSON en double sont refusés.",
+    "success": "Ordre d’exécution valide",
+    "cyclic": "Dépendance circulaire : aucun ordre complet",
+    "counts": "{nodes} tâches · {edges} dépendances uniques",
+    "order": "Ordre d’exécution",
+    "layers": "Niveaux parallèles",
+    "layer": "Niveau {number}",
+    "cycle": "Un cycle détecté",
+    "cycleHelp": "Chaque flèche signifie « nécessite ». Le sommet répété ferme le cycle. Corrigez-le puis relancez le tri ; d’autres cycles peuvent exister.",
+    "report": "Rapport JSON",
+    "reportHelp": "Le rapport utilise les clés techniques nodes, edges, order, layers et cycle. En présence d’un cycle, order et layers valent null ; aucun ordre partiel n’est exporté.",
+    "empty": "Saisissez une table de dépendances puis lancez le tri.",
+    "errors": {
+      "inputLimit": "La saisie est limitée à 50000 unités UTF-16.",
+      "json": "Saisissez un JSON valide. Les commentaires et virgules finales sont interdits.",
+      "shape": "Utilisez un objet JSON contenant des tableaux de noms de tâches. Les objets et tableaux imbriqués sont interdits.",
+      "duplicate": "Les clés JSON en double sont interdites, y compris sous forme échappée.",
+      "name": "Les noms doivent contenir du texte non blanc, faire au plus 100 unités UTF-16 et ne pas contenir de caractères de contrôle.",
+      "nodes": "Déclarez entre 1 et 200 tâches.",
+      "edges": "Utilisez au plus 2000 références avant dédoublonnage.",
+      "missing": "Chaque prérequis doit avoir sa propre entrée. La tâche et le prérequis absent sont indiqués ci-dessous."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "dependency-sorter": {
+      "name": "Dependency Order Sorter",
+      "description": "Sort a JSON dependency graph into execution order and parallel layers, or find a circular dependency locally.",
+      "meta": {
+        "title": "Dependency Order Sorter",
+        "description": "Sort a JSON dependency graph into execution order and parallel layers, or find a circular dependency locally.",
+        "keywords": "topological sort,dependency graph,DAG,cycle detection,build order,prerequisites,parallel layers"
+      }
+    }
+  },
+  "dependency": {
+    "input": "Dependency map (JSON)",
+    "hint": "Use a JSON object: each key is a task and its string array lists prerequisites. Declare every task, including tasks with no prerequisites (empty array).",
+    "run": "Sort dependencies",
+    "help": "Prerequisites always come first. Tasks ready in the same round form a layer, sorted by UTF-16 code units. Names are case-sensitive; spaces are preserved. Repeated prerequisites count once. Layers ignore task duration and resource conflicts; no tasks are executed.",
+    "limits": "Limits: 1–200 tasks, 2000 prerequisite references before deduplication, 100 UTF-16 units per name and 50000 in the input. Blank names, control characters and duplicate JSON keys are rejected.",
+    "success": "Valid execution order",
+    "cyclic": "Circular dependency — no complete order",
+    "counts": "{nodes} tasks · {edges} unique dependencies",
+    "order": "Execution order",
+    "layers": "Parallel layers",
+    "layer": "Layer {number}",
+    "cycle": "One detected cycle",
+    "cycleHelp": "Each arrow means “requires”. The repeated endpoint closes the cycle. Resolve this cycle and sort again; other cycles may exist.",
+    "report": "JSON report",
+    "reportHelp": "The report uses technical JSON keys: nodes, edges, order, layers and cycle. A cyclic graph has null order and layers; no partial schedule is exported.",
+    "empty": "Enter a dependency map, then sort it to see the result.",
+    "errors": {
+      "inputLimit": "Use at most 50000 UTF-16 units of input.",
+      "json": "Enter valid JSON. Comments and trailing commas are not supported.",
+      "shape": "Use a JSON object whose values are arrays of task-name strings. Nested objects and arrays are not supported.",
+      "duplicate": "Duplicate JSON keys are not allowed, including escaped spellings.",
+      "name": "Names must contain non-whitespace text, have at most 100 UTF-16 units and contain no control characters.",
+      "nodes": "Declare between 1 and 200 tasks.",
+      "edges": "Use at most 2000 prerequisite references before deduplication.",
+      "missing": "Every prerequisite must have its own entry. The task and missing prerequisite are shown below."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "dependency-sorter": {
+      "name": "Abhängigkeiten sortieren",
+      "description": "JSON-Abhängigkeiten lokal in eine Ausführungsreihenfolge und parallele Ebenen umwandeln oder Zyklen finden.",
+      "meta": {
+        "title": "Abhängigkeiten sortieren",
+        "description": "JSON-Abhängigkeiten lokal in eine Ausführungsreihenfolge und parallele Ebenen umwandeln oder Zyklen finden.",
+        "keywords": "topologische Sortierung,Abhängigkeitsgraph,DAG,Zyklenerkennung,Baureihenfolge,Voraussetzungen,parallele Ebenen"
+      }
+    }
+  },
+  "dependency": {
+    "input": "Abhängigkeitsübersicht (JSON)",
+    "hint": "Verwende ein JSON-Objekt: Jeder Schlüssel ist eine Aufgabe, deren Zeichenkettenarray die Voraussetzungen auflistet. Deklariere jede Aufgabe; ohne Voraussetzungen mit einem leeren Array.",
+    "run": "Abhängigkeiten sortieren",
+    "help": "Voraussetzungen kommen zuerst. Alle je Runde bereiten Aufgaben bilden eine Ebene, sortiert nach UTF-16-Codeeinheiten. Großschreibung und Leerzeichen bleiben relevant. Doppelte Voraussetzungen zählen einmal. Laufzeiten und Ressourcenkonflikte werden nicht berücksichtigt; Aufgaben werden nicht ausgeführt.",
+    "limits": "Grenzen: 1–200 Aufgaben, 2000 Verweise vor der Deduplizierung, 100 UTF-16-Einheiten je Name und 50000 in der Eingabe. Leere Namen, Steuerzeichen und doppelte JSON-Schlüssel werden abgelehnt.",
+    "success": "Gültige Ausführungsreihenfolge",
+    "cyclic": "Zyklische Abhängigkeit – keine vollständige Reihenfolge",
+    "counts": "{nodes} Aufgaben · {edges} eindeutige Abhängigkeiten",
+    "order": "Ausführungsreihenfolge",
+    "layers": "Parallele Ebenen",
+    "layer": "Ebene {number}",
+    "cycle": "Ein erkannter Zyklus",
+    "cycleHelp": "Jeder Pfeil bedeutet „benötigt“. Der wiederholte Endpunkt schließt den Zyklus. Behebe ihn und sortiere erneut; weitere Zyklen sind möglich.",
+    "report": "JSON-Bericht",
+    "reportHelp": "Der Bericht verwendet die technischen Schlüssel nodes, edges, order, layers und cycle. Bei Zyklen sind order und layers null; ein Teilplan wird nicht exportiert.",
+    "empty": "Gib eine Abhängigkeitsübersicht ein und sortiere sie.",
+    "errors": {
+      "inputLimit": "Die Eingabe darf höchstens 50000 UTF-16-Einheiten enthalten.",
+      "json": "Gib gültiges JSON ein. Kommentare und abschließende Kommas sind nicht erlaubt.",
+      "shape": "Verwende ein JSON-Objekt mit Arrays aus Aufgabennamen. Verschachtelte Objekte und Arrays sind nicht erlaubt.",
+      "duplicate": "Doppelte JSON-Schlüssel sind auch bei unterschiedlicher Escape-Schreibweise nicht erlaubt.",
+      "name": "Namen dürfen nicht nur aus Leerraum bestehen, höchstens 100 UTF-16-Einheiten lang sein und keine Steuerzeichen enthalten.",
+      "nodes": "Deklariere 1 bis 200 Aufgaben.",
+      "edges": "Verwende höchstens 2000 Verweise vor der Deduplizierung.",
+      "missing": "Jede Voraussetzung braucht einen eigenen Eintrag. Aufgabe und fehlende Voraussetzung stehen unten."
+    }
+  }
+}

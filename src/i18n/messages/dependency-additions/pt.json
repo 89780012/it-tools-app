@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "dependency-sorter": {
+      "name": "Ordenador de dependências",
+      "description": "Ordena localmente um grafo JSON em sequência de execução e níveis paralelos, ou identifica dependências circulares.",
+      "meta": {
+        "title": "Ordenador de dependências",
+        "description": "Ordena localmente um grafo JSON em sequência de execução e níveis paralelos, ou identifica dependências circulares.",
+        "keywords": "ordenação topológica,grafo de dependências,DAG,deteção de ciclos,ordem de compilação,pré-requisitos,níveis paralelos"
+      }
+    }
+  },
+  "dependency": {
+    "input": "Mapa de dependências (JSON)",
+    "hint": "Use um objeto JSON: cada chave é uma tarefa e o seu vetor de texto lista os pré-requisitos. Declare todas as tarefas; use um vetor vazio quando não houver pré-requisitos.",
+    "run": "Ordenar dependências",
+    "help": "Os pré-requisitos vêm primeiro. As tarefas prontas em cada ronda formam um nível, ordenado por unidades UTF-16. Maiúsculas e espaços são preservados. Pré-requisitos repetidos contam uma vez. Os níveis ignoram duração e conflitos de recursos; nenhuma tarefa é executada.",
+    "limits": "Limites: 1–200 tarefas, 2000 referências antes de remover duplicados, 100 unidades UTF-16 por nome e 50000 na entrada. Nomes em branco, caracteres de controlo e chaves JSON duplicadas são rejeitados.",
+    "success": "Ordem de execução válida",
+    "cyclic": "Dependência circular: sem ordem completa",
+    "counts": "{nodes} tarefas · {edges} dependências únicas",
+    "order": "Ordem de execução",
+    "layers": "Níveis paralelos",
+    "layer": "Nível {number}",
+    "cycle": "Um ciclo detetado",
+    "cycleHelp": "Cada seta significa «requer». O extremo repetido fecha o ciclo. Corrija-o e volte a ordenar; podem existir outros ciclos.",
+    "report": "Relatório JSON",
+    "reportHelp": "O relatório usa as chaves técnicas nodes, edges, order, layers e cycle. Com ciclos, order e layers são null; não é exportada uma sequência parcial.",
+    "empty": "Introduza um mapa de dependências e inicie a ordenação.",
+    "errors": {
+      "inputLimit": "A entrada não pode exceder 50000 unidades UTF-16.",
+      "json": "Introduza JSON válido. Comentários e vírgulas finais não são permitidos.",
+      "shape": "Use um objeto JSON com vetores de nomes de tarefas. Objetos e vetores aninhados não são permitidos.",
+      "duplicate": "Não são permitidas chaves JSON duplicadas, mesmo com sequências de escape.",
+      "name": "Os nomes devem conter texto não vazio, ter até 100 unidades UTF-16 e não incluir caracteres de controlo.",
+      "nodes": "Declare entre 1 e 200 tarefas.",
+      "edges": "Use no máximo 2000 referências antes de remover duplicados.",
+      "missing": "Cada pré-requisito deve ter a sua própria entrada. A tarefa e o pré-requisito em falta aparecem abaixo."
+    }
+  }
+}

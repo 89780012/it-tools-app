@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'dependency-sorter': 'topological sort dependency graph DAG cycle build task execution order prerequisites parallel layers 拓扑排序 依赖关系 有向图 环路 循环依赖 构建顺序 并行层级',
   'truth-table-generator': 'boolean logic truth table proposition tautology contradiction satisfiability AND OR NOT XOR implication equivalence 布尔 逻辑 真值表 命题 永真式 矛盾式',
   'etag-checker': 'HTTP ETag entity tag If-Match If-None-Match strong weak comparison conditional request 304 412 cache 实体标签 条件请求 强比较 弱比较 缓存 乐观锁',
   'chinese-remainder-calculator': 'Chinese remainder theorem CRT simultaneous congruences modular equations noncoprime lcm number theory 中国剩余定理 孙子定理 同余方程 同余式 模运算 最小公倍数',
@@ -83,6 +84,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['dependency-sorter', 'json-formatter', 'json-schema-validator', 'docker-run-to-compose'],
   ['truth-table-generator', 'number-base-converter', 'binary-encoder-decoder'],
   ['etag-checker', 'http-header-parser', 'cache-control-analyzer', 'curl-converter'],
   ['chinese-remainder-calculator', 'modular-inverse-calculator', 'number-base-converter', 'fraction-calculator'],

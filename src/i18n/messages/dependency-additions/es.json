@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "dependency-sorter": {
+      "name": "Ordenador de dependencias",
+      "description": "Ordena un grafo JSON en una secuencia de ejecución y niveles paralelos, o detecta dependencias circulares localmente.",
+      "meta": {
+        "title": "Ordenador de dependencias",
+        "description": "Ordena un grafo JSON en una secuencia de ejecución y niveles paralelos, o detecta dependencias circulares localmente.",
+        "keywords": "orden topológico,grafo de dependencias,DAG,ciclos,orden de compilación,requisitos,niveles paralelos"
+      }
+    }
+  },
+  "dependency": {
+    "input": "Mapa de dependencias (JSON)",
+    "hint": "Usa un objeto JSON: cada clave es una tarea y su matriz de cadenas enumera los requisitos previos. Declara todas las tareas; usa una matriz vacía si no tienen requisitos.",
+    "run": "Ordenar dependencias",
+    "help": "Los requisitos van primero. Las tareas disponibles en cada ronda forman un nivel, ordenado por unidades UTF-16. Se distinguen mayúsculas y se conservan espacios. Los requisitos repetidos cuentan una vez. Los niveles no consideran duración ni conflictos de recursos; no se ejecutan tareas.",
+    "limits": "Límites: 1–200 tareas, 2000 referencias antes de eliminar duplicados, 100 unidades UTF-16 por nombre y 50000 en la entrada. Se rechazan nombres en blanco, caracteres de control y claves JSON duplicadas.",
+    "success": "Orden de ejecución válido",
+    "cyclic": "Dependencia circular: no hay un orden completo",
+    "counts": "{nodes} tareas · {edges} dependencias únicas",
+    "order": "Orden de ejecución",
+    "layers": "Niveles paralelos",
+    "layer": "Nivel {number}",
+    "cycle": "Un ciclo detectado",
+    "cycleHelp": "Cada flecha significa «requiere». El extremo repetido cierra el ciclo. Corrígelo y vuelve a ordenar; puede haber otros ciclos.",
+    "report": "Informe JSON",
+    "reportHelp": "El informe usa las claves técnicas nodes, edges, order, layers y cycle. Si hay ciclos, order y layers son null; no se exporta una secuencia parcial.",
+    "empty": "Introduce un mapa y ordénalo para ver el resultado.",
+    "errors": {
+      "inputLimit": "Usa como máximo 50000 unidades UTF-16 de entrada.",
+      "json": "Introduce JSON válido. No se admiten comentarios ni comas finales.",
+      "shape": "Usa un objeto JSON con matrices de nombres de tareas. No se admiten objetos ni matrices anidados.",
+      "duplicate": "No se permiten claves JSON duplicadas, tampoco mediante secuencias de escape.",
+      "name": "Los nombres deben contener texto no vacío, ocupar como máximo 100 unidades UTF-16 y no incluir caracteres de control.",
+      "nodes": "Declara entre 1 y 200 tareas.",
+      "edges": "Usa como máximo 2000 referencias antes de eliminar duplicados.",
+      "missing": "Cada requisito debe tener su propia entrada. Abajo se muestran la tarea y el requisito que falta."
+    }
+  }
+}
