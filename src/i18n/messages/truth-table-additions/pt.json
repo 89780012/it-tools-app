@@ -1,0 +1,37 @@
+{
+  "tools": {
+    "truth-table-generator": {
+      "name": "Gerador de tabelas-verdade",
+      "description": "Gere tabelas-verdade de expressões booleanas, conte as atribuições que as satisfazem e identifique tautologias e contradições localmente. Copie ou baixe CSV.",
+      "meta": {
+        "title": "Gerador de tabelas-verdade",
+        "description": "Gere tabelas-verdade de expressões booleanas, conte as atribuições que as satisfazem e identifique tautologias e contradições localmente. Copie ou baixe CSV.",
+        "keywords": "expressão booleana,tabela-verdade,lógica,tautologia,contradição,implicação,XOR,CSV"
+      }
+    }
+  },
+  "truthTable": {
+    "expression": "Expressão booleana",
+    "run": "Gerar tabela-verdade",
+    "hint": "Os nomes diferenciam maiúsculas: uma letra ASCII seguida de letras, números ou sublinhados, até 16 caracteres. Constantes: true, false, 1, 0.",
+    "operators": "Operadores: ! NÃO; & ou && E; ^ OU exclusivo; | ou || OU; -> implicação; <-> equivalência. Use parênteses para agrupar.",
+    "precedence": "Precedência decrescente: !, &, ^, |, ->, <->. A implicação associa da direita para a esquerda; os demais operadores binários, da esquerda para a direita.",
+    "limits": "Limites: 1000 unidades UTF-16, 256 tokens, 32 níveis de análise recursiva e 6 variáveis (64 linhas). Variáveis em ordem ASCII. Nenhum código é executado.",
+    "tautology": "Tautologia — sempre verdadeira",
+    "contradiction": "Contradição — sempre falsa",
+    "contingency": "Contingência — às vezes verdadeira, às vezes falsa",
+    "satisfying": "Atribuições que satisfazem a expressão:",
+    "table": "Tabela-verdade completa",
+    "value": "Resultado",
+    "legend": "1 significa verdadeiro; 0 significa falso. O CSV contém todas as atribuições; uma expressão constante gera uma linha.",
+    "csv": "Exportar CSV",
+    "empty": "Digite uma expressão e gere a tabela-verdade.",
+    "errors": {
+      "empty": "Digite uma expressão booleana.",
+      "length": "Use no máximo 1000 unidades UTF-16.",
+      "complexity": "Expressão complexa demais: no máximo 256 tokens e 32 níveis de análise recursiva.",
+      "variables": "Use no máximo 6 variáveis distintas.",
+      "syntax": "Expressão inválida no caractere {position}. Verifique operadores, nomes e parênteses."
+    }
+  }
+}

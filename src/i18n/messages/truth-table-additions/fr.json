@@ -1,0 +1,37 @@
+{
+  "tools": {
+    "truth-table-generator": {
+      "name": "Générateur de tables de vérité",
+      "description": "Générez localement les tables de vérité des expressions booléennes, comptez les affectations satisfaisantes et repérez tautologies et contradictions. Copiez ou téléchargez le CSV.",
+      "meta": {
+        "title": "Générateur de tables de vérité",
+        "description": "Générez localement les tables de vérité des expressions booléennes, comptez les affectations satisfaisantes et repérez tautologies et contradictions. Copiez ou téléchargez le CSV.",
+        "keywords": "expression booléenne,table de vérité,logique,tautologie,contradiction,implication,XOR,CSV"
+      }
+    }
+  },
+  "truthTable": {
+    "expression": "Expression booléenne",
+    "run": "Générer la table de vérité",
+    "hint": "Les noms sont sensibles à la casse : une lettre ASCII suivie de lettres, chiffres ou traits de soulignement, sur 16 caractères maximum. Constantes : true, false, 1, 0.",
+    "operators": "Opérateurs : ! NON ; & ou && ET ; ^ OU exclusif ; | ou || OU ; -> implication ; <-> équivalence. Utilisez des parenthèses pour regrouper.",
+    "precedence": "Priorité décroissante : !, &, ^, |, ->, <->. L’implication s’associe de droite à gauche ; les autres opérateurs binaires, de gauche à droite.",
+    "limits": "Limites : 1000 unités UTF-16, 256 jetons, 32 niveaux d’analyse récursive et 6 variables (64 lignes). Tri ASCII des variables. Aucun code exécuté.",
+    "tautology": "Tautologie — toujours vraie",
+    "contradiction": "Contradiction — toujours fausse",
+    "contingency": "Contingence — parfois vraie, parfois fausse",
+    "satisfying": "Affectations satisfaisantes :",
+    "table": "Table de vérité complète",
+    "value": "Résultat",
+    "legend": "1 signifie vrai ; 0 signifie faux. Le CSV contient toutes les affectations ; une expression constante produit une ligne.",
+    "csv": "Exporter en CSV",
+    "empty": "Saisissez une expression puis générez sa table de vérité.",
+    "errors": {
+      "empty": "Saisissez une expression booléenne.",
+      "length": "Utilisez au maximum 1000 unités UTF-16.",
+      "complexity": "Expression trop complexe : maximum 256 jetons et 32 niveaux d’analyse récursive.",
+      "variables": "Utilisez au maximum 6 variables distinctes.",
+      "syntax": "Expression incorrecte au caractère {position}. Vérifiez opérateurs, noms et parenthèses."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "tools": {
+    "truth-table-generator": {
+      "name": "Wahrheitstabellen-Generator",
+      "description": "Erstelle Wahrheitstabellen für boolesche Ausdrücke, zähle erfüllende Belegungen und erkenne Tautologien oder Widersprüche lokal. CSV kopieren oder herunterladen.",
+      "meta": {
+        "title": "Wahrheitstabellen-Generator",
+        "description": "Erstelle Wahrheitstabellen für boolesche Ausdrücke, zähle erfüllende Belegungen und erkenne Tautologien oder Widersprüche lokal. CSV kopieren oder herunterladen.",
+        "keywords": "boolescher Ausdruck,Wahrheitstabelle,Logik,Tautologie,Widerspruch,Implikation,XOR,CSV"
+      }
+    }
+  },
+  "truthTable": {
+    "expression": "Boolescher Ausdruck",
+    "run": "Wahrheitstabelle erstellen",
+    "hint": "Variablennamen beachten Groß-/Kleinschreibung: ASCII-Buchstabe, danach Buchstaben, Ziffern oder Unterstriche, höchstens 16 Zeichen. Konstanten: true, false, 1, 0.",
+    "operators": "Operatoren: ! NICHT; & oder && UND; ^ exklusives ODER; | oder || ODER; -> Implikation; <-> Äquivalenz. Klammern gruppieren Ausdrücke.",
+    "precedence": "Rangfolge absteigend: !, &, ^, |, ->, <->. Implikation bindet von rechts nach links, andere binäre Operatoren von links nach rechts.",
+    "limits": "Grenzen: 1000 UTF-16-Einheiten, 256 Tokens, 32 rekursive Analyseebenen und 6 Variablen (64 Zeilen). ASCII-Sortierung der Variablen. Kein Code wird ausgeführt.",
+    "tautology": "Tautologie – immer wahr",
+    "contradiction": "Widerspruch – immer falsch",
+    "contingency": "Kontingenz – teils wahr, teils falsch",
+    "satisfying": "Erfüllende Belegungen:",
+    "table": "Vollständige Wahrheitstabelle",
+    "value": "Ergebnis",
+    "legend": "1 bedeutet wahr, 0 bedeutet falsch. CSV enthält jede Belegung; konstante Ausdrücke ergeben eine Zeile.",
+    "csv": "CSV-Export",
+    "empty": "Gib einen Ausdruck ein und erstelle die Wahrheitstabelle.",
+    "errors": {
+      "empty": "Gib einen booleschen Ausdruck ein.",
+      "length": "Verwende höchstens 1000 UTF-16-Einheiten.",
+      "complexity": "Ausdruck zu komplex: höchstens 256 Tokens und 32 rekursive Analyseebenen.",
+      "variables": "Verwende höchstens 6 verschiedene Variablen.",
+      "syntax": "Ungültiger Ausdruck bei Zeichen {position}. Prüfe Operatoren, Variablennamen und Klammern."
+    }
+  }
+}

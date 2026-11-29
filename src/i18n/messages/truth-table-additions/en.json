@@ -1,0 +1,37 @@
+{
+  "tools": {
+    "truth-table-generator": {
+      "name": "Boolean Expression Truth Table Generator",
+      "description": "Generate truth tables for Boolean expressions, count satisfying assignments and identify tautologies or contradictions locally. Copy or download CSV.",
+      "meta": {
+        "title": "Boolean Expression Truth Table Generator",
+        "description": "Generate truth tables for Boolean expressions, count satisfying assignments and identify tautologies or contradictions locally. Copy or download CSV.",
+        "keywords": "Boolean expression,truth table,logic,tautology,contradiction,implication,XOR,CSV"
+      }
+    }
+  },
+  "truthTable": {
+    "expression": "Boolean expression",
+    "run": "Generate truth table",
+    "hint": "Variables are case-sensitive ASCII names: a letter followed by letters, digits or underscores, up to 16 characters. Constants: true, false, 1, 0.",
+    "operators": "Operators: ! NOT; & or && AND; ^ XOR; | or || OR; -> implication; <-> equivalence. Use parentheses to group expressions.",
+    "precedence": "Precedence, highest first: !, &, ^, |, ->, <->. Implication groups right to left; other binary operators group left to right.",
+    "limits": "Limits: 1000 UTF-16 units, 256 tokens, 32 recursive parsing levels and 6 variables (64 rows). Variables sort by ASCII order. No code is executed.",
+    "tautology": "Tautology — always true",
+    "contradiction": "Contradiction — always false",
+    "contingency": "Contingency — sometimes true, sometimes false",
+    "satisfying": "Satisfying assignments:",
+    "table": "Complete truth table",
+    "value": "Result",
+    "legend": "1 means true; 0 means false. CSV contains every assignment, including constant expressions with one row.",
+    "csv": "CSV export",
+    "empty": "Enter an expression and generate its truth table.",
+    "errors": {
+      "empty": "Enter a Boolean expression.",
+      "length": "Use at most 1000 UTF-16 units.",
+      "complexity": "The expression is too complex: use at most 256 tokens and 32 recursive parsing levels.",
+      "variables": "Use at most 6 distinct variables.",
+      "syntax": "Invalid expression at character {position}. Check operators, variable names and parentheses."
+    }
+  }
+}
