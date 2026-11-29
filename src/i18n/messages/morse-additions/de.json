@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "morse-code-translator": {
+      "name": "Morsecode-Übersetzer",
+      "description": "Text lokal in internationalen Morsecode umwandeln oder Punkte und Striche entschlüsseln, mit Zeichentabelle und genauen Fehlermeldungen.",
+      "meta": {
+        "title": "Morsecode-Übersetzer — Text kodieren und dekodieren",
+        "description": "Englische Buchstaben, Ziffern und Standardzeichen im Browser in internationalen Morsecode umwandeln. Punkte und Striche dekodieren, Ergebnisse kopieren oder als Text herunterladen.",
+        "keywords": "Morsecode Übersetzer, Morsezeichen, Morsecode kodieren, Morsecode dekodieren, internationaler Morsecode, SOS, Punkte Striche"
+      }
+    }
+  },
+  "morse": {
+    "mode": "Umwandlungsrichtung",
+    "encode": "Text → Morsecode",
+    "decode": "Morsecode → Text",
+    "textInput": "Zu kodierender Text",
+    "codeInput": "Zu dekodierender Morsecode",
+    "run": "Umwandeln",
+    "output": "Umwandlungsergebnis",
+    "emptyResult": "Text oder Morsecode eingeben und umwandeln.",
+    "counts": "Zeichen: {symbols} · Wörter: {words}",
+    "reference": "Unterstützte Zeichen und Morsetabelle",
+    "textHint": "A–Z, 0–9 und Satzzeichen aus der Tabelle verwenden. Kleinbuchstaben sind erlaubt. Leerzeichen, Tabulatoren und Zeilenumbrüche trennen Wörter. Strg/Cmd+Enter wandelt um.",
+    "codeHint": "Buchstaben durch Leerzeichen, Tabulatoren oder Zeilenumbrüche trennen, Wörter durch ein einzelnes /. Beispiel: ... --- ... / .... .. . Ein Schrägstrich als Zeichen ist -..-.",
+    "rules": "Internationaler Morsecode (ITU-R M.1677). Die Dekodierung ergibt Großbuchstaben. Mehrere Leerraumzeichen werden zu einem Wortabstand; ursprüngliche Großschreibung und Zeilenumbrüche gehen verloren.",
+    "scope": "Grenze: 50.000 UTF-16-Einheiten. Akzente, Umlaute, nichtlateinische Alphabete, Betriebszeichen und nicht aufgeführte Satzzeichen werden abgelehnt. Keine Transliteration oder Audioerkennung. Codegruppen bestehen nur aus ASCII-Punkten (.) und Bindestrichen (-).",
+    "errors": {
+      "empty": "Text oder Morsecode eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 50.000 UTF-16-Einheiten.",
+      "character": "Nicht unterstütztes Zeichen an Position {index}: {point}.",
+      "token": "Unbekannte Morsegruppe bei Token {index}. Punkte und ASCII-Bindestriche verwenden.",
+      "separator": "Ungültige Worttrennung bei Token {index}. Ein einzelnes / zwischen nicht leere Wörter setzen."
+    }
+  }
+}

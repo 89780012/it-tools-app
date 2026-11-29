@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "morse-code-translator": {
+      "name": "Traduttore di codice Morse",
+      "description": "Converti il testo in codice Morse internazionale o decodifica punti e linee nel browser, con tabella dei caratteri ed errori precisi.",
+      "meta": {
+        "title": "Traduttore di codice Morse — Codifica e decodifica testo",
+        "description": "Converti lettere inglesi, cifre e punteggiatura standard in codice Morse internazionale nel browser. Decodifica punti e linee, copia i risultati o scarica il testo.",
+        "keywords": "traduttore Morse, codice Morse, codificatore Morse, decodificatore Morse, Morse internazionale, SOS, punti e linee"
+      }
+    }
+  },
+  "morse": {
+    "mode": "Direzione della conversione",
+    "encode": "Testo → Codice Morse",
+    "decode": "Codice Morse → Testo",
+    "textInput": "Testo da codificare",
+    "codeInput": "Codice Morse da decodificare",
+    "run": "Converti",
+    "output": "Risultato della conversione",
+    "emptyResult": "Inserisci testo o codice Morse e avvia la conversione.",
+    "counts": "Caratteri: {symbols} · Parole: {words}",
+    "reference": "Caratteri supportati e tabella Morse",
+    "textHint": "Usa A–Z, 0–9 e la punteggiatura della tabella. Sono ammesse le minuscole. Spazi, tabulazioni e interruzioni di riga separano le parole. Ctrl/Cmd+Invio converte.",
+    "codeHint": "Separa le lettere con spazi, tabulazioni o interruzioni di riga e le parole con una / isolata. Esempio: ... --- ... / .... .. . La barra letterale è -..-.",
+    "rules": "Morse internazionale (ITU-R M.1677). La decodifica restituisce lettere maiuscole. Gli spazi consecutivi diventano un solo separatore; maiuscole originali e interruzioni di riga non vengono conservate.",
+    "scope": "Limite: 50.000 unità UTF-16. Accenti, alfabeti non latini, segnali procedurali e punteggiatura non elencata vengono rifiutati. Nessuna traslitterazione o riconoscimento audio. I gruppi usano solo punti (.) e trattini (-) ASCII.",
+    "errors": {
+      "empty": "Inserisci testo o codice Morse.",
+      "inputLimit": "Il testo supera le 50.000 unità UTF-16.",
+      "character": "Carattere non supportato alla posizione {index}: {point}.",
+      "token": "Gruppo Morse sconosciuto al token {index}. Usa punti e trattini ASCII.",
+      "separator": "Separatore di parole non valido al token {index}. Inserisci una / isolata tra parole non vuote."
+    }
+  }
+}

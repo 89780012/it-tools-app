@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "morse-code-translator": {
+      "name": "Traductor de código morse",
+      "description": "Convierte texto a código morse internacional o descifra puntos y rayas en tu navegador, con tabla de caracteres y errores precisos.",
+      "meta": {
+        "title": "Traductor de código morse — Codificar y descodificar",
+        "description": "Convierte letras inglesas, cifras y signos estándar a código morse internacional. Descifra puntos y rayas, copia el resultado o descarga el texto en tu navegador.",
+        "keywords": "traductor morse, código morse, codificador morse, descodificador morse, morse internacional, SOS, puntos y rayas"
+      }
+    }
+  },
+  "morse": {
+    "mode": "Sentido de conversión",
+    "encode": "Texto → Código morse",
+    "decode": "Código morse → Texto",
+    "textInput": "Texto para codificar",
+    "codeInput": "Código morse para descodificar",
+    "run": "Convertir",
+    "output": "Resultado de la conversión",
+    "emptyResult": "Introduce texto o código morse y conviértelo.",
+    "counts": "Caracteres: {symbols} · Palabras: {words}",
+    "reference": "Caracteres admitidos y tabla morse",
+    "textHint": "Usa A–Z, 0–9 y los signos de la tabla. Se admiten minúsculas. Espacios, tabulaciones y saltos de línea separan palabras. Ctrl/Cmd+Enter convierte.",
+    "codeHint": "Separa letras con espacios, tabulaciones o saltos de línea y palabras con una / aislada. Ejemplo: ... --- ... / .... .. . La barra literal es -..-.",
+    "rules": "Morse internacional (ITU-R M.1677). La descodificación produce mayúsculas. Los espacios consecutivos se reducen a una separación entre palabras; no se conservan mayúsculas originales ni saltos de línea.",
+    "scope": "Límite: 50.000 unidades UTF-16. Se rechazan acentos, alfabetos no latinos, señales de procedimiento y signos no incluidos. No hay transliteración ni reconocimiento de audio. Los grupos solo admiten puntos (.) y guiones (-) ASCII.",
+    "errors": {
+      "empty": "Introduce texto o código morse.",
+      "inputLimit": "La entrada supera las 50.000 unidades UTF-16.",
+      "character": "Carácter no admitido en la posición {index}: {point}.",
+      "token": "Grupo morse desconocido en el elemento {index}. Usa puntos y guiones ASCII.",
+      "separator": "Separador de palabras no válido en el elemento {index}. Coloca una / aislada entre palabras no vacías."
+    }
+  }
+}

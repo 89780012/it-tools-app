@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "morse-code-translator": {
+      "name": "Traducteur de code morse",
+      "description": "Convertissez du texte en morse international ou décodez points et traits localement, avec un tableau des caractères et des erreurs précises.",
+      "meta": {
+        "title": "Traducteur de code morse — Encoder et décoder du texte",
+        "description": "Convertissez lettres anglaises, chiffres et ponctuation standard en morse international dans votre navigateur. Décodez les points et traits, copiez ou téléchargez le résultat.",
+        "keywords": "traducteur morse, code morse, encodeur morse, décodeur morse, morse international, SOS, points et traits"
+      }
+    }
+  },
+  "morse": {
+    "mode": "Sens de conversion",
+    "encode": "Texte → Code morse",
+    "decode": "Code morse → Texte",
+    "textInput": "Texte à encoder",
+    "codeInput": "Code morse à décoder",
+    "run": "Convertir",
+    "output": "Résultat de la conversion",
+    "emptyResult": "Saisissez du texte ou du morse, puis lancez la conversion.",
+    "counts": "Caractères : {symbols} · Mots : {words}",
+    "reference": "Caractères pris en charge et tableau morse",
+    "textHint": "Utilisez A–Z, 0–9 et la ponctuation du tableau. Les minuscules sont acceptées. Espaces, tabulations et sauts de ligne séparent les mots. Ctrl/Cmd+Entrée lance la conversion.",
+    "codeHint": "Séparez les lettres par des espaces, tabulations ou sauts de ligne, et les mots par un / isolé. Exemple : ... --- ... / .... .. . Une barre oblique littérale se code -..-.",
+    "rules": "Morse international (ITU-R M.1677). Le décodage produit des majuscules. Les blancs consécutifs deviennent un seul espace entre mots ; la casse et les sauts de ligne originaux sont perdus.",
+    "scope": "Limite : 50 000 unités UTF-16. Accents, alphabets non latins, signaux de procédure et ponctuation absente du tableau sont refusés. Aucune translittération ni reconnaissance audio. Les groupes utilisent uniquement les points (.) et tirets (-) ASCII.",
+    "errors": {
+      "empty": "Saisissez du texte ou du morse.",
+      "inputLimit": "La saisie dépasse 50 000 unités UTF-16.",
+      "character": "Caractère non pris en charge à la position {index} : {point}.",
+      "token": "Groupe morse inconnu au jeton {index}. Utilisez des points et des tirets ASCII.",
+      "separator": "Séparateur de mots incorrect au jeton {index}. Placez un / isolé entre des mots non vides."
+    }
+  }
+}

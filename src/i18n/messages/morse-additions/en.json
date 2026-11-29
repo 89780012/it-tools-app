@@ -1,0 +1,36 @@
+{
+  "tools": {
+    "morse-code-translator": {
+      "name": "Morse Code Translator",
+      "description": "Encode text as international Morse code or decode dots and dashes locally, with a character reference and precise input errors.",
+      "meta": {
+        "title": "Morse Code Translator — Encode and Decode Text",
+        "description": "Convert English letters, digits and standard punctuation to international Morse code in your browser. Decode dots and dashes, copy results or download text.",
+        "keywords": "Morse code translator, Morse encoder, Morse decoder, international Morse code, SOS, dots and dashes, ITU M.1677"
+      }
+    }
+  },
+  "morse": {
+    "mode": "Conversion direction",
+    "encode": "Text → Morse code",
+    "decode": "Morse code → Text",
+    "textInput": "Text to encode",
+    "codeInput": "Morse code to decode",
+    "run": "Convert",
+    "output": "Conversion result",
+    "emptyResult": "Enter text or Morse code, then convert it.",
+    "counts": "Characters: {symbols} · Words: {words}",
+    "reference": "Supported characters and Morse reference",
+    "textHint": "Use A–Z, 0–9 and punctuation in the reference. Lowercase is accepted. Spaces, tabs and line breaks separate words. Ctrl/Cmd+Enter converts.",
+    "codeHint": "Separate letters with spaces, tabs or line breaks, and words with a standalone /. Example: ... --- ... / .... .. . A literal slash is -..-.",
+    "rules": "International Morse (ITU-R M.1677). Decoding returns uppercase letters. Repeated whitespace becomes one word gap; original capitalization and line breaks are not retained.",
+    "scope": "Limit: 50,000 UTF-16 input units. Accents, non-Latin alphabets, procedural signals and unlisted punctuation are rejected; no transliteration or audio recognition. Only ASCII dots (.) and hyphens (-) form code groups.",
+    "errors": {
+      "empty": "Enter text or Morse code.",
+      "inputLimit": "Input exceeds 50,000 UTF-16 units.",
+      "character": "Unsupported character at position {index}: {point}.",
+      "token": "Unknown Morse group at token {index}. Use dots and ASCII hyphens.",
+      "separator": "Invalid word separator at token {index}. Place a standalone / between non-empty words."
+    }
+  }
+}
