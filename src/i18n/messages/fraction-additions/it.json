@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "fraction-calculator": {
+      "name": "Calcolatrice di frazioni",
+      "description": "Somma, sottrai, moltiplica o dividi frazioni e decimali finiti in modo esatto, con frazioni ridotte, numeri misti e decimali periodici.",
+      "meta": {
+        "title": "Calcolatrice di frazioni — Aritmetica razionale esatta",
+        "description": "Calcola frazioni e decimali finiti localmente con aritmetica intera esatta. Visualizza frazioni ridotte, numeri misti e decimali periodici, poi copia o scarica il risultato.",
+        "keywords": "calcolatrice frazioni, aritmetica razionale, riduzione frazioni, numeri misti, decimali periodici"
+      }
+    }
+  },
+  "fraction": {
+    "left": "Primo valore",
+    "right": "Secondo valore",
+    "operation": "Operazione",
+    "add": "Somma (+)",
+    "subtract": "Sottrai (−)",
+    "multiply": "Moltiplica (×)",
+    "divide": "Dividi (÷)",
+    "run": "Calcola",
+    "fraction": "Frazione ridotta",
+    "mixed": "Numero misto",
+    "decimal": "Espansione decimale",
+    "report": "Resoconto da copiare",
+    "empty": "Inserisci due valori e scegli un’operazione.",
+    "hint": "Usa interi ASCII, frazioni con numeratore e denominatore interi o decimali con il punto. Sono ammessi segni e spazi intorno alla barra. Massimo 500 caratteri per campo e 200 cifre per componente di frazione o decimale. Premi Invio per calcolare.",
+    "scope": "Utilizza aritmetica intera esatta nel browser. Non supporta notazione scientifica, virgole decimali, numeri misti in ingresso o espressioni. I dati restano su questa pagina.",
+    "notation": "Le parentesi indicano il periodo decimale. Il segno meno di un numero misto si applica all’intero valore. Gli interi sono mostrati senza denominatore.",
+    "truncated": "Il decimale viene troncato dopo 100 cifre decimali, senza arrotondamento; la frazione rimane esatta.",
+    "errors": {
+      "empty": "Inserisci un valore.",
+      "syntax": "Usa un intero, un decimale con il punto o una frazione di due interi.",
+      "inputLimit": "Questo campo supera 500 caratteri.",
+      "digitLimit": "Usa al massimo 200 cifre per componente di frazione o decimale.",
+      "zeroDenominator": "Il denominatore non può essere zero.",
+      "divisionByZero": "Non è possibile dividere per zero.",
+      "operation": "Scegli un’operazione supportata."
+    }
+  }
+}

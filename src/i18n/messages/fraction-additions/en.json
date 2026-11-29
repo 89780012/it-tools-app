@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "fraction-calculator": {
+      "name": "Fraction Calculator",
+      "description": "Add, subtract, multiply or divide fractions and finite decimals exactly, with simplified fractions, mixed numbers and recurring decimals.",
+      "meta": {
+        "title": "Fraction Calculator — Exact Rational Arithmetic",
+        "description": "Calculate fractions and finite decimals locally with exact integer arithmetic. View reduced fractions, mixed numbers and recurring decimals; copy or download the result.",
+        "keywords": "fraction calculator, rational arithmetic, simplify fractions, mixed numbers, repeating decimal, exact fractions"
+      }
+    }
+  },
+  "fraction": {
+    "left": "First value",
+    "right": "Second value",
+    "operation": "Operation",
+    "add": "Add (+)",
+    "subtract": "Subtract (−)",
+    "multiply": "Multiply (×)",
+    "divide": "Divide (÷)",
+    "run": "Calculate",
+    "fraction": "Reduced fraction",
+    "mixed": "Mixed number",
+    "decimal": "Decimal expansion",
+    "report": "Copyable report",
+    "empty": "Enter two values and choose an operation.",
+    "hint": "Use ASCII integers, fractions with integer numerator and denominator, or decimals with a dot. Signs and spaces around the slash are allowed. Maximum 500 characters per field and 200 digits per fraction component or decimal. Press Enter to calculate.",
+    "scope": "Uses exact integer arithmetic in your browser. Scientific notation, decimal commas, mixed-number input and expressions are not supported. Input is kept only on this page.",
+    "notation": "Parentheses mark repeating decimal digits. A minus sign on a mixed number applies to the whole value. Integers display without a denominator.",
+    "truncated": "The decimal is truncated after 100 fractional digits, without rounding; the fraction remains exact.",
+    "errors": {
+      "empty": "Enter a value.",
+      "syntax": "Use an integer, dot decimal or fraction of two integers.",
+      "inputLimit": "This field exceeds 500 characters.",
+      "digitLimit": "Use at most 200 digits per fraction component or decimal.",
+      "zeroDenominator": "A fraction denominator cannot be zero.",
+      "divisionByZero": "Cannot divide by zero.",
+      "operation": "Choose a supported operation."
+    }
+  }
+}

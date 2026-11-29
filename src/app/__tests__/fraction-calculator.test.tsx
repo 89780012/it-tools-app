@@ -1,0 +1,32 @@
+import { afterEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { BrowserRouter } from 'react-router-dom';
+import { LocaleProvider } from '@/i18n/compat';
+import FractionCalculator from '../[locale]/tools/fraction-calculator/page';
+afterEach(cleanup);
+
+it('calculates, invalidates stale results, associates field errors and restores focus', () => {
+  render(<BrowserRouter><LocaleProvider locale="en"><FractionCalculator /></LocaleProvider></BrowserRouter>);
+  const left = screen.getByLabelText('First value'), right = screen.getByLabelText('Second value');
+  fireEvent.click(screen.getByRole('button', { name: 'Load example' }));
+  expect(left).toHaveFocus();
+  fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
+  expect(screen.getByTestId('fraction-fraction')).toHaveTextContent('59/24');
+  expect(screen.getByTestId('fraction-mixed')).toHaveTextContent('2 11/24');
+  expect(screen.getByTestId('fraction-decimal')).toHaveTextContent('2.458(3)');
+  fireEvent.change(screen.getByLabelText('Operation'), { target: { value: 'divide' } });
+  expect(screen.queryByTestId('fraction-fraction')).toBeNull();
+  fireEvent.change(right, { target: { value: '0' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
+  expect(screen.getByRole('alert')).toHaveTextContent('Cannot divide by zero.');
+  expect(right).toHaveFocus(); expect(right).toHaveAttribute('aria-invalid', 'true');
+  expect(right).toHaveAttribute('aria-describedby', 'fraction-hint fraction-error');
+  fireEvent.change(right, { target: { value: '2' } });
+  expect(screen.queryByRole('alert')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Calculate' }));
+  expect(screen.getByTestId('fraction-fraction')).toHaveTextContent('7/6');
+  fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+  expect(left).toHaveFocus(); expect(left).toHaveValue(''); expect(right).toHaveValue('');
+  expect(screen.getByLabelText('Operation')).toHaveValue('add');
+  expect(screen.queryByTestId('fraction-fraction')).toBeNull();
+});

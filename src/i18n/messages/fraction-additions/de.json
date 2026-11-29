@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "fraction-calculator": {
+      "name": "Bruchrechner",
+      "description": "Brüche und endliche Dezimalzahlen exakt addieren, subtrahieren, multiplizieren oder dividieren; mit gekürzten Brüchen, gemischten Zahlen und periodischen Dezimalzahlen.",
+      "meta": {
+        "title": "Bruchrechner — Exakte rationale Arithmetik",
+        "description": "Berechne Brüche und endliche Dezimalzahlen lokal mit exakter Ganzzahlarithmetik. Zeige gekürzte Brüche, gemischte Zahlen und periodische Dezimalzahlen an und kopiere oder lade das Ergebnis herunter.",
+        "keywords": "Bruchrechner, Brüche kürzen, rationale Zahlen, gemischte Zahlen, periodische Dezimalzahlen, Bruchrechnung"
+      }
+    }
+  },
+  "fraction": {
+    "left": "Erster Wert",
+    "right": "Zweiter Wert",
+    "operation": "Rechenart",
+    "add": "Addieren (+)",
+    "subtract": "Subtrahieren (−)",
+    "multiply": "Multiplizieren (×)",
+    "divide": "Dividieren (÷)",
+    "run": "Berechnen",
+    "fraction": "Gekürzter Bruch",
+    "mixed": "Gemischte Zahl",
+    "decimal": "Dezimaldarstellung",
+    "report": "Kopierbarer Bericht",
+    "empty": "Gib zwei Werte ein und wähle eine Rechenart.",
+    "hint": "Verwende ASCII-Ganzzahlen, Brüche mit ganzzahligem Zähler und Nenner oder Dezimalzahlen mit Punkt. Vorzeichen und Leerraum um den Schrägstrich sind erlaubt. Höchstens 500 Zeichen je Feld und 200 Ziffern je Bruchbestandteil oder Dezimalzahl. Mit Enter berechnen.",
+    "scope": "Exakte Ganzzahlarithmetik im Browser. Wissenschaftliche Schreibweise, Dezimalkommas, gemischte Zahlen als Eingabe und Ausdrücke werden nicht unterstützt. Eingaben bleiben auf dieser Seite.",
+    "notation": "Klammern kennzeichnen die Dezimalperiode. Ein Minuszeichen vor einer gemischten Zahl gilt für den gesamten Wert. Ganze Zahlen erscheinen ohne Nenner.",
+    "truncated": "Die Dezimaldarstellung wird nach 100 Nachkommastellen ohne Rundung abgeschnitten; der Bruch bleibt exakt.",
+    "errors": {
+      "empty": "Gib einen Wert ein.",
+      "syntax": "Verwende eine Ganzzahl, eine Dezimalzahl mit Punkt oder einen Bruch aus zwei Ganzzahlen.",
+      "inputLimit": "Dieses Feld überschreitet 500 Zeichen.",
+      "digitLimit": "Verwende höchstens 200 Ziffern je Bruchbestandteil oder Dezimalzahl.",
+      "zeroDenominator": "Der Nenner darf nicht null sein.",
+      "divisionByZero": "Division durch null ist nicht möglich.",
+      "operation": "Wähle eine unterstützte Rechenart."
+    }
+  }
+}

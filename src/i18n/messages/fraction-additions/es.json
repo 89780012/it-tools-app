@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "fraction-calculator": {
+      "name": "Calculadora de fracciones",
+      "description": "Suma, resta, multiplica o divide fracciones y decimales finitos con exactitud; muestra fracciones reducidas, números mixtos y decimales periódicos.",
+      "meta": {
+        "title": "Calculadora de fracciones — Aritmética exacta",
+        "description": "Calcula fracciones y decimales finitos en tu navegador con aritmética entera exacta. Consulta fracciones reducidas, números mixtos y decimales periódicos; copia o descarga el resultado.",
+        "keywords": "calculadora de fracciones, aritmética racional, simplificar fracciones, números mixtos, decimal periódico"
+      }
+    }
+  },
+  "fraction": {
+    "left": "Primer valor",
+    "right": "Segundo valor",
+    "operation": "Operación",
+    "add": "Sumar (+)",
+    "subtract": "Restar (−)",
+    "multiply": "Multiplicar (×)",
+    "divide": "Dividir (÷)",
+    "run": "Calcular",
+    "fraction": "Fracción irreducible",
+    "mixed": "Número mixto",
+    "decimal": "Desarrollo decimal",
+    "report": "Informe para copiar",
+    "empty": "Introduce dos valores y elige una operación.",
+    "hint": "Usa enteros ASCII, fracciones con numerador y denominador enteros o decimales con punto. Se permiten signos y espacios alrededor de la barra. Máximo 500 caracteres por campo y 200 dígitos por componente de fracción o decimal. Pulsa Intro para calcular.",
+    "scope": "Utiliza aritmética entera exacta en tu navegador. No admite notación científica, coma decimal, números mixtos como entrada ni expresiones. Los datos permanecen en esta página.",
+    "notation": "Los paréntesis indican el período decimal. El signo menos de un número mixto afecta a todo el valor. Los enteros se muestran sin denominador.",
+    "truncated": "El decimal se trunca a 100 cifras decimales, sin redondear; la fracción sigue siendo exacta.",
+    "errors": {
+      "empty": "Introduce un valor.",
+      "syntax": "Usa un entero, un decimal con punto o una fracción de dos enteros.",
+      "inputLimit": "Este campo supera los 500 caracteres.",
+      "digitLimit": "Usa como máximo 200 dígitos por componente de fracción o decimal.",
+      "zeroDenominator": "El denominador no puede ser cero.",
+      "divisionByZero": "No se puede dividir entre cero.",
+      "operation": "Elige una operación admitida."
+    }
+  }
+}

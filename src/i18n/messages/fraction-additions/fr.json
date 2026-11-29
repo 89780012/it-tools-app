@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "fraction-calculator": {
+      "name": "Calculatrice de fractions",
+      "description": "Additionnez, soustrayez, multipliez ou divisez des fractions et des décimaux finis avec exactitude, avec fractions réduites, nombres mixtes et décimaux périodiques.",
+      "meta": {
+        "title": "Calculatrice de fractions — Calcul rationnel exact",
+        "description": "Calculez localement des fractions et des décimaux finis avec une arithmétique entière exacte. Consultez les fractions réduites, nombres mixtes et décimaux périodiques, puis copiez ou téléchargez le résultat.",
+        "keywords": "calculatrice de fractions, calcul rationnel, simplifier fractions, nombres mixtes, décimaux périodiques"
+      }
+    }
+  },
+  "fraction": {
+    "left": "Première valeur",
+    "right": "Deuxième valeur",
+    "operation": "Opération",
+    "add": "Additionner (+)",
+    "subtract": "Soustraire (−)",
+    "multiply": "Multiplier (×)",
+    "divide": "Diviser (÷)",
+    "run": "Calculer",
+    "fraction": "Fraction irréductible",
+    "mixed": "Nombre mixte",
+    "decimal": "Développement décimal",
+    "report": "Rapport à copier",
+    "empty": "Saisissez deux valeurs et choisissez une opération.",
+    "hint": "Utilisez des entiers ASCII, des fractions à numérateur et dénominateur entiers ou des décimaux avec un point. Les signes et espaces autour de la barre sont acceptés. Maximum : 500 caractères par champ et 200 chiffres par composante ou décimal. Appuyez sur Entrée pour calculer.",
+    "scope": "Arithmétique entière exacte dans votre navigateur. La notation scientifique, la virgule décimale, la saisie de nombres mixtes et les expressions ne sont pas prises en charge. Les données restent sur cette page.",
+    "notation": "Les parenthèses indiquent la période décimale. Le signe moins devant un nombre mixte concerne toute la valeur. Les entiers apparaissent sans dénominateur.",
+    "truncated": "Le décimal est tronqué après 100 chiffres après la virgule, sans arrondi ; la fraction reste exacte.",
+    "errors": {
+      "empty": "Saisissez une valeur.",
+      "syntax": "Utilisez un entier, un décimal avec un point ou une fraction de deux entiers.",
+      "inputLimit": "Ce champ dépasse 500 caractères.",
+      "digitLimit": "Limitez chaque composante de fraction ou décimal à 200 chiffres.",
+      "zeroDenominator": "Le dénominateur ne peut pas être nul.",
+      "divisionByZero": "La division par zéro est impossible.",
+      "operation": "Choisissez une opération prise en charge."
+    }
+  }
+}

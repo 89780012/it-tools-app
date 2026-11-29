@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "fraction-calculator": {
+      "name": "Calculadora de frações",
+      "description": "Some, subtraia, multiplique ou divida frações e decimais finitos com exatidão, com frações reduzidas, números mistos e dízimas periódicas.",
+      "meta": {
+        "title": "Calculadora de frações — Aritmética racional exata",
+        "description": "Calcule frações e decimais finitos localmente com aritmética inteira exata. Veja frações reduzidas, números mistos e dízimas periódicas; copie ou baixe o resultado.",
+        "keywords": "calculadora de frações, aritmética racional, simplificar frações, números mistos, dízimas periódicas"
+      }
+    }
+  },
+  "fraction": {
+    "left": "Primeiro valor",
+    "right": "Segundo valor",
+    "operation": "Operação",
+    "add": "Somar (+)",
+    "subtract": "Subtrair (−)",
+    "multiply": "Multiplicar (×)",
+    "divide": "Dividir (÷)",
+    "run": "Calcular",
+    "fraction": "Fração irredutível",
+    "mixed": "Número misto",
+    "decimal": "Expansão decimal",
+    "report": "Relatório para copiar",
+    "empty": "Insira dois valores e escolha uma operação.",
+    "hint": "Use inteiros ASCII, frações com numerador e denominador inteiros ou decimais com ponto. Sinais e espaços ao redor da barra são permitidos. Máximo de 500 caracteres por campo e 200 algarismos por componente de fração ou decimal. Pressione Enter para calcular.",
+    "scope": "Usa aritmética inteira exata no navegador. Não aceita notação científica, vírgulas decimais, números mistos na entrada nem expressões. Os dados ficam nesta página.",
+    "notation": "Os parênteses indicam o período decimal. O sinal negativo de um número misto aplica-se ao valor inteiro. Os inteiros aparecem sem denominador.",
+    "truncated": "O decimal é truncado após 100 casas decimais, sem arredondamento; a fração permanece exata.",
+    "errors": {
+      "empty": "Insira um valor.",
+      "syntax": "Use um inteiro, um decimal com ponto ou uma fração de dois inteiros.",
+      "inputLimit": "Este campo ultrapassa 500 caracteres.",
+      "digitLimit": "Use no máximo 200 algarismos por componente de fração ou decimal.",
+      "zeroDenominator": "O denominador não pode ser zero.",
+      "divisionByZero": "Não é possível dividir por zero.",
+      "operation": "Escolha uma operação compatível."
+    }
+  }
+}

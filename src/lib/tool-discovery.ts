@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'fraction-calculator': 'fraction rational arithmetic numerator denominator simplify reduce mixed number recurring repeating decimal exact 分数 有理数 四则运算 约分 分子 分母 带分数 循环小数',
   'descriptive-statistics': 'statistics average mean median quartile variance standard deviation IQR outlier sample population 统计 平均值 中位数 四分位数 方差 标准差 异常值',
   'iban-validator': 'IBAN international bank account number MOD97 mod 97 ISO 13616 ISO 7064 check digits checksum banking 国际银行账号 校验位 银行 转账',
   'coordinate-distance-calculator': 'great circle distance haversine GPS latitude longitude coordinates spherical midpoint initial bearing nautical miles 经纬度 坐标 大圆距离 方位角 球面 中点 海里',
@@ -77,6 +78,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['fraction-calculator', 'number-base-converter', 'descriptive-statistics', 'aspect-ratio-calculator'],
   ['iban-validator', 'luhn-checker', 'isbn-converter', 'text-batch-processor'],
   ['coordinate-distance-calculator', 'geohash-converter', 'csv-table-editor'],
   ['geohash-converter', 'json-formatter', 'csv-table-editor', 'number-base-converter'],
