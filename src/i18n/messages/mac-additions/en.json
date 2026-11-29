@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "MAC Address Formatter",
+      "description": "Normalize 48-bit MAC addresses, convert common formats and inspect address flags or a modified EUI-64 identifier.",
+      "meta": {
+        "title": "MAC Address Formatter — Formats, Flags and Modified EUI-64",
+        "description": "Convert MAC addresses to colon, hyphen, Cisco dotted or plain hex locally. Inspect multicast and local bits, generate modified EUI-64, copy or download.",
+        "keywords": "MAC address converter, MAC formatter, EUI-48, modified EUI-64, Cisco dotted, multicast, locally administered address"
+      }
+    }
+  },
+  "mac": {
+    "input": "MAC address",
+    "run": "Convert",
+    "format": "Output format",
+    "colon": "Colon-separated",
+    "hyphen": "Hyphen-separated",
+    "dotted": "Cisco dotted",
+    "plain": "Plain hexadecimal",
+    "eui64": "Modified EUI-64",
+    "letterCase": "Letter case",
+    "lower": "Lowercase",
+    "upper": "Uppercase",
+    "output": "Formatted address",
+    "emptyResult": "Enter a MAC address, then convert it.",
+    "addressType": "Address type",
+    "unicast": "Unicast (individual)",
+    "multicast": "Multicast (group)",
+    "administration": "Administration bit",
+    "global": "Globally administered (U/L = 0)",
+    "local": "Locally administered (U/L = 1)",
+    "special": "Special value",
+    "ordinary": "Neither all-zero nor broadcast",
+    "zero": "All-zero address",
+    "broadcast": "Broadcast address",
+    "firstByte": "First octet in binary",
+    "hint": "Accepts 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E or 001A2B3C4D5E. Case-insensitive; surrounding whitespace is ignored. Ctrl/Cmd+Enter converts.",
+    "scope": "48-bit addresses only; limit: 100 UTF-16 input units. No vendor lookup or device verification. The flags describe bits, not actual ownership or worldwide uniqueness.",
+    "euiHelp": "Modified EUI-64 inserts FF:FE in the middle and flips the U/L bit (XOR 02). This is a mechanical conversion, not an assigned IPv6 address. All-zero and group addresses are not suitable unicast interface identifiers; modern IPv6 may use privacy identifiers.",
+    "bitHelp": "The least significant bit of the first octet is I/G (0 = individual, 1 = group); the next bit is U/L (0 = global, 1 = local). Broadcast also has the group bit set.",
+    "errors": {
+      "empty": "Enter a MAC address.",
+      "inputLimit": "Input exceeds 100 UTF-16 units.",
+      "syntax": "Enter exactly 12 hexadecimal digits, using no separators, six colon/hyphen pairs, or three dotted groups of four digits. Do not mix separators or add internal spaces."
+    }
+  }
+}

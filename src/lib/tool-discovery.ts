@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'mac-address-converter': 'MAC address hardware physical Ethernet EUI48 EUI-48 modified EUI-64 Cisco dotted multicast unicast locally administered 地址 格式 硬件 物理 网卡 组播 单播',
   'roman-numeral-converter': 'Roman numeral decimal integer subtractive notation IV IX XL XC CD CM chapter clock year 罗马数字 阿拉伯数字 十进制 章节 年份 转换',
   'morse-code-translator': 'Morse code international ITU M1677 SOS telegraph radio dots dashes encode decode 摩尔斯 电码 莫尔斯 编码 解码 点划 电报',
   'http-range-parser': 'HTTP Range Content-Range bytes partial content 206 416 resume download suffix byte range 断点续传 字节范围 下载 部分内容',
@@ -72,6 +73,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['mac-address-converter', 'ipv6-subnet-calculator', 'subnet-calculator', 'number-base-converter'],
   ['roman-numeral-converter', 'number-base-converter', 'isbn-converter'],
   ['morse-code-translator', 'binary-encoder-decoder', 'base32-encoder-decoder', 'text-batch-processor'],
   ['http-range-parser', 'http-header-parser', 'content-disposition-parser', 'curl-converter'],

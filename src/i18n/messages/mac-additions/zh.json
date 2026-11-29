@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "MAC 地址格式转换器",
+      "description": "统一 48 位 MAC 地址的常见写法，查看地址标志位并生成修改版 EUI-64 接口标识。",
+      "meta": {
+        "title": "MAC 地址格式转换器 — 地址规范化、标志位与修改版 EUI-64",
+        "description": "在本地将 MAC 地址转换为冒号、连字符、Cisco 点分或连续十六进制格式。查看组播和本地管理位，生成修改版 EUI-64，支持复制和下载。",
+        "keywords": "MAC地址转换,MAC地址格式化,物理地址,网卡地址,EUI-48,修改版EUI-64,Cisco点分,组播,本地管理地址"
+      }
+    }
+  },
+  "mac": {
+    "input": "MAC 地址",
+    "run": "转换",
+    "format": "输出格式",
+    "colon": "冒号分隔",
+    "hyphen": "连字符分隔",
+    "dotted": "Cisco 点分",
+    "plain": "连续十六进制",
+    "eui64": "修改版 EUI-64",
+    "letterCase": "字母大小写",
+    "lower": "小写",
+    "upper": "大写",
+    "output": "格式化地址",
+    "emptyResult": "输入 MAC 地址后点击转换。",
+    "addressType": "地址类型",
+    "unicast": "单播（个体地址）",
+    "multicast": "组播（组地址）",
+    "administration": "管理标志位",
+    "global": "全局管理（U/L = 0）",
+    "local": "本地管理（U/L = 1）",
+    "special": "特殊值",
+    "ordinary": "非全零且非广播",
+    "zero": "全零地址",
+    "broadcast": "广播地址",
+    "firstByte": "首字节的二进制表示",
+    "hint": "接受 00:1A:2B:3C:4D:5E、00-1A-2B-3C-4D-5E、001A.2B3C.4D5E 或 001A2B3C4D5E。不区分大小写，忽略首尾空白。Ctrl/Cmd+Enter 转换。",
+    "scope": "仅支持 48 位地址，输入上限为 100 个 UTF-16 单元。不查询厂商或验证设备。标志位仅反映位值，不代表实际归属或全球唯一性。",
+    "euiHelp": "修改版 EUI-64 在中间插入 FF:FE，并翻转 U/L 位（异或 02）。此操作仅作机械转换，不代表已分配 IPv6 地址。全零和组地址不适合作单播接口标识；现代 IPv6 可能使用隐私接口标识。",
+    "bitHelp": "首字节最低位为 I/G（0 为个体，1 为组），次低位为 U/L（0 为全局，1 为本地）。广播地址的组地址位也为 1。",
+    "errors": {
+      "empty": "请输入 MAC 地址。",
+      "inputLimit": "输入超过 100 个 UTF-16 单元。",
+      "syntax": "请输入恰好 12 个十六进制数字：连续输入，或按六组两位使用冒号/连字符分隔，或按三组四位使用点分隔。不能混用分隔符或添加内部空格。"
+    }
+  }
+}

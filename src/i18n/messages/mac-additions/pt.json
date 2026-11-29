@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "Formatador de endereços MAC",
+      "description": "Normalize endereços MAC de 48 bits, converta formatos e examine os bits de endereço e o identificador EUI-64 modificado.",
+      "meta": {
+        "title": "Formatador MAC — Formatos, bits e EUI-64 modificado",
+        "description": "Converta endereços MAC localmente com dois-pontos, hífens, pontos Cisco ou hexadecimal contínuo. Examine os bits de grupo e administração, copie ou baixe.",
+        "keywords": "conversor MAC, formatador endereço MAC, EUI-48, EUI-64 modificado, notação Cisco, multicast, administração local"
+      }
+    }
+  },
+  "mac": {
+    "input": "Endereço MAC",
+    "run": "Converter",
+    "format": "Formato de saída",
+    "colon": "Separado por dois-pontos",
+    "hyphen": "Separado por hífens",
+    "dotted": "Notação pontuada Cisco",
+    "plain": "Hexadecimal contínuo",
+    "eui64": "EUI-64 modificado",
+    "letterCase": "Maiúsculas e minúsculas",
+    "lower": "Minúsculas",
+    "upper": "Maiúsculas",
+    "output": "Endereço formatado",
+    "emptyResult": "Digite um endereço MAC e converta.",
+    "addressType": "Tipo de endereço",
+    "unicast": "Unicast (individual)",
+    "multicast": "Multicast (grupo)",
+    "administration": "Bit de administração",
+    "global": "Administrado globalmente (U/L = 0)",
+    "local": "Administrado localmente (U/L = 1)",
+    "special": "Valor especial",
+    "ordinary": "Nem todo zero nem broadcast",
+    "zero": "Endereço todo zero",
+    "broadcast": "Endereço de broadcast",
+    "firstByte": "Primeiro octeto em binário",
+    "hint": "Aceita 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E ou 001A2B3C4D5E. Ignora maiúsculas e espaços externos. Ctrl/Cmd+Enter converte.",
+    "scope": "Apenas endereços de 48 bits; limite: 100 unidades UTF-16. Não consulta fabricantes nem verifica dispositivos. Os indicadores descrevem bits, não a propriedade real ou a exclusividade mundial.",
+    "euiHelp": "EUI-64 modificado insere FF:FE no meio e inverte o bit U/L (XOR 02). É uma conversão mecânica, não um endereço IPv6 atribuído. Endereços nulos e de grupo não são adequados como identificadores unicast; IPv6 moderno pode usar identificadores de privacidade.",
+    "bitHelp": "O bit menos significativo do primeiro octeto é I/G (0 = individual, 1 = grupo); o seguinte é U/L (0 = global, 1 = local). Broadcast também tem o bit de grupo ativo.",
+    "errors": {
+      "empty": "Digite um endereço MAC.",
+      "inputLimit": "A entrada excede 100 unidades UTF-16.",
+      "syntax": "Digite exatamente 12 dígitos hexadecimais: sem separadores, seis pares com dois-pontos ou hífens, ou três grupos de quatro com pontos. Não misture separadores nem insira espaços internos."
+    }
+  }
+}

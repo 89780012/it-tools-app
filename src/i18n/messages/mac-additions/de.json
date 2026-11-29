@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "MAC-Adressen formatieren",
+      "description": "48-Bit-MAC-Adressen vereinheitlichen, Schreibweisen umwandeln und Adressbits sowie modifizierte EUI-64-Kennungen prüfen.",
+      "meta": {
+        "title": "MAC-Adressen formatieren — Formate, Bits und modifiziertes EUI-64",
+        "description": "MAC-Adressen lokal mit Doppelpunkten, Bindestrichen, Cisco-Punkten oder als Hexfolge ausgeben. Gruppen- und Verwaltungsbits prüfen, Ergebnisse kopieren oder herunterladen.",
+        "keywords": "MAC-Adresse umwandeln, MAC formatieren, EUI-48, modifiziertes EUI-64, Cisco Punktnotation, Multicast, lokal verwaltet"
+      }
+    }
+  },
+  "mac": {
+    "input": "MAC-Adresse",
+    "run": "Umwandeln",
+    "format": "Ausgabeformat",
+    "colon": "Mit Doppelpunkten",
+    "hyphen": "Mit Bindestrichen",
+    "dotted": "Cisco-Punktnotation",
+    "plain": "Durchgehende Hexfolge",
+    "eui64": "Modifiziertes EUI-64",
+    "letterCase": "Groß-/Kleinschreibung",
+    "lower": "Kleinbuchstaben",
+    "upper": "Großbuchstaben",
+    "output": "Formatierte Adresse",
+    "emptyResult": "MAC-Adresse eingeben und umwandeln.",
+    "addressType": "Adresstyp",
+    "unicast": "Unicast (Einzeladresse)",
+    "multicast": "Multicast (Gruppenadresse)",
+    "administration": "Verwaltungsbit",
+    "global": "Global verwaltet (U/L = 0)",
+    "local": "Lokal verwaltet (U/L = 1)",
+    "special": "Sonderwert",
+    "ordinary": "Weder Nulladresse noch Broadcast",
+    "zero": "Nulladresse",
+    "broadcast": "Broadcast-Adresse",
+    "firstByte": "Erstes Oktett binär",
+    "hint": "Erlaubt sind 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E oder 001A2B3C4D5E. Groß-/Kleinschreibung und äußere Leerzeichen werden ignoriert. Ctrl/Cmd+Enter wandelt um.",
+    "scope": "Nur 48-Bit-Adressen; maximal 100 UTF-16-Einheiten. Keine Herstellerabfrage oder Geräteprüfung. Die Flags beschreiben Bits, keine tatsächliche Eigentümerschaft oder weltweite Eindeutigkeit.",
+    "euiHelp": "Modifiziertes EUI-64 fügt FF:FE in der Mitte ein und invertiert das U/L-Bit (XOR 02). Dies ist eine rein mechanische Umwandlung, keine zugewiesene IPv6-Adresse. Null- und Gruppenadressen eignen sich nicht als Unicast-Kennungen; modernes IPv6 kann Datenschutzkennungen verwenden.",
+    "bitHelp": "Das niederwertigste Bit des ersten Oktetts ist I/G (0 = einzeln, 1 = Gruppe); das nächste ist U/L (0 = global, 1 = lokal). Bei Broadcast ist auch das Gruppenbit gesetzt.",
+    "errors": {
+      "empty": "Bitte eine MAC-Adresse eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 100 UTF-16-Einheiten.",
+      "syntax": "Genau 12 Hexziffern eingeben: ohne Trennzeichen, sechs Zweiergruppen mit Doppelpunkten/Bindestrichen oder drei Vierergruppen mit Punkten. Keine gemischten Trennzeichen oder inneren Leerzeichen."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "Formateador de direcciones MAC",
+      "description": "Normaliza direcciones MAC de 48 bits, convierte formatos e inspecciona los indicadores y el identificador EUI-64 modificado.",
+      "meta": {
+        "title": "Formateador MAC — Formatos, indicadores y EUI-64 modificado",
+        "description": "Convierte direcciones MAC localmente con dos puntos, guiones, puntos Cisco o hexadecimal continuo. Examina los bits de grupo y administración, copia y descarga.",
+        "keywords": "conversor MAC, formato dirección MAC, EUI-48, EUI-64 modificado, puntos Cisco, multidifusión, administración local"
+      }
+    }
+  },
+  "mac": {
+    "input": "Dirección MAC",
+    "run": "Convertir",
+    "format": "Formato de salida",
+    "colon": "Separada por dos puntos",
+    "hyphen": "Separada por guiones",
+    "dotted": "Puntos Cisco",
+    "plain": "Hexadecimal continuo",
+    "eui64": "EUI-64 modificado",
+    "letterCase": "Mayúsculas y minúsculas",
+    "lower": "Minúsculas",
+    "upper": "Mayúsculas",
+    "output": "Dirección formateada",
+    "emptyResult": "Introduce una dirección MAC y pulsa Convertir.",
+    "addressType": "Tipo de dirección",
+    "unicast": "Unidifusión (individual)",
+    "multicast": "Multidifusión (grupo)",
+    "administration": "Bit de administración",
+    "global": "Administración global (U/L = 0)",
+    "local": "Administración local (U/L = 1)",
+    "special": "Valor especial",
+    "ordinary": "Ni todos ceros ni difusión",
+    "zero": "Dirección de ceros",
+    "broadcast": "Dirección de difusión",
+    "firstByte": "Primer octeto en binario",
+    "hint": "Admite 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E o 001A2B3C4D5E. No distingue mayúsculas e ignora espacios exteriores. Ctrl/Cmd+Enter convierte.",
+    "scope": "Solo direcciones de 48 bits; límite: 100 unidades UTF-16. No consulta fabricantes ni verifica dispositivos. Los indicadores describen bits, no la propiedad real ni la unicidad mundial.",
+    "euiHelp": "EUI-64 modificado inserta FF:FE en el centro e invierte el bit U/L (XOR 02). Es una conversión mecánica, no una dirección IPv6 asignada. Las direcciones de ceros o de grupo no sirven como identificadores unicast; IPv6 moderno puede usar identificadores de privacidad.",
+    "bitHelp": "El bit menos significativo del primer octeto es I/G (0 = individual, 1 = grupo); el siguiente es U/L (0 = global, 1 = local). La difusión también tiene activado el bit de grupo.",
+    "errors": {
+      "empty": "Introduce una dirección MAC.",
+      "inputLimit": "La entrada supera las 100 unidades UTF-16.",
+      "syntax": "Introduce exactamente 12 dígitos hexadecimales sin separadores, seis pares con dos puntos o guiones, o tres grupos de cuatro con puntos. No mezcles separadores ni añadas espacios internos."
+    }
+  }
+}

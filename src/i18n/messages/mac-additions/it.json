@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "Formattatore di indirizzi MAC",
+      "description": "Normalizza indirizzi MAC a 48 bit, converti i formati e controlla i bit di indirizzo e l’identificatore EUI-64 modificato.",
+      "meta": {
+        "title": "Formattatore MAC — Formati, bit ed EUI-64 modificato",
+        "description": "Converti indirizzi MAC localmente con due punti, trattini, punti Cisco o esadecimale continuo. Esamina i bit multicast e locali, copia o scarica il risultato.",
+        "keywords": "convertitore MAC, formato indirizzi MAC, EUI-48, EUI-64 modificato, notazione Cisco, multicast, amministrazione locale"
+      }
+    }
+  },
+  "mac": {
+    "input": "Indirizzo MAC",
+    "run": "Converti",
+    "format": "Formato di uscita",
+    "colon": "Separato da due punti",
+    "hyphen": "Separato da trattini",
+    "dotted": "Notazione puntata Cisco",
+    "plain": "Esadecimale continuo",
+    "eui64": "EUI-64 modificato",
+    "letterCase": "Maiuscole e minuscole",
+    "lower": "Minuscole",
+    "upper": "Maiuscole",
+    "output": "Indirizzo formattato",
+    "emptyResult": "Inserisci un indirizzo MAC e convertilo.",
+    "addressType": "Tipo di indirizzo",
+    "unicast": "Unicast (individuale)",
+    "multicast": "Multicast (gruppo)",
+    "administration": "Bit di amministrazione",
+    "global": "Amministrato globalmente (U/L = 0)",
+    "local": "Amministrato localmente (U/L = 1)",
+    "special": "Valore speciale",
+    "ordinary": "Né tutto zero né broadcast",
+    "zero": "Indirizzo tutto zero",
+    "broadcast": "Indirizzo broadcast",
+    "firstByte": "Primo ottetto in binario",
+    "hint": "Accetta 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E o 001A2B3C4D5E. Ignora maiuscole e spazi esterni. Ctrl/Cmd+Invio converte.",
+    "scope": "Solo indirizzi a 48 bit; limite: 100 unità UTF-16. Nessuna ricerca del produttore o verifica del dispositivo. I flag descrivono bit, non la proprietà effettiva o l’unicità mondiale.",
+    "euiHelp": "EUI-64 modificato inserisce FF:FE al centro e inverte il bit U/L (XOR 02). È una conversione meccanica, non un indirizzo IPv6 assegnato. Gli indirizzi nulli e di gruppo non sono adatti come identificatori unicast; IPv6 moderno può usare identificatori per la privacy.",
+    "bitHelp": "Il bit meno significativo del primo ottetto è I/G (0 = individuale, 1 = gruppo); il successivo è U/L (0 = globale, 1 = locale). Anche il broadcast ha il bit di gruppo impostato.",
+    "errors": {
+      "empty": "Inserisci un indirizzo MAC.",
+      "inputLimit": "L’input supera 100 unità UTF-16.",
+      "syntax": "Inserisci esattamente 12 cifre esadecimali: senza separatori, sei coppie con due punti o trattini, oppure tre gruppi di quattro con punti. Non mescolare separatori o inserire spazi interni."
+    }
+  }
+}

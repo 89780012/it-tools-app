@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "mac-address-converter": {
+      "name": "Formateur d’adresses MAC",
+      "description": "Normalisez les adresses MAC sur 48 bits, changez leur notation et examinez les indicateurs et l’identifiant EUI-64 modifié.",
+      "meta": {
+        "title": "Formateur MAC — Formats, indicateurs et EUI-64 modifié",
+        "description": "Convertissez localement les adresses MAC avec deux-points, tirets, points Cisco ou hexadécimal continu. Examinez les bits de groupe et d’administration, copiez ou téléchargez.",
+        "keywords": "convertisseur MAC, format adresse MAC, EUI-48, EUI-64 modifié, notation Cisco, multidiffusion, administration locale"
+      }
+    }
+  },
+  "mac": {
+    "input": "Adresse MAC",
+    "run": "Convertir",
+    "format": "Format de sortie",
+    "colon": "Séparation par deux-points",
+    "hyphen": "Séparation par tirets",
+    "dotted": "Notation pointée Cisco",
+    "plain": "Hexadécimal continu",
+    "eui64": "EUI-64 modifié",
+    "letterCase": "Casse des lettres",
+    "lower": "Minuscules",
+    "upper": "Majuscules",
+    "output": "Adresse formatée",
+    "emptyResult": "Saisissez une adresse MAC, puis convertissez-la.",
+    "addressType": "Type d’adresse",
+    "unicast": "Monodiffusion (individuelle)",
+    "multicast": "Multidiffusion (groupe)",
+    "administration": "Bit d’administration",
+    "global": "Administration universelle (U/L = 0)",
+    "local": "Administration locale (U/L = 1)",
+    "special": "Valeur particulière",
+    "ordinary": "Ni entièrement nulle ni de diffusion",
+    "zero": "Adresse entièrement nulle",
+    "broadcast": "Adresse de diffusion",
+    "firstByte": "Premier octet en binaire",
+    "hint": "Accepte 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E ou 001A2B3C4D5E. La casse et les espaces autour sont ignorés. Ctrl/Cmd+Entrée lance la conversion.",
+    "scope": "Adresses sur 48 bits uniquement ; limite : 100 unités UTF-16. Aucune recherche de fabricant ni vérification d’appareil. Les indicateurs décrivent des bits, pas la propriété réelle ni l’unicité mondiale.",
+    "euiHelp": "EUI-64 modifié insère FF:FE au milieu et inverse le bit U/L (XOR 02). Cette transformation mécanique ne constitue pas une adresse IPv6 attribuée. Les adresses nulles et de groupe ne conviennent pas aux identifiants unicast ; IPv6 moderne peut utiliser des identifiants de confidentialité.",
+    "bitHelp": "Le bit de poids faible du premier octet est I/G (0 = individuelle, 1 = groupe) ; le suivant est U/L (0 = universelle, 1 = locale). La diffusion active aussi le bit de groupe.",
+    "errors": {
+      "empty": "Saisissez une adresse MAC.",
+      "inputLimit": "L’entrée dépasse 100 unités UTF-16.",
+      "syntax": "Saisissez exactement 12 chiffres hexadécimaux : sans séparateurs, six paires avec deux-points ou tirets, ou trois groupes de quatre avec points. Ne mélangez pas les séparateurs et évitez les espaces internes."
+    }
+  }
+}
