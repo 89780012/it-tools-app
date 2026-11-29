@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "bitwise-calculator": {
+      "name": "Calculadora de operações bit a bit",
+      "description": "Calcule localmente operações e deslocamentos de inteiros de tamanho fixo, com resultados exatos de 64 bits em decimal, hexadecimal e binário.",
+      "meta": {
+        "title": "Calculadora de operações bit a bit",
+        "description": "Calcule localmente operações e deslocamentos de inteiros de tamanho fixo, com resultados exatos de 64 bits em decimal, hexadecimal e binário.",
+        "keywords": "calculadora bit a bit,AND OR XOR NOT,deslocamento de bits,complemento de dois,inteiro 64 bits,máscara de bits"
+      }
+    }
+  },
+  "bitwise": {
+    "width": "Tamanho da palavra",
+    "bits": "{count} bits",
+    "operation": "Operação",
+    "a": "Operando A",
+    "b": "Operando B",
+    "shift": "Quantidade de deslocamento",
+    "hint": "Inteiros: decimal, hexadecimal com 0x ou binário com 0b. Valores negativos apenas em decimal. Espaços nas extremidades são ignorados.",
+    "range": "Intervalo de entrada: de {min} a {max}.",
+    "run": "Calcular",
+    "helpTitle": "Regras e limites",
+    "help": "Os decimais negativos são codificados em complemento de dois. Entradas positivas podem usar todo o intervalo sem sinal. O resultado interpreta os mesmos bits com e sem sinal. NOT inverte cada bit dentro do tamanho escolhido.",
+    "shifts": "O deslocamento à esquerda descarta bits fora da palavra. O deslocamento lógico à direita preenche com zeros; o aritmético repete o bit de sinal e interpreta A com sinal. A quantidade decimal vai de 0 ao tamanho da palavra inclusive, sem redução módulo esse tamanho.",
+    "limits": "Cada campo aceita até 200 unidades UTF-16. Não aceita frações, notação científica, separadores nem expressões. Entradas fora do intervalo são rejeitadas; os resultados são limitados ao tamanho escolhido. Todos os cálculos são locais e exatos.",
+    "unsigned": "Decimal sem sinal",
+    "signed": "Decimal com sinal",
+    "hex": "Hexadecimal",
+    "binary": "Binário",
+    "export": "Conteúdo para copiar ou baixar",
+    "report": "Relatório completo",
+    "empty": "Digite inteiros e calcule para ver o resultado.",
+    "operations": {
+      "and": "AND — E bit a bit",
+      "or": "OR — OU bit a bit",
+      "xor": "XOR — OU exclusivo",
+      "not": "NOT — complemento de A",
+      "shl": "Deslocar A à esquerda",
+      "shr": "Deslocar A à direita, lógico",
+      "sar": "Deslocar A à direita, aritmético"
+    },
+    "errors": {
+      "empty": "Digite um inteiro.",
+      "limit": "Use no máximo 200 unidades UTF-16 por campo.",
+      "integer": "Use inteiros decimais, hexadecimais 0x ou binários 0b. Apenas o decimal pode ser negativo.",
+      "range": "O operando está fora do intervalo de entrada exibido.",
+      "shift": "Digite uma quantidade decimal de 0 ao tamanho da palavra inclusive.",
+      "settings": "Escolha um tamanho e uma operação compatíveis."
+    }
+  }
+}

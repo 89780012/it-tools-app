@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'bitwise-calculator': 'bitwise AND OR XOR NOT shift left right arithmetic logical two complement bitmask bit mask integer binary hex 位运算 按位 与 或 异或 取反 移位 补码 掩码',
   'idn-converter': 'IDN IDNA Punycode internationalized domain Unicode ASCII UTS46 RFC3492 hostname 域名 国际化域名 编码 解码 中文域名',
   'sql-in-list-builder': 'SQL IN NOT IN list builder WHERE query quote escape batch IDs PostgreSQL MySQL SQLite SQL Server 查询 列表 批量 引号 转义',
   'sri-generator': 'SRI subresource integrity SHA256 SHA384 SHA512 base64 script stylesheet CDN integrity attribute verify checksum 子资源完整性 校验 哈希 资源完整性',
@@ -89,6 +90,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['bitwise-calculator', 'number-base-converter', 'floating-point-converter', 'binary-encoder-decoder'],
   ['idn-converter', 'url-parser', 'dns-lookup', 'tls-checker', 'unicode-normalizer'],
   ['sql-in-list-builder', 'sql-formatter', 'data-to-sql', 'csv-table-editor', 'text-set-operations'],
   ['sri-generator', 'file-hash', 'sha256-hash', 'base64-encoder-decoder', 'http-header-parser'],

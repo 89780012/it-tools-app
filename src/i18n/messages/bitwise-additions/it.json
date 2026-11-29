@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "bitwise-calculator": {
+      "name": "Calcolatrice bit a bit",
+      "description": "Calcola localmente operazioni e scorrimenti su interi a larghezza fissa, con risultati esatti a 64 bit in decimale, esadecimale e binario.",
+      "meta": {
+        "title": "Calcolatrice bit a bit",
+        "description": "Calcola localmente operazioni e scorrimenti su interi a larghezza fissa, con risultati esatti a 64 bit in decimale, esadecimale e binario.",
+        "keywords": "calcolatrice bit a bit,AND OR XOR NOT,scorrimento bit,complemento a due,intero 64 bit,maschera di bit"
+      }
+    }
+  },
+  "bitwise": {
+    "width": "Dimensione della parola",
+    "bits": "{count} bit",
+    "operation": "Operazione",
+    "a": "Operando A",
+    "b": "Operando B",
+    "shift": "Numero di posizioni",
+    "hint": "Interi: decimali, esadecimali con 0x o binari con 0b. I valori negativi sono solo decimali. Gli spazi esterni vengono ignorati.",
+    "range": "Intervallo di ingresso: da {min} a {max}.",
+    "run": "Calcola",
+    "helpTitle": "Regole e limiti",
+    "help": "I decimali negativi sono codificati in complemento a due. Gli ingressi positivi possono usare tutto l’intervallo senza segno. Il risultato interpreta gli stessi bit con e senza segno. NOT inverte ogni bit entro la dimensione scelta.",
+    "shifts": "Lo scorrimento a sinistra elimina i bit oltre la parola. Quello logico a destra inserisce zeri; quello aritmetico ripete il bit di segno e interpreta A con segno. Il numero decimale va da 0 alla dimensione della parola inclusa, senza riduzione modulo tale dimensione.",
+    "limits": "Ogni campo accetta al massimo 200 unità UTF-16. Non sono ammessi frazioni, notazione scientifica, separatori o espressioni. Gli ingressi fuori intervallo vengono rifiutati; i risultati sono limitati alla dimensione scelta. I calcoli sono locali ed esatti.",
+    "unsigned": "Decimale senza segno",
+    "signed": "Decimale con segno",
+    "hex": "Esadecimale",
+    "binary": "Binario",
+    "export": "Contenuto da copiare o scaricare",
+    "report": "Rapporto completo",
+    "empty": "Inserisci interi e calcola per vedere il risultato.",
+    "operations": {
+      "and": "AND — E bit a bit",
+      "or": "OR — O bit a bit",
+      "xor": "XOR — O esclusivo",
+      "not": "NOT — complemento di A",
+      "shl": "Scorrimento di A a sinistra",
+      "shr": "Scorrimento logico di A a destra",
+      "sar": "Scorrimento aritmetico di A a destra"
+    },
+    "errors": {
+      "empty": "Inserisci un intero.",
+      "limit": "Usa al massimo 200 unità UTF-16 per campo.",
+      "integer": "Usa interi decimali, esadecimali 0x o binari 0b. Solo il decimale può essere negativo.",
+      "range": "L’operando è fuori dall’intervallo di ingresso visualizzato.",
+      "shift": "Inserisci un numero decimale da 0 alla dimensione della parola inclusa.",
+      "settings": "Scegli una dimensione e un’operazione supportate."
+    }
+  }
+}

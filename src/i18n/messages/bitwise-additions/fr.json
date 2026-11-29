@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "bitwise-calculator": {
+      "name": "Calculatrice bit à bit",
+      "description": "Calculez localement les opérations et décalages sur des entiers de taille fixe, avec des résultats exacts sur 64 bits en décimal, hexadécimal et binaire.",
+      "meta": {
+        "title": "Calculatrice bit à bit",
+        "description": "Calculez localement les opérations et décalages sur des entiers de taille fixe, avec des résultats exacts sur 64 bits en décimal, hexadécimal et binaire.",
+        "keywords": "calculatrice bit à bit,ET OU XOR NON,décalage de bits,complément à deux,entier 64 bits,masque binaire"
+      }
+    }
+  },
+  "bitwise": {
+    "width": "Taille du mot",
+    "bits": "{count} bits",
+    "operation": "Opération",
+    "a": "Opérande A",
+    "b": "Opérande B",
+    "shift": "Nombre de décalages",
+    "hint": "Entiers : décimal, hexadécimal avec 0x ou binaire avec 0b. Valeurs négatives en décimal uniquement. Les espaces autour sont ignorés.",
+    "range": "Plage de saisie : de {min} à {max}.",
+    "run": "Calculer",
+    "helpTitle": "Règles et limites",
+    "help": "Les valeurs décimales négatives sont codées en complément à deux. Les entrées positives peuvent couvrir toute la plage non signée. Le résultat interprète les mêmes bits avec et sans signe. NOT inverse chaque bit dans la taille choisie.",
+    "shifts": "Le décalage à gauche élimine les bits hors du mot. Le décalage logique à droite insère des zéros ; le décalage arithmétique répète le bit de signe en interprétant A comme signé. Le nombre décimal va de 0 à la taille du mot incluse, sans réduction modulo cette taille.",
+    "limits": "Chaque champ accepte 200 unités UTF-16 au maximum. Ni fractions, notation scientifique, séparateurs ou expressions. Les dépassements en entrée sont rejetés ; les résultats sont limités à la taille choisie. Tous les calculs sont locaux et exacts.",
+    "unsigned": "Décimal non signé",
+    "signed": "Décimal signé",
+    "hex": "Hexadécimal",
+    "binary": "Binaire",
+    "export": "Contenu à copier ou télécharger",
+    "report": "Rapport complet",
+    "empty": "Saisissez des entiers puis calculez pour afficher le résultat.",
+    "operations": {
+      "and": "AND — ET bit à bit",
+      "or": "OR — OU bit à bit",
+      "xor": "XOR — OU exclusif",
+      "not": "NOT — complément de A",
+      "shl": "Décaler A à gauche",
+      "shr": "Décaler A à droite, logique",
+      "sar": "Décaler A à droite, arithmétique"
+    },
+    "errors": {
+      "empty": "Saisissez un entier.",
+      "limit": "Utilisez au maximum 200 unités UTF-16 par champ.",
+      "integer": "Utilisez un entier décimal, hexadécimal 0x ou binaire 0b. Seul le décimal peut être négatif.",
+      "range": "L’opérande est hors de la plage de saisie affichée.",
+      "shift": "Saisissez un nombre décimal de décalages entre 0 et la taille du mot incluse.",
+      "settings": "Choisissez une taille et une opération prises en charge."
+    }
+  }
+}

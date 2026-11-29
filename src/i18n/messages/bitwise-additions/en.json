@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "bitwise-calculator": {
+      "name": "Bitwise Calculator",
+      "description": "Calculate fixed-width integer bitwise operations and shifts locally, with exact 64-bit results in decimal, hexadecimal and binary.",
+      "meta": {
+        "title": "Bitwise Calculator",
+        "description": "Calculate fixed-width integer bitwise operations and shifts locally, with exact 64-bit results in decimal, hexadecimal and binary.",
+        "keywords": "bitwise calculator,AND OR XOR NOT,bit shift,two’s complement,64 bit integer,bitmask"
+      }
+    }
+  },
+  "bitwise": {
+    "width": "Word size",
+    "bits": "{count} bits",
+    "operation": "Operation",
+    "a": "Operand A",
+    "b": "Operand B",
+    "shift": "Shift count",
+    "hint": "Integers: decimal, 0x hexadecimal or 0b binary. Negative values use decimal only. Surrounding whitespace is ignored.",
+    "range": "Input range: {min} to {max}.",
+    "run": "Calculate",
+    "helpTitle": "Rules and limits",
+    "help": "Negative decimal values are encoded in two’s complement. Positive inputs may use the full unsigned range. Results show the same bit pattern as signed and unsigned values. NOT flips every bit within the selected word size.",
+    "shifts": "Left shift discards bits beyond the word size. Logical right shift fills with zero; arithmetic right shift repeats the sign bit, interpreting A as signed. Counts are decimal integers from 0 to the word size inclusive; they do not wrap modulo the word size.",
+    "limits": "Each field accepts up to 200 UTF-16 units. No fractions, scientific notation, separators or expressions. Input overflow is rejected; operation results wrap to the selected word size. All calculations are local and exact.",
+    "unsigned": "Unsigned decimal",
+    "signed": "Signed decimal",
+    "hex": "Hexadecimal",
+    "binary": "Binary",
+    "export": "Content to copy or download",
+    "report": "Full report",
+    "empty": "Enter integers and calculate to inspect the result.",
+    "operations": {
+      "and": "AND — bitwise and",
+      "or": "OR — bitwise or",
+      "xor": "XOR — exclusive or",
+      "not": "NOT — complement A",
+      "shl": "Left shift A",
+      "shr": "Logical right shift A",
+      "sar": "Arithmetic right shift A"
+    },
+    "errors": {
+      "empty": "Enter an integer.",
+      "limit": "Use at most 200 UTF-16 units per field.",
+      "integer": "Use decimal, 0x hexadecimal or 0b binary integers. Only decimal may be negative.",
+      "range": "The operand is outside the displayed input range.",
+      "shift": "Enter a decimal shift count from 0 to the selected word size inclusive.",
+      "settings": "Choose a supported word size and operation."
+    }
+  }
+}

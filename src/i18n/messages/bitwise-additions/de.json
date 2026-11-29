@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "bitwise-calculator": {
+      "name": "Bitweiser Rechner",
+      "description": "Bitweise Ganzzahloperationen und Verschiebungen lokal berechnen, mit exakten 64-Bit-Ergebnissen in Dezimal-, Hexadezimal- und Binärdarstellung.",
+      "meta": {
+        "title": "Bitweiser Rechner",
+        "description": "Bitweise Ganzzahloperationen und Verschiebungen lokal berechnen, mit exakten 64-Bit-Ergebnissen in Dezimal-, Hexadezimal- und Binärdarstellung.",
+        "keywords": "bitweiser Rechner,UND ODER XOR NICHT,Bitverschiebung,Zweierkomplement,64-Bit-Ganzzahl,Bitmaske"
+      }
+    }
+  },
+  "bitwise": {
+    "width": "Wortbreite",
+    "bits": "{count} Bit",
+    "operation": "Operation",
+    "a": "Operand A",
+    "b": "Operand B",
+    "shift": "Anzahl der Verschiebungen",
+    "hint": "Ganzzahlen: dezimal, hexadezimal mit 0x oder binär mit 0b. Negative Werte nur dezimal. Äußere Leerzeichen werden ignoriert.",
+    "range": "Eingabebereich: {min} bis {max}.",
+    "run": "Berechnen",
+    "helpTitle": "Regeln und Grenzen",
+    "help": "Negative Dezimalwerte werden im Zweierkomplement codiert. Positive Eingaben dürfen den gesamten vorzeichenlosen Bereich nutzen. Das Ergebnis zeigt dasselbe Bitmuster mit und ohne Vorzeichen. NOT kehrt jedes Bit innerhalb der Wortbreite um.",
+    "shifts": "Linksverschiebung verwirft Bits außerhalb der Wortbreite. Logisches Rechtsschieben füllt mit Nullen; arithmetisches Rechtsschieben wiederholt das Vorzeichenbit und interpretiert A mit Vorzeichen. Die dezimale Anzahl liegt zwischen 0 und der Wortbreite einschließlich; sie wird nicht modulo Wortbreite reduziert.",
+    "limits": "Je Feld höchstens 200 UTF-16-Einheiten. Keine Brüche, Exponentialschreibweise, Trennzeichen oder Ausdrücke. Eingabeüberlauf wird abgewiesen; Ergebnisse werden auf die Wortbreite begrenzt. Alle Berechnungen erfolgen lokal und exakt.",
+    "unsigned": "Dezimal ohne Vorzeichen",
+    "signed": "Dezimal mit Vorzeichen",
+    "hex": "Hexadezimal",
+    "binary": "Binär",
+    "export": "Inhalt zum Kopieren oder Herunterladen",
+    "report": "Vollständiger Bericht",
+    "empty": "Ganzzahlen eingeben und berechnen, um das Ergebnis zu sehen.",
+    "operations": {
+      "and": "AND — bitweises UND",
+      "or": "OR — bitweises ODER",
+      "xor": "XOR — exklusives ODER",
+      "not": "NOT — A invertieren",
+      "shl": "A nach links schieben",
+      "shr": "A logisch nach rechts schieben",
+      "sar": "A arithmetisch nach rechts schieben"
+    },
+    "errors": {
+      "empty": "Eine Ganzzahl eingeben.",
+      "limit": "Je Feld höchstens 200 UTF-16-Einheiten verwenden.",
+      "integer": "Dezimale, 0x-hexadezimale oder 0b-binäre Ganzzahlen verwenden. Nur Dezimalwerte dürfen negativ sein.",
+      "range": "Der Operand liegt außerhalb des angezeigten Eingabebereichs.",
+      "shift": "Eine dezimale Anzahl von 0 bis einschließlich der Wortbreite eingeben.",
+      "settings": "Eine unterstützte Wortbreite und Operation wählen."
+    }
+  }
+}
