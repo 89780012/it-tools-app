@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "ipv4-cidr-subtractor": {
+      "name": "IPv4-CIDR-Differenzrechner",
+      "description": "IP-Adressen und CIDR-Blöcke lokal von IPv4-Netzen abziehen. Kleinste verbleibende CIDR-Liste und genaue Adresszahlen exportieren.",
+      "meta": {
+        "title": "IPv4-CIDR-Differenzrechner",
+        "description": "IP-Adressen und CIDR-Blöcke lokal von IPv4-Netzen abziehen. Kleinste verbleibende CIDR-Liste und genaue Adresszahlen exportieren.",
+        "keywords": "IPv4, CIDR, Differenz, ausschließen, Firewall, Freigabeliste, Subnetz"
+      }
+    }
+  },
+  "cidrSubtract": {
+    "base": "Ausgangsnetze",
+    "exclude": "Auszuschließende Adressen oder Netze",
+    "run": "Differenz berechnen",
+    "hint": "Eine IPv4-Adresse oder ein CIDR pro Zeile. Je Feld höchstens 20.000 Zeichen und 256 Zeilen einschließlich Leerzeilen.",
+    "excludeHint": "Optional; ein leeres Feld führt nur die Ausgangsnetze zusammen. Es gelten dieselben Grenzen.",
+    "helpTitle": "Eingaberegeln und Zählweise",
+    "formatHelp": "Hostbits werden auf die Netzadresse normalisiert; einzelne IPs gelten als /32. Leerzeilen werden ignoriert. Überlappungen und Duplikate zählen einmal; Ausschlüsse außerhalb der Ausgangsnetze bleiben ohne Wirkung. Die Ausgabe ist sortiert und minimal zusammengefasst.",
+    "scopeHelp": "Alle Adressen zählen, auch Netz- und Broadcastadressen. Nur IPv4; keine Bindestrichbereiche, Kommentare, Netzmasken oder IPv6. Lokale Mengenberechnung ohne Änderung von Firewallregeln.",
+    "output": "Verbleibende CIDR-Liste",
+    "report": "Berechnungsbericht",
+    "empty": "Ausgangsnetze und optional Ausschlüsse eingeben.",
+    "complete": "Differenz berechnet.",
+    "none": "Keine Adressen übrig. Der CIDR-Export ist eine leere Datei.",
+    "baseCount": "Ausgangsadressen",
+    "removedCount": "Entfernte Adressen",
+    "remainingCount": "Verbleibende Adressen",
+    "blockCount": "Verbleibende CIDR-Blöcke",
+    "normalizedCount": "Einträge mit normalisierten Hostbits",
+    "errors": {
+      "required": "Mindestens eine Ausgangsadresse oder ein CIDR eingeben.",
+      "inputLimit": "Je Feld höchstens 20.000 Zeichen verwenden.",
+      "lineLimit": "Je Feld höchstens 256 Zeilen einschließlich Leerzeilen verwenden.",
+      "invalid": "Ungültige IPv4-Adresse oder CIDR in Zeile {line}. Vier dezimale Oktette ohne führende Nullen und ein Präfix /0–/32 verwenden."
+    }
+  }
+}

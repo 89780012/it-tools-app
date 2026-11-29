@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "ipv4-cidr-subtractor": {
+      "name": "IPv4 CIDR Subtractor",
+      "description": "Subtract IP addresses and CIDR blocks from IPv4 networks locally. Export the smallest remaining CIDR list and exact address counts.",
+      "meta": {
+        "title": "IPv4 CIDR Subtractor",
+        "description": "Subtract IP addresses and CIDR blocks from IPv4 networks locally. Export the smallest remaining CIDR list and exact address counts.",
+        "keywords": "IPv4, CIDR, subtract, exclude, difference, firewall, allowlist, subnet"
+      }
+    }
+  },
+  "cidrSubtract": {
+    "base": "Base networks",
+    "exclude": "Addresses or networks to exclude",
+    "run": "Calculate difference",
+    "hint": "One IPv4 address or CIDR per line. Up to 20,000 characters and 256 physical lines per field, including blank lines.",
+    "excludeHint": "Optional; leave empty to merge the base networks only. Same limits as the base field.",
+    "helpTitle": "Input rules and counting",
+    "formatHelp": "Host bits are normalized to the network address; plain IPs mean /32. Blank lines are ignored. Overlapping and duplicate ranges count once; exclusions outside the base are ignored. Output is sorted and minimally aggregated.",
+    "scopeHelp": "Counts include all addresses, including network and broadcast addresses. IPv4 only; no ranges with hyphens, comments, masks or IPv6. Calculates sets locally without changing firewall rules.",
+    "output": "Remaining CIDR list",
+    "report": "Calculation report",
+    "empty": "Enter base networks and optional exclusions.",
+    "complete": "Difference calculated.",
+    "none": "No addresses remain. The CIDR export is an empty file.",
+    "baseCount": "Base addresses",
+    "removedCount": "Removed addresses",
+    "remainingCount": "Remaining addresses",
+    "blockCount": "Remaining CIDR blocks",
+    "normalizedCount": "Entries with host bits normalized",
+    "errors": {
+      "required": "Enter at least one base address or CIDR.",
+      "inputLimit": "Use at most 20,000 characters per field.",
+      "lineLimit": "Use at most 256 physical lines per field, including blank lines.",
+      "invalid": "Invalid IPv4 address or CIDR on line {line}. Use four decimal octets without leading zeros and a /0–/32 prefix."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "ipv4-cidr-subtractor": {
+      "name": "IPv4 CIDR 差集计算器",
+      "description": "在本地从 IPv4 网段中排除 IP 地址或 CIDR，生成最小剩余网段列表，查看精确地址数量并导出结果。",
+      "meta": {
+        "title": "IPv4 CIDR 差集计算器",
+        "description": "在本地从 IPv4 网段中排除 IP 地址或 CIDR，生成最小剩余网段列表，查看精确地址数量并导出结果。",
+        "keywords": "IPv4, CIDR, 网段差集, 排除地址, 防火墙, 白名单, 子网"
+      }
+    }
+  },
+  "cidrSubtract": {
+    "base": "原始网段",
+    "exclude": "要排除的地址或网段",
+    "run": "计算差集",
+    "hint": "每行一个 IPv4 地址或 CIDR。每个输入框最多 20,000 个字符、256 行（含空行）。",
+    "excludeHint": "可留空；留空时仅合并原始网段。限制与原始网段相同。",
+    "helpTitle": "输入规则与计数方式",
+    "formatHelp": "带主机位的地址会规范化为网络地址；单个 IP 按 /32 处理。忽略空行；重叠或重复范围只计一次，原始集合之外的排除项不影响结果。输出按地址排序并最小化聚合。",
+    "scopeHelp": "数量包含所有地址，包括网络地址与广播地址。仅支持 IPv4，不支持连字符范围、注释、点分掩码或 IPv6。在本地计算集合，不修改防火墙规则。",
+    "output": "剩余 CIDR 列表",
+    "report": "计算报告",
+    "empty": "请输入原始网段，可选填要排除的地址。",
+    "complete": "差集计算完成。",
+    "none": "没有剩余地址。导出的 CIDR 文件为空文件。",
+    "baseCount": "原始地址数",
+    "removedCount": "已排除地址数",
+    "remainingCount": "剩余地址数",
+    "blockCount": "剩余 CIDR 数",
+    "normalizedCount": "已规范化主机位的条目数",
+    "errors": {
+      "required": "请至少输入一个原始地址或 CIDR。",
+      "inputLimit": "每个输入框最多允许 20,000 个字符。",
+      "lineLimit": "每个输入框最多允许 256 行，包含空行。",
+      "invalid": "第 {line} 行的 IPv4 地址或 CIDR 无效。请使用无前导零的四段十进制地址及 /0–/32 前缀。"
+    }
+  }
+}

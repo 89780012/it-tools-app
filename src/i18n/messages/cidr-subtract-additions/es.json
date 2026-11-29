@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "ipv4-cidr-subtractor": {
+      "name": "Calculadora de diferencia CIDR IPv4",
+      "description": "Resta direcciones IP y bloques CIDR de redes IPv4 localmente. Exporta la lista CIDR mínima restante y el recuento exacto de direcciones.",
+      "meta": {
+        "title": "Calculadora de diferencia CIDR IPv4",
+        "description": "Resta direcciones IP y bloques CIDR de redes IPv4 localmente. Exporta la lista CIDR mínima restante y el recuento exacto de direcciones.",
+        "keywords": "IPv4, CIDR, restar, excluir, diferencia, cortafuegos, lista permitida, subred"
+      }
+    }
+  },
+  "cidrSubtract": {
+    "base": "Redes de origen",
+    "exclude": "Direcciones o redes que excluir",
+    "run": "Calcular diferencia",
+    "hint": "Una dirección IPv4 o CIDR por línea. Hasta 20.000 caracteres y 256 líneas por campo, incluidas las vacías.",
+    "excludeHint": "Opcional; si se deja vacío, solo se agrupan las redes de origen. Se aplican los mismos límites.",
+    "helpTitle": "Reglas de entrada y recuento",
+    "formatHelp": "Los bits de host se normalizan a la dirección de red; una IP sin prefijo equivale a /32. Se ignoran las líneas vacías. Los rangos duplicados o superpuestos cuentan una vez; las exclusiones externas no afectan al resultado. La salida se ordena y agrupa al mínimo.",
+    "scopeHelp": "Se cuentan todas las direcciones, incluidas las de red y difusión. Solo IPv4; no se admiten rangos con guiones, comentarios, máscaras ni IPv6. Calcula conjuntos localmente sin modificar reglas del cortafuegos.",
+    "output": "Lista CIDR restante",
+    "report": "Informe del cálculo",
+    "empty": "Introduce las redes de origen y las exclusiones opcionales.",
+    "complete": "Diferencia calculada.",
+    "none": "No quedan direcciones. El archivo CIDR exportado estará vacío.",
+    "baseCount": "Direcciones de origen",
+    "removedCount": "Direcciones eliminadas",
+    "remainingCount": "Direcciones restantes",
+    "blockCount": "Bloques CIDR restantes",
+    "normalizedCount": "Entradas con bits de host normalizados",
+    "errors": {
+      "required": "Introduce al menos una dirección o CIDR de origen.",
+      "inputLimit": "Usa como máximo 20.000 caracteres por campo.",
+      "lineLimit": "Usa como máximo 256 líneas por campo, incluidas las vacías.",
+      "invalid": "Dirección IPv4 o CIDR no válido en la línea {line}. Usa cuatro octetos decimales sin ceros iniciales y un prefijo /0–/32."
+    }
+  }
+}

@@ -172,6 +172,7 @@ export const toolsConfig: ToolCategory[] = [
     ['hmac-generator', 'shield-ellipsis'],
   ]),
   category('network', 'network', 'server', [
+    ['ipv4-cidr-subtractor', 'server'],
     ['transfer-time-calculator', 'clock-8'],
     ['idn-converter', 'languages'],
     ['mac-address-converter', 'server'],

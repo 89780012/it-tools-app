@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'ipv4-cidr-subtractor': 'IPv4 CIDR subtract exclude difference address range firewall allowlist network prefix set 网段 差集 排除 白名单 防火墙 子网',
   'content-type-parser': 'HTTP Content-Type MIME media type charset boundary structured suffix RFC 9110 application json multipart 媒体类型 内容类型 字符集 参数',
   'pbkdf2-generator': 'PBKDF2 RFC 8018 RFC 6070 password key derivation salt HMAC SHA256 SHA512 密钥派生 密码 盐 迭代',
   'data-url-parser': 'Data URL URI RFC 2397 MIME media type charset embedded resource Base64 percent encoding bytes 数据地址 内嵌资源 媒体类型 字节 百分号编码 解析',
@@ -99,6 +100,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['ipv4-cidr-subtractor', 'ipv4-cidr-aggregator', 'subnet-calculator', 'ipv6-subnet-calculator', 'firewall-cheatsheet'],
   ['content-type-parser', 'http-header-parser', 'content-disposition-parser', 'data-url-parser', 'curl-converter'],
   ['pbkdf2-generator', 'hmac-generator', 'password-generator', 'aes-encrypt-decrypt', 'hex-encoder-decoder'],
   ['data-url-parser', 'base64-file-converter', 'base64-encoder-decoder', 'hex-encoder-decoder', 'url-encoder-decoder'],

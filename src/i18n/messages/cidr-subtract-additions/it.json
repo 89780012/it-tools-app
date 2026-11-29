@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "ipv4-cidr-subtractor": {
+      "name": "Calcolatore di differenza CIDR IPv4",
+      "description": "Sottrai localmente indirizzi IP e blocchi CIDR dalle reti IPv4. Esporta la lista CIDR residua minima e il conteggio esatto degli indirizzi.",
+      "meta": {
+        "title": "Calcolatore di differenza CIDR IPv4",
+        "description": "Sottrai localmente indirizzi IP e blocchi CIDR dalle reti IPv4. Esporta la lista CIDR residua minima e il conteggio esatto degli indirizzi.",
+        "keywords": "IPv4, CIDR, sottrazione, esclusione, differenza, firewall, lista consentita, sottorete"
+      }
+    }
+  },
+  "cidrSubtract": {
+    "base": "Reti di partenza",
+    "exclude": "Indirizzi o reti da escludere",
+    "run": "Calcola differenza",
+    "hint": "Un indirizzo IPv4 o CIDR per riga. Fino a 20.000 caratteri e 256 righe per campo, incluse quelle vuote.",
+    "excludeHint": "Facoltativo; lascia vuoto per unire solo le reti di partenza. Si applicano gli stessi limiti.",
+    "helpTitle": "Regole di inserimento e conteggio",
+    "formatHelp": "I bit host vengono normalizzati all’indirizzo di rete; un IP singolo equivale a /32. Le righe vuote vengono ignorate. Sovrapposizioni e duplicati contano una volta; le esclusioni esterne non hanno effetto. L’output è ordinato e aggregato al minimo.",
+    "scopeHelp": "Si contano tutti gli indirizzi, inclusi quelli di rete e broadcast. Solo IPv4; niente intervalli con trattini, commenti, maschere o IPv6. Calcola gli insiemi localmente senza modificare le regole del firewall.",
+    "output": "Lista CIDR residua",
+    "report": "Rapporto di calcolo",
+    "empty": "Inserisci le reti di partenza e le eventuali esclusioni.",
+    "complete": "Differenza calcolata.",
+    "none": "Nessun indirizzo rimasto. Il file CIDR esportato sarà vuoto.",
+    "baseCount": "Indirizzi iniziali",
+    "removedCount": "Indirizzi rimossi",
+    "remainingCount": "Indirizzi rimanenti",
+    "blockCount": "Blocchi CIDR rimanenti",
+    "normalizedCount": "Voci con bit host normalizzati",
+    "errors": {
+      "required": "Inserisci almeno un indirizzo o CIDR di partenza.",
+      "inputLimit": "Usa al massimo 20.000 caratteri per campo.",
+      "lineLimit": "Usa al massimo 256 righe per campo, incluse quelle vuote.",
+      "invalid": "Indirizzo IPv4 o CIDR non valido alla riga {line}. Usa quattro ottetti decimali senza zeri iniziali e un prefisso /0–/32."
+    }
+  }
+}

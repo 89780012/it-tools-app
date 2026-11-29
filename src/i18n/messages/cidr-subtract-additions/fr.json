@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "ipv4-cidr-subtractor": {
+      "name": "Calculateur de différence CIDR IPv4",
+      "description": "Soustrayez localement des adresses IP et blocs CIDR de réseaux IPv4. Exportez la liste CIDR restante minimale et les nombres exacts d’adresses.",
+      "meta": {
+        "title": "Calculateur de différence CIDR IPv4",
+        "description": "Soustrayez localement des adresses IP et blocs CIDR de réseaux IPv4. Exportez la liste CIDR restante minimale et les nombres exacts d’adresses.",
+        "keywords": "IPv4, CIDR, soustraction, exclusion, différence, pare-feu, liste autorisée, sous-réseau"
+      }
+    }
+  },
+  "cidrSubtract": {
+    "base": "Réseaux de départ",
+    "exclude": "Adresses ou réseaux à exclure",
+    "run": "Calculer la différence",
+    "hint": "Une adresse IPv4 ou un CIDR par ligne. Au plus 20 000 caractères et 256 lignes par champ, lignes vides comprises.",
+    "excludeHint": "Facultatif ; laisser vide pour fusionner uniquement les réseaux de départ. Les mêmes limites s’appliquent.",
+    "helpTitle": "Règles de saisie et de comptage",
+    "formatHelp": "Les bits hôte sont normalisés vers l’adresse réseau ; une IP seule vaut /32. Les lignes vides sont ignorées. Les doublons et chevauchements ne comptent qu’une fois ; les exclusions hors du réseau de départ sont sans effet. La sortie est triée et agrégée au minimum.",
+    "scopeHelp": "Toutes les adresses sont comptées, y compris celles de réseau et de diffusion. IPv4 uniquement ; pas de plages avec tiret, de commentaires, de masques ou d’IPv6. Calcul local d’ensembles sans modifier les règles du pare-feu.",
+    "output": "Liste CIDR restante",
+    "report": "Rapport de calcul",
+    "empty": "Saisissez les réseaux de départ et les exclusions éventuelles.",
+    "complete": "Différence calculée.",
+    "none": "Aucune adresse restante. Le fichier CIDR exporté sera vide.",
+    "baseCount": "Adresses de départ",
+    "removedCount": "Adresses supprimées",
+    "remainingCount": "Adresses restantes",
+    "blockCount": "Blocs CIDR restants",
+    "normalizedCount": "Entrées avec bits hôte normalisés",
+    "errors": {
+      "required": "Saisissez au moins une adresse ou un CIDR de départ.",
+      "inputLimit": "Utilisez au plus 20 000 caractères par champ.",
+      "lineLimit": "Utilisez au plus 256 lignes par champ, lignes vides comprises.",
+      "invalid": "Adresse IPv4 ou CIDR invalide à la ligne {line}. Utilisez quatre octets décimaux sans zéro initial et un préfixe /0–/32."
+    }
+  }
+}
