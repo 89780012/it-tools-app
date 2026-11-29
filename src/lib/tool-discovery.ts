@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'unicode-inspector': 'Unicode code point UTF8 UTF16 surrogate emoji invisible character inspector zero width ZWJ 码点 字符 检查 不可见 零宽 编码 unidades caracteres caractères Zeichen 文字 문자 символ رموز अक्षर',
   'ipv4-cidr-subtractor': 'IPv4 CIDR subtract exclude difference address range firewall allowlist network prefix set 网段 差集 排除 白名单 防火墙 子网',
   'content-type-parser': 'HTTP Content-Type MIME media type charset boundary structured suffix RFC 9110 application json multipart 媒体类型 内容类型 字符集 参数',
   'pbkdf2-generator': 'PBKDF2 RFC 8018 RFC 6070 password key derivation salt HMAC SHA256 SHA512 密钥派生 密码 盐 迭代',
@@ -100,6 +101,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['unicode-inspector', 'unicode-normalizer', 'hex-encoder-decoder', 'string-escape', 'text-diff'],
   ['ipv4-cidr-subtractor', 'ipv4-cidr-aggregator', 'subnet-calculator', 'ipv6-subnet-calculator', 'firewall-cheatsheet'],
   ['content-type-parser', 'http-header-parser', 'content-disposition-parser', 'data-url-parser', 'curl-converter'],
   ['pbkdf2-generator', 'hmac-generator', 'password-generator', 'aes-encrypt-decrypt', 'hex-encoder-decoder'],

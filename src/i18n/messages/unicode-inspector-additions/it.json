@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Analizzatore di caratteri Unicode",
+      "description": "Esamina localmente punti di codice, byte UTF-8 e unità UTF-16. Individua caratteri invisibili e segni combinanti, poi copia o scarica il rapporto TSV completo.",
+      "meta": {
+        "title": "Analizzatore di caratteri Unicode",
+        "description": "Esamina localmente punti di codice, byte UTF-8 e unità UTF-16. Individua caratteri invisibili e segni combinanti, poi copia o scarica il rapporto TSV completo.",
+        "keywords": "analizzatore Unicode, punto di codice, UTF-8, UTF-16, caratteri invisibili, emoji, coppia surrogata, segni combinanti"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "Testo da analizzare",
+    "run": "Analizza testo",
+    "hint": "Inserisci testo reale, non notazione U+ o sequenze di escape. Massimo: 2000 punti di codice (4000 unità UTF-16).",
+    "empty": "Inserisci un testo per vedere la codifica dei caratteri.",
+    "summary": "{points} punti di codice · {units} unità UTF-16 · {bytes} byte UTF-8",
+    "table": "Dettagli dei caratteri",
+    "pagination": "Pagine dei caratteri",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "page": "Pagina {page} di {pages}",
+    "report": "Rapporto TSV completo",
+    "helpTitle": "Codifica, visualizzazione e limiti",
+    "encodingHelp": "Ogni riga è un valore scalare Unicode, non necessariamente un carattere visibile. Le sequenze emoji e le lettere con segni combinanti possono occupare più righe. Le posizioni UTF-16 partono da 0, le righe da 1. UTF-16 mostra unità esadecimali, non l’ordine dei byte. UTF-8 esclude il BOM.",
+    "displayHelp": "Spazi, segni combinanti, controlli, caratteri di formato, altri caratteri non classificati e quelli ignorabili per impostazione predefinita sono mostrati come \\u{HEX}. Restano visibili senza alterare la direzione di tabella ed esportazione. Le categorie sono gruppi generali, non nomi dei caratteri.",
+    "scopeHelp": "Nessuna normalizzazione o decodifica. Gli a capo contano come caratteri; il browser può uniformare quelli incollati. I surrogati UTF-16 isolati vengono rifiutati. Ogni pagina mostra 50 righe; copia e download le includono tutte. Le categorie dipendono dalla versione Unicode del browser.",
+    "errors": {
+      "required": "Inserisci del testo. Spazi e a capo sono validi.",
+      "limit": "Usa al massimo 2000 punti di codice e 4000 unità UTF-16.",
+      "surrogate": "Il testo contiene un surrogato UTF-16 isolato. Sostituiscilo con un carattere Unicode valido."
+    },
+    "columns": {
+      "index": "Riga",
+      "offset": "Posizione UTF-16",
+      "display": "Carattere / escape",
+      "codePoint": "Punto di codice",
+      "decimal": "Decimale",
+      "utf8": "UTF-8 esadecimale",
+      "utf16": "UTF-16 esadecimale",
+      "kind": "Categoria"
+    },
+    "kinds": {
+      "letter": "Lettera",
+      "mark": "Segno combinante",
+      "number": "Numero",
+      "punctuation": "Punteggiatura",
+      "symbol": "Simbolo",
+      "separator": "Separatore",
+      "control": "Controllo",
+      "format": "Formato",
+      "other": "Altro"
+    }
+  }
+}

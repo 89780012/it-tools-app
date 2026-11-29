@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Inspecteur de caractères Unicode",
+      "description": "Examinez localement les points de code, les octets UTF-8 et les unités UTF-16. Repérez les caractères invisibles et les marques combinatoires, puis copiez ou téléchargez le rapport TSV complet.",
+      "meta": {
+        "title": "Inspecteur de caractères Unicode",
+        "description": "Examinez localement les points de code, les octets UTF-8 et les unités UTF-16. Repérez les caractères invisibles et les marques combinatoires, puis copiez ou téléchargez le rapport TSV complet.",
+        "keywords": "inspecteur Unicode, point de code, UTF-8, UTF-16, caractères invisibles, emoji, paire de substituts, marques combinatoires"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "Texte à examiner",
+    "run": "Examiner le texte",
+    "hint": "Saisissez du texte réel, pas une notation U+ ni des séquences d’échappement. Maximum : 2000 points de code (4000 unités UTF-16).",
+    "empty": "Saisissez un texte pour voir l’encodage des caractères.",
+    "summary": "{points} points de code · {units} unités UTF-16 · {bytes} octets UTF-8",
+    "table": "Détail des caractères",
+    "pagination": "Pages des caractères",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {page} sur {pages}",
+    "report": "Rapport TSV complet",
+    "helpTitle": "Encodage, affichage et limites",
+    "encodingHelp": "Chaque ligne correspond à une valeur scalaire Unicode, pas forcément à un caractère visible. Les emoji composés et les lettres avec marques combinatoires peuvent occuper plusieurs lignes. Les positions UTF-16 commencent à 0 et les lignes à 1. UTF-16 affiche des unités hexadécimales, pas un ordre d’octets. UTF-8 exclut la BOM.",
+    "displayHelp": "Les espaces, marques, contrôles, caractères de format, autres caractères non classés et caractères ignorables par défaut s’affichent sous la forme \\u{HEX}. Ils restent visibles sans changer la direction du tableau ou de l’export. Les catégories sont des groupes généraux, pas des noms de caractères.",
+    "scopeHelp": "Aucune normalisation ni aucun décodage. Les sauts de ligne comptent comme caractères ; le navigateur peut uniformiser ceux du texte collé. Les substituts UTF-16 isolés sont refusés. Chaque page affiche 50 lignes ; copie et téléchargement incluent toutes les lignes. Les catégories dépendent de la version Unicode du navigateur.",
+    "errors": {
+      "required": "Saisissez du texte. Les espaces et sauts de ligne sont valides.",
+      "limit": "Utilisez au plus 2000 points de code et 4000 unités UTF-16.",
+      "surrogate": "Le texte contient un substitut UTF-16 isolé. Remplacez-le par un caractère Unicode valide."
+    },
+    "columns": {
+      "index": "Ligne",
+      "offset": "Position UTF-16",
+      "display": "Caractère / échappement",
+      "codePoint": "Point de code",
+      "decimal": "Décimal",
+      "utf8": "UTF-8 hexadécimal",
+      "utf16": "UTF-16 hexadécimal",
+      "kind": "Catégorie"
+    },
+    "kinds": {
+      "letter": "Lettre",
+      "mark": "Marque",
+      "number": "Nombre",
+      "punctuation": "Ponctuation",
+      "symbol": "Symbole",
+      "separator": "Séparateur",
+      "control": "Contrôle",
+      "format": "Format",
+      "other": "Autre"
+    }
+  }
+}

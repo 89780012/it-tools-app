@@ -112,6 +112,7 @@ export const toolsConfig: ToolCategory[] = [
     ['xml-formatter', 'file-code'],
   ]),
   category('text', 'text', 'file-text', [
+    ['unicode-inspector', 'type'],
     ['email-header-decoder', 'file-text'],
     ['morse-code-translator', 'binary'],
     ['quoted-printable', 'code-xml'],

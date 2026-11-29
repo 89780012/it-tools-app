@@ -118,6 +118,8 @@ The [Content-Disposition Parser](docs/continuous-000101.md) at `/tools/content-d
 
 The [HTTP Byte Range Analyzer](docs/continuous-000103.md) at `/tools/http-range-parser` (Chinese: `/zh/tools/http-range-parser`) resolves `Range: bytes=...` against a known representation size locally. It handles inclusive, open-ended and suffix intervals, clipped ends, unsatisfiable items and candidate 206/416 results, with per-part `Content-Range`, examples, clear, copy and JSON download. BigInt preserves up to 30 digits. Limits: 2000 header characters and 50 ranges; the size field allows 100 input characters. Order and overlaps are retained, with overlaps counted repeatedly in totals. This does not send requests, predict server policy or generate multipart bodies.
 
+The [Unicode Character Inspector](docs/continuous-000134.md) at `/tools/unicode-inspector` (Chinese: `/zh/tools/unicode-inspector`) inspects actual text locally, showing scalar values, decimal code points, UTF-8 bytes, UTF-16 code units and zero-based offsets. Invisible and combining characters are escaped in the table and TSV report. It includes example, clear, copy and download, with 50 detail rows per page and all rows in the export. Limit: 2000 code points / 4000 UTF-16 units. Unpaired surrogates are rejected; no decoding or normalization is performed. Categories are broad browser-provided Unicode groups, not names, and code point counts are not grapheme counts.
+
 ## Requirements
 
 - Node.js 20+

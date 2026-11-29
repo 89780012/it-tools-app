@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Inspector de caracteres Unicode",
+      "description": "Examina puntos de código, bytes UTF-8 y unidades UTF-16 sin enviar el texto. Detecta caracteres invisibles y marcas combinantes; copia o descarga el informe TSV completo.",
+      "meta": {
+        "title": "Inspector de caracteres Unicode",
+        "description": "Examina puntos de código, bytes UTF-8 y unidades UTF-16 sin enviar el texto. Detecta caracteres invisibles y marcas combinantes; copia o descarga el informe TSV completo.",
+        "keywords": "inspector Unicode, punto de código, UTF-8, UTF-16, caracteres invisibles, emoji, par sustituto, marcas combinantes"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "Texto que se va a examinar",
+    "run": "Examinar texto",
+    "hint": "Introduce texto real, no notación U+ ni secuencias de escape. Máximo: 2000 puntos de código (4000 unidades UTF-16).",
+    "empty": "Introduce texto para ver la codificación de sus caracteres.",
+    "summary": "{points} puntos de código · {units} unidades UTF-16 · {bytes} bytes UTF-8",
+    "table": "Detalle de caracteres",
+    "pagination": "Páginas de caracteres",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {page} de {pages}",
+    "report": "Informe TSV completo",
+    "helpTitle": "Codificación, visualización y límites",
+    "encodingHelp": "Cada fila es un valor escalar Unicode, no necesariamente un carácter visible. Los emoji compuestos y las letras con marcas combinantes pueden ocupar varias filas. Los desplazamientos UTF-16 empiezan en 0 y las filas en 1. UTF-16 muestra unidades hexadecimales, no el orden de bytes. UTF-8 no incluye BOM.",
+    "displayHelp": "Los espacios, marcas, controles, caracteres de formato, otros sin clasificar y los ignorables por defecto se muestran como \\u{HEX} para hacerlos visibles y evitar cambios de dirección en la tabla y la exportación. Las categorías son grupos generales, no nombres de caracteres.",
+    "scopeHelp": "No se normaliza ni decodifica. Los saltos de línea cuentan como caracteres; el navegador puede normalizar los saltos pegados. Se rechazan los sustitutos UTF-16 sin pareja. Se muestran 50 filas por página; la copia y descarga incluyen todas. Las categorías dependen de la versión Unicode del navegador.",
+    "errors": {
+      "required": "Introduce texto. Los espacios y saltos de línea son válidos.",
+      "limit": "Usa como máximo 2000 puntos de código y 4000 unidades UTF-16.",
+      "surrogate": "El texto contiene un sustituto UTF-16 sin pareja. Sustitúyelo por un carácter Unicode válido."
+    },
+    "columns": {
+      "index": "Fila",
+      "offset": "Desplazamiento UTF-16",
+      "display": "Carácter / escape",
+      "codePoint": "Punto de código",
+      "decimal": "Decimal",
+      "utf8": "UTF-8 hexadecimal",
+      "utf16": "UTF-16 hexadecimal",
+      "kind": "Categoría"
+    },
+    "kinds": {
+      "letter": "Letra",
+      "mark": "Marca",
+      "number": "Número",
+      "punctuation": "Puntuación",
+      "symbol": "Símbolo",
+      "separator": "Separador",
+      "control": "Control",
+      "format": "Formato",
+      "other": "Otro"
+    }
+  }
+}

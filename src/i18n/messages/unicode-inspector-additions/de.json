@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Unicode-Zeicheninspektor",
+      "description": "Codepunkte, UTF-8-Bytes und UTF-16-Einheiten lokal untersuchen. Unsichtbare Zeichen und kombinierende Zeichen erkennen und den vollständigen TSV-Bericht kopieren oder herunterladen.",
+      "meta": {
+        "title": "Unicode-Zeicheninspektor",
+        "description": "Codepunkte, UTF-8-Bytes und UTF-16-Einheiten lokal untersuchen. Unsichtbare Zeichen und kombinierende Zeichen erkennen und den vollständigen TSV-Bericht kopieren oder herunterladen.",
+        "keywords": "Unicode Zeichen prüfen, Codepunkt, UTF-8, UTF-16, unsichtbare Zeichen, Emoji, Surrogatpaar, kombinierende Zeichen"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "Zu untersuchender Text",
+    "run": "Text untersuchen",
+    "hint": "Echten Text eingeben, keine U+-Notation oder Escape-Sequenzen. Maximal 2000 Codepunkte (4000 UTF-16-Einheiten).",
+    "empty": "Text eingeben, um die Zeichenkodierung zu untersuchen.",
+    "summary": "{points} Codepunkte · {units} UTF-16-Einheiten · {bytes} UTF-8-Bytes",
+    "table": "Zeichendetails",
+    "pagination": "Seiten der Zeichendetails",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {page} von {pages}",
+    "report": "Vollständiger TSV-Bericht",
+    "helpTitle": "Kodierung, Darstellung und Grenzen",
+    "encodingHelp": "Jede Zeile entspricht einem Unicode-Skalarwert, nicht unbedingt einem sichtbaren Zeichen. Emoji-Sequenzen und Buchstaben mit kombinierenden Zeichen können mehrere Zeilen belegen. UTF-16-Positionen beginnen bei 0, Zeilennummern bei 1. UTF-16 zeigt hexadezimale Codeeinheiten, keine Byte-Reihenfolge. UTF-8 enthält keine BOM.",
+    "displayHelp": "Leerzeichen, Markierungen, Steuer- und Formatzeichen, sonstige nicht klassifizierte sowie standardmäßig ignorierbare Zeichen erscheinen als \\u{HEX}. So bleiben sie erkennbar und verändern nicht die Schreibrichtung in Tabelle oder Export. Kategorien sind grobe Unicode-Gruppen, keine Zeichennamen.",
+    "scopeHelp": "Keine Normalisierung oder Dekodierung. Zeilenumbrüche zählen als Zeichen; Textfelder können eingefügte Zeilenenden vereinheitlichen. Einzelne UTF-16-Surrogate werden abgelehnt. Pro Seite erscheinen 50 Zeilen; Kopie und Download enthalten alle Zeilen. Die Kategorien richten sich nach der Unicode-Version des Browsers.",
+    "errors": {
+      "required": "Text eingeben. Leerzeichen und Zeilenumbrüche sind gültig.",
+      "limit": "Höchstens 2000 Codepunkte und 4000 UTF-16-Einheiten verwenden.",
+      "surrogate": "Der Text enthält ein einzelnes UTF-16-Surrogat. Bitte durch ein gültiges Unicode-Zeichen ersetzen."
+    },
+    "columns": {
+      "index": "Zeile",
+      "offset": "UTF-16-Position",
+      "display": "Zeichen / Escape",
+      "codePoint": "Codepunkt",
+      "decimal": "Dezimal",
+      "utf8": "UTF-8 hexadezimal",
+      "utf16": "UTF-16 hexadezimal",
+      "kind": "Kategorie"
+    },
+    "kinds": {
+      "letter": "Buchstabe",
+      "mark": "Markierung",
+      "number": "Zahl",
+      "punctuation": "Satzzeichen",
+      "symbol": "Symbol",
+      "separator": "Trennzeichen",
+      "control": "Steuerzeichen",
+      "format": "Formatzeichen",
+      "other": "Sonstiges"
+    }
+  }
+}

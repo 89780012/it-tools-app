@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Inspetor de caracteres Unicode",
+      "description": "Examine pontos de código, bytes UTF-8 e unidades UTF-16 localmente. Identifique caracteres invisíveis e marcas combinantes e copie ou baixe o relatório TSV completo.",
+      "meta": {
+        "title": "Inspetor de caracteres Unicode",
+        "description": "Examine pontos de código, bytes UTF-8 e unidades UTF-16 localmente. Identifique caracteres invisíveis e marcas combinantes e copie ou baixe o relatório TSV completo.",
+        "keywords": "inspetor Unicode, ponto de código, UTF-8, UTF-16, caracteres invisíveis, emoji, par substituto, marcas combinantes"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "Texto a examinar",
+    "run": "Examinar texto",
+    "hint": "Insira texto real, sem notação U+ ou sequências de escape. Máximo: 2000 pontos de código (4000 unidades UTF-16).",
+    "empty": "Insira um texto para ver a codificação dos caracteres.",
+    "summary": "{points} pontos de código · {units} unidades UTF-16 · {bytes} bytes UTF-8",
+    "table": "Detalhes dos caracteres",
+    "pagination": "Páginas de caracteres",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "page": "Página {page} de {pages}",
+    "report": "Relatório TSV completo",
+    "helpTitle": "Codificação, exibição e limites",
+    "encodingHelp": "Cada linha corresponde a um valor escalar Unicode, não necessariamente a um caractere visível. Sequências de emoji e letras com marcas combinantes podem ocupar várias linhas. As posições UTF-16 começam em 0 e as linhas em 1. UTF-16 mostra unidades hexadecimais, não a ordem dos bytes. UTF-8 não inclui BOM.",
+    "displayHelp": "Espaços, marcas, controles, caracteres de formato, outros não classificados e os ignoráveis por padrão aparecem como \\u{HEX}. Assim ficam visíveis e não alteram a direção da tabela ou da exportação. As categorias são grupos gerais, não nomes de caracteres.",
+    "scopeHelp": "Não há normalização nem decodificação. Quebras de linha contam como caracteres; o navegador pode uniformizar as quebras coladas. Substitutos UTF-16 isolados são rejeitados. Cada página mostra 50 linhas; a cópia e o download incluem todas. As categorias dependem da versão Unicode do navegador.",
+    "errors": {
+      "required": "Insira algum texto. Espaços e quebras de linha são válidos.",
+      "limit": "Use no máximo 2000 pontos de código e 4000 unidades UTF-16.",
+      "surrogate": "O texto contém um substituto UTF-16 isolado. Troque-o por um caractere Unicode válido."
+    },
+    "columns": {
+      "index": "Linha",
+      "offset": "Posição UTF-16",
+      "display": "Caractere / escape",
+      "codePoint": "Ponto de código",
+      "decimal": "Decimal",
+      "utf8": "UTF-8 hexadecimal",
+      "utf16": "UTF-16 hexadecimal",
+      "kind": "Categoria"
+    },
+    "kinds": {
+      "letter": "Letra",
+      "mark": "Marca",
+      "number": "Número",
+      "punctuation": "Pontuação",
+      "symbol": "Símbolo",
+      "separator": "Separador",
+      "control": "Controle",
+      "format": "Formato",
+      "other": "Outro"
+    }
+  }
+}

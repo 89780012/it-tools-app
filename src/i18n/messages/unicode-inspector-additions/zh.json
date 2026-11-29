@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Unicode 字符检查器",
+      "description": "在本地逐个检查文本码点、UTF-8 字节和 UTF-16 编码单元，定位不可见字符与组合标记，复制或下载完整 TSV 报告。",
+      "meta": {
+        "title": "Unicode 字符检查器",
+        "description": "在本地逐个检查文本码点、UTF-8 字节和 UTF-16 编码单元，定位不可见字符与组合标记，复制或下载完整 TSV 报告。",
+        "keywords": "Unicode 字符检查,码点,UTF-8,UTF-16,不可见字符,emoji,代理对,组合标记"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "待检查文本",
+    "run": "检查文本",
+    "hint": "请输入实际文本，而非 U+ 记法或转义序列。最多 2000 个码点（4000 个 UTF-16 编码单元）。",
+    "empty": "输入文本以查看字符编码。",
+    "summary": "{points} 个码点 · {units} 个 UTF-16 单元 · {bytes} 个 UTF-8 字节",
+    "table": "字符明细",
+    "pagination": "字符明细分页",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {page} / {pages} 页",
+    "report": "完整 TSV 报告",
+    "helpTitle": "编码、显示方式与限制",
+    "encodingHelp": "每行对应一个 Unicode 标量，不一定是一个可见字符。Emoji 序列和带组合标记的字母可能占多行。偏移量是从 0 开始的 UTF-16 位置，行号从 1 开始。UTF-16 显示十六进制编码单元，不表示字节序；UTF-8 不包含 BOM。",
+    "displayHelp": "空白、标记、控制字符、格式字符、其他未分类字符及默认可忽略字符以 \\u{HEX} 显示，便于辨认，并防止其改变表格和导出内容的显示方向。分类是 Unicode 大类，不是字符名称。",
+    "scopeHelp": "不执行规范化或解码。换行也计入字符；浏览器文本框可能统一粘贴文本的换行符。拒绝未配对的 UTF-16 代理项。每页显示 50 行，复制和下载包含全部行。Unicode 分类取决于浏览器使用的 Unicode 版本。",
+    "errors": {
+      "required": "请输入文本。空格和换行均为有效输入。",
+      "limit": "最多允许 2000 个码点和 4000 个 UTF-16 编码单元。",
+      "surrogate": "文本中存在未配对的 UTF-16 代理项，请替换为有效的 Unicode 字符。"
+    },
+    "columns": {
+      "index": "行号",
+      "offset": "UTF-16 偏移",
+      "display": "字符 / 转义",
+      "codePoint": "码点",
+      "decimal": "十进制",
+      "utf8": "UTF-8 十六进制",
+      "utf16": "UTF-16 十六进制",
+      "kind": "类别"
+    },
+    "kinds": {
+      "letter": "字母",
+      "mark": "标记",
+      "number": "数字",
+      "punctuation": "标点",
+      "symbol": "符号",
+      "separator": "分隔符",
+      "control": "控制字符",
+      "format": "格式字符",
+      "other": "其他"
+    }
+  }
+}

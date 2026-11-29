@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "unicode-inspector": {
+      "name": "Unicode Character Inspector",
+      "description": "Inspect text code points, UTF-8 bytes and UTF-16 units locally. Find invisible characters and combining marks, then copy or download the full TSV report.",
+      "meta": {
+        "title": "Unicode Character Inspector",
+        "description": "Inspect text code points, UTF-8 bytes and UTF-16 units locally. Find invisible characters and combining marks, then copy or download the full TSV report.",
+        "keywords": "Unicode inspector, code point, UTF-8, UTF-16, invisible characters, emoji, surrogate pair, combining mark"
+      }
+    }
+  },
+  "unicodeInspector": {
+    "input": "Text to inspect",
+    "run": "Inspect text",
+    "hint": "Enter actual text, not U+ notation or escape sequences. Maximum: 2000 code points (4000 UTF-16 units).",
+    "empty": "Enter text to view its character encodings.",
+    "summary": "{points} code points · {units} UTF-16 units · {bytes} UTF-8 bytes",
+    "table": "Character details",
+    "pagination": "Character detail pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "report": "Full TSV report",
+    "helpTitle": "Encodings, display and limits",
+    "encodingHelp": "Each row is one Unicode scalar, not necessarily one visible character. Emoji sequences and letters with combining marks can span several rows. Offsets are zero-based UTF-16 positions; row numbers start at 1. UTF-16 values are code units in hexadecimal, not byte order. UTF-8 excludes a BOM.",
+    "displayHelp": "Spaces, marks, controls, format characters, other unclassified characters and default-ignorable characters appear as \\u{HEX} to keep them visible and prevent direction changes in the table and export. Categories are broad Unicode groups, not character names.",
+    "scopeHelp": "No normalization or decoding is performed. Line breaks count as characters; browser text fields may normalize pasted line endings. Unpaired UTF-16 surrogates are rejected. Details show 50 rows per page; copy and download include all rows. Unicode categories follow the browser’s Unicode version.",
+    "errors": {
+      "required": "Enter some text. Spaces and line breaks are valid input.",
+      "limit": "Use at most 2000 code points and 4000 UTF-16 units.",
+      "surrogate": "The text contains an unpaired UTF-16 surrogate. Replace it with a valid Unicode character."
+    },
+    "columns": {
+      "index": "Row",
+      "offset": "UTF-16 offset",
+      "display": "Character / escape",
+      "codePoint": "Code point",
+      "decimal": "Decimal",
+      "utf8": "UTF-8 hex",
+      "utf16": "UTF-16 hex",
+      "kind": "Category"
+    },
+    "kinds": {
+      "letter": "Letter",
+      "mark": "Mark",
+      "number": "Number",
+      "punctuation": "Punctuation",
+      "symbol": "Symbol",
+      "separator": "Separator",
+      "control": "Control",
+      "format": "Format",
+      "other": "Other"
+    }
+  }
+}
