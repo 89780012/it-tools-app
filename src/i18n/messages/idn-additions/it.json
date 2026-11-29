@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "Convertitore di domini IDN",
+      "description": "Converti domini Unicode e Punycode in locale, esamina le etichette DNS e copia o scarica il risultato.",
+      "meta": {
+        "title": "Convertitore di domini IDN",
+        "description": "Converti domini Unicode e Punycode in locale, esamina le etichette DNS e copia o scarica il risultato.",
+        "keywords": "convertitore IDN,codifica Punycode,decodifica Punycode,dominio Unicode,IDNA,etichette DNS"
+      }
+    }
+  },
+  "idn": {
+    "input": "Nome di dominio",
+    "hint": "Inserisci un dominio Unicode o ASCII, senza URL, porta o percorso. Gli spazi iniziali e finali vengono ignorati.",
+    "run": "Converti dominio",
+    "helpTitle": "Normalizzazione e limiti",
+    "help": "Usa l’implementazione URL del browser per la mappatura IDNA non transizionale UTS #46, poi decodifica le etichette xn-- secondo RFC 3492. Maiuscole, caratteri a larghezza intera e punti alternativi possono essere normalizzati. Il risultato Unicode è il nome normalizzato, non necessariamente la grafia originale.",
+    "limits": "Massimo 4096 unità UTF-16. Ogni etichetta DNS ASCII deve avere 1–63 byte e contenere lettere, cifre o trattini interni. Il nome ASCII completo è limitato a 253 byte, escluso il punto radice finale facoltativo. Sono accettati nomi con una sola etichetta, ma non IP o caratteri jolly. Si applicano le regole host URL del browser: le etichette finali numeriche possono essere rifiutate perché interpretate come sintassi IPv4.",
+    "scope": "I nomi Unicode possono sembrare uguali pur indicando domini diversi. Non vengono verificati DNS, registrazione, proprietà o sicurezza. Non vengono inviate richieste di rete.",
+    "ascii": "Dominio ASCII (Punycode)",
+    "unicode": "Dominio Unicode",
+    "counts": "{labels} etichette · {bytes} byte ASCII (senza punto radice)",
+    "root": "Punto radice finale",
+    "yes": "Sì",
+    "no": "No",
+    "labels": "Esamina le singole etichette",
+    "bytes": "{count} byte ASCII",
+    "export": "Contenuto da copiare o scaricare",
+    "report": "Rapporto completo",
+    "empty": "Inserisci e converti un dominio per vedere entrambe le forme.",
+    "errors": {
+      "empty": "Inserisci un nome di dominio.",
+      "limit": "Usa al massimo 4096 unità UTF-16.",
+      "format": "Inserisci solo un dominio. URL, porte, percorsi, credenziali, escape percentuali, spazi interni e Unicode non valido non sono ammessi.",
+      "idna": "Il browser ha rifiutato questo nome IDNA. Controlla i caratteri Unicode o la grafia Punycode.",
+      "ip": "Inserisci un dominio anziché un indirizzo IP o un’abbreviazione IP numerica.",
+      "label": "Dopo la mappatura le etichette DNS non possono essere vuote e devono contenere solo lettere ASCII, cifre e trattini interni.",
+      "labelLength": "Un’etichetta supera 63 byte ASCII dopo la conversione IDNA.",
+      "domainLength": "Il dominio ASCII supera 253 byte, escluso il punto radice facoltativo."
+    }
+  }
+}

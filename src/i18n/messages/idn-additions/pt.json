@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "Conversor de domínios IDN",
+      "description": "Converta domínios Unicode e Punycode localmente, confira cada rótulo DNS e copie ou baixe o resultado.",
+      "meta": {
+        "title": "Conversor de domínios IDN",
+        "description": "Converta domínios Unicode e Punycode localmente, confira cada rótulo DNS e copie ou baixe o resultado.",
+        "keywords": "conversor IDN,codificar Punycode,decodificar Punycode,domínio Unicode,IDNA,rótulos DNS"
+      }
+    }
+  },
+  "idn": {
+    "input": "Nome de domínio",
+    "hint": "Insira um domínio Unicode ou ASCII, sem URL, porta ou caminho. Espaços no início e no fim são ignorados.",
+    "run": "Converter domínio",
+    "helpTitle": "Normalização e limites",
+    "help": "Usa a implementação URL do navegador para o mapeamento IDNA não transicional UTS #46 e decodifica os rótulos xn-- conforme RFC 3492. Maiúsculas, caracteres de largura completa e pontos alternativos podem ser normalizados. O resultado Unicode é o nome normalizado, não necessariamente a grafia original.",
+    "limits": "Até 4096 unidades UTF-16. Cada rótulo DNS ASCII deve ter de 1 a 63 bytes e conter letras, dígitos ou hífens internos. O nome ASCII completo permite 253 bytes, sem contar o ponto raiz final opcional. Nomes de um único rótulo são aceitos; IPs e curingas não são. Aplicam-se as regras de host URL do navegador: rótulos finais numéricos podem ser rejeitados por serem interpretados como sintaxe IPv4.",
+    "scope": "Nomes Unicode podem parecer iguais e ainda indicar domínios diferentes. A conversão não verifica DNS, registro, propriedade ou segurança. Nenhuma solicitação de rede é feita.",
+    "ascii": "Domínio ASCII (Punycode)",
+    "unicode": "Domínio Unicode",
+    "counts": "{labels} rótulos · {bytes} bytes ASCII (sem ponto raiz)",
+    "root": "Ponto raiz final",
+    "yes": "Sim",
+    "no": "Não",
+    "labels": "Inspecionar cada rótulo",
+    "bytes": "{count} bytes ASCII",
+    "export": "Conteúdo para copiar ou baixar",
+    "report": "Relatório completo",
+    "empty": "Insira e converta um domínio para ver as duas formas.",
+    "errors": {
+      "empty": "Insira um nome de domínio.",
+      "limit": "Use no máximo 4096 unidades UTF-16.",
+      "format": "Insira apenas um domínio. URLs, portas, caminhos, credenciais, escapes percentuais, espaços internos e Unicode inválido não são aceitos.",
+      "idna": "O navegador rejeitou este nome IDNA. Confira os caracteres Unicode ou a grafia Punycode.",
+      "ip": "Insira um domínio em vez de um IP ou uma abreviação numérica de IP.",
+      "label": "Após o mapeamento, os rótulos DNS não podem estar vazios e devem conter apenas letras ASCII, dígitos e hífens internos.",
+      "labelLength": "Um rótulo excede 63 bytes ASCII após a conversão IDNA.",
+      "domainLength": "O domínio ASCII excede 253 bytes, sem o ponto raiz opcional."
+    }
+  }
+}

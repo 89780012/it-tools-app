@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "IDN-Domain-Konverter",
+      "description": "Unicode- und Punycode-Domains lokal umwandeln, DNS-Labels prüfen und Ergebnisse kopieren oder herunterladen.",
+      "meta": {
+        "title": "IDN-Domain-Konverter",
+        "description": "Unicode- und Punycode-Domains lokal umwandeln, DNS-Labels prüfen und Ergebnisse kopieren oder herunterladen.",
+        "keywords": "IDN-Konverter,Punycode kodieren,Punycode dekodieren,Unicode-Domain,IDNA,DNS-Labels"
+      }
+    }
+  },
+  "idn": {
+    "input": "Domainname",
+    "hint": "Eine Unicode- oder ASCII-Domain ohne URL, Port oder Pfad eingeben. Leerraum am Anfang und Ende wird ignoriert.",
+    "run": "Domain umwandeln",
+    "helpTitle": "Zuordnung und Grenzen",
+    "help": "Verwendet die URL-Implementierung des Browsers für die nichttransitionale IDNA-Zuordnung nach UTS #46 und dekodiert xn--Labels nach RFC 3492. Großschreibung, Vollbreitenzeichen und alternative Punkte können normalisiert werden. Das Unicode-Ergebnis zeigt den zugeordneten Namen, nicht zwingend die ursprüngliche Schreibweise.",
+    "limits": "Maximal 4096 UTF-16-Einheiten. Jedes ASCII-DNS-Label muss 1–63 Bytes lang sein und aus Buchstaben, Ziffern oder inneren Bindestrichen bestehen. Der gesamte ASCII-Name darf ohne optionalen abschließenden Wurzelpunkt höchstens 253 Bytes umfassen. Einzelne Labels sind erlaubt; IP-Adressen und Platzhalter nicht. Es gelten die URL-Hostregeln des Browsers: numerische letzte Labels können als IPv4-Syntax abgelehnt werden.",
+    "scope": "Unicode-Namen können gleich aussehen und dennoch verschiedene Domains bezeichnen. DNS, Registrierung, Eigentum und Sicherheit werden nicht geprüft. Es erfolgt keine Netzwerkanfrage.",
+    "ascii": "ASCII-Domain (Punycode)",
+    "unicode": "Unicode-Domain",
+    "counts": "{labels} Labels · {bytes} ASCII-Bytes (ohne Wurzelpunkt)",
+    "root": "Abschließender Wurzelpunkt",
+    "yes": "Ja",
+    "no": "Nein",
+    "labels": "Einzelne Labels prüfen",
+    "bytes": "{count} ASCII-Bytes",
+    "export": "Inhalt zum Kopieren oder Herunterladen",
+    "report": "Vollständiger Bericht",
+    "empty": "Domain eingeben und umwandeln, um beide Formen zu sehen.",
+    "errors": {
+      "empty": "Bitte einen Domainnamen eingeben.",
+      "limit": "Höchstens 4096 UTF-16-Einheiten verwenden.",
+      "format": "Nur Domainnamen sind erlaubt. URLs, Ports, Pfade, Zugangsdaten, Prozentkodierung, innere Leerzeichen und ungültiges Unicode sind unzulässig.",
+      "idna": "Der Browser hat diesen IDNA-Namen abgelehnt. Unicode-Zeichen oder Punycode-Schreibweise prüfen.",
+      "ip": "Einen Domainnamen statt einer IP-Adresse oder numerischen IP-Kurzform eingeben.",
+      "label": "DNS-Labels dürfen nach der Zuordnung nicht leer sein und nur ASCII-Buchstaben, Ziffern und innere Bindestriche enthalten.",
+      "labelLength": "Ein Label überschreitet nach der IDNA-Konvertierung 63 ASCII-Bytes.",
+      "domainLength": "Die ASCII-Domain überschreitet 253 Bytes ohne optionalen Wurzelpunkt."
+    }
+  }
+}

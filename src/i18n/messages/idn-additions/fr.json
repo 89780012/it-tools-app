@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "Convertisseur de domaines IDN",
+      "description": "Convertissez les domaines Unicode et Punycode en local, examinez les étiquettes DNS et copiez ou téléchargez le résultat.",
+      "meta": {
+        "title": "Convertisseur de domaines IDN",
+        "description": "Convertissez les domaines Unicode et Punycode en local, examinez les étiquettes DNS et copiez ou téléchargez le résultat.",
+        "keywords": "convertisseur IDN,encodage Punycode,décodage Punycode,domaine Unicode,IDNA,étiquettes DNS"
+      }
+    }
+  },
+  "idn": {
+    "input": "Nom de domaine",
+    "hint": "Saisissez un domaine Unicode ou ASCII, sans URL, port ni chemin. Les espaces en début et fin sont ignorés.",
+    "run": "Convertir le domaine",
+    "helpTitle": "Normalisation et limites",
+    "help": "Utilise l’implémentation URL du navigateur pour le traitement IDNA non transitionnel UTS #46, puis décode les étiquettes xn-- selon RFC 3492. La casse, les caractères pleine chasse et les points alternatifs peuvent être normalisés. Le résultat Unicode correspond au nom normalisé, pas forcément à l’orthographe initiale.",
+    "limits": "Au plus 4096 unités UTF-16. Chaque étiquette DNS ASCII doit compter de 1 à 63 octets et contenir des lettres, chiffres ou traits d’union internes. Le nom ASCII complet est limité à 253 octets, hors point racine final facultatif. Les noms à une seule étiquette sont acceptés, mais pas les IP ni les jokers. Les règles d’hôte URL du navigateur s’appliquent : une dernière étiquette numérique peut être refusée car interprétée comme une syntaxe IPv4.",
+    "scope": "Des noms Unicode peuvent se ressembler tout en désignant des domaines différents. Aucune vérification du DNS, de l’enregistrement, du propriétaire ou de la sécurité. Aucune requête réseau.",
+    "ascii": "Domaine ASCII (Punycode)",
+    "unicode": "Domaine Unicode",
+    "counts": "{labels} étiquettes · {bytes} octets ASCII (hors point racine)",
+    "root": "Point racine final",
+    "yes": "Oui",
+    "no": "Non",
+    "labels": "Examiner chaque étiquette",
+    "bytes": "{count} octets ASCII",
+    "export": "Contenu à copier ou télécharger",
+    "report": "Rapport complet",
+    "empty": "Saisissez un domaine et convertissez-le pour voir les deux formes.",
+    "errors": {
+      "empty": "Saisissez un nom de domaine.",
+      "limit": "Utilisez au plus 4096 unités UTF-16.",
+      "format": "Saisissez uniquement un domaine. URL, ports, chemins, identifiants, échappements en pourcentage, espaces internes et Unicode invalide sont refusés.",
+      "idna": "Le navigateur a refusé ce nom IDNA. Vérifiez les caractères Unicode ou l’orthographe Punycode.",
+      "ip": "Saisissez un domaine plutôt qu’une adresse IP ou une forme IP numérique abrégée.",
+      "label": "Après normalisation, les étiquettes DNS doivent être non vides et contenir uniquement des lettres ASCII, chiffres et traits d’union internes.",
+      "labelLength": "Une étiquette dépasse 63 octets ASCII après conversion IDNA.",
+      "domainLength": "Le domaine ASCII dépasse 253 octets, hors point racine facultatif."
+    }
+  }
+}

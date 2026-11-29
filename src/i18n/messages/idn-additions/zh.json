@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "国际化域名转换器",
+      "description": "在本地转换 Unicode 与 Punycode 域名，检查每个 DNS 标签，并复制或下载结果。",
+      "meta": {
+        "title": "国际化域名转换器",
+        "description": "在本地转换 Unicode 与 Punycode 域名，检查每个 DNS 标签，并复制或下载结果。",
+        "keywords": "国际化域名转换,Punycode编码,Punycode解码,中文域名,Unicode域名,IDNA,DNS标签"
+      }
+    }
+  },
+  "idn": {
+    "input": "域名",
+    "hint": "输入一个 Unicode 或 ASCII 域名，不要包含协议、端口或路径。忽略首尾空白。",
+    "run": "转换域名",
+    "helpTitle": "映射规则与限制",
+    "help": "使用浏览器 URL 实现进行 UTS #46 非过渡模式的 IDNA 映射，再按 RFC 3492 解码 xn-- 标签。大小写、全角字符及替代句点可能被规范化；Unicode 结果是映射后的名称，不一定保留原始拼写。",
+    "limits": "输入最多 4096 个 UTF-16 单元。每个 ASCII DNS 标签须为 1–63 字节，只含字母、数字及内部连字符。整个 ASCII 名称最多 253 字节，不含可选的末尾根句点。支持单标签名称，不接受 IP 地址或通配符域名。 遵循浏览器 URL 主机规则：数字末级标签可能被当作 IPv4 语法而拒绝。",
+    "scope": "不同域名的 Unicode 外观可能相似。转换不检查 DNS、注册情况、所有权或安全性，不发起网络请求。",
+    "ascii": "ASCII 域名（Punycode）",
+    "unicode": "Unicode 域名",
+    "counts": "{labels} 个标签 · {bytes} 个 ASCII 字节（不含根句点）",
+    "root": "末尾根句点",
+    "yes": "有",
+    "no": "无",
+    "labels": "查看各个标签",
+    "bytes": "{count} 个 ASCII 字节",
+    "export": "复制或下载的内容",
+    "report": "完整报告",
+    "empty": "输入域名并转换，即可查看两种形式。",
+    "errors": {
+      "empty": "请输入域名。",
+      "limit": "输入不能超过 4096 个 UTF-16 单元。",
+      "format": "只接受域名，不接受 URL、端口、路径、凭据、百分号转义、内部空白或无效 Unicode。",
+      "idna": "浏览器拒绝了此 IDNA 名称，请检查 Unicode 字符或 Punycode 拼写。",
+      "ip": "请输入域名，而不是 IP 地址或数字形式的 IP 简写。",
+      "label": "映射后的 DNS 标签不能为空，只能包含 ASCII 字母、数字及内部连字符。",
+      "labelLength": "IDNA 转换后有标签超过 63 个 ASCII 字节。",
+      "domainLength": "ASCII 域名超过 253 字节，不计可选的根句点。"
+    }
+  }
+}

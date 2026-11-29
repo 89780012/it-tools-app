@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'idn-converter': 'IDN IDNA Punycode internationalized domain Unicode ASCII UTS46 RFC3492 hostname 域名 国际化域名 编码 解码 中文域名',
   'sql-in-list-builder': 'SQL IN NOT IN list builder WHERE query quote escape batch IDs PostgreSQL MySQL SQLite SQL Server 查询 列表 批量 引号 转义',
   'sri-generator': 'SRI subresource integrity SHA256 SHA384 SHA512 base64 script stylesheet CDN integrity attribute verify checksum 子资源完整性 校验 哈希 资源完整性',
   'floating-point-converter': 'IEEE 754 float float32 float64 double single precision floating point hex binary bits exponent mantissa significand NaN infinity subnormal 浮点数 单精度 双精度 指数 尾数 非规格化',
@@ -88,6 +89,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['idn-converter', 'url-parser', 'dns-lookup', 'tls-checker', 'unicode-normalizer'],
   ['sql-in-list-builder', 'sql-formatter', 'data-to-sql', 'csv-table-editor', 'text-set-operations'],
   ['sri-generator', 'file-hash', 'sha256-hash', 'base64-encoder-decoder', 'http-header-parser'],
   ['floating-point-converter', 'number-base-converter', 'hex-encoder-decoder', 'fraction-calculator'],

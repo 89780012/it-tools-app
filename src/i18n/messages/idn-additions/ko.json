@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "국제화 도메인 변환기",
+      "description": "Unicode와 Punycode 도메인을 로컬에서 변환하고, DNS 레이블을 확인하며 결과를 복사하거나 다운로드하세요.",
+      "meta": {
+        "title": "국제화 도메인 변환기",
+        "description": "Unicode와 Punycode 도메인을 로컬에서 변환하고, DNS 레이블을 확인하며 결과를 복사하거나 다운로드하세요.",
+        "keywords": "국제화 도메인 변환,Punycode 인코딩,Punycode 디코딩,Unicode 도메인,IDNA,DNS 레이블"
+      }
+    }
+  },
+  "idn": {
+    "input": "도메인 이름",
+    "hint": "URL, 포트, 경로 없이 Unicode 또는 ASCII 도메인 하나를 입력하세요. 앞뒤 공백은 무시됩니다.",
+    "run": "도메인 변환",
+    "helpTitle": "매핑 규칙과 제한",
+    "help": "브라우저의 URL 구현으로 UTS #46 비전환 방식의 IDNA 매핑을 수행한 뒤 RFC 3492에 따라 xn-- 레이블을 디코딩합니다. 대문자, 전각 문자, 대체 점 문자는 정규화될 수 있습니다. Unicode 결과는 매핑된 이름이며 원래 표기와 다를 수 있습니다.",
+    "limits": "입력은 최대 4096 UTF-16 단위입니다. 각 ASCII DNS 레이블은 1~63바이트이며 영문자, 숫자, 내부 하이픈만 허용됩니다. 전체 ASCII 이름은 선택적인 마지막 루트 점을 제외하고 최대 253바이트입니다. 단일 레이블은 허용하지만 IP 주소와 와일드카드는 허용하지 않습니다. 브라우저 URL 호스트 규칙이 적용되므로 숫자로만 된 마지막 레이블은 IPv4 구문으로 해석되어 거부될 수 있습니다.",
+    "scope": "Unicode 이름은 비슷하게 보여도 서로 다른 도메인일 수 있습니다. DNS, 등록 여부, 소유권, 안전성을 확인하지 않으며 네트워크 요청도 보내지 않습니다.",
+    "ascii": "ASCII 도메인(Punycode)",
+    "unicode": "Unicode 도메인",
+    "counts": "레이블 {labels}개 · ASCII {bytes}바이트(루트 점 제외)",
+    "root": "마지막 루트 점",
+    "yes": "있음",
+    "no": "없음",
+    "labels": "개별 레이블 확인",
+    "bytes": "ASCII {count}바이트",
+    "export": "복사 또는 다운로드할 내용",
+    "report": "전체 보고서",
+    "empty": "도메인을 입력하고 변환하면 두 형식이 표시됩니다.",
+    "errors": {
+      "empty": "도메인 이름을 입력하세요.",
+      "limit": "4096 UTF-16 단위 이하로 입력하세요.",
+      "format": "도메인만 입력하세요. URL, 포트, 경로, 인증 정보, 퍼센트 이스케이프, 내부 공백, 잘못된 Unicode는 허용되지 않습니다.",
+      "idna": "브라우저가 이 IDNA 이름을 거부했습니다. Unicode 문자나 Punycode 표기를 확인하세요.",
+      "ip": "IP 주소나 숫자형 IP 축약 대신 도메인 이름을 입력하세요.",
+      "label": "매핑된 DNS 레이블은 비어 있을 수 없으며 ASCII 영문자, 숫자, 내부 하이픈만 포함할 수 있습니다.",
+      "labelLength": "IDNA 변환 후 레이블이 63 ASCII바이트를 초과합니다.",
+      "domainLength": "ASCII 도메인이 선택적인 루트 점을 제외하고 253바이트를 초과합니다."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "idn-converter": {
+      "name": "IDN Domain Converter",
+      "description": "Convert Unicode and Punycode domains locally, inspect each DNS label and copy or download the result.",
+      "meta": {
+        "title": "IDN Domain Converter",
+        "description": "Convert Unicode and Punycode domains locally, inspect each DNS label and copy or download the result.",
+        "keywords": "IDN converter,Punycode encoder,Punycode decoder,Unicode domain,IDNA,UTS 46,DNS labels"
+      }
+    }
+  },
+  "idn": {
+    "input": "Domain name",
+    "hint": "Enter one Unicode or ASCII domain, without a URL, port or path. Surrounding whitespace is ignored.",
+    "run": "Convert domain",
+    "helpTitle": "Mapping and limits",
+    "help": "Uses the browser URL implementation for UTS #46 nontransitional IDNA mapping, then decodes xn-- labels with RFC 3492 Punycode. Case, fullwidth characters and alternative dots may normalize; the Unicode result is the mapped name, not necessarily the original spelling.",
+    "limits": "Up to 4096 UTF-16 input units. Each ASCII DNS label must be 1–63 bytes, using letters, digits or internal hyphens. The full ASCII name is limited to 253 bytes excluding an optional trailing root dot. Single labels are accepted; IP addresses and wildcard names are not. Browser URL host rules apply: numeric final labels may be rejected as IPv4 syntax.",
+    "scope": "Unicode names can look alike while referring to different domains. Conversion does not check DNS, registration, ownership or safety. No network request is made.",
+    "ascii": "ASCII domain (Punycode)",
+    "unicode": "Unicode domain",
+    "counts": "{labels} labels · {bytes} ASCII bytes (excluding root dot)",
+    "root": "Trailing root dot",
+    "yes": "Yes",
+    "no": "No",
+    "labels": "Inspect individual labels",
+    "bytes": "{count} ASCII bytes",
+    "export": "Content to copy or download",
+    "report": "Full report",
+    "empty": "Enter a domain and convert it to see both forms.",
+    "errors": {
+      "empty": "Enter a domain name.",
+      "limit": "Use at most 4096 UTF-16 input units.",
+      "format": "Enter a domain only. URLs, ports, paths, credentials, percent escapes, internal whitespace and invalid Unicode are not accepted.",
+      "idna": "The browser rejected this IDNA name. Check the Unicode characters or Punycode spelling.",
+      "ip": "Enter a domain name rather than an IP address or a numeric IP shorthand.",
+      "label": "DNS labels must be nonempty and contain only ASCII letters, digits and internal hyphens after mapping.",
+      "labelLength": "A label exceeds 63 ASCII bytes after IDNA conversion.",
+      "domainLength": "The ASCII domain exceeds 253 bytes, excluding the optional root dot."
+    }
+  }
+}
