@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "sql-in-list-builder": {
+      "name": "SQL IN 列表生成器",
+      "description": "将逐行输入的值转换为 SQL IN 查询片段，支持按数据库转义文本，并原样保留数字精度。",
+      "meta": {
+        "title": "SQL IN 列表生成器",
+        "description": "将逐行输入的值转换为 SQL IN 查询片段，支持按数据库转义文本，并原样保留数字精度。",
+        "keywords": "SQL IN,列表生成器,批量查询,查询条件,文本转义,PostgreSQL,MySQL,SQLite,SQL Server"
+      }
+    }
+  },
+  "sqlIn": {
+    "type": "值类型",
+    "text": "文本字面量",
+    "number": "数字（不加引号）",
+    "dialect": "数据库方言",
+    "values": "值（每行一个）",
+    "hint": "每行一个值，不解析 CSV。最多 10000 行（含空行）、200000 个 UTF-16 单元。",
+    "trim": "去除首尾空白",
+    "skipEmpty": "跳过空值",
+    "deduplicate": "移除完全相同的重复值",
+    "run": "生成 IN 列表",
+    "helpTitle": "用法与限制",
+    "help": "将片段接在列名或表达式后，例如 id IN (...)。文本 NULL 仍是带引号的字符串。关闭跳过空值时，空文本生成为两个单引号，空数字则报错。去重在可选去空白后按文本精确比较，因此 1 和 1.0 不会合并。",
+    "dialectHelp": "PostgreSQL 对反斜杠使用 E 字面量；SQLite 将单引号加倍；SQL Server 使用 Unicode N 字面量。MySQL 使用 UTF-8 十六进制转换，不依赖反斜杠转义模式。",
+    "scope": "数字支持正负号、小数点和指数，不舍入、不计算表达式。数据库的数值范围、排序规则和查询限制仍然适用。本工具不执行查询；应用程序查询应使用绑定参数。",
+    "counts": "{count} 个值 · 跳过 {skipped} 个空值 · 移除 {duplicates} 个重复值",
+    "output": "SQL 查询片段",
+    "empty": "输入值并生成列表，即可查看 SQL 片段。",
+    "errors": {
+      "empty": "筛选后至少需要一个值。",
+      "limit": "最多输入 200000 个 UTF-16 单元。",
+      "lines": "最多输入 10000 行，包含空行。",
+      "number": "第 {line} 行：请输入十进制数字，可包含正负号或指数；不接受表达式或空值。",
+      "character": "第 {line} 行：含不支持的控制字符或未配对的 Unicode 代理字符。"
+    }
+  }
+}

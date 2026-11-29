@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "sql-in-list-builder": {
+      "name": "SQL IN List Builder",
+      "description": "Turn one value per line into a SQL IN fragment with dialect-aware text escaping or precision-preserving numbers.",
+      "meta": {
+        "title": "SQL IN List Builder",
+        "description": "Turn one value per line into a SQL IN fragment with dialect-aware text escaping or precision-preserving numbers.",
+        "keywords": "SQL IN,list builder,WHERE,batch IDs,SQL escaping,PostgreSQL,MySQL,SQLite,SQL Server"
+      }
+    }
+  },
+  "sqlIn": {
+    "type": "Value type",
+    "text": "Text literals",
+    "number": "Numbers (unquoted)",
+    "dialect": "Database dialect",
+    "values": "Values, one per line",
+    "hint": "One value per line, not CSV. Up to 10,000 lines including blanks and 200,000 UTF-16 units.",
+    "trim": "Trim surrounding whitespace",
+    "skipEmpty": "Skip empty values",
+    "deduplicate": "Remove exact duplicates",
+    "run": "Build IN list",
+    "helpTitle": "Usage and limits",
+    "help": "Append the fragment after a column or expression, for example: id IN (...). Text NULL stays a quoted string. With skipping off, an empty text value becomes two single quotes; an empty numeric value is invalid. Deduplication compares text exactly after optional trimming, so 1 and 1.0 remain distinct.",
+    "dialectHelp": "PostgreSQL uses E literals for backslashes; SQLite doubles single quotes; SQL Server uses Unicode N literals. MySQL uses UTF-8 hex conversions, independent of backslash escape mode.",
+    "scope": "Numbers accept a sign, decimal point and exponent; they are never rounded or evaluated. Database numeric ranges, collations and query limits still apply. No queries are executed. Use bound parameters for application queries.",
+    "counts": "{count} values · {skipped} empty values skipped · {duplicates} duplicates removed",
+    "output": "SQL fragment",
+    "empty": "Enter values and build a list to see the SQL fragment.",
+    "errors": {
+      "empty": "Enter at least one value after filtering.",
+      "limit": "Use at most 200,000 UTF-16 units.",
+      "lines": "Use at most 10,000 lines, including blank lines.",
+      "number": "Line {line}: enter a decimal number, optionally with a sign or exponent; expressions and empty values are invalid.",
+      "character": "Line {line}: unsupported control character or unpaired Unicode surrogate."
+    }
+  }
+}

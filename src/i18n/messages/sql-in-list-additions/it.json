@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "sql-in-list-builder": {
+      "name": "Generatore di elenchi IN SQL",
+      "description": "Converti un valore per riga in un frammento IN SQL, con escape del testo per il dialetto scelto e precisione numerica preservata.",
+      "meta": {
+        "title": "Generatore di elenchi IN SQL",
+        "description": "Converti un valore per riga in un frammento IN SQL, con escape del testo per il dialetto scelto e precisione numerica preservata.",
+        "keywords": "SQL IN,generatore di elenchi,WHERE,query in blocco,escape SQL,PostgreSQL,MySQL,SQLite,SQL Server"
+      }
+    }
+  },
+  "sqlIn": {
+    "type": "Tipo di valore",
+    "text": "Letterali di testo",
+    "number": "Numeri (senza apici)",
+    "dialect": "Dialetto del database",
+    "values": "Valori, uno per riga",
+    "hint": "Un valore per riga, non CSV. Massimo 10.000 righe, comprese quelle vuote, e 200.000 unità UTF-16.",
+    "trim": "Rimuovi spazi iniziali e finali",
+    "skipEmpty": "Salta valori vuoti",
+    "deduplicate": "Rimuovi duplicati esatti",
+    "run": "Genera elenco IN",
+    "helpTitle": "Uso e limiti",
+    "help": "Aggiungi il frammento dopo una colonna o espressione, ad esempio: id IN (...). Il testo NULL resta una stringa tra apici. Senza saltare i vuoti, un testo vuoto diventa due apici singoli; un numero vuoto non è valido. I duplicati sono confrontati come testo dopo la rimozione facoltativa degli spazi: 1 e 1.0 restano distinti.",
+    "dialectHelp": "PostgreSQL usa letterali E per le barre inverse; SQLite raddoppia gli apici singoli; SQL Server usa letterali Unicode N. MySQL usa conversioni esadecimali UTF-8 indipendenti dalla modalità di escape.",
+    "scope": "I numeri ammettono segno, punto decimale ed esponente; non vengono arrotondati né valutati. Restano validi gli intervalli numerici, le regole di confronto e i limiti del database. Nessuna query viene eseguita. Nelle applicazioni usa parametri associati.",
+    "counts": "{count} valori · {skipped} vuoti saltati · {duplicates} duplicati rimossi",
+    "output": "Frammento SQL",
+    "empty": "Inserisci i valori e genera un elenco per vedere il frammento SQL.",
+    "errors": {
+      "empty": "Deve restare almeno un valore dopo il filtro.",
+      "limit": "Usa al massimo 200.000 unità UTF-16.",
+      "lines": "Usa al massimo 10.000 righe, comprese quelle vuote.",
+      "number": "Riga {line}: inserisci un numero decimale, con segno o esponente facoltativo; espressioni e valori vuoti non sono validi.",
+      "character": "Riga {line}: carattere di controllo non supportato o surrogato Unicode isolato."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "sql-in-list-builder": {
+      "name": "SQL-IN-Listengenerator",
+      "description": "Werte zeilenweise in ein SQL-IN-Fragment umwandeln: Texte passend zum Datenbankdialekt maskieren und Zahlen ohne Präzisionsverlust übernehmen.",
+      "meta": {
+        "title": "SQL-IN-Listengenerator",
+        "description": "Werte zeilenweise in ein SQL-IN-Fragment umwandeln: Texte passend zum Datenbankdialekt maskieren und Zahlen ohne Präzisionsverlust übernehmen.",
+        "keywords": "SQL IN,Listengenerator,WHERE,Stapelabfrage,SQL-Maskierung,PostgreSQL,MySQL,SQLite,SQL Server"
+      }
+    }
+  },
+  "sqlIn": {
+    "type": "Werttyp",
+    "text": "Textliterale",
+    "number": "Zahlen (ohne Anführungszeichen)",
+    "dialect": "Datenbankdialekt",
+    "values": "Werte, einer pro Zeile",
+    "hint": "Ein Wert pro Zeile, kein CSV. Höchstens 10.000 Zeilen einschließlich Leerzeilen und 200.000 UTF-16-Einheiten.",
+    "trim": "Äußere Leerzeichen entfernen",
+    "skipEmpty": "Leere Werte überspringen",
+    "deduplicate": "Exakte Duplikate entfernen",
+    "run": "IN-Liste erstellen",
+    "helpTitle": "Verwendung und Grenzen",
+    "help": "Das Fragment hinter eine Spalte oder einen Ausdruck setzen, etwa id IN (...). Der Text NULL bleibt eine Zeichenfolge in Anführungszeichen. Ohne Überspringen werden leere Texte als zwei einfache Anführungszeichen ausgegeben; leere Zahlen sind ungültig. Duplikate werden nach optionalem Trimmen exakt verglichen: 1 und 1.0 bleiben verschieden.",
+    "dialectHelp": "PostgreSQL verwendet E-Literale bei Backslashes, SQLite verdoppelt einfache Anführungszeichen, SQL Server nutzt Unicode-N-Literale. MySQL verwendet UTF-8-Hex-Konvertierungen unabhängig vom Backslash-Modus.",
+    "scope": "Zahlen dürfen Vorzeichen, Dezimalpunkt und Exponenten enthalten; sie werden weder gerundet noch ausgewertet. Zahlenbereiche, Kollationen und Abfragegrenzen der Datenbank gelten weiterhin. Es werden keine Abfragen ausgeführt. In Anwendungen gebundene Parameter verwenden.",
+    "counts": "{count} Werte · {skipped} leere Werte übersprungen · {duplicates} Duplikate entfernt",
+    "output": "SQL-Fragment",
+    "empty": "Werte eingeben und die Liste erstellen, um das SQL-Fragment zu sehen.",
+    "errors": {
+      "empty": "Nach dem Filtern muss mindestens ein Wert übrig bleiben.",
+      "limit": "Höchstens 200.000 UTF-16-Einheiten eingeben.",
+      "lines": "Höchstens 10.000 Zeilen einschließlich Leerzeilen eingeben.",
+      "number": "Zeile {line}: Dezimalzahl eingeben, optional mit Vorzeichen oder Exponent; Ausdrücke und leere Werte sind ungültig.",
+      "character": "Zeile {line}: nicht unterstütztes Steuerzeichen oder ungepaartes Unicode-Surrogat."
+    }
+  }
+}

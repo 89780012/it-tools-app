@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "sql-in-list-builder": {
+      "name": "Générateur de listes IN SQL",
+      "description": "Convertissez une valeur par ligne en fragment IN SQL avec échappement adapté au dialecte et conservation de la précision numérique.",
+      "meta": {
+        "title": "Générateur de listes IN SQL",
+        "description": "Convertissez une valeur par ligne en fragment IN SQL avec échappement adapté au dialecte et conservation de la précision numérique.",
+        "keywords": "SQL IN,générateur de listes,WHERE,requête par lot,échappement SQL,PostgreSQL,MySQL,SQLite,SQL Server"
+      }
+    }
+  },
+  "sqlIn": {
+    "type": "Type de valeur",
+    "text": "Littéraux texte",
+    "number": "Nombres (sans guillemets)",
+    "dialect": "Dialecte de la base",
+    "values": "Valeurs, une par ligne",
+    "hint": "Une valeur par ligne, pas de CSV. Au plus 10 000 lignes, lignes vides comprises, et 200 000 unités UTF-16.",
+    "trim": "Supprimer les espaces aux extrémités",
+    "skipEmpty": "Ignorer les valeurs vides",
+    "deduplicate": "Supprimer les doublons exacts",
+    "run": "Générer la liste IN",
+    "helpTitle": "Utilisation et limites",
+    "help": "Placez le fragment après une colonne ou une expression, par exemple : id IN (...). Le texte NULL reste une chaîne entre apostrophes. Sans exclusion des valeurs vides, un texte vide devient deux apostrophes ; un nombre vide est refusé. Les doublons sont comparés exactement après suppression facultative des espaces : 1 et 1.0 restent distincts.",
+    "dialectHelp": "PostgreSQL utilise des littéraux E pour les barres obliques inverses ; SQLite double les apostrophes ; SQL Server utilise des littéraux Unicode N. MySQL emploie des conversions hexadécimales UTF-8, indépendantes du mode d’échappement.",
+    "scope": "Les nombres acceptent un signe, un point décimal et un exposant ; ils ne sont ni arrondis ni évalués. Les plages numériques, collations et limites du moteur restent applicables. Aucune requête n’est exécutée. Utilisez des paramètres liés dans les applications.",
+    "counts": "{count} valeurs · {skipped} valeurs vides ignorées · {duplicates} doublons supprimés",
+    "output": "Fragment SQL",
+    "empty": "Saisissez des valeurs et générez la liste pour afficher le fragment SQL.",
+    "errors": {
+      "empty": "Il doit rester au moins une valeur après filtrage.",
+      "limit": "Limitez la saisie à 200 000 unités UTF-16.",
+      "lines": "Limitez la saisie à 10 000 lignes, lignes vides comprises.",
+      "number": "Ligne {line} : saisissez un nombre décimal, avec signe ou exposant facultatif ; les expressions et valeurs vides sont refusées.",
+      "character": "Ligne {line} : caractère de contrôle non pris en charge ou substitut Unicode isolé."
+    }
+  }
+}

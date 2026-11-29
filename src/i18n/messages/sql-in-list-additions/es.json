@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "sql-in-list-builder": {
+      "name": "Generador de listas IN de SQL",
+      "description": "Convierte un valor por línea en un fragmento IN de SQL, escapando texto según el motor y conservando la precisión de los números.",
+      "meta": {
+        "title": "Generador de listas IN de SQL",
+        "description": "Convierte un valor por línea en un fragmento IN de SQL, escapando texto según el motor y conservando la precisión de los números.",
+        "keywords": "SQL IN,generador de listas,WHERE,consulta por lotes,escape SQL,PostgreSQL,MySQL,SQLite,SQL Server"
+      }
+    }
+  },
+  "sqlIn": {
+    "type": "Tipo de valor",
+    "text": "Literales de texto",
+    "number": "Números (sin comillas)",
+    "dialect": "Dialecto de la base de datos",
+    "values": "Valores, uno por línea",
+    "hint": "Un valor por línea, no CSV. Máximo: 10 000 líneas, incluidas las vacías, y 200 000 unidades UTF-16.",
+    "trim": "Recortar espacios en los extremos",
+    "skipEmpty": "Omitir valores vacíos",
+    "deduplicate": "Eliminar duplicados exactos",
+    "run": "Generar lista IN",
+    "helpTitle": "Uso y límites",
+    "help": "Añade el fragmento después de una columna o expresión, por ejemplo: id IN (...). El texto NULL sigue siendo una cadena entre comillas. Si no se omiten los vacíos, un texto vacío produce dos comillas simples; un número vacío es inválido. Los duplicados se comparan como texto tras el recorte opcional: 1 y 1.0 siguen siendo distintos.",
+    "dialectHelp": "PostgreSQL usa literales E para las barras inversas; SQLite duplica las comillas simples; SQL Server usa literales Unicode N. MySQL utiliza conversiones hexadecimales UTF-8, independientes del modo de escape.",
+    "scope": "Los números admiten signo, punto decimal y exponente; no se redondean ni se evalúan. Se aplican los rangos numéricos, las reglas de comparación y los límites del motor. No se ejecutan consultas. Usa parámetros vinculados en las consultas de aplicaciones.",
+    "counts": "{count} valores · {skipped} vacíos omitidos · {duplicates} duplicados eliminados",
+    "output": "Fragmento SQL",
+    "empty": "Introduce valores y genera la lista para ver el fragmento SQL.",
+    "errors": {
+      "empty": "Introduce al menos un valor que permanezca tras el filtrado.",
+      "limit": "Usa como máximo 200 000 unidades UTF-16.",
+      "lines": "Usa como máximo 10 000 líneas, incluidas las vacías.",
+      "number": "Línea {line}: introduce un número decimal, con signo o exponente opcionales; no se admiten expresiones ni valores vacíos.",
+      "character": "Línea {line}: carácter de control no admitido o sustituto Unicode sin pareja."
+    }
+  }
+}
