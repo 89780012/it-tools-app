@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['uuid-inspector', 'fingerprint'],
     ['dependency-sorter', 'git-branch'],
     ['truth-table-generator', 'table'],
     ['chinese-remainder-calculator', 'hash'],

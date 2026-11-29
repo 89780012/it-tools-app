@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "UUID 분석기",
+      "description": "UUID 버전과 변형을 확인하고 GUID 문자열을 정규화하며 v1, v6, v7의 정확한 타임스탬프를 로컬에서 추출합니다.",
+      "meta": {
+        "title": "UUID 분석기",
+        "description": "UUID 버전과 변형을 확인하고 GUID 문자열을 정규화하며 v1, v6, v7의 정확한 타임스탬프를 로컬에서 추출합니다.",
+        "keywords": "UUID 분석기,GUID 디코더,UUID 버전,UUID 변형,UUID v7 타임스탬프,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID 또는 GUID",
+    "hint": "하이픈이 있는 UUID, 32자리 16진수, 중괄호로 감싼 하이픈 포함 GUID 또는 urn:uuid: 뒤에 오는 하이픈 포함 UUID를 지원합니다. 대소문자와 앞뒤 공백은 무시합니다. 최대 200 UTF-16 단위입니다.",
+    "run": "UUID 분석",
+    "help": "구조를 검사하고 Nil, Max, 변형과 버전 비트를 식별합니다. RFC 변형에서만 버전 1–8을 해석하며 다른 버전 번호는 예약되어 있습니다. 고유성, 무작위성, 출처 또는 진위를 증명하지는 않습니다. Windows GUID의 이진 바이트 순서는 지원하지 않습니다.",
+    "timeHelp": "RFC v1, v6, v7의 타임스탬프만 해석합니다. v1/v6의 UTC는 100나노초 정밀도를 유지하며 Unix 밀리초는 내림합니다. 인코딩된 시각은 실제 생성 시각의 증거가 아닙니다. v7의 밀리초 미만 비트는 해석하지 않습니다.",
+    "nodeHelp": "v1/v6에서는 14비트 클록 시퀀스와 48비트 노드 식별자를 표시합니다. 노드는 무작위일 수 있으며 장치 MAC 주소라고 단정할 수 없습니다. v2는 구조가 달라 디코딩하지 않습니다.",
+    "notApplicable": "해당 없음",
+    "report": "보고서 복사 또는 다운로드",
+    "empty": "UUID를 입력하고 분석하여 필드를 확인하세요.",
+    "noTime": "이 값에는 지원되는 타임스탬프가 없습니다.",
+    "errors": {
+      "limit": "입력은 최대 200 UTF-16 단위입니다.",
+      "empty": "분석할 UUID를 입력하세요.",
+      "format": "지원하는 형식의 UUID 하나를 입력하세요. 16진수는 ASCII만 허용되며 잘못된 하이픈 위치, 중첩된 감싸기 및 내부 공백은 허용되지 않습니다."
+    },
+    "kinds": {
+      "standard": "일반 UUID",
+      "nil": "Nil — 모든 비트가 0",
+      "max": "Max — 모든 비트가 1"
+    },
+    "variants": {
+      "ncs": "NCS 호환 (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Microsoft 호환 (110x)",
+      "reserved": "향후 사용을 위해 예약 (111x)"
+    },
+    "versions": {
+      "v1": "그레고리력 시각",
+      "v2": "DCE 보안",
+      "v3": "이름 기반, MD5",
+      "v4": "무작위",
+      "v5": "이름 기반, SHA-1",
+      "v6": "재배열한 그레고리력 시각",
+      "v7": "Unix 시각",
+      "v8": "사용자 지정 형식",
+      "unknown": "예약된 버전"
+    },
+    "canonical": "표준 UUID",
+    "compact": "하이픈 없는 16진수",
+    "urn": "UUID URN",
+    "kind": "특수 값",
+    "variant": "변형",
+    "version": "버전",
+    "utc": "타임스탬프 (UTC)",
+    "unix": "Unix 밀리초 (내림)",
+    "ticks": "1582-10-15 이후 100나노초 단위 값",
+    "sequence": "클록 시퀀스",
+    "node": "노드 식별자"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "UUID Inspector",
+      "description": "Inspect UUID versions and variants, normalize GUID strings and extract exact v1, v6 and v7 timestamps locally.",
+      "meta": {
+        "title": "UUID Inspector",
+        "description": "Inspect UUID versions and variants, normalize GUID strings and extract exact v1, v6 and v7 timestamps locally.",
+        "keywords": "UUID inspector,GUID decoder,UUID version,UUID variant,UUID v7 timestamp,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID or GUID",
+    "hint": "Accepts a hyphenated UUID, 32 hexadecimal digits, a braced hyphenated GUID, or urn:uuid: followed by a hyphenated UUID. Case and surrounding whitespace are ignored. Limit: 200 UTF-16 units.",
+    "run": "Inspect UUID",
+    "help": "Checks structure and identifies Nil, Max, variants and version bits. Only the RFC variant interprets versions 1–8. Other version numbers are reserved. This cannot prove uniqueness, randomness, origin or authenticity. Windows GUID binary byte order is not accepted.",
+    "timeHelp": "Only RFC v1, v6 and v7 embed timestamps interpreted here. UTC retains 100 ns precision for v1/v6; Unix milliseconds are rounded down. A timestamp is an encoded value, not proof of creation time. V7 submillisecond bits are not decoded.",
+    "nodeHelp": "V1/v6 expose a 14-bit clock sequence and a 48-bit node identifier. The node may be random; it is not necessarily a device MAC address. V2 uses a different layout and is not decoded.",
+    "notApplicable": "Not applicable",
+    "report": "Copy or download report",
+    "empty": "Enter a UUID, then inspect it to see its fields.",
+    "noTime": "No supported timestamp is available for this value.",
+    "errors": {
+      "limit": "Use at most 200 UTF-16 input units.",
+      "empty": "Enter a UUID to inspect.",
+      "format": "Enter exactly one UUID in a supported format. Hex digits must be ASCII; misplaced hyphens, nested wrappers and internal spaces are not accepted."
+    },
+    "kinds": {
+      "standard": "Ordinary UUID",
+      "nil": "Nil — all bits zero",
+      "max": "Max — all bits one"
+    },
+    "variants": {
+      "ncs": "NCS compatibility (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Microsoft compatibility (110x)",
+      "reserved": "Reserved for future use (111x)"
+    },
+    "versions": {
+      "v1": "Gregorian time",
+      "v2": "DCE security",
+      "v3": "Name-based, MD5",
+      "v4": "Random",
+      "v5": "Name-based, SHA-1",
+      "v6": "Reordered Gregorian time",
+      "v7": "Unix time",
+      "v8": "Custom format",
+      "unknown": "Reserved version"
+    },
+    "canonical": "Canonical UUID",
+    "compact": "Compact hexadecimal",
+    "urn": "UUID URN",
+    "kind": "Special value",
+    "variant": "Variant",
+    "version": "Version",
+    "utc": "Timestamp (UTC)",
+    "unix": "Unix milliseconds (floor)",
+    "ticks": "100 ns ticks since 1582-10-15",
+    "sequence": "Clock sequence",
+    "node": "Node identifier"
+  }
+}

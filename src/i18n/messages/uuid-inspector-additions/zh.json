@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "UUID 解析器",
+      "description": "本地检查 UUID 版本和变体，规范化 GUID 字符串，并精确提取 v1、v6、v7 时间戳。",
+      "meta": {
+        "title": "UUID 解析器",
+        "description": "本地检查 UUID 版本和变体，规范化 GUID 字符串，并精确提取 v1、v6、v7 时间戳。",
+        "keywords": "UUID解析器,GUID解码,UUID版本,UUID变体,UUID v7时间戳,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID 或 GUID",
+    "hint": "支持带连字符的 UUID、32 位十六进制、花括号包裹的带连字符 GUID，或 urn:uuid: 加带连字符 UUID。忽略大小写和首尾空白。最多 200 个 UTF-16 单元。",
+    "run": "解析 UUID",
+    "help": "检查结构并识别 Nil、Max、变体和版本位。仅对 RFC 变体解释版本 1–8，其他版本号为保留值。不能证明唯一性、随机性、来源或真实性。不接受 Windows GUID 二进制字节序。",
+    "timeHelp": "此处仅解析 RFC v1、v6、v7 内嵌的时间戳。v1/v6 的 UTC 保留 100 纳秒精度，Unix 毫秒向下取整。编码的时间值不能证明实际创建时间。不解码 v7 的亚毫秒位。",
+    "nodeHelp": "v1/v6 提供 14 位时钟序列和 48 位节点标识。节点可能随机生成，不一定是设备 MAC 地址。v2 的布局不同，本工具不解码其字段。",
+    "notApplicable": "不适用",
+    "report": "复制或下载报告",
+    "empty": "输入 UUID 后解析，即可查看字段。",
+    "noTime": "此值没有可解析的受支持时间戳。",
+    "errors": {
+      "limit": "输入最多为 200 个 UTF-16 单元。",
+      "empty": "请输入需要解析的 UUID。",
+      "format": "请输入一个符合支持格式的 UUID。十六进制必须为 ASCII 字符；不接受错位连字符、嵌套包裹或内部空格。"
+    },
+    "kinds": {
+      "standard": "普通 UUID",
+      "nil": "Nil — 所有位为零",
+      "max": "Max — 所有位为一"
+    },
+    "variants": {
+      "ncs": "NCS 兼容（0xxx）",
+      "rfc": "RFC 9562 / RFC 4122（10xx）",
+      "microsoft": "Microsoft 兼容（110x）",
+      "reserved": "保留供未来使用（111x）"
+    },
+    "versions": {
+      "v1": "公历时间",
+      "v2": "DCE 安全",
+      "v3": "基于名称，MD5",
+      "v4": "随机",
+      "v5": "基于名称，SHA-1",
+      "v6": "重排的公历时间",
+      "v7": "Unix 时间",
+      "v8": "自定义格式",
+      "unknown": "保留版本"
+    },
+    "canonical": "规范 UUID",
+    "compact": "紧凑十六进制",
+    "urn": "UUID URN",
+    "kind": "特殊值",
+    "variant": "变体",
+    "version": "版本",
+    "utc": "时间戳（UTC）",
+    "unix": "Unix 毫秒（向下取整）",
+    "ticks": "自 1582-10-15 起的 100 纳秒计数",
+    "sequence": "时钟序列",
+    "node": "节点标识"
+  }
+}

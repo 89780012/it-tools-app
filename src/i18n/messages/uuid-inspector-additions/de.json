@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "UUID-Analyse",
+      "description": "UUID-Versionen und Varianten prüfen, GUID-Zeichenfolgen normalisieren und genaue Zeitstempel aus v1, v6 und v7 lokal auslesen.",
+      "meta": {
+        "title": "UUID-Analyse",
+        "description": "UUID-Versionen und Varianten prüfen, GUID-Zeichenfolgen normalisieren und genaue Zeitstempel aus v1, v6 und v7 lokal auslesen.",
+        "keywords": "UUID Analyse,GUID Decoder,UUID Version,UUID Variante,UUID v7 Zeitstempel,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID oder GUID",
+    "hint": "Erlaubt sind UUIDs mit Bindestrichen, 32 Hexadezimalziffern, GUIDs mit Bindestrichen in geschweiften Klammern oder urn:uuid: mit einer UUID mit Bindestrichen. Großschreibung und äußere Leerzeichen werden ignoriert. Grenze: 200 UTF-16-Einheiten.",
+    "run": "UUID analysieren",
+    "help": "Prüft die Struktur und erkennt Nil, Max, Varianten und Versionsbits. Nur bei der RFC-Variante werden Versionen 1–8 ausgewertet; andere Versionsnummern sind reserviert. Eindeutigkeit, Zufälligkeit, Herkunft und Echtheit lassen sich nicht belegen. Die binäre Byte-Reihenfolge von Windows-GUIDs wird nicht akzeptiert.",
+    "timeHelp": "Zeitstempel werden nur für RFC v1, v6 und v7 ausgelesen. UTC erhält bei v1/v6 die Genauigkeit von 100 ns; Unix-Millisekunden werden abgerundet. Der codierte Wert beweist keinen Erstellungszeitpunkt. Submillisekunden-Bits von v7 werden nicht ausgewertet.",
+    "nodeHelp": "V1/v6 enthalten eine 14-Bit-Taktsequenz und eine 48-Bit-Knotenkennung. Der Knoten kann zufällig sein und muss keine MAC-Adresse eines Geräts darstellen. V2 hat ein anderes Layout und wird nicht decodiert.",
+    "notApplicable": "Nicht anwendbar",
+    "report": "Bericht kopieren oder herunterladen",
+    "empty": "UUID eingeben und analysieren, um die Felder zu sehen.",
+    "noTime": "Dieser Wert enthält keinen unterstützten Zeitstempel.",
+    "errors": {
+      "limit": "Höchstens 200 UTF-16-Einheiten eingeben.",
+      "empty": "Eine UUID zur Analyse eingeben.",
+      "format": "Genau eine UUID in einem unterstützten Format eingeben. Hexadezimalziffern müssen ASCII sein; falsch gesetzte Bindestriche, verschachtelte Umhüllungen und innere Leerzeichen sind unzulässig."
+    },
+    "kinds": {
+      "standard": "Gewöhnliche UUID",
+      "nil": "Nil — alle Bits null",
+      "max": "Max — alle Bits eins"
+    },
+    "variants": {
+      "ncs": "NCS-Kompatibilität (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Microsoft-Kompatibilität (110x)",
+      "reserved": "Für künftige Nutzung reserviert (111x)"
+    },
+    "versions": {
+      "v1": "Gregorianische Zeit",
+      "v2": "DCE-Sicherheit",
+      "v3": "Namensbasiert, MD5",
+      "v4": "Zufällig",
+      "v5": "Namensbasiert, SHA-1",
+      "v6": "Umsortierte gregorianische Zeit",
+      "v7": "Unix-Zeit",
+      "v8": "Benutzerdefiniertes Format",
+      "unknown": "Reservierte Version"
+    },
+    "canonical": "Kanonische UUID",
+    "compact": "Kompakte Hexadezimaldarstellung",
+    "urn": "UUID-URN",
+    "kind": "Sonderwert",
+    "variant": "Variante",
+    "version": "Version",
+    "utc": "Zeitstempel (UTC)",
+    "unix": "Unix-Millisekunden (abgerundet)",
+    "ticks": "100-ns-Schritte seit 1582-10-15",
+    "sequence": "Taktsequenz",
+    "node": "Knotenkennung"
+  }
+}

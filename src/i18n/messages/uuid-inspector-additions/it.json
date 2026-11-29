@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "Analizzatore UUID",
+      "description": "Analizza versioni e varianti UUID, normalizza stringhe GUID ed estrai localmente i timestamp esatti di v1, v6 e v7.",
+      "meta": {
+        "title": "Analizzatore UUID",
+        "description": "Analizza versioni e varianti UUID, normalizza stringhe GUID ed estrai localmente i timestamp esatti di v1, v6 e v7.",
+        "keywords": "analizzatore UUID,decodificatore GUID,versione UUID,variante UUID,timestamp UUID v7,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID o GUID",
+    "hint": "Accetta UUID con trattini, 32 cifre esadecimali, GUID con trattini tra parentesi graffe o urn:uuid: seguito da un UUID con trattini. Ignora maiuscole e spazi esterni. Limite: 200 unità UTF-16.",
+    "run": "Analizza UUID",
+    "help": "Controlla la struttura e identifica Nil, Max, varianti e bit di versione. Interpreta solo le versioni 1–8 della variante RFC; le altre sono riservate. Non dimostra unicità, casualità, origine o autenticità. Non accetta l’ordine binario dei byte dei GUID Windows.",
+    "timeHelp": "Interpreta solo i timestamp RFC v1, v6 e v7. UTC mantiene una precisione di 100 ns per v1/v6; i millisecondi Unix sono arrotondati per difetto. Il valore codificato non prova l’ora di creazione. I bit inferiori al millisecondo di v7 non vengono decodificati.",
+    "nodeHelp": "V1/v6 espongono una sequenza di clock a 14 bit e un identificatore di nodo a 48 bit. Il nodo può essere casuale e non è necessariamente un indirizzo MAC. V2 usa una struttura diversa e non viene decodificata.",
+    "notApplicable": "Non applicabile",
+    "report": "Copia o scarica il rapporto",
+    "empty": "Inserisci un UUID e analizzalo per visualizzarne i campi.",
+    "noTime": "Questo valore non contiene un timestamp supportato.",
+    "errors": {
+      "limit": "Usa al massimo 200 unità UTF-16.",
+      "empty": "Inserisci un UUID da analizzare.",
+      "format": "Inserisci un solo UUID in un formato supportato. Le cifre esadecimali devono essere ASCII; non sono ammessi trattini fuori posto, delimitatori annidati o spazi interni."
+    },
+    "kinds": {
+      "standard": "UUID ordinario",
+      "nil": "Nil — tutti i bit a zero",
+      "max": "Max — tutti i bit a uno"
+    },
+    "variants": {
+      "ncs": "Compatibilità NCS (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Compatibilità Microsoft (110x)",
+      "reserved": "Riservata per uso futuro (111x)"
+    },
+    "versions": {
+      "v1": "Tempo gregoriano",
+      "v2": "Sicurezza DCE",
+      "v3": "Basata sul nome, MD5",
+      "v4": "Casuale",
+      "v5": "Basata sul nome, SHA-1",
+      "v6": "Tempo gregoriano riordinato",
+      "v7": "Tempo Unix",
+      "v8": "Formato personalizzato",
+      "unknown": "Versione riservata"
+    },
+    "canonical": "UUID canonico",
+    "compact": "Esadecimale compatto",
+    "urn": "URN dell’UUID",
+    "kind": "Valore speciale",
+    "variant": "Variante",
+    "version": "Versione",
+    "utc": "Timestamp (UTC)",
+    "unix": "Millisecondi Unix (per difetto)",
+    "ticks": "Intervalli di 100 ns dal 1582-10-15",
+    "sequence": "Sequenza di clock",
+    "node": "Identificatore di nodo"
+  }
+}

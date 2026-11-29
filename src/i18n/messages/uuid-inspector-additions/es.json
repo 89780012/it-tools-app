@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "Inspector de UUID",
+      "description": "Examina versiones y variantes de UUID, normaliza cadenas GUID y extrae marcas de tiempo exactas de v1, v6 y v7 de forma local.",
+      "meta": {
+        "title": "Inspector de UUID",
+        "description": "Examina versiones y variantes de UUID, normaliza cadenas GUID y extrae marcas de tiempo exactas de v1, v6 y v7 de forma local.",
+        "keywords": "inspector UUID,decodificador GUID,versión UUID,variante UUID,marca de tiempo UUID v7,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID o GUID",
+    "hint": "Admite UUID con guiones, 32 dígitos hexadecimales, GUID con guiones entre llaves o urn:uuid: seguido de un UUID con guiones. Ignora mayúsculas y espacios exteriores. Límite: 200 unidades UTF-16.",
+    "run": "Inspeccionar UUID",
+    "help": "Comprueba la estructura e identifica Nil, Max, variantes y bits de versión. Solo interpreta las versiones 1–8 de la variante RFC; las demás están reservadas. No demuestra unicidad, aleatoriedad, origen ni autenticidad. No acepta el orden binario de bytes de GUID de Windows.",
+    "timeHelp": "Solo interpreta las marcas de tiempo de UUID RFC v1, v6 y v7. UTC conserva una precisión de 100 ns en v1/v6; los milisegundos Unix se redondean hacia abajo. El valor codificado no prueba la fecha de creación. No decodifica los bits de submilisegundos de v7.",
+    "nodeHelp": "V1/v6 muestran una secuencia de reloj de 14 bits y un identificador de nodo de 48 bits. El nodo puede ser aleatorio; no tiene por qué ser una dirección MAC. V2 usa otra estructura y no se decodifica.",
+    "notApplicable": "No corresponde",
+    "report": "Copiar o descargar informe",
+    "empty": "Introduce un UUID e inspecciónalo para ver sus campos.",
+    "noTime": "Este valor no contiene una marca de tiempo compatible.",
+    "errors": {
+      "limit": "Usa como máximo 200 unidades UTF-16.",
+      "empty": "Introduce un UUID para inspeccionarlo.",
+      "format": "Introduce un solo UUID en un formato admitido. Los dígitos hexadecimales deben ser ASCII; no se admiten guiones mal colocados, envolturas anidadas ni espacios internos."
+    },
+    "kinds": {
+      "standard": "UUID ordinario",
+      "nil": "Nil — todos los bits a cero",
+      "max": "Max — todos los bits a uno"
+    },
+    "variants": {
+      "ncs": "Compatibilidad NCS (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Compatibilidad Microsoft (110x)",
+      "reserved": "Reservada para uso futuro (111x)"
+    },
+    "versions": {
+      "v1": "Tiempo gregoriano",
+      "v2": "Seguridad DCE",
+      "v3": "Basada en nombre, MD5",
+      "v4": "Aleatoria",
+      "v5": "Basada en nombre, SHA-1",
+      "v6": "Tiempo gregoriano reordenado",
+      "v7": "Tiempo Unix",
+      "v8": "Formato personalizado",
+      "unknown": "Versión reservada"
+    },
+    "canonical": "UUID canónico",
+    "compact": "Hexadecimal compacto",
+    "urn": "URN del UUID",
+    "kind": "Valor especial",
+    "variant": "Variante",
+    "version": "Versión",
+    "utc": "Marca de tiempo (UTC)",
+    "unix": "Milisegundos Unix (hacia abajo)",
+    "ticks": "Intervalos de 100 ns desde 1582-10-15",
+    "sequence": "Secuencia de reloj",
+    "node": "Identificador de nodo"
+  }
+}

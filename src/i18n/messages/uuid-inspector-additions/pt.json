@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "Inspetor de UUID",
+      "description": "Examine versões e variantes de UUID, normalize cadeias GUID e extraia localmente os carimbos de tempo exatos de v1, v6 e v7.",
+      "meta": {
+        "title": "Inspetor de UUID",
+        "description": "Examine versões e variantes de UUID, normalize cadeias GUID e extraia localmente os carimbos de tempo exatos de v1, v6 e v7.",
+        "keywords": "inspetor UUID,descodificador GUID,versão UUID,variante UUID,carimbo de tempo UUID v7,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID ou GUID",
+    "hint": "Aceita UUID com hífenes, 32 dígitos hexadecimais, GUID com hífenes entre chavetas ou urn:uuid: seguido de UUID com hífenes. Ignora maiúsculas e espaços exteriores. Limite: 200 unidades UTF-16.",
+    "run": "Inspecionar UUID",
+    "help": "Verifica a estrutura e identifica Nil, Max, variantes e bits de versão. Interpreta apenas as versões 1–8 da variante RFC; as restantes estão reservadas. Não comprova unicidade, aleatoriedade, origem nem autenticidade. A ordem binária dos bytes de GUID do Windows não é aceite.",
+    "timeHelp": "Interpreta apenas carimbos de tempo RFC v1, v6 e v7. UTC mantém a precisão de 100 ns em v1/v6; os milissegundos Unix são arredondados para baixo. O valor codificado não comprova a data de criação. Os bits inferiores ao milissegundo de v7 não são descodificados.",
+    "nodeHelp": "V1/v6 expõem uma sequência de relógio de 14 bits e um identificador de nó de 48 bits. O nó pode ser aleatório; não é necessariamente um endereço MAC. V2 tem outra estrutura e não é descodificada.",
+    "notApplicable": "Não aplicável",
+    "report": "Copiar ou descarregar relatório",
+    "empty": "Introduza um UUID e inspecione-o para ver os campos.",
+    "noTime": "Este valor não contém um carimbo de tempo suportado.",
+    "errors": {
+      "limit": "Use no máximo 200 unidades UTF-16.",
+      "empty": "Introduza um UUID para inspecionar.",
+      "format": "Introduza um único UUID num formato suportado. Os dígitos hexadecimais devem ser ASCII; não são aceites hífenes mal colocados, delimitadores aninhados nem espaços internos."
+    },
+    "kinds": {
+      "standard": "UUID comum",
+      "nil": "Nil — todos os bits a zero",
+      "max": "Max — todos os bits a um"
+    },
+    "variants": {
+      "ncs": "Compatibilidade NCS (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Compatibilidade Microsoft (110x)",
+      "reserved": "Reservada para uso futuro (111x)"
+    },
+    "versions": {
+      "v1": "Tempo gregoriano",
+      "v2": "Segurança DCE",
+      "v3": "Baseada no nome, MD5",
+      "v4": "Aleatória",
+      "v5": "Baseada no nome, SHA-1",
+      "v6": "Tempo gregoriano reordenado",
+      "v7": "Tempo Unix",
+      "v8": "Formato personalizado",
+      "unknown": "Versão reservada"
+    },
+    "canonical": "UUID canónico",
+    "compact": "Hexadecimal compacto",
+    "urn": "URN do UUID",
+    "kind": "Valor especial",
+    "variant": "Variante",
+    "version": "Versão",
+    "utc": "Carimbo de tempo (UTC)",
+    "unix": "Milissegundos Unix (arredondados para baixo)",
+    "ticks": "Intervalos de 100 ns desde 1582-10-15",
+    "sequence": "Sequência de relógio",
+    "node": "Identificador de nó"
+  }
+}

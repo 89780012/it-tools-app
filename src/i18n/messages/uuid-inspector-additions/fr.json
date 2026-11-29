@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "uuid-inspector": {
+      "name": "Analyseur UUID",
+      "description": "Analysez les versions et variantes UUID, normalisez les chaînes GUID et extrayez localement les horodatages précis des versions v1, v6 et v7.",
+      "meta": {
+        "title": "Analyseur UUID",
+        "description": "Analysez les versions et variantes UUID, normalisez les chaînes GUID et extrayez localement les horodatages précis des versions v1, v6 et v7.",
+        "keywords": "analyseur UUID,décodeur GUID,version UUID,variante UUID,horodatage UUID v7,RFC 9562"
+      }
+    }
+  },
+  "uuidInspector": {
+    "input": "UUID ou GUID",
+    "hint": "Accepte un UUID avec tirets, 32 chiffres hexadécimaux, un GUID avec tirets entre accolades ou urn:uuid: suivi d’un UUID avec tirets. La casse et les espaces extérieurs sont ignorés. Limite : 200 unités UTF-16.",
+    "run": "Analyser l’UUID",
+    "help": "Vérifie la structure et identifie Nil, Max, les variantes et les bits de version. Seules les versions 1–8 de la variante RFC sont interprétées ; les autres sont réservées. Ne prouve ni unicité, ni caractère aléatoire, ni origine, ni authenticité. L’ordre binaire des octets des GUID Windows n’est pas accepté.",
+    "timeHelp": "Seuls les horodatages RFC v1, v6 et v7 sont interprétés. UTC conserve une précision de 100 ns pour v1/v6 ; les millisecondes Unix sont arrondies vers le bas. La valeur encodée ne prouve pas la date de création. Les bits de sous-milliseconde de v7 ne sont pas décodés.",
+    "nodeHelp": "V1/v6 exposent une séquence d’horloge de 14 bits et un identifiant de nœud de 48 bits. Le nœud peut être aléatoire et n’est pas forcément une adresse MAC. V2 utilise une autre structure et n’est pas décodée.",
+    "notApplicable": "Sans objet",
+    "report": "Copier ou télécharger le rapport",
+    "empty": "Saisissez un UUID puis analysez-le pour afficher ses champs.",
+    "noTime": "Aucun horodatage pris en charge n’est disponible pour cette valeur.",
+    "errors": {
+      "limit": "Utilisez au maximum 200 unités UTF-16.",
+      "empty": "Saisissez un UUID à analyser.",
+      "format": "Saisissez un seul UUID dans un format accepté. Les chiffres hexadécimaux doivent être ASCII ; les tirets mal placés, enveloppes imbriquées et espaces internes sont refusés."
+    },
+    "kinds": {
+      "standard": "UUID ordinaire",
+      "nil": "Nil — tous les bits à zéro",
+      "max": "Max — tous les bits à un"
+    },
+    "variants": {
+      "ncs": "Compatibilité NCS (0xxx)",
+      "rfc": "RFC 9562 / RFC 4122 (10xx)",
+      "microsoft": "Compatibilité Microsoft (110x)",
+      "reserved": "Réservée à un usage futur (111x)"
+    },
+    "versions": {
+      "v1": "Temps grégorien",
+      "v2": "Sécurité DCE",
+      "v3": "Fondée sur un nom, MD5",
+      "v4": "Aléatoire",
+      "v5": "Fondée sur un nom, SHA-1",
+      "v6": "Temps grégorien réordonné",
+      "v7": "Temps Unix",
+      "v8": "Format personnalisé",
+      "unknown": "Version réservée"
+    },
+    "canonical": "UUID canonique",
+    "compact": "Hexadécimal compact",
+    "urn": "URN de l’UUID",
+    "kind": "Valeur spéciale",
+    "variant": "Variante",
+    "version": "Version",
+    "utc": "Horodatage (UTC)",
+    "unix": "Millisecondes Unix (arrondi inférieur)",
+    "ticks": "Intervalles de 100 ns depuis 1582-10-15",
+    "sequence": "Séquence d’horloge",
+    "node": "Identifiant de nœud"
+  }
+}
