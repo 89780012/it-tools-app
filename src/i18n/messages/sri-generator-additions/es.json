@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "Generador y verificador de integridad SRI",
+      "description": "Genera metadatos SRI SHA-256, SHA-384 y SHA-512 a partir de texto o archivos locales y verifica con el algoritmo más fuerte indicado.",
+      "meta": {
+        "title": "Generador y verificador de integridad SRI",
+        "description": "Genera metadatos SRI SHA-256, SHA-384 y SHA-512 a partir de texto o archivos locales y verifica con el algoritmo más fuerte indicado.",
+        "keywords": "generador SRI,integridad de subrecursos,verificar integridad,SHA384,SHA512,hash de scripts CDN"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "Origen de los datos",
+    "textMode": "Texto UTF-8",
+    "fileMode": "Archivo local",
+    "text": "Texto del recurso",
+    "file": "Archivo del recurso",
+    "metadata": "Metadatos integrity esperados (opcional)",
+    "inputHelp": "El texto se codifica en UTF-8 sin quitar espacios; puede estar vacío. El campo normaliza los saltos de línea a LF. Para conservar los bytes exactos, elige un archivo de hasta 10 MiB. Límite de texto: 1 000 000 de unidades UTF-16.",
+    "metadataHelp": "Pega solo valores del atributo integrity, separados por espacios en blanco ASCII. Se admiten tokens sha256, sha384 y sha512 en Base64 estándar canónico con el relleno necesario. Se rechazan otros algoritmos, resúmenes sin relleno, Base64 para URL, opciones y HTML. Máximo: 100 tokens y 8192 unidades UTF-16.",
+    "run": "Generar / verificar",
+    "working": "Calculando…",
+    "help": "Copia uno o los tres tokens en un atributo HTML integrity. Los scripts y las hojas de estilo de otro origen también necesitan una respuesta CORS adecuada y normalmente crossorigin=\"anonymous\". No se consultan URL; solo se comprueban los bytes aportados, no la respuesta actual de una CDN.",
+    "strongestHelp": "Se verifica únicamente con el algoritmo más fuerte indicado: SHA-512, SHA-384 y SHA-256, en ese orden. Basta con que coincida un token de esa fuerza; una coincidencia más débil no anula una discrepancia más fuerte. El hash no acredita la identidad del autor.",
+    "bytes": "Número de bytes",
+    "match": "La integridad coincide",
+    "mismatch": "La integridad no coincide",
+    "strongest": "Algoritmo de verificación",
+    "output": "Metadatos integrity (los tres algoritmos)",
+    "empty": "Introduce texto o elige un archivo para generar sus metadatos de integridad.",
+    "errors": {
+      "textLimit": "Usa como máximo 1 000 000 de unidades UTF-16 de texto.",
+      "size": "Elige un archivo de hasta 10 MiB.",
+      "metadataLimit": "Usa como máximo 100 tokens y 8192 unidades UTF-16.",
+      "metadataFormat": "Usa solo tokens sha256, sha384 o sha512 con un resumen Base64 estándar canónico y el relleno necesario; sin HTML, opciones ni otros algoritmos.",
+      "unavailable": "Web Crypto no está disponible o falló el cálculo. Usa un navegador compatible con SHA-256/384/512 mediante HTTPS o localhost.",
+      "fileRequired": "Primero elige un archivo local del recurso.",
+      "read": "No se pudo leer el archivo. Selecciónalo de nuevo e inténtalo otra vez."
+    },
+    "guide": "Uso y reglas de verificación"
+  }
+}

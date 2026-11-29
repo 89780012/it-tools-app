@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "子资源完整性（SRI）生成与校验器",
+      "description": "从文本或本地文件生成 SHA-256、SHA-384 和 SHA-512 SRI 元数据，并使用提供的最强算法校验完整性。",
+      "meta": {
+        "title": "子资源完整性（SRI）生成与校验器",
+        "description": "从文本或本地文件生成 SHA-256、SHA-384 和 SHA-512 SRI 元数据，并使用提供的最强算法校验完整性。",
+        "keywords": "SRI生成器,子资源完整性,integrity校验,SHA384,SHA512,CDN脚本哈希"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "输入来源",
+    "textMode": "UTF-8 文本",
+    "fileMode": "本地文件",
+    "text": "资源文本",
+    "file": "资源文件",
+    "metadata": "预期 integrity 元数据（可选）",
+    "inputHelp": "文本按 UTF-8 编码，保留首尾空白，允许空文本。文本框将换行规范为 LF。需要精确文件字节时请选择文件（最大 10 MiB）。文本上限为 1,000,000 个 UTF-16 单元。",
+    "metadataHelp": "只粘贴 integrity 属性值，以 ASCII 空白分隔。支持 sha256、sha384、sha512 的标准 Base64 规范形式，须保留所需填充。不接受其他算法、缺少填充的摘要、URL 安全 Base64、选项和 HTML。最多 100 项、8192 个 UTF-16 单元。",
+    "run": "生成 / 校验",
+    "working": "正在计算…",
+    "help": "将生成的值复制到 HTML 的 integrity 属性，可用一种或全部三种算法。跨域脚本和样式表还需要合适的 CORS 响应，通常应设置 crossorigin=\"anonymous\"。本工具不请求 URL，只校验提供的字节，不检查 CDN 实时响应。",
+    "strongestHelp": "校验只使用提供的最强算法，优先顺序为 SHA-512、SHA-384、SHA-256。同一强度任一摘要匹配即通过；较弱算法匹配不能覆盖较强算法不匹配。哈希匹配不能证明资源发布者身份。",
+    "bytes": "字节数",
+    "match": "完整性匹配",
+    "mismatch": "完整性不匹配",
+    "strongest": "校验采用的算法",
+    "output": "Integrity 元数据（三种算法）",
+    "empty": "输入文本或选择文件，然后生成完整性元数据。",
+    "errors": {
+      "textLimit": "文本不能超过 1,000,000 个 UTF-16 单元。",
+      "size": "请选择不超过 10 MiB 的文件。",
+      "metadataLimit": "完整性元数据最多 100 项、8192 个 UTF-16 单元。",
+      "metadataFormat": "请仅使用 sha256、sha384 或 sha512 加标准 Base64 规范摘要，并保留所需填充；不接受 HTML、选项或其他算法。",
+      "unavailable": "Web Crypto 不可用或哈希计算失败。请通过 HTTPS 或 localhost 使用支持 SHA-256/384/512 的浏览器。",
+      "fileRequired": "请先选择本地资源文件。",
+      "read": "无法读取文件，请重新选择后重试。"
+    },
+    "guide": "使用说明与校验规则"
+  }
+}

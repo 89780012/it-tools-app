@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "Subresource Integrity Generator & Checker",
+      "description": "Generate SHA-256, SHA-384 and SHA-512 SRI metadata from text or local files, and verify integrity using the strongest supplied algorithm.",
+      "meta": {
+        "title": "Subresource Integrity Generator & Checker",
+        "description": "Generate SHA-256, SHA-384 and SHA-512 SRI metadata from text or local files, and verify integrity using the strongest supplied algorithm.",
+        "keywords": "SRI generator,subresource integrity,integrity checker,SHA384,SHA512,CDN script hash"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "Input source",
+    "textMode": "UTF-8 text",
+    "fileMode": "Local file",
+    "text": "Resource text",
+    "file": "Resource file",
+    "metadata": "Expected integrity metadata (optional)",
+    "inputHelp": "Text is encoded as UTF-8 without trimming; empty text is valid. The text box normalizes line endings to LF. For exact file bytes, choose a file (up to 10 MiB). Text limit: 1,000,000 UTF-16 units.",
+    "metadataHelp": "Paste only integrity attribute values, separated by ASCII whitespace. Supports canonical padded standard Base64 tokens for sha256, sha384 and sha512. Other algorithms, unpadded digests, URL-safe Base64, options and HTML are rejected. Limits: 100 tokens and 8192 UTF-16 units.",
+    "run": "Generate / verify",
+    "working": "Calculating…",
+    "help": "Copy the generated tokens into an HTML integrity attribute; one or all three may be used. Cross-origin scripts and stylesheets also need a suitable CORS response and usually crossorigin=\"anonymous\". No URLs are fetched; this checks supplied bytes, not a live CDN response.",
+    "strongestHelp": "Verification uses only the strongest supplied algorithm: SHA-512, then SHA-384, then SHA-256. Any matching token at that strength passes; a weaker match cannot override a stronger mismatch. A matching hash does not establish who published the resource.",
+    "bytes": "Byte count",
+    "match": "Integrity matches",
+    "mismatch": "Integrity does not match",
+    "strongest": "Algorithm used for verification",
+    "output": "Integrity metadata (all three algorithms)",
+    "empty": "Choose text or a file, then generate its integrity metadata.",
+    "errors": {
+      "textLimit": "Use at most 1,000,000 UTF-16 text units.",
+      "size": "Choose a file no larger than 10 MiB.",
+      "metadataLimit": "Use at most 100 integrity tokens and 8192 UTF-16 units.",
+      "metadataFormat": "Use only sha256, sha384 or sha512 tokens with a canonical standard Base64 digest and required padding; no HTML, options or other algorithms.",
+      "unavailable": "Web Crypto is unavailable or hashing failed. Use a browser with SHA-256/384/512 support over HTTPS or localhost.",
+      "fileRequired": "Choose a local resource file first.",
+      "read": "The file could not be read. Choose it again and retry."
+    },
+    "guide": "Usage and verification rules"
+  }
+}

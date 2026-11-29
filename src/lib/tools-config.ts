@@ -148,6 +148,7 @@ export const toolsConfig: ToolCategory[] = [
     ['image-to-dot-matrix', 'grid-3x3'],
   ]),
   category('crypto', 'crypto', 'shield', [
+    ['sri-generator', 'shield-check'],
     ['totp-generator', 'key'],
     ['jwt-decoder', 'key'],
     ['nginx-certificate-generator', 'shield-check'],

@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "Gerador e verificador de integridade SRI",
+      "description": "Gere metadados SRI SHA-256, SHA-384 e SHA-512 a partir de texto ou arquivos locais e verifique com o algoritmo fornecido mais forte.",
+      "meta": {
+        "title": "Gerador e verificador de integridade SRI",
+        "description": "Gere metadados SRI SHA-256, SHA-384 e SHA-512 a partir de texto ou arquivos locais e verifique com o algoritmo fornecido mais forte.",
+        "keywords": "gerador SRI,integridade de sub-recursos,verificar integridade,SHA384,SHA512,hash de script CDN"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "Origem dos dados",
+    "textMode": "Texto UTF-8",
+    "fileMode": "Arquivo local",
+    "text": "Texto do recurso",
+    "file": "Arquivo do recurso",
+    "metadata": "Metadados integrity esperados (opcional)",
+    "inputHelp": "O texto é codificado em UTF-8 sem remover espaços; texto vazio é válido. O campo normaliza as quebras de linha para LF. Para preservar os bytes exatos, escolha um arquivo de até 10 MiB. Limite de texto: 1.000.000 de unidades UTF-16.",
+    "metadataHelp": "Cole apenas valores do atributo integrity, separados por espaços em branco ASCII. Aceita tokens sha256, sha384 e sha512 em Base64 padrão canônico com o preenchimento necessário. Rejeita outros algoritmos, resumos sem preenchimento, Base64 para URL, opções e HTML. Limites: 100 tokens e 8192 unidades UTF-16.",
+    "run": "Gerar / verificar",
+    "working": "Calculando…",
+    "help": "Copie um ou os três tokens para o atributo HTML integrity. Scripts e folhas de estilo de outra origem também precisam de uma resposta CORS adequada e geralmente de crossorigin=\"anonymous\". Nenhuma URL é acessada; são verificados apenas os bytes fornecidos, não a resposta atual de uma CDN.",
+    "strongestHelp": "A verificação usa apenas o algoritmo fornecido mais forte: SHA-512, depois SHA-384 e SHA-256. Basta um token correspondente dessa força; uma correspondência mais fraca não anula uma divergência mais forte. O hash não comprova a identidade de quem publicou o recurso.",
+    "bytes": "Número de bytes",
+    "match": "A integridade corresponde",
+    "mismatch": "A integridade não corresponde",
+    "strongest": "Algoritmo de verificação",
+    "output": "Metadados integrity (os três algoritmos)",
+    "empty": "Digite texto ou escolha um arquivo e gere seus metadados de integridade.",
+    "errors": {
+      "textLimit": "Use no máximo 1.000.000 de unidades UTF-16 de texto.",
+      "size": "Escolha um arquivo de até 10 MiB.",
+      "metadataLimit": "Use no máximo 100 tokens e 8192 unidades UTF-16.",
+      "metadataFormat": "Use apenas tokens sha256, sha384 ou sha512 com resumo Base64 padrão canônico e o preenchimento necessário; sem HTML, opções ou outros algoritmos.",
+      "unavailable": "Web Crypto indisponível ou falha no cálculo. Use um navegador com SHA-256/384/512 por HTTPS ou localhost.",
+      "fileRequired": "Primeiro escolha um arquivo local do recurso.",
+      "read": "Não foi possível ler o arquivo. Selecione-o novamente e tente outra vez."
+    },
+    "guide": "Uso e regras de verificação"
+  }
+}

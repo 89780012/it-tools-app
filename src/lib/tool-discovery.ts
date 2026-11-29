@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'sri-generator': 'SRI subresource integrity SHA256 SHA384 SHA512 base64 script stylesheet CDN integrity attribute verify checksum 子资源完整性 校验 哈希 资源完整性',
   'floating-point-converter': 'IEEE 754 float float32 float64 double single precision floating point hex binary bits exponent mantissa significand NaN infinity subnormal 浮点数 单精度 双精度 指数 尾数 非规格化',
   'uuid-inspector': 'UUID GUID RFC 9562 RFC 4122 decode decoder inspect inspector validate version variant v1 v6 v7 timestamp node UUID解析 全局唯一标识符 版本 变体 时间戳',
   'dependency-sorter': 'topological sort dependency graph DAG cycle build task execution order prerequisites parallel layers 拓扑排序 依赖关系 有向图 环路 循环依赖 构建顺序 并行层级',
@@ -86,6 +87,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['sri-generator', 'file-hash', 'sha256-hash', 'base64-encoder-decoder', 'http-header-parser'],
   ['floating-point-converter', 'number-base-converter', 'hex-encoder-decoder', 'fraction-calculator'],
   ['uuid-inspector', 'uuid-generator', 'time-converter', 'mac-address-converter'],
   ['dependency-sorter', 'json-formatter', 'json-schema-validator', 'docker-run-to-compose'],

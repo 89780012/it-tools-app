@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "Generatore e verifica dell’integrità SRI",
+      "description": "Genera metadati SRI SHA-256, SHA-384 e SHA-512 da testo o file locali e verifica l’integrità con l’algoritmo fornito più forte.",
+      "meta": {
+        "title": "Generatore e verifica dell’integrità SRI",
+        "description": "Genera metadati SRI SHA-256, SHA-384 e SHA-512 da testo o file locali e verifica l’integrità con l’algoritmo fornito più forte.",
+        "keywords": "generatore SRI,integrità delle sottorisorse,verifica integrità,SHA384,SHA512,hash script CDN"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "Origine dei dati",
+    "textMode": "Testo UTF-8",
+    "fileMode": "File locale",
+    "text": "Testo della risorsa",
+    "file": "File della risorsa",
+    "metadata": "Metadati integrity attesi (facoltativo)",
+    "inputHelp": "Il testo viene codificato in UTF-8 senza eliminare spazi; è valido anche vuoto. Il campo normalizza i fine riga in LF. Per i byte esatti, scegli un file fino a 10 MiB. Limite del testo: 1.000.000 di unità UTF-16.",
+    "metadataHelp": "Incolla solo valori dell’attributo integrity separati da spazi bianchi ASCII. Sono ammessi token sha256, sha384 e sha512 in Base64 standard canonico con il padding necessario. Altri algoritmi, digest senza padding, Base64 per URL, opzioni e HTML vengono rifiutati. Limiti: 100 token e 8192 unità UTF-16.",
+    "run": "Genera / verifica",
+    "working": "Calcolo in corso…",
+    "help": "Copia uno o tutti e tre i token nell’attributo HTML integrity. Script e fogli di stile di un’altra origine richiedono anche una risposta CORS adeguata e in genere crossorigin=\"anonymous\". Non vengono richiesti URL: si verificano solo i byte forniti, non la risposta attuale di una CDN.",
+    "strongestHelp": "La verifica usa solo l’algoritmo fornito più forte: SHA-512, poi SHA-384, poi SHA-256. Basta un token corrispondente di tale forza; una corrispondenza più debole non annulla una mancata corrispondenza più forte. L’hash non dimostra l’identità dell’editore.",
+    "bytes": "Numero di byte",
+    "match": "L’integrità corrisponde",
+    "mismatch": "L’integrità non corrisponde",
+    "strongest": "Algoritmo di verifica",
+    "output": "Metadati integrity (tutti e tre gli algoritmi)",
+    "empty": "Inserisci testo o scegli un file, quindi genera i metadati di integrità.",
+    "errors": {
+      "textLimit": "Usa al massimo 1.000.000 di unità UTF-16 di testo.",
+      "size": "Scegli un file non superiore a 10 MiB.",
+      "metadataLimit": "Usa al massimo 100 token e 8192 unità UTF-16.",
+      "metadataFormat": "Usa solo token sha256, sha384 o sha512 con digest Base64 standard canonico e il padding necessario; niente HTML, opzioni o altri algoritmi.",
+      "unavailable": "Web Crypto non è disponibile o il calcolo non è riuscito. Usa un browser con SHA-256/384/512 tramite HTTPS o localhost.",
+      "fileRequired": "Scegli prima un file locale della risorsa.",
+      "read": "Impossibile leggere il file. Selezionalo di nuovo e riprova."
+    },
+    "guide": "Uso e regole di verifica"
+  }
+}

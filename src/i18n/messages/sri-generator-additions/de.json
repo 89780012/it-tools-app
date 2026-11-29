@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "SRI-Generator und Integritätsprüfung",
+      "description": "Erzeuge SRI-Metadaten mit SHA-256, SHA-384 und SHA-512 aus Text oder lokalen Dateien und prüfe sie mit dem stärksten angegebenen Algorithmus.",
+      "meta": {
+        "title": "SRI-Generator und Integritätsprüfung",
+        "description": "Erzeuge SRI-Metadaten mit SHA-256, SHA-384 und SHA-512 aus Text oder lokalen Dateien und prüfe sie mit dem stärksten angegebenen Algorithmus.",
+        "keywords": "SRI Generator,Subresource Integrity,Integritätsprüfung,SHA384,SHA512,CDN Skript Hash"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "Eingabequelle",
+    "textMode": "UTF-8-Text",
+    "fileMode": "Lokale Datei",
+    "text": "Ressourcentext",
+    "file": "Ressourcendatei",
+    "metadata": "Erwartete integrity-Metadaten (optional)",
+    "inputHelp": "Text wird ohne Entfernen von Leerzeichen als UTF-8 kodiert; leerer Text ist gültig. Das Textfeld vereinheitlicht Zeilenenden zu LF. Für exakte Dateibytes eine Datei bis 10 MiB wählen. Textlimit: 1.000.000 UTF-16-Einheiten.",
+    "metadataHelp": "Nur Werte des integrity-Attributs einfügen, getrennt durch ASCII-Leerraum. Erlaubt sind sha256, sha384 und sha512 mit kanonischem Standard-Base64 und erforderlichem Padding. Andere Algorithmen, fehlendes Padding, URL-sicheres Base64, Optionen und HTML werden abgelehnt. Maximal 100 Tokens und 8192 UTF-16-Einheiten.",
+    "run": "Erzeugen / prüfen",
+    "working": "Wird berechnet…",
+    "help": "Ein oder alle drei Tokens in das HTML-Attribut integrity kopieren. Skripte und Stylesheets anderer Ursprünge benötigen zudem eine passende CORS-Antwort und meist crossorigin=\"anonymous\". Es werden keine URLs abgerufen; geprüft werden nur die eingegebenen Bytes, keine aktuelle CDN-Antwort.",
+    "strongestHelp": "Zur Prüfung zählt nur der stärkste angegebene Algorithmus: zuerst SHA-512, dann SHA-384, dann SHA-256. Ein passendes Token dieser Stärke genügt; ein schwächerer Treffer hebt eine stärkere Abweichung nicht auf. Ein passender Hash belegt nicht die Identität des Herausgebers.",
+    "bytes": "Byteanzahl",
+    "match": "Integrität stimmt überein",
+    "mismatch": "Integrität stimmt nicht überein",
+    "strongest": "Verwendeter Prüfalgorithmus",
+    "output": "integrity-Metadaten (alle drei Algorithmen)",
+    "empty": "Text eingeben oder eine Datei wählen und Integritätsmetadaten erzeugen.",
+    "errors": {
+      "textLimit": "Höchstens 1.000.000 UTF-16-Einheiten Text verwenden.",
+      "size": "Eine Datei bis 10 MiB wählen.",
+      "metadataLimit": "Höchstens 100 Tokens und 8192 UTF-16-Einheiten verwenden.",
+      "metadataFormat": "Nur sha256-, sha384- oder sha512-Tokens mit kanonischem Standard-Base64 und erforderlichem Padding verwenden; kein HTML, keine Optionen oder anderen Algorithmen.",
+      "unavailable": "Web Crypto ist nicht verfügbar oder die Berechnung ist fehlgeschlagen. Einen Browser mit SHA-256/384/512 über HTTPS oder localhost verwenden.",
+      "fileRequired": "Zuerst eine lokale Ressourcendatei wählen.",
+      "read": "Die Datei konnte nicht gelesen werden. Erneut auswählen und wiederholen."
+    },
+    "guide": "Verwendung und Prüfregeln"
+  }
+}

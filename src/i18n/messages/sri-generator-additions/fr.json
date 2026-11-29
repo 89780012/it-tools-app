@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "sri-generator": {
+      "name": "Générateur et vérificateur d’intégrité SRI",
+      "description": "Générez les métadonnées SRI SHA-256, SHA-384 et SHA-512 d’un texte ou d’un fichier local et vérifiez-les avec l’algorithme fourni le plus fort.",
+      "meta": {
+        "title": "Générateur et vérificateur d’intégrité SRI",
+        "description": "Générez les métadonnées SRI SHA-256, SHA-384 et SHA-512 d’un texte ou d’un fichier local et vérifiez-les avec l’algorithme fourni le plus fort.",
+        "keywords": "générateur SRI,intégrité des sous-ressources,vérification intégrité,SHA384,SHA512,empreinte script CDN"
+      }
+    }
+  },
+  "sriGenerator": {
+    "mode": "Source des données",
+    "textMode": "Texte UTF-8",
+    "fileMode": "Fichier local",
+    "text": "Texte de la ressource",
+    "file": "Fichier de la ressource",
+    "metadata": "Métadonnées integrity attendues (facultatif)",
+    "inputHelp": "Le texte est encodé en UTF-8 sans supprimer les espaces ; un texte vide est valide. Le champ normalise les fins de ligne en LF. Pour préserver les octets exacts, choisissez un fichier de 10 Mio maximum. Texte limité à 1 000 000 d’unités UTF-16.",
+    "metadataHelp": "Collez uniquement des valeurs de l’attribut integrity, séparées par des espaces blancs ASCII. Les jetons sha256, sha384 et sha512 en Base64 standard canonique avec le remplissage requis sont acceptés. Autres algorithmes, remplissage manquant, Base64 pour URL, options et HTML sont refusés. Limites : 100 jetons et 8192 unités UTF-16.",
+    "run": "Générer / vérifier",
+    "working": "Calcul en cours…",
+    "help": "Copiez un ou les trois jetons dans l’attribut HTML integrity. Les scripts et feuilles de style d’une autre origine nécessitent aussi une réponse CORS adaptée et généralement crossorigin=\"anonymous\". Aucune URL n’est consultée : seuls les octets fournis sont vérifiés, pas la réponse actuelle d’un CDN.",
+    "strongestHelp": "Seul l’algorithme fourni le plus fort est retenu : SHA-512, puis SHA-384, puis SHA-256. Un jeton correspondant de cette force suffit ; une correspondance plus faible ne compense pas un échec plus fort. L’empreinte ne prouve pas l’identité de l’éditeur.",
+    "bytes": "Nombre d’octets",
+    "match": "L’intégrité correspond",
+    "mismatch": "L’intégrité ne correspond pas",
+    "strongest": "Algorithme de vérification",
+    "output": "Métadonnées integrity (les trois algorithmes)",
+    "empty": "Saisissez du texte ou choisissez un fichier, puis générez ses métadonnées d’intégrité.",
+    "errors": {
+      "textLimit": "Utilisez au maximum 1 000 000 d’unités UTF-16 de texte.",
+      "size": "Choisissez un fichier de 10 Mio maximum.",
+      "metadataLimit": "Utilisez au maximum 100 jetons et 8192 unités UTF-16.",
+      "metadataFormat": "Utilisez uniquement sha256, sha384 ou sha512 avec une empreinte Base64 standard canonique et le remplissage requis, sans HTML, options ni autre algorithme.",
+      "unavailable": "Web Crypto est indisponible ou le calcul a échoué. Utilisez un navigateur compatible SHA-256/384/512 via HTTPS ou localhost.",
+      "fileRequired": "Choisissez d’abord un fichier local de ressource.",
+      "read": "Impossible de lire le fichier. Sélectionnez-le à nouveau et réessayez."
+    },
+    "guide": "Utilisation et règles de vérification"
+  }
+}
