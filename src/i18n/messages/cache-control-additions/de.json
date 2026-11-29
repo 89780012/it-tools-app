@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "cache-control-analyzer": {
+      "name": "HTTP-Cache-Control-Analyse",
+      "description": "Antwortdirektiven, angegebene Gültigkeitszeiten und Konflikte lokal prüfen. Die geparsten Daten als JSON kopieren oder herunterladen.",
+      "meta": {
+        "title": "Cache-Control analysieren — HTTP-Antwortcache",
+        "description": "Cache-Control-Antwortheader im Browser analysieren: max-age, s-maxage, no-cache, no-store, zitierte Feldnamen und doppelte Direktiven prüfen und JSON exportieren.",
+        "keywords": "Cache-Control Analyse,HTTP Cache,max-age,s-maxage,CDN Cache,no-cache,no-store"
+      }
+    }
+  },
+  "cacheControl": {
+    "data": "Cache-Control-Wert der Antwort",
+    "run": "Analysieren",
+    "analysis": "Analyse",
+    "browser": "Angegebene Browser-Gültigkeit (max-age)",
+    "shared": "Angegebene Gültigkeit im gemeinsamen Cache (s-maxage, sonst max-age)",
+    "normalized": "Normalisierter Wert",
+    "notesTitle": "Hinweise zu Direktiven",
+    "output": "Geparste Details (JSON)",
+    "emptyResult": "Einen Antwortfeldwert eingeben und analysieren.",
+    "unspecified": "Nicht angegeben; andere HTTP-Regeln können gelten.",
+    "ambiguous": "Mehrdeutig: Gültigkeitsdirektive mehrfach vorhanden.",
+    "secondsValue": "{value} Sekunden",
+    "hint": "Eine Zeile einfügen, optional mit Cache-Control:. Mehrere Feldwerte durch Kommas verbinden. Höchstens 20.000 UTF-16-Einheiten und 100 Direktiven.",
+    "scope": "Analysiert Antwortdirektiven, keine tatsächliche Cachebarkeit oder verbleibende Frische. Status, Date, Age, Expires, Vary, Authentifizierung, Anfrageheader und Cache-Implementierung wirken ebenfalls mit. Es wird keine URL abgerufen.",
+    "rules": "Groß-/Kleinschreibung der Namen ist egal. Leere Kommaelemente werden ignoriert; Reihenfolge, Duplikate und zitierte Werte bleiben erhalten. Sekunden bleiben im JSON exakte Zeichenfolgen; null bedeutet fehlend, \"ambiguous\" mehrfach vorhanden. Reine Anfragedirektiven gelten als Erweiterungen. Qualifizierte private/no-cache-Felder werden nicht von jedem Cache unterstützt.",
+    "errors": {
+      "empty": "Mindestens eine Direktive eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 20.000 UTF-16-Einheiten.",
+      "directiveLimit": "Die Eingabe enthält mehr als 100 Direktiven.",
+      "syntax": "Ungültige Feldsyntax bei Zeichen {position}. Eine Zeile mit Kommatrennung und geschlossenen Anführungszeichen verwenden.",
+      "seconds": "Gültigkeits- und Veraltungsfenster benötigen nichtnegative ganze Sekunden (Zeichen {position}).",
+      "flagValue": "Diese Direktive erlaubt keinen Wert (Zeichen {position}).",
+      "fieldNames": "Werte von private/no-cache müssen zitierte, nichtleere Listen von HTTP-Feldnamen sein (Zeichen {position})."
+    },
+    "notes": {
+      "duplicate": "Mehrfache Direktiven: {names}. Mehrfache Frischeangaben sind ungültig; es wird weder der erste noch der letzte Wert gewählt. Andere Duplikate ebenfalls prüfen.",
+      "conflict": "public und private stehen zusammen. Die Absicht ist widersprüchlich; Richtlinie vor Verwendung prüfen.",
+      "no-store": "no-store verbietet die Speicherung dieser Antwort in Browser- und gemeinsamen Caches; Gültigkeitsangaben setzen dies nicht außer Kraft.",
+      "no-cache": "no-cache erlaubt Speicherung, verlangt aber erfolgreiche Validierung vor Wiederverwendung. Es bedeutet nicht „nicht speichern“.",
+      "no-cache-fields": "Qualifiziertes no-cache verlangt Validierung vor Wiederverwendung der benannten Felder; für andere Felder gelten die normalen Regeln.",
+      "private": "private ohne Feldnamen verbietet Speicherung in gemeinsamen Caches; der Browsercache darf weiterhin speichern.",
+      "private-fields": "Qualifiziertes private verlangt, dass gemeinsame Caches die benannten Felder vor Speicherung entfernen; Browsercaches dürfen sie behalten.",
+      "public": "public erlaubt gemeinsames Caching ausdrücklich, vorbehaltlich anderer Direktiven und HTTP-Regeln.",
+      "must-revalidate": "must-revalidate verbietet die Wiederverwendung veralteter Antworten ohne erfolgreiche Validierung, auch offline.",
+      "proxy-revalidate": "proxy-revalidate verlangt Validierung veralteter Antworten nur von gemeinsamen Caches.",
+      "s-maxage": "s-maxage ersetzt max-age/Expires in gemeinsamen Caches und umfasst die Anforderung von proxy-revalidate.",
+      "immutable": "immutable kann unnötige Validierung frischer Antworten vermeiden; es legt selbst keine Gültigkeitsdauer fest.",
+      "stale-while-revalidate": "stale-while-revalidate erlaubt veraltete Antworten während der Hintergrundvalidierung für die zusätzlichen Sekunden; diese verlängern nicht die Frische.",
+      "stale-if-error": "stale-if-error erlaubt veraltete Antworten bei zutreffenden Server-/Netzwerkfehlern für die zusätzlichen Sekunden, abhängig von Unterstützung und weiteren Einschränkungen.",
+      "must-understand": "must-understand beschränkt Speicherung auf Caches, die die Cacheregeln des Statuscodes verstehen. Meist mit no-store kombiniert; unterstützende Caches dürfen no-store bei verstandenen Regeln ignorieren.",
+      "unknown": "Erweiterungen oder reine Anfragedirektiven: {names}. Ihre Bedeutung wird nicht ausgewertet."
+    }
+  }
+}

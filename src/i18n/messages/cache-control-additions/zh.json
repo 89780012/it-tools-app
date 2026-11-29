@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "cache-control-analyzer": {
+      "name": "HTTP Cache-Control 分析器",
+      "description": "在本地检查响应缓存指令、声明的有效期与冲突设置，复制或下载解析后的 JSON。",
+      "meta": {
+        "title": "Cache-Control 分析器 — HTTP 响应缓存指令",
+        "description": "在浏览器中解析 Cache-Control 响应头，检查 max-age、s-maxage、no-cache、no-store、带引号字段及重复指令，并导出 JSON。",
+        "keywords": "Cache-Control 分析器,HTTP 缓存,缓存控制,max-age,s-maxage,CDN 缓存,no-cache,no-store"
+      }
+    }
+  },
+  "cacheControl": {
+    "data": "Cache-Control 响应字段值",
+    "run": "分析",
+    "analysis": "分析结果",
+    "browser": "声明的浏览器有效期（max-age）",
+    "shared": "声明的共享缓存有效期（优先 s-maxage，否则 max-age）",
+    "normalized": "规范化字段值",
+    "notesTitle": "指令说明",
+    "output": "解析详情（JSON）",
+    "emptyResult": "输入响应字段值后进行分析。",
+    "unspecified": "未指定；其他 HTTP 规则仍可能生效。",
+    "ambiguous": "存在歧义：有效期指令重复。",
+    "secondsValue": "{value} 秒",
+    "hint": "粘贴一行内容，可包含 Cache-Control: 前缀。多个字段值请用逗号合并。最多 20000 个 UTF-16 单元、100 条指令。",
+    "scope": "本工具分析响应指令，不判断实际可缓存性或剩余新鲜时间。状态码、Date、Age、Expires、Vary、身份验证、请求头及缓存实现也会影响行为。工具不会请求任何网址。",
+    "rules": "指令名不区分大小写，忽略逗号间的空项，保留顺序、重复项与引号值。JSON 中秒数保留为精确字符串；null 表示未指定，\"ambiguous\" 表示重复。仅用于请求的指令按扩展处理。并非所有缓存都支持带字段名的 private/no-cache。",
+    "errors": {
+      "empty": "请至少输入一条指令。",
+      "inputLimit": "输入超过 20000 个 UTF-16 单元。",
+      "directiveLimit": "输入超过 100 条指令。",
+      "syntax": "第 {position} 个字符附近的字段语法无效。请使用单行逗号分隔指令，并配对引号。",
+      "seconds": "有效期或过期窗口指令需要非负整数秒数（第 {position} 个字符）。",
+      "flagValue": "此标志指令不能带值（第 {position} 个字符）。",
+      "fieldNames": "private/no-cache 的值必须是带引号、非空的 HTTP 字段名列表（第 {position} 个字符）。"
+    },
+    "notes": {
+      "duplicate": "重复指令：{names}。重复的有效期指令无效，不会选择第一个或最后一个值；其他重复项也需检查。",
+      "conflict": "同时出现 public 和 private，设置意图冲突，请检查后再使用。",
+      "no-store": "no-store 禁止浏览器和共享缓存存储此响应；声明的有效期不能覆盖它。",
+      "no-cache": "no-cache 允许存储，但复用前必须成功验证；它不表示“禁止存储”。",
+      "no-cache-fields": "带字段名的 no-cache 要求复用指定字段前进行验证，其他字段可按常规规则复用。",
+      "private": "不带字段名的 private 禁止共享缓存存储响应；浏览器缓存仍可存储。",
+      "private-fields": "带字段名的 private 要求共享缓存在存储前移除指定字段；浏览器缓存可保留这些字段。",
+      "public": "public 明确允许共享缓存，但仍受其他指令和 HTTP 规则约束。",
+      "must-revalidate": "must-revalidate 禁止未经成功验证就复用过期响应，断网时也一样。",
+      "proxy-revalidate": "proxy-revalidate 仅对共享缓存施加过期后验证要求。",
+      "s-maxage": "s-maxage 在共享缓存中优先于 max-age/Expires，并包含 proxy-revalidate 的要求。",
+      "immutable": "immutable 可避免在响应新鲜时进行不必要的验证，本身不设定有效期。",
+      "stale-while-revalidate": "stale-while-revalidate 允许在指定的额外秒数内，一边后台验证一边复用过期响应；这不属于新鲜有效期。",
+      "stale-if-error": "stale-if-error 允许在适用的服务器或网络错误时，于指定的额外秒数内复用过期响应，受缓存支持和其他限制约束。",
+      "must-understand": "must-understand 仅允许理解该状态码缓存规则的缓存存储响应。通常与 no-store 配合使用；理解规则的受支持缓存可以忽略 no-store。",
+      "unknown": "扩展或仅用于请求的指令：{names}。本工具不评估其语义。"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "cache-control-analyzer": {
+      "name": "HTTP Cache-Control Analyzer",
+      "description": "Inspect response caching directives, declared lifetimes and conflicting settings locally. Copy or download the parsed JSON.",
+      "meta": {
+        "title": "Cache-Control Analyzer — HTTP Response Caching",
+        "description": "Parse Cache-Control response headers in your browser. Inspect max-age, s-maxage, no-cache, no-store, quoted fields and duplicate directives; export JSON.",
+        "keywords": "Cache-Control analyzer, HTTP caching, max-age, s-maxage, CDN cache, no-cache, no-store"
+      }
+    }
+  },
+  "cacheControl": {
+    "data": "Cache-Control response value",
+    "run": "Analyze",
+    "analysis": "Analysis",
+    "browser": "Declared browser lifetime (max-age)",
+    "shared": "Declared shared-cache lifetime (s-maxage, otherwise max-age)",
+    "normalized": "Normalized value",
+    "notesTitle": "Directive notes",
+    "output": "Parsed details (JSON)",
+    "emptyResult": "Enter a response field value and analyze it.",
+    "unspecified": "Not specified; other HTTP rules may apply.",
+    "ambiguous": "Ambiguous: repeated lifetime directive.",
+    "secondsValue": "{value} seconds",
+    "hint": "Paste one line, optionally starting with Cache-Control:. Combine multiple field values with commas. Limit: 20,000 UTF-16 units and 100 directives.",
+    "scope": "This analyzes response directives, not actual cacheability or remaining freshness. Status, Date, Age, Expires, Vary, authentication, request headers and cache implementation also matter. No URL is fetched.",
+    "rules": "Names are case-insensitive. Empty comma elements are ignored; order, duplicates and quoted values are preserved. Decimal seconds stay exact strings in JSON; null means unspecified and \"ambiguous\" means repeated. Request-only directives are treated as extensions. Qualified private/no-cache fields are not supported by every cache.",
+    "errors": {
+      "empty": "Enter at least one directive.",
+      "inputLimit": "Input exceeds 20,000 UTF-16 units.",
+      "directiveLimit": "Input exceeds 100 directives.",
+      "syntax": "Invalid field syntax near character {position}. Use one line with comma-separated directives and balanced quotes.",
+      "seconds": "A lifetime or stale-window directive requires non-negative integer seconds (character {position}).",
+      "flagValue": "This flag directive does not accept a value (character {position}).",
+      "fieldNames": "private/no-cache values must be quoted, non-empty lists of HTTP field names (character {position})."
+    },
+    "notes": {
+      "duplicate": "Repeated directives: {names}. Repeated freshness directives are invalid; no first/last value is selected. Other duplicates need review.",
+      "conflict": "public and private appear together. This is conflicting intent; review the policy before use.",
+      "no-store": "no-store forbids storing this response in browser and shared caches; declared lifetimes do not override it.",
+      "no-cache": "no-cache permits storage but requires successful validation before reuse; it does not mean “do not store”.",
+      "no-cache-fields": "Qualified no-cache requires validation before reusing the named fields; other fields may be reused under normal rules.",
+      "private": "Unqualified private forbids shared-cache storage; a browser cache may still store the response.",
+      "private-fields": "Qualified private requires shared caches to remove the named fields before storage; browser caches may store them.",
+      "public": "public explicitly permits shared caching, subject to other directives and HTTP rules.",
+      "must-revalidate": "must-revalidate forbids stale reuse without successful validation, including when disconnected.",
+      "proxy-revalidate": "proxy-revalidate applies the stale validation requirement only to shared caches.",
+      "s-maxage": "s-maxage overrides max-age/Expires for shared caches and includes the proxy-revalidate requirement.",
+      "immutable": "immutable can avoid unnecessary validation while fresh; it does not set a freshness lifetime by itself.",
+      "stale-while-revalidate": "stale-while-revalidate permits stale use during background validation for the stated extra seconds; these are not fresh seconds.",
+      "stale-if-error": "stale-if-error permits stale use for the stated extra seconds on applicable server/network errors, subject to cache support and other restrictions.",
+      "must-understand": "must-understand limits storage to caches that understand the status code’s caching rules. It is normally paired with no-store; supporting caches may ignore no-store when those rules are understood.",
+      "unknown": "Extensions or request-only directives: {names}. Their semantics are not evaluated."
+    }
+  }
+}

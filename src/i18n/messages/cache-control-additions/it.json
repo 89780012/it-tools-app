@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "cache-control-analyzer": {
+      "name": "Analizzatore HTTP Cache-Control",
+      "description": "Esamina localmente direttive di risposta, durate dichiarate e conflitti. Copia o scarica i dati analizzati in JSON.",
+      "meta": {
+        "title": "Analizzatore Cache-Control — Cache delle risposte HTTP",
+        "description": "Analizza gli header Cache-Control nel browser. Verifica max-age, s-maxage, no-cache, no-store, campi tra virgolette e duplicati; esporta in JSON.",
+        "keywords": "analizzatore Cache-Control,cache HTTP,max-age,s-maxage,cache CDN,no-cache,no-store"
+      }
+    }
+  },
+  "cacheControl": {
+    "data": "Valore Cache-Control della risposta",
+    "run": "Analizza",
+    "analysis": "Analisi",
+    "browser": "Durata dichiarata per il browser (max-age)",
+    "shared": "Durata dichiarata per cache condivisa (s-maxage, altrimenti max-age)",
+    "normalized": "Valore normalizzato",
+    "notesTitle": "Note sulle direttive",
+    "output": "Dettagli analizzati (JSON)",
+    "emptyResult": "Inserisci un valore di risposta e analizzalo.",
+    "unspecified": "Non specificata; possono valere altre regole HTTP.",
+    "ambiguous": "Ambigua: direttiva di durata ripetuta.",
+    "secondsValue": "{value} secondi",
+    "hint": "Incolla una sola riga, eventualmente preceduta da Cache-Control:. Unisci più valori con virgole. Limite: 20.000 unità UTF-16 e 100 direttive.",
+    "scope": "Analizza le direttive di risposta, non l’effettiva memorizzabilità né la freschezza residua. Contano anche stato, Date, Age, Expires, Vary, autenticazione, header di richiesta e implementazione della cache. Non viene contattato alcun URL.",
+    "rules": "I nomi non distinguono maiuscole e minuscole. Gli elementi vuoti vengono ignorati; ordine, duplicati e valori tra virgolette restano invariati. I secondi restano stringhe esatte nel JSON; null indica assenza e \"ambiguous\" ripetizione. Le direttive riservate alle richieste sono trattate come estensioni. Non tutte le cache supportano private/no-cache con campi.",
+    "errors": {
+      "empty": "Inserisci almeno una direttiva.",
+      "inputLimit": "L’input supera 20.000 unità UTF-16.",
+      "directiveLimit": "L’input supera 100 direttive.",
+      "syntax": "Sintassi non valida vicino al carattere {position}. Usa una riga con virgole e virgolette bilanciate.",
+      "seconds": "La durata o finestra di utilizzo scaduto richiede secondi interi non negativi (carattere {position}).",
+      "flagValue": "Questa direttiva non ammette un valore (carattere {position}).",
+      "fieldNames": "I valori di private/no-cache devono essere elenchi non vuoti di campi HTTP tra virgolette (carattere {position})."
+    },
+    "notes": {
+      "duplicate": "Direttive ripetute: {names}. Le durate ripetute non sono valide; non si sceglie il primo o l’ultimo valore. Controlla anche gli altri duplicati.",
+      "conflict": "public e private sono presenti insieme. L’intento è contraddittorio; controlla la politica prima di usarla.",
+      "no-store": "no-store vieta di memorizzare la risposta nelle cache del browser e condivise; le durate dichiarate non lo annullano.",
+      "no-cache": "no-cache consente la memorizzazione ma richiede una validazione riuscita prima del riutilizzo; non significa «non memorizzare».",
+      "no-cache-fields": "no-cache con campi richiede la validazione prima di riutilizzare i campi indicati; gli altri seguono le regole normali.",
+      "private": "private senza campi vieta la memorizzazione in cache condivise; il browser può comunque conservare la risposta.",
+      "private-fields": "private con campi impone alle cache condivise di rimuoverli prima della memorizzazione; il browser può conservarli.",
+      "public": "public consente esplicitamente la cache condivisa, nel rispetto delle altre direttive e regole HTTP.",
+      "must-revalidate": "must-revalidate vieta il riutilizzo di risposte scadute senza validazione riuscita, anche offline.",
+      "proxy-revalidate": "proxy-revalidate impone la validazione dopo la scadenza solo alle cache condivise.",
+      "s-maxage": "s-maxage sostituisce max-age/Expires nelle cache condivise e include il requisito di proxy-revalidate.",
+      "immutable": "immutable può evitare validazioni inutili finché la risposta è fresca; da solo non ne stabilisce la durata.",
+      "stale-while-revalidate": "stale-while-revalidate consente risposte scadute durante la validazione in background per i secondi aggiuntivi indicati; questi non prolungano la freschezza.",
+      "stale-if-error": "stale-if-error consente risposte scadute per i secondi aggiuntivi indicati in caso di determinati errori server o rete, secondo il supporto e le altre restrizioni.",
+      "must-understand": "must-understand limita la memorizzazione alle cache che comprendono le regole del codice di stato. Di solito si abbina a no-store; una cache compatibile può ignorare no-store se comprende tali regole.",
+      "unknown": "Estensioni o direttive riservate alle richieste: {names}. La loro semantica non viene valutata."
+    }
+  }
+}

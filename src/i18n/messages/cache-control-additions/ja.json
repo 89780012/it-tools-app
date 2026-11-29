@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "cache-control-analyzer": {
+      "name": "HTTP Cache-Control 解析ツール",
+      "description": "レスポンスのキャッシュ指示、指定された有効期間、設定の競合をローカルで確認。解析結果を JSON でコピー・保存できます。",
+      "meta": {
+        "title": "Cache-Control 解析 — HTTP レスポンスのキャッシュ",
+        "description": "ブラウザーで Cache-Control を解析。max-age、s-maxage、no-cache、no-store、引用符付きフィールド、重複した指示を確認し JSON に出力します。",
+        "keywords": "Cache-Control 解析,HTTP キャッシュ,max-age,s-maxage,CDN キャッシュ,no-cache,no-store"
+      }
+    }
+  },
+  "cacheControl": {
+    "data": "レスポンスの Cache-Control 値",
+    "run": "解析",
+    "analysis": "解析結果",
+    "browser": "ブラウザーに指定された有効期間（max-age）",
+    "shared": "共有キャッシュに指定された有効期間（s-maxage、なければ max-age）",
+    "normalized": "正規化した値",
+    "notesTitle": "指示の説明",
+    "output": "解析の詳細（JSON）",
+    "emptyResult": "レスポンスのフィールド値を入力して解析してください。",
+    "unspecified": "未指定。他の HTTP 規則が適用される場合があります。",
+    "ambiguous": "不明確：有効期間の指示が重複しています。",
+    "secondsValue": "{value} 秒",
+    "hint": "1 行で貼り付けてください。Cache-Control: の接頭辞は省略できます。複数の値はカンマで結合します。上限は UTF-16 で 20,000 単位、指示は 100 個です。",
+    "scope": "レスポンスの指示を解析するもので、実際の保存可否や残りの鮮度は判定しません。ステータス、Date、Age、Expires、Vary、認証、リクエストヘッダー、キャッシュの実装も影響します。URL への通信は行いません。",
+    "rules": "名前の大文字小文字は区別しません。カンマ間の空要素は無視し、順序・重複・引用符付きの値は保持します。秒数は JSON で正確な文字列として保持され、null は未指定、\"ambiguous\" は重複を示します。リクエスト専用の指示は拡張として扱います。フィールド指定付きの private/no-cache は一部のキャッシュで未対応です。",
+    "errors": {
+      "empty": "指示を少なくとも 1 個入力してください。",
+      "inputLimit": "入力が UTF-16 の 20,000 単位を超えています。",
+      "directiveLimit": "指示が 100 個を超えています。",
+      "syntax": "{position} 文字目付近の構文が無効です。1 行にカンマ区切りで入力し、引用符を閉じてください。",
+      "seconds": "有効期間または期限切れ許容時間には非負の整数秒が必要です（{position} 文字目）。",
+      "flagValue": "このフラグ指示に値は指定できません（{position} 文字目）。",
+      "fieldNames": "private/no-cache の値には、引用符で囲んだ空でない HTTP フィールド名のリストが必要です（{position} 文字目）。"
+    },
+    "notes": {
+      "duplicate": "重複した指示：{names}。鮮度の指示の重複は無効です。先頭や末尾の値は採用しません。他の重複も確認してください。",
+      "conflict": "public と private が同時に指定されています。意図が矛盾しているため、使用前に確認してください。",
+      "no-store": "no-store はブラウザーと共有キャッシュへの保存を禁止します。有効期間の指定で上書きすることはできません。",
+      "no-cache": "no-cache は保存を許可しますが、再利用前の検証成功が必須です。「保存禁止」ではありません。",
+      "no-cache-fields": "フィールド指定付き no-cache は、指定フィールドの再利用前に検証を要求します。他のフィールドには通常の規則が適用されます。",
+      "private": "フィールド指定のない private は共有キャッシュへの保存を禁止します。ブラウザーのキャッシュには保存できます。",
+      "private-fields": "フィールド指定付き private は、共有キャッシュに保存する前に指定フィールドの除去を要求します。ブラウザーは保持できます。",
+      "public": "public は共有キャッシュを明示的に許可しますが、他の指示と HTTP 規則にも従います。",
+      "must-revalidate": "must-revalidate は、検証に成功していない期限切れレスポンスの再利用を、オフライン時も禁止します。",
+      "proxy-revalidate": "proxy-revalidate は共有キャッシュにのみ期限切れ後の検証を要求します。",
+      "s-maxage": "s-maxage は共有キャッシュで max-age/Expires より優先され、proxy-revalidate の要件も含みます。",
+      "immutable": "immutable は新鮮な間の不要な検証を省ける指示ですが、それ自体では有効期間を定めません。",
+      "stale-while-revalidate": "stale-while-revalidate は指定した追加秒数の間、バックグラウンド検証中に期限切れレスポンスを利用できます。この時間は新鮮な期間には含まれません。",
+      "stale-if-error": "stale-if-error は該当するサーバー・ネットワークエラー時に、指定した追加秒数の間、期限切れレスポンスを利用できます。実装の対応と他の制約に従います。",
+      "must-understand": "must-understand は、ステータスコードのキャッシュ規則を理解するキャッシュに保存を限定します。通常 no-store と併用し、規則を理解する対応キャッシュは no-store を無視できます。",
+      "unknown": "拡張またはリクエスト専用の指示：{names}。その意味は評価しません。"
+    }
+  }
+}
