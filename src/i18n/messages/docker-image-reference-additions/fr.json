@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Analyseur de références d’images Docker",
+      "description": "Analysez localement le registre, le dépôt, l’étiquette et l’empreinte d’une image Docker. Complétez les valeurs Docker Hub et copiez ou téléchargez les références normalisées et le JSON.",
+      "meta": {
+        "title": "Analyseur de références d’images Docker",
+        "description": "Analysez localement le registre, le dépôt, l’étiquette et l’empreinte d’une image Docker. Complétez les valeurs Docker Hub et copiez ou téléchargez les références normalisées et le JSON.",
+        "keywords": "analyseur référence image Docker, nom image conteneur, registre Docker, étiquette image, empreinte SHA256, image figée"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "Référence d’image",
+    "run": "Analyser la référence",
+    "hint": "Saisissez un nom d’image, sans URL ni commande. Maximum : 1024 unités UTF-16 ; nom normalisé registre/dépôt : 255 caractères.",
+    "registry": "Registre",
+    "repository": "Dépôt",
+    "tag": "Étiquette",
+    "digest": "Empreinte",
+    "normalized": "Référence normalisée",
+    "pullTarget": "Cible de récupération",
+    "resolution": "Résolution",
+    "pinned": "Figée par empreinte (syntaxe seule)",
+    "mutable": "Étiquette modifiable",
+    "none": "Non renseigné",
+    "report": "Rapport texte",
+    "json": "Résultats JSON",
+    "empty": "Saisissez une référence d’image ou chargez l’exemple.",
+    "helpTitle": "Syntaxe prise en charge et valeurs par défaut",
+    "syntaxHelp": "Les chemins utilisent des lettres ASCII minuscules et des chiffres, séparés par /. Un composant peut contenir ., _, __ ou plusieurs tirets entre lettres/chiffres. Les étiquettes sont sensibles à la casse, comportent 1–128 caractères ASCII et commencent par une lettre, un chiffre ou un soulignement. Seules les empreintes minuscules sha256 (64 chiffres hexadécimaux) et sha512 (128) sont acceptées.",
+    "normalizationHelp": "Le premier composant désigne un registre s’il contient un point, deux-points ou une majuscule, ou s’il vaut localhost. Les noms DNS, IPv4 et IPv6 entre crochets sont acceptés, avec port facultatif de 1 à 65535. L’hôte passe en minuscules, IPv6 est compressé et les zéros initiaux du port sont retirés. index.docker.io sans port devient docker.io ; un dépôt Docker Hub à un seul composant reçoit library/. Sans étiquette ni empreinte, latest est ajouté. Si les deux sont présents, la cible garde l’empreinte et omet l’étiquette. Un hôte de registre à un seul composant sans port conserve sa casse d’origine pour ne pas être interprété comme un espace de noms Docker Hub.",
+    "privacyHelp": "Les espaces ASCII, tabulations et sauts de ligne aux extrémités sont retirés. Les espaces internes, URL, commandes, schémas, identifiants, noms Unicode et identifiants de zone IPv6 sont refusés. Le traitement reste local, sans requête au registre ni sauvegarde des saisies. La syntaxe ne vérifie ni existence, ni contenu de l’empreinte, ni signature ou confiance. Une empreinte fixe le contenu ; une étiquette peut changer.",
+    "errors": {
+      "empty": "Saisissez une référence d’image.",
+      "length": "Utilisez au plus 1024 unités UTF-16.",
+      "syntax": "Saisissez un nom ASCII sans espace interne, URL, commande ni barre oblique inverse.",
+      "registry": "Utilisez un hôte de registre, une IPv4 ou une IPv6 entre crochets valide, avec port facultatif de 1 à 65535.",
+      "repository": "Utilisez un chemin de dépôt non vide, en minuscules et avec des séparateurs valides.",
+      "nameLength": "Le nom normalisé registre/dépôt ne doit pas dépasser 255 caractères.",
+      "tag": "Utilisez une étiquette ASCII de 1–128 caractères : lettre, chiffre ou soulignement au début, puis lettres, chiffres, soulignements, points ou tirets.",
+      "digest": "Utilisez une seule empreinte : sha256 avec 64 chiffres hexadécimaux minuscules ou sha512 avec 128."
+    }
+  }
+}

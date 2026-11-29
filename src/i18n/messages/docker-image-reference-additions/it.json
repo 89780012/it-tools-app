@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Analizzatore di riferimenti a immagini Docker",
+      "description": "Analizza localmente registro, repository, tag e digest di un’immagine Docker. Completa i valori predefiniti di Docker Hub e copia o scarica riferimenti normalizzati e JSON.",
+      "meta": {
+        "title": "Analizzatore di riferimenti a immagini Docker",
+        "description": "Analizza localmente registro, repository, tag e digest di un’immagine Docker. Completa i valori predefiniti di Docker Hub e copia o scarica riferimenti normalizzati e JSON.",
+        "keywords": "analizzatore riferimenti immagini Docker, nome immagine container, registro Docker, tag immagine, digest SHA256, fissare immagine"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "Riferimento immagine",
+    "run": "Analizza riferimento",
+    "hint": "Inserisci un nome immagine, non un URL o un comando. Massimo 1024 unità UTF-16; nome normalizzato registro/repository: 255 caratteri.",
+    "registry": "Registro",
+    "repository": "Repository",
+    "tag": "Tag",
+    "digest": "Digest",
+    "normalized": "Riferimento normalizzato",
+    "pullTarget": "Destinazione di pull",
+    "resolution": "Risoluzione",
+    "pinned": "Fissata tramite digest (solo sintassi)",
+    "mutable": "Tag modificabile",
+    "none": "Non specificato",
+    "report": "Rapporto di testo",
+    "json": "Risultati JSON",
+    "empty": "Inserisci un riferimento immagine o carica l’esempio.",
+    "helpTitle": "Sintassi supportata e valori predefiniti",
+    "syntaxHelp": "I percorsi usano lettere ASCII minuscole e cifre, con / tra i componenti. All’interno sono ammessi ., _, __ o più trattini tra lettere/cifre. I tag distinguono maiuscole e minuscole, hanno 1–128 caratteri ASCII e iniziano con lettera, cifra o trattino basso. I digest supportano solo sha256 minuscolo (64 cifre esadecimali) e sha512 (128).",
+    "normalizationHelp": "Il primo componente indica un registro se contiene un punto, due punti o una maiuscola, oppure se è localhost. Sono supportati nomi DNS, IPv4 e IPv6 tra parentesi quadre, con porta facoltativa 1–65535. L’host diventa minuscolo, IPv6 viene compresso e la porta perde gli zeri iniziali. index.docker.io senza porta diventa docker.io; ai repository Docker Hub con un solo componente viene aggiunto library/. In assenza di tag e digest viene aggiunto latest. Se sono presenti entrambi, la destinazione mantiene il digest e omette il tag. Un host di registro con un solo componente e senza porta mantiene le maiuscole originali per non essere interpretato come namespace Docker Hub.",
+    "privacyHelp": "Spazi ASCII, tabulazioni e ritorni a capo esterni vengono rimossi. Spazi interni, URL, comandi, schemi, credenziali, nomi Unicode e identificatori di zona IPv6 sono rifiutati. L’elaborazione è locale, senza richieste ai registri né salvataggio degli input. La sintassi non verifica esistenza, contenuto del digest, firme o attendibilità. Un digest fissa il contenuto; un tag può cambiare.",
+    "errors": {
+      "empty": "Inserisci un riferimento immagine.",
+      "length": "Usa al massimo 1024 unità UTF-16.",
+      "syntax": "Inserisci un nome ASCII senza spazi interni, URL, comandi o barre inverse.",
+      "registry": "Usa un host di registro, IPv4 o IPv6 tra parentesi quadre valido, con porta facoltativa da 1 a 65535.",
+      "repository": "Usa un percorso repository non vuoto, minuscolo e con separatori validi.",
+      "nameLength": "Il nome normalizzato registro/repository non deve superare 255 caratteri.",
+      "tag": "Usa un tag ASCII di 1–128 caratteri: inizia con lettera, cifra o trattino basso e continua con lettere, cifre, trattini bassi, punti o trattini.",
+      "digest": "Usa un solo digest: sha256 con 64 cifre esadecimali minuscole o sha512 con 128."
+    }
+  }
+}

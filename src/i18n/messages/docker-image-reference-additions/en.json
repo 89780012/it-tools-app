@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Docker Image Reference Parser",
+      "description": "Parse Docker image names locally into registry, repository, tag and digest. Expand Docker Hub defaults and copy or download normalized references and JSON.",
+      "meta": {
+        "title": "Docker Image Reference Parser",
+        "description": "Parse Docker image names locally into registry, repository, tag and digest. Expand Docker Hub defaults and copy or download normalized references and JSON.",
+        "keywords": "Docker image reference parser, container image name, Docker registry, image tag, SHA256 digest, image pinning"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "Image reference",
+    "run": "Parse reference",
+    "hint": "Enter one image name, not a URL or command. Maximum 1024 UTF-16 units; normalized registry/repository name: 255 characters.",
+    "registry": "Registry",
+    "repository": "Repository",
+    "tag": "Tag",
+    "digest": "Digest",
+    "normalized": "Normalized reference",
+    "pullTarget": "Pull target",
+    "resolution": "Resolution",
+    "pinned": "Digest pinned (syntax only)",
+    "mutable": "Mutable tag",
+    "none": "Not specified",
+    "report": "Text report",
+    "json": "JSON results",
+    "empty": "Enter an image reference or load the example.",
+    "helpTitle": "Supported syntax and defaults",
+    "syntaxHelp": "Repository paths use lowercase ASCII letters and digits, separated by /; components may contain ., _, __ or runs of hyphens between letters/digits. Tags are case-sensitive, 1–128 ASCII characters, and start with a letter, digit or underscore. Digests support only lowercase sha256 (64 hex digits) and sha512 (128 hex digits).",
+    "normalizationHelp": "A first path component containing a dot, colon or uppercase letter, or equal to localhost, is treated as a registry. DNS names, IPv4 and bracketed IPv6 are supported, with optional ports 1–65535. Registry hosts are lowercased, IPv6 is compressed and ports lose leading zeros. index.docker.io without a port becomes docker.io; a single Docker Hub repository gains library/. If neither tag nor digest is present, latest is added. When both are present, the pull target keeps the digest and omits the tag. A single-label registry without a port keeps its original case to avoid being reinterpreted as a Docker Hub namespace.",
+    "privacyHelp": "Surrounding ASCII spaces, tabs and line breaks are removed. Internal whitespace, URLs, commands, schemes, credentials, Unicode names and IPv6 zone identifiers are rejected. Parsing runs locally without registry requests or saved input. Syntax does not verify image existence, digest content, signatures or trust. A digest pins content; a tag can change.",
+    "errors": {
+      "empty": "Enter an image reference.",
+      "length": "Use at most 1024 UTF-16 units.",
+      "syntax": "Enter an ASCII image name without internal whitespace, a URL, a command or backslashes.",
+      "registry": "Use a valid registry hostname, IPv4 or bracketed IPv6, with an optional port from 1 to 65535.",
+      "repository": "Use a nonempty lowercase repository path with valid separators.",
+      "nameLength": "The normalized registry/repository name must be at most 255 characters.",
+      "tag": "Use a 1–128 character ASCII tag starting with a letter, digit or underscore, followed by letters, digits, underscores, dots or hyphens.",
+      "digest": "Use exactly one digest: sha256 with 64 lowercase hex digits or sha512 with 128 lowercase hex digits."
+    }
+  }
+}

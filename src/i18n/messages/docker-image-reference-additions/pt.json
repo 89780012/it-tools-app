@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Analisador de referências de imagens Docker",
+      "description": "Analise localmente registro, repositório, tag e resumo de uma imagem Docker. Complete os padrões do Docker Hub e copie ou baixe referências normalizadas e JSON.",
+      "meta": {
+        "title": "Analisador de referências de imagens Docker",
+        "description": "Analise localmente registro, repositório, tag e resumo de uma imagem Docker. Complete os padrões do Docker Hub e copie ou baixe referências normalizadas e JSON.",
+        "keywords": "analisador referência imagem Docker, nome imagem contêiner, registro Docker, tag imagem, resumo SHA256, fixar imagem"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "Referência da imagem",
+    "run": "Analisar referência",
+    "hint": "Insira um nome de imagem, não uma URL ou comando. Máximo: 1024 unidades UTF-16; nome normalizado de registro/repositório: 255 caracteres.",
+    "registry": "Registro",
+    "repository": "Repositório",
+    "tag": "Tag",
+    "digest": "Resumo",
+    "normalized": "Referência normalizada",
+    "pullTarget": "Destino de pull",
+    "resolution": "Resolução",
+    "pinned": "Fixada por resumo (somente sintaxe)",
+    "mutable": "Tag mutável",
+    "none": "Não especificado",
+    "report": "Relatório de texto",
+    "json": "Resultados JSON",
+    "empty": "Insira uma referência de imagem ou carregue o exemplo.",
+    "helpTitle": "Sintaxe aceita e valores padrão",
+    "syntaxHelp": "Os caminhos usam letras ASCII minúsculas e dígitos, com / entre componentes. Dentro de cada componente são permitidos ., _, __ ou vários hífens entre letras/dígitos. As tags diferenciam maiúsculas e minúsculas, têm 1–128 caracteres ASCII e começam com letra, dígito ou sublinhado. Apenas sha256 minúsculo (64 dígitos hexadecimais) e sha512 (128) são aceitos.",
+    "normalizationHelp": "O primeiro componente indica um registro se contiver ponto, dois-pontos ou letra maiúscula, ou se for localhost. São aceitos nomes DNS, IPv4 e IPv6 entre colchetes, com porta opcional 1–65535. O host passa para minúsculas, IPv6 é comprimido e zeros iniciais da porta são removidos. index.docker.io sem porta vira docker.io; um repositório Docker Hub de um componente recebe library/. Sem tag nem resumo, adiciona-se latest. Se ambos existirem, o destino mantém o resumo e omite a tag. Um host de registro de um único componente sem porta mantém a capitalização original para não ser interpretado como namespace do Docker Hub.",
+    "privacyHelp": "Espaços ASCII, tabulações e quebras de linha nas extremidades são removidos. Espaços internos, URLs, comandos, esquemas, credenciais, nomes Unicode e identificadores de zona IPv6 são rejeitados. O processamento é local, sem consultas ao registro nem dados salvos. A sintaxe não verifica existência, conteúdo do resumo, assinaturas ou confiança. Um resumo fixa o conteúdo; uma tag pode mudar.",
+    "errors": {
+      "empty": "Insira uma referência de imagem.",
+      "length": "Use no máximo 1024 unidades UTF-16.",
+      "syntax": "Insira um nome ASCII sem espaços internos, URL, comando ou barras invertidas.",
+      "registry": "Use um host de registro, IPv4 ou IPv6 entre colchetes válido, com porta opcional de 1 a 65535.",
+      "repository": "Use um caminho de repositório não vazio, em minúsculas e com separadores válidos.",
+      "nameLength": "O nome normalizado de registro/repositório deve ter no máximo 255 caracteres.",
+      "tag": "Use uma tag ASCII de 1–128 caracteres: comece com letra, dígito ou sublinhado e continue com letras, dígitos, sublinhados, pontos ou hífens.",
+      "digest": "Use apenas um resumo: sha256 com 64 dígitos hexadecimais minúsculos ou sha512 com 128."
+    }
+  }
+}

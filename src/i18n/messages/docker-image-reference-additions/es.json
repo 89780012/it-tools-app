@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Analizador de referencias de imágenes Docker",
+      "description": "Analiza localmente el registro, repositorio, etiqueta y resumen de una imagen Docker. Completa los valores de Docker Hub y copia o descarga referencias normalizadas y JSON.",
+      "meta": {
+        "title": "Analizador de referencias de imágenes Docker",
+        "description": "Analiza localmente el registro, repositorio, etiqueta y resumen de una imagen Docker. Completa los valores de Docker Hub y copia o descarga referencias normalizadas y JSON.",
+        "keywords": "analizador de imágenes Docker, nombre de imagen, registro Docker, etiqueta de imagen, resumen SHA256, fijar imagen"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "Referencia de imagen",
+    "run": "Analizar referencia",
+    "hint": "Introduce un nombre de imagen, no una URL ni un comando. Máximo: 1024 unidades UTF-16; nombre normalizado de registro/repositorio: 255 caracteres.",
+    "registry": "Registro",
+    "repository": "Repositorio",
+    "tag": "Etiqueta",
+    "digest": "Resumen",
+    "normalized": "Referencia normalizada",
+    "pullTarget": "Destino de descarga",
+    "resolution": "Resolución",
+    "pinned": "Fijada por resumen (solo sintaxis)",
+    "mutable": "Etiqueta mutable",
+    "none": "Sin especificar",
+    "report": "Informe de texto",
+    "json": "Resultados JSON",
+    "empty": "Introduce una referencia de imagen o carga el ejemplo.",
+    "helpTitle": "Sintaxis admitida y valores predeterminados",
+    "syntaxHelp": "Las rutas usan letras ASCII minúsculas y dígitos, con / entre componentes. Dentro de cada componente se permiten ., _, __ o varios guiones entre letras o dígitos. Las etiquetas distinguen mayúsculas, tienen 1–128 caracteres ASCII y empiezan por letra, dígito o guion bajo. Solo se admiten sha256 (64 dígitos hexadecimales) y sha512 (128), en minúsculas.",
+    "normalizationHelp": "El primer componente se interpreta como registro si contiene un punto, dos puntos o una mayúscula, o si es localhost. Se admiten nombres DNS, IPv4 e IPv6 entre corchetes, con puerto opcional 1–65535. El host pasa a minúsculas, IPv6 se comprime y el puerto pierde ceros iniciales. index.docker.io sin puerto pasa a docker.io; un repositorio de Docker Hub de un solo componente recibe library/. Se añade latest si faltan etiqueta y resumen. Si hay ambos, el destino conserva el resumen y omite la etiqueta. Un registro de una sola etiqueta sin puerto conserva las mayúsculas originales para no convertirse en un espacio de nombres de Docker Hub.",
+    "privacyHelp": "Se eliminan espacios ASCII, tabulaciones y saltos de línea de los extremos. Se rechazan espacios internos, URL, comandos, esquemas, credenciales, nombres Unicode e identificadores de zona IPv6. Todo se procesa localmente sin consultar registros ni guardar datos. La sintaxis no verifica existencia, contenido del resumen, firmas ni confianza. Un resumen fija el contenido; una etiqueta puede cambiar.",
+    "errors": {
+      "empty": "Introduce una referencia de imagen.",
+      "length": "Usa como máximo 1024 unidades UTF-16.",
+      "syntax": "Introduce un nombre ASCII sin espacios internos, URL, comandos ni barras inversas.",
+      "registry": "Usa un host de registro, IPv4 o IPv6 entre corchetes válido, con puerto opcional de 1 a 65535.",
+      "repository": "Usa una ruta de repositorio no vacía, en minúsculas y con separadores válidos.",
+      "nameLength": "El nombre normalizado de registro/repositorio no debe superar 255 caracteres.",
+      "tag": "Usa una etiqueta ASCII de 1–128 caracteres: empieza por letra, dígito o guion bajo y continúa con letras, dígitos, guiones bajos, puntos o guiones.",
+      "digest": "Usa un solo resumen: sha256 con 64 dígitos hexadecimales minúsculos o sha512 con 128."
+    }
+  }
+}

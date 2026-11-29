@@ -199,6 +199,7 @@ export const toolsConfig: ToolCategory[] = [
     ['cron-expression-parser', 'clock-8'],
   ]),
   category('docker', 'docker', 'box', [
+    ['docker-image-reference', 'box'],
     ['docker-run-to-compose', 'box'],
     ['docker-cheatsheet', 'terminal'],
   ]),

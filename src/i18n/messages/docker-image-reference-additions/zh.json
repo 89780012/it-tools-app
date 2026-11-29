@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Docker 镜像引用解析器",
+      "description": "在本地解析 Docker 镜像的仓库地址、路径、标签和摘要，补全 Docker Hub 默认值，复制或下载规范引用及 JSON。",
+      "meta": {
+        "title": "Docker 镜像引用解析器",
+        "description": "在本地解析 Docker 镜像的仓库地址、路径、标签和摘要，补全 Docker Hub 默认值，复制或下载规范引用及 JSON。",
+        "keywords": "Docker 镜像引用解析, 容器镜像名称, 镜像仓库, 镜像标签, SHA256 摘要, 镜像固定版本"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "镜像引用",
+    "run": "解析引用",
+    "hint": "输入一个镜像名称，不要输入 URL 或命令。最多 1024 个 UTF-16 单元；补全后的仓库地址与路径最多 255 个字符。",
+    "registry": "仓库地址",
+    "repository": "仓库路径",
+    "tag": "标签",
+    "digest": "摘要",
+    "normalized": "规范引用",
+    "pullTarget": "拉取目标",
+    "resolution": "解析方式",
+    "pinned": "按摘要固定（仅检查语法）",
+    "mutable": "可变标签",
+    "none": "未指定",
+    "report": "文本报告",
+    "json": "JSON 结果",
+    "empty": "请输入镜像引用或载入示例。",
+    "helpTitle": "支持的语法与默认值",
+    "syntaxHelp": "仓库路径使用小写 ASCII 字母和数字，以 / 分段；段内字母或数字之间允许 .、_、__ 或连续连字符。标签区分大小写，长度为 1–128 个 ASCII 字符，首字符须为字母、数字或下划线。摘要仅支持小写 sha256（64 位十六进制）和 sha512（128 位十六进制）。",
+    "normalizationHelp": "路径首段包含点、冒号或大写字母，或等于 localhost 时，视为仓库地址。支持 DNS 名、IPv4 和方括号内的 IPv6，可选端口范围为 1–65535。主机名转为小写，IPv6 压缩，端口移除前导零。无端口的 index.docker.io 转为 docker.io；Docker Hub 单段路径补上 library/。标签和摘要均缺省时添加 latest。同时提供标签和摘要时，拉取目标保留摘要并省略标签。 无端口的单标签仓库主机名保留原大小写，以免被重新解释为 Docker Hub 命名空间。",
+    "privacyHelp": "移除首尾 ASCII 空格、Tab 和换行。拒绝内部空白、URL、命令、协议前缀、凭据、Unicode 名称及 IPv6 区域标识。完全本地解析，不请求镜像仓库、不保存输入。语法检查不验证镜像是否存在、摘要内容、签名或可信度。摘要用于固定内容，标签可能变化。",
+    "errors": {
+      "empty": "请输入镜像引用。",
+      "length": "输入不得超过 1024 个 UTF-16 单元。",
+      "syntax": "请输入 ASCII 镜像名称，不含内部空白、URL、命令或反斜杠。",
+      "registry": "请输入有效的仓库主机名、IPv4 或方括号 IPv6，可选端口为 1–65535。",
+      "repository": "请输入非空的小写仓库路径，并使用有效的分隔符。",
+      "nameLength": "补全后的仓库地址与路径不得超过 255 个字符。",
+      "tag": "标签须为 1–128 个 ASCII 字符，以字母、数字或下划线开头，后续仅允许字母、数字、下划线、点和连字符。",
+      "digest": "只能提供一个摘要：sha256 后跟 64 位小写十六进制，或 sha512 后跟 128 位小写十六进制。"
+    }
+  }
+}

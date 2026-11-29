@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "docker-image-reference": {
+      "name": "Parser für Docker-Image-Referenzen",
+      "description": "Zerlege Docker-Image-Namen lokal in Registry, Repository, Tag und Digest. Ergänze Docker-Hub-Standardwerte und kopiere oder lade normalisierte Referenzen und JSON herunter.",
+      "meta": {
+        "title": "Parser für Docker-Image-Referenzen",
+        "description": "Zerlege Docker-Image-Namen lokal in Registry, Repository, Tag und Digest. Ergänze Docker-Hub-Standardwerte und kopiere oder lade normalisierte Referenzen und JSON herunter.",
+        "keywords": "Docker Image Referenz Parser, Container Image Name, Docker Registry, Image Tag, SHA256 Digest, Image fixieren"
+      }
+    }
+  },
+  "dockerImageReference": {
+    "input": "Image-Referenz",
+    "run": "Referenz analysieren",
+    "hint": "Gib einen Image-Namen ein, keine URL und keinen Befehl. Höchstens 1024 UTF-16-Einheiten; normalisierter Registry-/Repository-Name: 255 Zeichen.",
+    "registry": "Registry",
+    "repository": "Repository",
+    "tag": "Tag",
+    "digest": "Digest",
+    "normalized": "Normalisierte Referenz",
+    "pullTarget": "Abrufziel",
+    "resolution": "Auflösung",
+    "pinned": "Durch Digest fixiert (nur Syntax)",
+    "mutable": "Veränderlicher Tag",
+    "none": "Nicht angegeben",
+    "report": "Textbericht",
+    "json": "JSON-Ergebnisse",
+    "empty": "Gib eine Image-Referenz ein oder lade das Beispiel.",
+    "helpTitle": "Unterstützte Syntax und Standardwerte",
+    "syntaxHelp": "Repository-Pfade bestehen aus kleinen ASCII-Buchstaben und Ziffern, getrennt durch /. Innerhalb einer Komponente sind ., _, __ oder mehrere Bindestriche zwischen Buchstaben/Ziffern erlaubt. Tags beachten Groß-/Kleinschreibung, umfassen 1–128 ASCII-Zeichen und beginnen mit Buchstabe, Ziffer oder Unterstrich. Digests unterstützen nur kleingeschriebenes sha256 (64 Hexziffern) und sha512 (128 Hexziffern).",
+    "normalizationHelp": "Die erste Pfadkomponente gilt als Registry, wenn sie einen Punkt, Doppelpunkt oder Großbuchstaben enthält oder localhost ist. DNS-Namen, IPv4 und IPv6 in eckigen Klammern werden unterstützt, optional mit Port 1–65535. Hosts werden kleingeschrieben, IPv6 komprimiert und führende Portnullen entfernt. index.docker.io ohne Port wird docker.io; einteilige Docker-Hub-Repositories erhalten library/. Ohne Tag und Digest wird latest ergänzt. Bei beiden Angaben behält das Abrufziel den Digest und lässt den Tag weg. Ein einteiliger Registry-Host ohne Port behält die ursprüngliche Groß-/Kleinschreibung, damit er nicht als Docker-Hub-Namensraum interpretiert wird.",
+    "privacyHelp": "ASCII-Leerzeichen, Tabs und Zeilenumbrüche an den Rändern werden entfernt. Interne Leerzeichen, URLs, Befehle, Schemas, Zugangsdaten, Unicode-Namen und IPv6-Zonenkennungen werden abgelehnt. Die Verarbeitung erfolgt lokal, ohne Registry-Anfragen oder gespeicherte Eingaben. Die Syntaxprüfung bestätigt weder Existenz noch Digest-Inhalt, Signaturen oder Vertrauenswürdigkeit. Ein Digest fixiert Inhalt; ein Tag kann sich ändern.",
+    "errors": {
+      "empty": "Gib eine Image-Referenz ein.",
+      "length": "Verwende höchstens 1024 UTF-16-Einheiten.",
+      "syntax": "Gib einen ASCII-Image-Namen ohne interne Leerzeichen, URL, Befehl oder Rückstriche ein.",
+      "registry": "Verwende einen gültigen Registry-Host, IPv4 oder IPv6 in eckigen Klammern, optional mit Port 1 bis 65535.",
+      "repository": "Verwende einen nicht leeren Repository-Pfad in Kleinbuchstaben mit gültigen Trennzeichen.",
+      "nameLength": "Der normalisierte Registry-/Repository-Name darf höchstens 255 Zeichen lang sein.",
+      "tag": "Verwende einen ASCII-Tag mit 1–128 Zeichen: zuerst Buchstabe, Ziffer oder Unterstrich, danach Buchstaben, Ziffern, Unterstriche, Punkte oder Bindestriche.",
+      "digest": "Verwende genau einen Digest: sha256 mit 64 kleinen Hexziffern oder sha512 mit 128 kleinen Hexziffern."
+    }
+  }
+}
