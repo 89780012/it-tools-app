@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "Römische Zahlen umrechnen",
+      "description": "Ganze Zahlen in römische Standardnotation und zurück umwandeln, mit Stellenwertzerlegung und strenger Prüfung.",
+      "meta": {
+        "title": "Römische Zahlen umrechnen — Dezimal und römisch",
+        "description": "Wandle ganze Zahlen von 1 bis 3999 lokal in römische Zahlen um. Lies römische Zahlen, prüfe die Stellenwerte und kopiere oder lade das Ergebnis herunter.",
+        "keywords": "römische Zahlen umrechnen, Dezimalzahl römisch, römisch dezimal, Subtraktionsregel, Kapitelnummern, Jahreszahlen"
+      }
+    }
+  },
+  "roman": {
+    "mode": "Umrechnungsrichtung",
+    "encode": "Dezimal → Römisch",
+    "decode": "Römisch → Dezimal",
+    "decimalInput": "Dezimale Ganzzahl",
+    "romanInput": "Römische Zahl",
+    "run": "Umrechnen",
+    "output": "Umrechnungsergebnis",
+    "emptyResult": "Zahl eingeben und umrechnen.",
+    "decimalHint": "Verwende die Ziffern 0–9 für eine ganze Zahl von 1 bis 3999. Führende Nullen und äußere Leerzeichen werden ignoriert. Strg/Cmd+Enter rechnet um.",
+    "romanHint": "Verwende die ASCII-Buchstaben I, V, X, L, C, D und M. Kleinbuchstaben sind erlaubt; die Ausgabe ist großgeschrieben. Äußere Leerzeichen werden ignoriert.",
+    "rules": "Übliche Subtraktionsregel: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD und 900 = CM. Formen wie IIII und IC werden abgelehnt.",
+    "scope": "Bereich: 1–3999; keine Null, negativen Zahlen, Brüche, Überstriche oder historischen Varianten. Höchstens 100 UTF-16-Einheiten. ASCII-Ziffern und -Buchstaben verwenden, keine Unicode-Zahlzeichen.",
+    "reference": "Zeichen und Subtraktionspaare",
+    "decomposition": "Zerlegung nach Stellenwert",
+    "place": "Stelle",
+    "romanColumn": "Römisch",
+    "decimalColumn": "Dezimal",
+    "thousands": "Tausender",
+    "hundreds": "Hunderter",
+    "tens": "Zehner",
+    "ones": "Einer",
+    "errors": {
+      "empty": "Eine dezimale Ganzzahl oder römische Zahl eingeben.",
+      "inputLimit": "Die Eingabe überschreitet 100 UTF-16-Einheiten.",
+      "decimalSyntax": "Nur Ziffern von 0 bis 9 verwenden, ohne Vorzeichen, Dezimalpunkte oder Trennzeichen.",
+      "range": "Eine ganze Zahl von 1 bis 3999 eingeben.",
+      "romanSyntax": "Nur die ASCII-Buchstaben I, V, X, L, C, D und M ohne innere Leerzeichen verwenden.",
+      "nonCanonical": "Keine römische Standardnotation im Bereich 1–3999. Reihenfolge, Wiederholungen und Subtraktionspaare prüfen."
+    }
+  }
+}

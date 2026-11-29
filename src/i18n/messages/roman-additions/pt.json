@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "Conversor de números romanos",
+      "description": "Converta inteiros em números romanos padrão e vice-versa, com decomposição por posição e validação rigorosa.",
+      "meta": {
+        "title": "Conversor de números romanos — Decimal e romano",
+        "description": "Converta localmente inteiros de 1 a 3999 em números romanos. Interprete a notação romana, confira a decomposição e copie ou baixe o resultado.",
+        "keywords": "conversor números romanos, decimal para romano, romano para decimal, notação subtrativa, capítulos, anos"
+      }
+    }
+  },
+  "roman": {
+    "mode": "Sentido da conversão",
+    "encode": "Decimal → Romano",
+    "decode": "Romano → Decimal",
+    "decimalInput": "Inteiro decimal",
+    "romanInput": "Número romano",
+    "run": "Converter",
+    "output": "Resultado da conversão",
+    "emptyResult": "Digite um número e faça a conversão.",
+    "decimalHint": "Use os dígitos 0–9 para um inteiro de 1 a 3999. Zeros iniciais e espaços nas extremidades são ignorados. Ctrl/Cmd+Enter converte.",
+    "romanHint": "Use as letras ASCII I, V, X, L, C, D e M. Minúsculas são aceitas; a saída fica em maiúsculas. Espaços nas extremidades são ignorados.",
+    "rules": "Notação subtrativa padrão: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD e 900 = CM. Formas como IIII e IC são rejeitadas.",
+    "scope": "Intervalo: 1–3999; sem zero, negativos, frações, traços superiores ou variantes históricas. Limite: 100 unidades UTF-16. Use dígitos e letras ASCII, não símbolos numéricos Unicode.",
+    "reference": "Símbolos e pares subtrativos",
+    "decomposition": "Decomposição por valor posicional",
+    "place": "Posição",
+    "romanColumn": "Romano",
+    "decimalColumn": "Decimal",
+    "thousands": "Milhares",
+    "hundreds": "Centenas",
+    "tens": "Dezenas",
+    "ones": "Unidades",
+    "errors": {
+      "empty": "Digite um inteiro decimal ou um número romano.",
+      "inputLimit": "A entrada excede 100 unidades UTF-16.",
+      "decimalSyntax": "Use apenas dígitos de 0 a 9, sem sinais, pontos decimais ou separadores.",
+      "range": "Digite um inteiro de 1 a 3999.",
+      "romanSyntax": "Use apenas as letras ASCII I, V, X, L, C, D e M, sem espaços internos.",
+      "nonCanonical": "Notação romana fora do padrão no intervalo 1–3999. Confira a ordem, as repetições e os pares subtrativos."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "Convertisseur de chiffres romains",
+      "description": "Convertissez les entiers en chiffres romains standard et inversement, avec décomposition par rang et validation stricte.",
+      "meta": {
+        "title": "Convertisseur de chiffres romains — Décimal et romain",
+        "description": "Convertissez localement les entiers de 1 à 3999 en chiffres romains. Décodez les nombres romains, consultez leur décomposition et copiez ou téléchargez le résultat.",
+        "keywords": "convertisseur chiffres romains, décimal en romain, romain en décimal, notation soustractive, chapitres, années"
+      }
+    }
+  },
+  "roman": {
+    "mode": "Sens de conversion",
+    "encode": "Décimal → Romain",
+    "decode": "Romain → Décimal",
+    "decimalInput": "Entier décimal",
+    "romanInput": "Nombre romain",
+    "run": "Convertir",
+    "output": "Résultat de la conversion",
+    "emptyResult": "Saisissez un nombre, puis convertissez-le.",
+    "decimalHint": "Utilisez les chiffres 0–9 pour un entier de 1 à 3999. Les zéros initiaux et les espaces aux extrémités sont ignorés. Ctrl/Cmd+Entrée lance la conversion.",
+    "romanHint": "Utilisez les lettres ASCII I, V, X, L, C, D et M. Les minuscules sont acceptées et le résultat est en majuscules. Les espaces aux extrémités sont ignorés.",
+    "rules": "Notation soustractive standard : 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD et 900 = CM. Les formes comme IIII et IC sont refusées.",
+    "scope": "Plage : 1–3999 ; sans zéro, négatifs, fractions, barres supérieures ni variantes historiques. Limite : 100 unités UTF-16. Utilisez des chiffres et lettres ASCII, pas de symboles numériques Unicode.",
+    "reference": "Symboles et paires soustractives",
+    "decomposition": "Décomposition par rang",
+    "place": "Rang",
+    "romanColumn": "Romain",
+    "decimalColumn": "Décimal",
+    "thousands": "Milliers",
+    "hundreds": "Centaines",
+    "tens": "Dizaines",
+    "ones": "Unités",
+    "errors": {
+      "empty": "Saisissez un entier décimal ou un nombre romain.",
+      "inputLimit": "La saisie dépasse 100 unités UTF-16.",
+      "decimalSyntax": "Utilisez uniquement les chiffres 0–9, sans signe, point décimal ni séparateur.",
+      "range": "Saisissez un entier de 1 à 3999.",
+      "romanSyntax": "Utilisez uniquement les lettres ASCII I, V, X, L, C, D et M, sans espaces internes.",
+      "nonCanonical": "Notation romaine non standard dans la plage 1–3999. Vérifiez l’ordre, les répétitions et les paires soustractives."
+    }
+  }
+}

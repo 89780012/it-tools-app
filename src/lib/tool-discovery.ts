@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'roman-numeral-converter': 'Roman numeral decimal integer subtractive notation IV IX XL XC CD CM chapter clock year 罗马数字 阿拉伯数字 十进制 章节 年份 转换',
   'morse-code-translator': 'Morse code international ITU M1677 SOS telegraph radio dots dashes encode decode 摩尔斯 电码 莫尔斯 编码 解码 点划 电报',
   'http-range-parser': 'HTTP Range Content-Range bytes partial content 206 416 resume download suffix byte range 断点续传 字节范围 下载 部分内容',
   'isbn-converter': 'ISBN ISBN10 ISBN13 book number checksum check digit convert 978 979 图书 书号 校验 转换 国际标准书号',
@@ -71,6 +72,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['roman-numeral-converter', 'number-base-converter', 'isbn-converter'],
   ['morse-code-translator', 'binary-encoder-decoder', 'base32-encoder-decoder', 'text-batch-processor'],
   ['http-range-parser', 'http-header-parser', 'content-disposition-parser', 'curl-converter'],
   ['isbn-converter', 'luhn-checker', 'csv-table-editor', 'text-set-operations'],

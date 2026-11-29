@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "罗马数字转换器",
+      "description": "在整数与标准罗马数字之间双向转换，展示各位数值拆解，并严格检查罗马数字写法。",
+      "meta": {
+        "title": "罗马数字转换器 — 十进制与罗马数字互转",
+        "description": "在浏览器本地将 1 至 3999 的整数转换为罗马数字，或将罗马数字还原为十进制。查看位值拆解，复制或下载转换结果。",
+        "keywords": "罗马数字转换器,十进制转罗马数字,罗马数字转整数,减法记数法,章节编号,年份转换"
+      }
+    }
+  },
+  "roman": {
+    "mode": "转换方向",
+    "encode": "十进制 → 罗马数字",
+    "decode": "罗马数字 → 十进制",
+    "decimalInput": "十进制整数",
+    "romanInput": "罗马数字",
+    "run": "转换",
+    "output": "转换结果",
+    "emptyResult": "输入数字后进行转换。",
+    "decimalHint": "使用数字 0–9 输入 1 至 3999 的整数。忽略前导零和两端空白。按 Ctrl/Cmd+Enter 转换。",
+    "romanHint": "仅使用 ASCII 字母 I、V、X、L、C、D、M，接受小写，结果统一为大写。忽略两端空白。",
+    "rules": "采用标准减法记数法：4 = IV、9 = IX、40 = XL、90 = XC、400 = CD、900 = CM。拒绝 IIII、IC 等非标准写法。",
+    "scope": "范围为 1–3999，不支持零、负数、小数、上划线或历史变体。输入上限为 100 个 UTF-16 单元。请使用 ASCII 数字和字母，不要使用 Unicode 罗马数字符号。",
+    "reference": "符号与减法组合",
+    "decomposition": "位值拆解",
+    "place": "数位",
+    "romanColumn": "罗马数字",
+    "decimalColumn": "十进制",
+    "thousands": "千位",
+    "hundreds": "百位",
+    "tens": "十位",
+    "ones": "个位",
+    "errors": {
+      "empty": "请输入十进制整数或罗马数字。",
+      "inputLimit": "输入超过 100 个 UTF-16 单元。",
+      "decimalSyntax": "仅能使用数字 0–9，不可包含正负号、小数点或分隔符。",
+      "range": "请输入 1 至 3999 的整数。",
+      "romanSyntax": "仅能使用 ASCII 字母 I、V、X、L、C、D、M，中间不可包含空格。",
+      "nonCanonical": "不是 1–3999 范围内的标准罗马数字。请检查符号顺序、重复次数及减法组合。"
+    }
+  }
+}

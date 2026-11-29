@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "Convertitore di numeri romani",
+      "description": "Converti interi in numeri romani standard e viceversa, con scomposizione per posizione e controllo rigoroso.",
+      "meta": {
+        "title": "Convertitore di numeri romani — Da decimale a romano e viceversa",
+        "description": "Converti localmente gli interi da 1 a 3999 in numeri romani. Interpreta i numeri romani, esamina la scomposizione e copia o scarica il risultato.",
+        "keywords": "convertitore numeri romani, decimale in romano, romano in decimale, notazione sottrattiva, capitoli, anni"
+      }
+    }
+  },
+  "roman": {
+    "mode": "Direzione della conversione",
+    "encode": "Decimale → Romano",
+    "decode": "Romano → Decimale",
+    "decimalInput": "Intero decimale",
+    "romanInput": "Numero romano",
+    "run": "Converti",
+    "output": "Risultato della conversione",
+    "emptyResult": "Inserisci un numero e convertilo.",
+    "decimalHint": "Usa le cifre 0–9 per un intero da 1 a 3999. Gli zeri iniziali e gli spazi alle estremità vengono ignorati. Ctrl/Cmd+Invio converte.",
+    "romanHint": "Usa le lettere ASCII I, V, X, L, C, D e M. Sono accettate le minuscole; il risultato è in maiuscolo. Gli spazi alle estremità vengono ignorati.",
+    "rules": "Notazione sottrattiva standard: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD e 900 = CM. Forme come IIII e IC non sono ammesse.",
+    "scope": "Intervallo: 1–3999; niente zero, negativi, frazioni, linee superiori o varianti storiche. Limite: 100 unità UTF-16. Usa cifre e lettere ASCII, non simboli numerici Unicode.",
+    "reference": "Simboli e coppie sottrattive",
+    "decomposition": "Scomposizione per valore posizionale",
+    "place": "Posizione",
+    "romanColumn": "Romano",
+    "decimalColumn": "Decimale",
+    "thousands": "Migliaia",
+    "hundreds": "Centinaia",
+    "tens": "Decine",
+    "ones": "Unità",
+    "errors": {
+      "empty": "Inserisci un intero decimale o un numero romano.",
+      "inputLimit": "L’input supera le 100 unità UTF-16.",
+      "decimalSyntax": "Usa solo cifre da 0 a 9, senza segni, punti decimali o separatori.",
+      "range": "Inserisci un intero da 1 a 3999.",
+      "romanSyntax": "Usa solo le lettere ASCII I, V, X, L, C, D e M, senza spazi interni.",
+      "nonCanonical": "Notazione romana non standard nell’intervallo 1–3999. Controlla ordine, ripetizioni e coppie sottrattive."
+    }
+  }
+}

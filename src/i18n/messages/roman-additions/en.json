@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "Roman Numeral Converter",
+      "description": "Convert whole numbers to standard Roman numerals and back, with place-value breakdowns and strict notation checks.",
+      "meta": {
+        "title": "Roman Numeral Converter — Decimal to Roman and Back",
+        "description": "Convert integers from 1 to 3999 to Roman numerals locally. Decode Roman numbers, inspect place values, copy results or download text.",
+        "keywords": "Roman numeral converter, decimal to Roman, Roman to decimal, subtractive notation, Roman numbers, chapters, years"
+      }
+    }
+  },
+  "roman": {
+    "mode": "Conversion direction",
+    "encode": "Decimal → Roman",
+    "decode": "Roman → Decimal",
+    "decimalInput": "Decimal integer",
+    "romanInput": "Roman numeral",
+    "run": "Convert",
+    "output": "Conversion result",
+    "emptyResult": "Enter a number, then convert it.",
+    "decimalHint": "Use digits 0–9 for a whole number from 1 to 3999. Leading zeros and surrounding whitespace are ignored. Ctrl/Cmd+Enter converts.",
+    "romanHint": "Use ASCII letters I, V, X, L, C, D and M. Lowercase is accepted; output uses uppercase. Surrounding whitespace is ignored.",
+    "rules": "Standard subtractive notation: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD and 900 = CM. Non-standard forms such as IIII and IC are rejected.",
+    "scope": "Range: 1–3999; no zero, negatives, fractions, overlines or historical variants. Limit: 100 UTF-16 input units. Use ASCII digits and letters, not Unicode numeral symbols.",
+    "reference": "Symbols and subtractive pairs",
+    "decomposition": "Place-value breakdown",
+    "place": "Place",
+    "romanColumn": "Roman",
+    "decimalColumn": "Decimal",
+    "thousands": "Thousands",
+    "hundreds": "Hundreds",
+    "tens": "Tens",
+    "ones": "Ones",
+    "errors": {
+      "empty": "Enter a decimal integer or Roman numeral.",
+      "inputLimit": "Input exceeds 100 UTF-16 units.",
+      "decimalSyntax": "Use only digits 0–9, without signs, decimal points or separators.",
+      "range": "Enter an integer from 1 to 3999.",
+      "romanSyntax": "Use only ASCII letters I, V, X, L, C, D and M, without internal spaces.",
+      "nonCanonical": "Not standard Roman notation in the range 1–3999. Check symbol order, repetition and subtractive pairs."
+    }
+  }
+}

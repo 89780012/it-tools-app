@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "roman-numeral-converter": {
+      "name": "Conversor de números romanos",
+      "description": "Convierte enteros a números romanos estándar y viceversa, con desglose por posiciones y validación estricta.",
+      "meta": {
+        "title": "Conversor de números romanos — De decimal a romano y viceversa",
+        "description": "Convierte enteros del 1 al 3999 a números romanos en tu navegador. Interpreta la notación romana, consulta el desglose y copia o descarga el resultado.",
+        "keywords": "conversor de números romanos, decimal a romano, romano a decimal, notación sustractiva, capítulos, años"
+      }
+    }
+  },
+  "roman": {
+    "mode": "Sentido de conversión",
+    "encode": "Decimal → Romano",
+    "decode": "Romano → Decimal",
+    "decimalInput": "Entero decimal",
+    "romanInput": "Número romano",
+    "run": "Convertir",
+    "output": "Resultado de la conversión",
+    "emptyResult": "Introduce un número y conviértelo.",
+    "decimalHint": "Usa dígitos del 0 al 9 para un entero entre 1 y 3999. Se ignoran los ceros iniciales y los espacios de los extremos. Ctrl/Cmd+Enter convierte.",
+    "romanHint": "Usa las letras ASCII I, V, X, L, C, D y M. Se aceptan minúsculas y el resultado usa mayúsculas. Se ignoran los espacios de los extremos.",
+    "rules": "Notación sustractiva estándar: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD y 900 = CM. Se rechazan formas como IIII e IC.",
+    "scope": "Rango: 1–3999; sin cero, negativos, fracciones, barras superiores ni variantes históricas. Límite: 100 unidades UTF-16. Usa dígitos y letras ASCII, no símbolos numéricos Unicode.",
+    "reference": "Símbolos y pares sustractivos",
+    "decomposition": "Desglose por valor posicional",
+    "place": "Posición",
+    "romanColumn": "Romano",
+    "decimalColumn": "Decimal",
+    "thousands": "Millares",
+    "hundreds": "Centenas",
+    "tens": "Decenas",
+    "ones": "Unidades",
+    "errors": {
+      "empty": "Introduce un entero decimal o un número romano.",
+      "inputLimit": "La entrada supera las 100 unidades UTF-16.",
+      "decimalSyntax": "Usa solo dígitos del 0 al 9, sin signos, puntos decimales ni separadores.",
+      "range": "Introduce un entero entre 1 y 3999.",
+      "romanSyntax": "Usa solo las letras ASCII I, V, X, L, C, D y M, sin espacios internos.",
+      "nonCanonical": "No es notación romana estándar entre 1 y 3999. Revisa el orden, las repeticiones y los pares sustractivos."
+    }
+  }
+}
