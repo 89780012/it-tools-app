@@ -58,7 +58,13 @@ test('cat walks to the center, celebrates, and stays tucked away across pages af
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
   expect(await cat.boundingBox()).toEqual(dock)
   await cat.click()
+  await expect(pet).toHaveAttribute('data-phase', 'opened')
+  expect(await cat.boundingBox()).toEqual(dock)
   await expect(pet.getByRole('link')).toHaveCount(3)
+  await expect(page.getByTestId('new-arrivals-confetti')).toHaveCount(0)
+  await pet.getByRole('button', { name: '知道了' }).click()
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  expect(await cat.boundingBox()).toEqual(dock)
   expect(errors).toEqual([])
 })
 
@@ -89,10 +95,10 @@ test('mobile noticeboard keeps localized links and respects reduced motion', asy
 })
 
 test('a direct tool visit shows the cat on the right and can open the noticeboard', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`/tools/${releases[0].id}`)
   const pet = page.getByTestId('new-arrivals')
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await pet.getByRole('button', { name: 'Show new tools' }).click()
+  await expect(pet).toHaveAttribute('data-phase', 'opened')
   await expect(pet.getByRole('link')).toHaveCount(3)
 })

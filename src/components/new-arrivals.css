@@ -33,6 +33,11 @@
   transform: translate(var(--rest-x), var(--rest-y));
 }
 
+.new-arrivals[data-phase='opened'] .notice-cat-actor {
+  height: var(--cat-height);
+  transform: translate(var(--rest-x), var(--rest-y));
+}
+
 .notice-cat-actor {
   position: relative;
   width: fit-content;
@@ -148,24 +153,20 @@
   animation: notice-cat-dust 400ms ease-out both;
 }
 
-.new-arrivals[data-phase='resting'] .notice-cat-button {
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-button {
   width: var(--rest-width);
   height: var(--rest-height);
 }
 
-.new-arrivals[data-phase='resting'] .notice-cat-pose {
-  transform: translateY(7px) scale(1.05, 0.8);
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-head {
+  transform: translateY(3px);
 }
 
-.new-arrivals[data-phase='resting'] .notice-cat-head {
-  transform: translateY(8px);
-}
-
-.new-arrivals[data-phase='resting'] .notice-cat-eyes {
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-eyes {
   opacity: 0;
 }
 
-.new-arrivals[data-phase='resting'] .notice-cat-sleepy-eyes {
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-sleepy-eyes {
   opacity: 1;
 }
 
@@ -174,11 +175,11 @@
   animation: notice-cat-tail 4s ease-in-out infinite;
 }
 
-.new-arrivals[data-phase='resting'] .notice-cat-button:is(:hover, :focus-visible) .notice-cat-eyes {
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-button:is(:hover, :focus-visible) .notice-cat-eyes {
   opacity: 1;
 }
 
-.new-arrivals[data-phase='resting'] .notice-cat-button:is(:hover, :focus-visible) .notice-cat-sleepy-eyes {
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-button:is(:hover, :focus-visible) .notice-cat-sleepy-eyes {
   opacity: 0;
 }
 

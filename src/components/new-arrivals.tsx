@@ -13,7 +13,7 @@ const latestTools = releases.flatMap(release => {
 
 const acknowledgmentKey = 'it-tools:acknowledged-arrivals'
 const releaseIds = latestTools.map(tool => tool.id).join(',')
-type Phase = 'walking' | 'showing' | 'running' | 'resting'
+type Phase = 'walking' | 'showing' | 'running' | 'resting' | 'opened'
 
 function isAcknowledged() {
   try {
@@ -83,13 +83,13 @@ export function NewArrivals({ autoAnnounce }: { autoAnnounce: boolean }) {
 
   if (!latestTools.length) return null
 
-  const showing = phase === 'showing'
+  const showing = phase === 'showing' || phase === 'opened'
   const moving = phase === 'walking' || phase === 'running'
   const catLabel = n(showing ? 'collapse' : 'expand')
 
-  function walkIn() {
+  function openBoard() {
     hasOfferedAnnouncement.current = true
-    setPhase('walking')
+    setPhase('opened')
   }
 
   function acknowledge() {
@@ -99,7 +99,7 @@ export function NewArrivals({ autoAnnounce }: { autoAnnounce: boolean }) {
       // The pet still stays tucked away during navigation when storage is unavailable.
     }
     catButton.current?.focus({ preventScroll: true })
-    setPhase('running')
+    setPhase(phase === 'showing' ? 'running' : 'resting')
   }
 
   function finishMovement(event: AnimationEvent<HTMLDivElement>) {
@@ -127,14 +127,14 @@ export function NewArrivals({ autoAnnounce }: { autoAnnounce: boolean }) {
             aria-disabled={moving || undefined}
             tabIndex={moving ? -1 : undefined}
             title={moving ? undefined : catLabel}
-            onClick={showing ? acknowledge : phase === 'resting' ? walkIn : undefined}
+            onClick={showing ? acknowledge : phase === 'resting' ? openBoard : undefined}
             className="notice-cat-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <NoticeCat />
           </button>
-          {(phase === 'walking' || showing) && <div aria-hidden="true" className="notice-cat-paws" />}
+          {(phase === 'walking' || phase === 'showing') && <div aria-hidden="true" className="notice-cat-paws" />}
         </div>
-        {showing && (
+        {phase === 'showing' && (
           <div aria-hidden="true" className="new-arrivals-confetti" data-testid="new-arrivals-confetti">
             {confettiPieces.map((style, index) => <span key={index} style={style} />)}
           </div>
