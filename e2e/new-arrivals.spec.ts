@@ -60,6 +60,9 @@ test('cat walks to the center, celebrates, and stays tucked away across pages af
   await cat.click()
   await expect(pet).toHaveAttribute('data-phase', 'opened')
   expect(await cat.boundingBox()).toEqual(dock)
+  const openedPanel = (await panel.boundingBox())!
+  expect(openedPanel.x + openedPanel.width).toBeCloseTo(dock.x + dock.width, 0)
+  expect(openedPanel.y + openedPanel.height).toBeCloseTo(dock.y - 8, 0)
   await expect(pet.getByRole('link')).toHaveCount(3)
   await expect(page.getByTestId('new-arrivals-confetti')).toHaveCount(0)
   await pet.getByRole('button', { name: '知道了' }).click()
@@ -95,10 +98,14 @@ test('mobile noticeboard keeps localized links and respects reduced motion', asy
 })
 
 test('a direct tool visit shows the cat on the right and can open the noticeboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 400 })
   await page.goto(`/tools/${releases[0].id}`)
   const pet = page.getByTestId('new-arrivals')
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await pet.getByRole('button', { name: 'Show new tools' }).click()
   await expect(pet).toHaveAttribute('data-phase', 'opened')
   await expect(pet.getByRole('link')).toHaveCount(3)
+  const panel = (await pet.locator('#new-arrivals-board').boundingBox())!
+  expect(panel.x + panel.width).toBeCloseTo(382, 0)
+  expect(panel.y).toBeGreaterThanOrEqual(8)
 })

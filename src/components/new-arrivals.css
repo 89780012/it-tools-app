@@ -3,9 +3,11 @@
   --cat-height: 8.5rem;
   --rest-width: 4.5rem;
   --rest-height: 4.5rem;
+  --dock-right: max(0.5rem, env(safe-area-inset-right));
+  --dock-bottom: max(0.5rem, env(safe-area-inset-bottom));
   --center-y: max(0.5rem, calc(50dvh - 11.5rem));
-  --rest-x: calc(50dvw - max(0.5rem, env(safe-area-inset-right)) - var(--rest-width) / 2);
-  --rest-y: calc(100dvh - max(0.5rem, env(safe-area-inset-bottom)) - var(--rest-height) - var(--center-y));
+  --rest-x: calc(50dvw - var(--dock-right) - var(--rest-width) / 2);
+  --rest-y: calc(100dvh - var(--dock-bottom) - var(--rest-height) - var(--center-y));
   position: fixed;
   inset: 0;
   z-index: 30;
@@ -29,13 +31,18 @@
   animation: notice-cat-exit 460ms cubic-bezier(0.55, 0, 0.7, 0.65) both;
 }
 
-.new-arrivals[data-phase='resting'] .new-arrivals-scene {
-  transform: translate(var(--rest-x), var(--rest-y));
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .new-arrivals-scene {
+  inset: auto var(--dock-right) var(--dock-bottom) auto;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  width: min(21rem, calc(100% - var(--dock-right) - 0.5rem));
+  translate: none;
 }
 
-.new-arrivals[data-phase='opened'] .notice-cat-actor {
-  height: var(--cat-height);
-  transform: translate(var(--rest-x), var(--rest-y));
+.new-arrivals:is([data-phase='resting'], [data-phase='opened']) .notice-cat-actor {
+  margin-left: auto;
+  margin-right: 0;
 }
 
 .notice-cat-actor {
@@ -191,6 +198,11 @@
   overflow: auto;
   overscroll-behavior: contain;
   pointer-events: auto;
+}
+
+.new-arrivals[data-phase='opened'] .new-arrivals-board {
+  max-height: calc(100dvh - var(--dock-bottom) - var(--rest-height) - 1rem);
+  margin-top: 0;
 }
 
 .new-arrivals[data-phase='showing'] .notice-cat-actor {
