@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "cobs-converter": {
+      "name": "COBS Encoder / Decoder",
+      "description": "Encode and decode hexadecimal bytes with COBS for serial and embedded packet framing. Convert locally, inspect byte counts, and copy or download the result.",
+      "meta": {
+        "title": "COBS Encoder / Decoder",
+        "description": "Encode and decode hexadecimal bytes with COBS for serial and embedded packet framing. Convert locally, inspect byte counts, and copy or download the result.",
+        "keywords": "COBS, byte stuffing, serial framing, hexadecimal, embedded systems, binary packets"
+      }
+    }
+  },
+  "cobs": {
+    "mode": "Operation",
+    "encode": "Encode bytes",
+    "decode": "Decode COBS",
+    "payload": "Payload bytes (hex)",
+    "packet": "COBS packet (hex, without delimiter)",
+    "run": "Convert",
+    "hint": "Hexadecimal only; spaces, tabs and line breaks are ignored. Up to 65,000 input characters, 20,000 payload bytes or 20,079 encoded bytes.",
+    "encoded": "Encoded packet (hex)",
+    "decoded": "Decoded payload (hex)",
+    "empty": "Enter hexadecimal bytes or load an example. Empty input can be encoded.",
+    "counts": "Input bytes: {input} · Output bytes: {output}",
+    "helpTitle": "Format and packet boundaries",
+    "formatHelp": "Standard COBS (Consistent Overhead Byte Stuffing) removes zero bytes from encoded packets. Enter one packet without its trailing 00 frame delimiter; the tool neither adds nor strips delimiters. COBS/R and multiple packets are not supported.",
+    "boundaryHelp": "Empty payload encodes to 01. Consecutive zeros and runs longer than 254 nonzero bytes are supported. Decoding also accepts a redundant final 01 after a full FF block. Hex letters may use either case; output uses uppercase byte pairs. No 0x prefixes, commas or colons.",
+    "privacyHelp": "Conversion runs in your browser without requests or saved input. Downloads contain hexadecimal text, not raw binary. COBS is framing, not encryption or a checksum; successful decoding does not prove that data is intact.",
+    "errors": {
+      "length": "Use at most 65,000 input characters.",
+      "hex": "Enter complete hexadecimal byte pairs using 0–9 and A–F; only ASCII spaces, tabs and line breaks may separate them.",
+      "bytes": "Use at most {limit} input bytes.",
+      "zero": "A COBS packet cannot contain 00. Remove the frame delimiter and supply one packet only.",
+      "truncated": "Truncated COBS block: a code byte requires more data bytes than remain.",
+      "decodedSize": "The decoded payload exceeds 20,000 bytes.",
+      "empty": "Enter a COBS packet; 01 represents an empty payload."
+    }
+  }
+}

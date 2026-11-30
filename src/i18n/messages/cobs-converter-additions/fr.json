@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "cobs-converter": {
+      "name": "Encodeur et décodeur COBS",
+      "description": "Encodez et décodez des octets hexadécimaux avec COBS pour les trames série et les systèmes embarqués. Conversion locale, comptage des octets, copie et téléchargement du résultat.",
+      "meta": {
+        "title": "Encodeur et décodeur COBS",
+        "description": "Encodez et décodez des octets hexadécimaux avec COBS pour les trames série et les systèmes embarqués. Conversion locale, comptage des octets, copie et téléchargement du résultat.",
+        "keywords": "COBS, bourrage d’octets, trames série, hexadécimal, systèmes embarqués, paquets binaires"
+      }
+    }
+  },
+  "cobs": {
+    "mode": "Opération",
+    "encode": "Encoder les octets",
+    "decode": "Décoder COBS",
+    "payload": "Charge utile (hex)",
+    "packet": "Paquet COBS (hex, sans délimiteur)",
+    "run": "Convertir",
+    "hint": "Hexadécimal uniquement ; espaces, tabulations et sauts de ligne ignorés. Limites : 65 000 caractères, 20 000 octets de charge utile ou 20 079 octets encodés.",
+    "encoded": "Paquet encodé (hex)",
+    "decoded": "Charge utile décodée (hex)",
+    "empty": "Saisissez des octets hexadécimaux ou chargez un exemple. Une entrée vide peut être encodée.",
+    "counts": "Octets en entrée : {input} · Octets en sortie : {output}",
+    "helpTitle": "Format et limites des paquets",
+    "formatHelp": "Le COBS standard élimine les octets nuls des paquets encodés. Saisissez un seul paquet sans le délimiteur de trame 00 final ; cet outil n’ajoute ni ne retire les délimiteurs. COBS/R et les paquets multiples ne sont pas pris en charge.",
+    "boundaryHelp": "Une charge utile vide donne 01. Les zéros consécutifs et les suites de plus de 254 octets non nuls sont acceptés. Le décodage accepte aussi un 01 final superflu après un bloc FF complet. Les lettres hexadécimales peuvent être en minuscules ou majuscules ; la sortie est en majuscules. Aucun préfixe 0x, virgule ou deux-points.",
+    "privacyHelp": "La conversion se fait dans le navigateur, sans requête ni sauvegarde de la saisie. Les téléchargements contiennent du texte hexadécimal, pas des données binaires brutes. COBS sert au découpage en trames, pas au chiffrement ni au contrôle d’intégrité. Un décodage réussi ne garantit pas des données intactes.",
+    "errors": {
+      "length": "Utilisez au maximum 65 000 caractères.",
+      "hex": "Saisissez des paires hexadécimales complètes avec 0–9 et A–F ; seuls les espaces ASCII, tabulations et sauts de ligne peuvent les séparer.",
+      "bytes": "Utilisez au maximum {limit} octets en entrée.",
+      "zero": "Un paquet COBS ne peut pas contenir 00. Retirez le délimiteur de trame et ne fournissez qu’un seul paquet.",
+      "truncated": "Bloc COBS tronqué : l’octet de code demande plus d’octets de données qu’il n’en reste.",
+      "decodedSize": "La charge utile décodée dépasse 20 000 octets.",
+      "empty": "Saisissez un paquet COBS ; 01 représente une charge utile vide."
+    }
+  }
+}

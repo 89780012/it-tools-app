@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "cobs-converter": {
+      "name": "Codificador y decodificador COBS",
+      "description": "Codifica y decodifica bytes hexadecimales con COBS para tramas serie y sistemas integrados. Convierte localmente, consulta el número de bytes y copia o descarga el resultado.",
+      "meta": {
+        "title": "Codificador y decodificador COBS",
+        "description": "Codifica y decodifica bytes hexadecimales con COBS para tramas serie y sistemas integrados. Convierte localmente, consulta el número de bytes y copia o descarga el resultado.",
+        "keywords": "COBS, relleno de bytes, tramas serie, hexadecimal, sistemas integrados, paquetes binarios"
+      }
+    }
+  },
+  "cobs": {
+    "mode": "Operación",
+    "encode": "Codificar bytes",
+    "decode": "Decodificar COBS",
+    "payload": "Bytes de la carga útil (hex)",
+    "packet": "Paquete COBS (hex, sin delimitador)",
+    "run": "Convertir",
+    "hint": "Solo hexadecimal; se ignoran espacios, tabulaciones y saltos de línea. Máximo: 65.000 caracteres, 20.000 bytes de carga útil o 20.079 bytes codificados.",
+    "encoded": "Paquete codificado (hex)",
+    "decoded": "Carga útil decodificada (hex)",
+    "empty": "Introduce bytes hexadecimales o carga un ejemplo. Se permite codificar una entrada vacía.",
+    "counts": "Bytes de entrada: {input} · Bytes de salida: {output}",
+    "helpTitle": "Formato y límites de los paquetes",
+    "formatHelp": "COBS estándar elimina los bytes cero de los paquetes codificados. Introduce un solo paquete sin el delimitador de trama 00 final; la herramienta no añade ni elimina delimitadores. No admite COBS/R ni varios paquetes.",
+    "boundaryHelp": "Una carga útil vacía se codifica como 01. Se admiten ceros consecutivos y secuencias de más de 254 bytes distintos de cero. El decodificador también acepta un 01 final redundante tras un bloque FF completo. El hexadecimal admite ambas cajas; la salida usa pares en mayúsculas. Sin prefijos 0x, comas ni dos puntos.",
+    "privacyHelp": "La conversión se realiza en el navegador sin solicitudes ni almacenamiento de la entrada. Las descargas contienen texto hexadecimal, no datos binarios. COBS delimita tramas; no cifra ni calcula sumas de comprobación. Una decodificación correcta no garantiza la integridad de los datos.",
+    "errors": {
+      "length": "Usa como máximo 65.000 caracteres de entrada.",
+      "hex": "Introduce pares hexadecimales completos con 0–9 y A–F; solo pueden separarse con espacios ASCII, tabulaciones y saltos de línea.",
+      "bytes": "Usa como máximo {limit} bytes de entrada.",
+      "zero": "Un paquete COBS no puede contener 00. Elimina el delimitador de trama e introduce un solo paquete.",
+      "truncated": "Bloque COBS truncado: el byte de código requiere más bytes de datos de los que quedan.",
+      "decodedSize": "La carga útil decodificada supera los 20.000 bytes.",
+      "empty": "Introduce un paquete COBS; 01 representa una carga útil vacía."
+    }
+  }
+}

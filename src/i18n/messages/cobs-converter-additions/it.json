@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "cobs-converter": {
+      "name": "Codificatore e decodificatore COBS",
+      "description": "Codifica e decodifica byte esadecimali con COBS per frame seriali e sistemi embedded. Converti localmente, controlla il numero di byte e copia o scarica il risultato.",
+      "meta": {
+        "title": "Codificatore e decodificatore COBS",
+        "description": "Codifica e decodifica byte esadecimali con COBS per frame seriali e sistemi embedded. Converti localmente, controlla il numero di byte e copia o scarica il risultato.",
+        "keywords": "COBS, byte stuffing, frame seriali, esadecimale, sistemi embedded, pacchetti binari"
+      }
+    }
+  },
+  "cobs": {
+    "mode": "Operazione",
+    "encode": "Codifica byte",
+    "decode": "Decodifica COBS",
+    "payload": "Byte del payload (hex)",
+    "packet": "Pacchetto COBS (hex, senza delimitatore)",
+    "run": "Converti",
+    "hint": "Solo esadecimale; spazi, tabulazioni e a capo vengono ignorati. Limiti: 65.000 caratteri, 20.000 byte di payload o 20.079 byte codificati.",
+    "encoded": "Pacchetto codificato (hex)",
+    "decoded": "Payload decodificato (hex)",
+    "empty": "Inserisci byte esadecimali o carica un esempio. È possibile codificare un input vuoto.",
+    "counts": "Byte in ingresso: {input} · Byte in uscita: {output}",
+    "helpTitle": "Formato e confini dei pacchetti",
+    "formatHelp": "Il COBS standard elimina i byte zero dai pacchetti codificati. Inserisci un solo pacchetto senza il delimitatore di frame 00 finale; lo strumento non aggiunge né rimuove delimitatori. COBS/R e pacchetti multipli non sono supportati.",
+    "boundaryHelp": "Un payload vuoto viene codificato come 01. Sono supportati zeri consecutivi e sequenze di oltre 254 byte diversi da zero. La decodifica accetta anche un 01 finale ridondante dopo un blocco FF completo. Sono accettate lettere esadecimali maiuscole e minuscole; l’output usa coppie maiuscole. Niente prefissi 0x, virgole o due punti.",
+    "privacyHelp": "La conversione avviene nel browser senza richieste né salvataggio dell’input. I download contengono testo esadecimale, non dati binari grezzi. COBS delimita i frame; non cifra e non calcola checksum. Una decodifica riuscita non garantisce l’integrità dei dati.",
+    "errors": {
+      "length": "Usa al massimo 65.000 caratteri di input.",
+      "hex": "Inserisci coppie esadecimali complete con 0–9 e A–F; separale solo con spazi ASCII, tabulazioni o a capo.",
+      "bytes": "Usa al massimo {limit} byte in ingresso.",
+      "zero": "Un pacchetto COBS non può contenere 00. Rimuovi il delimitatore di frame e inserisci un solo pacchetto.",
+      "truncated": "Blocco COBS troncato: il byte di codice richiede più byte di dati di quelli rimasti.",
+      "decodedSize": "Il payload decodificato supera 20.000 byte.",
+      "empty": "Inserisci un pacchetto COBS; 01 rappresenta un payload vuoto."
+    }
+  }
+}

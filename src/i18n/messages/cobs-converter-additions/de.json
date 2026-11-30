@@ -1,0 +1,39 @@
+{
+  "tools": {
+    "cobs-converter": {
+      "name": "COBS-Encoder und -Decoder",
+      "description": "Hexadezimale Bytes mit COBS für serielle Übertragung und eingebettete Systeme kodieren und dekodieren. Lokal umwandeln, Byteanzahl prüfen und Ergebnisse kopieren oder herunterladen.",
+      "meta": {
+        "title": "COBS-Encoder und -Decoder",
+        "description": "Hexadezimale Bytes mit COBS für serielle Übertragung und eingebettete Systeme kodieren und dekodieren. Lokal umwandeln, Byteanzahl prüfen und Ergebnisse kopieren oder herunterladen.",
+        "keywords": "COBS, Byte-Stuffing, serielle Rahmen, Hexadezimal, eingebettete Systeme, Binärpakete"
+      }
+    }
+  },
+  "cobs": {
+    "mode": "Vorgang",
+    "encode": "Bytes kodieren",
+    "decode": "COBS dekodieren",
+    "payload": "Nutzdaten (Hex)",
+    "packet": "COBS-Paket (Hex, ohne Trennbyte)",
+    "run": "Umwandeln",
+    "hint": "Nur Hexadezimal; Leerzeichen, Tabulatoren und Zeilenumbrüche werden ignoriert. Höchstens 65.000 Eingabezeichen, 20.000 Nutzdatenbytes oder 20.079 kodierte Bytes.",
+    "encoded": "Kodiertes Paket (Hex)",
+    "decoded": "Dekodierte Nutzdaten (Hex)",
+    "empty": "Hexadezimale Bytes eingeben oder ein Beispiel laden. Leere Eingaben können kodiert werden.",
+    "counts": "Eingabebytes: {input} · Ausgabebytes: {output}",
+    "helpTitle": "Format und Paketgrenzen",
+    "formatHelp": "Standard-COBS entfernt Nullbytes aus kodierten Paketen. Ein einzelnes Paket ohne abschließendes Rahmen-Trennbyte 00 eingeben; Trennbytes werden weder ergänzt noch entfernt. COBS/R und mehrere Pakete werden nicht unterstützt.",
+    "boundaryHelp": "Leere Nutzdaten ergeben 01. Aufeinanderfolgende Nullbytes und Folgen mit mehr als 254 Nichtnullbytes werden unterstützt. Beim Dekodieren ist auch ein überflüssiges abschließendes 01 nach einem vollständigen FF-Block zulässig. Hex-Buchstaben dürfen groß oder klein sein; die Ausgabe nutzt Großbuchstaben. Keine 0x-Präfixe, Kommas oder Doppelpunkte.",
+    "privacyHelp": "Die Umwandlung erfolgt im Browser ohne Anfragen oder Speicherung der Eingabe. Downloads enthalten Hex-Text, keine Rohbinärdaten. COBS dient der Rahmung, nicht der Verschlüsselung oder Prüfsummenbildung. Erfolgreiches Dekodieren garantiert keine unbeschädigten Daten.",
+    "errors": {
+      "length": "Höchstens 65.000 Eingabezeichen verwenden.",
+      "hex": "Vollständige Hex-Bytepaare aus 0–9 und A–F eingeben; nur ASCII-Leerzeichen, Tabulatoren und Zeilenumbrüche sind als Abstände erlaubt.",
+      "bytes": "Höchstens {limit} Eingabebytes verwenden.",
+      "zero": "Ein COBS-Paket darf kein 00 enthalten. Das Rahmen-Trennbyte entfernen und nur ein Paket eingeben.",
+      "truncated": "Abgeschnittener COBS-Block: Das Codebyte verlangt mehr Datenbytes als vorhanden.",
+      "decodedSize": "Die dekodierten Nutzdaten überschreiten 20.000 Bytes.",
+      "empty": "Ein COBS-Paket eingeben; 01 steht für leere Nutzdaten."
+    }
+  }
+}
