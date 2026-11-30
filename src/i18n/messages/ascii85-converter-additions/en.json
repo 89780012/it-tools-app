@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "ASCII85 Encoder / Decoder",
+      "description": "Encode UTF-8 text or hexadecimal bytes as Adobe ASCII85, or decode ASCII85 locally. Copy or download the result for PDF and PostScript workflows.",
+      "meta": {
+        "title": "ASCII85 Encoder / Decoder",
+        "description": "Encode UTF-8 text or hexadecimal bytes as Adobe ASCII85, or decode ASCII85 locally. Copy or download the result for PDF and PostScript workflows.",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, encoding, hexadecimal"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "Operation",
+    "encode": "Encode",
+    "decode": "Decode",
+    "format": "Text / byte format",
+    "utf8": "UTF-8 text",
+    "hex": "Hexadecimal bytes",
+    "source": "Source text or bytes",
+    "encoded": "ASCII85 input",
+    "run": "Convert",
+    "hint": "Maximum 100,000 input characters (UTF-16 units). Empty input is valid.",
+    "output": "Result",
+    "empty": "Enter data or load the example.",
+    "done": "Complete: {count} output characters (UTF-16 units).",
+    "helpTitle": "Format and input rules",
+    "formatHelp": "Adobe ASCII85 uses ! through u and z for four zero bytes. Encoding adds <~ and ~> delimiters; decoding accepts them or an unframed body. Z85, RFC 1924 Base85 and the btoa y abbreviation are not supported.",
+    "inputHelp": "ASCII whitespace is ignored in ASCII85 and hexadecimal input. Hex requires complete byte pairs without 0x. UTF-8 text preserves whitespace and a leading BOM; textarea line endings become LF. Decoding is a single pass; malformed groups, overflow and invalid UTF-8 are rejected. Select hexadecimal to inspect arbitrary bytes.",
+    "privacyHelp": "Conversion runs locally without requests or saved input. ASCII85 is reversible encoding, not encryption. Downloads contain the displayed text, not a binary file.",
+    "errors": {
+      "length": "Use at most 100,000 input characters.",
+      "unicode": "Text contains an unpaired UTF-16 surrogate.",
+      "hex": "Enter complete hexadecimal byte pairs, without 0x prefixes.",
+      "framing": "Use matching <~ and ~> delimiters, or omit both.",
+      "character": "ASCII85 allows only ! through u, z and ASCII whitespace.",
+      "group": "A final group needs 2–5 characters; z must appear between groups.",
+      "overflow": "An ASCII85 group exceeds the 32-bit byte range.",
+      "utf8": "Decoded bytes are not valid UTF-8. Select hexadecimal output."
+    }
+  }
+}

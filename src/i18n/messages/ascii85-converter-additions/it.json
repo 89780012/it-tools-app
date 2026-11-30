@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "Codificatore e decodificatore ASCII85",
+      "description": "Codifica testo UTF-8 o byte esadecimali in Adobe ASCII85 e decodifica ASCII85 localmente. Copia o scarica il risultato per lavorare con PDF e PostScript.",
+      "meta": {
+        "title": "Codificatore e decodificatore ASCII85",
+        "description": "Codifica testo UTF-8 o byte esadecimali in Adobe ASCII85 e decodifica ASCII85 localmente. Copia o scarica il risultato per lavorare con PDF e PostScript.",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, codifica, esadecimale"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "Operazione",
+    "encode": "Codifica",
+    "decode": "Decodifica",
+    "format": "Formato del testo o dei byte",
+    "utf8": "Testo UTF-8",
+    "hex": "Byte esadecimali",
+    "source": "Testo o byte originali",
+    "encoded": "Dati ASCII85",
+    "run": "Converti",
+    "hint": "Massimo 100.000 caratteri in ingresso (unità UTF-16). È ammesso un ingresso vuoto.",
+    "output": "Risultato",
+    "empty": "Inserisci i dati o carica l’esempio.",
+    "done": "Completato: {count} caratteri in uscita (unità UTF-16).",
+    "helpTitle": "Formato e regole di inserimento",
+    "formatHelp": "Adobe ASCII85 usa i caratteri da ! a u e z per quattro byte zero. La codifica aggiunge <~ e ~>; la decodifica accetta questi delimitatori oppure il contenuto senza delimitatori. Z85, Base85 di RFC 1924 e l’abbreviazione y di btoa non sono supportati.",
+    "inputHelp": "Gli spazi bianchi ASCII vengono ignorati negli ingressi ASCII85 ed esadecimali. I byte esadecimali richiedono coppie complete senza 0x. Il testo UTF-8 conserva gli spazi e il BOM iniziale; i fine riga diventano LF. La decodifica avviene una sola volta e rifiuta gruppi errati, overflow e UTF-8 non valido. Seleziona esadecimale per esaminare byte arbitrari.",
+    "privacyHelp": "La conversione è locale, senza richieste né salvataggio dei dati. ASCII85 è una codifica reversibile, non una cifratura. I download contengono il testo visualizzato, non un file binario.",
+    "errors": {
+      "length": "Inserisci al massimo 100.000 caratteri.",
+      "unicode": "Il testo contiene un surrogato UTF-16 non appaiato.",
+      "hex": "Inserisci coppie esadecimali complete, senza prefissi 0x.",
+      "framing": "Usa entrambi i delimitatori <~ e ~>, oppure omettili entrambi.",
+      "character": "ASCII85 ammette solo i caratteri da ! a u, z e spazi bianchi ASCII.",
+      "group": "Il gruppo finale richiede 2–5 caratteri; z deve trovarsi tra i gruppi.",
+      "overflow": "Un gruppo ASCII85 supera l’intervallo a 32 bit.",
+      "utf8": "I byte decodificati non sono UTF-8 valido. Seleziona l’uscita esadecimale."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "Codificador e descodificador ASCII85",
+      "description": "Codifique texto UTF-8 ou bytes hexadecimais em Adobe ASCII85 e descodifique ASCII85 localmente. Copie ou transfira o resultado para trabalhar com PDF e PostScript.",
+      "meta": {
+        "title": "Codificador e descodificador ASCII85",
+        "description": "Codifique texto UTF-8 ou bytes hexadecimais em Adobe ASCII85 e descodifique ASCII85 localmente. Copie ou transfira o resultado para trabalhar com PDF e PostScript.",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, codificação, hexadecimal"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "Operação",
+    "encode": "Codificar",
+    "decode": "Descodificar",
+    "format": "Formato do texto ou dos bytes",
+    "utf8": "Texto UTF-8",
+    "hex": "Bytes hexadecimais",
+    "source": "Texto ou bytes de origem",
+    "encoded": "Entrada ASCII85",
+    "run": "Converter",
+    "hint": "Máximo de 100.000 caracteres de entrada (unidades UTF-16). A entrada vazia é válida.",
+    "output": "Resultado",
+    "empty": "Introduza dados ou carregue o exemplo.",
+    "done": "Concluído: {count} caracteres de saída (unidades UTF-16).",
+    "helpTitle": "Formato e regras de entrada",
+    "formatHelp": "O Adobe ASCII85 utiliza os caracteres de ! a u e z para quatro bytes zero. A codificação acrescenta <~ e ~>; a descodificação aceita estes delimitadores ou o conteúdo sem delimitadores. Z85, Base85 do RFC 1924 e a abreviatura y do btoa não são suportados.",
+    "inputHelp": "Os espaços em branco ASCII são ignorados nas entradas ASCII85 e hexadecimal. O hexadecimal exige pares completos sem 0x. O texto UTF-8 preserva espaços e o BOM inicial; as quebras de linha tornam-se LF. A descodificação é feita uma única vez e rejeita grupos incorretos, valores fora do limite e UTF-8 inválido. Selecione hexadecimal para examinar quaisquer bytes.",
+    "privacyHelp": "A conversão é local, sem pedidos nem armazenamento da entrada. ASCII85 é uma codificação reversível, não uma cifra. Os ficheiros transferidos contêm o texto apresentado, não um ficheiro binário.",
+    "errors": {
+      "length": "Utilize no máximo 100.000 caracteres de entrada.",
+      "unicode": "O texto contém um substituto UTF-16 sem par.",
+      "hex": "Introduza pares hexadecimais completos, sem prefixos 0x.",
+      "framing": "Utilize os dois delimitadores <~ e ~>, ou omita ambos.",
+      "character": "ASCII85 permite apenas os caracteres de ! a u, z e espaços em branco ASCII.",
+      "group": "O grupo final precisa de 2–5 caracteres; z deve estar entre grupos.",
+      "overflow": "Um grupo ASCII85 excede o intervalo de 32 bits.",
+      "utf8": "Os bytes descodificados não são UTF-8 válido. Selecione a saída hexadecimal."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "Encodeur et décodeur ASCII85",
+      "description": "Encodez du texte UTF-8 ou des octets hexadécimaux en Adobe ASCII85, ou décodez ASCII85 localement. Copiez ou téléchargez le résultat pour vos fichiers PDF et PostScript.",
+      "meta": {
+        "title": "Encodeur et décodeur ASCII85",
+        "description": "Encodez du texte UTF-8 ou des octets hexadécimaux en Adobe ASCII85, ou décodez ASCII85 localement. Copiez ou téléchargez le résultat pour vos fichiers PDF et PostScript.",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, encodage, hexadécimal"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "Opération",
+    "encode": "Encoder",
+    "decode": "Décoder",
+    "format": "Format du texte ou des octets",
+    "utf8": "Texte UTF-8",
+    "hex": "Octets hexadécimaux",
+    "source": "Texte ou octets source",
+    "encoded": "Entrée ASCII85",
+    "run": "Convertir",
+    "hint": "100 000 caractères maximum en entrée (unités UTF-16). Une entrée vide est acceptée.",
+    "output": "Résultat",
+    "empty": "Saisissez des données ou chargez l’exemple.",
+    "done": "Terminé : {count} caractères en sortie (unités UTF-16).",
+    "helpTitle": "Format et règles de saisie",
+    "formatHelp": "Adobe ASCII85 utilise les caractères de ! à u et z pour quatre octets nuls. L’encodage ajoute <~ et ~> ; le décodage accepte ces délimiteurs ou un contenu sans délimiteurs. Z85, Base85 de RFC 1924 et l’abréviation y de btoa ne sont pas pris en charge.",
+    "inputHelp": "Les espaces ASCII sont ignorés dans les entrées ASCII85 et hexadécimales. Les octets hexadécimaux exigent des paires complètes sans 0x. Le texte UTF-8 conserve les espaces et le BOM initial ; les fins de ligne deviennent LF. Le décodage s’effectue une seule fois et rejette les groupes incorrects, les dépassements et l’UTF-8 invalide. Choisissez l’hexadécimal pour examiner des octets quelconques.",
+    "privacyHelp": "La conversion est locale, sans requête ni conservation des données saisies. ASCII85 est un encodage réversible, pas un chiffrement. Les téléchargements contiennent le texte affiché, pas un fichier binaire.",
+    "errors": {
+      "length": "Limitez l’entrée à 100 000 caractères.",
+      "unicode": "Le texte contient un substitut UTF-16 non apparié.",
+      "hex": "Saisissez des paires hexadécimales complètes, sans préfixe 0x.",
+      "framing": "Utilisez les deux délimiteurs <~ et ~>, ou aucun.",
+      "character": "ASCII85 n’autorise que les caractères de ! à u, z et les espaces ASCII.",
+      "group": "Le dernier groupe doit contenir 2 à 5 caractères ; z doit se trouver entre les groupes.",
+      "overflow": "Un groupe ASCII85 dépasse la plage de 32 bits.",
+      "utf8": "Les octets décodés ne sont pas du UTF-8 valide. Choisissez la sortie hexadécimale."
+    }
+  }
+}

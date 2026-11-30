@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "ASCII85-Kodierer und -Dekodierer",
+      "description": "UTF-8-Text oder Hexadezimalbytes lokal in Adobe ASCII85 kodieren und ASCII85 dekodieren. Ergebnisse für PDF und PostScript kopieren oder herunterladen.",
+      "meta": {
+        "title": "ASCII85-Kodierer und -Dekodierer",
+        "description": "UTF-8-Text oder Hexadezimalbytes lokal in Adobe ASCII85 kodieren und ASCII85 dekodieren. Ergebnisse für PDF und PostScript kopieren oder herunterladen.",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, Kodierung, Hexadezimal"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "Aktion",
+    "encode": "Kodieren",
+    "decode": "Dekodieren",
+    "format": "Text- oder Byteformat",
+    "utf8": "UTF-8-Text",
+    "hex": "Hexadezimalbytes",
+    "source": "Ausgangstext oder Bytes",
+    "encoded": "ASCII85-Eingabe",
+    "run": "Umwandeln",
+    "hint": "Maximal 100.000 Eingabezeichen (UTF-16-Einheiten). Eine leere Eingabe ist zulässig.",
+    "output": "Ergebnis",
+    "empty": "Daten eingeben oder das Beispiel laden.",
+    "done": "Fertig: {count} Ausgabezeichen (UTF-16-Einheiten).",
+    "helpTitle": "Format und Eingaberegeln",
+    "formatHelp": "Adobe ASCII85 verwendet ! bis u sowie z für vier Nullbytes. Beim Kodieren werden <~ und ~> ergänzt; beim Dekodieren sind diese Begrenzer optional. Z85, RFC-1924-Base85 und die btoa-Abkürzung y werden nicht unterstützt.",
+    "inputHelp": "ASCII-Leerraum wird bei ASCII85 und Hexadezimaleingaben ignoriert. Hexadezimalbytes erfordern vollständige Paare ohne 0x. UTF-8-Text behält Leerraum und ein führendes BOM; Zeilenenden im Textfeld werden zu LF. Es wird genau einmal dekodiert. Ungültige Gruppen, Überläufe und ungültiges UTF-8 werden abgelehnt. Beliebige Bytes lassen sich als Hexadezimalausgabe untersuchen.",
+    "privacyHelp": "Die Umwandlung erfolgt lokal ohne Anfragen oder Speicherung der Eingabe. ASCII85 ist eine umkehrbare Kodierung, keine Verschlüsselung. Downloads enthalten den angezeigten Text, keine Binärdatei.",
+    "errors": {
+      "length": "Höchstens 100.000 Zeichen eingeben.",
+      "unicode": "Der Text enthält ein ungepaartes UTF-16-Surrogat.",
+      "hex": "Vollständige Hexadezimalpaare ohne 0x-Präfix eingeben.",
+      "framing": "Beide Begrenzer <~ und ~> verwenden oder beide weglassen.",
+      "character": "ASCII85 erlaubt nur ! bis u, z und ASCII-Leerraum.",
+      "group": "Die letzte Gruppe benötigt 2–5 Zeichen; z muss zwischen Gruppen stehen.",
+      "overflow": "Eine ASCII85-Gruppe überschreitet den 32-Bit-Bereich.",
+      "utf8": "Die dekodierten Bytes sind kein gültiges UTF-8. Hexadezimalausgabe wählen."
+    }
+  }
+}

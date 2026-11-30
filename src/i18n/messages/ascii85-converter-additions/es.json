@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "Codificador y decodificador ASCII85",
+      "description": "Codifica texto UTF-8 o bytes hexadecimales en Adobe ASCII85 y decodifica ASCII85 localmente. Copia o descarga el resultado para trabajar con PDF y PostScript.",
+      "meta": {
+        "title": "Codificador y decodificador ASCII85",
+        "description": "Codifica texto UTF-8 o bytes hexadecimales en Adobe ASCII85 y decodifica ASCII85 localmente. Copia o descarga el resultado para trabajar con PDF y PostScript.",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, codificación, hexadecimal"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "Operación",
+    "encode": "Codificar",
+    "decode": "Decodificar",
+    "format": "Formato de texto o bytes",
+    "utf8": "Texto UTF-8",
+    "hex": "Bytes hexadecimales",
+    "source": "Texto o bytes originales",
+    "encoded": "Entrada ASCII85",
+    "run": "Convertir",
+    "hint": "Máximo 100.000 caracteres de entrada (unidades UTF-16). Se admite una entrada vacía.",
+    "output": "Resultado",
+    "empty": "Introduce datos o carga el ejemplo.",
+    "done": "Completado: {count} caracteres de salida (unidades UTF-16).",
+    "helpTitle": "Formato y reglas de entrada",
+    "formatHelp": "Adobe ASCII85 usa los caracteres de ! a u y z para cuatro bytes cero. Al codificar se añaden los delimitadores <~ y ~>; al decodificar son opcionales. No admite Z85, Base85 de RFC 1924 ni la abreviatura y de btoa.",
+    "inputHelp": "Se ignoran los espacios en blanco ASCII en ASCII85 y hexadecimal. El hexadecimal requiere pares completos sin 0x. El texto UTF-8 conserva los espacios y el BOM inicial; los saltos de línea se normalizan a LF. Se decodifica una sola vez y se rechazan grupos incorrectos, desbordamientos y UTF-8 inválido. Usa hexadecimal para examinar cualquier secuencia de bytes.",
+    "privacyHelp": "La conversión es local, sin solicitudes ni almacenamiento de la entrada. ASCII85 es una codificación reversible, no un cifrado. Las descargas contienen el texto mostrado, no un archivo binario.",
+    "errors": {
+      "length": "Usa como máximo 100.000 caracteres de entrada.",
+      "unicode": "El texto contiene un sustituto UTF-16 sin pareja.",
+      "hex": "Introduce pares hexadecimales completos, sin prefijos 0x.",
+      "framing": "Usa ambos delimitadores <~ y ~>, u omite los dos.",
+      "character": "ASCII85 solo permite de ! a u, z y espacios en blanco ASCII.",
+      "group": "El grupo final necesita de 2 a 5 caracteres; z debe estar entre grupos.",
+      "overflow": "Un grupo ASCII85 supera el rango de 32 bits.",
+      "utf8": "Los bytes decodificados no son UTF-8 válido. Selecciona salida hexadecimal."
+    }
+  }
+}

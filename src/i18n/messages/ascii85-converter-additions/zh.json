@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "ascii85-converter": {
+      "name": "ASCII85 编解码器",
+      "description": "在本地将 UTF-8 文本或十六进制字节编码为 Adobe ASCII85，或解码 ASCII85。支持复制和下载，适用于 PDF 与 PostScript 数据处理。",
+      "meta": {
+        "title": "ASCII85 编解码器",
+        "description": "在本地将 UTF-8 文本或十六进制字节编码为 Adobe ASCII85，或解码 ASCII85。支持复制和下载，适用于 PDF 与 PostScript 数据处理。",
+        "keywords": "ASCII85, Adobe, Base85, PDF, PostScript, 编码, 解码, 十六进制"
+      }
+    }
+  },
+  "ascii85": {
+    "mode": "操作",
+    "encode": "编码",
+    "decode": "解码",
+    "format": "文本／字节格式",
+    "utf8": "UTF-8 文本",
+    "hex": "十六进制字节",
+    "source": "原始文本或字节",
+    "encoded": "ASCII85 输入",
+    "run": "转换",
+    "hint": "最多输入 100,000 个字符（UTF-16 单元）。允许空输入。",
+    "output": "转换结果",
+    "empty": "请输入数据或加载示例。",
+    "done": "转换完成：输出 {count} 个字符（UTF-16 单元）。",
+    "helpTitle": "格式与输入规则",
+    "formatHelp": "Adobe ASCII85 使用 ! 至 u 字符，并以 z 表示四个零字节。编码自动添加 <~ 和 ~> 定界符；解码接受带定界符或无定界符的数据。不支持 Z85、RFC 1924 Base85 和 btoa 的 y 缩写。",
+    "inputHelp": "ASCII85 和十六进制输入会忽略 ASCII 空白。十六进制须为完整字节对，不带 0x 前缀。UTF-8 文本保留空白和开头的 BOM，文本框换行统一为 LF。只解码一遍；拒绝格式错误的分组、溢出及无效 UTF-8。查看任意字节时请选择十六进制。",
+    "privacyHelp": "转换完全在本地执行，不发送请求、不保存输入。ASCII85 是可逆编码，不是加密。下载的是显示的文本，而非二进制文件。",
+    "errors": {
+      "length": "输入不能超过 100,000 个字符。",
+      "unicode": "文本包含未配对的 UTF-16 代理项。",
+      "hex": "请输入完整的十六进制字节对，不要添加 0x 前缀。",
+      "framing": "请配对使用 <~ 和 ~> 定界符，或同时省略。",
+      "character": "ASCII85 仅允许 ! 至 u、z 和 ASCII 空白字符。",
+      "group": "末组须有 2–5 个字符；z 只能出现在分组之间。",
+      "overflow": "ASCII85 分组超出 32 位字节范围。",
+      "utf8": "解码字节不是有效 UTF-8，请选择十六进制输出。"
+    }
+  }
+}
