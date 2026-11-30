@@ -14,7 +14,7 @@ function sampleScene(scene: Locator, offsets: number[]) {
       return offsets.map(offset => {
         animation.currentTime = duration * offset
         const { x, y } = element.getBoundingClientRect()
-        return { x, y, opacity: Number(getComputedStyle(element).opacity) }
+        return { x, y }
       })
     } finally {
       animation.currentTime = originalTime
@@ -112,7 +112,7 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   expect(errors).toEqual([])
 })
 
-test('mobile noticeboard keeps localized links and respects reduced motion', async ({ page }) => {
+test('mobile noticeboard keeps its choreography and localized links with reduced motion enabled', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 390, height: 844 })
 
@@ -121,7 +121,6 @@ test('mobile noticeboard keeps localized links and respects reduced motion', asy
     await page.goto(`${prefix}/`)
     const pet = page.getByTestId('new-arrivals')
     await expect(pet.getByRole('link')).toHaveCount(3)
-    await expect(page.getByTestId('new-arrivals-confetti')).toBeHidden()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     for (const release of releases.slice(0, 3)) {
       const link = pet.locator(`a[href="${prefix}/tools/${release.id}"]`)
@@ -134,28 +133,36 @@ test('mobile noticeboard keeps localized links and respects reduced motion', asy
   await page.goto('/zh/')
   const pet = page.getByTestId('new-arrivals')
   const scene = pet.locator('.new-arrivals-scene')
+  const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
+  await expect(pet).toHaveAttribute('data-phase', 'peeking')
+  await expect(scene).toHaveCSS('animation-name', 'notice-cat-peek-and-jump')
+  const [offscreen, peeking] = await sampleScene(scene, [0, 0.6])
+  const catOffset = await scene.evaluate(element => {
+    const button = element.querySelector('.notice-cat-button')!
+    return button.getBoundingClientRect().x - element.getBoundingClientRect().x
+  })
+  expect(offscreen.x + catOffset).toBeGreaterThanOrEqual(680)
+  expect(peeking.x + catOffset).toBeLessThan(680)
+  expect(peeking.x + catOffset).toBeGreaterThan(550)
+  await expect(pet).toHaveAttribute('data-phase', 'walking')
+  const [walkStart, walkMiddle, walkEnd] = await sampleScene(scene, [0, 0.5, 1])
+  expect(walkMiddle.x).toBeLessThan(walkStart.x - 20)
+  expect(walkMiddle.x).toBeGreaterThan(walkEnd.x + 20)
   await expect(pet).toHaveAttribute('data-phase', 'showing')
-  await expect(scene).toHaveCSS('animation-name', 'notice-cat-fade-in')
-  const [entryStart, entryMiddle, entryEnd] = await sampleScene(scene, [0, 0.5, 1])
-  expect(entryStart.opacity).toBe(0)
-  expect(entryMiddle.opacity).toBeGreaterThan(0)
-  expect(entryMiddle.opacity).toBeLessThan(1)
-  expect(entryEnd.opacity).toBe(1)
-  expect(entryStart.x).toBe(entryEnd.x)
-  expect(entryStart.y).toBe(entryEnd.y)
-  expect(await pet.locator('.notice-cat-carried-board').count()).toBe(0)
+  await expect(pet.locator('#new-arrivals-board')).toHaveCSS('animation-name', 'notice-board-unfold')
+  await expect(page.getByTestId('new-arrivals-confetti').locator('span').first()).toHaveCSS('animation-name', 'notice-confetti')
+  await expect(cat.locator('.notice-cat-eyes')).toHaveCSS('animation-name', 'none')
   await pet.getByRole('button', { name: '知道了' }).click()
-  await expect(scene).toHaveCSS('animation-name', 'notice-cat-exit-reduced')
-  const [fadingOut, switching, fadingIn] = await sampleScene(scene, [0.2, 0.5, 0.8])
-  expect(fadingOut.x).toBeCloseTo(entryEnd.x)
-  expect(fadingOut.y).toBeCloseTo(entryEnd.y)
-  expect(fadingOut.opacity).toBeGreaterThan(0)
-  expect(switching.opacity).toBe(0)
-  expect(fadingIn.x).toBeGreaterThan(fadingOut.x + 200)
-  expect(fadingIn.y).toBeGreaterThan(fadingOut.y + 100)
-  expect(fadingIn.opacity).toBeGreaterThan(0)
+  await expect(scene).toHaveCSS('animation-name', 'notice-cat-exit')
+  await expect(pet.locator('.notice-cat-dust')).toHaveCSS('animation-name', 'notice-cat-dust')
+  const [returnStart, returnMiddle, returnEnd] = await sampleScene(scene, [0, 0.5, 1])
+  expect(returnMiddle.x).toBeGreaterThan(returnStart.x + 20)
+  expect(returnMiddle.x).toBeLessThan(returnEnd.x - 20)
+  expect(returnMiddle.y).toBeGreaterThan(returnStart.y + 20)
+  expect(returnMiddle.y).toBeLessThan(returnEnd.y - 20)
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await expect(pet.getByRole('link')).toHaveCount(0)
+  await expect(cat.locator('.notice-cat-tail')).toHaveCSS('animation-name', 'none')
 })
 
 test('a direct tool visit shows the announcement before the cat rests in the corner', async ({ page }) => {

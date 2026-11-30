@@ -65,8 +65,7 @@ export function NewArrivals() {
   const catButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setPhase(reduceMotion ? 'showing' : 'peeking')
+    setPhase('peeking')
   }, [])
 
   if (!phase || !latestTools.length) return null
@@ -83,9 +82,7 @@ export function NewArrivals() {
 
   function finishMovement(event: AnimationEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return
-    if (phase === 'peeking') {
-      setPhase(event.animationName === 'notice-cat-fade-in' ? 'showing' : 'walking')
-    }
+    if (phase === 'peeking') setPhase('walking')
     if (phase === 'walking') setPhase('showing')
     if (phase === 'running') setPhase('resting')
   }
