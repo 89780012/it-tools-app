@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "ulid-inspector": {
+      "name": "ULID 批量解析器",
+      "description": "在浏览器本地解析 ULID，提取 UTC 时间、毫秒时间戳与随机位。支持复制或下载报告、规范化标识符列表及 JSON。",
+      "meta": {
+        "description": "在浏览器本地解析 ULID，提取 UTC 时间、毫秒时间戳与随机位。支持复制或下载报告、规范化标识符列表及 JSON。",
+        "keywords": "ULID, ULID解析, 时间戳, Crockford Base32, 标识符, 随机位",
+        "title": "ULID 批量解析器"
+      }
+    }
+  },
+  "ulid": {
+    "input": "ULID（每行一个）",
+    "run": "解析",
+    "hint": "最多 100 个物理行（含空行）、10,000 个输入字符。忽略每行首尾的 ASCII 空格和制表符。",
+    "outputFormat": "输出格式",
+    "report": "文本报告",
+    "normalized": "规范化 ULID 列表",
+    "json": "JSON 数据",
+    "empty": "粘贴 ULID 或载入示例，查看各字段。",
+    "count": "已解析标识符：{count}",
+    "line": "第 {line} 行",
+    "utc": "UTC 时间",
+    "timestamp": "Unix 时间戳（毫秒）",
+    "randomness": "随机部分（80 位十六进制）",
+    "hex": "完整标识符（128 位十六进制）",
+    "helpTitle": "ULID 格式与限制",
+    "formatHelp": "ULID 由 26 个 Crockford Base32 字符组成：0123456789ABCDEFGHJKMNPQRSTVWXYZ。接受小写，统一输出大写。不接受 I、L、O、U、别名字符、连字符或校验符号。首字符必须为 0–7。",
+    "boundaryHelp": "前 48 位表示从 Unix 纪元起的毫秒数，后 80 位为随机部分。全零与最大值均有效；超过 9999 年使用扩展 ISO 表示。跳过空行，支持 LF、CRLF 和 CR 换行。保留顺序、重复项及原始行号；任一行无效时整批不输出。",
+    "privacyHelp": "所有处理均在浏览器内完成，不发送请求或保存输入。JSON 中时间戳为十进制字符串，字节为大写十六进制。结构有效并不证明唯一性、随机性、来源或实际创建时间。本工具不生成标识符。",
+    "errors": {
+      "length": "输入不得超过 10,000 个字符。",
+      "lines": "最多输入 100 个物理行，包含空行。",
+      "format": "第 {line} 行：请输入恰好 26 个 ULID 字符（0–9、A–Z，不含 I、L、O、U）。",
+      "overflow": "第 {line} 行：标识符超过 128 位，首字符必须为 0–7。",
+      "empty": "请至少输入一个 ULID。"
+    }
+  }
+}

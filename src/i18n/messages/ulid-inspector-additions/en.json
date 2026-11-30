@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "ulid-inspector": {
+      "name": "ULID Batch Inspector",
+      "description": "Inspect ULIDs locally to extract UTC times, millisecond timestamps and random bits. Copy or download a report, normalized identifiers or JSON.",
+      "meta": {
+        "description": "Inspect ULIDs locally to extract UTC times, millisecond timestamps and random bits. Copy or download a report, normalized identifiers or JSON.",
+        "keywords": "ULID, ULID decoder, timestamp, Crockford Base32, identifier, random bits",
+        "title": "ULID Batch Inspector"
+      }
+    }
+  },
+  "ulid": {
+    "input": "ULIDs (one per line)",
+    "run": "Inspect",
+    "hint": "Up to 100 physical lines including blanks and 10,000 input characters. Surrounding ASCII spaces and tabs are ignored.",
+    "outputFormat": "Output format",
+    "report": "Text report",
+    "normalized": "Normalized ULIDs",
+    "json": "JSON data",
+    "empty": "Paste ULIDs or load an example to inspect their fields.",
+    "count": "Parsed identifiers: {count}",
+    "line": "Line {line}",
+    "utc": "UTC time",
+    "timestamp": "Unix timestamp (ms)",
+    "randomness": "Random bits (80-bit hex)",
+    "hex": "Complete identifier (128-bit hex)",
+    "helpTitle": "ULID format and limits",
+    "formatHelp": "A ULID has 26 Crockford Base32 characters: 0123456789ABCDEFGHJKMNPQRSTVWXYZ. Lowercase is accepted and normalized to uppercase. I, L, O and U, aliases, hyphens and check symbols are rejected. The first character must be 0–7.",
+    "boundaryHelp": "The first 48 bits store milliseconds since the Unix epoch; the remaining 80 bits are the random component. All-zero and maximum ULIDs are valid; years beyond 9999 use extended ISO notation. Blank lines are skipped; LF, CRLF and CR separate lines. Order, duplicates and original line numbers are retained. Any invalid line rejects the whole batch.",
+    "privacyHelp": "Processing stays in your browser without requests or saved input. JSON uses decimal strings for timestamps and uppercase hexadecimal for bytes. A valid structure does not prove uniqueness, randomness, origin or actual creation time. This tool does not generate identifiers.",
+    "errors": {
+      "length": "Use at most 10,000 input characters.",
+      "lines": "Use at most 100 physical lines, including blank lines.",
+      "format": "Line {line}: enter exactly 26 ULID characters (0–9, A–Z excluding I, L, O and U).",
+      "overflow": "Line {line}: the identifier exceeds 128 bits; its first character must be 0–7.",
+      "empty": "Enter at least one ULID."
+    }
+  }
+}

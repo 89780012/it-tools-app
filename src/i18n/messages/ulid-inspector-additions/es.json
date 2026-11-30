@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "ulid-inspector": {
+      "name": "Analizador de ULID por lotes",
+      "description": "Analiza ULID localmente para extraer fechas UTC, marcas de tiempo en milisegundos y bits aleatorios. Copia o descarga informes, identificadores normalizados o JSON.",
+      "meta": {
+        "description": "Analiza ULID localmente para extraer fechas UTC, marcas de tiempo en milisegundos y bits aleatorios. Copia o descarga informes, identificadores normalizados o JSON.",
+        "keywords": "ULID, decodificador ULID, marca de tiempo, Base32 Crockford, identificador, bits aleatorios",
+        "title": "Analizador de ULID por lotes"
+      }
+    }
+  },
+  "ulid": {
+    "input": "ULID (uno por línea)",
+    "run": "Analizar",
+    "hint": "Hasta 100 líneas físicas, incluidas las vacías, y 10.000 caracteres. Se ignoran los espacios ASCII y tabulaciones de los extremos.",
+    "outputFormat": "Formato de salida",
+    "report": "Informe de texto",
+    "normalized": "ULID normalizados",
+    "json": "Datos JSON",
+    "empty": "Pega los ULID o carga un ejemplo para consultar sus campos.",
+    "count": "Identificadores analizados: {count}",
+    "line": "Línea {line}",
+    "utc": "Fecha UTC",
+    "timestamp": "Marca de tiempo Unix (ms)",
+    "randomness": "Parte aleatoria (hexadecimal de 80 bits)",
+    "hex": "Identificador completo (hexadecimal de 128 bits)",
+    "helpTitle": "Formato ULID y límites",
+    "formatHelp": "Un ULID tiene 26 caracteres Base32 Crockford: 0123456789ABCDEFGHJKMNPQRSTVWXYZ. Se aceptan minúsculas y se convierten a mayúsculas. Se rechazan I, L, O, U, alias, guiones y símbolos de control. El primer carácter debe ser 0–7.",
+    "boundaryHelp": "Los primeros 48 bits almacenan milisegundos desde la época Unix; los 80 restantes son la parte aleatoria. Se admiten cero y el valor máximo; los años posteriores a 9999 usan la notación ISO ampliada. Se omiten las líneas vacías; LF, CRLF y CR separan líneas. Se conservan el orden, los duplicados y los números de línea originales. Una línea inválida rechaza todo el lote.",
+    "privacyHelp": "El procesamiento se realiza en el navegador, sin solicitudes ni almacenamiento de entradas. JSON usa cadenas decimales para las marcas de tiempo y hexadecimal en mayúsculas para los bytes. Una estructura válida no demuestra unicidad, aleatoriedad, origen ni fecha real de creación. Esta herramienta no genera identificadores.",
+    "errors": {
+      "length": "Introduce como máximo 10.000 caracteres.",
+      "lines": "Usa como máximo 100 líneas físicas, incluidas las vacías.",
+      "format": "Línea {line}: introduce exactamente 26 caracteres ULID (0–9, A–Z excepto I, L, O y U).",
+      "overflow": "Línea {line}: el identificador supera los 128 bits; debe comenzar por 0–7.",
+      "empty": "Introduce al menos un ULID."
+    }
+  }
+}

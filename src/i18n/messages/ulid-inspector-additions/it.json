@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "ulid-inspector": {
+      "name": "Analizzatore ULID in blocco",
+      "description": "Analizza gli ULID localmente per estrarre date UTC, timestamp in millisecondi e bit casuali. Copia o scarica un rapporto, gli identificatori normalizzati o i dati JSON.",
+      "meta": {
+        "description": "Analizza gli ULID localmente per estrarre date UTC, timestamp in millisecondi e bit casuali. Copia o scarica un rapporto, gli identificatori normalizzati o i dati JSON.",
+        "keywords": "ULID, decodificatore ULID, timestamp, Base32 Crockford, identificatore, bit casuali",
+        "title": "Analizzatore ULID in blocco"
+      }
+    }
+  },
+  "ulid": {
+    "input": "ULID (uno per riga)",
+    "run": "Analizza",
+    "hint": "Fino a 100 righe fisiche, comprese quelle vuote, e 10.000 caratteri. Spazi ASCII e tabulazioni alle estremità vengono ignorati.",
+    "outputFormat": "Formato di uscita",
+    "report": "Rapporto testuale",
+    "normalized": "ULID normalizzati",
+    "json": "Dati JSON",
+    "empty": "Incolla gli ULID o carica un esempio per esaminarne i campi.",
+    "count": "Identificatori analizzati: {count}",
+    "line": "Riga {line}",
+    "utc": "Data UTC",
+    "timestamp": "Timestamp Unix (ms)",
+    "randomness": "Parte casuale (80 bit esadecimali)",
+    "hex": "Identificatore completo (128 bit esadecimali)",
+    "helpTitle": "Formato ULID e limiti",
+    "formatHelp": "Un ULID contiene 26 caratteri Base32 Crockford: 0123456789ABCDEFGHJKMNPQRSTVWXYZ. Le minuscole sono accettate e convertite in maiuscole. I, L, O, U, alias, trattini e simboli di controllo non sono ammessi. Il primo carattere deve essere 0–7.",
+    "boundaryHelp": "I primi 48 bit rappresentano i millisecondi dall’epoca Unix; gli altri 80 costituiscono la parte casuale. Zero e il valore massimo sono validi; gli anni oltre il 9999 usano la notazione ISO estesa. Le righe vuote vengono saltate; LF, CRLF e CR separano le righe. Ordine, duplicati e numeri di riga originali sono conservati. Una riga non valida causa il rifiuto dell’intero blocco.",
+    "privacyHelp": "L’elaborazione avviene nel browser senza richieste né salvataggio degli input. JSON usa stringhe decimali per i timestamp ed esadecimali maiuscoli per i byte. Una struttura valida non dimostra unicità, casualità, origine o data effettiva di creazione. Lo strumento non genera identificatori.",
+    "errors": {
+      "length": "Inserisci al massimo 10.000 caratteri.",
+      "lines": "Usa al massimo 100 righe fisiche, comprese quelle vuote.",
+      "format": "Riga {line}: inserisci esattamente 26 caratteri ULID (0–9, A–Z escluse I, L, O e U).",
+      "overflow": "Riga {line}: l’identificatore supera i 128 bit; il primo carattere deve essere 0–7.",
+      "empty": "Inserisci almeno un ULID."
+    }
+  }
+}

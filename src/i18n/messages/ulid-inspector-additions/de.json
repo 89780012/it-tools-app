@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "ulid-inspector": {
+      "name": "ULID-Stapelanalyse",
+      "description": "ULIDs lokal analysieren und UTC-Zeiten, Millisekunden-Zeitstempel sowie Zufallsbits auslesen. Berichte, normalisierte Kennungen oder JSON kopieren und herunterladen.",
+      "meta": {
+        "description": "ULIDs lokal analysieren und UTC-Zeiten, Millisekunden-Zeitstempel sowie Zufallsbits auslesen. Berichte, normalisierte Kennungen oder JSON kopieren und herunterladen.",
+        "keywords": "ULID, ULID-Decoder, Zeitstempel, Crockford Base32, Kennung, Zufallsbits",
+        "title": "ULID-Stapelanalyse"
+      }
+    }
+  },
+  "ulid": {
+    "input": "ULIDs (eine pro Zeile)",
+    "run": "Analysieren",
+    "hint": "Bis zu 100 physische Zeilen einschließlich Leerzeilen und 10.000 Eingabezeichen. Führende und nachgestellte ASCII-Leerzeichen und Tabulatoren werden ignoriert.",
+    "outputFormat": "Ausgabeformat",
+    "report": "Textbericht",
+    "normalized": "Normalisierte ULIDs",
+    "json": "JSON-Daten",
+    "empty": "ULIDs einfügen oder ein Beispiel laden, um ihre Felder zu prüfen.",
+    "count": "Analysierte Kennungen: {count}",
+    "line": "Zeile {line}",
+    "utc": "UTC-Zeit",
+    "timestamp": "Unix-Zeitstempel (ms)",
+    "randomness": "Zufallsanteil (80 Bit, hexadezimal)",
+    "hex": "Vollständige Kennung (128 Bit, hexadezimal)",
+    "helpTitle": "ULID-Format und Grenzen",
+    "formatHelp": "Eine ULID besteht aus 26 Crockford-Base32-Zeichen: 0123456789ABCDEFGHJKMNPQRSTVWXYZ. Kleinbuchstaben werden akzeptiert und in Großbuchstaben umgewandelt. I, L, O, U, Ersatzzeichen, Bindestriche und Prüfzeichen sind unzulässig. Das erste Zeichen muss 0–7 sein.",
+    "boundaryHelp": "Die ersten 48 Bit speichern Millisekunden seit der Unix-Epoche, die übrigen 80 Bit den Zufallsanteil. Null und der Höchstwert sind gültig; Jahre nach 9999 verwenden die erweiterte ISO-Schreibweise. Leerzeilen werden übersprungen; LF, CRLF und CR trennen Zeilen. Reihenfolge, Duplikate und ursprüngliche Zeilennummern bleiben erhalten. Eine ungültige Zeile verwirft den gesamten Stapel.",
+    "privacyHelp": "Die Verarbeitung erfolgt im Browser ohne Anfragen oder Speicherung der Eingabe. JSON verwendet Dezimalzeichenketten für Zeitstempel und hexadezimale Großbuchstaben für Bytes. Ein gültiger Aufbau belegt weder Eindeutigkeit, Zufälligkeit, Herkunft noch tatsächliche Erstellungszeit. Dieses Werkzeug erzeugt keine Kennungen.",
+    "errors": {
+      "length": "Maximal 10.000 Eingabezeichen verwenden.",
+      "lines": "Maximal 100 physische Zeilen einschließlich Leerzeilen verwenden.",
+      "format": "Zeile {line}: genau 26 ULID-Zeichen eingeben (0–9, A–Z ohne I, L, O und U).",
+      "overflow": "Zeile {line}: Die Kennung überschreitet 128 Bit; das erste Zeichen muss 0–7 sein.",
+      "empty": "Mindestens eine ULID eingeben."
+    }
+  }
+}
