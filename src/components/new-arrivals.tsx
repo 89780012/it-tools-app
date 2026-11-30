@@ -82,7 +82,7 @@ export function NewArrivals() {
 
   function finishMovement(event: AnimationEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return
-    if (phase === 'peeking') setPhase(event.animationName === 'notice-cat-still' ? 'showing' : 'walking')
+    if (phase === 'peeking') setPhase('walking')
     if (phase === 'walking') setPhase('showing')
     if (phase === 'running') setPhase('resting')
   }
