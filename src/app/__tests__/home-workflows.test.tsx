@@ -1,12 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import Home from '../[locale]/page'
 import { LocaleProvider } from '@/i18n/compat'
 import { FAVORITES_KEY, RECENT_KEY } from '@/lib/tool-preferences'
 
-beforeEach(() => { localStorage.clear(); window.history.replaceState({}, '', '/') })
-afterEach(cleanup)
+beforeEach(() => { vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false })); localStorage.clear(); window.history.replaceState({}, '', '/') })
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 const mount = () =>
   render(
     <BrowserRouter>
