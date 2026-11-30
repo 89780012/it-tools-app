@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "integer-root": {
+      "name": "Rechner für ganzzahlige n-te Wurzeln",
+      "description": "Berechne ganzzahlige Quadrat-, Kubik- und n-te Wurzeln großer Zahlen lokal und exakt. Prüfe auf vollständige Potenzen und kopiere oder lade Wurzel, Rest und JSON herunter.",
+      "meta": {
+        "title": "Rechner für ganzzahlige n-te Wurzeln",
+        "description": "Berechne ganzzahlige Quadrat-, Kubik- und n-te Wurzeln großer Zahlen lokal und exakt. Prüfe auf vollständige Potenzen und kopiere oder lade Wurzel, Rest und JSON herunter.",
+        "keywords": "ganzzahlige Wurzel,n-te Wurzel,Quadratwurzel,Kubikwurzel,vollständige Potenz,exakte Arithmetik"
+      }
+    }
+  },
+  "integerRoot": {
+    "value": "Nichtnegative ganze Zahl (N)",
+    "degree": "Wurzelexponent (n)",
+    "run": "Ganzzahlige Wurzel berechnen",
+    "hint": "Bis zu 1000 Dezimalziffern einschließlich führender Nullen; Exponent 2–100. Eingabegrenzen: 1200 Zeichen für N und 100 für n.",
+    "root": "Ganzzahlige Wurzel (abgerundet)",
+    "remainder": "Rest (N − Wurzelⁿ)",
+    "json": "Exakte Ergebnisse (JSON)",
+    "empty": "Gib eine ganze Zahl ein oder lade das Beispiel.",
+    "perfect": "Vollständige Potenz: Der Rest ist null.",
+    "notPerfect": "Keine vollständige Potenz: Die Wurzel wird abgerundet.",
+    "helpTitle": "Berechnung und Eingaberegeln",
+    "mathHelp": "Das Ergebnis r ist die eindeutige nichtnegative ganze Zahl mit rⁿ ≤ N < (r + 1)ⁿ. Der Rest ist N − rⁿ, nicht der Nachkommaanteil der Wurzel. Null und eins sind zulässig. Es werden keine Näherungen mit Nachkommastellen und keine negativen oder komplexen Wurzeln berechnet.",
+    "inputHelp": "Nur ASCII-Dezimalziffern sind erlaubt. Äußere Leerzeichen, Tabulatoren und Zeilenumbrüche werden entfernt, führende Nullen normalisiert. Vorzeichen, innere Leerzeichen, Trennzeichen und wissenschaftliche Schreibweise sind unzulässig.",
+    "privacyHelp": "Die Berechnung erfolgt lokal mit exakten ganzen Zahlen, ohne Anfragen oder Speicherung der Eingabe. JSON enthält value, degree, root, power (Wurzelⁿ), remainder und perfect. Außer degree werden ganze Zahlen als Dezimalzeichenfolgen ausgegeben, um die Genauigkeit zu erhalten.",
+    "errors": {
+      "value": {
+        "length": "Verwende höchstens 1200 Eingabezeichen für N.",
+        "integer": "Gib eine nichtnegative ganze Zahl nur mit Dezimalziffern ein.",
+        "digits": "N darf einschließlich führender Nullen höchstens 1000 Ziffern haben."
+      },
+      "degree": {
+        "length": "Verwende höchstens 100 Eingabezeichen für den Exponenten.",
+        "integer": "Gib den Exponenten nur mit Dezimalziffern ein.",
+        "range": "Wähle einen Exponenten zwischen 2 und 100."
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "integer-root": {
+      "name": "Integer nth Root Calculator",
+      "description": "Find exact integer square, cube and nth roots of large nonnegative integers locally. Check perfect powers and copy or download the root, remainder and JSON.",
+      "meta": {
+        "title": "Integer nth Root Calculator",
+        "description": "Find exact integer square, cube and nth roots of large nonnegative integers locally. Check perfect powers and copy or download the root, remainder and JSON.",
+        "keywords": "integer root, nth root, square root, cube root, perfect power, BigInt, exact arithmetic"
+      }
+    }
+  },
+  "integerRoot": {
+    "value": "Nonnegative integer (N)",
+    "degree": "Root degree (n)",
+    "run": "Calculate integer root",
+    "hint": "Up to 1,000 decimal digits, including leading zeros; degree 2–100. Input limits: 1,200 characters for N and 100 for n.",
+    "root": "Integer root (rounded down)",
+    "remainder": "Remainder (N − rootⁿ)",
+    "json": "Exact results (JSON)",
+    "empty": "Enter an integer or load the example.",
+    "perfect": "Perfect power: the remainder is zero.",
+    "notPerfect": "Not a perfect power: the root is rounded down.",
+    "helpTitle": "Calculation and input rules",
+    "mathHelp": "The result r is the unique nonnegative integer satisfying rⁿ ≤ N < (r + 1)ⁿ. The remainder is N − rⁿ, not a decimal part of the root. Zero and one are valid. This tool does not approximate fractional roots or calculate negative or complex roots.",
+    "inputHelp": "Use ASCII decimal digits only. Surrounding spaces, tabs and line breaks are removed; leading zeros normalize. Signs, internal whitespace, separators and scientific notation are rejected.",
+    "privacyHelp": "Calculation runs locally using exact integer arithmetic, without requests or saved input. JSON includes value, degree, root, power (rootⁿ), remainder and perfect. All integers except degree are decimal strings to preserve precision.",
+    "errors": {
+      "value": {
+        "length": "Use at most 1,200 input characters for N.",
+        "integer": "Enter a nonnegative integer using decimal digits only.",
+        "digits": "Use at most 1,000 digits for N, including leading zeros."
+      },
+      "degree": {
+        "length": "Use at most 100 input characters for the degree.",
+        "integer": "Enter the degree using decimal digits only.",
+        "range": "Choose a degree from 2 through 100."
+      }
+    }
+  }
+}

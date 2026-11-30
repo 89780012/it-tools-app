@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "integer-root": {
+      "name": "Calculateur de racines entières n-ièmes",
+      "description": "Calculez localement les racines carrées, cubiques et n-ièmes entières de grands nombres. Vérifiez les puissances parfaites et copiez ou téléchargez la racine, le reste et le JSON.",
+      "meta": {
+        "title": "Calculateur de racines entières n-ièmes",
+        "description": "Calculez localement les racines carrées, cubiques et n-ièmes entières de grands nombres. Vérifiez les puissances parfaites et copiez ou téléchargez la racine, le reste et le JSON.",
+        "keywords": "racine entière,racine n-ième,racine carrée,racine cubique,puissance parfaite,calcul exact"
+      }
+    }
+  },
+  "integerRoot": {
+    "value": "Entier positif ou nul (N)",
+    "degree": "Indice de la racine (n)",
+    "run": "Calculer la racine entière",
+    "hint": "Jusqu’à 1000 chiffres décimaux, zéros initiaux compris ; indice de 2 à 100. Limites de saisie : 1200 caractères pour N et 100 pour n.",
+    "root": "Racine entière (arrondie vers le bas)",
+    "remainder": "Reste (N − racineⁿ)",
+    "json": "Résultats exacts (JSON)",
+    "empty": "Saisissez un entier ou chargez l’exemple.",
+    "perfect": "Puissance parfaite : le reste est nul.",
+    "notPerfect": "Ce n’est pas une puissance parfaite : la racine est arrondie vers le bas.",
+    "helpTitle": "Calcul et règles de saisie",
+    "mathHelp": "Le résultat r est l’unique entier positif ou nul vérifiant rⁿ ≤ N < (r + 1)ⁿ. Le reste est N − rⁿ, et non la partie décimale de la racine. Zéro et un sont acceptés. Cet outil ne fournit pas d’approximation décimale ni de racines négatives ou complexes.",
+    "inputHelp": "Utilisez uniquement des chiffres décimaux ASCII. Les espaces, tabulations et sauts de ligne aux extrémités sont supprimés ; les zéros initiaux sont normalisés. Les signes, espaces internes, séparateurs et la notation scientifique sont refusés.",
+    "privacyHelp": "Le calcul entier exact s’effectue localement, sans requêtes ni enregistrement des saisies. Le JSON contient value, degree, root, power (racineⁿ), remainder et perfect. Tous les entiers sauf degree sont des chaînes décimales pour préserver la précision.",
+    "errors": {
+      "value": {
+        "length": "Limitez la saisie de N à 1200 caractères.",
+        "integer": "Saisissez un entier positif ou nul composé uniquement de chiffres décimaux.",
+        "digits": "N est limité à 1000 chiffres, zéros initiaux compris."
+      },
+      "degree": {
+        "length": "Limitez la saisie de l’indice à 100 caractères.",
+        "integer": "Saisissez l’indice uniquement avec des chiffres décimaux.",
+        "range": "Choisissez un indice compris entre 2 et 100."
+      }
+    }
+  }
+}

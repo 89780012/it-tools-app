@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "integer-root": {
+      "name": "Calculadora de raízes enésimas inteiras",
+      "description": "Calcule localmente raízes quadradas, cúbicas e enésimas inteiras de números grandes. Verifique potências perfeitas e copie ou baixe a raiz, o resto e os resultados JSON.",
+      "meta": {
+        "title": "Calculadora de raízes enésimas inteiras",
+        "description": "Calcule localmente raízes quadradas, cúbicas e enésimas inteiras de números grandes. Verifique potências perfeitas e copie ou baixe a raiz, o resto e os resultados JSON.",
+        "keywords": "raiz inteira,raiz enésima,raiz quadrada,raiz cúbica,potência perfeita,aritmética exata"
+      }
+    }
+  },
+  "integerRoot": {
+    "value": "Inteiro não negativo (N)",
+    "degree": "Índice da raiz (n)",
+    "run": "Calcular raiz inteira",
+    "hint": "Até 1000 dígitos decimais, incluindo zeros à esquerda; índice de 2 a 100. Limites: 1200 caracteres para N e 100 para n.",
+    "root": "Raiz inteira (arredondada para baixo)",
+    "remainder": "Resto (N − raizⁿ)",
+    "json": "Resultados exatos (JSON)",
+    "empty": "Digite um inteiro ou carregue o exemplo.",
+    "perfect": "Potência perfeita: o resto é zero.",
+    "notPerfect": "Não é uma potência perfeita: a raiz é arredondada para baixo.",
+    "helpTitle": "Cálculo e regras de entrada",
+    "mathHelp": "O resultado r é o único inteiro não negativo que satisfaz rⁿ ≤ N < (r + 1)ⁿ. O resto é N − rⁿ, não a parte decimal da raiz. Zero e um são válidos. A ferramenta não aproxima raízes fracionárias nem calcula raízes negativas ou complexas.",
+    "inputHelp": "Use apenas dígitos decimais ASCII. Espaços, tabulações e quebras de linha nas extremidades são removidos; zeros à esquerda são normalizados. Sinais, espaços internos, separadores e notação científica não são aceitos.",
+    "privacyHelp": "O cálculo usa aritmética inteira exata localmente, sem requisições nem armazenamento das entradas. O JSON contém value, degree, root, power (raizⁿ), remainder e perfect. Exceto degree, todos os inteiros são strings decimais para preservar a precisão.",
+    "errors": {
+      "value": {
+        "length": "Use no máximo 1200 caracteres para N.",
+        "integer": "Digite um inteiro não negativo usando apenas dígitos decimais.",
+        "digits": "N aceita até 1000 dígitos, incluindo zeros à esquerda."
+      },
+      "degree": {
+        "length": "Use no máximo 100 caracteres para o índice.",
+        "integer": "Digite o índice usando apenas dígitos decimais.",
+        "range": "Escolha um índice entre 2 e 100."
+      }
+    }
+  }
+}

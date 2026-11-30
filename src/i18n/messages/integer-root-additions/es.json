@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "integer-root": {
+      "name": "Calculadora de raíces enésimas enteras",
+      "description": "Calcula localmente raíces cuadradas, cúbicas y enésimas enteras de números grandes. Comprueba potencias perfectas y copia o descarga la raíz, el resto y los resultados JSON.",
+      "meta": {
+        "title": "Calculadora de raíces enésimas enteras",
+        "description": "Calcula localmente raíces cuadradas, cúbicas y enésimas enteras de números grandes. Comprueba potencias perfectas y copia o descarga la raíz, el resto y los resultados JSON.",
+        "keywords": "raíz entera,raíz enésima,raíz cuadrada,raíz cúbica,potencia perfecta,aritmética exacta"
+      }
+    }
+  },
+  "integerRoot": {
+    "value": "Entero no negativo (N)",
+    "degree": "Índice de la raíz (n)",
+    "run": "Calcular raíz entera",
+    "hint": "Hasta 1000 dígitos decimales, incluidos los ceros iniciales; índice de 2 a 100. Límites: 1200 caracteres para N y 100 para n.",
+    "root": "Raíz entera (redondeada hacia abajo)",
+    "remainder": "Resto (N − raízⁿ)",
+    "json": "Resultados exactos (JSON)",
+    "empty": "Introduce un entero o carga el ejemplo.",
+    "perfect": "Potencia perfecta: el resto es cero.",
+    "notPerfect": "No es una potencia perfecta: la raíz se redondea hacia abajo.",
+    "helpTitle": "Cálculo y reglas de entrada",
+    "mathHelp": "El resultado r es el único entero no negativo que cumple rⁿ ≤ N < (r + 1)ⁿ. El resto es N − rⁿ, no la parte decimal de la raíz. Se admiten cero y uno. No se aproximan raíces fraccionarias ni se calculan raíces negativas o complejas.",
+    "inputHelp": "Usa solo dígitos decimales ASCII. Se eliminan espacios, tabulaciones y saltos de línea de los extremos y se normalizan los ceros iniciales. No se admiten signos, espacios internos, separadores ni notación científica.",
+    "privacyHelp": "El cálculo usa aritmética entera exacta en tu dispositivo, sin solicitudes ni almacenamiento de entradas. JSON incluye value, degree, root, power (raízⁿ), remainder y perfect. Salvo degree, los enteros son cadenas decimales para conservar la precisión.",
+    "errors": {
+      "value": {
+        "length": "Usa como máximo 1200 caracteres para N.",
+        "integer": "Introduce un entero no negativo usando solo dígitos decimales.",
+        "digits": "N admite hasta 1000 dígitos, incluidos los ceros iniciales."
+      },
+      "degree": {
+        "length": "Usa como máximo 100 caracteres para el índice.",
+        "integer": "Introduce el índice usando solo dígitos decimales.",
+        "range": "Elige un índice entre 2 y 100."
+      }
+    }
+  }
+}

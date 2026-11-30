@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "integer-root": {
+      "name": "Calcolatrice di radici intere n-esime",
+      "description": "Calcola localmente radici quadrate, cubiche e n-esime intere di grandi numeri. Verifica le potenze perfette e copia o scarica radice, resto e risultati JSON.",
+      "meta": {
+        "title": "Calcolatrice di radici intere n-esime",
+        "description": "Calcola localmente radici quadrate, cubiche e n-esime intere di grandi numeri. Verifica le potenze perfette e copia o scarica radice, resto e risultati JSON.",
+        "keywords": "radice intera,radice n-esima,radice quadrata,radice cubica,potenza perfetta,calcolo esatto"
+      }
+    }
+  },
+  "integerRoot": {
+    "value": "Intero non negativo (N)",
+    "degree": "Indice della radice (n)",
+    "run": "Calcola radice intera",
+    "hint": "Fino a 1000 cifre decimali, inclusi gli zeri iniziali; indice da 2 a 100. Limiti: 1200 caratteri per N e 100 per n.",
+    "root": "Radice intera (arrotondata per difetto)",
+    "remainder": "Resto (N − radiceⁿ)",
+    "json": "Risultati esatti (JSON)",
+    "empty": "Inserisci un intero o carica l’esempio.",
+    "perfect": "Potenza perfetta: il resto è zero.",
+    "notPerfect": "Non è una potenza perfetta: la radice è arrotondata per difetto.",
+    "helpTitle": "Calcolo e regole di inserimento",
+    "mathHelp": "Il risultato r è l’unico intero non negativo per cui rⁿ ≤ N < (r + 1)ⁿ. Il resto è N − rⁿ, non la parte decimale della radice. Zero e uno sono validi. Non vengono calcolate approssimazioni decimali né radici negative o complesse.",
+    "inputHelp": "Usa solo cifre decimali ASCII. Spazi, tabulazioni e ritorni a capo esterni vengono rimossi; gli zeri iniziali vengono normalizzati. Segni, spazi interni, separatori e notazione scientifica non sono ammessi.",
+    "privacyHelp": "Il calcolo intero esatto avviene localmente, senza richieste né salvataggio dei dati inseriti. Il JSON contiene value, degree, root, power (radiceⁿ), remainder e perfect. Tutti gli interi tranne degree sono stringhe decimali per preservare la precisione.",
+    "errors": {
+      "value": {
+        "length": "Usa al massimo 1200 caratteri per N.",
+        "integer": "Inserisci un intero non negativo usando solo cifre decimali.",
+        "digits": "N può contenere al massimo 1000 cifre, inclusi gli zeri iniziali."
+      },
+      "degree": {
+        "length": "Usa al massimo 100 caratteri per l’indice.",
+        "integer": "Inserisci l’indice usando solo cifre decimali.",
+        "range": "Scegli un indice da 2 a 100."
+      }
+    }
+  }
+}
