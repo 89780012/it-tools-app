@@ -77,7 +77,7 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
           <Toaster />
         </SidebarProvider>
       </TooltipProvider>
-      <NewArrivals autoAnnounce={route.page === 'home'} />
+      <NewArrivals />
     </LocaleProvider>
   )
 }

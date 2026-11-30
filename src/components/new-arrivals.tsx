@@ -11,17 +11,7 @@ const latestTools = releases.flatMap(release => {
   return tool ? [tool] : []
 }).slice(0, 3)
 
-const acknowledgmentKey = 'it-tools:acknowledged-arrivals'
-const releaseIds = latestTools.map(tool => tool.id).join(',')
 type Phase = 'walking' | 'showing' | 'running' | 'resting' | 'opened'
-
-function isAcknowledged() {
-  try {
-    return window.sessionStorage.getItem(acknowledgmentKey) === releaseIds
-  } catch {
-    return false
-  }
-}
 
 function NoticeCat() {
   return (
@@ -68,36 +58,23 @@ const confettiPieces = Array.from({ length: 20 }, (_, index) => {
   } as CSSProperties
 })
 
-export function NewArrivals({ autoAnnounce }: { autoAnnounce: boolean }) {
+export function NewArrivals() {
   const t = useTranslations()
   const n = useTranslations('newArrivals')
-  const [phase, setPhase] = useState<Phase>('resting')
+  const [phase, setPhase] = useState<Phase | null>(null)
   const catButton = useRef<HTMLButtonElement>(null)
-  const hasOfferedAnnouncement = useRef(false)
 
   useEffect(() => {
-    if (!autoAnnounce || hasOfferedAnnouncement.current) return
-    hasOfferedAnnouncement.current = true
-    if (!isAcknowledged()) setPhase('walking')
-  }, [autoAnnounce])
+    setPhase('walking')
+  }, [])
 
-  if (!latestTools.length) return null
+  if (!phase || !latestTools.length) return null
 
   const showing = phase === 'showing' || phase === 'opened'
   const moving = phase === 'walking' || phase === 'running'
   const catLabel = n(showing ? 'collapse' : 'expand')
 
-  function openBoard() {
-    hasOfferedAnnouncement.current = true
-    setPhase('opened')
-  }
-
   function acknowledge() {
-    try {
-      window.sessionStorage.setItem(acknowledgmentKey, releaseIds)
-    } catch {
-      // The pet still stays tucked away during navigation when storage is unavailable.
-    }
     catButton.current?.focus({ preventScroll: true })
     setPhase(phase === 'showing' ? 'running' : 'resting')
   }
@@ -127,7 +104,7 @@ export function NewArrivals({ autoAnnounce }: { autoAnnounce: boolean }) {
             aria-disabled={moving || undefined}
             tabIndex={moving ? -1 : undefined}
             title={moving ? undefined : catLabel}
-            onClick={showing ? acknowledge : phase === 'resting' ? openBoard : undefined}
+            onClick={moving ? undefined : showing ? acknowledge : () => setPhase('opened')}
             className="notice-cat-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <NoticeCat />

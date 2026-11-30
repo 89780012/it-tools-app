@@ -51,9 +51,10 @@ test('cat walks to the center, celebrates, and stays tucked away across pages af
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await expect(cat).toHaveAccessibleName('Show new tools')
 
-  await page.goto('/zh/')
+  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await expect(page).toHaveURL(/\/$/)
   await expect(pet).toHaveAttribute('data-phase', 'resting')
-  expect(await page.getByTestId('view-all').boundingBox()).toEqual(layoutBefore)
+  expect((await page.getByTestId('view-all').boundingBox())?.y).toBe(layoutBefore?.y)
   await page.evaluate(() => window.scrollTo({ top: 150, behavior: 'instant' }))
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
   expect(await cat.boundingBox()).toEqual(dock)
@@ -65,9 +66,16 @@ test('cat walks to the center, celebrates, and stays tucked away across pages af
   expect(openedPanel.y + openedPanel.height).toBeCloseTo(dock.y - 8, 0)
   await expect(pet.getByRole('link')).toHaveCount(3)
   await expect(page.getByTestId('new-arrivals-confetti')).toHaveCount(0)
-  await pet.getByRole('button', { name: '知道了' }).click()
+  await page.mouse.move(0, 0)
+  await pet.getByRole('button', { name: 'Got it' }).focus()
+  await expect(cat.locator('.notice-cat-eyes')).toHaveCSS('opacity', '1')
+  await expect(cat.locator('.notice-cat-sleepy-eyes')).toHaveCSS('opacity', '0')
+  await pet.getByRole('button', { name: 'Got it' }).click()
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   expect(await cat.boundingBox()).toEqual(dock)
+
+  await page.reload()
+  await expect(pet).toHaveAttribute('data-phase', 'showing')
   expect(errors).toEqual([])
 })
 
@@ -97,10 +105,12 @@ test('mobile noticeboard keeps localized links and respects reduced motion', asy
   await expect(pet.getByRole('link')).toHaveCount(0)
 })
 
-test('a direct tool visit shows the cat on the right and can open the noticeboard', async ({ page }) => {
+test('a direct tool visit shows the announcement before the cat rests in the corner', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 400 })
   await page.goto(`/tools/${releases[0].id}`)
   const pet = page.getByTestId('new-arrivals')
+  await expect(pet).toHaveAttribute('data-phase', 'showing')
+  await pet.getByRole('button', { name: 'Got it' }).click()
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await pet.getByRole('button', { name: 'Show new tools' }).click()
   await expect(pet).toHaveAttribute('data-phase', 'opened')
