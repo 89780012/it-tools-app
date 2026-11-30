@@ -1,8 +1,27 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 import { locales } from '../src/i18n/config'
 
 const releases: { id: string }[] = JSON.parse(readFileSync(new URL('../src/lib/tool-releases.json', import.meta.url), 'utf8'))
+
+function sampleScene(scene: Locator, offsets: number[]) {
+  return scene.evaluate((element, offsets) => {
+    const [animation] = element.getAnimations()
+    const duration = Number(animation.effect!.getComputedTiming().duration)
+    const originalTime = animation.currentTime
+    animation.pause()
+    try {
+      return offsets.map(offset => {
+        animation.currentTime = duration * offset
+        const { x, y } = element.getBoundingClientRect()
+        return { x, y, opacity: Number(getComputedStyle(element).opacity) }
+      })
+    } finally {
+      animation.currentTime = originalTime
+      animation.play()
+    }
+  }, offsets)
+}
 
 test('cat peeks and jumps in from the right before showing the noticeboard', async ({ page }) => {
   const errors: string[] = []
@@ -21,6 +40,9 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   await expect(pet).toHaveAttribute('data-phase', 'walking')
   await expect(pet.locator('.notice-cat-carried-board')).toBeAttached()
   await expect(pet.getByRole('link')).toHaveCount(0)
+  const [walkStart, walkMiddle, walkEnd] = await sampleScene(scene, [0, 0.5, 1])
+  expect(walkMiddle.x).toBeLessThan(walkStart.x - 20)
+  expect(walkMiddle.x).toBeGreaterThan(walkEnd.x + 20)
   await expect(pet).toHaveAttribute('data-phase', 'showing')
   await expect(page.getByTestId('new-arrivals-confetti').locator('span').first()).toHaveCSS('animation-name', 'notice-confetti')
   await expect(pet).toHaveCSS('position', 'fixed')
@@ -40,6 +62,11 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
 
   await pet.getByRole('button', { name: '知道了' }).press('Enter')
   await expect(pet).toHaveAttribute('data-phase', 'running')
+  const [returnStart, returnMiddle, returnEnd] = await sampleScene(scene, [0, 0.5, 1])
+  expect(returnMiddle.x).toBeGreaterThan(returnStart.x + 20)
+  expect(returnMiddle.x).toBeLessThan(returnEnd.x - 20)
+  expect(returnMiddle.y).toBeGreaterThan(returnStart.y + 20)
+  expect(returnMiddle.y).toBeLessThan(returnEnd.y - 20)
   await expect(pet.getByRole('link')).toHaveCount(0)
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await expect(cat).toBeFocused()
@@ -105,16 +132,28 @@ test('mobile noticeboard keeps localized links and respects reduced motion', asy
 
   await page.setViewportSize({ width: 680, height: 300 })
   await page.goto('/zh/')
-  await page.reload()
   const pet = page.getByTestId('new-arrivals')
   const scene = pet.locator('.new-arrivals-scene')
-  await expect(pet).toHaveAttribute('data-phase', 'peeking')
-  await expect(scene).toHaveCSS('animation-name', 'notice-cat-peek-reduced')
-  const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
-  expect((await cat.boundingBox())!.x).toBeGreaterThan(550)
   await expect(pet).toHaveAttribute('data-phase', 'showing')
+  await expect(scene).toHaveCSS('animation-name', 'notice-cat-fade-in')
+  const [entryStart, entryMiddle, entryEnd] = await sampleScene(scene, [0, 0.5, 1])
+  expect(entryStart.opacity).toBe(0)
+  expect(entryMiddle.opacity).toBeGreaterThan(0)
+  expect(entryMiddle.opacity).toBeLessThan(1)
+  expect(entryEnd.opacity).toBe(1)
+  expect(entryStart.x).toBe(entryEnd.x)
+  expect(entryStart.y).toBe(entryEnd.y)
+  expect(await pet.locator('.notice-cat-carried-board').count()).toBe(0)
   await pet.getByRole('button', { name: '知道了' }).click()
   await expect(scene).toHaveCSS('animation-name', 'notice-cat-exit-reduced')
+  const [fadingOut, switching, fadingIn] = await sampleScene(scene, [0.2, 0.5, 0.8])
+  expect(fadingOut.x).toBeCloseTo(entryEnd.x)
+  expect(fadingOut.y).toBeCloseTo(entryEnd.y)
+  expect(fadingOut.opacity).toBeGreaterThan(0)
+  expect(switching.opacity).toBe(0)
+  expect(fadingIn.x).toBeGreaterThan(fadingOut.x + 200)
+  expect(fadingIn.y).toBeGreaterThan(fadingOut.y + 100)
+  expect(fadingIn.opacity).toBeGreaterThan(0)
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await expect(pet.getByRole('link')).toHaveCount(0)
 })
