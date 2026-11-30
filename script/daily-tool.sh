@@ -127,6 +127,9 @@ if review['layout_changed'] and not review['changes']:
 PYREVIEW
 [[ -f "e2e/$TOOL_ID.spec.ts" ]] || fail "缺少新工具浏览器测试：e2e/$TOOL_ID.spec.ts"
 VALIDATED_FILE="$STATE_DIR/$RUN_SLOT.validated"
+if [[ "$(git rev-parse HEAD)" == "$BASE" ]]; then
+  python3 "$PROJECT_DIR/script/update-tool-releases.py" "$TOOL_ID"
+fi
 if [[ "$(git rev-parse HEAD)" == "$BASE" || ! -f "$VALIDATED_FILE" || "$(cat "$VALIDATED_FILE")" != "$(git rev-parse HEAD)" ]]; then
   [[ -d node_modules ]] || npm ci --no-audit --no-fund
   npm run build

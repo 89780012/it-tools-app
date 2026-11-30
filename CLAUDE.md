@@ -51,6 +51,6 @@ Vitest 覆盖工具页面、翻译、SEO 和工具函数，Go API 使用 `go tes
 
 `docs/seo-parity-audit.md` 与 `script/check-seo-parity.mjs` 保留迁移时对上游 SEO 的校验记录；后者按需使用独立 Next.js 参考依赖，不属于构建或应用运行链路。历史更新日志可保留原架构名称。
 
-## 连续工具生成与整站体验
+## 每日工具生成与整站体验
 
-`script/continuous-tools.py` 通过 systemd 串行生成工具，目标是站点总计 10000 个。每轮先生成一个工具并评估网站布局，再测试、提交、推送、部署，成功后立即继续。自动开发要求见 `script/daily-tool-prompt.md`，运行与恢复见 `docs/daily-tool-automation.md`。允许在工具任务中按需调整共享导航、搜索、布局和前端加载/构建性能；保持 12 语言、移动端、RTL 和无障碍。每轮必须提交 `docs/tool-reviews/任务编号.json` 及 `e2e/工具ID.spec.ts`。浏览器统一配置为 `playwright.automation.config.ts`。首页每页 36 个工具，侧栏最多展开一个分类、预览 8 个工具，完整分类入口与搜索须始终可用。
+`it-tools-daily.timer` 每天北京时间 09:00 调用 `script/continuous-tools.py --daily-limit 3`，每天最多成功上线 3 个工具。每轮生成一个工具并评估网站布局，再测试、提交、推送、部署；失败重试同一个，成功达到当日额度后停止。旧连续服务停用。外层脚本自动更新 `src/lib/tool-releases.json`，首页右上角告示牌展示最新 3 个工具并支持一键跳转。自动开发要求见 `script/daily-tool-prompt.md`，运行与恢复见 `docs/daily-tool-automation.md`。允许在工具任务中按需调整共享导航、搜索、布局和前端加载/构建性能；保持 12 语言、移动端、RTL 和无障碍。每轮必须提交 `docs/tool-reviews/任务编号.json` 及 `e2e/工具ID.spec.ts`。浏览器统一配置为 `playwright.automation.config.ts`。首页每页 36 个工具，侧栏最多展开一个分类、预览 8 个工具，完整分类入口与搜索须始终可用。

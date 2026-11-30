@@ -29,10 +29,11 @@ class PipelineTests(unittest.TestCase):
         self.git('config', 'user.email', 'fixture@example.test')
         self.git('config', 'user.name', 'Fixture')
         (self.project / 'script').mkdir()
-        for name in ['daily-tool.sh', 'daily-tool-codex.py', 'daily-tool-prompt.md', 'continuous-tools.py']:
+        for name in ['daily-tool.sh', 'daily-tool-codex.py', 'daily-tool-prompt.md', 'continuous-tools.py', 'update-tool-releases.py']:
             shutil.copy(SCRIPTS / name, self.project / 'script' / name)
         (self.project / 'script/check-tool-seo.py').write_text('print("fixture SEO check")')
         self.page('existing', self.project)
+        (self.project / 'src/lib').mkdir()
         (self.project / '.gitignore').write_text('node_modules/\n')
         (self.project / 'deploy.sh').write_text('''#!/bin/bash
 set -e
@@ -145,6 +146,39 @@ if name=='npm' and sys.argv[1:]==['run','test:run'] and (state/'fail-test').exis
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(sum(call.startswith('codex:') for call in self.calls()), 1)
         self.assertTrue((self.state / 'continuous-000002.done').exists())
+
+    def test_daily_quota_survives_restart_and_failed_deploy(self):
+        self.env['DAILY_TOOL_TARGET'] = '100'
+        (self.state / 'fail-deploy').touch()
+        command = ['python3', str(self.project / 'script/continuous-tools.py'), '--daily-limit', '3']
+        first = subprocess.run(command, env=self.env, capture_output=True, text=True, timeout=45)
+        self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+        self.assertEqual(runner.tool_count(self.project), 4)
+        self.assertEqual(len(list(self.state.glob('*.done'))), 3)
+        self.assertEqual(sum(call.startswith('deploy:') for call in self.calls()), 4)
+        releases = json.loads((self.project / 'src/lib/tool-releases.json').read_text())
+        self.assertEqual(len(releases), 3)
+        calls = self.calls()
+        second = subprocess.run(command, env=self.env, capture_output=True, text=True, timeout=10)
+        self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+        self.assertEqual(self.calls(), calls)
+        self.assertEqual(json.loads((self.state / 'continuous.json').read_text())['status'], 'daily_complete')
+
+    def test_daily_quota_uses_beijing_calendar_day(self):
+        from datetime import datetime
+        from unittest.mock import patch
+        from zoneinfo import ZoneInfo
+        marker = self.state / 'previous.done'
+        marker.touch()
+        tz = ZoneInfo('Asia/Shanghai')
+        boundary = datetime(2026, 11, 30, 0, 0, tzinfo=tz).timestamp()
+        with patch.object(runner, 'datetime') as clock:
+            clock.now.return_value = datetime(2026, 11, 30, 9, 0, tzinfo=tz)
+            clock.fromtimestamp.side_effect = datetime.fromtimestamp
+            os.utime(marker, (boundary - 1, boundary - 1))
+            self.assertEqual(runner.completed_today(self.state, tz), 0)
+            os.utime(marker, (boundary, boundary))
+            self.assertEqual(runner.completed_today(self.state, tz), 1)
 
 
 if __name__ == '__main__':

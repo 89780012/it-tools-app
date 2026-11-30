@@ -1,5 +1,5 @@
 [Unit]
-Description=Add one IT Tools feature with Codex
+Description=Generate and deploy up to three IT Tools per day
 Wants=network-online.target
 After=network-online.target docker.service
 
@@ -12,7 +12,7 @@ Environment=DAILY_TOOL_MODE=deploy
 Environment=DAILY_TOOL_TIMEZONE=Asia/Shanghai
 Environment=CODEX_CI=1
 EnvironmentFile=-/etc/it-tools-daily.env
-ExecStart=/bin/bash /www/guhl/code/it-tools-app/script/daily-tool.sh
-TimeoutStartSec=2h
+ExecStart=/usr/bin/python3 /www/guhl/code/it-tools-app/script/continuous-tools.py --daily-limit 3
+TimeoutStartSec=infinity
 KillMode=control-group
 UMask=0077

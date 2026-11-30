@@ -1,10 +1,10 @@
 [Unit]
-Description=Add one IT Tools feature every hour
+Description=Generate three IT Tools daily at 09:00 Beijing time
 
 [Timer]
-# Run at the start of every hour in Beijing time.
-OnCalendar=*-*-* *:00:00 Asia/Shanghai
-Persistent=false
+# Run one serial batch of up to three successful releases per day.
+OnCalendar=*-*-* 09:00:00 Asia/Shanghai
+Persistent=true
 Unit=it-tools-daily.service
 
 [Install]

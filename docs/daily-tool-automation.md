@@ -1,10 +1,10 @@
-# 连续生成工具：目标 10000 个
+# 每日生成 3 个工具
 
 ## 当前行为
 
 目标为站点总计 **10000 个工具页面**，包括已有工具及暂时隐藏但保留路由的工具。启用时已有 97 个工具，不是另外新增 10000 个。
 
-`it-tools-continuous.service` 开机自动运行，按以下顺序串行循环：
+`it-tools-daily.timer` 每天北京时间 **09:00** 启动 `it-tools-daily.service`，调用控制器 `continuous-tools.py --daily-limit 3`，按以下顺序串行执行：
 
 1. 读取 Git 中实际工具页面数量，持久化下一任务编号。
 2. 在独立 worktree 中新增一个不重复且完整可用的工具。
@@ -13,7 +13,8 @@
 5. 完成生产构建、独立的 12 语言预渲染 SEO 产物检查（`script/check-tool-seo.py`）、全量前端测试、新工具和公共导航 Playwright 测试、Go 测试及 `go vet`。
 6. 创建中文提交、推送 main、快进主工作目录，执行 `bash deploy.sh` 构建 Docker 并等待健康检查。
 7. 仅在部署成功后写完成标记，清理本轮干净的临时 worktree（包括 node_modules 和构建产物），保留提交、日志、会话和布局评估。部署健康后尝试移除本应用上一版本已无标签的镜像；Docker 仍在使用的镜像不会删除，不执行全局 Docker 清理。
-8. **立即开始下一个工具，成功任务之间没有定时间隔**；达到总数目标并完成最后一次部署后正常退出。
+8. 每次继续前统计北京时间当天的成功部署标记，**每天最多上线 3 个**，达到额度后退出并等待次日定时器；达到总数目标也正常退出。重启、重试与手动触发均不会重置额度。旧连续任务当天已完成的工具同样计入，切换时不额外补发。
+9. 外层发布脚本在构建前更新 `src/lib/tool-releases.json`，首页右上角展示最新 3 个可见工具、日期及本地化跳转。相同工具重试保留原记录，不重复上新。
 
 失败时默认等待 60 秒，继续同一编号、同一 worktree 和会话。构建或测试失败会回到模型修复同一个工具；已提交或已推送但尚未部署的工具只恢复验证和发布，不重新开发。主目录有人工修改、远端有不兼容更新时，保留现场并等待冲突解决，不强推或覆盖。不会绕过失败检查开始下一个工具。
 
@@ -25,7 +26,7 @@
 - API 有限重试与会话恢复：`script/daily-tool-codex.py`。
 - 独立的 SEO 检查：`script/check-tool-seo.py`，校验新工具全部 12 语言的实际 HTML、h1、标题、描述、关键词、canonical、hreflang、社交元数据、可索引性和 sitemap。
 - 生产预览浏览器测试配置：`playwright.automation.config.ts`。
-- 服务：`script/systemd/it-tools-continuous.service`。
+- 服务和定时器：`script/systemd/it-tools-daily.service`、`script/systemd/it-tools-daily.timer`。
 - 本机参数：`/etc/it-tools-daily.env`，权限 0600，格式见 `script/systemd/it-tools-daily.env.example`。
 
 ```dotenv
@@ -40,11 +41,11 @@ DAILY_TOOL_RETRY_DELAY_SECONDS=60
 DAILY_TOOL_GOPROXY=https://goproxy.cn
 ```
 
-连续服务强制使用 deploy 模式；目标按实际页面总数判断。成功后没有延时，`LOOP_RETRY_SECONDS` 仅用于失败。每工具外层执行最多 3 小时，Codex 开发总时限默认 90 分钟。服务不设总运行时限，异常退出由 systemd 60 秒后重启，正常达到目标不重启。改参数后重启服务生效。
+每日控制器强制使用 deploy 模式；总目标按实际页面总数判断，每日额度按 `.done` 文件的部署完成时间统计（Asia/Shanghai）。`LOOP_RETRY_SECONDS` 仅用于失败；每工具外层执行最多 3 小时，Codex 开发总时限默认 90 分钟。失败重试同一个工具，达到每日额度后退出。定时器启用 Persistent，错过触发会在恢复后补执行，仍受当日额度限制。
 
 模型和凭据沿用 root 的 `/root/.codex/config.toml`，`DAILY_TOOL_MODEL` 留空时使用当前模型。API 暂时性 429、5xx 或断流最多尝试 4 次，间隔 60、120、240 秒，并恢复原会话；其他错误结束本轮，由连续服务稍后重新尝试。持续认证或额度问题需要修复凭据或额度，重试不会自行解决。代理环境需写入 EnvironmentFile，systemd 不继承终端环境，不要把密钥加入 Git。
 
-## 安装或从每小时模式升级
+## 安装或从连续模式切换
 
 ```bash
 cd /www/guhl/code/it-tools-app
@@ -52,27 +53,26 @@ bash script/daily-tool.sh --check
 # 可选：额外发一次简短 API 请求，不开发、不提交、不部署
 bash script/daily-tool.sh --check-api
 
-sudo systemctl disable --now it-tools-daily.timer
-# 如旧单次服务还在运行，先等待其完成，再启动连续服务。
-sudo install -m 0644 script/systemd/it-tools-continuous.service /etc/systemd/system/
+sudo systemctl disable --now it-tools-continuous.service
+sudo install -m 0644 script/systemd/it-tools-daily.service script/systemd/it-tools-daily.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now it-tools-continuous.service
+sudo systemctl enable --now it-tools-daily.timer
 ```
 
-旧 `.timer` 和 `.service` 模板仅保留兼容用途；本机每小时定时器已停用。不要同时启用两套调度。控制器锁和单工具锁用于防并发；历史日志和 worktree 不会自动删除。直接执行 `daily-tool.sh` 仍保留按小时手动运行的兼容模式，但不负责持续循环。
+不要同时启用旧连续服务。原有任务编号、完成标记、日志与未完成 worktree 均保留，每日服务接续原进度；控制器和单工具的文件锁防止并发。人工修改主分支后，应先将未完成 worktree 安全同步到新基线，再恢复任务。直接运行 `daily-tool.sh` 是底层单工具接口，不应用作每日调度或手动触发入口。
 
 ## 查看进度和结果
 
 ```bash
-systemctl status it-tools-continuous.service
-journalctl -u it-tools-continuous.service -f
+systemctl status it-tools-daily.timer it-tools-daily.service
+journalctl -u it-tools-daily.service -f
 python3 script/continuous-tools.py --status
 ls -lt /var/lib/it-tools-daily/runs/
 git log -3 --oneline
 bash deploy.sh status
 ```
 
-`/var/lib/it-tools-daily/continuous.json` 记录目标、当前总数、正在处理的编号、最近完成编号及状态；`total` 为最近一次循环检查时的数量，不能单独代表已经部署。`continuous-NNNNNN.done` 才表示该轮通过检查并成功部署。即使最后一个提交已使页面数达到目标，仍会完成其未完成的部署。
+`/var/lib/it-tools-daily/continuous.json` 还记录 daily_limit、completed_today、day；daily_complete 表示当日额度已用完。这些是最近一次执行的快照。它记录目标、当前总数、正在处理的编号、最近完成编号及状态；`total` 为最近一次循环检查时的数量，不能单独代表已经部署。`continuous-NNNNNN.done` 才表示该轮通过检查并成功部署。即使最后一个提交已使页面数达到目标，仍会完成其未完成的部署。
 
 每轮日志目录为 `/var/lib/it-tools-daily/runs/continuous-NNNNNN.随机后缀/`，保留 `run.log`、`prompt.md`、每次尝试的 `events.attempt-N.jsonl`、`codex.attempt-N.stderr.log` 和 `summary.md`。`events.jsonl`、`codex.stderr.log` 指向最近一次 API 尝试。发布恢复轮不会再次运行模型，因此该轮可能没有新的 summary；原开发报告保留在先前日志目录。`continuous-NNNNNN.last-run` 指向最近一次开发运行。
 
@@ -81,10 +81,13 @@ bash deploy.sh status
 ## 暂停、恢复
 
 ```bash
-# 停止当前执行并取消开机启动；未完成进度保留
-sudo systemctl disable --now it-tools-continuous.service
-# 恢复当前未完成工具并继续到目标
-sudo systemctl enable --now it-tools-continuous.service
+# 停止当前执行并取消自动调度；未完成进度保留
+sudo systemctl disable --now it-tools-daily.timer
+sudo systemctl stop it-tools-daily.service
+# 恢复每日调度
+sudo systemctl enable --now it-tools-daily.timer
+# 手动执行当前批次，同样受每天 3 个额度限制
+sudo systemctl start it-tools-daily.service
 ```
 
 服务停止会结束本服务进程组。重启后使用持久化 active 编号恢复，不要手动删除状态、分支或 worktree 来重做。失败任务的临时目录会保留，成功任务仅清理状态干净的临时目录，不删除主目录或旧工具。
