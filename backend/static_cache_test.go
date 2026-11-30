@@ -19,7 +19,13 @@ func TestStaticCachePolicy(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	handler := spaHandler(newHandler(config{}), root)
+	archive := t.TempDir()
+	for _, name := range []string{"index-AbCd1234.js", "index-Old01234.css"} {
+		if err := os.WriteFile(filepath.Join(archive, name), []byte("archived content"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	handler := spaHandler(newHandler(config{}), root, archive)
 	for _, test := range []struct {
 		path  string
 		html  bool
@@ -66,7 +72,20 @@ func TestStaticCachePolicy(t *testing.T) {
 
 	missing := httptest.NewRecorder()
 	handler.ServeHTTP(missing, httptest.NewRequest(http.MethodGet, "/assets/missing-AbCd1234.js", nil))
-	if missing.Code != http.StatusNotFound || missing.Header().Get("Cache-Control") != "" {
-		t.Fatalf("missing assets must not receive immutable cache policy: status=%d headers=%v", missing.Code, missing.Header())
+	if missing.Code != http.StatusNotFound || missing.Header().Get("Cache-Control") != "no-store" {
+		t.Fatalf("missing asset response must not be cached: status=%d headers=%v", missing.Code, missing.Header())
+	}
+	for _, test := range []struct {
+		path, body string
+	}{
+		{"/assets/index-AbCd1234.js", "test content"},
+		{"/assets/index-Old01234.css", "archived content"},
+	} {
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, test.path, nil))
+		if response.Code != http.StatusOK || response.Body.String() != test.body ||
+			response.Header().Get("Cache-Control") != "public, max-age=31536000, immutable" {
+			t.Errorf("%s: status=%d body=%q headers=%v", test.path, response.Code, response.Body, response.Header())
+		}
 	}
 }

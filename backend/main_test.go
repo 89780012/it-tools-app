@@ -105,7 +105,7 @@ func TestSPAHandlerServesSEOAndCanonicalRoutes(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, "zh", "tools", "json-formatter", "index.html"), []byte("localized static SEO entry"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	handler := spaHandler(newHandler(config{allowedOrigins: map[string]struct{}{}}), root)
+	handler := spaHandler(newHandler(config{allowedOrigins: map[string]struct{}{}}), root, "")
 
 	for _, test := range []struct {
 		path     string

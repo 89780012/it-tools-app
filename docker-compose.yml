@@ -12,9 +12,12 @@ services:
     init: true
     ports:
       - "${APP_BIND_ADDRESS:-0.0.0.0}:${APP_PORT:-8080}:8080"
+    volumes:
+      - ./.asset-archive/files:/app/asset-archive:ro
     environment:
       PORT: "8080"
       WEB_DIST_DIR: /app/dist
+      WEB_ASSET_ARCHIVE_DIR: /app/asset-archive
       ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,https://www.toolkitpub.com,https://toolkitpub.com}"
       PROXY_TIMEOUT_SECONDS: "${PROXY_TIMEOUT_SECONDS:-30}"
       AI_TIMEOUT_SECONDS: "${AI_TIMEOUT_SECONDS:-90}"

@@ -67,7 +67,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:              ":" + port,
-		Handler:           spaHandler(newHandler(configFromEnv()), resolveWebDir()),
+		Handler:           spaHandler(newHandler(configFromEnv()), resolveWebDir(), os.Getenv("WEB_ASSET_ARCHIVE_DIR")),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 	log.Printf("IT Tools API listening on %s", server.Addr)
@@ -87,7 +87,7 @@ func resolveWebDir() string {
 	return ""
 }
 
-func spaHandler(api http.Handler, webDir string) http.Handler {
+func spaHandler(api http.Handler, webDir, assetArchiveDir string) http.Handler {
 	if webDir == "" {
 		return api
 	}
@@ -120,12 +120,21 @@ func spaHandler(api http.Handler, webDir string) http.Handler {
 			return
 		}
 		relative := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
+		assetName, isAsset := strings.CutPrefix(relative, "assets/")
 		target := filepath.Join(root, filepath.FromSlash(relative))
 		if info, statErr := os.Stat(target); statErr == nil && info.IsDir() {
 			target = filepath.Join(target, "index.html")
 		}
 		file, openErr := os.Open(target)
+		if errors.Is(openErr, os.ErrNotExist) && assetArchiveDir != "" && isAsset && !strings.Contains(assetName, "/") && assetName != "" {
+			target = filepath.Join(assetArchiveDir, assetName)
+			file, openErr = os.Open(target)
+		}
 		if openErr != nil {
+			if isAsset {
+				w.Header().Set("Cache-Control", "no-store")
+				w.Header().Set("CDN-Cache-Control", "no-store")
+			}
 			http.NotFound(w, r)
 			return
 		}
@@ -139,7 +148,7 @@ func spaHandler(api http.Handler, webDir string) http.Handler {
 		w.Header().Set("Cache-Control", "no-cache, max-age=0, must-revalidate")
 		if strings.EqualFold(filepath.Ext(target), ".html") {
 			w.Header().Set("CDN-Cache-Control", "no-store")
-		} else if strings.HasPrefix(relative, "assets/") {
+		} else if isAsset {
 			// Vite fingerprints every generated asset in this directory.
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		}

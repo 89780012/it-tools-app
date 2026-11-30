@@ -202,7 +202,7 @@ bash deploy.sh logs     # 持续查看日志
 bash deploy.sh down     # 停止并移除本项目容器和网络
 ```
 
-也可直接运行 `docker compose up -d --build --wait --wait-timeout 120`。代码更新后重新执行 `bash deploy.sh` 即可；构建失败时脚本返回非零退出码，启动失败时显示容器状态与最近日志。若当前用户没有 Docker 权限，可使用 `sudo bash deploy.sh`。
+代码更新后重新执行 `bash deploy.sh`。脚本会保留最近 7 天部署的带哈希静态资源，以便仍在 CDN 或浏览器缓存中的页面继续加载样式和脚本。构建或启动失败时脚本返回非零退出码。若当前用户没有 Docker 权限，可使用 `sudo bash deploy.sh`。
 
 ### Cloudflare Tunnel 与 API 连通性
 

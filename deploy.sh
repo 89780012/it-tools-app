@@ -46,6 +46,20 @@ case "$ACTION" in
       printf '错误: 当前 Compose 版本过旧，请升级至支持 --wait-timeout 的 Compose v2。\n' >&2
       exit 1
     fi
+    archive_dir="$PROJECT_DIR/.asset-archive"
+    mkdir -p -m 0755 "$archive_dir" "$archive_dir/files"
+    exec 8>"$archive_dir/deploy.lock"
+    flock 8
+    previous_container="$("${COMPOSE[@]}" ps --all --quiet app)"
+    if [[ -n "$previous_container" ]]; then
+      # Keep the exact JS chunks, styles and fonts referenced by older HTML.
+      staged_assets="$(mktemp -d "$archive_dir/staging.XXXXXX")"
+      trap 'rm -rf -- "$staged_assets"' EXIT
+      docker cp "$previous_container:/app/dist/assets/." "$staged_assets/"
+      find "$staged_assets" -maxdepth 1 -type f -exec chmod 0644 {} +
+      find "$staged_assets" -maxdepth 1 -type f -exec touch {} +
+      find "$staged_assets" -maxdepth 1 -type f -exec mv -f -t "$archive_dir/files" -- {} +
+    fi
     printf '开始构建并启动 IT Tools，首次构建需要下载依赖并生成多语言页面。\n'
     if ! "${COMPOSE[@]}" up -d --build --wait --wait-timeout 120; then
       printf '启动失败，以下为容器状态与最近日志：\n' >&2
@@ -53,6 +67,8 @@ case "$ACTION" in
       "${COMPOSE[@]}" logs --tail=100 app >&2 || true
       exit 1
     fi
+    # Cloudflare can retain HTML for 24 hours. Leave several days of overlap.
+    find "$archive_dir/files" -maxdepth 1 -type f -mmin +10080 -delete
     "${COMPOSE[@]}" ps
     printf '\n部署成功，访问地址请使用上方显示的宿主机端口。\n'
     printf '服务器 IP 或域名访问时，请在 .env 中将对应来源加入 ALLOWED_ORIGINS 后重新运行。\n'
