@@ -11,7 +11,7 @@ const latestTools = releases.flatMap(release => {
   return tool ? [tool] : []
 }).slice(0, 3)
 
-type Phase = 'walking' | 'showing' | 'running' | 'resting' | 'opened'
+type Phase = 'peeking' | 'walking' | 'showing' | 'running' | 'resting' | 'opened'
 
 function NoticeCat() {
   return (
@@ -65,13 +65,14 @@ export function NewArrivals() {
   const catButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    setPhase('walking')
+    setPhase('peeking')
   }, [])
 
   if (!phase || !latestTools.length) return null
 
   const showing = phase === 'showing' || phase === 'opened'
-  const moving = phase === 'walking' || phase === 'running'
+  const entering = phase === 'peeking' || phase === 'walking'
+  const moving = entering || phase === 'running'
   const catLabel = n(showing ? 'collapse' : 'expand')
 
   function acknowledge() {
@@ -81,6 +82,7 @@ export function NewArrivals() {
 
   function finishMovement(event: AnimationEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return
+    if (phase === 'peeking') setPhase(event.animationName === 'notice-cat-still' ? 'showing' : 'walking')
     if (phase === 'walking') setPhase('showing')
     if (phase === 'running') setPhase('resting')
   }
@@ -90,7 +92,7 @@ export function NewArrivals() {
       <div className="new-arrivals-scene" onAnimationEnd={finishMovement}>
         {phase === 'running' && <div aria-hidden="true" className="notice-cat-dust" />}
         <div className="notice-cat-actor">
-          {phase === 'walking' && (
+          {entering && (
             <div aria-hidden="true" className="notice-cat-carried-board">
               <Sparkles className="size-5" />
             </div>
@@ -109,7 +111,7 @@ export function NewArrivals() {
           >
             <NoticeCat />
           </button>
-          {(phase === 'walking' || phase === 'showing') && <div aria-hidden="true" className="notice-cat-paws" />}
+          {(entering || phase === 'showing') && <div aria-hidden="true" className="notice-cat-paws" />}
         </div>
         {phase === 'showing' && (
           <div aria-hidden="true" className="new-arrivals-confetti" data-testid="new-arrivals-confetti">

@@ -4,7 +4,7 @@ import { locales } from '../src/i18n/config'
 
 const releases: { id: string }[] = JSON.parse(readFileSync(new URL('../src/lib/tool-releases.json', import.meta.url), 'utf8'))
 
-test('cat walks to the center, celebrates, and stays tucked away across pages after confirmation', async ({ page }) => {
+test('cat peeks and jumps in from the right before showing the noticeboard', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -12,6 +12,12 @@ test('cat walks to the center, celebrates, and stays tucked away across pages af
 
   const pet = page.getByTestId('new-arrivals')
   const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
+  await expect(pet).toHaveAttribute('data-phase', 'peeking')
+  const scene = pet.locator('.new-arrivals-scene')
+  await expect(scene).toHaveCSS('animation-name', 'notice-cat-peek-and-jump')
+  await expect(pet.locator('.notice-cat-carried-board')).toHaveCSS('opacity', '0')
+  await expect(cat).toHaveAttribute('aria-disabled', 'true')
+  await expect(pet.getByRole('link')).toHaveCount(0)
   await expect(pet).toHaveAttribute('data-phase', 'walking')
   await expect(pet.locator('.notice-cat-carried-board')).toBeAttached()
   await expect(pet.getByRole('link')).toHaveCount(0)
