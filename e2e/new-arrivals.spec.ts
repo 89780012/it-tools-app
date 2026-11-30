@@ -1,71 +1,98 @@
-import { test, expect } from '@playwright/test'
-import { locales } from '../src/i18n/config'
 import { readFileSync } from 'node:fs'
+import { expect, test } from '@playwright/test'
+import { locales } from '../src/i18n/config'
+
 const releases: { id: string }[] = JSON.parse(readFileSync(new URL('../src/lib/tool-releases.json', import.meta.url), 'utf8'))
 
-test('pet noticeboard floats outside layout, collapses and links to localized tools', async ({ page }, info) => {
+test('cat walks to the center, celebrates, and stays tucked away across pages after confirmation', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
-  for (const locale of locales) {
-    const prefix = locale === 'en' ? '' : `/${locale}`
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto(`${prefix}/`)
-    const board = page.getByTestId('new-arrivals')
-    await expect(board.getByRole('link')).toHaveCount(3)
-    await expect(board).not.toContainText('newArrivals.')
-    expect(await board.evaluate(element => getComputedStyle(element).position)).toBe('fixed')
-    const boardBox = (await board.boundingBox())!
-    expect(boardBox.x + boardBox.width).toBeLessThanOrEqual(1440)
-    const layoutBefore = await page.getByTestId('view-all').boundingBox()
-    const searchBox = (await page.getByTestId('tool-search').boundingBox())!
-    expect(layoutBefore!.y - searchBox.y - searchBox.height).toBeLessThan(70)
-    await board.getByRole('button').click()
-    await expect(board.getByRole('button')).toHaveAttribute('aria-expanded', 'false')
-    await expect(board.getByRole('link')).toHaveCount(0)
-    expect(await page.getByTestId('view-all').boundingBox()).toEqual(layoutBefore)
-    await board.getByRole('button').click()
-    expect(await page.getByTestId('view-all').boundingBox()).toEqual(layoutBefore)
-    await page.evaluate(() => window.scrollTo({ top: 150, behavior: 'instant' }))
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
-    expect((await board.boundingBox())!.y).toBe(boardBox.y)
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-    for (const release of releases.slice(0, 3)) {
-      const path = `${prefix}/tools/${release.id}`
-      await expect(board.locator(`a[href="${path}"]`)).toBeVisible()
-    }
-    const firstName = await board.getByRole('link').first().locator('[title]').textContent()
-    await board.getByRole('link').first().click()
-    await expect(page).toHaveURL(new RegExp(`${prefix}/tools/${releases[0].id}$`))
-    await expect(page.getByTestId('new-arrivals')).toHaveCount(0)
-    await expect(page.locator('main h1')).toHaveText(firstName!)
-    await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto(`${prefix}/`)
-    await expect(board).toBeVisible()
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-    await expect(board.getByRole('button')).toHaveAttribute('aria-expanded', 'false')
-    const mobileLayout = await page.getByTestId('view-all').boundingBox()
-    if (locale === 'zh') await page.screenshot({ path: info.outputPath('zh-mobile-collapsed.png') })
-    await board.getByRole('button').click()
-    await expect(board.getByRole('link')).toHaveCount(3)
-    expect(await page.getByTestId('view-all').boundingBox()).toEqual(mobileLayout)
-    expect((await board.boundingBox())!.x).toBeGreaterThanOrEqual(0)
-    if (locale === 'zh' || locale === 'ar') {
-      await page.screenshot({ path: info.outputPath(`${locale}-mobile.png`) })
-    }
-  }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/zh/')
-  for (const theme of ['light', 'dark']) {
-    await page.evaluate(theme => document.documentElement.classList.toggle('dark', theme === 'dark'), theme)
-    await page.screenshot({ path: info.outputPath(`zh-desktop-${theme}.png`) })
-  }
-  for (const release of releases.slice(0, 3)) {
-    await page.goto('/zh/')
-    const link = page.getByTestId('new-arrivals').locator(`a[href="/zh/tools/${release.id}"]`)
-    const name = await link.locator('[title]').textContent()
-    await link.click()
-    await expect(page.locator('main h1')).toHaveText(name!)
-    await expect(page).toHaveURL(new RegExp(`/zh/tools/${release.id}$`))
-  }
+
+  const pet = page.getByTestId('new-arrivals')
+  const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
+  await expect(pet).toHaveAttribute('data-phase', 'walking')
+  await expect(pet.locator('.notice-cat-carried-board')).toBeAttached()
+  await expect(pet.getByRole('link')).toHaveCount(0)
+  await expect(pet).toHaveAttribute('data-phase', 'showing')
+  await expect(page.getByTestId('new-arrivals-confetti').locator('span').first()).toHaveCSS('animation-name', 'notice-confetti')
+  await expect(pet).toHaveCSS('position', 'fixed')
+  const panel = pet.locator('#new-arrivals-board')
+  const panelBox = (await panel.boundingBox())!
+  expect(panelBox.x + panelBox.width / 2).toBeCloseTo(720, 0)
+
+  const layoutBefore = await page.getByTestId('view-all').boundingBox()
+  const searchBox = (await page.getByTestId('tool-search').boundingBox())!
+  expect(layoutBefore!.y - searchBox.y - searchBox.height).toBeLessThan(70)
+  const firstLink = pet.getByRole('link').first()
+  const toolName = await firstLink.innerText()
+  await firstLink.click()
+  await expect(page).toHaveURL(new RegExp(`/zh/tools/${releases[0].id}$`))
+  await expect(page.locator('main h1')).toHaveText(toolName)
+  await expect(pet).toHaveAttribute('data-phase', 'showing')
+
+  await pet.getByRole('button', { name: '知道了' }).press('Enter')
+  await expect(pet).toHaveAttribute('data-phase', 'running')
+  await expect(pet.getByRole('link')).toHaveCount(0)
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  await expect(cat).toBeFocused()
+  const dock = (await cat.boundingBox())!
+  expect(dock.x + dock.width).toBeCloseTo(1432, 0)
+
+  await page.locator('header a[href="/zh/changelog"]').click()
+  await expect(page).toHaveURL(/\/zh\/changelog$/)
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  expect(await cat.boundingBox()).toEqual(dock)
+
+  await page.getByRole('button', { name: 'Toggle language' }).click()
+  await page.getByRole('menuitem', { name: 'English' }).click()
+  await expect(page).toHaveURL(/\/changelog$/)
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  await expect(cat).toHaveAccessibleName('Show new tools')
+
+  await page.goto('/zh/')
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  expect(await page.getByTestId('view-all').boundingBox()).toEqual(layoutBefore)
+  await page.evaluate(() => window.scrollTo({ top: 150, behavior: 'instant' }))
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  expect(await cat.boundingBox()).toEqual(dock)
+  await cat.click()
+  await expect(pet.getByRole('link')).toHaveCount(3)
   expect(errors).toEqual([])
+})
+
+test('mobile noticeboard keeps localized links and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 844 })
+
+  for (const locale of locales) {
+    const prefix = locale === 'en' ? '' : `/${locale}`
+    await page.goto(`${prefix}/`)
+    const pet = page.getByTestId('new-arrivals')
+    await expect(pet.getByRole('link')).toHaveCount(3)
+    await expect(page.getByTestId('new-arrivals-confetti')).toBeHidden()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+    for (const release of releases.slice(0, 3)) {
+      const link = pet.locator(`a[href="${prefix}/tools/${release.id}"]`)
+      await expect(link).toBeVisible()
+      await expect(link).not.toContainText('tools.')
+    }
+  }
+
+  await page.setViewportSize({ width: 680, height: 300 })
+  await page.goto('/zh/')
+  const pet = page.getByTestId('new-arrivals')
+  await pet.getByRole('button', { name: '知道了' }).click()
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  await expect(pet.getByRole('link')).toHaveCount(0)
+})
+
+test('a direct tool visit shows the cat on the right and can open the noticeboard', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(`/tools/${releases[0].id}`)
+  const pet = page.getByTestId('new-arrivals')
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
+  await pet.getByRole('button', { name: 'Show new tools' }).click()
+  await expect(pet.getByRole('link')).toHaveCount(3)
 })

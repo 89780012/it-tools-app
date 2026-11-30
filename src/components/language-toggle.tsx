@@ -1,7 +1,7 @@
 "use client"
 
 import { Languages } from "lucide-react"
-import { useLocale } from '@/i18n/compat';
+import { loadLocaleMessages, useLocale } from '@/i18n/compat';
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -25,10 +25,10 @@ export function LanguageToggle() {
 
     // 保存浏览器语言偏好
     await setLocale(newLocale);
+    await loadLocaleMessages(newLocale);
 
     // 本地化 React Router 导航自动处理语言前缀
     router.push(pathname, { locale: newLocale });
-    router.refresh();
   }
 
   return (

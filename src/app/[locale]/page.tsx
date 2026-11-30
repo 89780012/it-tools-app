@@ -1,4 +1,3 @@
-import { NewArrivals } from '@/components/new-arrivals'
 import { matchesTool } from '@/lib/tool-discovery'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -73,7 +72,6 @@ export default function Home() {
       data-testid="tool-home"
     >
       <header className="flex flex-col gap-6 border-b pb-5">
-        <NewArrivals />
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
             {t('home.all_tools')}

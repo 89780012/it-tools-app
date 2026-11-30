@@ -10,6 +10,7 @@ import { Toaster } from '@/components/ui/toaster'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { LoadingBar } from '@/components/loading-bar'
 import { NavigationEvents } from '@/components/navigation-events'
+import { NewArrivals } from '@/components/new-arrivals'
 import Home from '@/app/[locale]/page'
 import Changelog from '@/app/[locale]/changelog/page'
 import { toolsConfig } from '@/lib/tools-config'
@@ -62,8 +63,8 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
   }, [location.pathname, navigate, route.isLocalized, route.locale])
 
   return (
-    <LocaleProvider key={route.locale} locale={route.locale} initialMessages={initialMessages}>
-      <TooltipProvider>
+    <LocaleProvider locale={route.locale} initialMessages={initialMessages}>
+      <TooltipProvider key={route.locale}>
         <SidebarProvider>
           <SeoMetadata page={route.page} toolId={route.toolId} locale={route.locale} />
           <LoadingBar />
@@ -76,6 +77,7 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
           <Toaster />
         </SidebarProvider>
       </TooltipProvider>
+      <NewArrivals autoAnnounce={route.page === 'home'} />
     </LocaleProvider>
   )
 }
