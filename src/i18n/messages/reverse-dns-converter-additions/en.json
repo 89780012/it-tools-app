@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "Reverse DNS Name Converter",
+      "description": "Convert IPv4 and IPv6 addresses to reverse DNS names and back locally. Process mixed batches and copy or download address lists, PTR query names and JSON.",
+      "meta": {
+        "title": "Reverse DNS Name Converter",
+        "description": "Convert IPv4 and IPv6 addresses to reverse DNS names and back locally. Process mixed batches and copy or download address lists, PTR query names and JSON.",
+        "keywords": "reverse DNS, PTR name, in-addr.arpa, ip6.arpa, IPv4 converter, IPv6 converter"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "IP addresses or reverse DNS names, one per line",
+    "run": "Convert names and addresses",
+    "hint": "Up to 100 lines including blanks, 200 characters per entry and 20,000 UTF-16 input units. Mix IPv4, IPv6 and full reverse DNS names.",
+    "addresses": "Normalized IP addresses",
+    "names": "Reverse DNS names",
+    "json": "JSON results",
+    "empty": "Enter addresses or names, or load the example.",
+    "count": "Entries converted: {count}",
+    "helpTitle": "Accepted input and conversion rules",
+    "syntaxHelp": "Use dotted decimal IPv4 without leading zeros, or IPv6 (including an embedded IPv4 tail). Reverse names require exactly four decimal labels before in-addr.arpa or 32 hexadecimal nibble labels before ip6.arpa. Names ignore ASCII case and allow one final dot. CIDR, zone IDs, brackets, hostnames and partial reverse zones are not accepted.",
+    "normalizationHelp": "Blank lines are skipped; surrounding ASCII spaces and tabs are removed. Order and duplicates are preserved. IPv6 uses lowercase hex and compresses the first longest zero run of at least two groups; embedded IPv4 tails become hex. Output names always end with a dot. Any invalid line rejects the entire batch; line numbers include blanks.",
+    "privacyHelp": "Conversion runs locally without DNS lookups or saved input. A generated name is a PTR query name, not a hostname or proof that a PTR record exists. JSON uses address, reverse and version fields (4 or 6). All exports contain the full batch.",
+    "errors": {
+      "length": "Use at most 20,000 UTF-16 input units.",
+      "lines": "Use at most 100 lines, including blank lines.",
+      "required": "Enter at least one IP address or full reverse DNS name.",
+      "entry": "Line {line}: enter a valid IP address or full reverse DNS name, at most 200 characters."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "反向 DNS 名称转换器",
+      "description": "在本地将 IPv4、IPv6 地址与反向 DNS 名称互相转换。支持混合批量输入，复制或下载地址列表、PTR 查询名称及 JSON。",
+      "meta": {
+        "title": "反向 DNS 名称转换器",
+        "description": "在本地将 IPv4、IPv6 地址与反向 DNS 名称互相转换。支持混合批量输入，复制或下载地址列表、PTR 查询名称及 JSON。",
+        "keywords": "反向DNS,PTR查询名称,in-addr.arpa,ip6.arpa,IPv4转换,IPv6转换"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "IP 地址或反向 DNS 名称，每行一个",
+    "run": "转换名称和地址",
+    "hint": "最多 100 行（含空行），每项最多 200 个字符，总输入不超过 20,000 个 UTF-16 单元。可混合输入 IPv4、IPv6 及完整反向 DNS 名称。",
+    "addresses": "规范化 IP 地址",
+    "names": "反向 DNS 名称",
+    "json": "JSON 结果",
+    "empty": "请输入地址或名称，或载入示例。",
+    "count": "已转换 {count} 项",
+    "helpTitle": "输入要求与转换规则",
+    "syntaxHelp": "IPv4 使用无前导零的点分十进制；IPv6 可包含嵌入的 IPv4 尾部。反向名称中，in-addr.arpa 前须恰有 4 个十进制标签，ip6.arpa 前须恰有 32 个单个十六进制数字标签。名称忽略 ASCII 大小写，允许末尾一个点。不接受 CIDR、区域 ID、方括号、主机名或不完整的反向区域。",
+    "normalizationHelp": "跳过空行，去除两端 ASCII 空格和制表符，保留顺序和重复项。IPv6 使用小写十六进制，压缩首个最长且至少两组的连续零组；嵌入的 IPv4 尾部转换为十六进制。输出名称均以点结尾。任意无效行都会拒绝整批转换；行号包含空行。",
+    "privacyHelp": "转换完全在本地完成，不查询 DNS，也不保存输入。生成的名称用于 PTR 查询，并非主机名，也不代表存在 PTR 记录。JSON 包含 address、reverse 和 version 字段（4 或 6）。所有导出均包含完整批次。",
+    "errors": {
+      "length": "输入不能超过 20,000 个 UTF-16 单元。",
+      "lines": "最多输入 100 行，含空行。",
+      "required": "请至少输入一个 IP 地址或完整反向 DNS 名称。",
+      "entry": "第 {line} 行：请输入有效的 IP 地址或完整反向 DNS 名称，最多 200 个字符。"
+    }
+  }
+}

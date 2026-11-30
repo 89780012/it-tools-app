@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "Reverse-DNS-Namenskonverter",
+      "description": "IPv4- und IPv6-Adressen lokal in Reverse-DNS-Namen umwandeln und zurück. Gemischte Listen verarbeiten und Adressen, PTR-Abfragenamen und JSON kopieren oder herunterladen.",
+      "meta": {
+        "title": "Reverse-DNS-Namenskonverter",
+        "description": "IPv4- und IPv6-Adressen lokal in Reverse-DNS-Namen umwandeln und zurück. Gemischte Listen verarbeiten und Adressen, PTR-Abfragenamen und JSON kopieren oder herunterladen.",
+        "keywords": "Reverse DNS, PTR-Abfragename, in-addr.arpa, ip6.arpa, IPv4-Konverter, IPv6-Konverter"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "IP-Adressen oder Reverse-DNS-Namen, einer pro Zeile",
+    "run": "Namen und Adressen umwandeln",
+    "hint": "Bis zu 100 Zeilen einschließlich Leerzeilen, 200 Zeichen pro Eintrag und insgesamt 20.000 UTF-16-Einheiten. IPv4, IPv6 und vollständige Reverse-DNS-Namen dürfen gemischt werden.",
+    "addresses": "Normalisierte IP-Adressen",
+    "names": "Reverse-DNS-Namen",
+    "json": "JSON-Ergebnisse",
+    "empty": "Adressen oder Namen eingeben oder das Beispiel laden.",
+    "count": "Umgewandelte Einträge: {count}",
+    "helpTitle": "Zulässige Eingaben und Umwandlungsregeln",
+    "syntaxHelp": "IPv4 in punktierter Dezimalschreibweise ohne führende Nullen oder IPv6 verwenden (auch mit eingebettetem IPv4-Endteil). Reverse-Namen benötigen genau vier Dezimallabels vor in-addr.arpa oder 32 einzelne Hexadezimallabels vor ip6.arpa. ASCII-Großschreibung wird ignoriert; ein abschließender Punkt ist erlaubt. CIDR, Zonen-IDs, Klammern, Hostnamen und unvollständige Reverse-Zonen werden abgelehnt.",
+    "normalizationHelp": "Leerzeilen werden übersprungen, äußere ASCII-Leerzeichen und Tabulatoren entfernt. Reihenfolge und Duplikate bleiben erhalten. IPv6 verwendet kleine Hexadezimalbuchstaben und komprimiert die erste längste Nullfolge mit mindestens zwei Gruppen; IPv4-Endteile werden hexadezimal. Ausgabenamen enden immer mit einem Punkt. Eine ungültige Zeile verwirft die gesamte Liste; Leerzeilen zählen bei der Zeilennummer mit.",
+    "privacyHelp": "Die Umwandlung erfolgt lokal ohne DNS-Abfragen oder gespeicherte Eingaben. Der erzeugte Name ist ein PTR-Abfragename, kein Hostname und kein Nachweis für einen PTR-Eintrag. JSON enthält address, reverse und version (4 oder 6). Alle Exporte enthalten die vollständige Liste.",
+    "errors": {
+      "length": "Höchstens 20.000 UTF-16-Einheiten eingeben.",
+      "lines": "Höchstens 100 Zeilen einschließlich Leerzeilen verwenden.",
+      "required": "Mindestens eine IP-Adresse oder einen vollständigen Reverse-DNS-Namen eingeben.",
+      "entry": "Zeile {line}: gültige IP-Adresse oder vollständigen Reverse-DNS-Namen mit höchstens 200 Zeichen eingeben."
+    }
+  }
+}

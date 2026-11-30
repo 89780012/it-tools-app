@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "Conversor de nombres DNS inversos",
+      "description": "Convierte direcciones IPv4 e IPv6 en nombres DNS inversos y viceversa, localmente. Procesa lotes mixtos y copia o descarga direcciones, nombres de consulta PTR y JSON.",
+      "meta": {
+        "title": "Conversor de nombres DNS inversos",
+        "description": "Convierte direcciones IPv4 e IPv6 en nombres DNS inversos y viceversa, localmente. Procesa lotes mixtos y copia o descarga direcciones, nombres de consulta PTR y JSON.",
+        "keywords": "DNS inverso, nombre PTR, in-addr.arpa, ip6.arpa, conversor IPv4, conversor IPv6"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "Direcciones IP o nombres DNS inversos, uno por línea",
+    "run": "Convertir nombres y direcciones",
+    "hint": "Hasta 100 líneas, incluidas las vacías, 200 caracteres por entrada y 20.000 unidades UTF-16 en total. Puedes mezclar IPv4, IPv6 y nombres DNS inversos completos.",
+    "addresses": "Direcciones IP normalizadas",
+    "names": "Nombres DNS inversos",
+    "json": "Resultados JSON",
+    "empty": "Introduce direcciones o nombres, o carga el ejemplo.",
+    "count": "Entradas convertidas: {count}",
+    "helpTitle": "Entradas admitidas y reglas de conversión",
+    "syntaxHelp": "Usa IPv4 decimal con puntos y sin ceros iniciales, o IPv6 (también con sufijo IPv4 integrado). Los nombres inversos requieren exactamente cuatro etiquetas decimales antes de in-addr.arpa o 32 etiquetas de un dígito hexadecimal antes de ip6.arpa. Se ignoran las mayúsculas ASCII y se admite un punto final. No se aceptan CIDR, identificadores de zona, corchetes, nombres de host ni zonas inversas parciales.",
+    "normalizationHelp": "Se omiten las líneas vacías y se eliminan los espacios ASCII y tabulaciones de los extremos. Se conservan el orden y los duplicados. IPv6 usa hexadecimales en minúscula y comprime la primera secuencia de ceros más larga de al menos dos grupos; el sufijo IPv4 pasa a hexadecimal. Los nombres de salida terminan en punto. Una línea inválida rechaza todo el lote; la numeración incluye las líneas vacías.",
+    "privacyHelp": "La conversión es local, sin consultas DNS ni almacenamiento de la entrada. El nombre generado sirve para consultar PTR; no es un nombre de host ni demuestra que exista un registro PTR. JSON contiene los campos address, reverse y version (4 o 6). Todas las exportaciones incluyen el lote completo.",
+    "errors": {
+      "length": "Usa como máximo 20.000 unidades UTF-16 de entrada.",
+      "lines": "Usa como máximo 100 líneas, incluidas las vacías.",
+      "required": "Introduce al menos una dirección IP o un nombre DNS inverso completo.",
+      "entry": "Línea {line}: introduce una dirección IP o un nombre DNS inverso completo válido, de hasta 200 caracteres."
+    }
+  }
+}

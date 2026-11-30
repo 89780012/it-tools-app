@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "Convertisseur de noms DNS inverses",
+      "description": "Convertissez localement les adresses IPv4 et IPv6 en noms DNS inverses et réciproquement. Traitez des lots mixtes et copiez ou téléchargez les adresses, noms de requête PTR et résultats JSON.",
+      "meta": {
+        "title": "Convertisseur de noms DNS inverses",
+        "description": "Convertissez localement les adresses IPv4 et IPv6 en noms DNS inverses et réciproquement. Traitez des lots mixtes et copiez ou téléchargez les adresses, noms de requête PTR et résultats JSON.",
+        "keywords": "DNS inverse, nom PTR, in-addr.arpa, ip6.arpa, convertisseur IPv4, convertisseur IPv6"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "Adresses IP ou noms DNS inverses, un par ligne",
+    "run": "Convertir les noms et adresses",
+    "hint": "Au maximum 100 lignes, lignes vides comprises, 200 caractères par entrée et 20 000 unités UTF-16 au total. Vous pouvez mélanger IPv4, IPv6 et noms DNS inverses complets.",
+    "addresses": "Adresses IP normalisées",
+    "names": "Noms DNS inverses",
+    "json": "Résultats JSON",
+    "empty": "Saisissez des adresses ou des noms, ou chargez l’exemple.",
+    "count": "Entrées converties : {count}",
+    "helpTitle": "Entrées acceptées et règles de conversion",
+    "syntaxHelp": "Utilisez des adresses IPv4 décimales pointées sans zéros initiaux, ou IPv6 (avec ou sans terminaison IPv4 intégrée). Les noms inverses exigent exactement quatre étiquettes décimales avant in-addr.arpa ou 32 étiquettes d’un chiffre hexadécimal avant ip6.arpa. La casse ASCII est ignorée et un point final est autorisé. CIDR, identifiants de zone, crochets, noms d’hôte et zones inverses partielles sont refusés.",
+    "normalizationHelp": "Les lignes vides sont ignorées ; les espaces ASCII et tabulations aux extrémités sont retirés. L’ordre et les doublons sont conservés. IPv6 utilise des lettres minuscules et compresse la première plus longue suite de zéros d’au moins deux groupes ; les terminaisons IPv4 deviennent hexadécimales. Les noms produits se terminent par un point. Une ligne invalide rejette tout le lot ; les numéros comptent les lignes vides.",
+    "privacyHelp": "La conversion est locale, sans requête DNS ni sauvegarde de la saisie. Le nom produit sert aux requêtes PTR ; ce n’est ni un nom d’hôte ni une preuve de l’existence d’un enregistrement PTR. JSON contient les champs address, reverse et version (4 ou 6). Chaque export contient le lot complet.",
+    "errors": {
+      "length": "Ne dépassez pas 20 000 unités UTF-16 en entrée.",
+      "lines": "Ne dépassez pas 100 lignes, lignes vides comprises.",
+      "required": "Saisissez au moins une adresse IP ou un nom DNS inverse complet.",
+      "entry": "Ligne {line} : saisissez une adresse IP ou un nom DNS inverse complet valide, de 200 caractères maximum."
+    }
+  }
+}

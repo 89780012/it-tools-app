@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "Conversor de nomes DNS reversos",
+      "description": "Converta endereços IPv4 e IPv6 em nomes DNS reversos e vice-versa, localmente. Processe lotes mistos e copie ou baixe endereços, nomes de consulta PTR e JSON.",
+      "meta": {
+        "title": "Conversor de nomes DNS reversos",
+        "description": "Converta endereços IPv4 e IPv6 em nomes DNS reversos e vice-versa, localmente. Processe lotes mistos e copie ou baixe endereços, nomes de consulta PTR e JSON.",
+        "keywords": "DNS reverso, nome PTR, in-addr.arpa, ip6.arpa, conversor IPv4, conversor IPv6"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "Endereços IP ou nomes DNS reversos, um por linha",
+    "run": "Converter nomes e endereços",
+    "hint": "Até 100 linhas, incluindo as vazias, 200 caracteres por entrada e 20.000 unidades UTF-16 no total. Combine IPv4, IPv6 e nomes DNS reversos completos.",
+    "addresses": "Endereços IP normalizados",
+    "names": "Nomes DNS reversos",
+    "json": "Resultados JSON",
+    "empty": "Insira endereços ou nomes, ou carregue o exemplo.",
+    "count": "Entradas convertidas: {count}",
+    "helpTitle": "Entradas aceitas e regras de conversão",
+    "syntaxHelp": "Use IPv4 decimal com pontos e sem zeros à esquerda, ou IPv6 (inclusive com sufixo IPv4 incorporado). Os nomes reversos exigem exatamente quatro rótulos decimais antes de in-addr.arpa ou 32 rótulos de um dígito hexadecimal antes de ip6.arpa. Maiúsculas e minúsculas ASCII são equivalentes; um ponto final é permitido. CIDR, IDs de zona, colchetes, nomes de host e zonas reversas parciais não são aceitos.",
+    "normalizationHelp": "Linhas vazias são ignoradas; espaços ASCII e tabulações nas extremidades são removidos. A ordem e as duplicatas são preservadas. IPv6 usa letras minúsculas e comprime a primeira sequência de zeros mais longa com pelo menos dois grupos; sufixos IPv4 viram hexadecimais. Os nomes gerados terminam com um ponto. Uma linha inválida rejeita todo o lote; a numeração inclui linhas vazias.",
+    "privacyHelp": "A conversão é local, sem consultas DNS nem armazenamento da entrada. O nome gerado serve para consultas PTR; não é um nome de host nem comprova a existência de um registro PTR. JSON contém os campos address, reverse e version (4 ou 6). Todas as exportações incluem o lote completo.",
+    "errors": {
+      "length": "Use no máximo 20.000 unidades UTF-16 de entrada.",
+      "lines": "Use no máximo 100 linhas, incluindo as vazias.",
+      "required": "Insira pelo menos um endereço IP ou nome DNS reverso completo.",
+      "entry": "Linha {line}: insira um endereço IP ou nome DNS reverso completo válido, com até 200 caracteres."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "tools": {
+    "reverse-dns-converter": {
+      "name": "Convertitore di nomi DNS inversi",
+      "description": "Converti localmente indirizzi IPv4 e IPv6 in nomi DNS inversi e viceversa. Elabora elenchi misti e copia o scarica indirizzi, nomi per query PTR e JSON.",
+      "meta": {
+        "title": "Convertitore di nomi DNS inversi",
+        "description": "Converti localmente indirizzi IPv4 e IPv6 in nomi DNS inversi e viceversa. Elabora elenchi misti e copia o scarica indirizzi, nomi per query PTR e JSON.",
+        "keywords": "DNS inverso, nome PTR, in-addr.arpa, ip6.arpa, convertitore IPv4, convertitore IPv6"
+      }
+    }
+  },
+  "reverseDns": {
+    "input": "Indirizzi IP o nomi DNS inversi, uno per riga",
+    "run": "Converti nomi e indirizzi",
+    "hint": "Fino a 100 righe, comprese quelle vuote, 200 caratteri per voce e 20.000 unità UTF-16 totali. Puoi combinare IPv4, IPv6 e nomi DNS inversi completi.",
+    "addresses": "Indirizzi IP normalizzati",
+    "names": "Nomi DNS inversi",
+    "json": "Risultati JSON",
+    "empty": "Inserisci indirizzi o nomi, oppure carica l’esempio.",
+    "count": "Voci convertite: {count}",
+    "helpTitle": "Input accettati e regole di conversione",
+    "syntaxHelp": "Usa IPv4 decimale con punti senza zeri iniziali, oppure IPv6 (anche con parte finale IPv4 incorporata). I nomi inversi richiedono esattamente quattro etichette decimali prima di in-addr.arpa o 32 etichette di una cifra esadecimale prima di ip6.arpa. Le maiuscole ASCII sono ignorate ed è consentito un punto finale. CIDR, ID di zona, parentesi quadre, nomi host e zone inverse parziali non sono accettati.",
+    "normalizationHelp": "Le righe vuote vengono saltate; spazi ASCII e tabulazioni alle estremità vengono rimossi. Ordine e duplicati sono conservati. IPv6 usa lettere minuscole e comprime la prima sequenza di zeri più lunga con almeno due gruppi; le parti IPv4 diventano esadecimali. I nomi prodotti terminano con un punto. Una riga non valida blocca l’intero elenco; i numeri di riga includono quelle vuote.",
+    "privacyHelp": "La conversione avviene localmente, senza query DNS né salvataggio dell’input. Il nome generato serve per una query PTR: non è un nome host e non dimostra l’esistenza di un record PTR. JSON contiene i campi address, reverse e version (4 o 6). Ogni esportazione include l’intero elenco.",
+    "errors": {
+      "length": "Usa al massimo 20.000 unità UTF-16 in ingresso.",
+      "lines": "Usa al massimo 100 righe, comprese quelle vuote.",
+      "required": "Inserisci almeno un indirizzo IP o un nome DNS inverso completo.",
+      "entry": "Riga {line}: inserisci un indirizzo IP o un nome DNS inverso completo valido, di massimo 200 caratteri."
+    }
+  }
+}
