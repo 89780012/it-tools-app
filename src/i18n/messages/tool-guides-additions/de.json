@@ -1,0 +1,1395 @@
+{
+  "seo": {
+    "tool_usage": "Anleitung"
+  },
+  "tools": {
+    "accept-language-analyzer": {
+      "introduction": "HTTP-Sprachpräferenzen prüfen, q-Gewichte validieren und einen normalisierten Header samt JSON-Bericht exportieren.",
+      "usage": [
+        "Stelle Accept-Language-Header oder Wert passend ein und wähle „Analysieren“.",
+        "Eine Zeile mit oder ohne „Accept-Language:“ einfügen. Höchstens 8.192 UTF-16-Einheiten und 100 nicht leere, durch Kommas getrennte Einträge."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Reihenfolge und Vorrang bestimmt?",
+          "answer": "Das Standardgewicht ist 1; q=0 bedeutet nicht akzeptabel. Erlaubt sind 0–1 mit bis zu drei Nachkommastellen. Bei gleichem Gewicht bleibt die Eingabereihenfolge erhalten. Duplikate bleiben bestehen, leere Einträge werden ignoriert."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Prüft die Syntax einfacher Sprachbereiche nach RFC 4647, keine registrierten BCP-47-Tags. Bereiche werden kleingeschrieben. Dies analysiert Präferenzen, führt aber keine serverseitige Sprachaushandlung oder automatische Sprachauswahl durch."
+        }
+      ]
+    },
+    "ascii85-converter": {
+      "introduction": "UTF-8-Text oder Hexadezimalbytes lokal in Adobe ASCII85 kodieren und ASCII85 dekodieren. Ergebnisse für PDF und PostScript kopieren oder herunterladen. Die Umwandlung erfolgt lokal ohne Anfragen oder Speicherung der Eingabe. ASCII85 ist eine umkehrbare Kodierung, keine Verschlüsselung. Downloads enthalten den angezeigten Text, keine Binärdatei.",
+      "usage": [
+        "Stelle Aktion, Text- oder Byteformat und Ausgangstext oder Bytes passend ein und wähle „Umwandeln“.",
+        "Maximal 100.000 Eingabezeichen (UTF-16-Einheiten). Eine leere Eingabe ist zulässig."
+      ],
+      "faq": [
+        {
+          "question": "Welche ASCII85-Variante wird unterstützt?",
+          "answer": "Adobe ASCII85 verwendet ! bis u sowie z für vier Nullbytes. Beim Kodieren werden <~ und ~> ergänzt; beim Dekodieren sind diese Begrenzer optional. Z85, RFC-1924-Base85 und die btoa-Abkürzung y werden nicht unterstützt."
+        },
+        {
+          "question": "Wie dekodiere ich Bytes, die kein gültiges UTF-8 ergeben?",
+          "answer": "ASCII-Leerraum wird bei ASCII85 und Hexadezimaleingaben ignoriert. Hexadezimalbytes erfordern vollständige Paare ohne 0x. UTF-8-Text behält Leerraum und ein führendes BOM; Zeilenenden im Textfeld werden zu LF. Es wird genau einmal dekodiert. Ungültige Gruppen, Überläufe und ungültiges UTF-8 werden abgelehnt. Beliebige Bytes lassen sich als Hexadezimalausgabe untersuchen."
+        }
+      ]
+    },
+    "aspect-ratio-calculator": {
+      "introduction": "Kürze das Verhältnis von Breite zu Höhe und berechne proportionale Pixelmaße für Bilder, Videos und Layouts.",
+      "usage": [
+        "Stelle Ursprüngliche Breite (px), Ursprüngliche Höhe (px) und Berechnungsmodus passend ein und wähle „Berechnen“.",
+        "Gib ganzzahlige Pixelmaße von 1 bis 1.000.000 ein."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Die berechnete Seite wurde auf ganze Pixel gerundet und beträgt mindestens 1 px."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Vereinfache die Ausgangsmaße im Modus für das Seitenverhältnis. Wähle zum Berechnen einer fehlenden Seite oder zum Einpassen in beide Zielmaße einen Skalierungsmodus."
+        }
+      ]
+    },
+    "base32-encoder-decoder": {
+      "introduction": "UTF-8-Text und Hexadezimalbytes lokal mit RFC 4648 Base32 oder Base32hex kodieren und dekodieren.",
+      "usage": [
+        "Stelle Vorgang, Alphabet, Byte-Darstellung und Eingabedaten passend ein und wähle „Umwandeln“.",
+        "Beim Kodieren das Eingabeformat, beim Dekodieren das Ausgabeformat. Hex akzeptiert Ziffernpaare und ASCII-Leerraum, ohne 0x-Präfix."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Nur RFC 4648; kein Crockford Base32. Dekodierung akzeptiert Kleinbuchstaben und optionale Auffüllung, prüft Auffüllung und ungenutzte Bits und weist ungültiges UTF-8 im Textmodus zurück. Kodierung ist umkehrbar und bietet keine Verschlüsselung."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Bis zu 100.000 UTF-16-Codeeinheiten. Textleerraum bleibt erhalten; Base32 und Hex ignorieren ASCII-Leerraum."
+        }
+      ]
+    },
+    "base58-encoder-decoder": {
+      "introduction": "UTF-8-Text und Hexadezimalbytes lokal mit Bitcoin- oder Flickr-Base58 kodieren und dekodieren. Führende Nullbytes bleiben erhalten.",
+      "usage": [
+        "Stelle Vorgang, Bytedarstellung und Eingabedaten passend ein und wähle „Umwandeln“.",
+        "Der Textmodus verwendet UTF-8. Der Hexmodus kodiert oder zeigt beliebige Bytes; Bytepaare können durch Leerzeichen getrennt werden."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Nur einfaches Base58, ohne Base58Check-Prüfung oder Prüfsummen. Alphabete beachten Groß- und Kleinschreibung und werden nicht automatisch erkannt. Dekodieren lehnt Leerraum, 0, O, I und l ab. Führende Nullbytes werden als 1 erhalten; Textzeilenumbrüche bleiben unverändert."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Maximal 10.000 UTF-16-Einheiten Eingabe und 2.048 Bytes je Umwandlung."
+        }
+      ]
+    },
+    "basic-auth-converter": {
+      "introduction": "HTTP-Basic-Authorization-Header lokal erstellen oder UTF-8-Zugangsdaten dekodieren. Header und lesbaren Bericht kopieren oder herunterladen. Akzeptiert ein Basic-Schema ohne Beachtung der Großschreibung mit kanonischem Standard-Base64 und nötiger Auffüllung. Leerzeichen und Tabs sind außen und zwischen Schema und Token erlaubt. URL-sicheres Base64, gefaltete Header, andere Schemata und mehrere Header werden abgelehnt. Keine Prüfung der Zugangsdaten, Serververbindung oder Erzeugung einer Authentifizierungsaufforderung.",
+      "usage": [
+        "Stelle Vorgang, Benutzername, Passwort und Authorization-Header oder Wert passend ein und wähle „Zugangsdaten kodieren / Header dekodieren“.",
+        "Ein Basic-Wert, optional mit Authorization: davor. Bis zu 40000 Zeichen, ohne Zeilenumbrüche."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Der Benutzername darf keinen Doppelpunkt enthalten, das Passwort schon. Dekodiert wird am ersten Doppelpunkt getrennt. C0-Steuerzeichen und DEL sind in beiden Feldern unzulässig. Leere Benutzernamen und Passwörter sind gültig. Pro Feld höchstens 4096 UTF-16-Einheiten."
+        },
+        {
+          "question": "Was passiert mit meinen Daten?",
+          "answer": "Basic-Authentifizierung verwendet umkehrbares Base64, keine Verschlüsselung. Eingaben und Ergebnisse zeigen das Passwort; kopierte oder heruntergeladene Dateien enthalten Zugangsdaten. Die Verarbeitung erfolgt im Browser ohne Anfragen. Echte Zugangsdaten nur über HTTPS senden."
+        }
+      ]
+    },
+    "bencode-decoder": {
+      "introduction": "Bencode lokal aus UTF-8-Text oder Hexadezimalbytes untersuchen. Große Ganzzahlen und Binärzeichenfolgen in strukturiertem JSON erhalten, kopieren und herunterladen. Alles läuft im Browser; die Eingabe wird weder gesendet noch gespeichert. Geprüft wird die Bencode-Syntax, nicht die Gültigkeit eines Torrents, dessen Info-Hash oder die Tracker-Verfügbarkeit. Der JSON-Export enthält die Eingabedaten. Keine Torrent-Downloads oder Netzwerkanfragen.",
+      "usage": [
+        "Stelle Eingabekodierung und Bencode-Daten passend ein und wähle „Bencode dekodieren“.",
+        "Der UTF-8-Modus behält Leerzeichen und BOM bei; Zeilenumbrüche im Textfeld werden zu LF. Für beliebige Binärdaten den Hex-Modus verwenden: Hexziffernpaare, optional durch ASCII-Leerzeichen, Tabulatoren und Zeilenumbrüche getrennt, ohne 0x-Präfix."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Bencode-Werte in JSON dargestellt?",
+          "answer": "JSON verwendet Typkennzeichnungen: integer enthält eine dezimale Zeichenfolge; bytes enthält hex und text (null bei ungültigem UTF-8). Listen verwenden items, Wörterbücher geordnete entries mit key und value. hex bewahrt jedes Byte, auch ein anfängliches BOM. Bytepositionen beginnen bei 0."
+        },
+        {
+          "question": "Welche Bencode-Eingaben weist der Decoder zurück?",
+          "answer": "Strenges Format: genau ein vollständiger Wurzelwert, kanonische Ganzzahlen mit bis zu 1.000 Ziffern, Byte-Längen ohne führende Nullen und eindeutige, nach vorzeichenlosen Bytes sortierte Schlüssel. Höchstens 32 verschachtelte Container und 2.000 Werte einschließlich Schlüsseln und Containern. Leere Listen, Wörterbücher und Bytefolgen sind erlaubt; eine leere Eingabe nicht."
+        }
+      ]
+    },
+    "bitwise-calculator": {
+      "introduction": "Bitweise Ganzzahloperationen und Verschiebungen lokal berechnen, mit exakten 64-Bit-Ergebnissen in Dezimal-, Hexadezimal- und Binärdarstellung.",
+      "usage": [
+        "Stelle Wortbreite, Operation und Operand A passend ein und wähle „Berechnen“.",
+        "Ganzzahlen: dezimal, hexadezimal mit 0x oder binär mit 0b. Negative Werte nur dezimal. Äußere Leerzeichen werden ignoriert."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Negative Dezimalwerte werden im Zweierkomplement codiert. Positive Eingaben dürfen den gesamten vorzeichenlosen Bereich nutzen. Das Ergebnis zeigt dasselbe Bitmuster mit und ohne Vorzeichen. NOT kehrt jedes Bit innerhalb der Wortbreite um."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Je Feld höchstens 200 UTF-16-Einheiten. Keine Brüche, Exponentialschreibweise, Trennzeichen oder Ausdrücke. Eingabeüberlauf wird abgewiesen; Ergebnisse werden auf die Wortbreite begrenzt. Alle Berechnungen erfolgen lokal und exakt."
+        }
+      ]
+    },
+    "css-border-radius-generator": {
+      "introduction": "Gestalte runde Ecken und elliptische Formen lokal mit getrennten Eckradien, Live-Vorschau und kopierbarem CSS.",
+      "usage": [
+        "Passe Einheit, Horizontal und Vertikal an und prüfe die Live-Vorschau.",
+        "Radien von 0–1000 px oder 0–100% mit bis zu zwei Nachkommastellen eingeben. Die Ecken folgen der physischen Reihenfolge im Uhrzeigersinn, auch bei Rechts-nach-links-Layouts."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Horizontale Prozentwerte beziehen sich auf die Breite, vertikale auf die Höhe. Der Browser verkleinert überlappende Radien proportional. Beim Einheitenwechsel bleiben die Zahlen ohne Umrechnung erhalten. CSS-Import wird nicht unterstützt."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "Vorschau: maximal 320 × 180 CSS-Pixel; auf kleinen Bildschirmen wird die Breite reduziert. Nur die border-radius-Deklaration wird exportiert."
+        }
+      ]
+    },
+    "css-box-shadow-generator": {
+      "introduction": "Gestalte mehrschichtige CSS-Schatten mit inneren Schatten, Farbe und Deckkraft, lokaler Vorschau, Kopieren und Download.",
+      "usage": [
+        "Stelle Horizontaler Versatz (px), Vertikaler Versatz (px), Unschärferadius (px), Ausbreitungsradius (px) und Farbe (#RRGGBB) passend ein und wähle „CSS generieren“.",
+        "Verwende 1–8 Ebenen. Alle Zahlen müssen ganzzahlig sein; Farben bestehen aus sechs Hexadezimalziffern (#RRGGBB)."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Reihenfolge und Vorrang bestimmt?",
+          "answer": "Der erste Schatten liegt oben. Negative Ausbreitung verkleinert den Schatten. Erzeugt box-shadow für Boxen; nach Änderungen erneut generieren."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "Die Vorschau nutzt das generierte CSS. Große Schatten werden am Vorschaubereich abgeschnitten; der Kartenstil wird nicht heruntergeladen."
+        }
+      ]
+    },
+    "cache-control-analyzer": {
+      "introduction": "Antwortdirektiven, angegebene Gültigkeitszeiten und Konflikte lokal prüfen. Die geparsten Daten als JSON kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Cache-Control-Wert der Antwort passend ein und wähle „Analysieren“.",
+        "Eine Zeile einfügen, optional mit Cache-Control:. Mehrere Feldwerte durch Kommas verbinden. Höchstens 20.000 UTF-16-Einheiten und 100 Direktiven."
+      ],
+      "faq": [
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Analysiert Antwortdirektiven, keine tatsächliche Cachebarkeit oder verbleibende Frische. Status, Date, Age, Expires, Vary, Authentifizierung, Anfrageheader und Cache-Implementierung wirken ebenfalls mit. Es wird keine URL abgerufen."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Groß-/Kleinschreibung der Namen ist egal. Leere Kommaelemente werden ignoriert; Reihenfolge, Duplikate und zitierte Werte bleiben erhalten. Sekunden bleiben im JSON exakte Zeichenfolgen; null bedeutet fehlend, \"ambiguous\" mehrfach vorhanden. Reine Anfragedirektiven gelten als Erweiterungen. Qualifizierte private/no-cache-Felder werden nicht von jedem Cache unterstützt."
+        }
+      ]
+    },
+    "chinese-remainder-calculator": {
+      "introduction": "Löse ganzzahlige Kongruenzsysteme exakt, auch mit verträglichen, nicht teilerfremden Moduln.",
+      "usage": [
+        "Stelle Kongruenzen: Rest, Modul passend ein und wähle „System lösen“.",
+        "Eine Gleichung pro Zeile: Rest, Modul (2, 3 bedeutet x ≡ 2 mod 3). Statt des Kommas sind Leerzeichen oder Tabulatoren möglich. Leere Zeilen werden ignoriert."
+      ],
+      "faq": [
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "1–20 Gleichungen mit dezimalen Ganzzahlen aus ASCII-Ziffern und optionalem + oder -. Reste dürfen negativ sein; Moduln müssen mindestens 2 sein. Höchstens 100 Ziffern pro Zahl und insgesamt 8192 Zeichen."
+        },
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Lokale Berechnung mit exakten BigInt-Zahlen und dem verallgemeinerten chinesischen Restsatz. Moduln müssen nicht teilerfremd sein. Dezimalbrüche, Ausdrücke, Kommentare und andere Gleichungsformate werden nicht akzeptiert."
+        }
+      ]
+    },
+    "ipv4-cidr-aggregator": {
+      "introduction": "Überlappende und benachbarte IPv4-Netze zu einer minimalen exakten CIDR-Liste für Firewall-Regeln und Freigabelisten zusammenfassen.",
+      "usage": [
+        "Stelle IPv4-Adressen oder CIDRs passend ein und wähle „Netze zusammenfassen“.",
+        "Eine Adresse oder ein CIDR pro Zeile; Leerzeilen werden ignoriert. Höchstens 10.000 Einträge und 500.000 UTF-16-Codeeinheiten."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Hostbits werden gelöscht: 192.0.2.10/24 steht für das gesamte Netz 192.0.2.0/24. Einzeladressen gelten als /32. Führende Nullen, Kommentare, Bereiche und IPv6 werden nicht akzeptiert."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Die Ausgabe deckt die normalisierten Eingaben exakt ab, ohne Adressen zwischen getrennten Bereichen hinzuzufügen. Gezählt werden auch Netz-, Broadcast- und reservierte Adressen; die Anzahl schätzt keine nutzbaren Hosts."
+        }
+      ]
+    },
+    "ipv4-cidr-subtractor": {
+      "introduction": "IP-Adressen und CIDR-Blöcke lokal von IPv4-Netzen abziehen. Kleinste verbleibende CIDR-Liste und genaue Adresszahlen exportieren.",
+      "usage": [
+        "Stelle Ausgangsnetze und Auszuschließende Adressen oder Netze passend ein und wähle „Differenz berechnen“.",
+        "Eine IPv4-Adresse oder ein CIDR pro Zeile. Je Feld höchstens 20.000 Zeichen und 256 Zeilen einschließlich Leerzeilen.",
+        "Optional; ein leeres Feld führt nur die Ausgangsnetze zusammen. Es gelten dieselben Grenzen."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Hostbits werden auf die Netzadresse normalisiert; einzelne IPs gelten als /32. Leerzeilen werden ignoriert. Überlappungen und Duplikate zählen einmal; Ausschlüsse außerhalb der Ausgangsnetze bleiben ohne Wirkung. Die Ausgabe ist sortiert und minimal zusammengefasst."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Alle Adressen zählen, auch Netz- und Broadcastadressen. Nur IPv4; keine Bindestrichbereiche, Kommentare, Netzmasken oder IPv6. Lokale Mengenberechnung ohne Änderung von Firewallregeln."
+        }
+      ]
+    },
+    "cobs-converter": {
+      "introduction": "Hexadezimale Bytes mit COBS für serielle Übertragung und eingebettete Systeme kodieren und dekodieren. Lokal umwandeln, Byteanzahl prüfen und Ergebnisse kopieren oder herunterladen. Die Umwandlung erfolgt im Browser ohne Anfragen oder Speicherung der Eingabe. Downloads enthalten Hex-Text, keine Rohbinärdaten. COBS dient der Rahmung, nicht der Verschlüsselung oder Prüfsummenbildung. Erfolgreiches Dekodieren garantiert keine unbeschädigten Daten.",
+      "usage": [
+        "Stelle Vorgang, Nutzdaten (Hex) und COBS-Paket (Hex, ohne Trennbyte) passend ein und wähle „Umwandeln“.",
+        "Nur Hexadezimal; Leerzeichen, Tabulatoren und Zeilenumbrüche werden ignoriert. Höchstens 65.000 Eingabezeichen, 20.000 Nutzdatenbytes oder 20.079 kodierte Bytes."
+      ],
+      "faq": [
+        {
+          "question": "Muss ich das abschließende Trennbyte 00 eingeben?",
+          "answer": "Standard-COBS entfernt Nullbytes aus kodierten Paketen. Ein einzelnes Paket ohne abschließendes Rahmen-Trennbyte 00 eingeben; Trennbytes werden weder ergänzt noch entfernt. COBS/R und mehrere Pakete werden nicht unterstützt."
+        },
+        {
+          "question": "Wie verarbeitet COBS leere Nutzdaten und lange Bytefolgen?",
+          "answer": "Leere Nutzdaten ergeben 01. Aufeinanderfolgende Nullbytes und Folgen mit mehr als 254 Nichtnullbytes werden unterstützt. Beim Dekodieren ist auch ein überflüssiges abschließendes 01 nach einem vollständigen FF-Block zulässig. Hex-Buchstaben dürfen groß oder klein sein; die Ausgabe nutzt Großbuchstaben. Keine 0x-Präfixe, Kommas oder Doppelpunkte."
+        }
+      ]
+    },
+    "combinations-permutations": {
+      "introduction": "Berechnen Sie ungeordnete Gruppen und geordnete Auswahlen exakt, mit oder ohne Wiederholung. Große Ganzzahlergebnisse und JSON lokal kopieren oder herunterladen. Berechnet nur Anzahlen, keine einzelnen Auswahlen oder Wahrscheinlichkeiten. Ununterscheidbare doppelte Ausgangselemente werden nicht modelliert. Nichts wird gesendet oder gespeichert. Im JSON sind n, k und die Anzahlen combinations/permutations Dezimalzeichenfolgen; repetition ist ein boolescher Wert.",
+      "usage": [
+        "Stelle Anzahl verschiedener Optionen (n), Anzahl der Auswahlen (k) und Wiederholung zulassen passend ein und wähle „Anzahlen berechnen“.",
+        "Dieselbe Option darf dann mehrfach gewählt werden."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Ohne Wiederholung: C(n,k) = n! / (k! × (n−k)!) und P(n,k) = n! / (n−k)!. Mit Wiederholung: C(n+k−1,k) und n^k. Diese Formeln gelten für die unten beschriebenen nichtleeren Fälle; die Ergebnisse sind exakte Ganzzahlen ohne Rundung."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Die Auswahl von null Elementen ergibt eine leere Auswahl, auch bei n = 0 (hier einschließlich 0^0). Bei n = 0 und k > 0 sind beide Anzahlen null. Ohne Wiederholung ergibt auch k > n null. Erlaubt sind ASCII-Ziffern sowie äußere Leerzeichen und Tabulatoren, keine Vorzeichen, Brüche, Exponenten oder Trennzeichen. Führende Nullen werden entfernt."
+        }
+      ]
+    },
+    "content-disposition-parser": {
+      "introduction": "Download-Antwortheader prüfen, internationale Dateinamen dekodieren und Parameter lokal exportieren.",
+      "usage": [
+        "Stelle Content-Disposition-Header oder Feldwert passend ein und wähle „Header analysieren“.",
+        "Einzelnen Antwortheader mit oder ohne Content-Disposition: einfügen. Maximal 16.384 UTF-16-Einheiten und 64 Parameter. Strg/Cmd+Enter startet die Analyse."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Reihenfolge und Vorrang bestimmt?",
+          "answer": "filename* hat unabhängig von der Reihenfolge Vorrang vor filename. Unterstützt RFC-8187-Werte ohne Anführungszeichen in UTF-8 oder ISO-8859-1, Prozentkodierung und optionale Sprachkennungen. Pluszeichen bleiben erhalten."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Strenge Analyse: Doppelte Namen, fehlerhafte Anführungszeichen, Zeilenumbrüche und ungültige Kodierungen werden abgelehnt. Für Unicode außerhalb von Latin-1 filename* verwenden. Browser-Fehlerkorrektur und Fortsetzungsparameter werden nicht interpretiert."
+        }
+      ]
+    },
+    "content-type-parser": {
+      "introduction": "HTTP-Content-Type lokal analysieren: Medientyp, Suffix und Parameter in Anführungszeichen prüfen sowie normalisierten Wert und Bericht kopieren oder herunterladen. Prüft nur die Syntax, weder Registrierung noch Zeichensatzunterstützung, Multipart-Boundary oder Inhalt. Kein Standardzeichensatz und keine Prozentdekodierung erweiterter Parameter. Nur ASCII; veraltete Zeilenfaltung und Accept-Platzhalter werden nicht unterstützt.",
+      "usage": [
+        "Stelle Content-Type-Header oder Wert passend ein und wähle „Header analysieren“.",
+        "Ein ASCII-Headerwert, optional mit Content-Type: als Präfix. Höchstens 8192 Zeichen und 50 Parameter."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Unterstützt HTTP-Tokens und Parameter in Anführungszeichen, einschließlich maskierter Zeichen und eingeschlossener Semikolons. Leere Semikolon-Einträge werden ignoriert. Leerzeichen um / oder = sind unzulässig."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Typ, Untertyp und Parameternamen werden kleingeschrieben; Reihenfolge und dekodierte Werte bleiben erhalten. Doppelte Namen werden unabhängig von der Großschreibung abgelehnt. Leere Werte in Anführungszeichen sind gültig. Das Suffix folgt auf das letzte +."
+        }
+      ]
+    },
+    "cookie-parser": {
+      "introduction": "Cookie-Anfrageheader lokal prüfen, Reihenfolge und doppelte Namen erhalten und normalisierte Header oder JSON kopieren und herunterladen. Das JSON-Array erhält Reihenfolge, Duplikate und Anführungszeichen (name, value, quoted). In value entfallen äußere Anführungszeichen; Prozentfolgen und Pluszeichen bleiben unverändert. Verarbeitet Cookie-Anfragen, keine Set-Cookie-Antworten. Domain, Path, Ablaufzeit, HttpOnly, Secure und SameSite lassen sich daraus nicht ableiten.",
+      "usage": [
+        "Stelle Cookie-Header oder Headerwert passend ein und wähle „Cookies analysieren“.",
+        "Nur ASCII; höchstens 16.384 Zeichen und 100 Paare. Das Präfix Cookie: ist optional."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Duplikate behandelt?",
+          "answer": "Mehrfach vorkommende Namen bleiben samt Groß- und Kleinschreibung erhalten. Sie können aus verschiedenen Pfaden oder Domains stammen; das Tool bestimmt nicht, welchen Wert der Server verwendet."
+        },
+        {
+          "question": "Was passiert mit meinen Daten?",
+          "answer": "Die Verarbeitung erfolgt auf dieser Seite. Browser-Cookies werden weder gelesen noch geändert; die Eingabe wird nicht gespeichert. Header und Exporte können Sitzungszugangsdaten enthalten. Bitte mit Bedacht weitergeben."
+        }
+      ]
+    },
+    "coordinate-distance-calculator": {
+      "introduction": "Großkreisentfernung, Anfangspeilungen und Kugelmittelpunkt zwischen zwei GPS-Koordinaten lokal berechnen.",
+      "usage": [
+        "Stelle Punkt A und Punkt B passend ein und wähle „Berechnen“.",
+        "Dezimalgrad mit Punkt eingeben: Breitengrad −90 bis 90, Längengrad −180 bis 180. Negative Werte bedeuten Süd oder West. Keine Grad-Minuten-Sekunden oder Exponentialschreibweise. Maximal 100 Zeichen je Feld. Berechnen mit Strg/Cmd+Enter."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Kugelförmige Erde mit mittlerem Radius von 6371.0088 km. Die Entfernung folgt dem kürzesten Großkreisbogen, keinen Straßen, Geländeformen oder einem Ellipsoid. Höhe bleibt unberücksichtigt; Nachkommastellen sind keine Genauigkeitsangabe."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Peilungen verlaufen im Uhrzeigersinn ab geografisch Nord. Bei gleichen oder nahezu antipodalen Punkten ist keine stabile Peilung möglich; an Polen wird sie ausgelassen. Antipoden haben keinen eindeutigen Mittelpunkt. Am Pol wird dessen Längengrad als 0° angezeigt."
+        }
+      ]
+    },
+    "crc-calculator": {
+      "introduction": "Berechne CRC-32 und CRC-32C lokal aus UTF-8-Text, Hexadezimalbytes oder einer Datei. Prüfe die Byte-Reihenfolge, kopiere Prüfsummen oder lade einen Bericht herunter.",
+      "usage": [
+        "Stelle Eingabetyp, Text, Hexadezimale Eingabe und Datei auswählen passend ein und wähle „Prüfsummen berechnen“.",
+        "Bis zu 600.000 Zeichen. Hexadezimalziffern paarweise eingeben; ASCII-Leerzeichen, Tabulatoren, CR und LF werden ignoriert. Keine 0x-Präfixe oder Trennzeichen."
+      ],
+      "faq": [
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "CRC erkennt unbeabsichtigte Datenfehler. Es schützt nicht vor gezielten Änderungen und ist weder kryptografischer Hash noch digitale Signatur. Die beiden Algorithmen verwenden unterschiedliche Polynome und liefern unterschiedliche Prüfsummen."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Leerer Text, Hex-Eingaben nur aus Leerraum und Dateien mit null Bytes sind gültig: Beide Prüfsummen sind 00000000. Das Beispiel ist die Standard-ASCII-Testfolge 123456789 (ohne abschließenden Zeilenumbruch): CRC-32 CBF43926, CRC-32C E3069283."
+        }
+      ]
+    },
+    "css-clamp-generator": {
+      "introduction": "Erzeuge fließende Schriftgrößen zwischen zwei Viewportbreiten, prüfe die Vorschau und kopiere oder lade CSS lokal herunter.",
+      "usage": [
+        "Stelle Viewport am Anfang (px), Viewport am Ende (px), Schriftgröße am Anfang (px), Schriftgröße am Ende (px) und Ausgabeeinheit passend ein und wähle „CSS erzeugen“.",
+        "Viewportbreiten: ganze Zahlen von 1 bis 100000. Schriftgrößen: 0–10000 px; Wurzelschrift: 1–1000 px. Größen erlauben bis zu 3 Nachkommastellen mit Dezimalpunkt und können steigen, fallen oder gleich bleiben."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Füge die Deklaration in eine CSS-Regel ein. Die Werte bleiben zwischen den beiden Schriftgrößen. Die rem-Ausgabe entspricht den Größen bei der angegebenen Wurzelschrift; eine andere tatsächliche Wurzelschrift verändert rem-Grenzen und Achsenabschnitt, während vw dem Viewport folgt. Koeffizienten werden auf 10 Nachkommastellen gerundet."
+        },
+        {
+          "question": "Wie lese ich die Vorschau?",
+          "answer": "Der Regler simuliert die eingegebene Breite und Wurzelschriftgröße. Großer Text wird innerhalb der Vorschau abgeschnitten."
+        }
+      ]
+    },
+    "css-gradient-generator": {
+      "introduction": "Entwerfen Sie lineare CSS-Farbverläufe mit Farbstopps, Winkel und Deckkraft, mit lokaler Vorschau, Kopie und Download.",
+      "usage": [
+        "Passe Winkel (Grad), Hex-Farbe, Position (%) und Deckkraft (%) an und prüfe die Live-Vorschau.",
+        "Sofortige Aktualisierung. Verwenden Sie 2–8 Farbstopps mit nicht abnehmenden Positionen. Alle Zahlen müssen ganzzahlig sein."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Winkel: −360–360°, 0° zeigt nach oben, 90° nach rechts. Farben: #RRGGBB. Positionen und Deckkraft: 0–100%. Gleiche Positionen erzeugen harte Übergänge. Nur lineare Verläufe; kein CSS-Import."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "Das Schachbrett zeigt Transparenz und gehört nicht zum exportierten CSS."
+        }
+      ]
+    },
+    "css-cubic-bezier": {
+      "introduction": "CSS-Übergangskurven mit Kontrollpunkten gestalten, Vorgaben vergleichen, den Zeitverlauf simulieren und CSS kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Kontrollpunkt 1: X, Kontrollpunkt 1: Y, Kontrollpunkt 2: X und Kontrollpunkt 2: Y passend ein und wähle „CSS erzeugen“.",
+        "X muss zwischen 0 und 1 liegen. Dieser Editor akzeptiert Y von −5 bis 5. Dezimalzahlen mit bis zu 4 Nachkommastellen verwenden."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Die Kurve beginnt bei (0, 0) und endet bei (1, 1). Y außerhalb von 0–1 ermöglicht Ausholen oder Überschwingen. Der Fortschritt wird durch Auflösen der Zeitkoordinate berechnet; der Kurvenparameter ist nicht die Zeit. Eine Deklaration in eine CSS-Regel einfügen und Eigenschaft und Dauer separat festlegen."
+        },
+        {
+          "question": "Wie lese ich die Vorschau?",
+          "answer": "Horizontal: verstrichene Zeit. Vertikal: Fortschritt. P1 und P2 sind Kontrollpunkte; die gestrichelte Diagonale ist linear. Den Regler bewegen, um der Kurve zu folgen."
+        }
+      ]
+    },
+    "data-url-parser": {
+      "introduction": "Data-URLs lokal prüfen: Medientyp, Parameter, Base64- oder Prozentkodierung, Byteanzahl und unveränderte Nutzdaten herunterladen. Striktes RFC-2397-URL-Profil. Leerzeichen, Nicht-ASCII-Zeichen, ein wörtliches # und Zeichen außerhalb des RFC-2396-URL-Zeichensatzes als %HH kodieren. Unkodierte Zeilenumbrüche, Fragmente und umgebende Leerzeichen werden abgelehnt. Inhalte erscheinen nur als Text; HTML, Bilder und Skripte werden nicht ausgeführt oder geladen, URLs nicht abgerufen. Downloads erhalten die Bytes als data-url-payload.bin; Medientyp und Dateisicherheit werden nicht geprüft.",
+      "usage": [
+        "Stelle Data-URL passend ein und wähle „URL analysieren“.",
+        "Eine vollständige URL ohne umgebende Leerzeichen einfügen. Maximal 200000 UTF-16-Einheiten; Metadaten: 2048 Zeichen und 50 Parameter."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Akzeptiert data:[type/subtype][;name=value][;base64],payload. Der Base64-Marker muss am Ende stehen. Schema, Medientyp und Parameternamen ignorieren Groß-/Kleinschreibung; doppelte Namen werden abgelehnt. Ohne Medientyp gelten text/plain und, sofern nicht überschrieben, US-ASCII. Parameterwerte müssen nach Prozentdekodierung nichtleeres druckbares ASCII sein; MIME-Zeichenfolgen in Anführungszeichen werden nicht interpretiert."
+        },
+        {
+          "question": "Wie werden Text und Bytes verarbeitet?",
+          "answer": "Prozentsequenzen ergeben exakte Bytes; + bleibt +. Base64 erfordert das Standardalphabet, notwendiges Padding und Nullbits im Padding; Prozentsequenzen werden zuerst dekodiert. Leere Nutzdaten sind gültig. Die Textansicht interpretiert unabhängig vom angegebenen Zeichensatz immer UTF-8 und erhält eine BOM. Ungültiges UTF-8 verhindert keine Byteexporte."
+        }
+      ]
+    },
+    "date-duration-calculator": {
+      "introduction": "Berechne Kalendertage, Wochen und Arbeitstage zwischen zwei Daten ohne Wochenenden und eigene Feiertage.",
+      "usage": [
+        "Stelle Startdatum, Enddatum, Enddatum einschließen und Feiertage (optional) passend ein und wähle „Berechnen“.",
+        "Gregorianische Daten von 0001-01-01 bis 9999-12-31. Ohne Zeitzone; die Sommerzeit beeinflusst das Ergebnis nicht.",
+        "Ein Datum JJJJ-MM-TT pro Zeile, maximal 10.000 Zeilen (120.000 Zeichen). Leerzeilen werden ignoriert. Doppelte Feiertage, Wochenenden und Feiertage außerhalb des Zeitraums werden nicht doppelt abgezogen."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Arbeitstage sind Montag bis Freitag abzüglich angegebener Feiertage. Feiertage werden nicht automatisch geladen; ersatzweise gearbeitete Wochenenden zählen nicht."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Das Startdatum zählt, das Enddatum nicht. Gleiche Daten ergeben 0 Tage."
+        }
+      ]
+    },
+    "dependency-sorter": {
+      "introduction": "JSON-Abhängigkeiten lokal in eine Ausführungsreihenfolge und parallele Ebenen umwandeln oder Zyklen finden. Voraussetzungen kommen zuerst. Alle je Runde bereiten Aufgaben bilden eine Ebene, sortiert nach UTF-16-Codeeinheiten. Großschreibung und Leerzeichen bleiben relevant. Doppelte Voraussetzungen zählen einmal. Laufzeiten und Ressourcenkonflikte werden nicht berücksichtigt; Aufgaben werden nicht ausgeführt.",
+      "usage": [
+        "Stelle Abhängigkeitsübersicht (JSON) passend ein und wähle „Abhängigkeiten sortieren“.",
+        "Verwende ein JSON-Objekt: Jeder Schlüssel ist eine Aufgabe, deren Zeichenkettenarray die Voraussetzungen auflistet. Deklariere jede Aufgabe; ohne Voraussetzungen mit einem leeren Array."
+      ],
+      "faq": [
+        {
+          "question": "Was bedeutet ein gemeldeter Zyklus?",
+          "answer": "Jeder Pfeil bedeutet „benötigt“. Der wiederholte Endpunkt schließt den Zyklus. Behebe ihn und sortiere erneut; weitere Zyklen sind möglich."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "Der Bericht verwendet die technischen Schlüssel nodes, edges, order, layers und cycle. Bei Zyklen sind order und layers null; ein Teilplan wird nicht exportiert."
+        }
+      ]
+    },
+    "docker-image-reference": {
+      "introduction": "Zerlege Docker-Image-Namen lokal in Registry, Repository, Tag und Digest. Ergänze Docker-Hub-Standardwerte und kopiere oder lade normalisierte Referenzen und JSON herunter. ASCII-Leerzeichen, Tabs und Zeilenumbrüche an den Rändern werden entfernt. Interne Leerzeichen, URLs, Befehle, Schemas, Zugangsdaten, Unicode-Namen und IPv6-Zonenkennungen werden abgelehnt. Die Verarbeitung erfolgt lokal, ohne Registry-Anfragen oder gespeicherte Eingaben. Die Syntaxprüfung bestätigt weder Existenz noch Digest-Inhalt, Signaturen oder Vertrauenswürdigkeit. Ein Digest fixiert Inhalt; ein Tag kann sich ändern.",
+      "usage": [
+        "Stelle Image-Referenz passend ein und wähle „Referenz analysieren“.",
+        "Gib einen Image-Namen ein, keine URL und keinen Befehl. Höchstens 1024 UTF-16-Einheiten; normalisierter Registry-/Repository-Name: 255 Zeichen."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Repository-Pfade bestehen aus kleinen ASCII-Buchstaben und Ziffern, getrennt durch /. Innerhalb einer Komponente sind ., _, __ oder mehrere Bindestriche zwischen Buchstaben/Ziffern erlaubt. Tags beachten Groß-/Kleinschreibung, umfassen 1–128 ASCII-Zeichen und beginnen mit Buchstabe, Ziffer oder Unterstrich. Digests unterstützen nur kleingeschriebenes sha256 (64 Hexziffern) und sha512 (128 Hexziffern)."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Die erste Pfadkomponente gilt als Registry, wenn sie einen Punkt, Doppelpunkt oder Großbuchstaben enthält oder localhost ist. DNS-Namen, IPv4 und IPv6 in eckigen Klammern werden unterstützt, optional mit Port 1–65535. Hosts werden kleingeschrieben, IPv6 komprimiert und führende Portnullen entfernt. index.docker.io ohne Port wird docker.io; einteilige Docker-Hub-Repositories erhalten library/. Ohne Tag und Digest wird latest ergänzt. Bei beiden Angaben behält das Abrufziel den Digest und lässt den Tag weg. Ein einteiliger Registry-Host ohne Port behält die ursprüngliche Groß-/Kleinschreibung, damit er nicht als Docker-Hub-Namensraum interpretiert wird."
+        }
+      ]
+    },
+    "email-header-decoder": {
+      "introduction": "RFC-2047-Betreffzeilen und Anzeigenamen lokal dekodieren: Base64, Q-Kodierung und Zeichensatzdiagnose für jedes kodierte Wort. Dekodiert nur Text. Vollständige Nachrichten und die zulässige Position kodierter Wörter in Adressen oder Headern werden nicht geprüft. Absender werden nicht authentifiziert, HTML wird nicht gerendert und Text wird nicht für ausgehende Header bereinigt. Quoted-printable für MIME-Nachrichtentext ist ein eigenes Format.",
+      "usage": [
+        "Stelle Header-Wert passend ein und wähle „Header dekodieren“.",
+        "Betreff oder Anzeigenamen einfügen. Fortsetzungszeilen müssen mit Leerzeichen oder Tabulator beginnen; normaler Unicode-Text bleibt erhalten."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Unterstützt RFC-2047-Wörter wie =?charset?B?Base64?= und =?charset?Q?text?=. Bei Q steht der Unterstrich für ein Leerzeichen und =HH für ein Byte. Leerraum zwischen benachbarten kodierten Wörtern entfällt; sonstiger Text bleibt erhalten. Grenzen: 20000 UTF-16-Einheiten, 100 Wörter und 75 ASCII-Zeichen je Wort. Leere Nutzdaten und fehlerhafte Kandidaten werden ohne Teilausgabe abgewiesen."
+        },
+        {
+          "question": "Wie werden Text und Bytes verarbeitet?",
+          "answer": "Verwendet den TextDecoder des Browsers mit strikter Fehlerbehandlung: UTF-8, Windows-1252, Shift_JIS, GB18030 und weitere unterstützte Bezeichnungen. ASCII/us-ascii weist Bytes über 127 zurück. Sonstige Bezeichnungen folgen WHATWG-Zuordnungen: ISO-8859-1 wird zu Windows-1252. Der Bericht zeigt beide Namen. Unbekannte Zeichensätze und ungültige Bytefolgen führen zu Fehlern; BOM-Zeichen bleiben erhalten."
+        }
+      ]
+    },
+    "etag-checker": {
+      "introduction": "Vergleiche ETags für If-Match und If-None-Match und prüfe starke oder schwache Übereinstimmung sowie 304 und 412. Prüft eine einzelne Bedingung nach RFC 9110, keine vollständige HTTP-Antwort. Für eine fehlende Ressource das Häkchen entfernen. Maximal 100 Tags, 512 Zeichen je Tag und 8192 je Feld; leere Listeneinträge werden abgelehnt. JSON verwendet technische Feldnamen und Werte.",
+      "usage": [
+        "Stelle Die Ressource existiert und hat einen ETag, Aktueller ETag des Servers, Anfragebedingung, Wert des Bedingungsheaders und Anfragemethode passend ein und wähle „Bedingung prüfen“.",
+        "Nur Werte ohne Headernamen eingeben. Tags in Anführungszeichen mit optionalem W/ oder * allein verwenden. Groß- und Kleinschreibung wird beachtet."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "If-Match vergleicht stark: Kein Tag darf schwach sein. If-None-Match vergleicht schwach und ignoriert W/. Bei Übereinstimmung folgt 304 für GET/HEAD und 412 für andere Methoden."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Weiterverarbeiten bedeutet nicht automatisch 200: Weitere Vorbedingungen, Berechtigungen und Serververhalten gelten weiterhin."
+        }
+      ]
+    },
+    "floating-point-converter": {
+      "introduction": "Dezimalzahlen in IEEE-754-Bitmuster mit 32 oder 64 Bit umwandeln und Hexadezimal- oder Binärwörter dekodieren. Vorzeichen, Exponent, Bruchteil und Sonderwerte lokal untersuchen.",
+      "usage": [
+        "Stelle Genauigkeit, Eingabeformat und Eingabewert passend ein und wähle „Umwandeln“.",
+        "Dezimal erlaubt Punkt, wissenschaftliche Schreibweise, NaN und ±Infinity (mit + oder -). Hex benötigt genau 8 oder 16 Stellen, binär 32 oder 64 Bits. Präfixe 0x/0b, Groß-/Kleinschreibung und äußere Leerzeichen sind erlaubt, innere Trennzeichen nicht. Grenze: 200 UTF-16-Einheiten."
+      ],
+      "faq": [
+        {
+          "question": "Wie genau ist das Ergebnis?",
+          "answer": "Dezimal wird zuerst als JavaScript-binary64 gelesen und bei Bedarf auf binary32 gerundet (zum nächsten Wert, bei Gleichstand zur geraden Zahl). Sehr kleine Werte können null werden; binary32-Überlauf ergibt unendlich. Dezimalliterale außerhalb des endlichen binary64-Bereichs werden abgelehnt. Die angezeigte Dezimaldarstellung stellt den Wert beim erneuten Einlesen wieder her, ist aber keine exakte Dezimalentwicklung. Dekodieren erhält NaN-Nutzbits; Kodieren verwendet ein festes stilles NaN."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Wörter zeigen das höchstwertige Byte/Bit zuerst, unabhängig vom Gerät. Endlicher Wert ungleich null = (−1)^Vorzeichen × Signifikand × 2^Exponent. Normale Werte beginnen mit 1; subnormale mit 0 und Exponent −126 oder −1022. Für null und Sonderwerte ist hier kein Exponent anwendbar."
+        }
+      ]
+    },
+    "fraction-calculator": {
+      "introduction": "Brüche und endliche Dezimalzahlen exakt addieren, subtrahieren, multiplizieren oder dividieren; mit gekürzten Brüchen, gemischten Zahlen und periodischen Dezimalzahlen. Exakte Ganzzahlarithmetik im Browser. Wissenschaftliche Schreibweise, Dezimalkommas, gemischte Zahlen als Eingabe und Ausdrücke werden nicht unterstützt. Eingaben bleiben auf dieser Seite.",
+      "usage": [
+        "Stelle Erster Wert, Rechenart und Zweiter Wert passend ein und wähle „Berechnen“.",
+        "Verwende ASCII-Ganzzahlen, Brüche mit ganzzahligem Zähler und Nenner oder Dezimalzahlen mit Punkt. Vorzeichen und Leerraum um den Schrägstrich sind erlaubt. Höchstens 500 Zeichen je Feld und 200 Ziffern je Bruchbestandteil oder Dezimalzahl. Mit Enter berechnen."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Klammern kennzeichnen die Dezimalperiode. Ein Minuszeichen vor einer gemischten Zahl gilt für den gesamten Wert. Ganze Zahlen erscheinen ohne Nenner."
+        },
+        {
+          "question": "Wie genau ist das Ergebnis?",
+          "answer": "Die Dezimaldarstellung wird nach 100 Nachkommastellen ohne Rundung abgeschnitten; der Bruch bleibt exakt."
+        }
+      ]
+    },
+    "gcd-lcm-calculator": {
+      "introduction": "Berechnen Sie den größten gemeinsamen Teiler und das kleinste gemeinsame Vielfache mehrerer ganzer Zahlen lokal, auch mit negativen Zahlen und Null. Exakte Ergebnisse und Berichte lassen sich kopieren oder herunterladen. Die exakte BigInt-Berechnung erfolgt im Browser. Eingaben werden weder gespeichert noch gesendet. Berichte enthalten normalisierte Zahlen mit Vorzeichen in ursprünglicher Reihenfolge, auch Duplikate. JSON verwendet die festen Felder numbers, gcd und lcm; alle ganzen Zahlen bleiben für volle Genauigkeit Zeichenketten.",
+      "usage": [
+        "Stelle Ganze Zahlen, eine pro Zeile passend ein und wähle „ggT und kgV berechnen“.",
+        "Geben Sie 2–50 ganze Zahlen ein, eine pro Zeile. Höchstens 100 Ziffern je Zahl, 50 Zeilen einschließlich Leerzeilen und 12.000 UTF-16-Einheiten insgesamt."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Die Ergebnisse sind nichtnegativ und werden aus den Beträgen berechnet. Der ggT ist der größte gemeinsame Teiler; ggT(0, 0) wird als 0 definiert. Ohne Null ist das kgV das kleinste positive gemeinsame Vielfache. Sobald eine Eingabe Null ist, gilt kgV = 0. Euklidische Reduktion: kgV(a, b) = |a ÷ ggT(a, b) × b| für a und b ungleich Null."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Erlaubt sind ASCII-Dezimalziffern mit optionalem + oder -. Leerzeichen und Tabulatoren am Zeilenrand werden entfernt, leere Zeilen übersprungen. Führende Nullen sind erlaubt und zählen zur Grenze von 100 Ziffern. Kommas, Brüche, Exponenten und andere Ziffernsysteme sind ungültig. Zeilennummern zählen Leerzeilen mit."
+        }
+      ]
+    },
+    "geohash-converter": {
+      "introduction": "Breiten- und Längengrade lokal in Geohash umwandeln oder Mittelpunkt, Grenzen und GeoJSON-Polygon einer Rasterzelle ermitteln. Läuft lokal ohne Kartendienst oder Standortabfrage. Pro Eingabe maximal 100 UTF-16-Einheiten. Die Codelänge bestimmt die Rasterauflösung, nicht die GPS-Genauigkeit.",
+      "usage": [
+        "Stelle Vorgang, Breitengrad (°), Längengrad (°), Codelänge (1–12) und Geohash passend ein und wähle „Umwandeln“.",
+        "Dezimalgrad mit Punkt verwenden; negative Werte bedeuten Süd oder West. Breite: −90 bis 90, Länge: −180 bis 180. Keine Grad-Minuten-Sekunden oder Exponentialschreibweise. Strg/Cmd+Enter wandelt um.",
+        "1–12 Zeichen des Standard-Geohash eingeben. Großbuchstaben und äußere Leerzeichen sind erlaubt, innere Leerzeichen nicht."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Der Mittelpunkt nähert den ursprünglichen Punkt an; die exakten Koordinaten lassen sich nicht rekonstruieren. Grenzen und Zellmaße sind in Grad, nicht in Metern angegeben."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "GeoJSON verwendet die Reihenfolge Länge, Breite. Der Download enthält ein geschlossenes Polygon gegen den Uhrzeigersinn samt Begrenzungsrechteck, Code und Mittelpunkt."
+        }
+      ]
+    },
+    "har-analyzer": {
+      "introduction": "HAR-Anfragen, HTTP-Fehler, langsame Antworten und Antwortgrößen lokal untersuchen. Datei importieren oder JSON einfügen und den Bericht kopieren oder herunterladen. Jeder time-Wert muss eine endliche Zahl von 0 bis 86.400.000 Millisekunden sein. Der höchste Wert ist die längste einzelne Anfrage, nicht die Seitenladezeit. Überlappende Anfragen werden nicht addiert. Keine Wasserfall- oder Phasenanalyse.",
+      "usage": [
+        "Stelle HAR-JSON und HAR- oder JSON-Datei importieren passend ein und wähle „HAR analysieren“.",
+        "Höchstens 2.000.000 UTF-16-Einheiten oder 2.000.000 Dateibytes, 1.000 Anfragen und 4.096 Zeichen je URL. Dateien müssen UTF-8 verwenden."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Die Größe stammt aus response.bodySize in Bytes, ohne Header; sie entspricht weder dem gesamten Netzwerkverkehr noch der dekodierten Inhaltsgröße. -1 bedeutet unbekannt. Bekannte Größen müssen sichere Ganzzahlen sein (0–9007199254740991); ihre exakte Summe wird als Dezimalzeichenfolge exportiert. Hostnamen werden normalisiert und ohne Ports gezählt."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "Die Tabelle zeigt langsame Anfragen zuerst, bei Gleichstand in ursprünglicher Reihenfolge. Filter gelten nur für die Tabelle. Beide Exporte enthalten alle Anfragen in Originalreihenfolge, ohne Header, Cookies oder Inhalte. JSON-Schlüssel sind fest; unbekannte Größen und die längste Dauer bei leerem Protokoll sind null. URLs und Methodenschreibweise bleiben erhalten. URLs werden nicht abgerufen."
+        }
+      ]
+    },
+    "hkdf-generator": {
+      "introduction": "Leite Schlüssel lokal mit HKDF (RFC 5869), SHA-256/384/512, Salt und Kontext ab. Kopiere oder lade Hexadezimalwerte, Base64 und einen Bericht herunter. HKDF leitet Schlüssel aus vorhandenem Schlüsselmaterial ab; es dient weder der Passwortverstärkung noch der Verschlüsselung. Verwende Salt, Kontext und Länge laut Protokoll. Der Bericht enthält keine Eingabeinhalte, aber die abgeleiteten Schlüssel.",
+      "usage": [
+        "Stelle Eingabekodierung (alle drei Felder), Eingangsschlüsselmaterial (IKM), Salt (optional), Kontext / Info (optional), HMAC-Hash und Ausgabelänge (Bytes) passend ein und wähle „Schlüssel ableiten“.",
+        "Höchstens 10000 UTF-16-Einheiten je Datenfeld; Ausgabe: 1–1024 Bytes. HTTPS oder localhost erforderlich. Kontext / Info darf kodiert höchstens 1024 Bytes umfassen."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Text und Bytes verarbeitet?",
+          "answer": "Die Kodierung gilt für IKM, Salt und Info. Text wird ohne Entfernen von Leerzeichen oder Unicode-Normalisierung als UTF-8 kodiert; Zeilenenden werden zu LF. Hex akzeptiert Ziffernpaare und ASCII-Leerzeichen, Tabulatoren, CR und LF, ohne 0x-Präfix."
+        },
+        {
+          "question": "Was passiert bei leeren Eingaben oder Werten?",
+          "answer": "Leeres Salt entspricht gemäß RFC 5869 einer Nullbytefolge in Hash-Länge. Der Kontext darf leer sein. Extraktion und Expansion werden beide ausgeführt; ein vorberechneter PRK wird nicht akzeptiert. Das Beispiel ist SHA-256-Testfall 1 aus RFC 5869."
+        }
+      ]
+    },
+    "hsts-analyzer": {
+      "introduction": "Strict-Transport-Security lokal auf Syntax, exakte max-age-Dauer, Subdomains und Preload-Direktiven prüfen. Es werden keine Anfragen gesendet. Geprüft wird nur der eingefügte Text, nicht der Live-Server, Transport, Browserzustand oder die Preload-Liste. Es wird keine Empfehlung zur Bereitstellung erstellt.",
+      "usage": [
+        "Stelle Wert von Strict-Transport-Security passend ein und wähle „Richtlinie analysieren“.",
+        "Nur einen Headerwert einfügen, ohne Headernamen oder Zeilenumbrüche."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Ein positiver max-age-Wert fordert Browser auf, HTTPS nach einer gültigen HTTPS-Antwort für eine Domain zu speichern; Browser können die Dauer begrenzen. Null fordert das Löschen der dynamischen Richtlinie dieses Hosts an. Geerbte Richtlinien übergeordneter Domains und Preload-Einträge bleiben bestehen. Bei max-age null wirkt includeSubDomains nicht."
+        },
+        {
+          "question": "Erfüllt der HSTS-Header die Preload-Anforderungen?",
+          "answer": "Die reine Headerprüfung für Preload verlangt max-age ≥ 31536000, includeSubDomains und preload ohne Wert. Das beweist weder Eignung noch Aufnahme: Zertifikate, Weiterleitungen, alle Subdomains und weitere Einreichungsbedingungen sind separat zu prüfen. preload mit Wert erfüllt die Bedingung nicht."
+        }
+      ]
+    },
+    "http-header-parser": {
+      "introduction": "Eingefügte HTTP-Anfrage- oder Antwortheader lokal analysieren. Wiederholte Felder erhalten und geordnetes oder gruppiertes JSON exportieren.",
+      "usage": [
+        "Stelle Rohe HTTP-Header und JSON-Struktur passend ein und wähle „Header analysieren“.",
+        "Maximal 100.000 UTF-16-Einheiten und 2.000 Headerfelder. CRLF- oder LF-Zeilenenden werden akzeptiert."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Optional darf die erste Zeile eine Anfrage-/Statuszeile für HTTP/1.0, HTTP/1.1, HTTP/2 oder HTTP/3 sein (auch 2.0/3.0). Felder verwenden Name: Wert mit ASCII-HTTP-Tokenzeichen im Namen, ohne Leerraum vor dem Doppelpunkt. Äußere Leerzeichen/Tabulatoren werden entfernt; leere Werte, innerer Leerraum, Doppelpunkte und Kommas bleiben erhalten. Geordnete Ausgabe erhält Reihenfolge und Schreibweise. Gruppierte Ausgabe verwendet kleingeschriebene Namen und stets Arrays, erhält die Reihenfolge wiederholter Werte und trennt oder verbindet nicht an Kommas."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Nur einen Block einfügen: Eine Leerzeile beendet die Header. Nachrichtentext, mehrere Antwortblöcke, veraltete Fortsetzungszeilen und HTTP/2/3-Pseudoheader werden abgelehnt. Das Werkzeug prüft Text, sendet keine Anfragen und validiert keine feldspezifische Semantik. Werte werden weder dekodiert noch geschwärzt."
+        }
+      ]
+    },
+    "http-link-parser": {
+      "introduction": "Paginierungs- und Preload-Links aus einem HTTP-Link-Header lokal analysieren. Ziele und Parameter prüfen und den normalisierten Wert sowie JSON kopieren oder herunterladen. Prüft nur Feldstruktur, URI-Zeichen und Prozent-Escapes. Leere und relative Referenzen sind erlaubt. Keine URI-Auflösung oder vollständige URI-Prüfung, keine Prüfung registrierter Beziehungen oder des Preload-Verhaltens und keine Dekodierung erweiterter Parameter. Ziele werden nicht geöffnet oder abgerufen; Eingaben werden nicht gespeichert oder gesendet. JSON-Felder: links, target, parameters, name, value und normalized.",
+      "usage": [
+        "Stelle Link-Header oder Feldwert passend ein und wähle „Link-Header analysieren“.",
+        "Ein Feldwert, optional mit Link: davor. Nur ASCII; höchstens 16.384 Zeichen, 100 Links und 50 Parameter je Link."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Links durch Kommas trennen und jedes Ziel in <…> einschließen. Kommas und Semikolons in Zielen oder in Anführungszeichen bleiben erhalten. Nur eine Zeile verwenden; gefaltete Header, leere Listenelemente und abschließende Trennzeichen werden abgelehnt."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Parameternamen werden kleingeschrieben; Zieltext, Werte, Reihenfolge und wiederholte Ziele bleiben erhalten. Escapes in Anführungszeichen werden aufgelöst und Anführungszeichen normalisiert. Doppelte Namen je Link werden unabhängig von der Großschreibung abgelehnt. Wertlose Parameter sind erlaubt: JSON verwendet dafür null und für leere Zeichenketten \"\"."
+        }
+      ]
+    },
+    "http-range-parser": {
+      "introduction": "HTTP-Range-Anfragen anhand einer bekannten Dateigröße auflösen. Inklusive Byteintervalle, Suffixbereiche und Content-Range lokal prüfen. Reihenfolge und Überschneidungen bleiben erhalten; die Summe zählt Überschneidungen mehrfach. Berechnet werden Bereiche, keine Serverantwort: Server können Range ignorieren oder zu viele Bereiche ablehnen. Keine Anfrage und kein Multipart-Antwortkörper werden erzeugt.",
+      "usage": [
+        "Stelle Range-Anfrageheader und Gesamtlänge der Repräsentation in Byte passend ein und wähle „Bereiche analysieren“.",
+        "Eine bytes=-Bereichsliste einfügen, wahlweise mit Range:. Unterstützt start-ende, start- und -suffix. Maximal 2000 Zeichen, 50 Bereiche und 30 Ziffern je Position. Strg/Cmd+Enter startet die Analyse.",
+        "Nicht negative Ganzzahl mit höchstens 30 Ziffern. Null bezeichnet eine leere Ressource. Die volle Länge der gewählten Repräsentation verwenden, nicht die Länge des Antwortkörpers."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Positionen beginnen bei null, beide Grenzen sind eingeschlossen. Zu große Endpositionen werden gekürzt. Ein zu großes Suffix wählt die ganze Ressource. Leere Listenelemente und umgekehrte Intervalle werden abgelehnt."
+        },
+        {
+          "question": "Was passiert bei mehreren zurückgegebenen Bereichen?",
+          "answer": "Mehrere gemeinsam ausgelieferte Bereiche benötigen multipart/byteranges. Content-Range gehört zu jedem Teil; es gibt hier keinen gemeinsamen Content-Range-Header."
+        }
+      ]
+    },
+    "iban-validator": {
+      "introduction": "IBAN-Länderlänge und MOD-97-Prüfziffern lokal prüfen, Schreibweise vereinheitlichen und einen Prüfbericht exportieren.",
+      "usage": [
+        "Stelle IBAN passend ein und wähle „Prüfen“.",
+        "ASCII-Kleinbuchstaben sind erlaubt. Leerzeichen, Tabulatoren, Zeilenumbrüche und geschützte Leerzeichen werden entfernt. Andere Satzzeichen und Unicode-Buchstaben werden abgelehnt. Höchstens 200 Zeichen. Mit Eingabe prüfen."
+      ],
+      "faq": [
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Prüft nur das grundlegende alphanumerische Format, die aufgeführte Länderlänge und MOD 97-10. Nationale BBAN-Muster, Bankkennungen, Kontoexistenz und Zahlungseignung werden nicht geprüft. Die Eingabe bleibt auf dieser Seite; der Verlauf speichert nur den Werkzeugnamen."
+        },
+        {
+          "question": "Welche Länder werden unterstützt?",
+          "answer": "Unterstützt werden nur die unten aufgeführten Ländercodes. Ein fehlendes Land bedeutet nicht, dass die IBAN ungültig ist. Die Längen folgen dem SWIFT-IBAN-Register; aktuelle nationale Regeln bitte bei der Bank prüfen."
+        }
+      ]
+    },
+    "idn-converter": {
+      "introduction": "Unicode- und Punycode-Domains lokal umwandeln, DNS-Labels prüfen und Ergebnisse kopieren oder herunterladen. Unicode-Namen können gleich aussehen und dennoch verschiedene Domains bezeichnen. DNS, Registrierung, Eigentum und Sicherheit werden nicht geprüft. Es erfolgt keine Netzwerkanfrage.",
+      "usage": [
+        "Stelle Domainname passend ein und wähle „Domain umwandeln“.",
+        "Eine Unicode- oder ASCII-Domain ohne URL, Port oder Pfad eingeben. Leerraum am Anfang und Ende wird ignoriert."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Verwendet die URL-Implementierung des Browsers für die nichttransitionale IDNA-Zuordnung nach UTS #46 und dekodiert xn--Labels nach RFC 3492. Großschreibung, Vollbreitenzeichen und alternative Punkte können normalisiert werden. Das Unicode-Ergebnis zeigt den zugeordneten Namen, nicht zwingend die ursprüngliche Schreibweise."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Maximal 4096 UTF-16-Einheiten. Jedes ASCII-DNS-Label muss 1–63 Bytes lang sein und aus Buchstaben, Ziffern oder inneren Bindestrichen bestehen. Der gesamte ASCII-Name darf ohne optionalen abschließenden Wurzelpunkt höchstens 253 Bytes umfassen. Einzelne Labels sind erlaubt; IP-Adressen und Platzhalter nicht. Es gelten die URL-Hostregeln des Browsers: numerische letzte Labels können als IPv4-Syntax abgelehnt werden."
+        }
+      ]
+    },
+    "ini-json-converter": {
+      "introduction": "INI-Konfigurationen und JSON lokal konvertieren, Zeichenketten und Abschnitte erhalten sowie Ergebnisse kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Konvertierungsrichtung und Konfigurationseingabe passend ein und wähle „Konvertieren“.",
+        "Maximal 100.000 UTF-16-Einheiten und 5.000 Einträge einschließlich Abschnitten."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "INI-Dialekt: key=value, [section] und ganzzeilige Kommentare mit ; oder #. Namen unterscheiden Groß-/Kleinschreibung; Punkte sind wörtlich. Werte bleiben Zeichenketten. Unzitierte Werte werden außen getrimmt; #, ; und Backslashes bleiben im Wert erhalten. Doppelt zitierte Werte verwenden JSON-Escapes. Nachgestellte Kommentare werden nicht interpretiert. Wiederholte Abschnitte und doppelte Schlüssel werden abgelehnt; Kommentare und Formatierung entfallen."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "JSON muss ein Objekt aus Zeichenketten und Abschnittsobjekten mit Zeichenketten sein. Zahlen, boolesche Werte, null, Arrays und tiefere Verschachtelung sind unzulässig. Erzeugtes INI zitiert alle Werte mit JSON-Escapes; prüfen Sie die Unterstützung im Zielprogramm. Leere JSON-Objekte ergeben eine INI-Datei nur mit Kommentar."
+        }
+      ]
+    },
+    "integer-root": {
+      "introduction": "Berechne ganzzahlige Quadrat-, Kubik- und n-te Wurzeln großer Zahlen lokal und exakt. Prüfe auf vollständige Potenzen und kopiere oder lade Wurzel, Rest und JSON herunter. Die Berechnung erfolgt lokal mit exakten ganzen Zahlen, ohne Anfragen oder Speicherung der Eingabe. JSON enthält value, degree, root, power (Wurzelⁿ), remainder und perfect. Außer degree werden ganze Zahlen als Dezimalzeichenfolgen ausgegeben, um die Genauigkeit zu erhalten.",
+      "usage": [
+        "Stelle Nichtnegative ganze Zahl (N) und Wurzelexponent (n) passend ein und wähle „Ganzzahlige Wurzel berechnen“.",
+        "Bis zu 1000 Dezimalziffern einschließlich führender Nullen; Exponent 2–100. Eingabegrenzen: 1200 Zeichen für N und 100 für n."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Das Ergebnis r ist die eindeutige nichtnegative ganze Zahl mit rⁿ ≤ N < (r + 1)ⁿ. Der Rest ist N − rⁿ, nicht der Nachkommaanteil der Wurzel. Null und eins sind zulässig. Es werden keine Näherungen mit Nachkommastellen und keine negativen oder komplexen Wurzeln berechnet."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Nur ASCII-Dezimalziffern sind erlaubt. Äußere Leerzeichen, Tabulatoren und Zeilenumbrüche werden entfernt, führende Nullen normalisiert. Vorzeichen, innere Leerzeichen, Trennzeichen und wissenschaftliche Schreibweise sind unzulässig."
+        }
+      ]
+    },
+    "ipv6-subnet-calculator": {
+      "introduction": "IPv6-CIDR-Netzbereiche, genaue Adressanzahl und normalisierte Adressen lokal berechnen.",
+      "usage": [
+        "Stelle IPv6-Adresse / Präfix passend ein und wähle „Subnetz berechnen“.",
+        "IPv6-Adresse mit /0–/128 verwenden, ohne führende Nullen im Präfix. Komprimierte Adressen und IPv4-Endungen sind erlaubt; Klammern, Ports und Zonen-IDs nicht. Maximal 256 Zeichen."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "IPv6 hat keine Broadcast-Adresse. Die Anzahl umfasst alle Adressen, ohne reservierte Adressen abzuziehen oder nutzbare Hosts vorherzusagen. IPv4-Endungen werden hexadezimal angezeigt; der Versatz beginnt bei null."
+        },
+        {
+          "question": "Was sollte ich prüfen, wenn die Eingabe abgelehnt wird?",
+          "answer": "Ungültige IPv6-Adresse. Gruppen und Doppelpunkt-Komprimierung prüfen."
+        }
+      ]
+    },
+    "isbn-converter": {
+      "introduction": "ISBN-10 und ISBN-13 lokal auf Format und Prüfziffer prüfen und zwischen kompatiblen Buchnummern umrechnen.",
+      "usage": [
+        "Stelle ISBN des Buches passend ein und wähle „Prüfen und umrechnen“.",
+        "Eine ISBN mit 10 oder 13 Zeichen eingeben. ASCII-Leerzeichen und Bindestriche werden ignoriert; ein abschließendes x ist erlaubt. Höchstens 100 Zeichen. Mit Enter prüfen."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "ISBN-10 verwendet Modulo 11 (X steht für 10), ISBN-13 abwechselnd die Gewichte 1 und 3. Die Umrechnung berechnet die Prüfziffer neu und erhält führende Nullen."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Geprüft werden nur Format und Prüfziffer, nicht die Vergabe der Nummer oder die Existenz eines Buches. Keine Titelsuche oder Bindestriche nach Registrierungsgruppe. Die Bezeichnung ISBN weglassen; ISBN-13 muss mit 978 oder 979 beginnen."
+        }
+      ]
+    },
+    "iso-duration-converter": {
+      "introduction": "Rechne ISO-8601-Zeitspannen mit festen Einheiten in exakte Sekunden und Millisekunden um oder erstelle aus Sekunden eine Dauer — direkt im Browser.",
+      "usage": [
+        "Stelle Umrechnungsrichtung, ISO-8601-Dauer und Sekunden insgesamt passend ein und wähle „Umrechnen“.",
+        "Beispiele: P2W, P1DT2H, PT90M, -PT0.000001S. Höchstens 200 UTF-16-Einheiten und sechs Nachkommastellen bei Sekunden. Der Betrag muss unter 10²⁴ Sekunden liegen."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "P/W/D/T/H/M/S großschreiben. Wochen dürfen nur allein stehen. Nur Sekunden dürfen Nachkommastellen haben (Punkt oder Komma in der Dauer; Punkt bei numerischen Sekunden). Ein vorangestelltes Minus gilt für die gesamte Dauer. Null wird zu PT0S; überlaufende Einheiten werden normalisiert."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Nur feste Zeitspannen: Ein Tag hat 24 Stunden, eine Woche sieben Tage. Jahre und Kalendermonate benötigen ein Startdatum und werden abgelehnt. Das Werkzeug addiert keine Dauer zu Datumswerten und berücksichtigt keine Sommerzeitwechsel."
+        }
+      ]
+    },
+    "iso-week-calculator": {
+      "introduction": "Kalenderdaten und ISO-8601-Wochendaten lokal umrechnen. Kalenderwoche, Wochenjahr und Montag–Sonntag-Zeitraum anzeigen, kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Umrechnungsrichtung, Kalenderdatum und ISO-Wochendatum passend ein und wähle „Umrechnen“.",
+        "Format YYYY-MM-DD, Jahr von 0001 bis 9999. Beispiel: 2021-01-01.",
+        "Format YYYY-Www-D: vierstelliges Jahr (0001–9999), zweistellige Woche (01–53) und Wochentag (1 = Montag, 7 = Sonntag). Beispiel: 2020-W53-5."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "ISO-Wochen beginnen am Montag. Woche 1 enthält den 4. Januar, daher kann das Wochenjahr vom Kalenderjahr abweichen. Berechnet werden gregorianische Daten ohne Uhrzeiten oder Zeitzonen."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Umgerechnete Daten müssen im Bereich 0001–9999 liegen. An der oberen Grenze kann der Sonntag mit dem erweiterten Jahr +010000 erscheinen. Es gilt der ISO-Wochenkalender, kein regionaler oder Geschäftsjahreskalender."
+        }
+      ]
+    },
+    "json-duplicate-keys": {
+      "introduction": "Doppelte Schlüssel in JSON-Objekten lokal finden, auch bei gleichwertigen Unicode-Escapes. JSON-Pointer und Zeilenpositionen prüfen und Berichte kopieren oder herunterladen. Alles läuft im Browser; Eingaben werden weder gespeichert noch hochgeladen. Berichte enthalten dekodierte Schlüsselnamen, Pfade und Positionen, keine Eigenschaftswerte. Der JSON-Export nutzt feste englische Feldnamen. Geprüft werden Syntax und doppelte Namen, kein Schema und keine Anwendungssemantik.",
+      "usage": [
+        "Stelle JSON-Quelltext passend ein und wähle „Doppelte Schlüssel prüfen“.",
+        "Grenzen: 50.000 UTF-16-Einheiten, 32 Containerebenen, 2.000 Werte einschließlich Container und 1.024 UTF-16-Einheiten je JSON-Pointer."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Akzeptiert genau einen strengen JSON-Wert, auch einen skalaren Wurzelwert. Kommentare, nachgestellte Kommas und ein führendes BOM sind unzulässig. Schlüssel werden innerhalb desselben Objekts nach Dekodierung der JSON-Escapes verglichen; Großschreibung und Unicode-Normalisierung bleiben unverändert. Zahlen werden nicht konvertiert und Schlüssel nicht überschrieben. JSON wird weder repariert noch umgeschrieben."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Positionen zeigen auf das öffnende Anführungszeichen eines Schlüssels bzw. die öffnende Objektklammer. Zeilen und Spalten beginnen bei 1, Spalten zählen UTF-16-Einheiten; JSON-Offsets beginnen bei 0. Bezug ist der angezeigte Text; Zeilenumbrüche im Textfeld werden zu LF. JSON-Pointer ersetzt ~ durch ~0 und / durch ~1. Doppelte übergeordnete Schlüssel können gleiche Pfade erzeugen: Die Objektposition unterscheidet die Gruppen. Die Wertezahl umfasst Wurzel, Container und jeden Mitglieds- oder Arraywert, jedoch keine Schlüsselnamen."
+        }
+      ]
+    },
+    "json-flatten": {
+      "introduction": "Verschachtelte JSON-Objekte lokal in eine JSON-Pointer-Zuordnung umwandeln und wiederherstellen; Arrays und exakte Zahlen bleiben erhalten.",
+      "usage": [
+        "Stelle Aktion, JSON-Eingabe und Ausgabeformat passend ein und wähle „Umwandeln“.",
+        "Eingabe: bis 500.000 UTF-16-Einheiten. Ein-/Ausgabetiefe: 64 Container. Pfade: 4.096 Einheiten. Ausgabe: 5.000.000 Einheiten."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Nur Objekte werden abgeflacht; Arrays einschließlich enthaltener Objekte bleiben unverändert. Zahlen behalten ihre exakte Schreibweise. JSON-Pointer-Pfade: ~ wird ~0, / wird ~1, der leere Pfad wählt die Wurzel. Numerische Segmente erzeugen immer Objektschlüssel."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Die Wiederherstellung akzeptiert ein JSON-Objekt mit Pfaden zu Skalaren, Arrays oder leeren Objekten. Nicht leere Objekte, doppelte Schlüssel und überlappende Pfade werden abgelehnt. Eine leere Zuordnung ergibt {}. Punktpfade und URI-Fragmente werden nicht unterstützt."
+        }
+      ]
+    },
+    "json-key-sorter": {
+      "introduction": "JSON-Objektschlüssel rekursiv sortieren und dabei Array-Reihenfolge und exakte Zahlen beibehalten.",
+      "usage": [
+        "Stelle JSON-Eingabe, Sortierrichtung und Ausgabeformat passend ein und wähle „Schlüssel sortieren“.",
+        "Bis zu 500.000 UTF-16-Einheiten und 64 Verschachtelungsebenen."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Reihenfolge und Vorrang bestimmt?",
+          "answer": "Alle Objekte, auch in Arrays, werden nach UTF-16-Einheiten unter Beachtung der Groß-/Kleinschreibung sortiert. Numerische Schlüssel werden als Text sortiert (10 vor 2). Array-Reihenfolge und Zahlenschreibweise bleiben erhalten. Doppelte Schlüssel werden abgelehnt. Keine RFC-8785-Kanonisierung."
+        },
+        {
+          "question": "Wie werden Duplikate behandelt?",
+          "answer": "Doppelte Objektschlüssel, auch mit gleichwertigen Escape-Sequenzen, sind nicht erlaubt."
+        }
+      ]
+    },
+    "json-lines-converter": {
+      "introduction": "JSON-Arrays in JSON Lines (NDJSON) und zurück umwandeln, ohne Zahlengenauigkeit zu verlieren. Lokale Dateien importieren und Ergebnisse kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Konvertierungsrichtung passend ein und wähle „Konvertieren“.",
+        "Protokolle und Datensätze lokal umwandeln. Bis zu 5 MiB, 50.000 Datensätze und 100 Verschachtelungsebenen. Große Ganzzahlen und Dezimalzahlen bleiben präzise.",
+        "UTF-8-Dateien .json, .jsonl, .ndjson oder .txt; bis 5 MiB. Die Dateiendung bestimmt die Richtung."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Die JSON-Eingabe muss ein Array sein. Jeder JSON-Lines-Datensatz darf ein beliebiger JSON-Wert sein, auch null oder ein Array. LF, CRLF und ein abschließender Zeilenumbruch sind erlaubt. Übersprungene Leerzeilen werden gezählt. Ungültige Datensätze und doppelte Schlüssel mit unterschiedlichen Werten stoppen die Konvertierung."
+        },
+        {
+          "question": "Was passiert bei leeren Eingaben oder Werten?",
+          "answer": "Ein leeres Array erzeugt eine leere JSON-Lines-Datei, die heruntergeladen werden kann."
+        }
+      ]
+    },
+    "json-merge-patch": {
+      "introduction": "RFC-7396-Patches lokal auf JSON-Konfigurationen anwenden: Objekte zusammenführen, Felder löschen und Arrays ersetzen.",
+      "usage": [
+        "Stelle Ziel-JSON und JSON-Merge-Patch passend ein und wähle „Patch anwenden“.",
+        "Jede Eingabe erlaubt 500.000 UTF-16-Codeeinheiten und 64 Verschachtelungsebenen. Striktes JSON ohne doppelte Objektschlüssel verwenden. Große Zahlen behalten ihre Genauigkeit."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "RFC 7396: Objekte werden rekursiv zusammengeführt; Array- und skalare Patches ersetzen den gesamten Zielwert. Ein Objekt-Patch auf einen anderen Wert beginnt mit einem leeren Objekt. Die Formatierung wird vereinheitlicht."
+        },
+        {
+          "question": "Was bewirkt null in einem Merge Patch?",
+          "answer": "Ein null-Objektmitglied löscht das Feld und kann es nicht auf null setzen. Ein null-Patch an der Wurzel ersetzt das gesamte Dokument durch null. Dieses Werkzeug wendet Merge-Patches an, keine JSON-Patch-Operationsarrays (RFC 6902)."
+        }
+      ]
+    },
+    "json-patch": {
+      "introduction": "RFC-6902-JSON-Patches lokal anwenden: JSON-Werte hinzufügen, entfernen, ersetzen, verschieben, kopieren und prüfen, ohne Zahlenpräzision zu verlieren.",
+      "usage": [
+        "Stelle Ziel-JSON und Patch-Operationen (JSON-Array) passend ein und wähle „Patch anwenden“.",
+        "Je Eingabe: 500.000 UTF-16-Einheiten; 64 Ebenen; bis zu 200 Operationen. Pfade: 4.096 Einheiten. Ergebnisbudget: 2.000.000 Einheiten sowie eine Gesamtverarbeitungsgrenze."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Operationen laufen der Reihe nach. Pfade verwenden /, ~1 für Schrägstrich und ~0 für Tilde; ein leerer Pfad wählt die Wurzel. add fügt in Arrays ein, /- hängt an. Bei Fehlern stoppt der Patch ohne Teilergebnis."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "add / replace / test benötigen value, auch null. move / copy benötigen from. Eltern müssen existieren; remove / replace benötigen vorhandene Werte. Nach dem Entfernen der Wurzel muss add eine neue Wurzel setzen. Keine URI-Fragmente."
+        }
+      ]
+    },
+    "json-pointer": {
+      "introduction": "Einen exakten JSON-Wert mit RFC-6901-Pointern oder URI-Fragmenten lokal und ohne Verlust der Zahlengenauigkeit auswählen.",
+      "usage": [
+        "Stelle JSON-Dokument und JSON Pointer oder URI-Fragment passend ein und wähle „Pointer auflösen“.",
+        "Leer oder # wählt die Wurzel. / wählt einen leeren Schlüssel, ~1 steht für / und ~0 für ~. URI-Fragmente wie #/a%20b sind erlaubt."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Array-Indizes beginnen bei 0; führende Nullen und - sind ungültig. Objektschlüssel werden exakt und unter Beachtung der Großschreibung verglichen; Leerraum bleibt erhalten. Zeichenketten behalten JSON-Anführungszeichen. Doppelte Schlüssel werden abgelehnt; Zahlen behalten ihre Genauigkeit."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Grenzen: 500.000 UTF-16-Einheiten JSON, 4.096 Einheiten Pointer und 64 Verschachtelungsebenen."
+        }
+      ]
+    },
+    "levenshtein-calculator": {
+      "introduction": "Vergleiche zwei kurze Texte lokal: Berechne Editierdistanz und Ähnlichkeit, prüfe die Zeichenausrichtung und kopiere oder lade den Bericht herunter.",
+      "usage": [
+        "Stelle Ausgangstext und Zieltext passend ein und wähle „Distanz berechnen“.",
+        "Bis zu 256 Unicode-Codepunkte je Text. Leerzeichen und Zeilenumbrüche zählen mit. Leere Texte sind erlaubt."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Einfügen, Löschen oder Ersetzen kostet jeweils 1, gleiche Codepunkte kosten 0. Groß- und Kleinschreibung wird beachtet; Texte werden weder getrimmt noch normalisiert. Eine Vertauschung zählt nicht als einzelne Operation."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Ähnlichkeit = 1 − Distanz / Codepunktlänge des längeren Textes, als Prozentwert mit bis zu zwei Nachkommastellen. Zwei leere Texte haben 100% Ähnlichkeit. Der Wert misst keine semantische oder sprachliche Ähnlichkeit."
+        }
+      ]
+    },
+    "luhn-checker": {
+      "introduction": "Prüfen Sie Nummern stapelweise oder ergänzen Sie Luhn-Prüfziffern lokal. Führende Nullen bleiben erhalten; Ergebnisse als TSV exportieren.",
+      "usage": [
+        "Stelle Aktion und Nummern, eine pro Zeile passend ein und wähle „Berechnen“.",
+        "Bis zu 100.000 UTF-16-Einheiten und 2.000 nicht leere Zeilen. Leerzeilen und ASCII-Leerzeichen werden ignoriert, Bindestriche entfernt."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Die Prüfung akzeptiert 2–64 ASCII-Ziffern einschließlich Prüfziffer, die Erzeugung 1–63 Ziffern ohne Prüfziffer. Führende Nullen und doppelte Zeilen bleiben erhalten. Tabulatoren, andere Trennzeichen und Nicht-ASCII-Ziffern werden abgelehnt. Die Ausgabe ist tabulatorgetrennt; Zeilennummern beziehen sich auf die Eingabe."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Luhn prüft nur die Prüfsumme. Ein Bestehen bestätigt weder Vergabe noch Inhaberschaft oder Kontogültigkeit. Auch reine Nullfolgen können bestehen. Verwenden Sie zum Testen Beispielnummern."
+        }
+      ]
+    },
+    "mac-address-converter": {
+      "introduction": "48-Bit-MAC-Adressen vereinheitlichen, Schreibweisen umwandeln und Adressbits sowie modifizierte EUI-64-Kennungen prüfen. Nur 48-Bit-Adressen; maximal 100 UTF-16-Einheiten. Keine Herstellerabfrage oder Geräteprüfung. Die Flags beschreiben Bits, keine tatsächliche Eigentümerschaft oder weltweite Eindeutigkeit.",
+      "usage": [
+        "Stelle MAC-Adresse, Ausgabeformat und Groß-/Kleinschreibung passend ein und wähle „Umwandeln“.",
+        "Erlaubt sind 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E oder 001A2B3C4D5E. Groß-/Kleinschreibung und äußere Leerzeichen werden ignoriert. Ctrl/Cmd+Enter wandelt um."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Das niederwertigste Bit des ersten Oktetts ist I/G (0 = einzeln, 1 = Gruppe); das nächste ist U/L (0 = global, 1 = lokal). Bei Broadcast ist auch das Gruppenbit gesetzt."
+        },
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Modifiziertes EUI-64 fügt FF:FE in der Mitte ein und invertiert das U/L-Bit (XOR 02). Dies ist eine rein mechanische Umwandlung, keine zugewiesene IPv6-Adresse. Null- und Gruppenadressen eignen sich nicht als Unicast-Kennungen; modernes IPv6 kann Datenschutzkennungen verwenden."
+        }
+      ]
+    },
+    "mailto-link-builder": {
+      "introduction": "Mailto-Links und HTML-E-Mail-Links mit Empfängern, CC, BCC, Betreff und Nachricht lokal im Browser erstellen. Benutzernamen im ASCII-Dot-Atom-Format: höchstens 64 Zeichen. DNS-Hostnamen: höchstens 63 Zeichen je Abschnitt, auch einteilige Namen sind erlaubt. Je Adresse höchstens 254 Zeichen. Anzeigenamen, Benutzernamen in Anführungszeichen, Domainliterale und Semikolon-Trennzeichen werden nicht unterstützt. Grenzen: insgesamt 100 Empfänger; 4000 UTF-16-Einheiten je Adressfeld, 1000 für den Betreff und 20000 für die Nachricht.",
+      "usage": [
+        "Stelle An, Betreff und Nachricht passend ein und wähle „E-Mail-Link erstellen“.",
+        "Adressen durch Kommas trennen. In An, CC oder BCC muss mindestens eine Adresse stehen. Nur reine ASCII-Adressen sind zulässig; internationale Domainnamen als Punycode eingeben."
+      ],
+      "faq": [
+        {
+          "question": "Was passiert mit meinen Daten?",
+          "answer": "Wer den Link lesen kann, sieht seinen gesamten Inhalt, einschließlich BCC-Adressen. BCC verbirgt keine Adresse im Quelltext einer Webseite. Es werden keine E-Mails versendet und keine Adressen überprüft."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Zur Verwendung ist ein eingerichtetes E-Mail-Programm nötig. Längenlimits und Feldunterstützung unterscheiden sich je nach Programm; lange Nachrichten können abgeschnitten werden. Anhänge werden nicht unterstützt."
+        }
+      ]
+    },
+    "modular-inverse-calculator": {
+      "introduction": "Berechnen Sie exakt die modulare Inverse, den größten gemeinsamen Teiler und die Bézout-Koeffizienten zweier ganzer Zahlen.",
+      "usage": [
+        "Stelle Ganze Zahl (a) und Modul (m) passend ein und wähle „Berechnen“.",
+        "Verwenden Sie dezimale Ganzzahlen mit ASCII-Ziffern und optionalem + oder -. Der Modul muss mindestens 2 sein. Höchstens 200 Ziffern und 500 Zeichen je Feld, einschließlich Leerraum. Mit Enter berechnen."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Die Inverse b erfüllt a × b ≡ 1 (mod m). Sie existiert genau dann, wenn gcd(a, m) = 1 gilt. Die Koeffizienten erfüllen a × x + m × y = gcd(a, m)."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Exakte lokale Berechnung mit BigInt und dem erweiterten euklidischen Algorithmus. Negative a und führende Nullen sind erlaubt. Dezimalbrüche, wissenschaftliche Schreibweise, Hexadezimalzahlen und Ausdrücke werden nicht unterstützt. Eingaben bleiben auf dieser Seite."
+        }
+      ]
+    },
+    "morse-code-translator": {
+      "introduction": "Text lokal in internationalen Morsecode umwandeln oder Punkte und Striche entschlüsseln, mit Zeichentabelle und genauen Fehlermeldungen.",
+      "usage": [
+        "Stelle Umwandlungsrichtung, Zu kodierender Text und Zu dekodierender Morsecode passend ein und wähle „Umwandeln“.",
+        "A–Z, 0–9 und Satzzeichen aus der Tabelle verwenden. Kleinbuchstaben sind erlaubt. Leerzeichen, Tabulatoren und Zeilenumbrüche trennen Wörter. Strg/Cmd+Enter wandelt um.",
+        "Buchstaben durch Leerzeichen, Tabulatoren oder Zeilenumbrüche trennen, Wörter durch ein einzelnes /. Beispiel: ... --- ... / .... .. . Ein Schrägstrich als Zeichen ist -..-."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Internationaler Morsecode (ITU-R M.1677). Die Dekodierung ergibt Großbuchstaben. Mehrere Leerraumzeichen werden zu einem Wortabstand; ursprüngliche Großschreibung und Zeilenumbrüche gehen verloren."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Grenze: 50.000 UTF-16-Einheiten. Akzente, Umlaute, nichtlateinische Alphabete, Betriebszeichen und nicht aufgeführte Satzzeichen werden abgelehnt. Keine Transliteration oder Audioerkennung. Codegruppen bestehen nur aus ASCII-Punkten (.) und Bindestrichen (-)."
+        }
+      ]
+    },
+    "pbkdf2-generator": {
+      "introduction": "PBKDF2-Schlüssel lokal aus Passwort und Salt ableiten. HMAC-Hash, Iterationen und Bytelänge wählen; Hex, Base64 und Bericht exportieren.",
+      "usage": [
+        "Stelle Passwort, Salt, Salt-Kodierung, HMAC-Hashfunktion, Iterationen und Schlüssellänge (Bytes) passend ein und wähle „Schlüssel ableiten“.",
+        "Passwort und Salt: je maximal 10000 UTF-16-Einheiten. Iterationen: 1–1000000. Schlüssellänge: 1–64 Bytes. Leeres Passwort und leeres Salt sind zulässig."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Text und Bytes verarbeitet?",
+          "answer": "Text wird ohne Kürzung oder Unicode-Normalisierung als UTF-8 kodiert; Zeilenenden im Salt-Textfeld werden zu LF. Hex-Salt akzeptiert vollständige Bytepaare sowie ASCII-Leerzeichen, Tabulatoren, CR und LF, ohne 0x-Präfix. Einzelne UTF-16-Surrogate werden abgelehnt. Zufälliges Salt besteht aus 16 kryptografisch zufälligen Bytes."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Läuft lokal mit Web Crypto in einem sicheren Kontext (HTTPS oder localhost). Berichte und Downloads enthalten kein Passwort. Schlüssel und kopierte Daten bleiben vertraulich. Beispiel und Standardwerte dienen Interoperabilitätstests und sind keine Empfehlung zur Passwortspeicherung. SHA-1 dient der Kompatibilität mit Altsystemen. Das Werkzeug verschlüsselt keine Daten und erzeugt keinen Datenbankeintrag für Passwörter."
+        }
+      ]
+    },
+    "posix-path-resolver": {
+      "introduction": "POSIX-Pfade lokal aus einem Basisverzeichnis auflösen, Punktsegmente und mehrfache Schrägstriche bereinigen und relative Pfade als Text oder JSON exportieren. Die Verarbeitung bleibt auf dieser Seite; Eingaben werden nicht gespeichert. CRLF trennt Zeilen; einzelnes CR, andere C0-Steuerzeichen, DEL und ungepaarte UTF-16-Surrogate werden abgelehnt. Pfade können private Namen enthalten; Exporte enthalten Basis und Eingabepfade.",
+      "usage": [
+        "Stelle Absolutes Basisverzeichnis und Pfade, einer pro Zeile passend ein und wähle „Pfade auflösen“.",
+        "Absolutes POSIX-Verzeichnis erforderlich; höchstens 4.096 UTF-16-Einheiten. Die Basis gilt immer als Verzeichnis.",
+        "Höchstens 20.000 UTF-16-Einheiten, 100 Zeilen einschließlich Leerzeilen und 4.096 Einheiten pro Pfad. Leerzeilen werden übersprungen, Leerzeichen bleiben erhalten."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Nur / trennt Komponenten. Mehrfache Schrägstriche (auch führendes //) werden zu /; . entfällt, .. entfernt die vorherige Komponente, höchstens bis zur Wurzel. Abschließende Schrägstriche entfallen außer an der Wurzel. Absolute Eingaben ignorieren die Basis. Bei gleicher Basis ist das relative Ergebnis .; Reihenfolge und Duplikate bleiben erhalten."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Dies ist eine lexikalische Auflösung, kein realpath: kein Dateisystemzugriff, keine Existenzprüfung oder Symlink-Auflösung. Keine Prüfung auf Sandbox-Grenzen. Großschreibung und Unicode-Normalisierung bleiben unverändert. Rückwärtsschrägstriche, Anführungszeichen, ~, $ und %-Sequenzen sind wörtlich; Windows-Laufwerke, Shell-Erweiterungen und URLs werden nicht interpretiert."
+        }
+      ]
+    },
+    "prime-factorization": {
+      "introduction": "Zerlege ganze Zahlen von 2 bis 1.000.000.000.000 lokal. Zeige Primzahlpotenzen, die Anzahl positiver Teiler und Eulers φ-Funktion an; kopiere oder lade Text und JSON herunter. Die exakte Probedivision mit BigInt läuft lokal. Die Grenze 10¹² begrenzt den Rechenaufwand; das Werkzeug ist nicht zur Zerlegung kryptografischer Schlüssel gedacht. Eingaben werden weder gespeichert noch an einen Server gesendet.",
+      "usage": [
+        "Stelle Zu zerlegende ganze Zahl passend ein und wähle „Zahl zerlegen“.",
+        "Dezimalziffern von 2 bis 1.000.000.000.000 eingeben. Höchstens 200 UTF-16-Einheiten einschließlich äußerer ASCII-Leerzeichen. Führende Nullen sind erlaubt."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Verschiedene Primfaktoren erscheinen aufsteigend. Die Teileranzahl enthält 1 und n und ist das Produkt aller (Exponent + 1). φ(n) zählt die zu n teilerfremden ganzen Zahlen von 1 bis n. Der Bericht enthält das ausgeschriebene Produkt; ^ steht für Potenzierung."
+        },
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Nur ASCII-Dezimalziffern sind zulässig. Äußere Leerzeichen, Tabulatoren und Zeilenumbrüche werden entfernt. Vorzeichen, Trennzeichen, Dezimalbrüche und Exponentialschreibweise sind unzulässig. Ergebnisse verwenden die normalisierte Zahl."
+        }
+      ]
+    },
+    "quoted-printable": {
+      "introduction": "MIME-E-Mail-Nachrichten lokal mit UTF-8-Text, Hexadezimalbytes und weichen Zeilenumbrüchen umwandeln.",
+      "usage": [
+        "Stelle Vorgang, Bytedarstellung und Eingabedaten passend ein und wähle „Umwandeln“.",
+        "Der Textmodus verwendet UTF-8. Der Hexmodus kodiert oder zeigt beliebige Bytes; Bytepaare können durch Leerzeichen getrennt werden."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Nachrichtenkodierung nach RFC 2045, keine E-Mail-Kopfzeilen nach RFC 2047. Ausgabezeilen haben höchstens 76 Zeichen, Leerzeichen/Tabulatoren werden maskiert, weiche Umbrüche verwenden CRLF. Textumbrüche werden zu CRLF; Hex erhält jedes Byte."
+        },
+        {
+          "question": "Wie werden Text und Bytes verarbeitet?",
+          "answer": "Die Dekodierung akzeptiert CRLF oder LF, entfernt weiche Umbrüche und unkodierte Leerzeichen/Tabulatoren am Zeilenende. Harte Umbrüche werden zu CRLF-Bytes. Unterstriche bleiben erhalten. Zeilen über 76 Zeichen und ungültige Escape-Sequenzen werden abgelehnt; für andere Zeichensätze Hex verwenden."
+        }
+      ]
+    },
+    "retry-after-calculator": {
+      "introduction": "Berechne den Wiederholungszeitpunkt aus Retry-After-Sekunden oder einem HTTP-Datum und der Empfangszeit der Antwort direkt im Browser. Sekunden dürfen nur ASCII-Ziffern enthalten; führende Nullen werden entfernt. Datumswerte benötigen das exakte englische IMF-fixdate-Format, GMT, den passenden Wochentag und Jahre 1601–9999. Alte HTTP-Datumsformate, Schaltsekunden, vollständige Headerzeilen und mehrere Werte werden nicht unterstützt. Pro Feld maximal 200 UTF-16-Einheiten, einschließlich äußerer Leerzeichen und Tabulatoren.",
+      "usage": [
+        "Stelle Retry-After-Wert und Antwort empfangen um (UTC) passend ein und wähle „Wiederholungszeit berechnen“.",
+        "Nur den Wert einfügen: nichtnegative ganze Sekunden oder IMF-fixdate, z. B. Sun, 29 Nov 2026 12:02:00 GMT.",
+        "Format YYYY-MM-DDTHH:mm:ss[.SSS]Z, Jahre 0001–9999. Fester Bezugszeitpunkt, keine laufende Uhr."
+      ],
+      "faq": [
+        {
+          "question": "Wie genau ist das Ergebnis?",
+          "answer": "Bei vergangenen Daten beträgt die Wartezeit null. Millisekunden sind exakt; ganze Wartesekunden werden aufgerundet. Der tatsächliche Wiederholungszeitpunkt verwendet die exakte Dauer."
+        },
+        {
+          "question": "Was prüft das Tool?",
+          "answer": "Relative Sekunden zählen ab Empfang der Antwort. Absolute Daten werden direkt mit der Referenzuhr verglichen; Serveruhrabweichung und Netzwerklatenz werden nicht korrigiert. Das Werkzeug sendet keine Anfragen, wartet nicht und wiederholt nichts. Es bewertet nicht, ob eine Wiederholung sicher ist."
+        }
+      ]
+    },
+    "reverse-dns-converter": {
+      "introduction": "IPv4- und IPv6-Adressen lokal in Reverse-DNS-Namen umwandeln und zurück. Gemischte Listen verarbeiten und Adressen, PTR-Abfragenamen und JSON kopieren oder herunterladen. Die Umwandlung erfolgt lokal ohne DNS-Abfragen oder gespeicherte Eingaben. Der erzeugte Name ist ein PTR-Abfragename, kein Hostname und kein Nachweis für einen PTR-Eintrag. JSON enthält address, reverse und version (4 oder 6). Alle Exporte enthalten die vollständige Liste.",
+      "usage": [
+        "Stelle IP-Adressen oder Reverse-DNS-Namen, einer pro Zeile passend ein und wähle „Namen und Adressen umwandeln“.",
+        "Bis zu 100 Zeilen einschließlich Leerzeilen, 200 Zeichen pro Eintrag und insgesamt 20.000 UTF-16-Einheiten. IPv4, IPv6 und vollständige Reverse-DNS-Namen dürfen gemischt werden."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "IPv4 in punktierter Dezimalschreibweise ohne führende Nullen oder IPv6 verwenden (auch mit eingebettetem IPv4-Endteil). Reverse-Namen benötigen genau vier Dezimallabels vor in-addr.arpa oder 32 einzelne Hexadezimallabels vor ip6.arpa. ASCII-Großschreibung wird ignoriert; ein abschließender Punkt ist erlaubt. CIDR, Zonen-IDs, Klammern, Hostnamen und unvollständige Reverse-Zonen werden abgelehnt."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Leerzeilen werden übersprungen, äußere ASCII-Leerzeichen und Tabulatoren entfernt. Reihenfolge und Duplikate bleiben erhalten. IPv6 verwendet kleine Hexadezimalbuchstaben und komprimiert die erste längste Nullfolge mit mindestens zwei Gruppen; IPv4-Endteile werden hexadezimal. Ausgabenamen enden immer mit einem Punkt. Eine ungültige Zeile verwirft die gesamte Liste; Leerzeilen zählen bei der Zeilennummer mit."
+        }
+      ]
+    },
+    "roman-numeral-converter": {
+      "introduction": "Ganze Zahlen in römische Standardnotation und zurück umwandeln, mit Stellenwertzerlegung und strenger Prüfung.",
+      "usage": [
+        "Stelle Umrechnungsrichtung, Dezimale Ganzzahl und Römische Zahl passend ein und wähle „Umrechnen“.",
+        "Verwende die Ziffern 0–9 für eine ganze Zahl von 1 bis 3999. Führende Nullen und äußere Leerzeichen werden ignoriert. Strg/Cmd+Enter rechnet um.",
+        "Verwende die ASCII-Buchstaben I, V, X, L, C, D und M. Kleinbuchstaben sind erlaubt; die Ausgabe ist großgeschrieben. Äußere Leerzeichen werden ignoriert."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Übliche Subtraktionsregel: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD und 900 = CM. Formen wie IIII und IC werden abgelehnt."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Bereich: 1–3999; keine Null, negativen Zahlen, Brüche, Überstriche oder historischen Varianten. Höchstens 100 UTF-16-Einheiten. ASCII-Ziffern und -Buchstaben verwenden, keine Unicode-Zahlzeichen."
+        }
+      ]
+    },
+    "semver-sorter": {
+      "introduction": "Release-Tags nach SemVer 2.0 sortieren und die höchste stabile Version finden.",
+      "usage": [
+        "Stelle Versionen (eine pro Zeile), Sortierreihenfolge und Kleingeschriebenes Präfix v erlauben passend ein und wähle „Versionen sortieren“.",
+        "Bis zu 10.000 Versionen und 500.000 Zeichen. Leerzeilen und umgebende Leerzeichen werden ignoriert. Format: Major.Minor.Patch, optional mit Vorabkennung und Build-Metadaten."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Reihenfolge und Vorrang bestimmt?",
+          "answer": "SemVer 2.0: Vorabversionen stehen vor der zugehörigen stabilen Version; numerische Kennungen werden nach Zahlenwert, andere nach ASCII sortiert. Build-Metadaten beeinflussen die Rangfolge nicht. Gleichrangige Versionen und Duplikate behalten Eingabereihenfolge und Original-Tags. Versionsbereiche werden nicht unterstützt."
+        },
+        {
+          "question": "Was sollte ich prüfen, wenn die Eingabe abgelehnt wird?",
+          "answer": "Gib eine vollständige Version wie 1.2.3 oder 1.2.3-rc.1 ein. Aktiviere für Tags wie v1.2.3 die Option für ein führendes v."
+        }
+      ]
+    },
+    "sql-in-list-builder": {
+      "introduction": "Werte zeilenweise in ein SQL-IN-Fragment umwandeln: Texte passend zum Datenbankdialekt maskieren und Zahlen ohne Präzisionsverlust übernehmen. Zahlen dürfen Vorzeichen, Dezimalpunkt und Exponenten enthalten; sie werden weder gerundet noch ausgewertet. Zahlenbereiche, Kollationen und Abfragegrenzen der Datenbank gelten weiterhin. Es werden keine Abfragen ausgeführt. In Anwendungen gebundene Parameter verwenden.",
+      "usage": [
+        "Stelle Werttyp, Datenbankdialekt und Werte, einer pro Zeile passend ein und wähle „IN-Liste erstellen“.",
+        "Ein Wert pro Zeile, kein CSV. Höchstens 10.000 Zeilen einschließlich Leerzeilen und 200.000 UTF-16-Einheiten."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Das Fragment hinter eine Spalte oder einen Ausdruck setzen, etwa id IN (...). Der Text NULL bleibt eine Zeichenfolge in Anführungszeichen. Ohne Überspringen werden leere Texte als zwei einfache Anführungszeichen ausgegeben; leere Zahlen sind ungültig. Duplikate werden nach optionalem Trimmen exakt verglichen: 1 und 1.0 bleiben verschieden."
+        },
+        {
+          "question": "Wie unterscheidet sich die Ausgabe je nach SQL-Dialekt?",
+          "answer": "PostgreSQL verwendet E-Literale bei Backslashes, SQLite verdoppelt einfache Anführungszeichen, SQL Server nutzt Unicode-N-Literale. MySQL verwendet UTF-8-Hex-Konvertierungen unabhängig vom Backslash-Modus."
+        }
+      ]
+    },
+    "sri-generator": {
+      "introduction": "Erzeuge SRI-Metadaten mit SHA-256, SHA-384 und SHA-512 aus Text oder lokalen Dateien und prüfe sie mit dem stärksten angegebenen Algorithmus. Ein oder alle drei Tokens in das HTML-Attribut integrity kopieren. Skripte und Stylesheets anderer Ursprünge benötigen zudem eine passende CORS-Antwort und meist crossorigin=\"anonymous\". Es werden keine URLs abgerufen; geprüft werden nur die eingegebenen Bytes, keine aktuelle CDN-Antwort.",
+      "usage": [
+        "Stelle Eingabequelle, Ressourcentext, Ressourcendatei und Erwartete integrity-Metadaten (optional) passend ein und wähle „Erzeugen / prüfen“.",
+        "Text wird ohne Entfernen von Leerzeichen als UTF-8 kodiert; leerer Text ist gültig. Das Textfeld vereinheitlicht Zeilenenden zu LF. Für exakte Dateibytes eine Datei bis 10 MiB wählen. Textlimit: 1.000.000 UTF-16-Einheiten."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Nur Werte des integrity-Attributs einfügen, getrennt durch ASCII-Leerraum. Erlaubt sind sha256, sha384 und sha512 mit kanonischem Standard-Base64 und erforderlichem Padding. Andere Algorithmen, fehlendes Padding, URL-sicheres Base64, Optionen und HTML werden abgelehnt. Maximal 100 Tokens und 8192 UTF-16-Einheiten."
+        },
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Zur Prüfung zählt nur der stärkste angegebene Algorithmus: zuerst SHA-512, dann SHA-384, dann SHA-256. Ein passendes Token dieser Stärke genügt; ein schwächerer Treffer hebt eine stärkere Abweichung nicht auf. Ein passender Hash belegt nicht die Identität des Herausgebers."
+        }
+      ]
+    },
+    "srt-time-shifter": {
+      "introduction": "Verschiebe SRT-Untertitel lokal nach vorn oder hinten. Text und Nummerierung bleiben erhalten. Prüfe den neuen Zeitbereich und kopiere oder lade die SRT-Datei herunter. Die Verarbeitung erfolgt im Browser. Es wird kein Video geöffnet; Untertitel werden weder hochgeladen noch gespeichert. Der Synchronisationsfehler wird nicht automatisch erkannt. Kopie und Download enthalten den gesamten Untertiteltext.",
+      "usage": [
+        "Stelle SRT-Untertitel und Zeitversatz (Millisekunden) passend ein und wähle „Zeitstempel verschieben“.",
+        "SRT-Text einfügen: höchstens 200.000 UTF-16-Einheiten und 1.000 Untertitelblöcke. Zeitformat: HH:MM:SS,mmm.",
+        "Positive Werte verzögern die Untertitel, negative zeigen sie früher. Ganze Millisekunden von −86.400.000 bis +86.400.000 (24 Stunden)."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Jeder Block benötigt eine positive Kennung aus 1–9 ASCII-Ziffern, eine Zeitzeile und nicht leeren Text. Stunden sind zweistellig; Minuten und Sekunden liegen zwischen 00 und 59. Leerzeilen trennen die Blöcke. CRLF wird zu LF, eine anfängliche BOM wird entfernt. Kennungen, Reihenfolge, Überlappungen, Leerraum im Text und Markierungen bleiben erhalten; Markierungen werden nicht gerendert. WebVTT und Positionserweiterungen werden nicht unterstützt."
+        },
+        {
+          "question": "Welche Grenzen gelten?",
+          "answer": "Derselbe ganzzahlige Versatz wird zu jedem Beginn und Ende addiert. Eine Dauer von null ist erlaubt, das Ende darf jedoch nicht vor dem Beginn liegen. Alle verschobenen Zeiten müssen zwischen 00:00:00,000 und 99:59:59,999 bleiben. Ein ungültiger Block bricht den gesamten Vorgang ab; Zeiten werden nicht begrenzt und Blöcke nicht entfernt. Die Ausgabe nutzt LF und einen abschließenden Zeilenumbruch."
+        }
+      ]
+    },
+    "descriptive-statistics": {
+      "introduction": "Berechne Mittelwert, Median, Quartile, Varianz und Standardabweichung für Grundgesamtheit und Stichprobe sowie Ausreißer lokal. Bericht kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Zahlenliste passend ein und wähle „Berechnen“.",
+        "Werte durch Leerzeichen, Zeilenumbrüche, Kommas oder Semikolons trennen. Dezimalpunkt verwenden; 1,234 sind zwei Werte. Wissenschaftliche Schreibweise ist erlaubt. Höchstens 10.000 Werte und 200.000 Zeichen. Jeder Wert muss 0 sein oder einen Betrag von 1e-100 bis 1e100 haben. Berechnen mit Strg/Cmd+Enter."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Quartile werden bei (n−1)×p linear interpoliert (R7). Die Populationsvarianz wird durch n, die Stichprobenvarianz durch n−1 geteilt. Ausreißer liegen strikt außerhalb von Q1−1.5×IQR und Q3+1.5×IQR. Wiederholungen zählen einzeln; Trennzeichen erzeugen keine fehlenden Werte."
+        },
+        {
+          "question": "Wie genau ist das Ergebnis?",
+          "answer": "Näherungsrechnung mit 64-Bit-Gleitkommazahlen; Anzeige mit bis zu 12 signifikanten Stellen. Sehr nahe beieinanderliegende oder große Zahlen können an Genauigkeit verlieren. Keine Gewichtung, Ersetzung fehlender Werte oder statistische Inferenz."
+        }
+      ]
+    },
+    "totp-generator": {
+      "introduction": "Erzeuge zeitbasierte Einmalcodes lokal aus einem Base32-Geheimnis mit SHA-1/256/512, eigenen Zeitintervallen und Testzeitpunkten.",
+      "usage": [
+        "Stelle Base32-Geheimnis, Hash-Algorithmus, Code-Stellen, Intervall (Sekunden) und Unix-Zeitstempel (Sekunden, optional) passend ein und wähle „Code erzeugen“.",
+        "Base32-Geheimnis eingeben, keine otpauth-URI. Kleinbuchstaben, ASCII-Leerraum und Bindestriche sind erlaubt. Auffüllzeichen sind optional. Maximal 1.024 Zeichen."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool Zeitangaben?",
+          "answer": "Leer lassen, um die Gerätezeit zu verwenden und nach dem Erzeugen automatisch zu aktualisieren. Eine ganze Zahl wählt einen festen Zeitpunkt."
+        },
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "RFC 6238 mit T0 = 0. Geheimnis, Hash, Stellenzahl und Intervall müssen mit der Prüfstelle übereinstimmen; aktuelle Codes hängen von der Gerätezeit ab. Das Geheimnis bleibt im Seitenspeicher und wird weder kopiert noch heruntergeladen."
+        }
+      ]
+    },
+    "transfer-time-calculator": {
+      "introduction": "Schätzen Sie Download- und Uploadzeiten aus Datengröße, Bandbreite und Auslastung. Vergleichen Sie Bit- und Byteraten, prüfen Sie exakte Sekunden und exportieren Sie einen Bericht. Die Schätzung setzt konstante Geschwindigkeit voraus. Verbindungsaufbau, Latenz, Wiederholungen, Komprimierung und Schwankungen werden nicht einzeln modelliert; passen Sie die Auslastung an. Bruchteile von Bits und Bytes sind erlaubt. Es werden keine Dateien übertragen.",
+      "usage": [
+        "Stelle Datengröße, Größeneinheit, Verbindungsgeschwindigkeit, Geschwindigkeitseinheit und Effektive Auslastung (%) passend ein und wähle „Dauer berechnen“.",
+        "ASCII-Ziffern und Dezimalpunkt verwenden. Größe darf null sein, Geschwindigkeit muss positiv sein. Auslastung: größer als 0 und höchstens 100 %."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "1 B = 8 b. SI-Einheiten verwenden Potenzen von 1000 (kB, MB, GB), IEC-Einheiten Potenzen von 1024 (KiB, MiB, GiB). Mbps bedeutet 1.000.000 Bit/s, MB/s bedeutet 1.000.000 Byte/s. Groß- und Kleinschreibung zählt."
+        },
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Effektiver Durchsatz = Geschwindigkeit × Auslastung / 100. Dauer = Datenmenge in Bit / effektiver Durchsatz. Die Auslastung ist Ihr angenommener Durchschnitt; es erfolgt kein Netzwerktest."
+        }
+      ]
+    },
+    "truth-table-generator": {
+      "introduction": "Erstelle Wahrheitstabellen für boolesche Ausdrücke, zähle erfüllende Belegungen und erkenne Tautologien oder Widersprüche lokal. CSV kopieren oder herunterladen.",
+      "usage": [
+        "Stelle Boolescher Ausdruck passend ein und wähle „Wahrheitstabelle erstellen“.",
+        "Variablennamen beachten Groß-/Kleinschreibung: ASCII-Buchstabe, danach Buchstaben, Ziffern oder Unterstriche, höchstens 16 Zeichen. Konstanten: true, false, 1, 0."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate und Konventionen werden unterstützt?",
+          "answer": "Operatoren: ! NICHT; & oder && UND; ^ exklusives ODER; | oder || ODER; -> Implikation; <-> Äquivalenz. Klammern gruppieren Ausdrücke."
+        },
+        {
+          "question": "Wie werden Reihenfolge und Vorrang bestimmt?",
+          "answer": "Rangfolge absteigend: !, &, ^, |, ->, <->. Implikation bindet von rechts nach links, andere binäre Operatoren von links nach rechts."
+        }
+      ]
+    },
+    "ulid-inspector": {
+      "introduction": "ULIDs lokal analysieren und UTC-Zeiten, Millisekunden-Zeitstempel sowie Zufallsbits auslesen. Berichte, normalisierte Kennungen oder JSON kopieren und herunterladen. Die Verarbeitung erfolgt im Browser ohne Anfragen oder Speicherung der Eingabe. JSON verwendet Dezimalzeichenketten für Zeitstempel und hexadezimale Großbuchstaben für Bytes. Ein gültiger Aufbau belegt weder Eindeutigkeit, Zufälligkeit, Herkunft noch tatsächliche Erstellungszeit. Dieses Werkzeug erzeugt keine Kennungen.",
+      "usage": [
+        "Stelle ULIDs (eine pro Zeile) passend ein und wähle „Analysieren“.",
+        "Bis zu 100 physische Zeilen einschließlich Leerzeilen und 10.000 Eingabezeichen. Führende und nachgestellte ASCII-Leerzeichen und Tabulatoren werden ignoriert."
+      ],
+      "faq": [
+        {
+          "question": "Wann ist ein ULID gültig?",
+          "answer": "Eine ULID besteht aus 26 Crockford-Base32-Zeichen: 0123456789ABCDEFGHJKMNPQRSTVWXYZ. Kleinbuchstaben werden akzeptiert und in Großbuchstaben umgewandelt. I, L, O, U, Ersatzzeichen, Bindestriche und Prüfzeichen sind unzulässig. Das erste Zeichen muss 0–7 sein."
+        },
+        {
+          "question": "Welche Teile des ULID enthalten Zeitstempel und Zufallsbits?",
+          "answer": "Die ersten 48 Bit speichern Millisekunden seit der Unix-Epoche, die übrigen 80 Bit den Zufallsanteil. Null und der Höchstwert sind gültig; Jahre nach 9999 verwenden die erweiterte ISO-Schreibweise. Leerzeilen werden übersprungen; LF, CRLF und CR trennen Zeilen. Reihenfolge, Duplikate und ursprüngliche Zeilennummern bleiben erhalten. Eine ungültige Zeile verwirft den gesamten Stapel."
+        }
+      ]
+    },
+    "unicode-normalizer": {
+      "introduction": "Text mit NFC, NFD, NFKC oder NFKD normalisieren und Unicode-Codepunkte sowie Bytezahlen vergleichen.",
+      "usage": [
+        "Stelle Zu normalisierender Text und Normalisierungsform passend ein und wähle „Text normalisieren“.",
+        "Bis zu 100.000 UTF-16-Codeeinheiten als Eingabe und 1.000.000 als Ausgabe. Leerraum bleibt erhalten."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool die Eingabe?",
+          "answer": "Läuft lokal mit der Unicode-Version des Browsers. Die Normalisierung ändert keine Groß-/Kleinschreibung, entfernt keine unsichtbaren Zeichen und erkennt keine ähnlichen Zeichen. Sie bereinigt keine gefährlichen Inhalte."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "NFKC und NFKD können bedeutungsvolle Unterschiede wie Breite, Ligaturen und Hochstellungen entfernen. Wählen Sie die passende Form für Ihre Daten."
+        }
+      ]
+    },
+    "unicode-inspector": {
+      "introduction": "Codepunkte, UTF-8-Bytes und UTF-16-Einheiten lokal untersuchen. Unsichtbare Zeichen und kombinierende Zeichen erkennen und den vollständigen TSV-Bericht kopieren oder herunterladen. Keine Normalisierung oder Dekodierung. Zeilenumbrüche zählen als Zeichen; Textfelder können eingefügte Zeilenenden vereinheitlichen. Einzelne UTF-16-Surrogate werden abgelehnt. Pro Seite erscheinen 50 Zeilen; Kopie und Download enthalten alle Zeilen. Die Kategorien richten sich nach der Unicode-Version des Browsers.",
+      "usage": [
+        "Stelle Zu untersuchender Text passend ein und wähle „Text untersuchen“.",
+        "Echten Text eingeben, keine U+-Notation oder Escape-Sequenzen. Maximal 2000 Codepunkte (4000 UTF-16-Einheiten)."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Jede Zeile entspricht einem Unicode-Skalarwert, nicht unbedingt einem sichtbaren Zeichen. Emoji-Sequenzen und Buchstaben mit kombinierenden Zeichen können mehrere Zeilen belegen. UTF-16-Positionen beginnen bei 0, Zeilennummern bei 1. UTF-16 zeigt hexadezimale Codeeinheiten, keine Byte-Reihenfolge. UTF-8 enthält keine BOM."
+        },
+        {
+          "question": "Wie lese ich die Vorschau?",
+          "answer": "Leerzeichen, Markierungen, Steuer- und Formatzeichen, sonstige nicht klassifizierte sowie standardmäßig ignorierbare Zeichen erscheinen als \\u{HEX}. So bleiben sie erkennbar und verändern nicht die Schreibrichtung in Tabelle oder Export. Kategorien sind grobe Unicode-Gruppen, keine Zeichennamen."
+        }
+      ]
+    },
+    "url-query-inspector": {
+      "introduction": "URL-Abfrageparameter lokal analysieren und normalisieren; doppelte Schlüssel, leere Werte und Schalter bleiben erhalten. Nur Textprüfung: Die URL wird nicht abgerufen, Schlüssel werden nicht sortiert und Eingaben werden nicht gespeichert.",
+      "usage": [
+        "Stelle URL oder Abfragezeichenfolge passend ein und wähle „Abfrage prüfen“.",
+        "Eine vollständige URL oder eine Abfrage mit ? einfügen. Bis zu 100.000 Zeichen und 500 Parameter; Verarbeitung erfolgt lokal."
+      ],
+      "faq": [
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "Der Teil vor ? wird ignoriert. & trennt Parameter, nur das erste = trennt Schlüssel und Wert. Reihenfolge und Duplikate bleiben erhalten."
+        },
+        {
+          "question": "Wie werden Text und Bytes verarbeitet?",
+          "answer": "+ wird als Leerzeichen dekodiert. Prozentsequenzen müssen gültiges UTF-8 sein; Leerzeichen werden in der Ausgabe als + geschrieben."
+        }
+      ]
+    },
+    "uuid-inspector": {
+      "introduction": "UUID-Versionen und Varianten prüfen, GUID-Zeichenfolgen normalisieren und genaue Zeitstempel aus v1, v6 und v7 lokal auslesen. Prüft die Struktur und erkennt Nil, Max, Varianten und Versionsbits. Nur bei der RFC-Variante werden Versionen 1–8 ausgewertet; andere Versionsnummern sind reserviert. Eindeutigkeit, Zufälligkeit, Herkunft und Echtheit lassen sich nicht belegen. Die binäre Byte-Reihenfolge von Windows-GUIDs wird nicht akzeptiert.",
+      "usage": [
+        "Stelle UUID oder GUID passend ein und wähle „UUID analysieren“.",
+        "Erlaubt sind UUIDs mit Bindestrichen, 32 Hexadezimalziffern, GUIDs mit Bindestrichen in geschweiften Klammern oder urn:uuid: mit einer UUID mit Bindestrichen. Großschreibung und äußere Leerzeichen werden ignoriert. Grenze: 200 UTF-16-Einheiten."
+      ],
+      "faq": [
+        {
+          "question": "Wie verarbeitet das Tool Zeitangaben?",
+          "answer": "Zeitstempel werden nur für RFC v1, v6 und v7 ausgelesen. UTC erhält bei v1/v6 die Genauigkeit von 100 ns; Unix-Millisekunden werden abgerundet. Der codierte Wert beweist keinen Erstellungszeitpunkt. Submillisekunden-Bits von v7 werden nicht ausgewertet."
+        },
+        {
+          "question": "Wie lässt sich das Ergebnis deuten?",
+          "answer": "V1/v6 enthalten eine 14-Bit-Taktsequenz und eine 48-Bit-Knotenkennung. Der Knoten kann zufällig sein und muss keine MAC-Adresse eines Geräts darstellen. V2 hat ein anderes Layout und wird nicht decodiert."
+        }
+      ]
+    }
+  }
+}

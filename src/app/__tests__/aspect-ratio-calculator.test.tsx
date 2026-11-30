@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LocaleProvider } from '@/i18n/compat'
@@ -27,20 +27,21 @@ afterEach(() => vi.unstubAllGlobals())
 describe('Aspect Ratio Calculator page', () => {
   it('shows the example, removes stale results on mode changes, and clears inputs', () => {
     mount()
+    const calculator = within(screen.getByRole('region', { name: 'Aspect Ratio Calculator' }))
     expect(screen.queryByLabelText('Target width (px)')).not.toBeInTheDocument()
     click('Load example')
     expect(screen.getByLabelText('Calculation mode')).toHaveValue('fit')
     click('Calculate')
     expect(screen.getByText('16:9')).toBeVisible()
     expect(screen.getByText('1000 × 563')).toBeVisible()
-    expect(screen.getByText(/rounded to the nearest/)).toBeVisible()
+    expect(calculator.getByText(/rounded to the nearest/)).toBeVisible()
     change('Calculation mode', 'height')
     expect(screen.queryByText('1000 × 563')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Target width (px)')).not.toBeInTheDocument()
     change('Target height (px)', '720')
     click('Calculate')
     expect(screen.getByText('1280 × 720')).toBeVisible()
-    expect(screen.queryByText(/rounded to the nearest/)).not.toBeInTheDocument()
+    expect(calculator.queryByText(/rounded to the nearest/)).not.toBeInTheDocument()
     click('Clear')
     expect(screen.getByLabelText('Calculation mode')).toHaveValue('ratio')
     expect(screen.getByLabelText('Original width (px)')).toHaveValue('')

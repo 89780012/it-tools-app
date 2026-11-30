@@ -3,6 +3,7 @@
 import { useTranslations } from '@/i18n/compat'
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { BookOpen } from "lucide-react"
 
 interface ToolIntroductionProps {
   toolId: string
@@ -13,30 +14,30 @@ export function ToolIntroduction({ toolId, className }: ToolIntroductionProps) {
   const t = useTranslations()
 
   // 获取工具的介绍和功能特性
-  const introduction = t(`tools.${toolId}.introduction`)
-  const features = t.raw(`tools.${toolId}.features`) as string[]
+  const introduction = t.raw(`tools.${toolId}.introduction`)
+  const features = t.raw(`tools.${toolId}.features`)
 
   // 如果没有介绍内容，不渲染组件
-  if (!introduction) {
+  if (typeof introduction !== 'string' || !introduction.trim()) {
     return null
   }
 
   return (
     <Card className={className}>
       <CardHeader>
-        <h2 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
-          <span className="text-2xl">📖</span>
+        <h2 data-tool-help="introduction-heading" className="text-2xl font-semibold tracking-tight flex items-center gap-2">
+          <BookOpen aria-hidden="true" className="size-5 shrink-0" />
           {t('seo.tool_introduction')}
         </h2>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* 工具介绍 */}
-        <div className="text-muted-foreground leading-relaxed">
+        <p data-tool-help="introduction" className="text-muted-foreground leading-relaxed">
           {introduction}
-        </div>
+        </p>
 
         {/* 功能特性 */}
-        {features && features.length > 0 && (
+        {Array.isArray(features) && features.length > 0 && (
           <div>
             <h3 className="text-lg font-semibold mb-3">
               {t('seo.tool_features')}

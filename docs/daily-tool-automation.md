@@ -24,7 +24,7 @@
 - 单工具开发、验证和发布：`script/daily-tool.sh`。
 - 开发与布局评估要求：`script/daily-tool-prompt.md`。
 - API 有限重试与会话恢复：`script/daily-tool-codex.py`。
-- 独立的 SEO 检查：`script/check-tool-seo.py`，校验新工具全部 12 语言的实际 HTML、h1、标题、描述、关键词、canonical、hreflang、社交元数据、可索引性和 sitemap。
+- `script/check-tool-seo.py` 校验新工具 12 种语言的实际 HTML。工具介绍、使用步骤及 FAQ 问答必须出现在预渲染 HTML 中。脚本还校验 h1、标题、描述、关键词、canonical、hreflang、社交元数据、可索引性和 sitemap。正文翻译缺失、沿用英文或未渲染时，发布检查会失败。
 - 生产预览浏览器测试配置：`playwright.automation.config.ts`。
 - 服务和定时器：`script/systemd/it-tools-daily.service`、`script/systemd/it-tools-daily.timer`。
 - 本机参数：`/etc/it-tools-daily.env`，权限 0600，格式见 `script/systemd/it-tools-daily.env.example`。

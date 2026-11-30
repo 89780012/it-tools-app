@@ -1,0 +1,1395 @@
+{
+  "seo": {
+    "tool_usage": "Istruzioni per l’uso"
+  },
+  "tools": {
+    "accept-language-analyzer": {
+      "introduction": "Esamina le preferenze linguistiche HTTP, verifica i pesi q ed esporta un’intestazione normalizzata con un rapporto JSON.",
+      "usage": [
+        "Compila o imposta Intestazione Accept-Language o valore in base al caso, quindi seleziona «Analizza».",
+        "Incolla una sola riga, con o senza «Accept-Language:». Massimo 8192 unità UTF-16 e 100 voci non vuote separate da virgole."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono stabiliti l’ordine e la precedenza?",
+          "answer": "Il peso predefinito è 1; q=0 indica non accettabile. Sono ammessi valori da 0 a 1 con al massimo tre decimali. A parità di peso resta l’ordine originale; i duplicati vengono conservati e le voci vuote ignorate."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Verifica la sintassi degli intervalli linguistici di base RFC 4647, non la registrazione dei tag BCP 47. Gli intervalli diventano minuscoli. Non esegue la negoziazione del server né seleziona automaticamente una lingua."
+        }
+      ]
+    },
+    "ascii85-converter": {
+      "introduction": "Codifica testo UTF-8 o byte esadecimali in Adobe ASCII85 e decodifica ASCII85 localmente. Copia o scarica il risultato per lavorare con PDF e PostScript. La conversione è locale, senza richieste né salvataggio dei dati. ASCII85 è una codifica reversibile, non una cifratura. I download contengono il testo visualizzato, non un file binario.",
+      "usage": [
+        "Compila o imposta Operazione, Formato del testo o dei byte e Testo o byte originali in base al caso, quindi seleziona «Converti».",
+        "Massimo 100.000 caratteri in ingresso (unità UTF-16). È ammesso un ingresso vuoto."
+      ],
+      "faq": [
+        {
+          "question": "Quale variante di ASCII85 è supportata?",
+          "answer": "Adobe ASCII85 usa i caratteri da ! a u e z per quattro byte zero. La codifica aggiunge <~ e ~>; la decodifica accetta questi delimitatori oppure il contenuto senza delimitatori. Z85, Base85 di RFC 1924 e l’abbreviazione y di btoa non sono supportati."
+        },
+        {
+          "question": "Come posso decodificare byte che non formano testo UTF-8 valido?",
+          "answer": "Gli spazi bianchi ASCII vengono ignorati negli ingressi ASCII85 ed esadecimali. I byte esadecimali richiedono coppie complete senza 0x. Il testo UTF-8 conserva gli spazi e il BOM iniziale; i fine riga diventano LF. La decodifica avviene una sola volta e rifiuta gruppi errati, overflow e UTF-8 non valido. Seleziona esadecimale per esaminare byte arbitrari."
+        }
+      ]
+    },
+    "aspect-ratio-calculator": {
+      "introduction": "Semplifica il rapporto tra larghezza e altezza e calcola dimensioni proporzionali in pixel per immagini, video e layout.",
+      "usage": [
+        "Compila o imposta Larghezza originale (px), Altezza originale (px) e Modalità di calcolo in base al caso, quindi seleziona «Calcola».",
+        "Inserisci dimensioni intere in pixel da 1 a 1.000.000."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Il lato calcolato è stato arrotondato al pixel intero più vicino, con un minimo di 1 px."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Usa la modalità rapporto per semplificare le dimensioni originali. Scegli una modalità di ridimensionamento per calcolare il lato mancante o rientrare in entrambe le dimensioni di destinazione."
+        }
+      ]
+    },
+    "base32-encoder-decoder": {
+      "introduction": "Codifica e decodifica localmente testo UTF-8 e byte esadecimali con Base32 o Base32hex secondo RFC 4648.",
+      "usage": [
+        "Compila o imposta Operazione, Alfabeto, Rappresentazione dei byte e Dati di ingresso in base al caso, quindi seleziona «Converti».",
+        "Formato di ingresso durante la codifica e di uscita durante la decodifica. Hex accetta coppie di cifre e spazi ASCII, senza prefissi 0x."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Solo RFC 4648; Crockford Base32 non è supportato. La decodifica accetta minuscole e riempimento facoltativo, verifica riempimento e bit inutilizzati e rifiuta UTF-8 non valido in modalità testo. La codifica è reversibile e non cifra i dati."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Fino a 100.000 unità UTF-16. Gli spazi del testo sono conservati; Base32 e hex ignorano gli spazi ASCII."
+        }
+      ]
+    },
+    "base58-encoder-decoder": {
+      "introduction": "Codifica e decodifica localmente testo UTF-8 e byte esadecimali con gli alfabeti Base58 Bitcoin o Flickr, mantenendo i byte zero iniziali.",
+      "usage": [
+        "Compila o imposta Operazione, Rappresentazione dei byte e Dati in ingresso in base al caso, quindi seleziona «Converti».",
+        "La modalità testo usa UTF-8. La modalità esadecimale codifica o mostra qualsiasi byte; puoi separare le coppie con spazi."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Solo Base58 semplice, senza convalida Base58Check o checksum. Gli alfabeti distinguono maiuscole e minuscole e non sono rilevati automaticamente. La decodifica rifiuta spazi, 0, O, I e l. I byte zero iniziali diventano caratteri 1; le interruzioni di riga del testo non cambiano."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Massimo 10.000 unità UTF-16 in ingresso e 2048 byte per conversione."
+        }
+      ]
+    },
+    "basic-auth-converter": {
+      "introduction": "Crea intestazioni HTTP Basic Authorization o decodifica credenziali UTF-8 localmente. Copia o scarica l’intestazione e un rapporto leggibile. Accetta un solo schema Basic senza distinzione tra maiuscole e minuscole, con Base64 standard canonico e padding necessario. Spazi e tabulazioni sono ammessi attorno al valore e tra schema e token. Rifiuta Base64 per URL, intestazioni ripiegate, altri schemi e intestazioni multiple. Non verifica credenziali, non si connette a server e non genera richieste di autenticazione.",
+      "usage": [
+        "Compila o imposta Operazione, Nome utente, Password e Intestazione o valore Authorization in base al caso, quindi seleziona «Codifica credenziali / Decodifica intestazione».",
+        "Un valore Basic, con prefisso Authorization: facoltativo. Fino a 40000 caratteri, senza interruzioni di riga."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Il nome utente non può contenere due punti; la password sì. La decodifica separa al primo due punti. Controlli C0 e DEL sono rifiutati in entrambi i campi. Nome utente e password vuoti sono validi. Ogni campo è limitato a 4096 unità UTF-16."
+        },
+        {
+          "question": "Che cosa succede ai miei dati?",
+          "answer": "L’autenticazione Basic usa Base64 reversibile, senza cifratura. Input e risultati mostrano la password; i file copiati o scaricati contengono credenziali. L’elaborazione avviene nel browser senza inviare richieste. Usa HTTPS per inviare credenziali reali."
+        }
+      ]
+    },
+    "bencode-decoder": {
+      "introduction": "Analizza Bencode localmente da testo UTF-8 o byte esadecimali. Conserva interi grandi e stringhe binarie in JSON strutturato da copiare o scaricare. Tutto avviene nel browser, senza inviare o salvare l’ingresso. Si verifica la sintassi Bencode, non la validità del torrent, il suo info hash o la disponibilità dei tracker. Il JSON esportato include i dati inseriti. Nessun download di torrent o richiesta di rete.",
+      "usage": [
+        "Compila o imposta Codifica dell’ingresso e Dati Bencode in base al caso, quindi seleziona «Decodifica Bencode».",
+        "La modalità UTF-8 conserva spazi e BOM; i fine riga nell’area di testo diventano LF. Per dati binari usa coppie esadecimali, separate facoltativamente da spazi ASCII, tabulazioni o ritorni a capo, senza prefisso 0x."
+      ],
+      "faq": [
+        {
+          "question": "Come sono rappresentati i valori Bencode in JSON?",
+          "answer": "Il JSON indica i tipi: integer contiene una stringa decimale; bytes contiene hex e text (null se UTF-8 non è valido). Le liste usano items; i dizionari usano entries ordinate con key e value. hex conserva ogni byte, incluso il BOM iniziale. Le posizioni dei byte partono da 0."
+        },
+        {
+          "question": "Quali input Bencode rifiuta il decodificatore?",
+          "answer": "Profilo rigoroso: un solo valore radice completo; interi canonici fino a 1.000 cifre; lunghezze senza zeri iniziali; chiavi univoche ordinate per byte senza segno. Massimo 32 contenitori annidati e 2.000 valori, incluse chiavi e contenitori. Liste, dizionari e stringhe di byte vuoti sono validi; l’ingresso vuoto non lo è."
+        }
+      ]
+    },
+    "bitwise-calculator": {
+      "introduction": "Calcola localmente operazioni e scorrimenti su interi a larghezza fissa, con risultati esatti a 64 bit in decimale, esadecimale e binario.",
+      "usage": [
+        "Compila o imposta Dimensione della parola, Operazione e Operando A in base al caso, quindi seleziona «Calcola».",
+        "Interi: decimali, esadecimali con 0x o binari con 0b. I valori negativi sono solo decimali. Gli spazi esterni vengono ignorati."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "I decimali negativi sono codificati in complemento a due. Gli ingressi positivi possono usare tutto l’intervallo senza segno. Il risultato interpreta gli stessi bit con e senza segno. NOT inverte ogni bit entro la dimensione scelta."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Ogni campo accetta al massimo 200 unità UTF-16. Non sono ammessi frazioni, notazione scientifica, separatori o espressioni. Gli ingressi fuori intervallo vengono rifiutati; i risultati sono limitati alla dimensione scelta. I calcoli sono locali ed esatti."
+        }
+      ]
+    },
+    "css-border-radius-generator": {
+      "introduction": "Progetta localmente angoli arrotondati e forme ellittiche con raggi indipendenti, anteprima e CSS da copiare.",
+      "usage": [
+        "Regola Unità, Orizzontale e Verticale e controlla l’anteprima in tempo reale.",
+        "Inserisci raggi da 0–1000 px o 0–100%, con un massimo di due decimali. Gli angoli seguono l’ordine fisico orario, anche nei layout da destra a sinistra."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le percentuali orizzontali si riferiscono alla larghezza, quelle verticali all’altezza. Il browser riduce proporzionalmente i raggi sovrapposti. Cambiare unità mantiene i numeri senza convertirli. L’importazione CSS non è supportata."
+        },
+        {
+          "question": "Che cosa contiene l’esportazione?",
+          "answer": "Anteprima: fino a 320 × 180 pixel CSS; la larghezza si riduce sugli schermi piccoli. Viene esportata solo la dichiarazione border-radius."
+        }
+      ]
+    },
+    "css-box-shadow-generator": {
+      "introduction": "Crea ombre CSS su più livelli con ombre interne, colore e opacità, anteprima locale, copia e download.",
+      "usage": [
+        "Compila o imposta Spostamento orizzontale (px), Spostamento verticale (px), Raggio di sfocatura (px), Raggio di espansione (px) e Colore (#RRGGBB) in base al caso, quindi seleziona «Genera CSS».",
+        "Usa da 1 a 8 livelli. I valori devono essere interi; i colori usano sei cifre esadecimali (#RRGGBB)."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono stabiliti l’ordine e la precedenza?",
+          "answer": "La prima ombra è in cima. Un’espansione negativa riduce l’ombra. Genera box-shadow per i riquadri; rigenera dopo le modifiche."
+        },
+        {
+          "question": "Che cosa contiene l’esportazione?",
+          "answer": "L’anteprima usa il CSS generato. Le ombre grandi vengono ritagliate nell’area di anteprima; lo stile della scheda non viene scaricato."
+        }
+      ]
+    },
+    "cache-control-analyzer": {
+      "introduction": "Esamina localmente direttive di risposta, durate dichiarate e conflitti. Copia o scarica i dati analizzati in JSON.",
+      "usage": [
+        "Compila o imposta Valore Cache-Control della risposta in base al caso, quindi seleziona «Analizza».",
+        "Incolla una sola riga, eventualmente preceduta da Cache-Control:. Unisci più valori con virgole. Limite: 20.000 unità UTF-16 e 100 direttive."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Analizza le direttive di risposta, non l’effettiva memorizzabilità né la freschezza residua. Contano anche stato, Date, Age, Expires, Vary, autenticazione, header di richiesta e implementazione della cache. Non viene contattato alcun URL."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "I nomi non distinguono maiuscole e minuscole. Gli elementi vuoti vengono ignorati; ordine, duplicati e valori tra virgolette restano invariati. I secondi restano stringhe esatte nel JSON; null indica assenza e \"ambiguous\" ripetizione. Le direttive riservate alle richieste sono trattate come estensioni. Non tutte le cache supportano private/no-cache con campi."
+        }
+      ]
+    },
+    "chinese-remainder-calculator": {
+      "introduction": "Risolve esattamente congruenze intere simultanee, anche con moduli non coprimi compatibili.",
+      "usage": [
+        "Compila o imposta Congruenze: resto, modulo in base al caso, quindi seleziona «Risolvi sistema».",
+        "Un’equazione per riga: resto, modulo (2, 3 significa x ≡ 2 mod 3). Puoi sostituire la virgola con uno spazio o una tabulazione. Le righe vuote vengono ignorate."
+      ],
+      "faq": [
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Usa 1–20 equazioni, interi decimali con cifre ASCII e segno + o - facoltativo. I resti possono essere negativi; i moduli devono essere almeno 2. Massimo 100 cifre per intero e 8192 caratteri totali."
+        },
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Calcolo locale esatto con BigInt e il teorema cinese del resto generalizzato. I moduli non devono essere necessariamente coprimi. Decimali, espressioni, commenti e altri formati di equazione non sono accettati."
+        }
+      ]
+    },
+    "ipv4-cidr-aggregator": {
+      "introduction": "Unisci reti IPv4 sovrapposte e adiacenti nella lista CIDR esatta più breve per firewall e liste di indirizzi consentiti.",
+      "usage": [
+        "Compila o imposta Indirizzi IPv4 o CIDR in base al caso, quindi seleziona «Aggrega reti».",
+        "Un indirizzo o CIDR per riga; le righe vuote vengono ignorate. Massimo 10.000 voci e 500.000 unità UTF-16."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "I bit host vengono azzerati: 192.0.2.10/24 indica tutta la rete 192.0.2.0/24. Un indirizzo senza prefisso equivale a /32. Zeri iniziali, commenti, intervalli e IPv6 non sono accettati."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Il risultato copre esattamente le reti normalizzate senza aggiungere indirizzi tra intervalli separati. Il conteggio include indirizzi di rete, broadcast e riservati; non stima gli host utilizzabili."
+        }
+      ]
+    },
+    "ipv4-cidr-subtractor": {
+      "introduction": "Sottrai localmente indirizzi IP e blocchi CIDR dalle reti IPv4. Esporta la lista CIDR residua minima e il conteggio esatto degli indirizzi.",
+      "usage": [
+        "Compila o imposta Reti di partenza e Indirizzi o reti da escludere in base al caso, quindi seleziona «Calcola differenza».",
+        "Un indirizzo IPv4 o CIDR per riga. Fino a 20.000 caratteri e 256 righe per campo, incluse quelle vuote.",
+        "Facoltativo; lascia vuoto per unire solo le reti di partenza. Si applicano gli stessi limiti."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "I bit host vengono normalizzati all’indirizzo di rete; un IP singolo equivale a /32. Le righe vuote vengono ignorate. Sovrapposizioni e duplicati contano una volta; le esclusioni esterne non hanno effetto. L’output è ordinato e aggregato al minimo."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Si contano tutti gli indirizzi, inclusi quelli di rete e broadcast. Solo IPv4; niente intervalli con trattini, commenti, maschere o IPv6. Calcola gli insiemi localmente senza modificare le regole del firewall."
+        }
+      ]
+    },
+    "cobs-converter": {
+      "introduction": "Codifica e decodifica byte esadecimali con COBS per frame seriali e sistemi embedded. Converti localmente, controlla il numero di byte e copia o scarica il risultato. La conversione avviene nel browser senza richieste né salvataggio dell’input. I download contengono testo esadecimale, non dati binari grezzi. COBS delimita i frame; non cifra e non calcola checksum. Una decodifica riuscita non garantisce l’integrità dei dati.",
+      "usage": [
+        "Compila o imposta Operazione, Byte del payload (hex) e Pacchetto COBS (hex, senza delimitatore) in base al caso, quindi seleziona «Converti».",
+        "Solo esadecimale; spazi, tabulazioni e a capo vengono ignorati. Limiti: 65.000 caratteri, 20.000 byte di payload o 20.079 byte codificati."
+      ],
+      "faq": [
+        {
+          "question": "Devo includere il delimitatore finale 00?",
+          "answer": "Il COBS standard elimina i byte zero dai pacchetti codificati. Inserisci un solo pacchetto senza il delimitatore di frame 00 finale; lo strumento non aggiunge né rimuove delimitatori. COBS/R e pacchetti multipli non sono supportati."
+        },
+        {
+          "question": "Come tratta COBS i payload vuoti e le sequenze lunghe?",
+          "answer": "Un payload vuoto viene codificato come 01. Sono supportati zeri consecutivi e sequenze di oltre 254 byte diversi da zero. La decodifica accetta anche un 01 finale ridondante dopo un blocco FF completo. Sono accettate lettere esadecimali maiuscole e minuscole; l’output usa coppie maiuscole. Niente prefissi 0x, virgole o due punti."
+        }
+      ]
+    },
+    "combinations-permutations": {
+      "introduction": "Conta esattamente gruppi senza ordine e selezioni ordinate, con o senza ripetizione. Copia o scarica grandi interi e risultati JSON in locale. Calcola solo i conteggi; non elenca le selezioni, non calcola probabilità e non modella elementi iniziali ripetuti indistinguibili. Nulla viene inviato o salvato. Nel JSON, n, k e i conteggi combinations/permutations sono stringhe decimali; repetition è un booleano.",
+      "usage": [
+        "Compila o imposta Numero di opzioni distinte (n), Numero di scelte (k) e Consenti ripetizioni in base al caso, quindi seleziona «Calcola i conteggi».",
+        "La stessa opzione potrà essere scelta più volte."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Senza ripetizione: C(n,k) = n! / (k! × (n−k)!) e P(n,k) = n! / (n−k)!. Con ripetizione: C(n+k−1,k) e n^k. Queste formule si applicano ai casi non vuoti descritti sotto; i risultati sono interi esatti, senza arrotondamenti."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Scegliere zero elementi dà una selezione vuota, anche se n = 0 (qui incluso 0^0). Se n = 0 e k > 0, entrambi i conteggi sono zero. Senza ripetizione, anche k > n dà zero. Sono accettate cifre ASCII e spazi o tabulazioni esterni, ma non segni, frazioni, esponenti o separatori. Gli zeri iniziali vengono rimossi."
+        }
+      ]
+    },
+    "content-disposition-parser": {
+      "introduction": "Esamina le intestazioni di download, decodifica i nomi internazionali ed esporta i parametri in locale.",
+      "usage": [
+        "Compila o imposta Intestazione Content-Disposition o valore in base al caso, quindi seleziona «Analizza intestazione».",
+        "Incolla una sola intestazione di risposta, con o senza Content-Disposition:. Limite: 16.384 unità UTF-16 e 64 parametri. Ctrl/Cmd+Invio avvia l’analisi."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono stabiliti l’ordine e la precedenza?",
+          "answer": "filename* ha la precedenza su filename indipendentemente dall’ordine. Supporta valori RFC 8187 senza virgolette in UTF-8 o ISO-8859-1, escape percentuali e una lingua facoltativa. Il segno più resta invariato."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Analisi rigorosa: rifiuta nomi duplicati, virgolette errate, ritorni a capo e codifiche non valide. Usa filename* per Unicode fuori da Latin-1. Non interpreta il recupero dei browser né i parametri di continuazione."
+        }
+      ]
+    },
+    "content-type-parser": {
+      "introduction": "Analizza Content-Type in locale. Esamina tipo di contenuto, suffisso e parametri tra virgolette, poi copia o scarica il valore normalizzato e il rapporto. Controlla solo la sintassi, non la registrazione del tipo, il supporto del charset, la validità del delimitatore multipart o il corpo. Nessun charset predefinito e nessuna decodifica percentuale dei parametri estesi. Solo ASCII; righe ripiegate obsolete e caratteri jolly di Accept non supportati.",
+      "usage": [
+        "Compila o imposta Intestazione Content-Type o valore in base al caso, quindi seleziona «Analizza intestazione».",
+        "Un solo valore ASCII, facoltativamente preceduto da Content-Type:. Fino a 8192 caratteri e 50 parametri."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Accetta token HTTP e parametri tra virgolette, inclusi caratteri con escape e punti e virgola nelle virgolette. Ignora gli elementi vuoti tra punti e virgola. Gli spazi attorno a / o = non sono ammessi."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Tipo, sottotipo e nomi dei parametri diventano minuscoli; ordine e valori decodificati sono preservati. I nomi duplicati sono rifiutati senza distinzione tra maiuscole e minuscole. Sono validi valori vuoti tra virgolette. Il suffisso segue l’ultimo +."
+        }
+      ]
+    },
+    "cookie-parser": {
+      "introduction": "Analizza localmente le intestazioni Cookie, conserva ordine e nomi duplicati e copia o scarica l’intestazione normalizzata e il JSON. L’array JSON conserva ordine, duplicati e virgolette (name, value, quoted). Le virgolette esterne sono rimosse da value; sequenze percentuali e segni più restano letterali. Analizza Cookie delle richieste, non Set-Cookie delle risposte. Domain, Path, scadenza, HttpOnly, Secure e SameSite non sono deducibili dalla richiesta.",
+      "usage": [
+        "Compila o imposta Intestazione Cookie o valore in base al caso, quindi seleziona «Analizza cookie».",
+        "Solo ASCII; massimo 16.384 caratteri e 100 coppie. Il prefisso Cookie: è facoltativo."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono gestiti i duplicati?",
+          "answer": "I nomi ripetuti sono conservati esattamente, comprese maiuscole e minuscole. Possono provenire da percorsi o domini diversi; lo strumento non sceglie il valore che userà il server."
+        },
+        {
+          "question": "Che cosa succede ai miei dati?",
+          "answer": "L’elaborazione avviene in questa pagina; i cookie del browser non vengono letti o modificati. L’input non viene salvato. Intestazioni ed esportazioni possono contenere credenziali di sessione: condividile con cautela."
+        }
+      ]
+    },
+    "coordinate-distance-calculator": {
+      "introduction": "Calcola localmente la distanza ortodromica, le rotte iniziali e il punto medio sferico tra due coordinate GPS.",
+      "usage": [
+        "Compila o imposta Punto A e Punto B in base al caso, quindi seleziona «Calcola».",
+        "Usa gradi decimali con il punto: latitudine da −90 a 90, longitudine da −180 a 180. I negativi indicano sud o ovest. Niente gradi-minuti-secondi o notazione scientifica. Massimo 100 caratteri per campo. Ctrl/Cmd+Invio avvia il calcolo."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Usa una Terra sferica con raggio medio di 6371.0088 km. La distanza segue l’arco di cerchio massimo più breve, non strade, rilievi o un ellissoide. L’altitudine è ignorata; i decimali non indicano l’accuratezza della misura."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le rotte si misurano in senso orario dal nord vero. Punti coincidenti o quasi antipodali non hanno una rotta stabile; le rotte ai poli sono omesse. Gli antipodi non hanno un punto medio unico. Se il punto medio è un polo, la sua longitudine è indicata come 0°."
+        }
+      ]
+    },
+    "crc-calculator": {
+      "introduction": "Calcola CRC-32 e CRC-32C localmente da testo UTF-8, byte esadecimali o un file. Controlla l’ordine dei byte, copia i checksum o scarica un rapporto.",
+      "usage": [
+        "Compila o imposta Tipo di input, Testo, Input esadecimale e Scegli un file in base al caso, quindi seleziona «Calcola checksum».",
+        "Massimo 600.000 caratteri. Inserisci coppie di cifre esadecimali; spazi ASCII, tabulazioni, CR e LF vengono ignorati. Niente prefissi 0x o separatori."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Il CRC rileva alterazioni accidentali dei dati. Non protegge dalle modifiche intenzionali e non è un hash crittografico né una firma digitale. I due algoritmi usano polinomi diversi e producono checksum diversi."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Testo vuoto, input esadecimale con soli spazi bianchi e file da zero byte sono validi: entrambi i checksum sono 00000000. L’esempio è la stringa ASCII standard 123456789 (senza ritorno a capo finale): CRC-32 CBF43926, CRC-32C E3069283."
+        }
+      ]
+    },
+    "css-clamp-generator": {
+      "introduction": "Genera dimensioni fluide del testo tra due larghezze, visualizza la scala e copia o scarica il CSS localmente.",
+      "usage": [
+        "Compila o imposta Larghezza iniziale (px), Larghezza finale (px), Testo iniziale (px), Testo finale (px) e Unità di output in base al caso, quindi seleziona «Genera CSS».",
+        "Larghezze: interi da 1 a 100000. Testo: 0–10000 px; radice: 1–1000 px. Le dimensioni ammettono 3 decimali con punto e possono crescere, diminuire o restare costanti."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Incolla la dichiarazione in una regola CSS. I valori restano tra i due limiti. L’output rem corrisponde alle dimensioni con la radice indicata; cambiando la radice effettiva cambiano limiti rem e intercetta, mentre vw segue la finestra. I coefficienti sono arrotondati a 10 decimali."
+        },
+        {
+          "question": "Come si legge l’anteprima?",
+          "answer": "Il cursore simula la larghezza e il font radice inseriti. Il testo grande viene ritagliato nell’anteprima."
+        }
+      ]
+    },
+    "css-gradient-generator": {
+      "introduction": "Crea sfumature CSS lineari con punti colore, angolo e opacità, anteprima locale, copia e download.",
+      "usage": [
+        "Regola Angolo (gradi), Colore esadecimale, Posizione (%) e Opacità (%) e controlla l’anteprima in tempo reale.",
+        "Aggiornamento immediato. Usa 2–8 punti colore con posizioni non decrescenti. Tutti i numeri devono essere interi."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Angoli: −360–360°, 0° verso l’alto e 90° verso destra. Colori: #RRGGBB. Posizioni e opacità: 0–100%. Posizioni uguali creano transizioni nette. Solo sfumature lineari; nessuna importazione CSS."
+        },
+        {
+          "question": "Che cosa contiene l’esportazione?",
+          "answer": "La scacchiera mostra la trasparenza e non fa parte del CSS esportato."
+        }
+      ]
+    },
+    "css-cubic-bezier": {
+      "introduction": "Crea curve di easing CSS, confronta le impostazioni, simula il tempo e copia o scarica il CSS per transizioni e animazioni.",
+      "usage": [
+        "Compila o imposta Punto di controllo 1: X, Punto di controllo 1: Y, Punto di controllo 2: X e Punto di controllo 2: Y in base al caso, quindi seleziona «Genera CSS».",
+        "X deve essere tra 0 e 1. Questo editor accetta Y da −5 a 5. Usa numeri decimali con un massimo di 4 cifre decimali."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "La curva parte da (0, 0) e termina a (1, 1). Y fuori da 0–1 consente anticipazione o superamento. Il progresso si calcola risolvendo la coordinata temporale, senza trattare il parametro come tempo. Incolla una dichiarazione in una regola CSS e imposta separatamente proprietà e durata."
+        },
+        {
+          "question": "Come si legge l’anteprima?",
+          "answer": "Orizzontale: tempo trascorso. Verticale: avanzamento. P1 e P2 sono punti di controllo; la diagonale tratteggiata è lineare. Muovi il cursore per seguire la curva."
+        }
+      ]
+    },
+    "data-url-parser": {
+      "introduction": "Analizza URL di dati in locale: tipo di media, parametri, Base64 o codifica percentuale, byte e download del contenuto originale. Profilo URL RFC 2397 rigoroso. Codifica come %HH spazi, caratteri non ASCII, # letterale e caratteri esterni all’insieme URL di RFC 2396; ritorni a capo grezzi, frammenti e spazi iniziali o finali sono rifiutati. Il contenuto viene mostrato solo come testo: niente rendering HTML, caricamento immagini, esecuzione script o richieste URL. Il download conserva i byte come data-url-payload.bin; tipo di media e sicurezza del file non vengono verificati.",
+      "usage": [
+        "Compila o imposta URL di dati in base al caso, quindi seleziona «Analizza URL».",
+        "Incolla un URL completo senza spazi iniziali o finali. Massimo: 200000 unità UTF-16; metadati: 2048 caratteri e 50 parametri."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Accetta data:[type/subtype][;name=value][;base64],payload. Il marcatore Base64 deve essere alla fine. Schema, tipo e nomi dei parametri non distinguono maiuscole e minuscole; i nomi duplicati sono rifiutati. Senza tipo si usano text/plain e, salvo sostituzione esplicita, US-ASCII. I valori devono essere ASCII stampabile non vuoto dopo la decodifica percentuale; le stringhe MIME tra virgolette non vengono interpretate."
+        },
+        {
+          "question": "Come vengono trattati il testo e i byte?",
+          "answer": "Le sequenze percentuali restituiscono byte esatti; + resta +. Base64 richiede l’alfabeto standard, il padding necessario e bit di padding a zero; prima vengono decodificate le sequenze percentuali. I contenuti vuoti sono validi. La vista testuale interpreta sempre UTF-8, indipendentemente dal charset dichiarato, e conserva il BOM. Un UTF-8 non valido consente comunque l’esportazione dei byte."
+        }
+      ]
+    },
+    "date-duration-calculator": {
+      "introduction": "Calcola giorni di calendario, settimane e giorni lavorativi tra date, escludendo fine settimana e festività personali.",
+      "usage": [
+        "Compila o imposta Data iniziale, Data finale, Includi data finale e Festività (facoltative) in base al caso, quindi seleziona «Calcola».",
+        "Date gregoriane da 0001-01-01 a 9999-12-31, senza fuso orario: l’ora legale non influisce sul risultato.",
+        "Una data AAAA-MM-GG per riga, fino a 10.000 righe (120.000 caratteri). Le righe vuote sono ignorate. Duplicati, fine settimana e festività fuori intervallo non vengono sottratti due volte."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "I giorni lavorativi sono dal lunedì al venerdì meno le festività inserite. Le festività non vengono caricate automaticamente e i fine settimana di lavoro compensativo sono esclusi."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Conta la data iniziale ed esclude quella finale. Date uguali danno 0 giorni."
+        }
+      ]
+    },
+    "dependency-sorter": {
+      "introduction": "Ordina localmente un grafo JSON in una sequenza di esecuzione e livelli paralleli, oppure individua dipendenze circolari. I prerequisiti vengono prima. Le attività pronte a ogni passaggio formano un livello, ordinato per unità UTF-16. Maiuscole e spazi sono significativi. I prerequisiti ripetuti contano una volta. I livelli ignorano durata e conflitti di risorse; non viene eseguita alcuna attività.",
+      "usage": [
+        "Compila o imposta Mappa delle dipendenze (JSON) in base al caso, quindi seleziona «Ordina dipendenze».",
+        "Usa un oggetto JSON: ogni chiave è un’attività e il suo array di stringhe elenca i prerequisiti. Dichiara tutte le attività; usa un array vuoto se non hanno prerequisiti."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa significa il ciclo segnalato?",
+          "answer": "Ogni freccia significa «richiede». Il nodo ripetuto chiude il ciclo. Correggilo e ripeti l’ordinamento; potrebbero esistere altri cicli."
+        },
+        {
+          "question": "Che cosa contiene l’esportazione?",
+          "answer": "Il rapporto usa le chiavi tecniche nodes, edges, order, layers e cycle. In caso di cicli, order e layers sono null; non viene esportata una sequenza parziale."
+        }
+      ]
+    },
+    "docker-image-reference": {
+      "introduction": "Analizza localmente registro, repository, tag e digest di un’immagine Docker. Completa i valori predefiniti di Docker Hub e copia o scarica riferimenti normalizzati e JSON. Spazi ASCII, tabulazioni e ritorni a capo esterni vengono rimossi. Spazi interni, URL, comandi, schemi, credenziali, nomi Unicode e identificatori di zona IPv6 sono rifiutati. L’elaborazione è locale, senza richieste ai registri né salvataggio degli input. La sintassi non verifica esistenza, contenuto del digest, firme o attendibilità. Un digest fissa il contenuto; un tag può cambiare.",
+      "usage": [
+        "Compila o imposta Riferimento immagine in base al caso, quindi seleziona «Analizza riferimento».",
+        "Inserisci un nome immagine, non un URL o un comando. Massimo 1024 unità UTF-16; nome normalizzato registro/repository: 255 caratteri."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "I percorsi usano lettere ASCII minuscole e cifre, con / tra i componenti. All’interno sono ammessi ., _, __ o più trattini tra lettere/cifre. I tag distinguono maiuscole e minuscole, hanno 1–128 caratteri ASCII e iniziano con lettera, cifra o trattino basso. I digest supportano solo sha256 minuscolo (64 cifre esadecimali) e sha512 (128)."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Il primo componente indica un registro se contiene un punto, due punti o una maiuscola, oppure se è localhost. Sono supportati nomi DNS, IPv4 e IPv6 tra parentesi quadre, con porta facoltativa 1–65535. L’host diventa minuscolo, IPv6 viene compresso e la porta perde gli zeri iniziali. index.docker.io senza porta diventa docker.io; ai repository Docker Hub con un solo componente viene aggiunto library/. In assenza di tag e digest viene aggiunto latest. Se sono presenti entrambi, la destinazione mantiene il digest e omette il tag. Un host di registro con un solo componente e senza porta mantiene le maiuscole originali per non essere interpretato come namespace Docker Hub."
+        }
+      ]
+    },
+    "email-header-decoder": {
+      "introduction": "Decodifica localmente oggetti e nomi RFC 2047, con Base64, codifica Q e diagnostica del set di caratteri di ogni parola. Decodifica solo testo. Non analizza messaggi completi né verifica dove siano ammesse parole codificate nella sintassi di indirizzi o intestazioni, non autentica mittenti, non visualizza HTML e non ripulisce testo per intestazioni in uscita. Il quoted-printable del corpo MIME è un formato separato.",
+      "usage": [
+        "Compila o imposta Valore dell’intestazione in base al caso, quindi seleziona «Decodifica intestazione».",
+        "Incolla un oggetto o un nome visualizzato. Le righe di continuazione devono iniziare con spazio o tabulazione; il normale testo Unicode viene conservato."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Supporta parole RFC 2047 =?charset?B?Base64?= e =?charset?Q?text?=. In Q, il trattino basso indica uno spazio e =HH un byte. Gli spazi tra parole codificate adiacenti vengono rimossi; il resto è conservato. Limiti: 20000 unità UTF-16, 100 parole e 75 caratteri ASCII per parola. Dati vuoti e sequenze malformate vengono rifiutati senza esportare risultati parziali."
+        },
+        {
+          "question": "Come vengono trattati il testo e i byte?",
+          "answer": "Usa TextDecoder del browser in modalità rigorosa: UTF-8, Windows-1252, Shift_JIS, GB18030 e altre etichette supportate. ASCII/us-ascii rifiuta byte superiori a 127. Le altre etichette seguono WHATWG: ISO-8859-1 viene risolto in Windows-1252. Il rapporto mostra entrambe le etichette. Set non supportati e sequenze non valide generano errori; il BOM viene conservato."
+        }
+      ]
+    },
+    "etag-checker": {
+      "introduction": "Confronta gli ETag per If-Match e If-None-Match e verifica corrispondenze forti o deboli ed esiti 304 e 412. Valuta una sola condizione secondo RFC 9110, non una risposta HTTP completa. Deseleziona l’esistenza per provare una risorsa assente. Massimo 100 tag, 512 caratteri per tag e 8192 per campo; gli elementi vuoti sono rifiutati. Il JSON usa nomi e valori tecnici.",
+      "usage": [
+        "Compila o imposta La risorsa esiste e ha un ETag, ETag attuale del server, Condizione della richiesta, Valore dell’intestazione condizionale e Metodo della richiesta in base al caso, quindi seleziona «Verifica condizione».",
+        "Inserisci solo i valori, senza nomi delle intestazioni. Usa tag tra virgolette, W/ facoltativo o * da solo. Le maiuscole sono significative."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "If-Match usa il confronto forte: nessun tag può essere debole. If-None-Match usa il confronto debole e ignora W/. Una corrispondenza produce 304 per GET/HEAD e 412 per gli altri metodi."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Proseguire non implica un 200: valgono anche altre precondizioni, autorizzazioni e il comportamento del server."
+        }
+      ]
+    },
+    "floating-point-converter": {
+      "introduction": "Converti decimali in bit IEEE 754 a 32 o 64 bit e decodifica parole esadecimali o binarie. Esamina segno, esponente, frazione e valori speciali nel browser.",
+      "usage": [
+        "Compila o imposta Precisione, Formato di ingresso e Valore in ingresso in base al caso, quindi seleziona «Converti».",
+        "Il decimale accetta punto, notazione scientifica, NaN e ±Infinity (con + o -). Servono esattamente 8 o 16 cifre esadecimali oppure 32 o 64 bit. Sono ammessi prefissi 0x/0b, maiuscole e spazi esterni, ma non separatori interni. Limite: 200 unità UTF-16."
+      ],
+      "faq": [
+        {
+          "question": "Qual è la precisione del risultato?",
+          "answer": "Il decimale viene prima interpretato come binary64 JavaScript, poi arrotondato a binary32 se selezionato (al più vicino, parità al numero pari). Valori molto piccoli possono diventare zero; l’overflow binary32 produce infinito. I letterali decimali fuori dall’intervallo finito binary64 sono rifiutati. Il decimale mostrato ricostruisce il valore, ma non è un’espansione decimale esatta. La decodifica conserva i bit di NaN; la codifica usa un NaN silenzioso fisso."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le parole iniziano con il byte/bit più significativo, indipendentemente dal dispositivo. Valore finito non nullo = (−1)^segno × significando × 2^esponente. I normali iniziano per 1; i subnormali per 0, con esponente −126 o −1022. Qui l’esponente non si applica a zero o ai valori speciali."
+        }
+      ]
+    },
+    "fraction-calculator": {
+      "introduction": "Somma, sottrai, moltiplica o dividi frazioni e decimali finiti in modo esatto, con frazioni ridotte, numeri misti e decimali periodici. Utilizza aritmetica intera esatta nel browser. Non supporta notazione scientifica, virgole decimali, numeri misti in ingresso o espressioni. I dati restano su questa pagina.",
+      "usage": [
+        "Compila o imposta Primo valore, Operazione e Secondo valore in base al caso, quindi seleziona «Calcola».",
+        "Usa interi ASCII, frazioni con numeratore e denominatore interi o decimali con il punto. Sono ammessi segni e spazi intorno alla barra. Massimo 500 caratteri per campo e 200 cifre per componente di frazione o decimale. Premi Invio per calcolare."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le parentesi indicano il periodo decimale. Il segno meno di un numero misto si applica all’intero valore. Gli interi sono mostrati senza denominatore."
+        },
+        {
+          "question": "Qual è la precisione del risultato?",
+          "answer": "Il decimale viene troncato dopo 100 cifre decimali, senza arrotondamento; la frazione rimane esatta."
+        }
+      ]
+    },
+    "gcd-lcm-calculator": {
+      "introduction": "Calcola localmente il massimo comune divisore e il minimo comune multiplo di più interi, inclusi numeri negativi e zero. Copia o scarica risultati esatti e resoconti. I calcoli esatti BigInt avvengono nel browser. Gli input non vengono salvati né inviati. I resoconti contengono gli interi normalizzati con segno nell’ordine originale, duplicati inclusi. JSON usa i campi fissi numbers, gcd e lcm; tutti gli interi sono stringhe per preservare la precisione.",
+      "usage": [
+        "Compila o imposta Numeri interi, uno per riga in base al caso, quindi seleziona «Calcola MCD e mcm».",
+        "Inserisci da 2 a 50 interi, uno per riga. Massimo 100 cifre per intero, 50 righe comprese quelle vuote e 12.000 unità UTF-16 totali."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "I risultati sono non negativi e si basano sui valori assoluti. Il MCD è il massimo comune divisore; per convenzione MCD(0, 0) = 0. Senza zeri, il mcm è il più piccolo multiplo comune positivo. Se un valore è zero, il mcm è 0. Riduzione euclidea: mcm(a, b) = |a ÷ MCD(a, b) × b| per a e b diversi da zero."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Usa cifre decimali ASCII con segno + o - facoltativo. Gli spazi e le tabulazioni ai bordi vengono rimossi; le righe vuote vengono ignorate. Gli zeri iniziali sono ammessi e contano nel limite di 100 cifre. Virgole, frazioni, esponenti e cifre non ASCII non sono ammessi. I numeri di riga includono le righe vuote."
+        }
+      ]
+    },
+    "geohash-converter": {
+      "introduction": "Converti latitudine e longitudine in Geohash o consulta centro, confini e poligono GeoJSON di una cella, tutto in locale. Funziona in locale, senza servizi di mappe né richiesta di posizione. Ogni campo accetta al massimo 100 unità UTF-16. La lunghezza determina la risoluzione della griglia, non la precisione GPS.",
+      "usage": [
+        "Compila o imposta Operazione, Latitudine (°), Longitudine (°), Lunghezza del codice (1–12) e Geohash in base al caso, quindi seleziona «Converti».",
+        "Usa gradi decimali con il punto; i valori negativi indicano sud o ovest. Latitudine: da −90 a 90; longitudine: da −180 a 180. Niente gradi/minuti/secondi o notazione scientifica. Ctrl/Cmd+Invio converte.",
+        "Inserisci 1–12 caratteri Geohash standard. Sono ammesse maiuscole e spazi esterni, ma non spazi interni."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Il centro approssima il punto originale; la decodifica non ne recupera le coordinate esatte. Confini e dimensioni sono in gradi, non in metri."
+        },
+        {
+          "question": "Che cosa contiene l’esportazione?",
+          "answer": "GeoJSON usa l’ordine longitudine, latitudine. Il file contiene un poligono chiuso in senso antiorario, con riquadro di delimitazione, codice e centro."
+        }
+      ]
+    },
+    "har-analyzer": {
+      "introduction": "Esamina localmente richieste HAR, errori HTTP, risposte lente e dimensioni dei corpi. Importa un file o incolla JSON, poi copia o scarica il rapporto. Ogni time deve essere un numero finito tra 0 e 86.400.000 millisecondi. Il massimo è la durata della singola richiesta più lenta, non il tempo di caricamento della pagina. Le richieste sovrapposte non vengono sommate. Non vengono analizzate cascata o fasi temporali.",
+      "usage": [
+        "Compila o imposta JSON HAR e Importa un file HAR o JSON in base al caso, quindi seleziona «Analizza HAR».",
+        "Massimo 2.000.000 di unità UTF-16 o 2.000.000 di byte per file, 1.000 richieste e 4.096 caratteri per URL. I file devono usare UTF-8."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le dimensioni provengono da response.bodySize in byte, escluse le intestazioni; non rappresentano il traffico totale né il contenuto decodificato. -1 significa sconosciuto. Le dimensioni note devono essere interi sicuri (0–9007199254740991); la somma esatta viene esportata come stringa decimale. I nomi host sono normalizzati e contati senza le porte."
+        },
+        {
+          "question": "Che cosa contiene l’esportazione?",
+          "answer": "La tabella mostra prima le richieste più lente; a parità di durata conserva l’ordine originale. I filtri riguardano solo la tabella. Entrambe le esportazioni includono tutte le richieste nell’ordine originale, senza intestazioni, cookie o corpi. Le chiavi JSON sono fisse; le dimensioni sconosciute e la durata massima di un log vuoto sono null. Gli URL e le maiuscole dei metodi restano invariati. Nessun URL viene visitato."
+        }
+      ]
+    },
+    "hkdf-generator": {
+      "introduction": "Deriva chiavi localmente con HKDF (RFC 5869), SHA-256/384/512, sale e contesto. Copia o scarica la chiave esadecimale, Base64 e un rapporto. HKDF deriva chiavi da materiale esistente; non rafforza password e non cifra dati. Usa sale, contesto e lunghezza previsti dal protocollo. Il rapporto esclude i contenuti inseriti ma include le chiavi derivate.",
+      "usage": [
+        "Compila o imposta Codifica di ingresso (tutti e tre i campi), Materiale di chiave iniziale (IKM), Sale (facoltativo), Contesto / info (facoltativo), Hash HMAC e Lunghezza di uscita (byte) in base al caso, quindi seleziona «Deriva chiave».",
+        "Massimo 10000 unità UTF-16 per campo dati; uscita di 1–1024 byte. Richiede HTTPS o localhost. Il contesto / info non deve superare 1024 byte dopo la codifica."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono trattati il testo e i byte?",
+          "answer": "La codifica si applica a IKM, sale e info. Il testo usa UTF-8 senza rimuovere spazi né normalizzare Unicode; le terminazioni di riga diventano LF. La codifica esadecimale accetta coppie di cifre e spazi ASCII, tabulazioni, CR e LF, senza prefisso 0x."
+        },
+        {
+          "question": "Che cosa accade se i dati o i valori sono vuoti?",
+          "answer": "Il sale vuoto equivale, secondo RFC 5869, a una sequenza di byte nulli lunga quanto l’hash. Il contesto può essere vuoto. Vengono eseguite sia estrazione sia espansione; non si accetta una PRK precalcolata. L’esempio è il caso di test 1 SHA-256 di RFC 5869."
+        }
+      ]
+    },
+    "hsts-analyzer": {
+      "introduction": "Analizza localmente sintassi di Strict-Transport-Security, max-age esatto, sottodomini e direttive di precaricamento. Non vengono inviate richieste. Si verifica solo il testo incollato, senza controllare server reale, trasporto, stato del browser o elenco di precaricamento. Non vengono generati consigli di distribuzione.",
+      "usage": [
+        "Compila o imposta Valore di Strict-Transport-Security in base al caso, quindi seleziona «Analizza criterio».",
+        "Incolla solo il valore di una singola intestazione, senza nome né interruzioni di riga."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Un max-age positivo chiede al browser di ricordare HTTPS per un dominio dopo una risposta HTTPS valida; il browser può limitare la durata. Zero richiede la rimozione del criterio dinamico di questo host, senza eliminare quello ereditato da un dominio padre o una voce precaricata. includeSubDomains non ha effetto con max-age zero."
+        },
+        {
+          "question": "L’intestazione HSTS soddisfa i requisiti di precaricamento?",
+          "answer": "Il controllo delle sole direttive di precaricamento richiede max-age ≥ 31536000, includeSubDomains e preload senza valore. Superarlo non dimostra idoneità o inclusione: certificati, reindirizzamenti, tutti i sottodomini e altri requisiti di invio vanno verificati separatamente. preload con un valore non soddisfa la condizione."
+        }
+      ]
+    },
+    "http-header-parser": {
+      "introduction": "Analizza localmente header di richieste o risposte HTTP. Conserva i campi ripetuti ed esporta JSON ordinato o raggruppato.",
+      "usage": [
+        "Compila o imposta Header HTTP originali e Struttura JSON in base al caso, quindi seleziona «Analizza header».",
+        "Massimo 100.000 unità UTF-16 e 2000 campi. Accetta terminazioni di riga CRLF o LF."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "La prima riga può essere una riga di richiesta/stato HTTP/1.0, HTTP/1.1, HTTP/2 o HTTP/3 (anche 2.0/3.0). Ogni campo usa Nome: valore con un nome composto da caratteri token HTTP ASCII, senza spazi prima dei due punti. Spazi/tabulazioni esterni ai valori vengono rimossi; valori vuoti, spazi interni, due punti e virgole restano invariati. L’output ordinato conserva ordine e maiuscole. Quello raggruppato usa nomi minuscoli e un array per nome, mantenendo l’ordine dei valori ripetuti senza dividerli o unirli sulle virgole."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Incolla un solo blocco: una riga vuota termina gli header. Corpi, risposte multiple, vecchie righe ripiegate e pseudo-header HTTP/2/3 sono rifiutati. Questo strumento esamina testo; non invia richieste e non verifica la semantica dei singoli campi. I valori non vengono decodificati né oscurati."
+        }
+      ]
+    },
+    "http-link-parser": {
+      "introduction": "Analizza localmente i link di paginazione e precaricamento di un’intestazione HTTP Link. Esamina destinazioni e parametri, poi copia o scarica il valore normalizzato e il JSON. Controlla solo struttura del campo, caratteri URI ed escape percentuali. Accetta riferimenti vuoti e relativi. Non risolve né convalida completamente gli URI, non verifica relazioni registrate o precaricamento e non decodifica parametri estesi. Le destinazioni non vengono aperte o richieste; gli input non vengono salvati o inviati. Campi JSON: links, target, parameters, name, value e normalized.",
+      "usage": [
+        "Compila o imposta Intestazione Link o valore del campo in base al caso, quindi seleziona «Analizza intestazione Link».",
+        "Un valore di campo, con prefisso Link: facoltativo. Solo ASCII; massimo 16.384 caratteri, 100 link e 50 parametri per link."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Separa i link con virgole e racchiudi ogni destinazione tra <…>. Virgole e punti e virgola nelle destinazioni o nei valori tra virgolette restano invariati. Usa una sola riga; intestazioni ripiegate, elementi vuoti e separatori finali vengono rifiutati."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "I nomi dei parametri diventano minuscoli; testo delle destinazioni, valori, ordine e destinazioni ripetute sono preservati. Gli escape tra virgolette vengono decodificati e le virgolette normalizzate. Nomi duplicati nello stesso link vengono rifiutati senza distinguere maiuscole e minuscole. Sono ammessi parametri senza valore: JSON usa null per questi e \"\" per valori vuoti tra virgolette."
+        }
+      ]
+    },
+    "http-range-parser": {
+      "introduction": "Risolvi le richieste HTTP Range in base a una dimensione nota. Esamina localmente intervalli inclusivi, suffissi e valori Content-Range. Ordine e sovrapposizioni sono conservati; i byte sovrapposti sono contati più volte. Il calcolo non prevede la risposta: il server può ignorare Range o rifiutare troppi intervalli. Non vengono inviati richieste né generati corpi multipart.",
+      "usage": [
+        "Compila o imposta Intestazione di richiesta Range e Dimensione totale della rappresentazione in byte in base al caso, quindi seleziona «Analizza intervalli».",
+        "Incolla un elenco bytes=, con prefisso Range: facoltativo. Supporta inizio-fine, inizio- e -suffisso. Massimo 2000 caratteri, 50 intervalli e 30 cifre per posizione. Ctrl/Cmd+Invio avvia l’analisi.",
+        "Usa un intero non negativo di massimo 30 cifre. Zero indica una risorsa vuota. Usa la lunghezza completa della rappresentazione scelta, non quella del corpo della risposta."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le posizioni iniziano da zero e includono entrambi gli estremi. Le posizioni finali oltre la dimensione vengono troncate. Un suffisso troppo grande seleziona l’intera risorsa. Elementi vuoti e intervalli invertiti vengono rifiutati."
+        },
+        {
+          "question": "Che cosa succede se vengono restituiti più intervalli?",
+          "answer": "Più intervalli restituiti insieme richiedono multipart/byteranges. Ogni parte ha il proprio Content-Range; il risultato non ha un unico Content-Range globale."
+        }
+      ]
+    },
+    "iban-validator": {
+      "introduction": "Controlla localmente lunghezza nazionale e cifre MOD 97 dell’IBAN, normalizza gli spazi ed esporta un rapporto.",
+      "usage": [
+        "Compila o imposta IBAN in base al caso, quindi seleziona «Verifica».",
+        "Sono ammesse le minuscole ASCII. Spazi, tabulazioni, a capo e spazi non separabili vengono rimossi. Altri segni e lettere Unicode vengono rifiutati. Massimo 200 caratteri. Premi Invio per verificare."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Controlla solo il formato alfanumerico di base, la lunghezza del paese in elenco e MOD 97-10. Non controlla gli schemi BBAN nazionali, i codici bancari, l’esistenza del conto o la possibilità di ricevere pagamenti. I dati restano nella pagina; la cronologia salva solo il nome dello strumento."
+        },
+        {
+          "question": "Quali paesi sono supportati?",
+          "answer": "Sono supportati solo i codici paese qui sotto. Un paese assente non indica un IBAN non valido. Le lunghezze seguono il registro IBAN SWIFT; verifica le regole nazionali attuali con la banca."
+        }
+      ]
+    },
+    "idn-converter": {
+      "introduction": "Converti domini Unicode e Punycode in locale, esamina le etichette DNS e copia o scarica il risultato. I nomi Unicode possono sembrare uguali pur indicando domini diversi. Non vengono verificati DNS, registrazione, proprietà o sicurezza. Non vengono inviate richieste di rete.",
+      "usage": [
+        "Compila o imposta Nome di dominio in base al caso, quindi seleziona «Converti dominio».",
+        "Inserisci un dominio Unicode o ASCII, senza URL, porta o percorso. Gli spazi iniziali e finali vengono ignorati."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Usa l’implementazione URL del browser per la mappatura IDNA non transizionale UTS #46, poi decodifica le etichette xn-- secondo RFC 3492. Maiuscole, caratteri a larghezza intera e punti alternativi possono essere normalizzati. Il risultato Unicode è il nome normalizzato, non necessariamente la grafia originale."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Massimo 4096 unità UTF-16. Ogni etichetta DNS ASCII deve avere 1–63 byte e contenere lettere, cifre o trattini interni. Il nome ASCII completo è limitato a 253 byte, escluso il punto radice finale facoltativo. Sono accettati nomi con una sola etichetta, ma non IP o caratteri jolly. Si applicano le regole host URL del browser: le etichette finali numeriche possono essere rifiutate perché interpretate come sintassi IPv4."
+        }
+      ]
+    },
+    "ini-json-converter": {
+      "introduction": "Converti configurazioni INI e JSON localmente, preservando stringhe e sezioni. Copia o scarica il risultato.",
+      "usage": [
+        "Compila o imposta Direzione di conversione e Configurazione in ingresso in base al caso, quindi seleziona «Converti».",
+        "Massimo 100.000 unità UTF-16 e 5000 voci, sezioni incluse."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Dialetto INI: key=value, [section] e commenti su riga intera con ; o #. I nomi distinguono maiuscole e minuscole; i punti sono letterali. I valori restano stringhe. Si eliminano gli spazi esterni dai valori senza virgolette; #, ; e barre inverse nei valori sono letterali. Le virgolette doppie usano escape JSON. I commenti finali non vengono interpretati. Sezioni ripetute e chiavi duplicate sono rifiutate; commenti e formattazione non sono conservati."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "JSON deve essere un oggetto di stringhe e sezioni contenenti stringhe. Numeri, booleani, null, array e ulteriori livelli non sono ammessi. INI generato racchiude tutti i valori tra virgolette con escape JSON; verifica il supporto nel lettore di destinazione. Gli oggetti JSON vuoti producono un INI con un solo commento."
+        }
+      ]
+    },
+    "integer-root": {
+      "introduction": "Calcola localmente radici quadrate, cubiche e n-esime intere di grandi numeri. Verifica le potenze perfette e copia o scarica radice, resto e risultati JSON. Il calcolo intero esatto avviene localmente, senza richieste né salvataggio dei dati inseriti. Il JSON contiene value, degree, root, power (radiceⁿ), remainder e perfect. Tutti gli interi tranne degree sono stringhe decimali per preservare la precisione.",
+      "usage": [
+        "Compila o imposta Intero non negativo (N) e Indice della radice (n) in base al caso, quindi seleziona «Calcola radice intera».",
+        "Fino a 1000 cifre decimali, inclusi gli zeri iniziali; indice da 2 a 100. Limiti: 1200 caratteri per N e 100 per n."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Il risultato r è l’unico intero non negativo per cui rⁿ ≤ N < (r + 1)ⁿ. Il resto è N − rⁿ, non la parte decimale della radice. Zero e uno sono validi. Non vengono calcolate approssimazioni decimali né radici negative o complesse."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Usa solo cifre decimali ASCII. Spazi, tabulazioni e ritorni a capo esterni vengono rimossi; gli zeri iniziali vengono normalizzati. Segni, spazi interni, separatori e notazione scientifica non sono ammessi."
+        }
+      ]
+    },
+    "ipv6-subnet-calculator": {
+      "introduction": "Calcola localmente intervalli CIDR IPv6, il numero esatto di indirizzi e gli indirizzi normalizzati.",
+      "usage": [
+        "Compila o imposta Indirizzo IPv6 / prefisso in base al caso, quindi seleziona «Calcola sottorete».",
+        "Usa un indirizzo IPv6 con /0–/128, senza zeri iniziali nel prefisso. Sono accettati indirizzi compressi e suffissi IPv4; non parentesi quadre, porte o ID di zona. Massimo 256 caratteri."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "IPv6 non ha un indirizzo broadcast. Il totale include tutti gli indirizzi senza sottrarre quelli riservati né stimare gli host utilizzabili. I suffissi IPv4 sono mostrati in esadecimale; lo scostamento parte da zero."
+        },
+        {
+          "question": "Che cosa controllare se i dati inseriti vengono rifiutati?",
+          "answer": "Indirizzo IPv6 non valido. Controlla i gruppi e la compressione con doppio due punti."
+        }
+      ]
+    },
+    "isbn-converter": {
+      "introduction": "Verifica localmente ISBN-10 e ISBN-13, controlla la cifra finale e converte i formati compatibili.",
+      "usage": [
+        "Compila o imposta Codice ISBN del libro in base al caso, quindi seleziona «Verifica e converti».",
+        "Inserisci un ISBN di 10 o 13 caratteri. Spazi ASCII e trattini vengono ignorati; è accettata una x finale. Massimo 100 caratteri. Premi Invio per verificare."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "ISBN-10 usa il modulo 11 (X vale 10); ISBN-13 alterna i pesi 1 e 3. La conversione ricalcola la cifra di controllo e conserva gli zeri iniziali."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Controlla solo formato e cifra di controllo, non l’assegnazione del numero né l’esistenza del libro. Non cerca titoli e non aggiunge trattini per gruppo di registrazione. Ometti l’etichetta ISBN; ISBN-13 deve iniziare con 978 o 979."
+        }
+      ]
+    },
+    "iso-duration-converter": {
+      "introduction": "Converti durate ISO 8601 con unità fisse in secondi e millisecondi esatti oppure crea una durata dai secondi, direttamente nel browser.",
+      "usage": [
+        "Compila o imposta Direzione di conversione, Durata ISO 8601 e Secondi totali in base al caso, quindi seleziona «Converti».",
+        "Esempi: P2W, P1DT2H, PT90M, -PT0.000001S. Limite: 200 unità UTF-16 e sei cifre decimali nei secondi. Il valore assoluto deve essere inferiore a 10²⁴ secondi."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Usa P/W/D/T/H/M/S maiuscoli. Le settimane devono essere usate da sole. Solo i secondi ammettono decimali (punto o virgola nelle durate; punto nei secondi numerici). Il meno iniziale si applica all’intera durata. Lo zero diventa PT0S e le unità vengono normalizzate."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Solo tempo trascorso fisso: un giorno equivale a 24 ore e una settimana a sette giorni. Anni e mesi di calendario richiedono una data iniziale e vengono rifiutati. Lo strumento non somma durate a date e non considera i cambi dell’ora legale."
+        }
+      ]
+    },
+    "iso-week-calculator": {
+      "introduction": "Converti localmente date del calendario e date settimanali ISO 8601. Trova numero, anno e intervallo lunedì–domenica della settimana; copia o scarica il riepilogo.",
+      "usage": [
+        "Compila o imposta Direzione di conversione, Data del calendario e Data settimanale ISO in base al caso, quindi seleziona «Converti».",
+        "Usa YYYY-MM-DD, con anno da 0001 a 9999. Esempio: 2021-01-01.",
+        "Usa YYYY-Www-D: anno a quattro cifre (0001–9999), settimana a due cifre (01–53) e giorno (1 = lunedì, 7 = domenica). Esempio: 2020-W53-5."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Le settimane ISO iniziano il lunedì. La settimana 1 contiene il 4 gennaio, quindi l’anno settimanale può differire dall’anno del calendario. Si usano date gregoriane senza orari né fusi orari."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Le date convertite devono rientrare in 0001–9999. Al limite superiore, la domenica può mostrare l’anno esteso +010000. Si usa il calendario settimanale ISO, non un calendario locale o fiscale."
+        }
+      ]
+    },
+    "json-duplicate-keys": {
+      "introduction": "Trova localmente chiavi ripetute negli oggetti JSON, anche con escape Unicode equivalenti. Esamina percorsi JSON Pointer, righe e colonne, poi copia o scarica i rapporti. Tutto viene elaborato nel browser, senza salvare o caricare l’input. I rapporti contengono nomi di chiavi decodificati, percorsi e posizioni, senza valori delle proprietà. Il JSON esportato usa nomi di campo inglesi stabili. Si verificano sintassi e nomi ripetuti, non schemi o semantica applicativa.",
+      "usage": [
+        "Compila o imposta Sorgente JSON in base al caso, quindi seleziona «Cerca chiavi duplicate».",
+        "Limiti: 50.000 unità UTF-16, 32 livelli di contenitori, 2.000 valori inclusi i contenitori e 1.024 unità UTF-16 per JSON Pointer."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Accetta un solo valore JSON rigoroso, anche con radice scalare. Commenti, virgole finali e BOM iniziale non sono ammessi. Le chiavi vengono confrontate nello stesso oggetto dopo la decodifica degli escape JSON, senza cambiare maiuscole o normalizzazione Unicode. I valori vengono letti senza convertire numeri o sovrascrivere chiavi. Il JSON non viene corretto né riscritto."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le posizioni indicano le virgolette iniziali delle chiavi e le parentesi graffe iniziali degli oggetti. Righe e colonne partono da 1; le colonne contano unità UTF-16 e gli offset JSON partono da 0. Il riferimento è il testo visualizzato; le interruzioni nel campo diventano LF. JSON Pointer sostituisce ~ con ~0 e / con ~1. Chiavi genitore ripetute possono produrre percorsi uguali: usa la posizione dell’oggetto per distinguere i gruppi. Il conteggio include radice, contenitori e ogni valore di membro o elemento, ma esclude i nomi delle chiavi."
+        }
+      ]
+    },
+    "json-flatten": {
+      "introduction": "Trasforma oggetti JSON annidati in una mappa JSON Pointer e ripristinali localmente, preservando array e numeri esatti.",
+      "usage": [
+        "Compila o imposta Operazione, JSON di input e Formato di output in base al caso, quindi seleziona «Converti».",
+        "Input: fino a 500.000 unità UTF-16. Profondità input/output: 64 contenitori. Percorsi: 4096 unità. Output: 5.000.000 unità."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Si appiattiscono solo gli oggetti; gli array e gli oggetti al loro interno restano intatti. I numeri mantengono la scrittura esatta. Percorsi JSON Pointer: ~ diventa ~0, / diventa ~1 e il percorso vuoto seleziona la radice. I segmenti numerici creano sempre chiavi di oggetto."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "La ricostruzione accetta un oggetto JSON che associa percorsi a scalari, array o oggetti vuoti. Oggetti non vuoti, chiavi duplicate e percorsi sovrapposti sono rifiutati. Una mappa vuota ripristina {}. Percorsi con punti e frammenti URI non sono supportati."
+        }
+      ]
+    },
+    "json-key-sorter": {
+      "introduction": "Ordina ricorsivamente le chiavi degli oggetti JSON mantenendo l’ordine degli array e i numeri esatti.",
+      "usage": [
+        "Compila o imposta JSON di input, Ordine e Formato di output in base al caso, quindi seleziona «Ordina chiavi».",
+        "Fino a 500.000 unità UTF-16 e 64 livelli di annidamento."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono stabiliti l’ordine e la precedenza?",
+          "answer": "Tutti gli oggetti, anche negli array, sono ordinati per unità UTF-16 distinguendo maiuscole e minuscole. Le chiavi numeriche sono ordinate come testo (10 prima di 2). Ordine degli array e scrittura dei numeri restano invariati. Le chiavi duplicate sono rifiutate. Non è canonicalizzazione RFC 8785."
+        },
+        {
+          "question": "Come vengono gestiti i duplicati?",
+          "answer": "Le chiavi duplicate non sono ammesse, anche con escape equivalenti."
+        }
+      ]
+    },
+    "json-lines-converter": {
+      "introduction": "Converti array JSON in JSON Lines (NDJSON) e viceversa preservando la precisione numerica. Importa file locali, copia o scarica il risultato.",
+      "usage": [
+        "Compila o imposta Direzione di conversione in base al caso, quindi seleziona «Converti».",
+        "Converti log e set di dati localmente. Fino a 5 MiB, 50.000 record e 100 livelli di annidamento. La precisione di interi grandi e decimali viene preservata.",
+        "File UTF-8 .json, .jsonl, .ndjson o .txt; fino a 5 MiB. L’estensione seleziona la direzione."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "L’ingresso JSON deve essere un array. Ogni record JSON Lines può essere qualsiasi valore JSON, incluso null o un array. Sono accettati LF, CRLF e un ritorno a capo finale. Le righe vuote ignorate vengono contate. Record non validi e chiavi duplicate con valori diversi interrompono la conversione."
+        },
+        {
+          "question": "Che cosa accade se i dati o i valori sono vuoti?",
+          "answer": "Un array vuoto produce un file JSON Lines vuoto, che puoi comunque scaricare."
+        }
+      ]
+    },
+    "json-merge-patch": {
+      "introduction": "Applica localmente patch RFC 7396 alle configurazioni JSON: unisci oggetti, elimina campi e sostituisci array.",
+      "usage": [
+        "Compila o imposta JSON di destinazione e Patch di unione JSON in base al caso, quindi seleziona «Applica patch».",
+        "Ogni input accetta 500.000 unità di codice UTF-16 e 64 livelli di annidamento. Usa JSON rigoroso senza chiavi duplicate. I numeri grandi mantengono la precisione."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "RFC 7396: gli oggetti vengono uniti ricorsivamente; le patch di array e scalari sostituiscono l’intero valore di destinazione. Una patch oggetto su un valore diverso parte da un oggetto vuoto. La formattazione viene normalizzata."
+        },
+        {
+          "question": "Che effetto ha null in una patch di fusione?",
+          "answer": "Un membro null elimina il campo; non può impostarlo a null. Una patch null alla radice sostituisce l’intero documento con null. Questo strumento applica patch di unione, non array di operazioni JSON Patch (RFC 6902)."
+        }
+      ]
+    },
+    "json-patch": {
+      "introduction": "Applica localmente JSON Patch RFC 6902: aggiungi, elimina, sostituisci, sposta, copia e verifica valori JSON senza perdere precisione numerica.",
+      "usage": [
+        "Compila o imposta JSON di destinazione e Operazioni patch (array JSON) in base al caso, quindi seleziona «Applica patch».",
+        "Per ogni input: 500.000 unità UTF-16; 64 livelli; fino a 200 operazioni. Percorsi: 4.096 unità. Budget risultato: 2.000.000 di unità e limite complessivo di elaborazione."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Le operazioni seguono l’ordine indicato. I percorsi usano /, ~1 per la barra e ~0 per la tilde; il percorso vuoto indica la radice. add inserisce negli array, /- accoda. Un errore interrompe la patch senza risultato parziale."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "add / replace / test richiedono value, anche null. move / copy richiedono from. Il genitore deve esistere; remove / replace richiedono un valore esistente. Dopo aver rimosso la radice, aggiungila con add. I frammenti URI non sono accettati."
+        }
+      ]
+    },
+    "json-pointer": {
+      "introduction": "Estrai un valore JSON esatto con puntatori RFC 6901 o frammenti URI, mantenendo localmente la precisione numerica.",
+      "usage": [
+        "Compila o imposta Documento JSON e JSON Pointer o frammento URI in base al caso, quindi seleziona «Risolvi puntatore».",
+        "Vuoto o # seleziona la radice. / seleziona una chiave vuota; ~1 indica / e ~0 indica ~. Sono accettati frammenti come #/a%20b."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Gli indici partono da 0; zeri iniziali e - non sono validi negli array. Le chiavi sono esatte e distinguono maiuscole e minuscole; gli spazi vengono conservati. Le stringhe mantengono le virgolette JSON. Le chiavi duplicate sono rifiutate e i numeri mantengono la precisione."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Limiti: 500.000 unità UTF-16 di JSON, 4096 per il puntatore e 64 livelli di annidamento."
+        }
+      ]
+    },
+    "levenshtein-calculator": {
+      "introduction": "Confronta due testi brevi in locale: calcola distanza di modifica e somiglianza, esamina l’allineamento e copia o scarica il rapporto.",
+      "usage": [
+        "Compila o imposta Testo di origine e Testo di destinazione in base al caso, quindi seleziona «Calcola distanza».",
+        "Massimo 256 punti di codice Unicode per testo. Spazi e ritorni a capo contano. Il testo vuoto è ammesso."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Ogni inserimento, eliminazione o sostituzione costa 1. I punti di codice uguali costano 0. Maiuscole e minuscole sono distinte; i testi non vengono rifilati né normalizzati. Una trasposizione non è una singola operazione."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Somiglianza = 1 − distanza / lunghezza del testo più lungo in punti di codice, espressa in percentuale e arrotondata a due decimali. Due testi vuoti hanno somiglianza del 100%. Il valore non misura la somiglianza semantica o linguistica."
+        }
+      ]
+    },
+    "luhn-checker": {
+      "introduction": "Verifica le somme di controllo di più identificativi o aggiungi cifre Luhn in locale. Mantiene gli zeri iniziali ed esporta i risultati in TSV.",
+      "usage": [
+        "Compila o imposta Operazione e Numeri, uno per riga in base al caso, quindi seleziona «Calcola».",
+        "Fino a 100.000 unità UTF-16 e 2000 righe non vuote. Le righe vuote e gli spazi ASCII vengono ignorati; i trattini rimossi."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "La verifica accetta 2–64 cifre ASCII, inclusa la cifra di controllo finale. La generazione accetta 1–63 cifre senza di essa. Gli zeri iniziali e le righe duplicate sono mantenuti. Tabulazioni, altri separatori e cifre non ASCII non sono ammessi. Le colonne sono separate da tabulazioni; i numeri di riga si riferiscono al testo originale."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Luhn verifica solo una somma di controllo. Il superamento non conferma emissione, titolarità o validità del conto. Anche i numeri composti solo da zeri possono superarlo. Usa identificativi di esempio per i test."
+        }
+      ]
+    },
+    "mac-address-converter": {
+      "introduction": "Normalizza indirizzi MAC a 48 bit, converti i formati e controlla i bit di indirizzo e l’identificatore EUI-64 modificato. Solo indirizzi a 48 bit; limite: 100 unità UTF-16. Nessuna ricerca del produttore o verifica del dispositivo. I flag descrivono bit, non la proprietà effettiva o l’unicità mondiale.",
+      "usage": [
+        "Compila o imposta Indirizzo MAC, Formato di uscita e Maiuscole e minuscole in base al caso, quindi seleziona «Converti».",
+        "Accetta 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E o 001A2B3C4D5E. Ignora maiuscole e spazi esterni. Ctrl/Cmd+Invio converte."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Il bit meno significativo del primo ottetto è I/G (0 = individuale, 1 = gruppo); il successivo è U/L (0 = globale, 1 = locale). Anche il broadcast ha il bit di gruppo impostato."
+        },
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "EUI-64 modificato inserisce FF:FE al centro e inverte il bit U/L (XOR 02). È una conversione meccanica, non un indirizzo IPv6 assegnato. Gli indirizzi nulli e di gruppo non sono adatti come identificatori unicast; IPv6 moderno può usare identificatori per la privacy."
+        }
+      ]
+    },
+    "mailto-link-builder": {
+      "introduction": "Crea link mailto e link email HTML con destinatari, copia, copia nascosta, oggetto e messaggio direttamente nel browser. Nomi utente ASCII in formato dot-atom: massimo 64 caratteri. Nomi DNS: massimo 63 caratteri per segmento; sono ammessi nomi con un solo segmento. Ogni indirizzo può contenere 254 caratteri. Non sono supportati nomi visualizzati, nomi utente tra virgolette, domini letterali e separatori punto e virgola. Limiti: 100 destinatari totali; 4000 unità UTF-16 per campo indirizzi, 1000 per l’oggetto e 20000 per il corpo.",
+      "usage": [
+        "Compila o imposta A, Oggetto e Corpo del messaggio in base al caso, quindi seleziona «Crea link email».",
+        "Separa gli indirizzi con virgole. Inserisci almeno un indirizzo in A, CC o BCC. Sono accettati solo indirizzi ASCII senza nome; usa Punycode per i domini internazionali."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa succede ai miei dati?",
+          "answer": "Chiunque possa leggere il link vede tutto il contenuto, inclusi gli indirizzi BCC. La copia nascosta non nasconde un indirizzo inserito in una pagina web. Non vengono inviate email né verificati gli indirizzi."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Per usare il link serve un programma di posta configurato. Limiti di lunghezza e campi supportati variano tra i programmi; i messaggi lunghi potrebbero essere troncati. Gli allegati non sono supportati."
+        }
+      ]
+    },
+    "modular-inverse-calculator": {
+      "introduction": "Calcola esattamente un inverso modulare, il massimo comune divisore e i coefficienti di Bézout di due interi.",
+      "usage": [
+        "Compila o imposta Intero (a) e Modulo (m) in base al caso, quindi seleziona «Calcola».",
+        "Usa interi decimali con cifre ASCII e segno + o - facoltativo. Il modulo deve essere almeno 2. Massimo 200 cifre e 500 caratteri per campo, spazi inclusi. Premi Invio per calcolare."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "L’inverso b soddisfa a × b ≡ 1 (mod m). Esiste se e solo se gcd(a, m) = 1. I coefficienti soddisfano a × x + m × y = gcd(a, m)."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Calcolo esatto locale con BigInt e algoritmo euclideo esteso. Sono ammessi a negativi e zeri iniziali. Decimali, notazione scientifica, esadecimali ed espressioni non sono supportati. I dati restano in questa pagina."
+        }
+      ]
+    },
+    "morse-code-translator": {
+      "introduction": "Converti il testo in codice Morse internazionale o decodifica punti e linee nel browser, con tabella dei caratteri ed errori precisi.",
+      "usage": [
+        "Compila o imposta Direzione della conversione, Testo da codificare e Codice Morse da decodificare in base al caso, quindi seleziona «Converti».",
+        "Usa A–Z, 0–9 e la punteggiatura della tabella. Sono ammesse le minuscole. Spazi, tabulazioni e interruzioni di riga separano le parole. Ctrl/Cmd+Invio converte.",
+        "Separa le lettere con spazi, tabulazioni o interruzioni di riga e le parole con una / isolata. Esempio: ... --- ... / .... .. . La barra letterale è -..-."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Morse internazionale (ITU-R M.1677). La decodifica restituisce lettere maiuscole. Gli spazi consecutivi diventano un solo separatore; maiuscole originali e interruzioni di riga non vengono conservate."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Limite: 50.000 unità UTF-16. Accenti, alfabeti non latini, segnali procedurali e punteggiatura non elencata vengono rifiutati. Nessuna traslitterazione o riconoscimento audio. I gruppi usano solo punti (.) e trattini (-) ASCII."
+        }
+      ]
+    },
+    "pbkdf2-generator": {
+      "introduction": "Deriva chiavi PBKDF2 localmente da password e sale. Scegli hash HMAC, iterazioni e lunghezza; esporta esadecimale, Base64 e rapporto.",
+      "usage": [
+        "Compila o imposta Password, Sale, Codifica del sale, Funzione hash HMAC, Iterazioni e Lunghezza chiave (byte) in base al caso, quindi seleziona «Deriva chiave».",
+        "Password e sale: massimo 10000 unità UTF-16 ciascuno. Iterazioni: 1–1000000. Lunghezza: 1–64 byte. Password e sale vuoti sono consentiti."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono trattati il testo e i byte?",
+          "answer": "Il testo usa UTF-8 senza rimuovere spazi né normalizzare Unicode; i fine riga del campo sale diventano LF. Il sale esadecimale accetta coppie di byte complete e spazi ASCII, tabulazioni, CR e LF, senza prefissi 0x. I surrogati UTF-16 isolati sono rifiutati. Il sale casuale usa 16 byte casuali crittografici."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Esecuzione locale con Web Crypto in un contesto sicuro (HTTPS o localhost). Rapporti e download non contengono la password. Chiavi e dati copiati restano sensibili. Esempio e valori iniziali servono ai test di interoperabilità, non sono consigli per memorizzare password. SHA-1 è disponibile per sistemi precedenti. Non cifra dati e non genera record di password per database."
+        }
+      ]
+    },
+    "posix-path-resolver": {
+      "introduction": "Risolvi localmente percorsi POSIX da una directory base. Normalizza punti e barre ripetute, calcola percorsi relativi ed esporta testo o JSON. L’elaborazione resta su questa pagina; i dati non vengono salvati. CRLF separa le righe; CR isolato, altri controlli C0, DEL e surrogati UTF-16 non appaiati vengono rifiutati. I percorsi possono contenere nomi privati; le esportazioni includono base e percorsi inseriti.",
+      "usage": [
+        "Compila o imposta Directory base assoluta e Percorsi, uno per riga in base al caso, quindi seleziona «Risolvi percorsi».",
+        "È richiesta una directory POSIX assoluta; massimo 4096 unità UTF-16. La base viene sempre trattata come directory.",
+        "Massimo 20.000 unità UTF-16, 100 righe fisiche comprese quelle vuote e 4096 unità per percorso. Le righe vuote vengono saltate; gli spazi restano."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Solo / separa i componenti. Le barre ripetute (anche // iniziale) diventano /; . viene eliminato e .. rimuove il componente precedente senza oltrepassare la radice. Le barre finali vengono eliminate tranne alla radice. I percorsi assoluti ignorano la base. Se il percorso coincide con la base, il risultato relativo è .; ordine e duplicati restano invariati."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "Risoluzione lessicale, non realpath: nessun accesso al file system, controllo di esistenza o risoluzione di link simbolici. Non verifica il confinamento in una sandbox. Maiuscole e normalizzazione Unicode restano invariate. Barre inverse, virgolette, ~, $ e sequenze % sono letterali; unità Windows, espansioni shell e URL non vengono interpretati."
+        }
+      ]
+    },
+    "prime-factorization": {
+      "introduction": "Scomponi localmente interi da 2 a 1.000.000.000.000. Visualizza potenze prime, numero di divisori positivi e funzione φ di Eulero; copia o scarica testo e JSON. La divisione per tentativi esatta con BigInt avviene localmente. Il limite di 10¹² contiene il calcolo; lo strumento non è destinato a fattorizzare chiavi crittografiche. I dati non vengono salvati né inviati a un server.",
+      "usage": [
+        "Compila o imposta Intero da scomporre in base al caso, quindi seleziona «Scomponi intero».",
+        "Inserisci cifre decimali da 2 a 1.000.000.000.000. Massimo 200 unità UTF-16, inclusi gli spazi ASCII iniziali e finali. Sono ammessi zeri iniziali."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "I fattori primi distinti sono in ordine crescente. Il numero di divisori include 1 e n ed è il prodotto degli (esponente + 1). φ(n) conta gli interi da 1 a n coprimi con n. Il rapporto include il prodotto esteso; ^ indica l’elevamento a potenza."
+        },
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Sono ammesse solo cifre decimali ASCII. Spazi, tabulazioni e ritorni a capo iniziali e finali vengono rimossi. Segni, separatori, decimali e notazione scientifica non sono ammessi. I risultati usano l’intero normalizzato."
+        }
+      ]
+    },
+    "quoted-printable": {
+      "introduction": "Converti localmente i corpi email MIME con testo UTF-8, byte esadecimali e interruzioni di riga flessibili.",
+      "usage": [
+        "Compila o imposta Operazione, Rappresentazione dei byte e Dati in ingresso in base al caso, quindi seleziona «Converti».",
+        "La modalità testo usa UTF-8. La modalità esadecimale codifica o mostra qualsiasi byte; puoi separare le coppie con spazi."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Codifica del corpo RFC 2045, non intestazioni RFC 2047. Le righe hanno al massimo 76 caratteri, spazi/tabulazioni vengono codificati e le interruzioni flessibili usano CRLF. Le interruzioni del testo diventano CRLF; la modalità esadecimale conserva ogni byte."
+        },
+        {
+          "question": "Come vengono trattati il testo e i byte?",
+          "answer": "La decodifica accetta CRLF o LF, elimina interruzioni flessibili e spazi/tabulazioni non codificati a fine riga. Le interruzioni rigide diventano byte CRLF. I trattini bassi restano invariati. Righe oltre 76 caratteri ed escape errati sono rifiutati; usa l’esadecimale per altri set di caratteri."
+        }
+      ]
+    },
+    "retry-after-calculator": {
+      "introduction": "Calcola quando riprovare da secondi o da una data HTTP e dall’ora di ricezione della risposta, direttamente nel browser. I secondi accettano solo cifre ASCII; gli zeri iniziali vengono normalizzati. Le date richiedono il formato inglese IMF-fixdate esatto, GMT, il giorno della settimana corretto e anni 1601–9999. Non sono supportati vecchi formati HTTP, secondi intercalari, righe di intestazione complete o valori multipli. Limite di 200 unità UTF-16 per campo, inclusi spazi e tabulazioni esterni.",
+      "usage": [
+        "Compila o imposta Valore di Retry-After e Risposta ricevuta alle (UTC) in base al caso, quindi seleziona «Calcola quando riprovare».",
+        "Incolla solo il valore: secondi interi non negativi o IMF-fixdate, ad esempio Sun, 29 Nov 2026 12:02:00 GMT.",
+        "Usa YYYY-MM-DDTHH:mm:ss[.SSS]Z, anni 0001–9999. È un riferimento fisso, non un orologio in esecuzione."
+      ],
+      "faq": [
+        {
+          "question": "Qual è la precisione del risultato?",
+          "answer": "Per date passate l’attesa è zero. I millisecondi sono esatti; i secondi interi vengono arrotondati per eccesso. L’ora effettiva usa la durata esatta."
+        },
+        {
+          "question": "Che cosa verifica lo strumento?",
+          "answer": "I secondi relativi decorrono dalla ricezione. Le date assolute vengono confrontate direttamente con l’orologio di riferimento, senza correggere lo scarto del server o la latenza. Lo strumento non invia richieste, non attende né riprova e non valuta se riprovare sia sicuro."
+        }
+      ]
+    },
+    "reverse-dns-converter": {
+      "introduction": "Converti localmente indirizzi IPv4 e IPv6 in nomi DNS inversi e viceversa. Elabora elenchi misti e copia o scarica indirizzi, nomi per query PTR e JSON. La conversione avviene localmente, senza query DNS né salvataggio dell’input. Il nome generato serve per una query PTR: non è un nome host e non dimostra l’esistenza di un record PTR. JSON contiene i campi address, reverse e version (4 o 6). Ogni esportazione include l’intero elenco.",
+      "usage": [
+        "Compila o imposta Indirizzi IP o nomi DNS inversi, uno per riga in base al caso, quindi seleziona «Converti nomi e indirizzi».",
+        "Fino a 100 righe, comprese quelle vuote, 200 caratteri per voce e 20.000 unità UTF-16 totali. Puoi combinare IPv4, IPv6 e nomi DNS inversi completi."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Usa IPv4 decimale con punti senza zeri iniziali, oppure IPv6 (anche con parte finale IPv4 incorporata). I nomi inversi richiedono esattamente quattro etichette decimali prima di in-addr.arpa o 32 etichette di una cifra esadecimale prima di ip6.arpa. Le maiuscole ASCII sono ignorate ed è consentito un punto finale. CIDR, ID di zona, parentesi quadre, nomi host e zone inverse parziali non sono accettati."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Le righe vuote vengono saltate; spazi ASCII e tabulazioni alle estremità vengono rimossi. Ordine e duplicati sono conservati. IPv6 usa lettere minuscole e comprime la prima sequenza di zeri più lunga con almeno due gruppi; le parti IPv4 diventano esadecimali. I nomi prodotti terminano con un punto. Una riga non valida blocca l’intero elenco; i numeri di riga includono quelle vuote."
+        }
+      ]
+    },
+    "roman-numeral-converter": {
+      "introduction": "Converti interi in numeri romani standard e viceversa, con scomposizione per posizione e controllo rigoroso.",
+      "usage": [
+        "Compila o imposta Direzione della conversione, Intero decimale e Numero romano in base al caso, quindi seleziona «Converti».",
+        "Usa le cifre 0–9 per un intero da 1 a 3999. Gli zeri iniziali e gli spazi alle estremità vengono ignorati. Ctrl/Cmd+Invio converte.",
+        "Usa le lettere ASCII I, V, X, L, C, D e M. Sono accettate le minuscole; il risultato è in maiuscolo. Gli spazi alle estremità vengono ignorati."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Notazione sottrattiva standard: 4 = IV, 9 = IX, 40 = XL, 90 = XC, 400 = CD e 900 = CM. Forme come IIII e IC non sono ammesse."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Intervallo: 1–3999; niente zero, negativi, frazioni, linee superiori o varianti storiche. Limite: 100 unità UTF-16. Usa cifre e lettere ASCII, non simboli numerici Unicode."
+        }
+      ]
+    },
+    "semver-sorter": {
+      "introduction": "Ordina i tag secondo SemVer 2.0 e trova la versione stabile più alta.",
+      "usage": [
+        "Compila o imposta Versioni (una per riga), Ordine e Consenti il prefisso v minuscolo in base al caso, quindi seleziona «Ordina versioni».",
+        "Inserisci fino a 10.000 versioni e 500.000 caratteri. Righe vuote e spazi esterni vengono ignorati. Usa maggiore.minore.patch con prerelease e metadati facoltativi."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono stabiliti l’ordine e la precedenza?",
+          "answer": "SemVer 2.0: le prerelease precedono la versione stabile corrispondente; gli identificatori numerici seguono il valore, gli altri ASCII. I metadati di build non influiscono sulla precedenza. Versioni equivalenti e duplicati mantengono ordine e tag originali. Gli intervalli di versioni non sono supportati."
+        },
+        {
+          "question": "Che cosa controllare se i dati inseriti vengono rifiutati?",
+          "answer": "Inserisci una versione completa, come 1.2.3 o 1.2.3-rc.1. Attiva l’opzione per il prefisso v se usi tag come v1.2.3."
+        }
+      ]
+    },
+    "sql-in-list-builder": {
+      "introduction": "Converti un valore per riga in un frammento IN SQL, con escape del testo per il dialetto scelto e precisione numerica preservata. I numeri ammettono segno, punto decimale ed esponente; non vengono arrotondati né valutati. Restano validi gli intervalli numerici, le regole di confronto e i limiti del database. Nessuna query viene eseguita. Nelle applicazioni usa parametri associati.",
+      "usage": [
+        "Compila o imposta Tipo di valore, Dialetto del database e Valori, uno per riga in base al caso, quindi seleziona «Genera elenco IN».",
+        "Un valore per riga, non CSV. Massimo 10.000 righe, comprese quelle vuote, e 200.000 unità UTF-16."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Aggiungi il frammento dopo una colonna o espressione, ad esempio: id IN (...). Il testo NULL resta una stringa tra apici. Senza saltare i vuoti, un testo vuoto diventa due apici singoli; un numero vuoto non è valido. I duplicati sono confrontati come testo dopo la rimozione facoltativa degli spazi: 1 e 1.0 restano distinti."
+        },
+        {
+          "question": "Come varia il risultato in base al dialetto SQL?",
+          "answer": "PostgreSQL usa letterali E per le barre inverse; SQLite raddoppia gli apici singoli; SQL Server usa letterali Unicode N. MySQL usa conversioni esadecimali UTF-8 indipendenti dalla modalità di escape."
+        }
+      ]
+    },
+    "sri-generator": {
+      "introduction": "Genera metadati SRI SHA-256, SHA-384 e SHA-512 da testo o file locali e verifica l’integrità con l’algoritmo fornito più forte. Copia uno o tutti e tre i token nell’attributo HTML integrity. Script e fogli di stile di un’altra origine richiedono anche una risposta CORS adeguata e in genere crossorigin=\"anonymous\". Non vengono richiesti URL: si verificano solo i byte forniti, non la risposta attuale di una CDN.",
+      "usage": [
+        "Compila o imposta Origine dei dati, Testo della risorsa, File della risorsa e Metadati integrity attesi (facoltativo) in base al caso, quindi seleziona «Genera / verifica».",
+        "Il testo viene codificato in UTF-8 senza eliminare spazi; è valido anche vuoto. Il campo normalizza i fine riga in LF. Per i byte esatti, scegli un file fino a 10 MiB. Limite del testo: 1.000.000 di unità UTF-16."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Incolla solo valori dell’attributo integrity separati da spazi bianchi ASCII. Sono ammessi token sha256, sha384 e sha512 in Base64 standard canonico con il padding necessario. Altri algoritmi, digest senza padding, Base64 per URL, opzioni e HTML vengono rifiutati. Limiti: 100 token e 8192 unità UTF-16."
+        },
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "La verifica usa solo l’algoritmo fornito più forte: SHA-512, poi SHA-384, poi SHA-256. Basta un token corrispondente di tale forza; una corrispondenza più debole non annulla una mancata corrispondenza più forte. L’hash non dimostra l’identità dell’editore."
+        }
+      ]
+    },
+    "srt-time-shifter": {
+      "introduction": "Anticipa o ritarda i sottotitoli SRT localmente. Conserva testo e numerazione, controlla il nuovo intervallo e copia o scarica il file SRT. L’elaborazione avviene nel browser. Nessun video viene aperto e i sottotitoli non vengono caricati o salvati. La sincronizzazione non viene rilevata automaticamente. Copia e download includono tutto il testo.",
+      "usage": [
+        "Compila o imposta Sottotitoli SRT e Spostamento (millisecondi) in base al caso, quindi seleziona «Sposta i tempi».",
+        "Incolla testo SRT: massimo 200.000 unità UTF-16 e 1.000 blocchi. I tempi devono usare HH:MM:SS,mmm.",
+        "I valori positivi ritardano i sottotitoli; quelli negativi li anticipano. Usa millisecondi interi da −86.400.000 a +86.400.000 (24 ore)."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Ogni blocco richiede un identificatore positivo di 1–9 cifre ASCII, una riga dei tempi e testo non vuoto. Le ore hanno due cifre; minuti e secondi vanno da 00 a 59. I blocchi sono separati da righe vuote. CRLF diventa LF e il BOM iniziale viene rimosso. Identificatori, ordine, sovrapposizioni, spazi nel testo e tag restano invariati; i tag non vengono visualizzati come HTML. WebVTT ed estensioni di posizionamento non sono supportati."
+        },
+        {
+          "question": "Quali limiti si applicano?",
+          "answer": "Lo stesso spostamento intero viene aggiunto a ogni inizio e fine. La durata può essere zero, ma la fine non può precedere l’inizio. Tutti i tempi modificati devono restare tra 00:00:00,000 e 99:59:59,999. Un blocco non valido annulla l’intera operazione; i tempi non vengono troncati e i blocchi non vengono eliminati. L’output usa LF e un ritorno a capo finale."
+        }
+      ]
+    },
+    "descriptive-statistics": {
+      "introduction": "Calcola localmente media, mediana, quartili, varianza e deviazione standard di popolazione e campione e il numero di valori anomali. Copia o scarica il rapporto.",
+      "usage": [
+        "Compila o imposta Elenco di numeri in base al caso, quindi seleziona «Calcola».",
+        "Separa i valori con spazi, ritorni a capo, virgole o punti e virgola. Usa il punto decimale; 1,234 indica due valori. È accettata la notazione scientifica. Massimo: 10.000 valori e 200.000 caratteri. Ogni valore deve essere 0 o avere valore assoluto tra 1e-100 e 1e100. Calcola con Ctrl/Cmd+Invio."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "I quartili usano l’interpolazione lineare in (n−1)×p (R7). La varianza della popolazione divide per n, quella campionaria per n−1. Sono anomali i valori strettamente esterni a Q1−1.5×IQR e Q3+1.5×IQR. Le ripetizioni contano separatamente; i separatori non creano dati mancanti."
+        },
+        {
+          "question": "Qual è la precisione del risultato?",
+          "answer": "Usa calcoli approssimati in virgola mobile a 64 bit e mostra fino a 12 cifre significative. Numeri molto vicini o grandi possono perdere precisione. Nessuna ponderazione, imputazione dei dati o inferenza statistica."
+        }
+      ]
+    },
+    "totp-generator": {
+      "introduction": "Genera localmente codici temporanei da un segreto Base32 con SHA-1/256/512, periodi e istanti personalizzati.",
+      "usage": [
+        "Compila o imposta Segreto Base32, Algoritmo hash, Cifre del codice, Periodo (secondi) e Timestamp Unix (secondi, facoltativo) in base al caso, quindi seleziona «Genera codice».",
+        "Inserisci un segreto Base32, non un URI otpauth. Sono ammessi minuscole, spazi ASCII e trattini. Il padding è facoltativo. Massimo 1024 caratteri."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono gestiti i valori temporali?",
+          "answer": "Lascia vuoto per usare l’orologio del dispositivo e aggiornare dopo la generazione. Inserisci un intero per esaminare un istante fisso."
+        },
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "RFC 6238 con T0 = 0. Segreto, hash, cifre e periodo devono corrispondere al verificatore; i codici attuali dipendono dall’orologio del dispositivo. Il segreto rimane nella memoria della pagina ed è escluso dalla copia e dal download."
+        }
+      ]
+    },
+    "transfer-time-calculator": {
+      "introduction": "Stima i tempi di download o upload in base a dimensioni, banda e utilizzo effettivo. Confronta bit e byte al secondo, consulta i secondi esatti e copia o scarica un rapporto. La stima assume una velocità costante. Connessione, latenza, tentativi, compressione e variazioni non sono modellati separatamente; adatta l’utilizzo al tuo caso. Sono ammesse frazioni di bit e byte. Nessun file viene trasferito.",
+      "usage": [
+        "Compila o imposta Dimensione dei dati, Unità di dimensione, Velocità del collegamento, Unità di velocità e Utilizzo effettivo (%) in base al caso, quindi seleziona «Calcola tempo».",
+        "Usa cifre ASCII e il punto decimale. La dimensione può essere zero; la velocità deve essere positiva. L’utilizzo deve essere maggiore di 0 e non superare il 100%."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "1 B = 8 b. Le unità SI usano potenze di 1000 (kB, MB, GB); le IEC potenze di 1024 (KiB, MiB, GiB). Mbps indica 1.000.000 bit/s; MB/s indica 1.000.000 byte/s. Le maiuscole contano."
+        },
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Velocità effettiva = velocità del collegamento × utilizzo / 100. Tempo = dimensione in bit / velocità effettiva. L’utilizzo è la media ipotizzata; non viene eseguito alcun test di rete."
+        }
+      ]
+    },
+    "truth-table-generator": {
+      "introduction": "Genera localmente tabelle di verità per espressioni booleane, conta le assegnazioni soddisfacenti e riconosci tautologie e contraddizioni. Copia o scarica CSV.",
+      "usage": [
+        "Compila o imposta Espressione booleana in base al caso, quindi seleziona «Genera tabella di verità».",
+        "I nomi distinguono maiuscole e minuscole: una lettera ASCII seguita da lettere, cifre o trattini bassi, fino a 16 caratteri. Costanti: true, false, 1, 0."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati o convenzioni sono supportati?",
+          "answer": "Operatori: ! NON; & o && E; ^ O esclusivo; | o || O; -> implicazione; <-> equivalenza. Usa le parentesi per raggruppare."
+        },
+        {
+          "question": "Come vengono stabiliti l’ordine e la precedenza?",
+          "answer": "Precedenza decrescente: !, &, ^, |, ->, <->. L’implicazione si associa da destra a sinistra; gli altri operatori binari da sinistra a destra."
+        }
+      ]
+    },
+    "ulid-inspector": {
+      "introduction": "Analizza gli ULID localmente per estrarre date UTC, timestamp in millisecondi e bit casuali. Copia o scarica un rapporto, gli identificatori normalizzati o i dati JSON. L’elaborazione avviene nel browser senza richieste né salvataggio degli input. JSON usa stringhe decimali per i timestamp ed esadecimali maiuscoli per i byte. Una struttura valida non dimostra unicità, casualità, origine o data effettiva di creazione. Lo strumento non genera identificatori.",
+      "usage": [
+        "Compila o imposta ULID (uno per riga) in base al caso, quindi seleziona «Analizza».",
+        "Fino a 100 righe fisiche, comprese quelle vuote, e 10.000 caratteri. Spazi ASCII e tabulazioni alle estremità vengono ignorati."
+      ],
+      "faq": [
+        {
+          "question": "Quando è valido un ULID?",
+          "answer": "Un ULID contiene 26 caratteri Base32 Crockford: 0123456789ABCDEFGHJKMNPQRSTVWXYZ. Le minuscole sono accettate e convertite in maiuscole. I, L, O, U, alias, trattini e simboli di controllo non sono ammessi. Il primo carattere deve essere 0–7."
+        },
+        {
+          "question": "Quali parti dell’ULID contengono la marca temporale e i bit casuali?",
+          "answer": "I primi 48 bit rappresentano i millisecondi dall’epoca Unix; gli altri 80 costituiscono la parte casuale. Zero e il valore massimo sono validi; gli anni oltre il 9999 usano la notazione ISO estesa. Le righe vuote vengono saltate; LF, CRLF e CR separano le righe. Ordine, duplicati e numeri di riga originali sono conservati. Una riga non valida causa il rifiuto dell’intero blocco."
+        }
+      ]
+    },
+    "unicode-normalizer": {
+      "introduction": "Normalizza il testo con NFC, NFD, NFKC o NFKD e confronta punti di codice Unicode e numero di byte.",
+      "usage": [
+        "Compila o imposta Testo da normalizzare e Forma di normalizzazione in base al caso, quindi seleziona «Normalizza testo».",
+        "Fino a 100.000 unità UTF-16 in ingresso e 1.000.000 in uscita. Gli spazi vengono conservati."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono elaborati i dati inseriti?",
+          "answer": "Esecuzione locale con la versione Unicode del browser. La normalizzazione non cambia maiuscole, non rimuove caratteri invisibili e non rileva caratteri simili. Non rende sicuro il contenuto."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "NFKC e NFKD possono eliminare differenze significative come larghezza, legature e apici. Scegli una forma adatta ai tuoi dati."
+        }
+      ]
+    },
+    "unicode-inspector": {
+      "introduction": "Esamina localmente punti di codice, byte UTF-8 e unità UTF-16. Individua caratteri invisibili e segni combinanti, poi copia o scarica il rapporto TSV completo. Nessuna normalizzazione o decodifica. Gli a capo contano come caratteri; il browser può uniformare quelli incollati. I surrogati UTF-16 isolati vengono rifiutati. Ogni pagina mostra 50 righe; copia e download le includono tutte. Le categorie dipendono dalla versione Unicode del browser.",
+      "usage": [
+        "Compila o imposta Testo da analizzare in base al caso, quindi seleziona «Analizza testo».",
+        "Inserisci testo reale, non notazione U+ o sequenze di escape. Massimo: 2000 punti di codice (4000 unità UTF-16)."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Ogni riga è un valore scalare Unicode, non necessariamente un carattere visibile. Le sequenze emoji e le lettere con segni combinanti possono occupare più righe. Le posizioni UTF-16 partono da 0, le righe da 1. UTF-16 mostra unità esadecimali, non l’ordine dei byte. UTF-8 esclude il BOM."
+        },
+        {
+          "question": "Come si legge l’anteprima?",
+          "answer": "Spazi, segni combinanti, controlli, caratteri di formato, altri caratteri non classificati e quelli ignorabili per impostazione predefinita sono mostrati come \\u{HEX}. Restano visibili senza alterare la direzione di tabella ed esportazione. Le categorie sono gruppi generali, non nomi dei caratteri."
+        }
+      ]
+    },
+    "url-query-inspector": {
+      "introduction": "Analizza e normalizza localmente i parametri di query URL, mantenendo chiavi duplicate, valori vuoti e flag. Controlla solo il testo: non apre l’URL, non ordina le chiavi e non salva l’input.",
+      "usage": [
+        "Compila o imposta URL o stringa di query in base al caso, quindi seleziona «Ispeziona query».",
+        "Incolla un URL completo o una query che inizi con ?. Massimo 100.000 caratteri e 500 parametri; elaborazione locale."
+      ],
+      "faq": [
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "Il percorso prima di ? viene ignorato. & separa i parametri e solo il primo = separa chiave e valore; ordine e duplicati sono conservati."
+        },
+        {
+          "question": "Come vengono trattati il testo e i byte?",
+          "answer": "+ viene decodificato come spazio. Gli escape percentuali devono essere UTF-8 valido; l’uscita usa + per gli spazi."
+        }
+      ]
+    },
+    "uuid-inspector": {
+      "introduction": "Analizza versioni e varianti UUID, normalizza stringhe GUID ed estrai localmente i timestamp esatti di v1, v6 e v7. Controlla la struttura e identifica Nil, Max, varianti e bit di versione. Interpreta solo le versioni 1–8 della variante RFC; le altre sono riservate. Non dimostra unicità, casualità, origine o autenticità. Non accetta l’ordine binario dei byte dei GUID Windows.",
+      "usage": [
+        "Compila o imposta UUID o GUID in base al caso, quindi seleziona «Analizza UUID».",
+        "Accetta UUID con trattini, 32 cifre esadecimali, GUID con trattini tra parentesi graffe o urn:uuid: seguito da un UUID con trattini. Ignora maiuscole e spazi esterni. Limite: 200 unità UTF-16."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono gestiti i valori temporali?",
+          "answer": "Interpreta solo i timestamp RFC v1, v6 e v7. UTC mantiene una precisione di 100 ns per v1/v6; i millisecondi Unix sono arrotondati per difetto. Il valore codificato non prova l’ora di creazione. I bit inferiori al millisecondo di v7 non vengono decodificati."
+        },
+        {
+          "question": "Come si interpreta il risultato?",
+          "answer": "V1/v6 espongono una sequenza di clock a 14 bit e un identificatore di nodo a 48 bit. Il nodo può essere casuale e non è necessariamente un indirizzo MAC. V2 usa una struttura diversa e non viene decodificata."
+        }
+      ]
+    }
+  }
+}

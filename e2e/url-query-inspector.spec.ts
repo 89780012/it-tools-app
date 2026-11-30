@@ -46,7 +46,7 @@ test('all locales, RTL, themes and bounded table remain usable', async ({ page }
     await page.getByRole('button', { name: t.run, exact: true }).click()
     await expect(page.getByTestId('query-result')).toBeVisible()
     await page.locator('summary').focus(); await page.keyboard.press('Enter')
-    await expect(page.getByText(t.formatHelp, { exact: true })).toBeVisible()
+    await expect(page.locator(`[data-tool="${id}"] details`).getByText(t.formatHelp, { exact: true })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     await page.screenshot({ path: `test-results/automation/${id}-${locale}.png`, fullPage: true })
   }

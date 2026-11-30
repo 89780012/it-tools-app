@@ -1,4 +1,4 @@
-import { RelatedTools } from '@/components/seo/related-tools'
+import { ToolSEOSection } from '@/components/seo/tool-seo-section'
 import { useState, type ReactNode } from 'react'
 import { Copy, Download } from 'lucide-react'
 import { useTranslations } from '@/i18n/compat'
@@ -18,26 +18,25 @@ export function Workbench({
 }) {
   const t = useTranslations()
   return (
-    <section
-      className="container mx-auto max-w-7xl space-y-6 p-2 md:p-6"
-      data-tool={toolId}
-    >
-      <header className="space-y-2 border-b pb-5">
-        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          {t(`tools.${toolId}.name`)}
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          {t(`tools.${toolId}.description`)}
-        </p>
-        {local && (
-          <p className="text-xs text-muted-foreground">
-            {t('workbench.local')}
+    <div className="container mx-auto max-w-7xl space-y-6 p-2 md:p-6">
+      <section data-tool={toolId} aria-labelledby={`${toolId}-title`} className="space-y-6">
+        <header className="space-y-2 border-b pb-5">
+          <h1 id={`${toolId}-title`} className="text-2xl font-semibold tracking-tight md:text-3xl">
+            {t(`tools.${toolId}.name`)}
+          </h1>
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {t(`tools.${toolId}.description`)}
           </p>
-        )}
-      </header>
-      {children}
-      <RelatedTools toolId={toolId} />
-    </section>
+          {local && (
+            <p className="text-xs text-muted-foreground">
+              {t('workbench.local')}
+            </p>
+          )}
+        </header>
+        {children}
+      </section>
+      <ToolSEOSection toolId={toolId} className="mt-0 space-y-6" />
+    </div>
   )
 }
 

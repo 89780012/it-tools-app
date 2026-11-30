@@ -75,6 +75,9 @@ test('desktop exports, keyboard, errors, favorites and global search', async ({ 
 
 for (const locale of locales) test(`${locale}: mobile discovery, localized output, all errors, help and SEO`, async ({ page }, info) => {
   const m = messages(locale), t = m.ulid, w = workbench(locale), meta = m.tools[id], errors: string[] = []
+  const { seo, tools } = JSON.parse(readFileSync(`src/i18n/messages/tool-guides-additions/${locale}.json`, 'utf8'))
+  const { seo: headings } = JSON.parse(readFileSync(`src/i18n/messages/${locale}.json`, 'utf8'))
+  const guide = tools[id]
   page.on('pageerror', error => errors.push(error.message))
   const prefix = locale === 'en' ? '' : `/${locale}`
   await page.setViewportSize({ width: 390, height: 844 })
@@ -88,6 +91,23 @@ for (const locale of locales) test(`${locale}: mobile discovery, localized outpu
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.toolkitpub.com${prefix}${path}`)
   await expect(page.locator('link[rel="alternate"]')).toHaveCount(12)
   const tool = toolFor(page), input = page.locator('#ulid-input'), run = tool.getByRole('button', { name: t.run, exact: true })
+  const main = page.getByRole('main')
+  for (const heading of [headings.tool_introduction, seo.tool_usage, headings.frequently_asked_questions]) {
+    await expect(main.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+  }
+  await expect(main.locator('[data-tool-help="introduction"]')).toHaveText(guide.introduction)
+  await expect(main.locator('[data-tool-help="step"]')).toHaveText(guide.usage)
+  const question = main.getByRole('button', { name: guide.faq[0].question })
+  const answer = main.locator('[data-tool-help="answer"]').first()
+  await expect(question).toHaveAttribute('aria-expanded', 'false')
+  await expect(answer).toBeHidden()
+  await question.focus()
+  await page.keyboard.press('Enter')
+  await expect(question).toHaveAttribute('aria-expanded', 'true')
+  await expect(answer).toHaveText(guide.faq[0].answer)
+  await expect(answer).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(answer).toBeHidden()
   await tool.getByRole('button', { name: w.example, exact: true }).click(); await run.click()
   await expect(tool.getByTestId('tool-output')).toHaveAccessibleName(t.report)
   for (const key of ['utc', 'timestamp', 'randomness', 'hex']) expect(await tool.getByTestId('tool-output').inputValue()).toContain(t[key])

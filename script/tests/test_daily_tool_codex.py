@@ -92,7 +92,7 @@ else:
             git(repo, "config", "user.name", "Fixture")
             git(repo, "config", "user.email", "fixture@example.invalid")
             (repo / "script").mkdir()
-            for name in ["daily-tool.sh", "daily-tool-codex.py", "daily-tool-prompt.md"]:
+            for name in ["daily-tool.sh", "daily-tool-codex.py", "daily-tool-prompt.md", "update-tool-releases.py"]:
                 shutil.copyfile(RUNNER.parent / name, repo / "script" / name)
             (repo / "script/check-tool-seo.py").write_text('print("fixture SEO check")')
             page = repo / "src/app/[locale]/tools/existing/page.tsx"

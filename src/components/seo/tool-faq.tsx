@@ -4,13 +4,9 @@ import { useState, memo } from 'react'
 import { useTranslations } from '@/i18n/compat'
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { ChevronDown, ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronRight, CircleHelp } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-interface FAQItem {
-  question: string
-  answer: string
-}
+import type { FAQItem } from "@/types/seo"
 
 interface ToolFAQProps {
   toolId: string
@@ -22,12 +18,13 @@ function ToolFAQComponent({ toolId, className }: ToolFAQProps) {
   const [openItems, setOpenItems] = useState<Set<number>>(new Set())
 
   // 获取FAQ数据
-  const faqItems = t.raw(`tools.${toolId}.faq`) as FAQItem[]
+  const faq = t.raw(`tools.${toolId}.faq`)
 
   // 如果没有FAQ内容，不渲染组件
-  if (!faqItems || faqItems.length === 0) {
+  if (!Array.isArray(faq) || faq.length === 0) {
     return null
   }
+  const faqItems: FAQItem[] = faq
 
   const toggleItem = (index: number) => {
     const newOpenItems = new Set(openItems)
@@ -52,9 +49,9 @@ function ToolFAQComponent({ toolId, className }: ToolFAQProps) {
   return (
     <Card className={className}>
       <CardHeader>
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
-            <span className="text-2xl">❓</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 data-tool-help="faq-heading" className="text-2xl font-semibold tracking-tight flex items-center gap-2">
+            <CircleHelp aria-hidden="true" className="size-5 shrink-0" />
             {t('seo.frequently_asked_questions')}
           </h2>
           <Button
@@ -74,20 +71,20 @@ function ToolFAQComponent({ toolId, className }: ToolFAQProps) {
             open={openItems.has(index)}
             onOpenChange={() => toggleItem(index)}
           >
-            <CollapsibleTrigger className="flex w-full items-center justify-between p-4 bg-muted/50 rounded-lg hover:bg-muted transition-colors text-left">
-              <h3 className="font-medium text-sm pr-2">
-                {item.question}
-              </h3>
-              {openItems.has(index) ? (
-                <ChevronDown className="h-4 w-4 shrink-0" />
-              ) : (
-                <ChevronRight className="h-4 w-4 shrink-0" />
-              )}
-            </CollapsibleTrigger>
-            <CollapsibleContent className="pt-4 pb-2 px-4">
-              <div className="text-sm text-muted-foreground leading-relaxed">
+            <h3>
+              <CollapsibleTrigger className="flex w-full items-center justify-between gap-2 p-4 bg-muted/50 rounded-lg hover:bg-muted transition-colors text-start text-sm font-medium">
+                <span data-tool-help="question">{item.question}</span>
+                {openItems.has(index) ? (
+                  <ChevronDown aria-hidden="true" className="size-4 shrink-0" />
+                ) : (
+                  <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
+                )}
+              </CollapsibleTrigger>
+            </h3>
+            <CollapsibleContent forceMount className="pt-4 pb-2 px-4 data-[state=closed]:hidden">
+              <p data-tool-help="answer" className="text-sm text-muted-foreground leading-relaxed">
                 {item.answer}
-              </div>
+              </p>
             </CollapsibleContent>
           </Collapsible>
         ))}

@@ -10,6 +10,7 @@ export interface FAQItem {
 export interface ToolSEOContent {
   introduction?: string
   features?: string[]
+  usage?: string[]
   faq?: FAQItem[]
 }
 
