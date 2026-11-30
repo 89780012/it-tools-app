@@ -86,6 +86,7 @@ export const toolsConfig: ToolCategory[] = [
     ['http-header-parser', 'file-text'],
     ['curl-converter', 'terminal'],
     ['stream-debugger', 'terminal'],
+    ['url-query-inspector', 'link'],
   ]),
   category('json-tools', 'json_tools', 'file-json', [
     ['json-duplicate-keys', 'file-json'],
