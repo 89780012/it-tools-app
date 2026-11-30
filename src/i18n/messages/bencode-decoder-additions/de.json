@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "bencode-decoder": {
+      "name": "Bencode-Decoder",
+      "description": "Bencode lokal aus UTF-8-Text oder Hexadezimalbytes untersuchen. Große Ganzzahlen und Binärzeichenfolgen in strukturiertem JSON erhalten, kopieren und herunterladen.",
+      "meta": {
+        "title": "Bencode-Decoder",
+        "description": "Bencode lokal aus UTF-8-Text oder Hexadezimalbytes untersuchen. Große Ganzzahlen und Binärzeichenfolgen in strukturiertem JSON erhalten, kopieren und herunterladen.",
+        "keywords": "Bencode dekodieren, BitTorrent, Torrent-Daten, Binärzeichenfolgen, Hexadezimal, verlustfreies JSON"
+      }
+    }
+  },
+  "bencodeDecoder": {
+    "mode": "Eingabekodierung",
+    "utf8": "UTF-8-Text",
+    "hex": "Hexadezimalbytes",
+    "input": "Bencode-Daten",
+    "run": "Bencode dekodieren",
+    "hint": "Maximal 120.000 Eingabezeichen und 50.000 dekodierte Bytes. Bencode-Längen zählen Bytes, keine Zeichen.",
+    "json": "Dekodierte Struktur (JSON)",
+    "empty": "Bencode-Daten einfügen oder das Beispiel laden.",
+    "summary": "Bytes: {bytes} · Werte (einschließlich Wörterbuchschlüsseln): {count}",
+    "helpTitle": "Format, Grenzen und Datenschutz",
+    "inputHelp": "Der UTF-8-Modus behält Leerzeichen und BOM bei; Zeilenumbrüche im Textfeld werden zu LF. Für beliebige Binärdaten den Hex-Modus verwenden: Hexziffernpaare, optional durch ASCII-Leerzeichen, Tabulatoren und Zeilenumbrüche getrennt, ohne 0x-Präfix.",
+    "formatHelp": "JSON verwendet Typkennzeichnungen: integer enthält eine dezimale Zeichenfolge; bytes enthält hex und text (null bei ungültigem UTF-8). Listen verwenden items, Wörterbücher geordnete entries mit key und value. hex bewahrt jedes Byte, auch ein anfängliches BOM. Bytepositionen beginnen bei 0.",
+    "limitsHelp": "Strenges Format: genau ein vollständiger Wurzelwert, kanonische Ganzzahlen mit bis zu 1.000 Ziffern, Byte-Längen ohne führende Nullen und eindeutige, nach vorzeichenlosen Bytes sortierte Schlüssel. Höchstens 32 verschachtelte Container und 2.000 Werte einschließlich Schlüsseln und Containern. Leere Listen, Wörterbücher und Bytefolgen sind erlaubt; eine leere Eingabe nicht.",
+    "privacyHelp": "Alles läuft im Browser; die Eingabe wird weder gesendet noch gespeichert. Geprüft wird die Bencode-Syntax, nicht die Gültigkeit eines Torrents, dessen Info-Hash oder die Tracker-Verfügbarkeit. Der JSON-Export enthält die Eingabedaten. Keine Torrent-Downloads oder Netzwerkanfragen.",
+    "errors": {
+      "inputLimit": "Höchstens 120.000 Eingabezeichen verwenden.",
+      "byteLimit": "Höchstens 50.000 dekodierte Bytes verwenden.",
+      "unicode": "Der Text enthält ein ungepaartes UTF-16-Surrogat. Gültigen Unicode-Text oder Hexbytes verwenden.",
+      "syntax": "Ungültiges Token oder nicht geschlossener Container bei Byte {offset}.",
+      "integer": "Ungültige Ganzzahl bei Byte {offset}. Bis zu 1.000 Ziffern, ohne führende Nullen, Pluszeichen oder negative Null.",
+      "bytes": "Ungültige Bytefolgenlänge oder abgeschnittener Inhalt bei Byte {offset}.",
+      "dictionary": "Ungültiger Schlüssel bei Byte {offset}. Schlüssel müssen eindeutige Bytefolgen sein, nach vorzeichenlosen Bytes sortiert.",
+      "depth": "Mehr als 32 verschachtelte Container bei Byte {offset}.",
+      "nodes": "Mehr als 2.000 Werte einschließlich Schlüsseln und Containern bei Byte {offset}.",
+      "trailing": "Zusätzliche Daten nach dem Wurzelwert bei Byte {offset}.",
+      "empty": "Einen Bencode-Wert eingeben.",
+      "hex": "Vollständige Hexziffernpaare verwenden; nur ASCII-Leerzeichen, Tabulatoren und Zeilenumbrüche dürfen sie trennen."
+    }
+  }
+}

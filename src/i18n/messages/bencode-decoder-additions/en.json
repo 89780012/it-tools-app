@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "bencode-decoder": {
+      "name": "Bencode Decoder",
+      "description": "Inspect Bencode from UTF-8 text or hexadecimal bytes locally. Preserve large integers and binary strings in structured JSON, then copy or download the result.",
+      "meta": {
+        "title": "Bencode Decoder",
+        "description": "Inspect Bencode from UTF-8 text or hexadecimal bytes locally. Preserve large integers and binary strings in structured JSON, then copy or download the result.",
+        "keywords": "Bencode decoder, BitTorrent, torrent data, binary strings, hexadecimal, lossless JSON"
+      }
+    }
+  },
+  "bencodeDecoder": {
+    "mode": "Input encoding",
+    "utf8": "UTF-8 text",
+    "hex": "Hexadecimal bytes",
+    "input": "Bencode data",
+    "run": "Decode Bencode",
+    "hint": "Maximum 120,000 input characters and 50,000 decoded bytes. Lengths in Bencode count bytes, not characters.",
+    "json": "Decoded structure (JSON)",
+    "empty": "Paste Bencode data or load the example.",
+    "summary": "Bytes: {bytes} · Values (including dictionary keys): {count}",
+    "helpTitle": "Format, limits and privacy",
+    "inputHelp": "UTF-8 mode preserves spaces and does not remove a BOM; textarea line endings become LF. For arbitrary binary data, use hex mode: pairs of hex digits with optional ASCII spaces, tabs and line breaks, without a 0x prefix.",
+    "formatHelp": "JSON uses explicit type tags: integer values are decimal strings; bytes contain hex and text (null if UTF-8 is invalid). Lists use items; dictionaries use ordered entries with key and value. Hex preserves every byte, including a leading BOM. Byte offsets start at 0.",
+    "limitsHelp": "Strict profile: one complete root value, canonical integers of up to 1,000 digits, byte lengths without leading zeros, and unique dictionary keys sorted by unsigned bytes. Up to 32 nested containers and 2,000 values, counting keys and containers. Empty lists, dictionaries and byte strings are valid; empty input is not.",
+    "privacyHelp": "All processing stays in your browser; input is neither sent nor saved. This inspects Bencode syntax, not torrent validity, info hashes or tracker availability. JSON exports include the input data. No torrent downloads or network requests.",
+    "errors": {
+      "inputLimit": "Use at most 120,000 input characters.",
+      "byteLimit": "Use at most 50,000 decoded bytes.",
+      "unicode": "The text contains an unpaired UTF-16 surrogate. Use valid Unicode text or hex bytes.",
+      "syntax": "Invalid token or unclosed container at byte {offset}.",
+      "integer": "Invalid integer at byte {offset}. Use up to 1,000 digits, without leading zeros, plus signs or negative zero.",
+      "bytes": "Invalid byte-string length or truncated payload at byte {offset}.",
+      "dictionary": "Invalid dictionary key at byte {offset}. Keys must be byte strings, unique and sorted by unsigned byte order.",
+      "depth": "More than 32 nested containers at byte {offset}.",
+      "nodes": "More than 2,000 values (including keys and containers) at byte {offset}.",
+      "trailing": "Unexpected data after the root value at byte {offset}.",
+      "empty": "Enter a Bencode value.",
+      "hex": "Use complete hexadecimal byte pairs; only ASCII spaces, tabs and line breaks may separate them."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "bencode-decoder": {
+      "name": "Décodeur Bencode",
+      "description": "Analysez localement du Bencode en texte UTF-8 ou en octets hexadécimaux. Préservez les grands entiers et les chaînes binaires dans un JSON structuré à copier ou télécharger.",
+      "meta": {
+        "title": "Décodeur Bencode",
+        "description": "Analysez localement du Bencode en texte UTF-8 ou en octets hexadécimaux. Préservez les grands entiers et les chaînes binaires dans un JSON structuré à copier ou télécharger.",
+        "keywords": "décodage Bencode, BitTorrent, données torrent, chaînes binaires, hexadécimal, JSON sans perte"
+      }
+    }
+  },
+  "bencodeDecoder": {
+    "mode": "Encodage de l’entrée",
+    "utf8": "Texte UTF-8",
+    "hex": "Octets hexadécimaux",
+    "input": "Données Bencode",
+    "run": "Décoder le Bencode",
+    "hint": "120 000 caractères saisis et 50 000 octets décodés au maximum. Les longueurs Bencode comptent les octets, pas les caractères.",
+    "json": "Structure décodée (JSON)",
+    "empty": "Collez des données Bencode ou chargez l’exemple.",
+    "summary": "Octets : {bytes} · Valeurs (clés de dictionnaire comprises) : {count}",
+    "helpTitle": "Format, limites et confidentialité",
+    "inputHelp": "Le mode UTF-8 conserve les espaces et le BOM ; la zone de texte normalise les fins de ligne en LF. Pour les données binaires, utilisez des paires hexadécimales, éventuellement séparées par des espaces ASCII, tabulations ou sauts de ligne, sans préfixe 0x.",
+    "formatHelp": "Le JSON indique les types : integer contient une chaîne décimale ; bytes contient hex et text (null si l’UTF-8 est invalide). Les listes utilisent items ; les dictionnaires utilisent des entries ordonnées avec key et value. hex conserve chaque octet, y compris le BOM initial. Les positions d’octet commencent à 0.",
+    "limitsHelp": "Profil strict : une seule valeur racine complète ; entiers canoniques de 1 000 chiffres au plus ; longueurs sans zéro initial ; clés uniques triées par octets non signés. Maximum 32 conteneurs imbriqués et 2 000 valeurs, clés et conteneurs compris. Listes, dictionnaires et chaînes d’octets vides sont valides ; une entrée vide ne l’est pas.",
+    "privacyHelp": "Tout est traité dans le navigateur, sans envoi ni sauvegarde de la saisie. Seule la syntaxe Bencode est vérifiée, pas la validité du torrent, son info hash ou la disponibilité des trackers. Le JSON exporté contient les données saisies. Aucun téléchargement de torrent ni requête réseau.",
+    "errors": {
+      "inputLimit": "Limitez la saisie à 120 000 caractères.",
+      "byteLimit": "Limitez les données décodées à 50 000 octets.",
+      "unicode": "Le texte contient un substitut UTF-16 isolé. Utilisez du texte Unicode valide ou des octets hexadécimaux.",
+      "syntax": "Jeton invalide ou conteneur non fermé à l’octet {offset}.",
+      "integer": "Entier invalide à l’octet {offset}. Maximum 1 000 chiffres, sans zéro initial, signe plus ni zéro négatif.",
+      "bytes": "Longueur de chaîne invalide ou contenu tronqué à l’octet {offset}.",
+      "dictionary": "Clé invalide à l’octet {offset}. Les clés doivent être des chaînes d’octets uniques, triées par octets non signés.",
+      "depth": "Plus de 32 conteneurs imbriqués à l’octet {offset}.",
+      "nodes": "Plus de 2 000 valeurs, clés et conteneurs compris, à l’octet {offset}.",
+      "trailing": "Données supplémentaires après la valeur racine à l’octet {offset}.",
+      "empty": "Saisissez une valeur Bencode.",
+      "hex": "Utilisez des paires hexadécimales complètes, séparées uniquement par des espaces ASCII, tabulations ou sauts de ligne."
+    }
+  }
+}

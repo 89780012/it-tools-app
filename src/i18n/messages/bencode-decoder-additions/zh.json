@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "bencode-decoder": {
+      "name": "Bencode 解码器",
+      "description": "在本地解析 UTF-8 文本或十六进制字节中的 Bencode 数据，以结构化 JSON 保留大整数和二进制字符串，支持复制和下载。",
+      "meta": {
+        "title": "Bencode 解码器",
+        "description": "在本地解析 UTF-8 文本或十六进制字节中的 Bencode 数据，以结构化 JSON 保留大整数和二进制字符串，支持复制和下载。",
+        "keywords": "Bencode 解码, BitTorrent, 种子数据, 二进制字符串, 十六进制, 无损 JSON"
+      }
+    }
+  },
+  "bencodeDecoder": {
+    "mode": "输入编码",
+    "utf8": "UTF-8 文本",
+    "hex": "十六进制字节",
+    "input": "Bencode 数据",
+    "run": "解码 Bencode",
+    "hint": "输入最多 120,000 个字符，解码后最多 50,000 字节。Bencode 长度按字节计算，不是字符数。",
+    "json": "解码结构（JSON）",
+    "empty": "粘贴 Bencode 数据或载入示例。",
+    "summary": "字节数：{bytes} · 值数量（含字典键）：{count}",
+    "helpTitle": "格式、限制与隐私",
+    "inputHelp": "UTF-8 模式保留空格且不移除 BOM；文本框中的换行会变为 LF。任意二进制数据请使用十六进制模式：成对的十六进制数字，可用 ASCII 空格、制表符和换行分隔，不带 0x 前缀。",
+    "formatHelp": "JSON 使用明确的类型标签：integer 的值是十进制字符串；bytes 包含 hex 和 text（UTF-8 无效时为 null）。列表使用 items；字典使用有序的 entries，每项含 key 和 value。hex 保留所有字节，包括开头的 BOM。字节偏移从 0 开始。",
+    "limitsHelp": "严格模式：仅接受一个完整根值；整数最多 1,000 位且采用规范写法；字节长度不能有前导零；字典键唯一并按无符号字节排序。最多 32 层容器、2,000 个值（含键和容器）。空列表、空字典和空字节串有效，空输入无效。",
+    "privacyHelp": "所有处理均在浏览器中完成，不发送或保存输入。仅检查 Bencode 语法，不验证种子有效性、info hash 或 tracker 可用性。JSON 导出包含输入数据，不下载种子内容，不发起网络请求。",
+    "errors": {
+      "inputLimit": "输入不得超过 120,000 个字符。",
+      "byteLimit": "解码后的数据不得超过 50,000 字节。",
+      "unicode": "文本包含未配对的 UTF-16 代理项，请使用有效的 Unicode 文本或十六进制字节。",
+      "syntax": "字节 {offset} 处有无效标记或未闭合容器。",
+      "integer": "字节 {offset} 处的整数无效。最多 1,000 位，不允许前导零、加号或负零。",
+      "bytes": "字节 {offset} 处的字节串长度无效或内容被截断。",
+      "dictionary": "字节 {offset} 处的字典键无效。键必须是字节串，不能重复，且须按无符号字节排序。",
+      "depth": "字节 {offset} 处的容器嵌套超过 32 层。",
+      "nodes": "字节 {offset} 处超过 2,000 个值（含键和容器）。",
+      "trailing": "字节 {offset} 处在根值之后出现多余数据。",
+      "empty": "请输入一个 Bencode 值。",
+      "hex": "请使用完整的十六进制字节对，仅允许 ASCII 空格、制表符和换行作为分隔。"
+    }
+  }
+}

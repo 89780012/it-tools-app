@@ -2,7 +2,9 @@
 
 A multilingual online toolbox for developers. The application uses **React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui** on the frontend and a standalone **Go 1.25+** API server.
 
-The catalog contains **151 registered tools in 12 categories** (150 visible; the unconfigured translation entry remains hidden), with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+The catalog contains **152 registered tools in 12 categories** (151 visible; the unconfigured translation entry remains hidden), with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+
+The [Bencode Decoder](docs/continuous-000152.md) at `/tools/bencode-decoder` (Chinese: `/zh/tools/bencode-decoder`) inspects UTF-8 or hexadecimal Bencode locally and exports tagged JSON with exact decimal integer strings, original byte hex and optional UTF-8 text. Includes both input modes, example, clear, byte-offset errors, copy and download in 12 languages. Strict profile: one root, canonical integers up to 1,000 digits, canonical byte lengths, unique dictionary keys sorted by unsigned bytes. Limits: 120,000 UTF-16 input units, 50,000 decoded bytes, 32 nested containers and 2,000 values including keys and containers. Empty containers/byte strings are valid; empty input is rejected. No torrent validation, info-hash calculation, network requests or input persistence.
 
 The [ASCII85 Encoder / Decoder](docs/continuous-000151.md) at `/tools/ascii85-converter` (Chinese: `/zh/tools/ascii85-converter`) converts UTF-8 text or hexadecimal bytes to and from Adobe ASCII85 locally for PDF/PostScript data. Includes both modes, example, clear, field-linked errors and copy/download in 12 languages. Encoding emits `<~...~>` framing and the `z` zero-group abbreviation; decoding accepts framed or bare input, partial groups and ASCII whitespace, rejecting invalid characters, misplaced `z`, incomplete framing and 32-bit overflow. Hexadecimal supports arbitrary bytes; UTF-8 decoding is strict and preserves a leading BOM. Empty input is valid. Limit: 100,000 UTF-16 input units; maximum hexadecimal output is 800,000 characters. Downloads contain text, not binary bytes. No Z85, RFC 1924 Base85, btoa `y`, encryption, requests or saved input.
 
@@ -209,7 +211,7 @@ bash deploy.sh down     # 停止并移除本项目容器和网络
 - 翻译和语言检测需要配置全部三个 `I18N_TRANSLATE_API_*` 变量；其中 URL 必须是兼容 OpenAI 的完整 chat-completions 地址。未配置时接口明确返回 503，i18n JSON 翻译菜单入口已暂时隐藏。
 - 构建时若无法连接 `proxy.golang.org`，可在 `.env` 中设置 `GOPROXY=https://goproxy.cn`。该值仅传入 Go 构建阶段，模块校验仍然开启；依赖下载层按 `go.mod`/`go.sum` 缓存。
 
-`Dockerfile` 分别构建前端和 Go，前端构建包含 1824 个 SEO 页面预渲染。最终镜像仅包含 Go 程序、静态页面和运行所需文件，以普通用户运行；Compose 配置健康检查、自动重启和日志轮转。SEO 正式域名继续保持 `https://www.toolkitpub.com`。
+`Dockerfile` 分别构建前端和 Go，前端构建包含 1848 个 SEO 页面预渲染。最终镜像仅包含 Go 程序、静态页面和运行所需文件，以普通用户运行；Compose 配置健康检查、自动重启和日志轮转。SEO 正式域名继续保持 `https://www.toolkitpub.com`。
 
 翻译及语言检测需要在 `.env` 中填写 `I18N_TRANSLATE_API_URL`、`I18N_TRANSLATE_API_KEY`、`I18N_TRANSLATE_API_MODEL`；未配置时其余工具照常使用，这两个 API 返回 503。`.env` 不进入 Git 或镜像，只在容器运行时注入。
 
@@ -221,7 +223,7 @@ cd backend
 go run .
 ```
 
-The build creates `dist/` with 1824 prerendered pages (150 tools, home and changelog in 12 languages), including complete initial HTML and metadata. robots.txt is retained; the 12 locale sitemaps and sitemap index are generated from the current catalog. The Go service serves `dist/` (or `../dist` when launched from `backend/`), routes `/api/*` to the API handlers, redirects explicit `/en` prefixes and trailing slashes, and returns HTTP 404 for missing routes. Set `WEB_DIST_DIR` to use another static directory.
+The build creates `dist/` with 1848 prerendered pages (152 tools, home and changelog in 12 languages), including complete initial HTML and metadata. robots.txt is retained; the 12 locale sitemaps and sitemap index are generated from the current catalog. The Go service serves `dist/` (or `../dist` when launched from `backend/`), routes `/api/*` to the API handlers, redirects explicit `/en` prefixes and trailing slashes, and returns HTTP 404 for missing routes. Set `WEB_DIST_DIR` to use another static directory.
 
 For a static host, deploy `dist/`, serve each route's `index.html` without adding a trailing slash, return 404 for missing routes, and route `/api/*` to the Go service. SEO URLs use the upstream production origin `https://www.toolkitpub.com`.
 

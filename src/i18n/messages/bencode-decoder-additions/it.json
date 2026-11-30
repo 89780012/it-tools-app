@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "bencode-decoder": {
+      "name": "Decodificatore Bencode",
+      "description": "Analizza Bencode localmente da testo UTF-8 o byte esadecimali. Conserva interi grandi e stringhe binarie in JSON strutturato da copiare o scaricare.",
+      "meta": {
+        "title": "Decodificatore Bencode",
+        "description": "Analizza Bencode localmente da testo UTF-8 o byte esadecimali. Conserva interi grandi e stringhe binarie in JSON strutturato da copiare o scaricare.",
+        "keywords": "decodifica Bencode, BitTorrent, dati torrent, stringhe binarie, esadecimale, JSON senza perdita"
+      }
+    }
+  },
+  "bencodeDecoder": {
+    "mode": "Codifica dell’ingresso",
+    "utf8": "Testo UTF-8",
+    "hex": "Byte esadecimali",
+    "input": "Dati Bencode",
+    "run": "Decodifica Bencode",
+    "hint": "Massimo 120.000 caratteri in ingresso e 50.000 byte decodificati. Le lunghezze Bencode contano i byte, non i caratteri.",
+    "json": "Struttura decodificata (JSON)",
+    "empty": "Incolla dati Bencode o carica l’esempio.",
+    "summary": "Byte: {bytes} · Valori (comprese le chiavi del dizionario): {count}",
+    "helpTitle": "Formato, limiti e riservatezza",
+    "inputHelp": "La modalità UTF-8 conserva spazi e BOM; i fine riga nell’area di testo diventano LF. Per dati binari usa coppie esadecimali, separate facoltativamente da spazi ASCII, tabulazioni o ritorni a capo, senza prefisso 0x.",
+    "formatHelp": "Il JSON indica i tipi: integer contiene una stringa decimale; bytes contiene hex e text (null se UTF-8 non è valido). Le liste usano items; i dizionari usano entries ordinate con key e value. hex conserva ogni byte, incluso il BOM iniziale. Le posizioni dei byte partono da 0.",
+    "limitsHelp": "Profilo rigoroso: un solo valore radice completo; interi canonici fino a 1.000 cifre; lunghezze senza zeri iniziali; chiavi univoche ordinate per byte senza segno. Massimo 32 contenitori annidati e 2.000 valori, incluse chiavi e contenitori. Liste, dizionari e stringhe di byte vuoti sono validi; l’ingresso vuoto non lo è.",
+    "privacyHelp": "Tutto avviene nel browser, senza inviare o salvare l’ingresso. Si verifica la sintassi Bencode, non la validità del torrent, il suo info hash o la disponibilità dei tracker. Il JSON esportato include i dati inseriti. Nessun download di torrent o richiesta di rete.",
+    "errors": {
+      "inputLimit": "Usa al massimo 120.000 caratteri in ingresso.",
+      "byteLimit": "Usa al massimo 50.000 byte decodificati.",
+      "unicode": "Il testo contiene un surrogato UTF-16 isolato. Usa testo Unicode valido o byte esadecimali.",
+      "syntax": "Token non valido o contenitore non chiuso al byte {offset}.",
+      "integer": "Intero non valido al byte {offset}. Massimo 1.000 cifre, senza zeri iniziali, segno più o zero negativo.",
+      "bytes": "Lunghezza della stringa non valida o contenuto troncato al byte {offset}.",
+      "dictionary": "Chiave non valida al byte {offset}. Le chiavi devono essere stringhe di byte univoche, ordinate per byte senza segno.",
+      "depth": "Più di 32 contenitori annidati al byte {offset}.",
+      "nodes": "Più di 2.000 valori, incluse chiavi e contenitori, al byte {offset}.",
+      "trailing": "Dati aggiuntivi dopo il valore radice al byte {offset}.",
+      "empty": "Inserisci un valore Bencode.",
+      "hex": "Usa coppie esadecimali complete, separate solo da spazi ASCII, tabulazioni o ritorni a capo."
+    }
+  }
+}
