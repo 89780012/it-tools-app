@@ -135,7 +135,8 @@ if [[ "$(git rev-parse HEAD)" == "$BASE" || ! -f "$VALIDATED_FILE" || "$(cat "$V
   npm run build
   python3 "$PROJECT_DIR/script/check-tool-seo.py" "$TOOL_ID"
   npm run test:run
-  npx playwright test --config playwright.automation.config.ts "e2e/$TOOL_ID.spec.ts" e2e/catalog-navigation.spec.ts
+  BROWSER_BASE_URL= DAILY_TOOL_RELEASE_ID="$TOOL_ID" npx playwright test --config playwright.automation.config.ts \
+    "e2e/$TOOL_ID.spec.ts" e2e/catalog-navigation.spec.ts e2e/new-arrivals.spec.ts
   docker run --rm -e GOPROXY="${DAILY_TOOL_GOPROXY:-https://goproxy.cn}" \
     -v "$WORK_DIR/backend:/src" -v it-tools-go-test-cache:/root/.cache/go-build \
     -v it-tools-go-test-modules:/go/pkg/mod -w /src golang:1.25-alpine \
@@ -161,6 +162,11 @@ else
   git -C "$PROJECT_DIR" merge --ff-only "$BRANCH"
   PREVIOUS_IMAGE="$(docker image inspect it-tools-app:local --format '{{.Id}}' 2>/dev/null || true)"
   (cd "$PROJECT_DIR" && bash deploy.sh)
+  if ! BROWSER_BASE_URL="${DAILY_TOOL_PUBLIC_URL:-https://www.toolkitpub.com}" DAILY_TOOL_RELEASE_ID="$TOOL_ID" \
+    npx playwright test --config playwright.automation.config.ts e2e/new-arrivals.spec.ts \
+    --grep 'homepage noticeboard lists the latest tools' --reporter=line --output "$RUN_DIR/public-browser"; then
+    printf '公网小猫告示牌核对失败：%s。请检查浏览器测试日志及 Cloudflare 的 HTML 缓存。\n' "$TOOL_ID" >&2
+  fi
   CURRENT_IMAGE="$(docker image inspect it-tools-app:local --format '{{.Id}}' 2>/dev/null || true)"
   # Limit accumulation to this app's previous untagged image; never prune shared Docker resources.
   if [[ "$PREVIOUS_IMAGE" == sha256:* && "$PREVIOUS_IMAGE" != "$CURRENT_IMAGE" && "$(docker image inspect "$PREVIOUS_IMAGE" --format '{{len .RepoTags}}' 2>/dev/null || true)" == 0 ]]; then

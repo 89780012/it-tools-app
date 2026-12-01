@@ -70,6 +70,8 @@ if name=='codex':
 if name=='npm' and sys.argv[1:]==['run','test:run'] and (state/'fail-test').exists():
     (state/'fail-test').unlink()
     sys.exit(1)
+if name=='npx' and '--grep' in sys.argv and (state/'fail-public-noticeboard').exists():
+    sys.exit(1)
 '''
         for name in ['codex', 'npm', 'npx', 'docker']:
             path = self.bin / name
@@ -120,6 +122,17 @@ if name=='npm' and sys.argv[1:]==['run','test:run'] and (state/'fail-test').exis
         self.assertEqual(runner.tool_count(self.project), 2)
         self.assertEqual(sum(call.startswith('codex:') for call in self.calls()), 1)
         self.assertEqual(sum(call.startswith('deploy:') for call in self.calls()), 2)
+
+    def test_noticeboard_checks_run_before_and_after_deploy(self):
+        (self.state / 'fail-public-noticeboard').touch()
+        result = self.worker()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        preflight, public = [i for i, call in enumerate(self.calls()) if 'e2e/new-arrivals.spec.ts' in call]
+        deploy = self.calls().index('deploy:continuous-000002')
+        self.assertLess(preflight, deploy)
+        self.assertLess(deploy, public)
+        self.assertIn('公网小猫告示牌核对失败', result.stdout + result.stderr)
+        self.assertTrue((self.state / 'continuous-000002.done').exists())
 
     def test_controller_serial_order_target_and_cleanup(self):
         self.env['DAILY_TOOL_TARGET'] = '3'
