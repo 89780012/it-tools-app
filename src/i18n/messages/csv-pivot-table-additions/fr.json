@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "csv-pivot-table": {
+      "name": "Tableau croisé dynamique CSV",
+      "description": "Regroupez des données délimitées selon deux champs et exportez le tableau avec ses totaux.",
+      "introduction": "Comparez les ventes par région et par trimestre ou comptez les tickets par équipe et par statut. Chaque cellule synthétise les enregistrements ayant les mêmes valeurs de ligne et de colonne. Le tableau présente aussi les sous-totaux et le total général.",
+      "usage": ["Collez vos données dans Données CSV ou cliquez sur Charger un exemple. Choisissez le Séparateur correspondant, puis cliquez sur Charger les champs.", "Choisissez deux champs différents dans Champ de ligne et Champ de colonne. Dans Agrégation, choisissez Compter les enregistrements ou Additionner les valeurs. Pour une somme, choisissez un Champ de valeurs numérique.", "Cliquez sur Créer le tableau croisé pour consulter les cellules et les totaux. Cliquez sur Télécharger le CSV pour enregistrer le résultat, ou sur Vider pour repartir de zéro."],
+      "faq": [
+        {"question": "Que signifie une cellule vide dans le résultat ?", "answer": "Aucun enregistrement ne correspond à cette combinaison. Une somme nulle s’affiche sous la forme 0. Une valeur source vide constitue son propre groupe, affiché comme (vide). Les groupes suivent leur ordre de première apparition."},
+        {"question": "Quelles valeurs puis-je additionner ?", "answer": "Saisissez des nombres tels que -12.5 ou 1e3. Les valeurs vides, les virgules décimales, les séparateurs de milliers et les symboles monétaires entraînent une erreur. Le calcul en virgule flottante peut produire des écarts d’arrondi. La numérotation des enregistrements commence à 1 pour l’en-tête et ignore les lignes vides."},
+        {"question": "Comment le CSV est-il exporté ?", "answer": "Le fichier utilise la virgule comme séparateur. Les libellés susceptibles d’être interprétés comme des formules reçoivent une apostrophe initiale. Le fichier conserve les libellés longs en entier. Chaque axe accepte jusqu’à 50 valeurs distinctes."}
+      ],
+      "meta": {"title": "Créer un tableau croisé dynamique CSV", "description": "Regroupez des données CSV, TSV ou séparées par des points-virgules selon deux champs. Comptez les enregistrements ou additionnez les valeurs et téléchargez le tableau croisé en CSV.", "keywords": "tableau croisé dynamique CSV, agrégation CSV, regroupement TSV, somme par catégorie"}
+    }
+  },
+  "csvPivotTable": {
+    "source": "Données CSV", "sourceHint": "Le premier enregistrement contient les noms de colonnes. Limite de 200 000 unités UTF-16.", "delimiter": "Séparateur", "comma": "Virgule", "semicolon": "Point-virgule", "tab": "Tabulation", "load": "Charger les champs",
+    "row": "Champ de ligne", "column": "Champ de colonne", "method": "Agrégation", "value": "Champ de valeurs", "count": "Compter les enregistrements", "sum": "Additionner les valeurs", "run": "Créer le tableau croisé",
+    "loaded": "Enregistrements : {rows}. Champs : {columns}.", "ready": "Groupes de lignes : {rows}. Groupes de colonnes : {columns}.", "result": "Tableau croisé", "blank": "(vide)", "total": "Total", "download": "Télécharger le CSV", "empty": "Chargez les champs et créez un tableau croisé pour afficher le résultat.",
+    "errors": {
+      "empty": "Collez des données ou chargez un exemple.", "length": "Utilisez au plus 200 000 unités UTF-16.", "invalid": "Vérifiez le séparateur choisi et la fermeture des guillemets.", "columns": "Utilisez au moins deux noms de colonnes distincts et non vides, avec le même nombre de champs dans chaque enregistrement.", "size": "Utilisez au plus 200 champs et 50 000 enregistrements de données.", "noRows": "Ajoutez au moins un enregistrement sous l’en-tête.", "fields": "Choisissez des champs différents pour les lignes et les colonnes.", "groups": "Choisissez des champs de ligne et de colonne ayant chacun 50 valeurs distinctes au plus.", "number": "Le champ de valeurs de l’enregistrement {record} doit contenir un nombre décimal fini.", "overflow": "Une somme a dépassé la plage numérique à l’enregistrement {record}. Utilisez des valeurs plus petites ou passez au comptage."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "csv-pivot-table": {
+      "name": "CSV-Pivot-Tabelle",
+      "description": "Fasse tabellarische Daten nach zwei Feldern zusammen und exportiere die Kreuztabelle mit Summen.",
+      "introduction": "Vergleiche Umsätze nach Region und Quartal oder zähle Anfragen nach Team und Status. Jede Zelle fasst Datensätze mit derselben Kombination aus Zeilen- und Spaltenwert zusammen. Die Tabelle enthält auch Gruppen- und Gesamtsummen.",
+      "usage": ["Füge die Daten unter CSV-Daten ein oder klicke auf Beispiel laden. Wähle das passende Trennzeichen und klicke auf Felder einlesen.", "Wähle unterschiedliche Felder für Zeilenfeld und Spaltenfeld. Wähle unter Aggregation entweder Datensätze zählen oder Werte summieren. Wähle zum Summieren ein numerisches Wertefeld.", "Klicke auf Pivot-Tabelle erstellen und prüfe die Zellen und Summen. Mit CSV herunterladen speicherst du das Ergebnis. Mit Leeren setzt du die Eingabe zurück."],
+      "faq": [
+        {"question": "Was bedeutet eine leere Zelle im Ergebnis?", "answer": "Zu dieser Kombination gibt es keinen passenden Datensatz. Eine Summe von null erscheint als 0. Ein leerer Ausgangswert bildet eine eigene Gruppe mit der Anzeige (leer). Die Gruppen erscheinen in der Reihenfolge ihres ersten Auftretens."},
+        {"question": "Welche Werte lassen sich summieren?", "answer": "Verwende Dezimalzahlen wie -12.5 oder 1e3. Leere Werte, Dezimalkommas, Tausendertrennzeichen und Währungssymbole führen zu einem Fehler. Bei der Gleitkommaberechnung können Rundungsabweichungen auftreten. Die Datensatznummer beginnt mit 1 für die Kopfzeile und überspringt Leerzeilen."},
+        {"question": "Wie wird die CSV-Datei exportiert?", "answer": "Die Datei ist kommagetrennt. Bei Beschriftungen, die als Tabellenformel interpretiert werden könnten, wird ein Apostroph vorangestellt. Lange Beschriftungen bleiben vollständig erhalten. Jede Achse unterstützt bis zu 50 verschiedene Werte."}
+      ],
+      "meta": {"title": "CSV-Pivot-Tabelle erstellen", "description": "Gruppiere CSV-, TSV- oder semikolongetrennte Daten nach zwei Feldern, zähle Datensätze oder summiere Werte und lade die Pivot-Tabelle als CSV herunter.", "keywords": "CSV Pivot-Tabelle, Kreuztabelle, CSV gruppieren, TSV, Werte summieren"}
+    }
+  },
+  "csvPivotTable": {
+    "source": "CSV-Daten", "sourceHint": "Der erste Datensatz enthält die Spaltennamen. Maximal 200.000 UTF-16-Einheiten.", "delimiter": "Trennzeichen", "comma": "Komma", "semicolon": "Semikolon", "tab": "Tabulator", "load": "Felder einlesen",
+    "row": "Zeilenfeld", "column": "Spaltenfeld", "method": "Aggregation", "value": "Wertefeld", "count": "Datensätze zählen", "sum": "Werte summieren", "run": "Pivot-Tabelle erstellen",
+    "loaded": "Datensätze: {rows}. Felder: {columns}.", "ready": "Zeilengruppen: {rows}. Spaltengruppen: {columns}.", "result": "Pivot-Tabelle", "blank": "(leer)", "total": "Summe", "download": "CSV herunterladen", "empty": "Lies die Felder ein und erstelle eine Pivot-Tabelle, um das Ergebnis zu sehen.",
+    "errors": {
+      "empty": "Füge Daten ein oder lade das Beispiel.", "length": "Verwende höchstens 200.000 UTF-16-Einheiten.", "invalid": "Prüfe das gewählte Trennzeichen und die Anführungszeichen in der Eingabe.", "columns": "Verwende mindestens zwei eindeutige, nicht leere Spaltennamen und in jedem Datensatz gleich viele Felder.", "size": "Verwende höchstens 200 Felder und 50.000 Datensätze.", "noRows": "Füge unter der Kopfzeile mindestens einen Datensatz hinzu.", "fields": "Wähle unterschiedliche Felder für Zeilen und Spalten.", "groups": "Wähle Zeilen- und Spaltenfelder mit jeweils höchstens 50 verschiedenen Werten.", "number": "Das Wertefeld in Datensatz {record} muss eine endliche Dezimalzahl enthalten.", "overflow": "Bei Datensatz {record} hat eine Summe den Zahlenbereich überschritten. Verwende kleinere Werte oder zähle die Datensätze."
+    }
+  }
+}

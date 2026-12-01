@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'csv-pivot-table': 'CSV TSV pivot crosstab cross tabulation contingency table group by summarize aggregation 数据透视表 交叉表 分组汇总',
   'css-transform-matrix': 'CSS affine transformation 2D transform translate scale rotate skew DOMMatrix transform order 仿射变换 矩阵 CSS 旋转 缩放 平移 倾斜 坐标',
   'html-entity-converter': 'HTML entities escape unescape encode decode amp lt gt quot apos numeric character references HTML 实体 编码 解码 转义 字符引用',
   'levenshtein-calculator': 'Levenshtein edit distance string similarity fuzzy spelling insert delete replace alignment 编辑距离 字符串相似度 拼写 插入 删除 替换 对齐',

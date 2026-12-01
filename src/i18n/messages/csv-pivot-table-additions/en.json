@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "csv-pivot-table": {
+      "name": "CSV Pivot Table",
+      "description": "Summarize delimited data by two fields and export a cross-tabulation with totals.",
+      "introduction": "Compare sales by region and quarter or count tickets by team and status. Each intersection summarizes the records that share a row and column value. The table also shows totals for each group and for the entire dataset.",
+      "usage": ["Paste your data into CSV data or select Load example. Choose the matching Separator and select Load fields.", "Choose different fields for Row field and Column field. Under Aggregation, choose Count records or Sum values. For a sum, choose the numeric Value field.", "Select Build pivot table. Review the intersections and totals, then select Download CSV. Select Clear to reset the tool."],
+      "faq": [
+        {"question": "What does a blank cell in the result mean?", "answer": "No record matched that combination. A sum of zero appears as 0. An empty source value still forms a group, shown as (blank) in the preview. Groups appear in the order in which they first occur."},
+        {"question": "What can I sum?", "answer": "Use decimal numbers such as -12.5 or 1e3. Empty values, decimal commas, thousands separators, and currency symbols cause an error. Sums use floating-point arithmetic and can have rounding differences. The error gives the record number, counting the header as 1 and skipping blank lines."},
+        {"question": "How is the CSV exported?", "answer": "The download uses comma separators. Labels that could be interpreted as spreadsheet formulas get a leading apostrophe. Long labels stay complete in the file. Each axis supports up to 50 distinct values."}
+      ],
+      "meta": {"title": "CSV Pivot Table Generator", "description": "Group CSV, TSV, or semicolon-delimited data by two fields. Count records or sum values, view totals, and download a CSV pivot table locally.", "keywords": "CSV pivot table, CSV crosstab, TSV group by, cross-tabulation, sum by category"}
+    }
+  },
+  "csvPivotTable": {
+    "source": "CSV data", "sourceHint": "Use the first record for column names. Up to 200,000 UTF-16 units.", "delimiter": "Separator", "comma": "Comma", "semicolon": "Semicolon", "tab": "Tab", "load": "Load fields",
+    "row": "Row field", "column": "Column field", "method": "Aggregation", "value": "Value field", "count": "Count records", "sum": "Sum values", "run": "Build pivot table",
+    "loaded": "Data records: {rows}. Fields: {columns}.", "ready": "Row groups: {rows}. Column groups: {columns}.", "result": "Pivot table", "blank": "(blank)", "total": "Total", "download": "Download CSV", "empty": "Load the fields and build a pivot table to see the result.",
+    "errors": {
+      "empty": "Paste some data or load the example.", "length": "Use at most 200,000 UTF-16 units.", "invalid": "Check the selected separator and matching quotes in the input.", "columns": "Use at least two unique, nonempty column names and the same field count in every record.", "size": "Use at most 200 fields and 50,000 data records.", "noRows": "Add at least one data record below the header.", "fields": "Choose different fields for rows and columns.", "groups": "Choose row and column fields with at most 50 distinct values each.", "number": "Record {record} must contain a finite decimal number in the value field.", "overflow": "At record {record} a sum exceeded the numeric range. Try smaller values or switch to counting records."
+    }
+  }
+}

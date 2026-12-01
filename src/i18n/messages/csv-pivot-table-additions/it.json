@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "csv-pivot-table": {
+      "name": "Tabella pivot CSV",
+      "description": "Riepiloga dati delimitati per due campi ed esporta una tabella incrociata con i totali.",
+      "introduction": "Confronta le vendite per regione e trimestre o conta le richieste per squadra e stato. Ogni incrocio riepiloga i record con gli stessi valori di riga e colonna. La tabella include i totali per gruppo e il totale complessivo.",
+      "usage": ["Incolla i dati in Dati CSV oppure seleziona Carica esempio. Scegli il Separatore corrispondente e seleziona Carica campi.", "Scegli campi diversi in Campo riga e Campo colonna. In Aggregazione, scegli Conta record o Somma valori. Per la somma, scegli il Campo valori numerico.", "Seleziona Crea tabella pivot e controlla gli incroci e i totali. Usa Scarica CSV per salvare il risultato o Svuota per ricominciare."],
+      "faq": [
+        {"question": "Che cosa significa una cella vuota nel risultato?", "answer": "Nessun record corrisponde a quella combinazione. Una somma pari a zero viene visualizzata come 0. Un valore di origine vuoto forma un gruppo a sé, visualizzato come (vuoto). L’ordine dei gruppi segue la loro prima comparsa."},
+        {"question": "Quali valori posso sommare?", "answer": "Usa numeri decimali come -12.5 o 1e3. Valori vuoti, virgole decimali, separatori delle migliaia e simboli di valuta causano un errore. La somma in virgola mobile può comportare arrotondamenti. La numerazione dei record conta l’intestazione come 1 e salta le righe vuote."},
+        {"question": "In che formato viene esportato il CSV?", "answer": "Il file usa le virgole come separatori. Alle etichette che potrebbero essere interpretate come formule viene aggiunto un apostrofo iniziale. Le etichette lunghe restano complete nel file. Ogni asse ammette fino a 50 valori distinti."}
+      ],
+      "meta": {"title": "Generatore di tabelle pivot da CSV", "description": "Raggruppa dati CSV, TSV o separati da punto e virgola per due campi. Conta i record o somma i valori e scarica la tabella pivot in CSV.", "keywords": "tabella pivot CSV, tabella incrociata, raggruppa CSV, TSV, somma per categoria"}
+    }
+  },
+  "csvPivotTable": {
+    "source": "Dati CSV", "sourceHint": "Il primo record contiene i nomi delle colonne. Fino a 200.000 unità UTF-16.", "delimiter": "Separatore", "comma": "Virgola", "semicolon": "Punto e virgola", "tab": "Tabulazione", "load": "Carica campi",
+    "row": "Campo riga", "column": "Campo colonna", "method": "Aggregazione", "value": "Campo valori", "count": "Conta record", "sum": "Somma valori", "run": "Crea tabella pivot",
+    "loaded": "Record di dati: {rows}. Campi: {columns}.", "ready": "Gruppi di righe: {rows}. Gruppi di colonne: {columns}.", "result": "Tabella pivot", "blank": "(vuoto)", "total": "Totale", "download": "Scarica CSV", "empty": "Carica i campi e crea una tabella pivot per vedere il risultato.",
+    "errors": {
+      "empty": "Incolla dei dati o carica l’esempio.", "length": "Usa al massimo 200.000 unità UTF-16.", "invalid": "Controlla il separatore scelto e verifica che le virgolette siano chiuse.", "columns": "Usa almeno due nomi di colonna distinti e non vuoti, con lo stesso numero di campi in ogni record.", "size": "Usa al massimo 200 campi e 50.000 record di dati.", "noRows": "Aggiungi almeno un record sotto l’intestazione.", "fields": "Scegli campi diversi per le righe e le colonne.", "groups": "Scegli campi di riga e colonna con al massimo 50 valori distinti ciascuno.", "number": "Il campo valori del record {record} deve contenere un numero decimale finito.", "overflow": "La somma ha superato l’intervallo numerico al record {record}. Usa valori più piccoli o passa al conteggio."
+    }
+  }
+}

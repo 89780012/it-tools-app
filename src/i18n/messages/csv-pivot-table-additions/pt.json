@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "csv-pivot-table": {
+      "name": "Tabela dinâmica de CSV",
+      "description": "Resuma dados delimitados por dois campos e exporte uma tabela cruzada com totais.",
+      "introduction": "Compare vendas por região e trimestre ou conte chamados por equipe e status. Cada célula resume os registros que compartilham os mesmos valores de linha e coluna. A tabela inclui subtotais por grupo e o total geral.",
+      "usage": ["Cole os dados em Dados CSV ou clique em Carregar exemplo. Escolha o Separador correspondente e clique em Carregar campos.", "Escolha campos diferentes em Campo de linha e Campo de coluna. Em Agregação, selecione Contar registros ou Somar valores. Para somar, selecione o Campo de valores numérico.", "Clique em Gerar tabela dinâmica para conferir os cruzamentos e totais. Use Baixar CSV para salvar o resultado ou Limpar para recomeçar."],
+      "faq": [
+        {"question": "O que significa uma célula vazia no resultado?", "answer": "Nenhum registro corresponde àquela combinação. Uma soma zero é exibida como 0. Um valor vazio na origem forma seu próprio grupo, exibido como (vazio). Os grupos aparecem na ordem em que foram encontrados pela primeira vez."},
+        {"question": "Que valores posso somar?", "answer": "Use números decimais como -12.5 ou 1e3. Valores vazios, vírgulas decimais, separadores de milhares e símbolos de moeda provocam um erro. A soma em ponto flutuante pode apresentar diferenças de arredondamento. A numeração considera o cabeçalho como 1 e ignora linhas vazias."},
+        {"question": "Como o CSV é exportado?", "answer": "O arquivo separa os campos por vírgulas. Rótulos que possam ser interpretados como fórmulas recebem um apóstrofo no início. Rótulos longos ficam completos no arquivo. Cada eixo aceita até 50 valores distintos."}
+      ],
+      "meta": {"title": "Gerador de tabela dinâmica de CSV", "description": "Agrupe CSV, TSV ou dados separados por ponto e vírgula por dois campos. Conte registros ou some valores e baixe a tabela dinâmica em CSV.", "keywords": "tabela dinâmica CSV, tabela cruzada, agrupar CSV, TSV, soma por categoria"}
+    }
+  },
+  "csvPivotTable": {
+    "source": "Dados CSV", "sourceHint": "O primeiro registro contém os nomes das colunas. Limite de 200.000 unidades UTF-16.", "delimiter": "Separador", "comma": "Vírgula", "semicolon": "Ponto e vírgula", "tab": "Tabulação", "load": "Carregar campos",
+    "row": "Campo de linha", "column": "Campo de coluna", "method": "Agregação", "value": "Campo de valores", "count": "Contar registros", "sum": "Somar valores", "run": "Gerar tabela dinâmica",
+    "loaded": "Registros de dados: {rows}. Campos: {columns}.", "ready": "Grupos de linhas: {rows}. Grupos de colunas: {columns}.", "result": "Tabela dinâmica", "blank": "(vazio)", "total": "Total", "download": "Baixar CSV", "empty": "Carregue os campos e gere uma tabela dinâmica para ver o resultado.",
+    "errors": {
+      "empty": "Cole os dados ou carregue o exemplo.", "length": "Use até 200.000 unidades UTF-16.", "invalid": "Confira o separador selecionado e se as aspas estão fechadas.", "columns": "Use pelo menos dois nomes de coluna distintos e não vazios, com o mesmo número de campos em cada registro.", "size": "Use até 200 campos e 50.000 registros de dados.", "noRows": "Adicione pelo menos um registro abaixo do cabeçalho.", "fields": "Escolha campos diferentes para as linhas e colunas.", "groups": "Escolha campos de linha e coluna com até 50 valores distintos cada.", "number": "O campo de valores do registro {record} deve conter um número decimal finito.", "overflow": "Uma soma excedeu o intervalo numérico no registro {record}. Use valores menores ou mude para a contagem."
+    }
+  }
+}

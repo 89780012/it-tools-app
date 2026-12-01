@@ -87,6 +87,7 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   for (const theme of ['Light', 'Dark']) {
     await page.getByRole('button', { name: 'Toggle theme' }).click()
     await page.getByRole('menuitem', { name: theme, exact: true }).click()
