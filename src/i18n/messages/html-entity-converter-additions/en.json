@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "html-entity-converter": {
+      "name": "HTML Entity Encoder / Decoder",
+      "description": "Encode HTML special characters or decode named and numeric character references locally. Copy or download the resulting text.",
+      "introduction": "Use this converter when writing HTML examples for documentation, displaying literal tags in a text snippet, or reading escaped values copied from an HTML template. The two operations let you inspect the character references and the plain text they represent.",
+      "usage": [
+        "In Operation, select Encode text or Decode entities.",
+        "Paste content in Input text, or select Load example for the chosen operation.",
+        "Select Convert. If an error appears, correct the input at the indicated position and try again.",
+        "In Result, select Copy or Download. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Why does decoding reject a bare ampersand?",
+          "answer": "Decode entities treats every & as the start of a complete character reference. Write &amp; for a literal ampersand, as in Tom &amp; Jerry."
+        },
+        {
+          "question": "What happens to &amp;lt; when I decode it?",
+          "answer": "One conversion returns &lt;. To obtain <, paste that result back into Input text and convert again."
+        }
+      ],
+      "meta": {
+        "title": "HTML Entity Encoder / Decoder",
+        "description": "Encode HTML special characters or decode named and numeric character references locally. Copy or download the resulting text.",
+        "keywords": "HTML entities, encode, decode, escape, character references, numeric references"
+      }
+    }
+  },
+  "htmlEntity": {
+    "mode": "Operation",
+    "encode": "Encode text",
+    "decode": "Decode entities",
+    "input": "Input text",
+    "run": "Convert",
+    "encoded": "Encoded text",
+    "decoded": "Decoded text",
+    "empty": "Paste text or load an example to convert it.",
+    "hint": "Up to 100,000 UTF-16 units. Empty text is valid. Decoding requires a semicolon after every reference.",
+    "count": "UTF-16 units: input {input}, output {output}",
+    "helpTitle": "Rules and limits",
+    "encodeHelp": "Encoding escapes &, <, >, double quotes and single quotes. Unicode and whitespace are preserved; existing entities are escaped again. Null characters and unpaired surrogates are rejected.",
+    "decodeHelp": "Decoding runs once. Every & must start a valid, case-sensitive HTML named reference or decimal/hexadecimal numeric reference ending in a semicolon. Bare & and unknown names are errors. Zero, surrogate and out-of-range numeric values are rejected; HTML legacy mappings apply (for example, &#128; becomes €). Positions count UTF-16 units from 1.",
+    "privacyHelp": "Processing stays in your browser without requests or saved input. Output is plain text and is never rendered as HTML. This is not an HTML sanitizer or a JavaScript, CSS or URL escaper.",
+    "errors": {
+      "length": "Use at most 100,000 UTF-16 input units.",
+      "unicode": "Position {position}: null characters and unpaired surrogates are not allowed.",
+      "reference": "Position {position}: expected a valid HTML reference ending in a semicolon; encode a literal & as &amp;.",
+      "numeric": "Position {position}: numeric references must be nonzero Unicode scalar values (at most U+10FFFF)."
+    }
+  }
+}

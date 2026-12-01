@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "html-entity-converter": {
+      "name": "Encodeur et décodeur d’entités HTML",
+      "description": "Échappez les caractères spéciaux HTML ou décodez les références nommées et numériques localement. Copiez ou téléchargez le texte obtenu.",
+      "introduction": "Utilisez ce convertisseur pour préparer des exemples HTML à documenter, afficher des balises telles quelles ou examiner des valeurs échappées provenant d’un modèle. Vous pouvez comparer les références de caractères au texte brut qu’elles représentent.",
+      "usage": [
+        "Dans « Opération », choisissez « Encoder le texte » ou « Décoder les entités ».",
+        "Collez le contenu dans « Texte à convertir » ou sélectionnez « Charger un exemple » pour l’opération choisie.",
+        "Sélectionnez « Convertir ». En cas d’erreur, corrigez la saisie à la position indiquée puis réessayez.",
+        "Dans « Résultat », choisissez « Copier » ou « Télécharger ». Choisissez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi un & isolé provoque-t-il une erreur au décodage ?",
+          "answer": "« Décoder les entités » attend une référence complète commençant à chaque &. Écrivez &amp; pour un & littéral, comme dans Tom &amp; Jerry."
+        },
+        {
+          "question": "Que donne le décodage de &amp;lt; ?",
+          "answer": "Une conversion donne &lt;. Pour obtenir <, recollez ce résultat dans « Texte à convertir » puis sélectionnez à nouveau « Convertir »."
+        }
+      ],
+      "meta": {
+        "title": "Encodeur et décodeur d’entités HTML",
+        "description": "Échappez les caractères spéciaux HTML ou décodez les références nommées et numériques localement. Copiez ou téléchargez le texte obtenu.",
+        "keywords": "entités HTML, encoder, décoder, échapper, références de caractères, références numériques"
+      }
+    }
+  },
+  "htmlEntity": {
+    "mode": "Opération",
+    "encode": "Encoder le texte",
+    "decode": "Décoder les entités",
+    "input": "Texte à convertir",
+    "run": "Convertir",
+    "encoded": "Texte encodé",
+    "decoded": "Texte décodé",
+    "empty": "Collez du texte ou chargez un exemple à convertir.",
+    "hint": "100 000 unités UTF-16 au maximum. Le texte vide est accepté. Chaque référence doit se terminer par un point-virgule au décodage.",
+    "count": "Unités UTF-16 : entrée {input}, sortie {output}",
+    "helpTitle": "Règles et limites",
+    "encodeHelp": "L’encodage échappe &, <, > et les guillemets simples et doubles. Unicode et les espaces sont conservés ; les entités existantes sont échappées à nouveau. Les caractères nuls et les substituts isolés sont refusés.",
+    "decodeHelp": "Le décodage ne s’effectue qu’une fois. Chaque & doit introduire une référence HTML nommée valide (sensible à la casse) ou numérique décimale/hexadécimale, terminée par un point-virgule. Un & isolé ou un nom inconnu provoque une erreur. Zéro, les substituts et les valeurs hors plage sont refusés ; les correspondances historiques HTML s’appliquent (par exemple, &#128; devient €). Les positions comptent les unités UTF-16 à partir de 1.",
+    "privacyHelp": "Le traitement reste dans le navigateur, sans requête ni enregistrement de la saisie. Le résultat est du texte brut, jamais rendu en HTML. Cet outil ne nettoie pas le HTML et n’échappe ni JavaScript, ni CSS, ni les URL.",
+    "errors": {
+      "length": "Utilisez au maximum 100 000 unités UTF-16 en entrée.",
+      "unicode": "Position {position} : les caractères nuls et les substituts isolés sont interdits.",
+      "reference": "Position {position} : une référence HTML valide terminée par un point-virgule est attendue ; écrivez un & littéral sous la forme &amp;.",
+      "numeric": "Position {position} : les références numériques doivent être des valeurs scalaires Unicode non nulles (jusqu’à U+10FFFF)."
+    }
+  }
+}

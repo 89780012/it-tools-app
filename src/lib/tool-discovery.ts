@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'html-entity-converter': 'HTML entities escape unescape encode decode amp lt gt quot apos numeric character references HTML 实体 编码 解码 转义 字符引用',
   'levenshtein-calculator': 'Levenshtein edit distance string similarity fuzzy spelling insert delete replace alignment 编辑距离 字符串相似度 拼写 插入 删除 替换 对齐',
   'hkdf-generator': 'HKDF RFC5869 RFC 5869 HMAC extract expand key derivation SHA256 SHA384 SHA512 input key material salt info 密钥派生 提取 扩展 上下文',
   'unicode-inspector': 'Unicode code point UTF8 UTF16 surrogate emoji invisible character inspector zero width ZWJ 码点 字符 检查 不可见 零宽 编码 unidades caracteres caractères Zeichen 文字 문자 символ رموز अक्षर',

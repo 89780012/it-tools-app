@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "html-entity-converter": {
+      "name": "HTML-Entitäten kodieren und dekodieren",
+      "description": "HTML-Sonderzeichen lokal maskieren oder benannte und numerische Zeichenreferenzen dekodieren. Den Ergebnistext kopieren oder herunterladen.",
+      "introduction": "Mit diesem Werkzeug können Sie HTML-Beispiele für eine Dokumentation vorbereiten, Tags wörtlich anzeigen oder maskierte Werte aus einer HTML-Vorlage untersuchen. So sehen Sie sowohl die Zeichenreferenzen als auch den Klartext, für den sie stehen.",
+      "usage": [
+        "Wählen Sie unter „Aktion“ entweder „Text kodieren“ oder „Entitäten dekodieren“.",
+        "Fügen Sie den Inhalt in „Eingabetext“ ein oder wählen Sie „Beispiel laden“ für die gewählte Aktion.",
+        "Wählen Sie „Umwandeln“. Korrigieren Sie bei einem Fehler die angegebene Position und versuchen Sie es erneut.",
+        "Wählen Sie im „Ergebnis“ die Schaltfläche „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnen Sie von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Warum führt ein einzelnes & beim Dekodieren zu einem Fehler?",
+          "answer": "„Entitäten dekodieren“ erwartet nach jedem & eine vollständige Zeichenreferenz. Schreiben Sie ein wörtliches & als &amp;, etwa in Tom &amp; Jerry."
+        },
+        {
+          "question": "Was ergibt die Dekodierung von &amp;lt;?",
+          "answer": "Eine Umwandlung ergibt &lt;. Für < fügen Sie das Ergebnis erneut in „Eingabetext“ ein und wählen nochmals „Umwandeln“."
+        }
+      ],
+      "meta": {
+        "title": "HTML-Entitäten kodieren und dekodieren",
+        "description": "HTML-Sonderzeichen lokal maskieren oder benannte und numerische Zeichenreferenzen dekodieren. Den Ergebnistext kopieren oder herunterladen.",
+        "keywords": "HTML-Entitäten, kodieren, dekodieren, maskieren, Zeichenreferenzen, numerische Referenzen"
+      }
+    }
+  },
+  "htmlEntity": {
+    "mode": "Aktion",
+    "encode": "Text kodieren",
+    "decode": "Entitäten dekodieren",
+    "input": "Eingabetext",
+    "run": "Umwandeln",
+    "encoded": "Kodierter Text",
+    "decoded": "Dekodierter Text",
+    "empty": "Text einfügen oder ein Beispiel laden und umwandeln.",
+    "hint": "Maximal 100.000 UTF-16-Einheiten. Leerer Text ist zulässig. Beim Dekodieren muss jede Referenz mit einem Semikolon enden.",
+    "count": "UTF-16-Einheiten: Eingabe {input}, Ausgabe {output}",
+    "helpTitle": "Regeln und Grenzen",
+    "encodeHelp": "Die Kodierung maskiert &, <, > sowie einfache und doppelte Anführungszeichen. Unicode und Leerraum bleiben erhalten; vorhandene Entitäten werden erneut maskiert. Nullzeichen und ungepaarte Surrogate werden abgelehnt.",
+    "decodeHelp": "Es wird genau einmal dekodiert. Jedes & muss eine gültige benannte HTML-Referenz (Groß-/Kleinschreibung beachten) oder eine dezimale/hexadezimale numerische Referenz mit abschließendem Semikolon einleiten. Einzelne & und unbekannte Namen sind Fehler. Null, Surrogate und Werte außerhalb des Bereichs werden abgelehnt; historische HTML-Zuordnungen gelten (z. B. wird &#128; zu €). Positionen zählen UTF-16-Einheiten ab 1.",
+    "privacyHelp": "Alles wird im Browser verarbeitet, ohne Anfragen oder Speicherung der Eingabe. Die Ausgabe ist reiner Text und wird nie als HTML gerendert. Das Werkzeug bereinigt kein HTML und maskiert weder JavaScript noch CSS oder URLs.",
+    "errors": {
+      "length": "Höchstens 100.000 UTF-16-Einheiten eingeben.",
+      "unicode": "Position {position}: Nullzeichen und ungepaarte Surrogate sind nicht erlaubt.",
+      "reference": "Position {position}: eine gültige HTML-Referenz mit Semikolon wird erwartet; ein wörtliches & als &amp; schreiben.",
+      "numeric": "Position {position}: numerische Referenzen müssen Unicode-Skalarwerte ungleich null sein (höchstens U+10FFFF)."
+    }
+  }
+}

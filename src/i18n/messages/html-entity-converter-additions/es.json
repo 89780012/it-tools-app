@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "html-entity-converter": {
+      "name": "Codificador y decodificador de entidades HTML",
+      "description": "Escapa caracteres especiales de HTML o decodifica referencias con nombre y numéricas localmente. Copia o descarga el texto resultante.",
+      "introduction": "Usa este conversor al preparar ejemplos HTML para documentación, al mostrar etiquetas literales en un fragmento o al revisar valores escapados de una plantilla. Puedes comparar las referencias con el texto plano que representan.",
+      "usage": [
+        "En «Operación», elige «Codificar texto» o «Decodificar entidades».",
+        "Pega el contenido en «Texto de entrada» o pulsa «Cargar ejemplo» para la operación elegida.",
+        "Pulsa «Convertir». Si aparece un error, corrige la entrada en la posición indicada e inténtalo de nuevo.",
+        "En «Resultado», pulsa «Copiar» o «Descargar». Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué da error un signo & suelto al decodificar?",
+          "answer": "«Decodificar entidades» interpreta cada & como el inicio de una referencia completa. Escribe &amp; para un signo literal, como en Tom &amp; Jerry."
+        },
+        {
+          "question": "¿Qué se obtiene al decodificar &amp;lt;?",
+          "answer": "Una conversión devuelve &lt;. Para obtener <, vuelve a pegar ese resultado en «Texto de entrada» y pulsa «Convertir» de nuevo."
+        }
+      ],
+      "meta": {
+        "title": "Codificador y decodificador de entidades HTML",
+        "description": "Escapa caracteres especiales de HTML o decodifica referencias con nombre y numéricas localmente. Copia o descarga el texto resultante.",
+        "keywords": "entidades HTML, codificar, decodificar, escapar, referencias de caracteres, referencias numéricas"
+      }
+    }
+  },
+  "htmlEntity": {
+    "mode": "Operación",
+    "encode": "Codificar texto",
+    "decode": "Decodificar entidades",
+    "input": "Texto de entrada",
+    "run": "Convertir",
+    "encoded": "Texto codificado",
+    "decoded": "Texto decodificado",
+    "empty": "Pega texto o carga un ejemplo para convertirlo.",
+    "hint": "Hasta 100.000 unidades UTF-16. Se admite texto vacío. Cada referencia debe terminar en punto y coma al decodificar.",
+    "count": "Unidades UTF-16: entrada {input}, salida {output}",
+    "helpTitle": "Reglas y límites",
+    "encodeHelp": "La codificación escapa &, <, > y las comillas simples y dobles. Conserva Unicode y los espacios; vuelve a escapar las entidades existentes. Rechaza caracteres nulos y sustitutos sin pareja.",
+    "decodeHelp": "La decodificación se realiza una sola vez. Cada & debe iniciar una referencia HTML válida con nombre (sensible a mayúsculas) o numérica decimal/hexadecimal, terminada en punto y coma. Un & suelto o un nombre desconocido produce un error. Se rechazan cero, sustitutos y valores fuera de rango; se aplican las equivalencias históricas de HTML (por ejemplo, &#128; se convierte en €). Las posiciones cuentan unidades UTF-16 desde 1.",
+    "privacyHelp": "Todo se procesa en el navegador, sin solicitudes ni almacenamiento del texto. El resultado es texto plano y nunca se representa como HTML. No es un sanitizador de HTML ni sirve para escapar JavaScript, CSS o URL.",
+    "errors": {
+      "length": "Usa como máximo 100.000 unidades UTF-16 de entrada.",
+      "unicode": "Posición {position}: no se permiten caracteres nulos ni sustitutos sin pareja.",
+      "reference": "Posición {position}: se esperaba una referencia HTML válida terminada en punto y coma; escribe un & literal como &amp;.",
+      "numeric": "Posición {position}: las referencias numéricas deben ser valores escalares Unicode distintos de cero (hasta U+10FFFF)."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "html-entity-converter": {
+      "name": "Codificatore e decodificatore di entità HTML",
+      "description": "Esegui l’escape dei caratteri speciali HTML o decodifica i riferimenti con nome e numerici localmente. Copia o scarica il testo risultante.",
+      "introduction": "Usa questo convertitore per preparare esempi HTML per la documentazione, mostrare i tag come testo o leggere valori con escape copiati da un modello HTML. Puoi confrontare i riferimenti ai caratteri con il testo che rappresentano.",
+      "usage": [
+        "In «Operazione» scegli «Codifica testo» o «Decodifica entità».",
+        "Incolla il contenuto in «Testo di ingresso» oppure scegli «Carica esempio» per l’operazione selezionata.",
+        "Scegli «Converti». Se compare un errore, correggi il testo nella posizione indicata e riprova.",
+        "In «Risultato» scegli «Copia» o «Scarica». Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Perché un & isolato causa un errore di decodifica?",
+          "answer": "«Decodifica entità» richiede che ogni & introduca un riferimento completo. Per un & letterale scrivi &amp;, come in Tom &amp; Jerry."
+        },
+        {
+          "question": "Che cosa restituisce la decodifica di &amp;lt;?",
+          "answer": "Una conversione restituisce &lt;. Per ottenere <, incolla di nuovo il risultato in «Testo di ingresso» e scegli «Converti»."
+        }
+      ],
+      "meta": {
+        "title": "Codificatore e decodificatore di entità HTML",
+        "description": "Esegui l’escape dei caratteri speciali HTML o decodifica i riferimenti con nome e numerici localmente. Copia o scarica il testo risultante.",
+        "keywords": "entità HTML, codifica, decodifica, escape, riferimenti a caratteri, riferimenti numerici"
+      }
+    }
+  },
+  "htmlEntity": {
+    "mode": "Operazione",
+    "encode": "Codifica testo",
+    "decode": "Decodifica entità",
+    "input": "Testo di ingresso",
+    "run": "Converti",
+    "encoded": "Testo codificato",
+    "decoded": "Testo decodificato",
+    "empty": "Incolla del testo o carica un esempio da convertire.",
+    "hint": "Massimo 100.000 unità UTF-16. Il testo vuoto è valido. In decodifica ogni riferimento deve terminare con un punto e virgola.",
+    "count": "Unità UTF-16: ingresso {input}, uscita {output}",
+    "helpTitle": "Regole e limiti",
+    "encodeHelp": "La codifica esegue l’escape di &, <, > e delle virgolette singole e doppie. Unicode e spazi vengono preservati; le entità esistenti vengono nuovamente sottoposte a escape. Caratteri nulli e surrogati non appaiati vengono rifiutati.",
+    "decodeHelp": "La decodifica viene eseguita una sola volta. Ogni & deve iniziare un riferimento HTML valido con nome (distinguendo maiuscole e minuscole) o numerico decimale/esadecimale, terminato da un punto e virgola. Un & isolato o un nome sconosciuto causa un errore. Zero, surrogati e valori fuori intervallo vengono rifiutati; si applicano le corrispondenze storiche HTML (ad esempio, &#128; diventa €). Le posizioni contano le unità UTF-16 a partire da 1.",
+    "privacyHelp": "Il testo viene elaborato nel browser, senza richieste né salvataggio dell’ingresso. L’uscita è testo semplice, mai visualizzato come HTML. Lo strumento non sanifica HTML e non esegue l’escape di JavaScript, CSS o URL.",
+    "errors": {
+      "length": "Usa al massimo 100.000 unità UTF-16 in ingresso.",
+      "unicode": "Posizione {position}: caratteri nulli e surrogati non appaiati non sono ammessi.",
+      "reference": "Posizione {position}: è richiesto un riferimento HTML valido terminato da un punto e virgola; scrivi un & letterale come &amp;.",
+      "numeric": "Posizione {position}: i riferimenti numerici devono essere valori scalari Unicode diversi da zero (massimo U+10FFFF)."
+    }
+  }
+}
