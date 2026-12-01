@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "css-transform-matrix": {
+      "name": "Matrixrechner für CSS-2D-Transformationen",
+      "description": "Fasse CSS-2D-Transformationen zu einer Matrix zusammen und berechne die neue Position eines Punkts.",
+      "introduction": "Füge einen Transformationswert aus einem Stylesheet ein, um das Zusammenspiel von Verschiebung, Drehung, Skalierung und Scherung zu prüfen. Ein Testpunkt hilft, bei Animationen oder beim Übertragen nach Canvas 2D die Richtung und Reihenfolge zu kontrollieren.",
+      "usage": ["Füge den Wert in CSS-Transformationswert ein oder wähle Beispiel laden.", "Gib unter Punkt (optional) Koordinaten ein, um seine neue Position zu berechnen.", "Wähle Berechnen, um die CSS-Matrix und gegebenenfalls den transformierten Punkt anzuzeigen.", "Speichere die Matrix mit Kopieren oder Herunterladen. Leeren setzt beide Felder zurück."],
+      "faq": [
+        {"question": "In welcher Reihenfolge wirken die Funktionen auf einen Punkt?", "answer": "Die Funktion ganz rechts wirkt zuerst. Bei translateX(10px) scale(2) wird x erst verdoppelt und dann um 10 erhöht. Die Koordinaten beziehen sich auf den Transformationsursprung. Positive y-Werte zeigen nach unten."},
+        {"question": "Welche Werte kann ich aus einem Stylesheet einfügen?", "answer": "Füge nur den Wert ein, etwa none oder eine Liste mit matrix, translate, scale, rotate oder skew, einschließlich translateX/Y, scaleX/Y und skewX/Y. Abstände werden in px oder als einheitenlose Null angegeben, Skalierungs- und Matrixwerte als Zahlen ohne Einheit. Für Winkel gelten deg, rad, grad, turn oder eine einheitenlose Null. Relative Werte, CSS-Variablen, calc() und 3D-Funktionen liegen außerhalb des Funktionsumfangs."}
+      ],
+      "meta": {"title": "Matrixrechner für CSS-2D-Transformationen", "description": "Berechne aus CSS-2D-Transformationen die Matrix matrix(a, b, c, d, e, f) und die neuen Punktkoordinaten direkt im Browser.", "keywords": "CSS Transformationsmatrix berechnen, affine 2D-Matrix, Transformationsreihenfolge, Drehung Skalierung Verschiebung, Punktkoordinaten"}
+    }
+  },
+  "cssTransformMatrix": {
+    "source": "CSS-Transformationswert", "sourceHint": "Füge nur den 2D-Wert ein. Trenne Funktionsargumente durch Kommas. Maximal 12.000 UTF-16-Codeeinheiten.",
+    "point": "Punkt (optional)", "pointHint": "Gib x, y als Pixelkoordinaten ohne Einheit relativ zum Transformationsursprung ein. Verwende einen Dezimalpunkt und ein Komma zwischen den Koordinaten.",
+    "run": "Berechnen", "matrix": "CSS-Matrix", "mapped": "Transformierter Punkt (px)", "done": "Berechnung abgeschlossen.", "empty": "Berechne eine Transformation, um hier ihre Matrix zu sehen.",
+    "errors": {
+      "empty": "Gib einen CSS-Transformationswert ein, etwa none oder rotate(30deg).", "length": "Verwende höchstens 12.000 UTF-16-Codeeinheiten.",
+      "syntax": "An Position {position} (UTF-16) wird eine vollständige 2D-Transformationsfunktion erwartet.", "function": "Die Transformationsfunktion an Position {position} (UTF-16) wird nicht unterstützt.",
+      "arguments": "Prüfe Anzahl, Kommas und Einheiten der Argumente an Position {position} (UTF-16).", "overflow": "An Position {position} (UTF-16) ist der Wert zu groß oder die Scherung für den Winkel undefiniert.",
+      "point": "Gib zwei endliche Zahlen ohne Einheit ein, getrennt durch ein Komma, etwa 10, 5. Verwende höchstens 200 Zeichen.", "pointOverflow": "Die transformierten Koordinaten liegen außerhalb des Zahlenbereichs. Wähle einen kleineren Punkt oder passe die Transformation an."
+    }
+  }
+}

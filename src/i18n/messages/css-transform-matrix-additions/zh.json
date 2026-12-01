@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "css-transform-matrix": {
+      "name": "CSS 二维变换矩阵计算器",
+      "description": "将一组 CSS 二维变换合并成一个矩阵，并计算指定点变换后的位置。",
+      "introduction": "从样式表粘贴变换值，即可查看平移、旋转、缩放和倾斜叠加后的结果。调试动画或将变换移植到 Canvas 2D 时，可以用参考点核对变换的方向和顺序。",
+      "usage": ["在 CSS 变换值中粘贴属性值，或点击载入示例。", "需要查看某个点的变换结果时，请在点坐标（可选）中输入坐标。", "点击计算，查看 CSS 矩阵和已输入点的变换结果。", "点击复制或下载保存矩阵。点击清空可重置两个输入框。"],
+      "faq": [
+        {"question": "列表中的函数按什么顺序作用于点？", "answer": "最右边的函数先作用于点。例如，translateX(10px) scale(2) 会先将 x 乘以 2，再加 10。坐标以变换原点为基准，y 轴正方向朝下。"},
+        {"question": "可以从样式表粘贴哪些值？", "answer": "只需粘贴属性值，可以输入 none，也可以输入由 matrix、translate、scale、rotate、skew 函数组成的列表，支持 translateX/Y、scaleX/Y 和 skewX/Y。距离使用 px 或不带单位的 0，缩放和矩阵参数使用无单位数字，角度支持 deg、rad、grad、turn 或不带单位的 0。相对值、CSS 变量、calc() 和三维函数超出本工具的计算范围。"}
+      ],
+      "meta": {"title": "CSS 二维变换矩阵计算器", "description": "在浏览器中将 CSS 二维变换函数列表转换为 matrix(a, b, c, d, e, f)，并计算变换后的点坐标。", "keywords": "CSS 变换矩阵计算器, 二维仿射矩阵, CSS 变换顺序, 旋转缩放平移, 点坐标"}
+    }
+  },
+  "cssTransformMatrix": {
+    "source": "CSS 变换值", "sourceHint": "只粘贴二维变换的属性值。函数参数用逗号分隔，最多输入 12,000 个 UTF-16 代码单元。",
+    "point": "点坐标（可选）", "pointHint": "输入相对变换原点的像素坐标 x, y，无需写单位。小数用点，坐标之间用逗号分隔。",
+    "run": "计算", "matrix": "CSS 矩阵", "mapped": "变换后坐标（px）", "done": "计算完成。", "empty": "计算变换后，此处将显示矩阵。",
+    "errors": {
+      "empty": "请输入 CSS 变换值，例如 none 或 rotate(30deg)。", "length": "最多输入 12,000 个 UTF-16 代码单元。",
+      "syntax": "第 {position} 个 UTF-16 单元处应为完整的二维变换函数。", "function": "不支持第 {position} 个 UTF-16 单元处的变换函数。",
+      "arguments": "请检查第 {position} 个 UTF-16 单元处函数的参数个数、逗号和单位。", "overflow": "第 {position} 个 UTF-16 单元处的数值过大，或倾斜角的正切无定义。",
+      "point": "请输入两个用逗号分隔的有限无单位数字，例如 10, 5。最多输入 200 个字符。", "pointOverflow": "变换后的坐标超出数值范围。请尝试较小的坐标或调整变换值。"
+    }
+  }
+}

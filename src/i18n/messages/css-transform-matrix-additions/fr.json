@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "css-transform-matrix": {
+      "name": "Calculateur de matrice de transformation CSS 2D",
+      "description": "Combinez des transformations CSS 2D en une seule matrice et calculez la nouvelle position d’un point.",
+      "introduction": "Collez une valeur tirée d’une feuille de style pour observer l’effet combiné des translations, rotations, mises à l’échelle et inclinaisons. Un point de référence permet de vérifier le sens et l’ordre des opérations lors du débogage d’une animation ou d’un portage vers Canvas 2D.",
+      "usage": ["Collez la valeur dans Valeur de transformation CSS ou choisissez Charger un exemple.", "Saisissez les coordonnées dans Point (facultatif) pour connaître sa nouvelle position.", "Choisissez Calculer pour afficher la matrice CSS et, le cas échéant, le point transformé.", "Utilisez Copier ou Télécharger pour conserver la matrice. Choisissez Vider pour effacer les deux champs."],
+      "faq": [
+        {"question": "Dans quel ordre les fonctions agissent-elles sur un point ?", "answer": "La fonction la plus à droite s’applique en premier. Par exemple, translateX(10px) scale(2) double x, puis lui ajoute 10. Les coordonnées sont relatives à l’origine de la transformation et l’axe y positif pointe vers le bas."},
+        {"question": "Quelles valeurs puis-je coller depuis une feuille de style ?", "answer": "Collez uniquement la valeur, par exemple none ou une liste de fonctions matrix, translate, scale, rotate ou skew, y compris les variantes translateX/Y, scaleX/Y et skewX/Y. Indiquez les distances en px ou avec un zéro sans unité, les paramètres d’échelle et de matrice sans unité, et les angles en deg, rad, grad, turn ou avec un zéro sans unité. Les valeurs relatives, variables CSS, calc() et fonctions 3D ne sont pas prises en charge."}
+      ],
+      "meta": {"title": "Calculateur de matrice de transformation CSS 2D", "description": "Convertissez vos transformations CSS 2D en matrix(a, b, c, d, e, f) et calculez les nouvelles coordonnées d’un point dans le navigateur.", "keywords": "calcul de matrice CSS, matrice affine 2D, ordre des transformations, rotation échelle translation, coordonnées de point"}
+    }
+  },
+  "cssTransformMatrix": {
+    "source": "Valeur de transformation CSS", "sourceHint": "Collez uniquement la valeur 2D. Séparez les arguments par des virgules. Limite de 12 000 unités UTF-16.",
+    "point": "Point (facultatif)", "pointHint": "Saisissez x, y en pixels, sans unité, par rapport à l’origine de la transformation. Utilisez un point décimal et une virgule entre les coordonnées.",
+    "run": "Calculer", "matrix": "Matrice CSS", "mapped": "Point transformé (px)", "done": "Calcul terminé.", "empty": "Calculez une transformation pour afficher sa matrice ici.",
+    "errors": {
+      "empty": "Saisissez une valeur de transformation CSS, par exemple none ou rotate(30deg).", "length": "Utilisez au maximum 12 000 unités UTF-16.",
+      "syntax": "Une fonction 2D complète est attendue à la position {position} (UTF-16).", "function": "La fonction à la position {position} (UTF-16) n’est pas prise en charge.",
+      "arguments": "Vérifiez le nombre d’arguments, les virgules et les unités de la fonction à la position {position} (UTF-16).", "overflow": "À la position {position} (UTF-16), la valeur est trop grande ou l’inclinaison est indéfinie pour cet angle.",
+      "point": "Saisissez deux nombres finis sans unité, séparés par une virgule, par exemple 10, 5. Limite de 200 caractères.", "pointOverflow": "Les coordonnées transformées dépassent la plage numérique. Réduisez les coordonnées ou ajustez la transformation."
+    }
+  }
+}

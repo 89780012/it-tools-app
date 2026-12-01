@@ -1,7 +1,7 @@
 import { type Locale } from './config'
 
 type Messages = Record<string, unknown>
-const loaders = import.meta.glob('./messages/*-additions/*.json', {
+const loaders = import.meta.glob(['./messages/*-additions/*.json', '!./messages/*-additions/en.json'], {
   import: 'default',
 }) as Record<string, () => Promise<Messages>>
 // The SSR branch is removed from the browser build. Only English additions are

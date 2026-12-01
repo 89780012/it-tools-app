@@ -23,5 +23,13 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const locale = /\/src\/i18n\/messages\/(?:[^/]+-additions\/)?([a-z]+)\.json$/.exec(id)?.[1]
+          if (locale && locale !== 'en') return `messages-${locale}`
+        },
+      },
+    },
   },
 })

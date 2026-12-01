@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "css-transform-matrix": {
+      "name": "Calculadora de matrices de transformación CSS 2D",
+      "description": "Combina transformaciones CSS 2D en una sola matriz y calcula la nueva posición de un punto.",
+      "introduction": "Pega un valor de una hoja de estilos para comprobar el efecto combinado de la traslación, el giro, la escala y el sesgado. Si estás depurando una animación o trasladando la transformación a Canvas 2D, un punto de referencia te ayuda a verificar el sentido y el orden de las operaciones.",
+      "usage": ["Pega el valor en Valor de transformación CSS o selecciona Cargar ejemplo.", "Escribe las coordenadas en Punto (opcional) para obtener su nueva posición.", "Selecciona Calcular para ver la matriz CSS y, si lo has indicado, el punto transformado.", "Selecciona Copiar o Descargar para guardar la matriz. Selecciona Vaciar para borrar ambos campos."],
+      "faq": [
+        {"question": "¿En qué orden se aplican las funciones a un punto?", "answer": "Primero se aplica la función situada más a la derecha. Por ejemplo, translateX(10px) scale(2) duplica x y después suma 10. Las coordenadas se miden desde el origen de la transformación. El eje y positivo apunta hacia abajo."},
+        {"question": "¿Qué valores puedo pegar desde una hoja de estilos?", "answer": "Pega solo el valor, por ejemplo none o una lista de funciones matrix, translate, scale, rotate o skew, incluidas las variantes translateX/Y, scaleX/Y y skewX/Y. Indica las distancias en px o con cero sin unidad, usa números sin unidad para la escala y la matriz, y deg, rad, grad, turn o cero sin unidad para los ángulos. La calculadora no admite valores relativos, variables CSS, calc() ni funciones 3D."}
+      ],
+      "meta": {"title": "Calculadora de matrices de transformación CSS 2D", "description": "Convierte una lista de transformaciones CSS 2D en matrix(a, b, c, d, e, f) y calcula las coordenadas de un punto en el navegador.", "keywords": "calculadora de matriz CSS, matriz afín 2D, orden de transformación, rotación escala traslación, coordenadas de un punto"}
+    }
+  },
+  "cssTransformMatrix": {
+    "source": "Valor de transformación CSS", "sourceHint": "Pega solo el valor 2D. Separa los argumentos con comas. El límite es de 12 000 unidades UTF-16.",
+    "point": "Punto (opcional)", "pointHint": "Introduce x, y en píxeles respecto al origen de transformación, sin escribir la unidad. Usa un punto decimal y una coma entre las coordenadas.",
+    "run": "Calcular", "matrix": "Matriz CSS", "mapped": "Punto transformado (px)", "done": "Cálculo completado.", "empty": "Calcula una transformación para ver aquí su matriz.",
+    "errors": {
+      "empty": "Introduce un valor de transformación CSS, como none o rotate(30deg).", "length": "Usa como máximo 12 000 unidades UTF-16.",
+      "syntax": "Se esperaba una función 2D completa en la posición {position} (UTF-16).", "function": "La función de la posición {position} (UTF-16) no es compatible.",
+      "arguments": "Revisa el número de argumentos, las comas y las unidades de la función en la posición {position} (UTF-16).", "overflow": "En la posición {position} (UTF-16), el valor es demasiado grande o el ángulo de sesgado no está definido.",
+      "point": "Introduce dos números finitos sin unidad, separados por una coma, como 10, 5. Usa como máximo 200 caracteres.", "pointOverflow": "Las coordenadas transformadas superan el rango numérico. Prueba con un punto más pequeño o ajusta la transformación."
+    }
+  }
+}

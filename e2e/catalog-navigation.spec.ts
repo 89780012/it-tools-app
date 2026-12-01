@@ -52,6 +52,16 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(locale === 'en' ? '/' : `/${locale}`)
     await expect(page.locator('html')).toHaveAttribute('lang', locale)
+    await expect(page.getByTestId('tool-search')).toBeVisible()
+    const initialScripts = await page.evaluate(() => performance.getEntriesByType('resource')
+      .map(resource => new URL(resource.name).pathname)
+      .filter(pathname => pathname.startsWith('/assets/') && pathname.endsWith('.js')))
+    if (initialScripts.some(pathname => pathname.startsWith('/assets/index-'))) {
+      const localeScripts = initialScripts.filter(pathname => pathname.startsWith('/assets/messages-'))
+      expect(localeScripts).toHaveLength(locale === 'en' ? 0 : 1)
+      if (locale !== 'en') expect(localeScripts[0]).toMatch(new RegExp(`^/assets/messages-${locale}-`))
+      expect(initialScripts.length).toBeLessThanOrEqual(3)
+    }
     if (locale === 'pt') {
       await expect(page.getByRole('heading', { name: 'Todas as ferramentas', exact: true })).toBeVisible()
       await expect(page.getByText(`${visibleTools.length} ferramentas no total`, { exact: true })).toBeVisible()

@@ -7,7 +7,7 @@ const enMessages = extendMessages('en', enBaseMessages)
 
 type Messages = Record<string, unknown>
 type LocaleValue = { locale: Locale; messages: Messages }
-const dictionaryLoaders = import.meta.glob('./messages/*.json', { import: 'default' }) as Record<string, () => Promise<Messages>>
+const dictionaryLoaders = import.meta.glob(['./messages/*.json', '!./messages/en.json'], { import: 'default' }) as Record<string, () => Promise<Messages>>
 const LocaleContext = createContext<LocaleValue>({ locale: defaultLocale, messages: enMessages })
 
 const dictionaryCache = new Map<Locale, Messages>([[defaultLocale, enMessages]])

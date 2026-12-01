@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "css-transform-matrix": {
+      "name": "CSS 2D Transform Matrix Calculator",
+      "description": "Combine CSS 2D transforms into a single matrix and calculate where a point moves.",
+      "introduction": "Paste a transform value from a stylesheet to see how translation, rotation, scaling, and skew combine. When debugging an animation or porting a transform to Canvas 2D, enter a reference point to check the direction and order of operations.",
+      "usage": ["Paste a value into CSS transform value, or select Load example.", "Enter coordinates in Point (optional) if you want to see where a point moves.", "Select Calculate to view the CSS matrix and the transformed point, if provided.", "Select Copy or Download to save the matrix. Select Clear to reset both fields."],
+      "faq": [
+        {"question": "In what order do the functions affect a point?", "answer": "The rightmost function acts on the point first. For example, translateX(10px) scale(2) doubles x and then adds 10. Coordinates are relative to the transform origin, with positive y pointing down."},
+        {"question": "Which values can I paste from a stylesheet?", "answer": "Paste only the value, such as none or a list of matrix, translate, scale, rotate, or skew functions, including the translateX/Y, scaleX/Y, and skewX/Y variants. Use pixels or unitless zero for distances, unitless numbers for scale and matrix arguments, and deg, rad, grad, turn, or unitless zero for angles. Relative values, CSS variables, calc(), and 3D functions require additional context and are outside this calculator’s scope."}
+      ],
+      "meta": {"title": "CSS 2D Transform Matrix Calculator", "description": "Convert a list of CSS 2D transform functions into matrix(a, b, c, d, e, f) and check transformed point coordinates in your browser.", "keywords": "CSS transform matrix calculator, 2D affine matrix, transform order, rotate scale translate, point coordinates"}
+    }
+  },
+  "cssTransformMatrix": {
+    "source": "CSS transform value", "sourceHint": "Paste just the 2D value. Separate function arguments with commas. The limit is 12,000 UTF-16 units.",
+    "point": "Point (optional)", "pointHint": "Enter x, y as two unitless numbers in pixels relative to the transform origin. Use a decimal point and a comma between coordinates.",
+    "run": "Calculate", "matrix": "CSS matrix", "mapped": "Transformed point (px)", "done": "Calculation complete.", "empty": "Calculate a transform to see its matrix here.",
+    "errors": {
+      "empty": "Enter a CSS transform value, such as none or rotate(30deg).", "length": "Use at most 12,000 UTF-16 units.",
+      "syntax": "Position {position} (UTF-16). Expected a complete 2D transform function.", "function": "Position {position} (UTF-16). This transform function is unsupported.",
+      "arguments": "Position {position} (UTF-16). Check this function’s argument count, commas, and units.", "overflow": "Position {position} (UTF-16). The value is too large or the skew angle is undefined.",
+      "point": "Enter two finite unitless numbers separated by a comma, such as 10, 5. Use at most 200 characters.", "pointOverflow": "The transformed coordinates exceed the numeric range. Try a smaller point or transform."
+    }
+  }
+}
