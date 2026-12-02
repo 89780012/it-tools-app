@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "csv-join": {
+      "name": "Jointure de tables CSV",
+      "description": "Reliez deux tables délimitées par leurs colonnes clés et téléchargez les lignes combinées en CSV.",
+      "introduction": "Ajoutez les noms des clients à un export de commandes à partir de leurs identifiants ou rapprochez deux inventaires par référence produit. Vous pouvez garder les correspondances seules, toutes les lignes de gauche ou les lignes sans correspondance des deux côtés.",
+      "usage": ["Collez les données dans Table de gauche et Table de droite ou choisissez Charger un exemple. Sélectionnez le Séparateur commun aux deux tables, puis cliquez sur Charger les colonnes.", "Choisissez Clé de gauche et Clé de droite, puis le Type de jointure. Cliquez sur Joindre les tables. Pour l’exemple, associez customer_id à id.", "Vérifiez l’aperçu puis cliquez sur Télécharger le CSV pour enregistrer le résultat complet. Vider efface les deux saisies."],
+      "faq": [
+        {"question": "Comment les clés sont-elles comparées ?", "answer": "Le texte doit être identique, y compris les majuscules, les espaces et les zéros initiaux. Les clés vides ne correspondent jamais entre elles. Une clé répétée produit une ligne par paire correspondante."},
+        {"question": "Que deviennent les lignes sans correspondance ?", "answer": "Une jointure interne les écarte. Une jointure à gauche conserve celles de gauche et laisse les colonnes de droite vides. Une jointure externe complète ajoute aussi les lignes de droite dans leur ordre d’origine et laisse les colonnes de gauche vides."},
+        {"question": "Que contient le CSV téléchargé ?", "answer": "Le fichier utilise des virgules et contient toutes les lignes et colonnes du résultat. Les en-têtes sont précédés de left. ou right. Une apostrophe est ajoutée au début des cellules susceptibles d’être lues comme des formules. Le traitement s’arrête au-delà de 10 000 lignes de données ou de la limite de texte."}
+      ],
+      "meta": {"title": "Joindre des tables CSV par colonne clé", "description": "Reliez deux tables CSV, TSV ou séparées par des points-virgules. Testez les jointures internes, à gauche ou externes complètes et téléchargez le CSV localement.", "keywords": "jointure CSV, fusion CSV par clé, rapprochement de tables, jointure interne, jointure externe complète"}
+    }
+  },
+  "csvJoin": {
+    "leftSource": "Table de gauche", "rightSource": "Table de droite", "hint": "Placez les noms des colonnes sur la première ligne. Utilisez le même séparateur dans les deux tables et au plus 200 000 unités UTF-16 par table.",
+    "delimiter": "Séparateur", "comma": "Virgule", "semicolon": "Point-virgule", "tab": "Tabulation", "load": "Charger les colonnes",
+    "leftKey": "Clé de gauche", "rightKey": "Clé de droite", "mode": "Type de jointure", "inner": "Jointure interne", "left": "Jointure à gauche", "full": "Jointure externe complète", "join": "Joindre les tables",
+    "result": "Table jointe", "empty": "Chargez les colonnes et joignez les tables pour afficher le résultat.", "summary": "Lignes de données : {rows}. Colonnes : {columns}.", "previewHint": "L’aperçu affiche au plus 20 lignes et 12 colonnes. Le téléchargement contient le résultat complet.", "download": "Télécharger le CSV",
+    "errors": {"empty": "Collez une table avec une ligne d’en-tête.", "length": "Utilisez au plus 200 000 unités UTF-16 par table.", "invalid": "Vérifiez le séparateur et l’appariement des guillemets.", "columns": "Utilisez des en-têtes uniques et non vides et le même nombre de champs sur chaque ligne.", "size": "Utilisez au plus 200 colonnes et 50 000 lignes de données par table.", "keys": "Choisissez une colonne clé dans chaque table.", "outputLimit": "Le résultat dépasse 10 000 lignes de données ou la limite de texte. Réduisez le nombre de lignes source ou de correspondances répétées puis réessayez."}
+  }
+}

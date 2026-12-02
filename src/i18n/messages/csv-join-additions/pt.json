@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "csv-join": {
+      "name": "Junção de tabelas CSV",
+      "description": "Junte duas tabelas delimitadas por meio de colunas-chave e baixe as linhas combinadas em CSV.",
+      "introduction": "Inclua o nome de cada cliente em uma lista de pedidos usando o identificador do cliente ou concilie dois estoques pelo SKU. Você pode manter só as correspondências, todas as linhas da esquerda ou as linhas sem correspondência dos dois lados.",
+      "usage": ["Cole os dados em Tabela esquerda e Tabela direita ou escolha Carregar exemplo. Escolha o Separador usado nas duas tabelas e clique em Carregar colunas.", "Escolha Chave esquerda e Chave direita. Defina o Tipo de junção e clique em Juntar tabelas. No exemplo, associe customer_id a id.", "Confira a prévia e escolha Baixar CSV para salvar o resultado completo. Clique em Limpar para esvaziar os dois campos."],
+      "faq": [
+        {"question": "Como as chaves são comparadas?", "answer": "O texto precisa ser idêntico, incluindo maiúsculas, espaços e zeros à esquerda. Chaves vazias nunca correspondem entre si. Chaves repetidas geram uma linha para cada par correspondente."},
+        {"question": "O que acontece com linhas sem correspondência?", "answer": "A junção interna descarta essas linhas. A junção à esquerda mantém as linhas da tabela esquerda e deixa as colunas da direita vazias. A junção externa completa acrescenta também as linhas da direita na ordem original e deixa as colunas da esquerda vazias."},
+        {"question": "O que vem no CSV baixado?", "answer": "O arquivo usa vírgulas e contém todas as linhas e colunas do resultado, com os prefixos left. e right. nos cabeçalhos. Células que podem ser interpretadas como fórmulas recebem um apóstrofo no início. O processamento para ao ultrapassar 10.000 linhas de dados ou o limite de texto."}
+      ],
+      "meta": {"title": "Juntar tabelas CSV por coluna-chave", "description": "Combine duas tabelas CSV, TSV ou separadas por ponto e vírgula. Use junção interna, à esquerda ou externa completa e baixe o CSV no navegador.", "keywords": "juntar CSV por chave, combinar tabelas CSV, cruzar dados CSV, junção interna, junção externa completa"}
+    }
+  },
+  "csvJoin": {
+    "leftSource": "Tabela esquerda", "rightSource": "Tabela direita", "hint": "Comece cada tabela com os nomes das colunas. Use o mesmo separador nas duas tabelas e até 200.000 unidades UTF-16 por tabela.",
+    "delimiter": "Separador", "comma": "Vírgula", "semicolon": "Ponto e vírgula", "tab": "Tabulação", "load": "Carregar colunas",
+    "leftKey": "Chave esquerda", "rightKey": "Chave direita", "mode": "Tipo de junção", "inner": "Junção interna", "left": "Junção à esquerda", "full": "Junção externa completa", "join": "Juntar tabelas",
+    "result": "Tabela combinada", "empty": "Carregue as colunas e junte as tabelas para ver o resultado.", "summary": "Linhas de dados: {rows}. Colunas: {columns}.", "previewHint": "A prévia mostra até 20 linhas e 12 colunas. O arquivo baixado inclui o resultado completo.", "download": "Baixar CSV",
+    "errors": {"empty": "Cole uma tabela com uma linha de cabeçalho.", "length": "Use até 200.000 unidades UTF-16 por tabela.", "invalid": "Confira o separador e se todas as aspas estão fechadas.", "columns": "Use cabeçalhos únicos e não vazios e a mesma quantidade de campos em cada linha.", "size": "Use até 200 colunas e 50.000 linhas de dados por tabela.", "keys": "Escolha uma coluna-chave em cada tabela.", "outputLimit": "O resultado supera 10.000 linhas de dados ou o limite de texto. Reduza as linhas de origem ou as correspondências repetidas e tente novamente."}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "csv-join": {
+      "name": "Unión de tablas CSV",
+      "description": "Une dos tablas delimitadas por sus columnas clave y descarga las filas combinadas en CSV.",
+      "introduction": "Añade nombres de clientes a un listado de pedidos mediante su identificador o concilia dos inventarios por SKU. Puedes conservar solo las coincidencias, toda la tabla izquierda o las filas sin coincidencia de ambos lados.",
+      "usage": ["Pega los datos en Tabla izquierda y Tabla derecha o elige Cargar ejemplo. Selecciona el Separador común a las dos tablas y pulsa Cargar columnas.", "Elige Clave izquierda y Clave derecha. Configura el Tipo de unión y pulsa Unir tablas. En el ejemplo, relaciona customer_id con id.", "Revisa la vista previa y pulsa Descargar CSV para guardar el resultado completo. Pulsa Vaciar para restablecer ambas entradas."],
+      "faq": [
+        {"question": "¿Cómo se comparan las claves?", "answer": "El texto debe coincidir exactamente, incluidas las mayúsculas, los espacios y los ceros iniciales. Las claves vacías no coinciden entre sí. Si hay claves repetidas, se genera una fila por cada par coincidente."},
+        {"question": "¿Qué ocurre con las filas sin coincidencia?", "answer": "La unión interna las descarta. La unión izquierda conserva las filas de la izquierda y deja vacías las columnas derechas. La unión externa completa también añade las filas de la derecha en su orden original y deja vacías las columnas izquierdas."},
+        {"question": "¿Qué contiene el CSV descargado?", "answer": "El archivo usa comas e incluye todas las filas y columnas, con los prefijos left. y right. en los encabezados. Las celdas que podrían interpretarse como fórmulas llevan un apóstrofo inicial. El proceso se detiene al superar 10 000 filas de datos o el límite de texto."}
+      ],
+      "meta": {"title": "Unir tablas CSV por columna clave", "description": "Une dos tablas CSV, TSV o separadas por punto y coma. Elige una unión interna, izquierda o externa completa y descarga el CSV desde el navegador.", "keywords": "unir CSV por clave, combinar tablas CSV, cruce de tablas, unión interna, unión externa completa"}
+    }
+  },
+  "csvJoin": {
+    "leftSource": "Tabla izquierda", "rightSource": "Tabla derecha", "hint": "Escribe los encabezados en la primera fila. Usa el mismo separador en ambas tablas y hasta 200 000 unidades UTF-16 por tabla.",
+    "delimiter": "Separador", "comma": "Coma", "semicolon": "Punto y coma", "tab": "Tabulación", "load": "Cargar columnas",
+    "leftKey": "Clave izquierda", "rightKey": "Clave derecha", "mode": "Tipo de unión", "inner": "Unión interna", "left": "Unión izquierda", "full": "Unión externa completa", "join": "Unir tablas",
+    "result": "Tabla combinada", "empty": "Carga las columnas y une las tablas para ver el resultado.", "summary": "Filas de datos: {rows}. Columnas: {columns}.", "previewHint": "La vista previa muestra hasta 20 filas y 12 columnas. La descarga incluye el resultado completo.", "download": "Descargar CSV",
+    "errors": {"empty": "Pega una tabla con una fila de encabezados.", "length": "Usa como máximo 200 000 unidades UTF-16 por tabla.", "invalid": "Revisa el separador y comprueba que todas las comillas tengan su pareja.", "columns": "Usa encabezados únicos y no vacíos, y el mismo número de campos en cada fila.", "size": "Usa hasta 200 columnas y 50 000 filas de datos por tabla.", "keys": "Elige una columna clave en cada tabla.", "outputLimit": "El resultado supera las 10 000 filas de datos o el límite de texto. Reduce las filas de origen o las coincidencias repetidas y vuelve a intentarlo."}
+  }
+}

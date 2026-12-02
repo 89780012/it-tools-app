@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "csv-join": {
+      "name": "Unione di tabelle CSV",
+      "description": "Unisci due tabelle delimitate usando le colonne chiave e scarica le righe combinate in formato CSV.",
+      "introduction": "Aggiungi i nomi dei clienti a un’esportazione di ordini tramite l’ID cliente oppure confronta due inventari per codice articolo. Puoi mantenere solo le corrispondenze, tutte le righe della tabella sinistra o anche le righe senza corrispondenza da entrambi i lati.",
+      "usage": ["Incolla i dati in Tabella sinistra e Tabella destra oppure scegli Carica esempio. Seleziona il Separatore usato da entrambe le tabelle e premi Carica colonne.", "Scegli Chiave sinistra e Chiave destra. Imposta il Tipo di unione e premi Unisci tabelle. Nell’esempio abbina customer_id a id.", "Controlla l’anteprima e seleziona Scarica CSV per salvare il risultato completo. Seleziona Svuota per azzerare entrambi i campi."],
+      "faq": [
+        {"question": "Come vengono confrontate le chiavi?", "answer": "Il testo deve coincidere esattamente, comprese maiuscole, spazi e zeri iniziali. Le chiavi vuote non corrispondono mai tra loro. Le chiavi ripetute generano una riga per ogni coppia corrispondente."},
+        {"question": "Che cosa succede alle righe senza corrispondenza?", "answer": "L’unione interna le scarta. L’unione a sinistra conserva quelle della tabella sinistra e lascia vuote le colonne di destra. L’unione esterna completa aggiunge anche quelle della tabella destra nell’ordine originale e lascia vuote le colonne di sinistra."},
+        {"question": "Che cosa contiene il CSV scaricato?", "answer": "Il file usa la virgola e contiene tutte le righe e le colonne del risultato. Le intestazioni hanno i prefissi left. e right. Alle celle che potrebbero essere interpretate come formule viene anteposto un apostrofo. L’operazione si interrompe oltre 10.000 righe di dati o al superamento del limite di testo."}
+      ],
+      "meta": {"title": "Unire tabelle CSV per colonna chiave", "description": "Abbina due tabelle CSV, TSV o separate da punto e virgola. Prova unioni interne, a sinistra o esterne complete e scarica il CSV dal browser.", "keywords": "unire CSV per chiave, unione tabelle CSV, incrociare dati CSV, unione interna, unione esterna completa"}
+    }
+  },
+  "csvJoin": {
+    "leftSource": "Tabella sinistra", "rightSource": "Tabella destra", "hint": "Inizia ogni tabella con i nomi delle colonne. Usa lo stesso separatore per entrambe e al massimo 200.000 unità UTF-16 per tabella.",
+    "delimiter": "Separatore", "comma": "Virgola", "semicolon": "Punto e virgola", "tab": "Tabulazione", "load": "Carica colonne",
+    "leftKey": "Chiave sinistra", "rightKey": "Chiave destra", "mode": "Tipo di unione", "inner": "Unione interna", "left": "Unione a sinistra", "full": "Unione esterna completa", "join": "Unisci tabelle",
+    "result": "Tabella risultante", "empty": "Carica le colonne e unisci le tabelle per visualizzare il risultato.", "summary": "Righe di dati: {rows}. Colonne: {columns}.", "previewHint": "L’anteprima mostra fino a 20 righe e 12 colonne. Il download include il risultato completo.", "download": "Scarica CSV",
+    "errors": {"empty": "Incolla una tabella con una riga di intestazione.", "length": "Usa al massimo 200.000 unità UTF-16 per tabella.", "invalid": "Controlla il separatore e verifica che le virgolette siano abbinate.", "columns": "Usa intestazioni univoche e non vuote, con lo stesso numero di campi in ogni riga.", "size": "Usa al massimo 200 colonne e 50.000 righe di dati per tabella.", "keys": "Scegli una colonna chiave per ogni tabella.", "outputLimit": "Il risultato supera 10.000 righe di dati o il limite di testo. Riduci le righe di origine o le corrispondenze ripetute e riprova."}
+  }
+}

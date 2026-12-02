@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "csv-join": {
+      "name": "CSV Table Joiner",
+      "description": "Join two delimited tables by matching key columns and download the combined rows as CSV.",
+      "introduction": "Add customer names to an order export using customer IDs, or reconcile two inventories by SKU. You can keep only matches, all rows from the left table, or unmatched rows from both tables.",
+      "usage": ["Paste data into Left table and Right table or select Load example. Choose the Separator used by both tables and select Load columns.", "Choose Left key and Right key, then set Join type and select Join tables. For the example, match customer_id to id.", "Review the preview and select Download CSV to save the complete result. Select Clear to reset both inputs."],
+      "faq": [
+        {"question": "How are keys matched?", "answer": "Keys are matched as exact text, including case, whitespace, and leading zeros. Empty keys never match. Repeated keys generate one row for each matching pair."},
+        {"question": "What happens to unmatched rows?", "answer": "An inner join drops them. A left join keeps unmatched left rows with blanks on the right. A full outer join also appends unmatched right rows in their original order, with blanks on the left."},
+        {"question": "What does the CSV download contain?", "answer": "The comma-delimited file keeps all output columns and rows, with left. and right. prefixes on headers. Cells that could be interpreted as spreadsheet formulas get a leading apostrophe. The tool stops if the result exceeds 10,000 data rows or its text budget."}
+      ],
+      "meta": {"title": "CSV Table Joiner by Key Column", "description": "Match two CSV, TSV, or semicolon-delimited tables by key. Preview inner, left, or full outer joins and download the combined CSV locally.", "keywords": "CSV join, join CSV by key, CSV lookup, merge CSV columns, inner join, full outer join"}
+    }
+  },
+  "csvJoin": {
+    "leftSource": "Left table", "rightSource": "Right table", "hint": "Start each table with column names. Use the same separator in both tables and up to 200,000 UTF-16 units per table.",
+    "delimiter": "Separator", "comma": "Comma", "semicolon": "Semicolon", "tab": "Tab", "load": "Load columns",
+    "leftKey": "Left key", "rightKey": "Right key", "mode": "Join type", "inner": "Inner join", "left": "Left join", "full": "Full outer join", "join": "Join tables",
+    "result": "Joined table", "empty": "Load the columns and join the tables to see a result.", "summary": "Data rows: {rows}. Columns: {columns}.", "previewHint": "Preview shows up to 20 rows and 12 columns. The download includes the complete result.", "download": "Download CSV",
+    "errors": {"empty": "Paste a table with a header row.", "length": "Use at most 200,000 UTF-16 units per table.", "invalid": "Check the separator and make sure quotes are paired.", "columns": "Use unique, nonempty headers and the same number of fields in every row.", "size": "Use at most 200 columns and 50,000 data rows per table.", "keys": "Choose a key column in each table.", "outputLimit": "The result exceeds 10,000 data rows or the text budget. Reduce the source rows or matching duplicates and try again."}
+  }
+}

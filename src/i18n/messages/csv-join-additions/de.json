@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "csv-join": {
+      "name": "CSV-Tabellen verbinden",
+      "description": "Verbinde zwei Tabellen anhand von Schlüsselspalten und lade die zusammengeführten Zeilen als CSV herunter.",
+      "introduction": "Ergänze Bestellexporte über die Kunden-ID um Kundennamen oder gleiche zwei Bestandslisten anhand der Artikelnummer ab. Behalte wahlweise nur Treffer, die ganze linke Tabelle oder auch die Zeilen ohne Treffer auf beiden Seiten.",
+      "usage": ["Füge Daten in Linke Tabelle und Rechte Tabelle ein oder wähle Beispiel laden. Wähle das gemeinsame Trennzeichen und klicke auf Spalten laden.", "Wähle Linker Schlüssel und Rechter Schlüssel aus. Lege den Verbindungstyp fest und klicke auf Tabellen verbinden. Im Beispiel gehört customer_id zu id.", "Prüfe die Vorschau und speichere das vollständige Ergebnis mit CSV herunterladen. Leeren setzt beide Eingaben zurück."],
+      "faq": [
+        {"question": "Wie werden Schlüssel verglichen?", "answer": "Der Text muss exakt übereinstimmen, einschließlich Groß- und Kleinschreibung, Leerzeichen und führender Nullen. Leere Schlüssel werden nie gepaart. Bei mehrfach vorkommenden Schlüsseln entsteht pro passendem Paar eine Zeile."},
+        {"question": "Was geschieht mit Zeilen ohne Treffer?", "answer": "Ein Inner Join lässt sie weg. Ein Left Join behält sie aus der linken Tabelle und lässt die rechten Spalten leer. Ein Full Outer Join hängt zusätzlich rechte Zeilen ohne Treffer in ihrer ursprünglichen Reihenfolge an und lässt die linken Spalten leer."},
+        {"question": "Was steckt im CSV-Download?", "answer": "Die kommagetrennte Datei enthält sämtliche Ergebniszeilen und -spalten. Die Überschriften beginnen mit left. oder right. Potenzielle Tabellenformeln erhalten ein vorangestelltes Apostroph. Bei mehr als 10.000 Datenzeilen oder Überschreitung des Textlimits bricht der Vorgang ab."}
+      ],
+      "meta": {"title": "CSV-Tabellen nach Schlüsselspalte verbinden", "description": "Verbinde CSV-, TSV- oder semikolongetrennte Tabellen im Browser. Unterstützt Inner Join, Left Join und Full Outer Join mit Vorschau und CSV-Download.", "keywords": "CSV-Tabellen verbinden, CSV-Schlüsselspalte, CSV-Abgleich, Inner Join, Left Join, Full Outer Join"}
+    }
+  },
+  "csvJoin": {
+    "leftSource": "Linke Tabelle", "rightSource": "Rechte Tabelle", "hint": "Beginne jede Tabelle mit den Spaltennamen. Beide Tabellen benötigen dasselbe Trennzeichen und dürfen jeweils bis zu 200.000 UTF-16-Einheiten enthalten.",
+    "delimiter": "Trennzeichen", "comma": "Komma", "semicolon": "Semikolon", "tab": "Tabulator", "load": "Spalten laden",
+    "leftKey": "Linker Schlüssel", "rightKey": "Rechter Schlüssel", "mode": "Verbindungstyp", "inner": "Inner Join", "left": "Left Join", "full": "Full Outer Join", "join": "Tabellen verbinden",
+    "result": "Zusammengeführte Tabelle", "empty": "Lade die Spalten und verbinde die Tabellen, um das Ergebnis anzuzeigen.", "summary": "Datenzeilen: {rows}. Spalten: {columns}.", "previewHint": "Die Vorschau zeigt bis zu 20 Zeilen und 12 Spalten. Der Download enthält das vollständige Ergebnis.", "download": "CSV herunterladen",
+    "errors": {"empty": "Füge eine Tabelle mit Kopfzeile ein.", "length": "Verwende höchstens 200.000 UTF-16-Einheiten pro Tabelle.", "invalid": "Prüfe das Trennzeichen und ob alle Anführungszeichen geschlossen sind.", "columns": "Verwende eindeutige, nicht leere Spaltennamen und in jeder Zeile dieselbe Anzahl an Feldern.", "size": "Verwende bis zu 200 Spalten und 50.000 Datenzeilen pro Tabelle.", "keys": "Wähle in jeder Tabelle eine Schlüsselspalte.", "outputLimit": "Das Ergebnis überschreitet 10.000 Datenzeilen oder das Textlimit. Verringere die Anzahl der Eingabezeilen oder der mehrfachen Treffer und versuche es erneut."}
+  }
+}

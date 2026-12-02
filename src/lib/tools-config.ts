@@ -107,6 +107,7 @@ export const toolsConfig: ToolCategory[] = [
     ['json-key-fixer', 'file-diff'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
+    ['csv-join', 'table'],
     ['csv-pivot-table', 'table'],
     ['ini-json-converter', 'file-cog'],
     ['json-lines-converter', 'file-json'],
