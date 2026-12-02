@@ -1,0 +1,30 @@
+{
+  "tools": {
+    "spreadsheet-column-converter": {
+      "name": "Spreadsheet Column Converter",
+      "description": "Convert Excel-style column letters, one-based numbers, and whole-column ranges in batches.",
+      "introduction": "Find the numeric column to use in an import script, or turn a list of column numbers from a data export into labels you can find in a spreadsheet. A single batch can go in both directions.",
+      "usage": ["Paste one column or range per line into Columns and ranges, or select Load example.", "Select Convert columns. If a line is flagged, correct it and convert again.", "Use Copy or Download to save Converted columns as plain text. Select Clear to reset both boxes."],
+      "faq": [
+        {"question": "Which columns and ranges are supported?", "answer": "The first column is A (1) and the last is XFD (16384). Enter whole-column ranges with a colon, like Z:AB or 26:28. Both ends must use the same notation and go from left to right. The result contains the two inclusive endpoints."},
+        {"question": "Can I paste cell references or sheet names?", "answer": "Use bare column letters or decimal numbers without leading zeroes. Cell references such as A1, absolute references such as $A and sheet qualifiers such as Sheet1!A are outside this tool's scope."},
+        {"question": "How does the tool handle blank or invalid lines?", "answer": "Blank lines are skipped. Other lines keep their order, including duplicates. If a line is invalid, the tool reports the first error by its original line number and generates no partial result."}
+      ],
+      "meta": {"title": "Excel Column Letter and Number Converter", "description": "Convert Excel column letters to one-based numbers and back. Process whole-column ranges and mixed batches in your browser, then copy or download the result.", "keywords": "Excel column converter, column letter to number, column number to letter, column index, whole-column range, XFD"}
+    }
+  },
+  "spreadsheetColumns": {
+    "source": "Columns and ranges",
+    "hint": "Enter one item per line, such as AA, 27, Z:AB or 26:28. Letters can be uppercase or lowercase.",
+    "convert": "Convert columns",
+    "output": "Converted columns",
+    "summary": "Lines converted ({count})",
+    "errors": {
+      "empty": "Enter at least one column or range.",
+      "size": "Use at most 1,000 lines including blank lines and 16,000 UTF-16 code units.",
+      "format": "Line {line} must contain unadorned column letters or a decimal number without leading zeroes. For a range, use two values of the same kind separated by a colon.",
+      "bounds": "Line {line} is outside the supported columns A to XFD (1 to 16384).",
+      "order": "On line {line}, the first column must come before or equal the last column."
+    }
+  }
+}

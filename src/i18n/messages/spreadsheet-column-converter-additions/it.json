@@ -1,0 +1,30 @@
+{
+  "tools": {
+    "spreadsheet-column-converter": {
+      "name": "Convertitore di colonne per fogli di calcolo",
+      "description": "Converti in blocco lettere di colonna di Excel, numeri da 1 in poi e intervalli di colonne intere.",
+      "introduction": "Ricava il numero di colonna da usare in uno script di importazione o trasforma i numeri di un’esportazione nelle lettere che vedi sul foglio. Puoi mescolare conversioni nelle due direzioni nello stesso elenco.",
+      "usage": ["Incolla una colonna o un intervallo per riga in «Colonne e intervalli», oppure seleziona «Carica esempio».", "Seleziona «Converti colonne». Se viene segnalato un errore, correggi la riga indicata e ripeti la conversione.", "Usa «Copia» o «Scarica» per salvare le «Colonne convertite» come testo semplice. Seleziona «Svuota» per cancellare entrambi i campi."],
+      "faq": [
+        {"question": "Quali colonne e intervalli sono supportati?", "answer": "La prima colonna è A (1), l’ultima è XFD (16384). Scrivi gli intervalli con i due punti, per esempio Z:AB o 26:28. Usa la stessa notazione ai due estremi e ordinali da sinistra a destra. Il risultato riporta entrambi gli estremi, inclusi nell’intervallo."},
+        {"question": "Posso incollare riferimenti a celle o nomi di fogli?", "answer": "Inserisci solo lettere di colonna o numeri decimali senza zeri iniziali. Il convertitore non accetta celle come A1, riferimenti assoluti come $A o riferimenti con il nome del foglio come Foglio1!A."},
+        {"question": "Come vengono gestite le righe vuote o non valide?", "answer": "Le righe vuote vengono ignorate. Le altre mantengono l’ordine e i duplicati. In caso di errore compare il numero originale della prima riga non valida e non viene prodotto alcun risultato parziale."}
+      ],
+      "meta": {"title": "Conversione di lettere e numeri di colonna Excel", "description": "Converti lettere di colonna Excel in numeri da 1 in poi e viceversa. Elabora intervalli ed elenchi misti nel browser, poi copia o scarica il risultato.", "keywords": "convertire colonne Excel, lettera colonna in numero, numero colonna in lettera, indice di colonna, intervallo di colonne, XFD"}
+    }
+  },
+  "spreadsheetColumns": {
+    "source": "Colonne e intervalli",
+    "hint": "Inserisci un elemento per riga, come AA, 27, Z:AB o 26:28. Le lettere possono essere maiuscole o minuscole.",
+    "convert": "Converti colonne",
+    "output": "Colonne convertite",
+    "summary": "Righe convertite ({count})",
+    "errors": {
+      "empty": "Inserisci almeno una colonna o un intervallo.",
+      "size": "Usa al massimo 1.000 righe, comprese quelle vuote, e 16.000 unità di codice UTF-16.",
+      "format": "Alla riga {line} usa solo lettere di colonna o un numero decimale senza zeri iniziali. Per un intervallo separa due valori dello stesso tipo con i due punti.",
+      "bounds": "La riga {line} supera i limiti delle colonne supportate, da A a XFD (da 1 a 16384).",
+      "order": "Nella riga {line}, la prima colonna deve precedere l’ultima o coincidere con essa."
+    }
+  }
+}

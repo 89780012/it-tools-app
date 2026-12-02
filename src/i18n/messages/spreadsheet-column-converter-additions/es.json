@@ -1,0 +1,30 @@
+{
+  "tools": {
+    "spreadsheet-column-converter": {
+      "name": "Conversor de columnas de hojas de cálculo",
+      "description": "Convierte por lotes letras de columna de Excel, números desde 1 y rangos de columnas completas.",
+      "introduction": "Obtén el número de columna que necesita un script de importación o convierte los índices de una exportación en las letras que aparecen en la hoja. Una misma lista puede combinar las dos conversiones.",
+      "usage": ["Pega una columna o rango por línea en «Columnas y rangos», o selecciona «Cargar ejemplo».", "Selecciona «Convertir columnas». Si hay un error, corrige la línea indicada y vuelve a ejecutar la conversión.", "Guarda «Columnas convertidas» como texto sin formato con «Copiar» o «Descargar». Selecciona «Vaciar» para borrar ambos campos."],
+      "faq": [
+        {"question": "¿Qué columnas y rangos se admiten?", "answer": "La primera columna es A (1) y la última es XFD (16384). Escribe los rangos con dos puntos, como Z:AB o 26:28. Los dos extremos deben usar la misma notación y aparecer de izquierda a derecha. El resultado conserva ambos extremos, que están incluidos."},
+        {"question": "¿Puedo pegar referencias de celdas o nombres de hojas?", "answer": "Usa solo letras de columna o números decimales sin ceros iniciales. El conversor no admite celdas como A1, referencias absolutas como $A ni referencias con nombre de hoja como Hoja1!A."},
+        {"question": "¿Qué ocurre con las líneas vacías o incorrectas?", "answer": "Se omiten las líneas vacías. El resto conserva el orden y los duplicados. Si hay un error, se indica el número original de la primera línea incorrecta y no se devuelven resultados parciales."}
+      ],
+      "meta": {"title": "Conversor de letras y números de columna de Excel", "description": "Convierte letras de columna de Excel en números desde 1 y viceversa. Procesa rangos de columnas y listas mixtas en el navegador y copia o descarga el resultado.", "keywords": "convertir columna Excel, letra de columna a número, número a letra Excel, índice de columna, rango de columnas, XFD"}
+    }
+  },
+  "spreadsheetColumns": {
+    "source": "Columnas y rangos",
+    "hint": "Introduce un elemento por línea, como AA, 27, Z:AB o 26:28. Puedes usar mayúsculas o minúsculas.",
+    "convert": "Convertir columnas",
+    "output": "Columnas convertidas",
+    "summary": "Líneas convertidas ({count})",
+    "errors": {
+      "empty": "Introduce al menos una columna o un rango.",
+      "size": "Usa como máximo 1000 líneas, incluidas las vacías, y 16 000 unidades de código UTF-16.",
+      "format": "En la línea {line}, usa solo letras de columna o un número decimal sin ceros iniciales. En un rango, separa dos valores del mismo tipo con dos puntos.",
+      "bounds": "La línea {line} queda fuera de las columnas admitidas, de A a XFD (de 1 a 16384).",
+      "order": "En la línea {line}, la primera columna debe estar a la izquierda de la última o coincidir con ella."
+    }
+  }
+}

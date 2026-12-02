@@ -1,0 +1,30 @@
+{
+  "tools": {
+    "spreadsheet-column-converter": {
+      "name": "Tabellenspalten umrechnen",
+      "description": "Excel-Spaltenbuchstaben, Spaltennummern ab 1 und ganze Spaltenbereiche stapelweise umrechnen.",
+      "introduction": "Ermitteln Sie die Spaltennummer für ein Importskript oder wandeln Sie Nummern aus einem Datenexport in die sichtbaren Spaltenbuchstaben einer Tabelle um. Beide Eingabearten lassen sich in einer Liste mischen.",
+      "usage": ["Fügen Sie unter „Spalten und Bereiche“ pro Zeile eine Spalte oder einen Bereich ein, oder wählen Sie „Beispiel laden“.", "Wählen Sie „Spalten umrechnen“. Korrigieren Sie bei einer Fehlermeldung die angegebene Zeile und starten Sie die Umrechnung erneut.", "Speichern Sie „Umgerechnete Spalten“ über „Kopieren“ oder „Herunterladen“ als Klartext. Mit „Leeren“ setzen Sie beide Felder zurück."],
+      "faq": [
+        {"question": "Welche Spalten und Bereiche sind zulässig?", "answer": "Die erste Spalte ist A (1), die letzte XFD (16384). Ganze Spaltenbereiche werden mit Doppelpunkt geschrieben, etwa Z:AB oder 26:28. Beide Grenzen müssen dieselbe Schreibweise verwenden und von links nach rechts angegeben sein. Die Ausgabe enthält beide Grenzen einschließlich."},
+        {"question": "Kann ich Zell- oder Blattbezüge einfügen?", "answer": "Verwenden Sie reine Spaltenbuchstaben oder Dezimalzahlen ohne führende Nullen. Zellbezüge wie A1, absolute Bezüge wie $A und Blattbezüge wie Tabelle1!A werden nicht unterstützt."},
+        {"question": "Was geschieht mit leeren oder fehlerhaften Zeilen?", "answer": "Leerzeilen werden übersprungen. Reihenfolge und Wiederholungen bleiben erhalten. Bei einem Fehler erscheint die ursprüngliche Nummer der ersten fehlerhaften Zeile, und die gesamte Ausgabe bleibt leer."}
+      ],
+      "meta": {"title": "Excel-Spaltenbuchstaben und Spaltennummern umrechnen", "description": "Excel-Spaltenbuchstaben und Nummern ab 1 im Browser umrechnen. Ganze Spaltenbereiche und gemischte Listen verarbeiten und das Ergebnis kopieren oder herunterladen.", "keywords": "Excel Spaltennummer, Spaltenbuchstaben umrechnen, Spaltenindex, Spaltenbereich, XFD"}
+    }
+  },
+  "spreadsheetColumns": {
+    "source": "Spalten und Bereiche",
+    "hint": "Geben Sie einen Eintrag pro Zeile ein, etwa AA, 27, Z:AB oder 26:28. Groß- und Kleinschreibung sind gleichwertig.",
+    "convert": "Spalten umrechnen",
+    "output": "Umgerechnete Spalten",
+    "summary": "Umgerechnete Zeilen ({count})",
+    "errors": {
+      "empty": "Geben Sie mindestens eine Spalte oder einen Bereich ein.",
+      "size": "Verwenden Sie höchstens 1.000 Zeilen einschließlich Leerzeilen und 16.000 UTF-16-Codeeinheiten.",
+      "format": "Zeile {line} muss reine Spaltenbuchstaben oder eine Dezimalzahl ohne führende Nullen enthalten. Trennen Sie bei einem Bereich zwei gleichartige Werte durch einen Doppelpunkt.",
+      "bounds": "Zeile {line} liegt außerhalb der zulässigen Spalten A bis XFD (1 bis 16384).",
+      "order": "In Zeile {line} darf die erste Spalte nicht rechts von der letzten liegen."
+    }
+  }
+}

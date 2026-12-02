@@ -109,12 +109,14 @@ export function Output({
   label,
   allowEmpty = false,
   dir = 'ltr',
+  fixedHeight = false,
 }: {
   value: string
   filename?: string
   label?: string
   allowEmpty?: boolean
   dir?: 'ltr' | 'rtl' | 'auto'
+  fixedHeight?: boolean
 }) {
   const t = useTranslations('workbench')
   const [notice, setNotice] = useState('')
@@ -140,7 +142,7 @@ export function Output({
             target.setSelectionRange(caret, caret)
             target.scrollTo({ top: start ? 0 : target.scrollHeight, behavior: 'instant' })
           }}
-          className="min-h-64 font-mono text-sm"
+          className={`min-h-64 font-mono text-sm${fixedHeight ? ' h-64 field-sizing-fixed' : ''}`}
           dir={dir}
         />
       </label>

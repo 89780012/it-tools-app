@@ -1,0 +1,30 @@
+{
+  "tools": {
+    "spreadsheet-column-converter": {
+      "name": "Conversor de colunas de folhas de cálculo",
+      "description": "Converta em lote letras de colunas do Excel, números a partir de 1 e intervalos de colunas inteiras.",
+      "introduction": "Descubra o número de coluna de que precisa num script de importação ou converta números de uma exportação nas letras visíveis na folha de cálculo. A mesma lista pode conter conversões nas duas direções.",
+      "usage": ["Cole uma coluna ou um intervalo por linha em «Colunas e intervalos» ou selecione «Carregar exemplo».", "Selecione «Converter colunas». Se houver um erro, corrija a linha indicada e volte a converter.", "Guarde as «Colunas convertidas» em texto simples com «Copiar» ou «Transferir». Selecione «Limpar» para apagar os dois campos."],
+      "faq": [
+        {"question": "Que colunas e intervalos são aceites?", "answer": "A primeira coluna é A (1) e a última é XFD (16384). Escreva os intervalos com dois pontos, como Z:AB ou 26:28. Use a mesma notação nos dois extremos, da esquerda para a direita. O resultado inclui os dois extremos do intervalo."},
+        {"question": "Posso colar referências de células ou nomes de folhas?", "answer": "Introduza apenas letras de coluna ou números decimais sem zeros iniciais. As referências de células como A1, as referências absolutas como $A e as referências com nome de folha como Folha1!A não são aceites."},
+        {"question": "Como são tratadas as linhas vazias ou inválidas?", "answer": "As linhas vazias são ignoradas. As restantes mantêm a ordem e os elementos repetidos. Em caso de erro, é indicado o número original da primeira linha inválida e não há resultados parciais."}
+      ],
+      "meta": {"title": "Conversão de letras e números de colunas do Excel", "description": "Converta letras de colunas do Excel em números a partir de 1 e vice-versa. Processe intervalos e listas mistas no navegador e copie ou transfira o resultado.", "keywords": "converter colunas Excel, letra de coluna em número, número em letra de coluna, índice de coluna, intervalo de colunas, XFD"}
+    }
+  },
+  "spreadsheetColumns": {
+    "source": "Colunas e intervalos",
+    "hint": "Introduza um valor por linha, como AA, 27, Z:AB ou 26:28. Pode usar maiúsculas ou minúsculas.",
+    "convert": "Converter colunas",
+    "output": "Colunas convertidas",
+    "summary": "Linhas convertidas ({count})",
+    "errors": {
+      "empty": "Introduza pelo menos uma coluna ou um intervalo.",
+      "size": "Use até 1000 linhas, incluindo as vazias, e 16 000 unidades de código UTF-16.",
+      "format": "Na linha {line}, use apenas letras de coluna ou um número decimal sem zeros iniciais. Num intervalo, separe dois valores do mesmo tipo com dois pontos.",
+      "bounds": "A linha {line} está fora das colunas aceites, de A a XFD (de 1 a 16384).",
+      "order": "Na linha {line}, a primeira coluna deve anteceder a última ou coincidir com ela."
+    }
+  }
+}

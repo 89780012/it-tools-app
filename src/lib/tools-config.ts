@@ -39,6 +39,7 @@ function category(
 
 export const toolsConfig: ToolCategory[] = [
   category('developer', 'developer', 'code', [
+    ['spreadsheet-column-converter', 'table'],
     ['ulid-inspector', 'fingerprint'],
     ['integer-root', 'hash'],
     ['combinations-permutations', 'hash'],

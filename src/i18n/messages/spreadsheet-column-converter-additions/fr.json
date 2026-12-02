@@ -1,0 +1,30 @@
+{
+  "tools": {
+    "spreadsheet-column-converter": {
+      "name": "Convertisseur de colonnes de tableur",
+      "description": "Convertissez par lot les lettres de colonnes Excel, leurs numéros à partir de 1 et les plages de colonnes entières.",
+      "introduction": "Trouvez le numéro de colonne demandé par un script d’importation ou retrouvez dans le tableur les lettres correspondant aux numéros d’un fichier exporté. Une même liste peut contenir des conversions dans les deux sens.",
+      "usage": ["Collez une colonne ou une plage par ligne dans « Colonnes et plages », ou sélectionnez « Charger un exemple ».", "Sélectionnez « Convertir les colonnes ». Si une erreur est signalée, corrigez la ligne indiquée puis relancez la conversion.", "Enregistrez les « Colonnes converties » en texte brut avec « Copier » ou « Télécharger ». Sélectionnez « Vider » pour effacer les deux champs."],
+      "faq": [
+        {"question": "Quelles colonnes et plages sont prises en charge ?", "answer": "La première colonne est A (1) et la dernière XFD (16384). Écrivez les plages de colonnes avec deux-points, comme Z:AB ou 26:28. Les deux bornes doivent utiliser la même notation et être données de gauche à droite. Le résultat contient les deux bornes, qui sont incluses dans la plage."},
+        {"question": "Puis-je coller une référence de cellule ou de feuille ?", "answer": "Saisissez uniquement des lettres de colonne ou des nombres décimaux sans zéros initiaux. Les références de cellule comme A1, les références absolues comme $A et les noms de feuille comme Feuil1!A ne sont pas acceptés."},
+        {"question": "Que se passe-t-il si une ligne est vide ou incorrecte ?", "answer": "Les lignes vides sont ignorées. Les autres lignes gardent leur ordre, doublons compris. En cas d’erreur, le numéro d’origine de la première ligne incorrecte est indiqué et aucun résultat partiel n’est produit."}
+      ],
+      "meta": {"title": "Conversion de lettres et numéros de colonnes Excel", "description": "Passez des lettres de colonnes Excel aux numéros à partir de 1 et inversement. Traitez des plages et listes mixtes dans le navigateur, puis copiez ou téléchargez le résultat.", "keywords": "colonne Excel, convertir lettre de colonne en numéro, numéro de colonne en lettre, indice de colonne, plage de colonnes, XFD"}
+    }
+  },
+  "spreadsheetColumns": {
+    "source": "Colonnes et plages",
+    "hint": "Saisissez un élément par ligne, par exemple AA, 27, Z:AB ou 26:28. Les majuscules et les minuscules sont acceptées.",
+    "convert": "Convertir les colonnes",
+    "output": "Colonnes converties",
+    "summary": "Lignes converties ({count})",
+    "errors": {
+      "empty": "Saisissez au moins une colonne ou une plage.",
+      "size": "La saisie est limitée à 1 000 lignes, lignes vides comprises, et à 16 000 unités de code UTF-16.",
+      "format": "À la ligne {line}, utilisez uniquement des lettres de colonne ou un nombre décimal sans zéros initiaux. Pour une plage, séparez deux valeurs du même type par deux-points.",
+      "bounds": "La ligne {line} dépasse les colonnes autorisées, de A à XFD (de 1 à 16384).",
+      "order": "À la ligne {line}, la première colonne doit précéder la dernière ou lui être égale."
+    }
+  }
+}

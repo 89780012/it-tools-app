@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'spreadsheet-column-converter': 'Excel XFD A1 spreadsheet column letter column number column index range 表格列号 列字母 列标 列序号 列范围',
   'csv-join': 'CSV TSV lookup VLOOKUP merge by key inner join left join full outer join 两表匹配 按键合并 表格关联',
   'csv-pivot-table': 'CSV TSV pivot crosstab cross tabulation contingency table group by summarize aggregation 数据透视表 交叉表 分组汇总',
   'css-transform-matrix': 'CSS affine transformation 2D transform translate scale rotate skew DOMMatrix transform order 仿射变换 矩阵 CSS 旋转 缩放 平移 倾斜 坐标',
@@ -210,6 +211,7 @@ const workflows = [
     'nginx-cheatsheet',
   ],
   ['cron-expression-parser', 'time-converter', 'date-duration-calculator', 'iso-week-calculator'],
+  ['spreadsheet-column-converter', 'csv-table-editor', 'csv-join', 'csv-pivot-table', 'csv-to-json', 'json-to-csv', 'data-to-sql'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)
