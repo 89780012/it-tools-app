@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "csv-splitter": {
+      "name": "Dividi file CSV",
+      "description": "Dividi un CSV per numero di record e scarica i file singolarmente o in un archivio ZIP.",
+      "introduction": "Prepara un foglio di calcolo esportato per un’importazione in blocco con un limite di record per file. Ogni lotto conserva le intestazioni e l’ordine originale, così puoi importare i file uno alla volta.",
+      "usage": ["Scegli un file UTF-8 con «Apri file CSV» o incolla i dati in «Testo CSV». Inizia con una riga di intestazioni.", "Scegli il «Separatore», imposta «Record per file» e seleziona «Dividi CSV».", "Scegli la «Parte da visualizzare». Usa «Scarica questo CSV» per salvare il file selezionato o «Scarica ZIP» per salvarli tutti."],
+      "faq": [{"question": "Un ritorno a capo in una cella conta come nuovo record?", "answer": "Un ritorno a capo in una cella tra virgolette resta nello stesso record. Le righe completamente vuote fuori dalle virgolette vengono ignorate. L’intestazione compare in ogni parte e non conta nel limite di record."}, {"question": "L’esportazione modifica i valori che sembrano formule?", "answer": "I valori delle celle sono conservati, inclusi gli zeri iniziali e il testo simile a una formula. Apri solo dati attendibili nei fogli di calcolo che eseguono le formule."}],
+      "meta": {"title": "Dividere un CSV per numero di record e scaricare lo ZIP", "description": "Dividi un file o un testo CSV in più lotti con intestazione. Visualizza l’anteprima di ciascuna parte e scarica singoli CSV o un archivio ZIP.", "keywords": "dividere CSV, dividere CSV per righe, importazione CSV in lotti, scaricare CSV ZIP"}
+    }
+  },
+  "csvSplitter": {
+    "sourcePanel": "Dati di partenza", "file": "Apri file CSV", "source": "Testo CSV", "hint": "Usa nomi di colonna univoci e al massimo 1.000.000 di unità di codice UTF-16.",
+    "delimiter": "Separatore", "comma": "Virgola (,)", "semicolon": "Punto e virgola (;)", "batchSize": "Record per file", "split": "Dividi CSV",
+    "reading": "Lettura del file locale…", "result": "File ottenuti", "empty": "Dividi un CSV per visualizzare qui le parti.",
+    "summary": "Record: {records}. File: {parts}.", "part": "Parte da visualizzare", "preview": "Anteprima CSV", "range": "Record di dati dal {first} al {last}.",
+    "previewLimit": "L’anteprima è abbreviata. Il download include il file completo.", "downloadPart": "Scarica questo CSV", "downloadZip": "Scarica ZIP", "packing": "Preparazione dello ZIP…",
+    "errors": {"batchSize": "Inserisci un numero intero da 1 a 50.000 con le cifre da 0 a 9.", "empty": "Apri un file CSV o incolla del testo CSV.", "length": "Usa al massimo 1.000.000 di unità di codice UTF-16.", "invalid": "Controlla il separatore e verifica che le virgolette delle celle siano chiuse.", "columns": "Usa nomi di colonna univoci e non vuoti e lo stesso numero di campi in ogni record.", "size": "Usa al massimo 50.000 record di dati e 200 colonne.", "noRecords": "Aggiungi almeno un record sotto la riga di intestazione.", "tooManyParts": "Aumenta i record per file per generare al massimo 200 file.", "outputLimit": "Con le intestazioni ripetute, l’esportazione supera 2.000.000 di unità di codice UTF-16. Aumenta i record per file o riduci i dati di partenza.", "fileSize": "Scegli un file di massimo 3.000.003 byte.", "fileRead": "Il file non può essere letto come UTF-8. Salvalo come CSV UTF-8 e riprova.", "zip": "Impossibile creare lo ZIP. Riprova o scarica i file CSV singolarmente."}
+  }
+}

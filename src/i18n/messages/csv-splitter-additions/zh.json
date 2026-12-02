@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "csv-splitter": {
+      "name": "CSV 拆分工具",
+      "description": "按记录数将 CSV 拆成小文件，支持逐个下载或打包为 ZIP。",
+      "introduction": "批量导入系统通常会限制单个文件的记录数。可先将表格导出的 CSV 按要求分批，再按顺序导入。每批都保留原始表头和记录顺序。",
+      "usage": ["使用「打开 CSV 文件」选择 UTF-8 文件，或将数据粘贴到「CSV 文本」。第一条记录应为表头。", "选择「分隔符」，设置「每个文件的记录数」，然后点击「拆分 CSV」。", "使用「预览分卷」选择文件。点击「下载此 CSV」保存当前文件，或点击「下载 ZIP」保存全部文件。"],
+      "faq": [{"question": "单元格里的换行会算成多条记录吗？", "answer": "引号内的换行仍属于同一条记录。引号外不含任何字符的空行会被跳过。每个分卷都带表头，表头不占记录配额。"}, {"question": "导出会改动看起来像公式的单元格吗？", "answer": "导出会保留单元格的值，包括前导零和类似公式的文本。请只用会执行公式的表格软件打开可信数据。"}],
+      "meta": {"title": "CSV 在线拆分工具｜按记录分批与 ZIP 下载", "description": "读入本地 CSV 文件或粘贴 CSV 文本，按记录数分批，每份重复表头。预览各分卷，下载单份 CSV 或 ZIP。", "keywords": "CSV 拆分, CSV 按行拆分, CSV 分批导入, 拆分表格, CSV ZIP 下载"}
+    }
+  },
+  "csvSplitter": {
+    "sourcePanel": "输入", "file": "打开 CSV 文件", "source": "CSV 文本", "hint": "表头中的列名应唯一。输入上限为 1,000,000 个 UTF-16 代码单元。",
+    "delimiter": "分隔符", "comma": "逗号 (,)", "semicolon": "分号 (;)", "batchSize": "每个文件的记录数", "split": "拆分 CSV",
+    "reading": "正在读取本地文件…", "result": "拆分结果", "empty": "拆分 CSV 后可在此预览各分卷。",
+    "summary": "共 {records} 条记录，拆成 {parts} 个文件。", "part": "预览分卷", "preview": "CSV 预览", "range": "数据记录第 {first}–{last} 条。",
+    "previewLimit": "预览已截短，下载包含完整文件。", "downloadPart": "下载此 CSV", "downloadZip": "下载 ZIP", "packing": "正在打包 ZIP…",
+    "errors": {"batchSize": "请用数字 0–9 输入 1 至 50,000 之间的整数。", "empty": "请打开 CSV 文件或粘贴 CSV 文本。", "length": "输入不能超过 1,000,000 个 UTF-16 代码单元。", "invalid": "请检查分隔符，并确认带引号的单元格已闭合。", "columns": "列名须非空且唯一，每条记录的字段数须一致。", "size": "最多支持 50,000 条数据记录和 200 列。", "noRecords": "请在表头下方添加至少一条数据记录。", "tooManyParts": "请增大每个文件的记录数，将文件数限制在 200 以内。", "outputLimit": "重复表头后的导出内容超过 2,000,000 个 UTF-16 代码单元。请增大每个文件的记录数或缩短输入。", "fileSize": "请选择不超过 3,000,003 字节的文件。", "fileRead": "无法按 UTF-8 读取文件。请将文件另存为 UTF-8 CSV 后重试。", "zip": "无法生成 ZIP。请重试或分别下载 CSV 文件。"}
+  }
+}

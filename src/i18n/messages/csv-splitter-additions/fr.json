@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "csv-splitter": {
+      "name": "Découpage de fichiers CSV",
+      "description": "Découpez un CSV par nombre d’enregistrements, puis téléchargez les fichiers séparément ou dans un ZIP.",
+      "introduction": "Préparez un export de tableur pour un import en masse qui limite le nombre d’enregistrements par fichier. Chaque lot conserve les en-têtes et l’ordre d’origine pour permettre un import fichier par fichier.",
+      "usage": ["Choisissez un fichier UTF-8 avec « Ouvrir un fichier CSV » ou collez vos données dans « Texte CSV ». Commencez par une ligne d’en-tête.", "Choisissez le « Séparateur », indiquez le nombre d’« Enregistrements par fichier » et cliquez sur « Découper le CSV ».", "Sélectionnez un « Fichier à visualiser ». Utilisez « Télécharger ce CSV » pour le récupérer ou « Télécharger le ZIP » pour télécharger tous les fichiers."],
+      "faq": [{"question": "Un saut de ligne dans une cellule compte-t-il comme un nouvel enregistrement ?", "answer": "Un saut de ligne dans une cellule entre guillemets reste dans le même enregistrement. Les lignes entièrement vides hors guillemets sont ignorées. L’en-tête figure dans chaque fichier et ne compte pas dans la taille des lots."}, {"question": "L’export modifie-t-il les valeurs qui ressemblent à des formules ?", "answer": "Les valeurs sont conservées, y compris les zéros initiaux et les textes qui ressemblent à des formules. Dans un tableur qui calcule les formules, ouvrez uniquement des données de confiance."}],
+      "meta": {"title": "Découper un CSV par nombre d’enregistrements et télécharger le ZIP", "description": "Répartissez un fichier ou un texte CSV en plusieurs lots avec en-tête. Prévisualisez chaque lot, puis téléchargez un CSV individuel ou une archive ZIP.", "keywords": "découper CSV, diviser un CSV par lignes, import CSV par lots, CSV archive ZIP"}
+    }
+  },
+  "csvSplitter": {
+    "sourcePanel": "Entrée", "file": "Ouvrir un fichier CSV", "source": "Texte CSV", "hint": "Utilisez des noms de colonnes uniques et au maximum 1 000 000 d’unités de code UTF-16.",
+    "delimiter": "Séparateur", "comma": "Virgule (,)", "semicolon": "Point-virgule (;)", "batchSize": "Enregistrements par fichier", "split": "Découper le CSV",
+    "reading": "Lecture du fichier local…", "result": "Fichiers obtenus", "empty": "Découpez un CSV pour afficher un aperçu des fichiers ici.",
+    "summary": "Enregistrements : {records}. Fichiers : {parts}.", "part": "Fichier à visualiser", "preview": "Aperçu du CSV", "range": "Enregistrements {first} à {last}.",
+    "previewLimit": "L’aperçu est tronqué. Le fichier téléchargé est complet.", "downloadPart": "Télécharger ce CSV", "downloadZip": "Télécharger le ZIP", "packing": "Préparation du ZIP…",
+    "errors": {"batchSize": "Saisissez un entier de 1 à 50 000 avec les chiffres de 0 à 9.", "empty": "Ouvrez un fichier CSV ou collez du texte CSV.", "length": "Utilisez au maximum 1 000 000 d’unités de code UTF-16.", "invalid": "Vérifiez le séparateur et la fermeture des guillemets dans les cellules.", "columns": "Utilisez des noms de colonnes uniques et non vides, et le même nombre de champs dans chaque enregistrement.", "size": "Utilisez au maximum 50 000 enregistrements et 200 colonnes.", "noRecords": "Ajoutez au moins un enregistrement sous l’en-tête.", "tooManyParts": "Augmentez le nombre d’enregistrements par fichier pour obtenir au plus 200 fichiers.", "outputLimit": "Avec les en-têtes répétés, l’export dépasse 2 000 000 d’unités de code UTF-16. Augmentez le nombre d’enregistrements par fichier ou réduisez l’entrée.", "fileSize": "Choisissez un fichier de 3 000 003 octets au maximum.", "fileRead": "Impossible de lire le fichier en UTF-8. Enregistrez-le au format CSV UTF-8, puis réessayez.", "zip": "La création du ZIP a échoué. Réessayez ou téléchargez les CSV séparément."}
+  }
+}

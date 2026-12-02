@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "csv-splitter": {
+      "name": "Divisor de arquivos CSV",
+      "description": "Divida um CSV por quantidade de registros e baixe os arquivos separadamente ou em um ZIP.",
+      "introduction": "Prepare uma exportação de planilha para uma importação em massa com limite de registros por arquivo. Cada lote mantém os cabeçalhos e a ordem original para que você possa importar os arquivos um por vez.",
+      "usage": ["Escolha um arquivo UTF-8 em ‘Abrir arquivo CSV’ ou cole os dados em ‘Texto CSV’. Comece com uma linha de cabeçalho.", "Escolha o ‘Separador’, defina ‘Registros por arquivo’ e selecione ‘Dividir CSV’.", "Escolha a ‘Parte para visualizar’. Selecione ‘Baixar este CSV’ para salvar a parte atual ou ‘Baixar ZIP’ para salvar todas."],
+      "faq": [{"question": "Uma quebra de linha em uma célula conta como outro registro?", "answer": "Uma quebra de linha em uma célula entre aspas fica no mesmo registro. Linhas totalmente vazias fora das aspas são ignoradas. O cabeçalho aparece em todas as partes e não conta no tamanho do lote."}, {"question": "A exportação altera valores que parecem fórmulas?", "answer": "Os valores das células são preservados, incluindo zeros à esquerda e textos que parecem fórmulas. Abra apenas dados confiáveis em programas de planilhas que executam fórmulas."}],
+      "meta": {"title": "Dividir CSV por quantidade de registros e baixar ZIP", "description": "Divida um arquivo ou texto CSV em lotes com cabeçalho. Visualize cada parte e baixe arquivos CSV individuais ou um ZIP com todos os lotes.", "keywords": "dividir CSV, dividir CSV por linhas, importar CSV em lotes, baixar CSV ZIP"}
+    }
+  },
+  "csvSplitter": {
+    "sourcePanel": "Entrada", "file": "Abrir arquivo CSV", "source": "Texto CSV", "hint": "Use nomes de coluna distintos e até 1.000.000 de unidades de código UTF-16.",
+    "delimiter": "Separador", "comma": "Vírgula (,)", "semicolon": "Ponto e vírgula (;)", "batchSize": "Registros por arquivo", "split": "Dividir CSV",
+    "reading": "Lendo o arquivo local…", "result": "Arquivos gerados", "empty": "Divida um CSV para visualizar as partes aqui.",
+    "summary": "Registros: {records}. Arquivos: {parts}.", "part": "Parte para visualizar", "preview": "Prévia do CSV", "range": "Registros de dados de {first} a {last}.",
+    "previewLimit": "A prévia está abreviada. O download contém o arquivo completo.", "downloadPart": "Baixar este CSV", "downloadZip": "Baixar ZIP", "packing": "Preparando o ZIP…",
+    "errors": {"batchSize": "Digite um número inteiro de 1 a 50.000 com os algarismos de 0 a 9.", "empty": "Abra um arquivo CSV ou cole um texto CSV.", "length": "Use até 1.000.000 de unidades de código UTF-16.", "invalid": "Verifique o separador e o fechamento das aspas nas células.", "columns": "Use nomes de coluna distintos e não vazios, com o mesmo número de campos em todos os registros.", "size": "Use até 50.000 registros de dados e 200 colunas.", "noRecords": "Adicione pelo menos um registro de dados abaixo do cabeçalho.", "tooManyParts": "Aumente os registros por arquivo para gerar no máximo 200 arquivos.", "outputLimit": "Com os cabeçalhos repetidos, a exportação ultrapassa 2.000.000 de unidades de código UTF-16. Aumente os registros por arquivo ou reduza os dados de entrada.", "fileSize": "Escolha um arquivo de até 3.000.003 bytes.", "fileRead": "Não foi possível ler o arquivo como UTF-8. Salve-o como CSV UTF-8 e tente novamente.", "zip": "Não foi possível criar o ZIP. Tente novamente ou baixe os arquivos CSV separadamente."}
+  }
+}

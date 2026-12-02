@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "csv-splitter": {
+      "name": "CSV Splitter",
+      "description": "Split a CSV into smaller files by record count and download them separately or as a ZIP.",
+      "introduction": "Prepare a spreadsheet export for a bulk import that limits the number of records per file. Each batch keeps the original column names and record order, so you can import the files one at a time.",
+      "usage": ["Choose a UTF-8 file in Open CSV file, or paste your data into CSV text. Start with a header row.", "Choose the Separator and set Records per file. Select Split CSV.", "Choose a file in Part to preview. Use Download this CSV for one part or Download ZIP for all parts."],
+      "faq": [{"question": "Does a cell with a line break count as more than one record?", "answer": "A line break inside a quoted cell stays in the same record. Completely blank lines outside quoted cells are skipped. The header appears in every part and does not count toward the batch size."}, {"question": "Do the exported files change spreadsheet formulas?", "answer": "The exports preserve cell values, including leading zeros and formula-like text. Only open data you trust in a spreadsheet that evaluates formulas."}],
+      "meta": {"title": "Split CSV by Record Count and Download ZIP", "description": "Divide a local CSV file or pasted CSV into batches by record count. Repeat column headers, preview each part, and download a CSV or ZIP.", "keywords": "CSV splitter, split CSV by rows, batch CSV import, chunk CSV, CSV ZIP download"}
+    }
+  },
+  "csvSplitter": {
+    "sourcePanel": "Input", "file": "Open CSV file", "source": "CSV text", "hint": "Use a header with unique column names and up to 1,000,000 UTF-16 code units.",
+    "delimiter": "Separator", "comma": "Comma (,)", "semicolon": "Semicolon (;)", "batchSize": "Records per file", "split": "Split CSV",
+    "reading": "Reading the local file…", "result": "Split files", "empty": "Split a CSV to preview its parts here.",
+    "summary": "Records: {records}. Files: {parts}.", "part": "Part to preview", "preview": "CSV preview", "range": "Data records {first}–{last}.",
+    "previewLimit": "Preview is shortened. Downloads include the full file.", "downloadPart": "Download this CSV", "downloadZip": "Download ZIP", "packing": "Preparing the ZIP…",
+    "errors": {"batchSize": "Enter a whole number from 1 to 50,000 using digits 0–9.", "empty": "Open a CSV file or paste CSV text.", "length": "Use at most 1,000,000 UTF-16 code units.", "invalid": "Check the separator and make sure quoted cells are closed.", "columns": "Use unique, nonempty column names and the same number of fields in each record.", "size": "Use up to 50,000 data records and 200 columns.", "noRecords": "Add at least one data record below the header.", "tooManyParts": "Increase records per file to produce at most 200 files.", "outputLimit": "The export exceeds 2,000,000 UTF-16 code units with repeated headers. Increase records per file or shorten the input.", "fileSize": "Choose a file of at most 3,000,003 bytes.", "fileRead": "The file could not be read as UTF-8. Save it as a UTF-8 CSV and try again.", "zip": "Could not create the ZIP. Try again or download the CSV files separately."}
+  }
+}

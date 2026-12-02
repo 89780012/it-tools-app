@@ -1,0 +1,20 @@
+{
+  "tools": {
+    "csv-splitter": {
+      "name": "CSV-Dateien teilen",
+      "description": "Teile eine CSV-Datei nach Datensatzanzahl und lade die Teile einzeln oder als ZIP herunter.",
+      "introduction": "Bereite einen Tabellenexport für einen Massenimport vor, der nur eine bestimmte Anzahl von Datensätzen pro Datei zulässt. Jeder Teil behält die Spaltenüberschriften und die ursprüngliche Reihenfolge, sodass du die Dateien nacheinander importieren kannst.",
+      "usage": ["Wähle unter „CSV-Datei öffnen“ eine UTF-8-Datei oder füge Daten in „CSV-Text“ ein. Beginne mit einer Kopfzeile.", "Wähle das „Trennzeichen“, stelle „Datensätze pro Datei“ ein und klicke auf „CSV teilen“.", "Wähle einen „Teil für die Vorschau“. Speichere ihn mit „Diese CSV herunterladen“ oder lade alle Teile mit „ZIP herunterladen“ herunter."],
+      "faq": [{"question": "Zählt ein Zeilenumbruch in einer Zelle als neuer Datensatz?", "answer": "Ein Zeilenumbruch innerhalb einer Zelle in Anführungszeichen bleibt Teil desselben Datensatzes. Vollständig leere Zeilen außerhalb solcher Zellen werden übersprungen. Die Kopfzeile steht in jedem Teil und wird bei der Datensatzanzahl nicht mitgezählt."}, {"question": "Ändert der Export Text, der wie eine Tabellenformel aussieht?", "answer": "Die Zellwerte bleiben erhalten, auch führende Nullen und Text, der wie eine Formel aussieht. Öffne in Tabellenprogrammen, die Formeln auswerten, nur vertrauenswürdige Daten."}],
+      "meta": {"title": "CSV nach Datensatzanzahl teilen und als ZIP laden", "description": "Teile CSV-Dateien oder CSV-Text nach Datensatzanzahl. Sieh jeden Teil mit seiner Kopfzeile in der Vorschau an und lade CSV oder ZIP herunter.", "keywords": "CSV teilen, CSV nach Zeilen aufteilen, CSV Stapelimport, CSV ZIP herunterladen"}
+    }
+  },
+  "csvSplitter": {
+    "sourcePanel": "Eingabe", "file": "CSV-Datei öffnen", "source": "CSV-Text", "hint": "Verwende eindeutige Spaltennamen und höchstens 1.000.000 UTF-16-Codeeinheiten.",
+    "delimiter": "Trennzeichen", "comma": "Komma (,)", "semicolon": "Semikolon (;)", "batchSize": "Datensätze pro Datei", "split": "CSV teilen",
+    "reading": "Die lokale Datei wird gelesen …", "result": "Geteilte Dateien", "empty": "Nach dem Teilen einer CSV kannst du hier die Teile ansehen.",
+    "summary": "Datensätze: {records}. Dateien: {parts}.", "part": "Teil für die Vorschau", "preview": "CSV-Vorschau", "range": "Datensätze {first}–{last}.",
+    "previewLimit": "Die Vorschau ist gekürzt. Der Download enthält die vollständige Datei.", "downloadPart": "Diese CSV herunterladen", "downloadZip": "ZIP herunterladen", "packing": "ZIP wird erstellt …",
+    "errors": {"batchSize": "Gib eine ganze Zahl von 1 bis 50.000 mit den Ziffern 0–9 ein.", "empty": "Öffne eine CSV-Datei oder füge CSV-Text ein.", "length": "Verwende höchstens 1.000.000 UTF-16-Codeeinheiten.", "invalid": "Prüfe das Trennzeichen und die schließenden Anführungszeichen.", "columns": "Verwende eindeutige, nicht leere Spaltennamen und in jedem Datensatz gleich viele Felder.", "size": "Verwende höchstens 50.000 Datensätze und 200 Spalten.", "noRecords": "Füge unter der Kopfzeile mindestens einen Datensatz hinzu.", "tooManyParts": "Erhöhe die Datensätze pro Datei, damit höchstens 200 Dateien entstehen.", "outputLimit": "Der Export mit wiederholten Kopfzeilen überschreitet 2.000.000 UTF-16-Codeeinheiten. Erhöhe die Datensätze pro Datei oder kürze die Eingabe.", "fileSize": "Wähle eine Datei mit höchstens 3.000.003 Byte.", "fileRead": "Die Datei lässt sich nicht als UTF-8 lesen. Speichere sie als UTF-8-CSV und versuche es erneut.", "zip": "ZIP konnte nicht erstellt werden. Versuche es erneut oder lade die CSV-Dateien einzeln herunter."}
+  }
+}
