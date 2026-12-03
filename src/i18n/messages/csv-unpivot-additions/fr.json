@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "csv-unpivot": {
+      "name": "Dépivoter un CSV",
+      "description": "Transformez les colonnes CSV sélectionnées en lignes tout en conservant les autres comme identifiants.",
+      "introduction": "Préparez un relevé mensuel pour créer un graphique ou alimenter une base de données. Une ligne par produit avec une colonne par mois devient une ligne par produit et par mois, avec le mois et sa valeur dans des champs distincts.",
+      "usage": ["Collez un tableau avec en-têtes dans Texte CSV. Choisissez le Séparateur, puis cliquez sur Lire les colonnes.", "Cochez les champs à transformer dans Colonnes à convertir en lignes. Au besoin, modifiez Nom de la colonne d’attributs et Nom de la colonne de valeurs.", "Cliquez sur Convertir au format long, vérifiez l’Aperçu du CSV, puis utilisez Télécharger le CSV pour enregistrer le résultat complet."],
+      "faq": [{"question": "Que deviennent les cellules vides et l’ordre d’origine ?", "answer": "Une cellule vide d’une colonne sélectionnée produit elle aussi une ligne, dont la valeur est vide. La sortie suit l’ordre des lignes d’origine, puis, pour chaque ligne, celui des colonnes sélectionnées dans l’en-tête."}, {"question": "Le fichier téléchargé conserve-t-il les zéros initiaux ?", "answer": "Le CSV conserve le texte des cellules, y compris les zéros initiaux et les textes qui ressemblent à des formules. Dans un tableur, importez les identifiants sous forme de texte et ouvrez uniquement des données de confiance."}],
+      "meta": {"title": "Dépivoter un CSV | Passer du format large au format long", "description": "Convertissez des colonnes CSV en lignes d’attributs et de valeurs. Gardez les identifiants, renommez les nouveaux champs et téléchargez le résultat localement.", "keywords": "dépivoter CSV, CSV format long, format large vers long, colonnes en lignes, transformer CSV"}
+    }
+  },
+  "csvUnpivot": {
+    "input": "Données source", "source": "Texte CSV", "hint": "Commencez par une ligne d’en-têtes uniques. La saisie est limitée à 1 000 000 d’unités de code UTF-16.",
+    "delimiter": "Séparateur", "comma": "Virgule (,)", "semicolon": "Point-virgule (;)", "read": "Lire les colonnes", "loaded": "Colonnes : {columns}. Lignes de données : {rows}.",
+    "select": "Colonnes à convertir en lignes", "selectHint": "Les valeurs des colonnes non cochées sont répétées dans les lignes correspondantes.", "attribute": "Nom de la colonne d’attributs", "value": "Nom de la colonne de valeurs", "convert": "Convertir au format long",
+    "result": "CSV au format long", "pending": "Le résultat s’affichera ici après la conversion.", "summary": "Lignes obtenues : {rows}.", "preview": "Aperçu du CSV", "previewLimit": "L’aperçu est partiel. Le fichier téléchargé contient toutes les lignes.", "download": "Télécharger le CSV",
+    "errors": {"empty": "Collez d’abord du texte CSV.", "sourceLimit": "La saisie dépasse 1 000 000 d’unités de code UTF-16.", "invalid": "Impossible de lire le CSV. Vérifiez le séparateur et les guillemets autour des cellules.", "columns": "Utilisez des en-têtes uniques et non vides, ainsi que le même nombre de cellules sur chaque ligne.", "tableLimit": "La saisie peut contenir jusqu’à 200 colonnes et 50 000 lignes de données.", "noRows": "Ajoutez au moins une ligne de données après l’en-tête.", "selection": "Choisissez au moins une colonne à convertir en lignes.", "names": "Saisissez deux noms distincts, non vides et sans saut de ligne. Ils doivent différer des noms de colonnes conservés.", "rowLimit": "Le résultat dépasserait 50 000 lignes. Sélectionnez moins de colonnes ou traitez les données par lots.", "outputLimit": "Le résultat dépasserait 2 000 000 d’unités de code UTF-16. Sélectionnez moins de colonnes ou traitez les données par lots."}
+  }
+}

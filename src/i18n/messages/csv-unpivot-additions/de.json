@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "csv-unpivot": {
+      "name": "CSV entpivotieren",
+      "description": "Ausgewählte CSV-Spalten in Zeilen umwandeln und die übrigen Spalten als Kennungen beibehalten.",
+      "introduction": "Bereiten Sie einen Monatsbericht für Diagramme oder den Datenbankimport auf. Aus einer Zeile je Produkt mit einer Spalte pro Monat wird beispielsweise eine Zeile je Produkt und Monat. Monat und Wert stehen dann in eigenen Spalten.",
+      "usage": ["Fügen Sie eine Tabelle mit Kopfzeile in CSV-Text ein. Wählen Sie das Trennzeichen und klicken Sie auf Spalten einlesen.", "Markieren Sie unter Spalten in Zeilen umwandeln die gewünschten Spalten. Passen Sie bei Bedarf Name der Attributspalte und Name der Wertespalte an.", "Klicken Sie auf Ins Langformat umwandeln, prüfen Sie die CSV-Vorschau und speichern Sie das vollständige Ergebnis mit CSV herunterladen."],
+      "faq": [{"question": "Was passiert mit leeren Zellen und der ursprünglichen Reihenfolge?", "answer": "Eine leere Zelle in einer ausgewählten Spalte ergibt eine Zeile mit leerem Wert. Die Ausgabe folgt zuerst der ursprünglichen Zeilenreihenfolge, dann der Reihenfolge der ausgewählten Spalten in der Kopfzeile."}, {"question": "Bleiben führende Nullen beim Download erhalten?", "answer": "Der Zelltext bleibt erhalten, einschließlich führender Nullen und formelähnlicher Inhalte. Importieren Sie Kennungen im Tabellenprogramm als Text und öffnen Sie nur vertrauenswürdige Daten."}],
+      "meta": {"title": "CSV entpivotieren | Vom Breit- ins Langformat", "description": "CSV-Spalten als Attribut und Wert in Zeilen umwandeln. Kennungen beibehalten, neue Spalten benennen, Ergebnis prüfen und lokal als CSV herunterladen.", "keywords": "CSV entpivotieren, CSV Langformat, Breitformat zu Langformat, Spalten in Zeilen, CSV umformen"}
+    }
+  },
+  "csvUnpivot": {
+    "input": "Eingabe", "source": "CSV-Text", "hint": "Beginnen Sie mit einer Kopfzeile mit eindeutigen Namen. Die Eingabe ist auf 1.000.000 UTF-16-Codeeinheiten begrenzt.",
+    "delimiter": "Trennzeichen", "comma": "Komma (,)", "semicolon": "Semikolon (;)", "read": "Spalten einlesen", "loaded": "Spalten: {columns}. Datenzeilen: {rows}.",
+    "select": "Spalten in Zeilen umwandeln", "selectHint": "Die Werte aus Spalten ohne Häkchen werden in den zugehörigen Ausgabezeilen wiederholt.", "attribute": "Name der Attributspalte", "value": "Name der Wertespalte", "convert": "Ins Langformat umwandeln",
+    "result": "CSV im Langformat", "pending": "Das Ergebnis erscheint hier nach der Umwandlung.", "summary": "Ausgabezeilen: {rows}.", "preview": "CSV-Vorschau", "previewLimit": "Die Vorschau ist gekürzt. Der Download enthält alle Zeilen.", "download": "CSV herunterladen",
+    "errors": {"empty": "Fügen Sie zuerst CSV-Text ein.", "sourceLimit": "Die Eingabe überschreitet 1.000.000 UTF-16-Codeeinheiten.", "invalid": "Die CSV-Daten konnten nicht gelesen werden. Prüfen Sie Trennzeichen und Anführungszeichen.", "columns": "Verwenden Sie eindeutige, nicht leere Spaltennamen und in jeder Zeile gleich viele Zellen.", "tableLimit": "Die Eingabe darf bis zu 200 Spalten und 50.000 Datenzeilen enthalten.", "noRows": "Fügen Sie nach der Kopfzeile mindestens eine Datenzeile ein.", "selection": "Wählen Sie mindestens eine Spalte aus, die in Zeilen umgewandelt werden soll.", "names": "Geben Sie zwei unterschiedliche, nicht leere und einzeilige Namen ein, die von allen beibehaltenen Spaltennamen abweichen.", "rowLimit": "Das Ergebnis hätte mehr als 50.000 Zeilen. Wählen Sie weniger Spalten oder teilen Sie die Eingabe auf.", "outputLimit": "Das Ergebnis würde 2.000.000 UTF-16-Codeeinheiten überschreiten. Wählen Sie weniger Spalten oder teilen Sie die Eingabe auf."}
+  }
+}

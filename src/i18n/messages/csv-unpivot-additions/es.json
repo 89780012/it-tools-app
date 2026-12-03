@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "csv-unpivot": {
+      "name": "CSV de formato ancho a largo",
+      "description": "Convierte las columnas CSV seleccionadas en filas y conserva las demás como identificadores.",
+      "introduction": "Prepara un informe mensual para crear gráficos o importarlo en una base de datos. Si cada producto tiene una fila con una columna por mes, obtendrás una fila por producto y mes, con el mes y su valor en campos separados.",
+      "usage": ["Pega una tabla con encabezados en Texto CSV. Elige el Separador y pulsa Leer columnas.", "Marca las columnas que quieras transformar en Columnas que se convertirán en filas. Si lo necesitas, edita Nombre de la columna de atributos y Nombre de la columna de valores.", "Pulsa Convertir a formato largo, revisa Vista previa del CSV y selecciona Descargar CSV para guardar el resultado completo."],
+      "faq": [{"question": "¿Qué ocurre con las celdas vacías y el orden original?", "answer": "Una celda vacía de una columna seleccionada también genera una fila, con el valor vacío. Se respeta el orden de las filas originales y, dentro de cada una, el orden de las columnas seleccionadas en el encabezado."}, {"question": "¿La descarga conserva los ceros iniciales?", "answer": "El CSV conserva el texto de las celdas, incluidos los ceros iniciales y el contenido que parece una fórmula. En una hoja de cálculo, importa los identificadores como texto y abre solo datos de confianza."}],
+      "meta": {"title": "Convertir CSV de formato ancho a largo | Despivotar", "description": "Convierte columnas CSV en filas de atributos y valores. Conserva identificadores, cambia los encabezados nuevos y descarga el resultado en tu navegador.", "keywords": "CSV formato ancho a largo, despivotar CSV, anular dinamización, columnas a filas CSV, transformar CSV"}
+    }
+  },
+  "csvUnpivot": {
+    "input": "Entrada", "source": "Texto CSV", "hint": "Empieza con una fila de encabezados únicos. La entrada admite hasta 1.000.000 de unidades de código UTF-16.",
+    "delimiter": "Separador", "comma": "Coma (,)", "semicolon": "Punto y coma (;)", "read": "Leer columnas", "loaded": "Columnas: {columns}. Filas de datos: {rows}.",
+    "select": "Columnas que se convertirán en filas", "selectHint": "Los valores de las columnas sin marcar se repiten en las filas correspondientes.", "attribute": "Nombre de la columna de atributos", "value": "Nombre de la columna de valores", "convert": "Convertir a formato largo",
+    "result": "CSV en formato largo", "pending": "El resultado aparecerá aquí tras la conversión.", "summary": "Filas generadas: {rows}.", "preview": "Vista previa del CSV", "previewLimit": "La vista previa es parcial. La descarga incluye todas las filas.", "download": "Descargar CSV",
+    "errors": {"empty": "Pega un texto CSV primero.", "sourceLimit": "La entrada supera 1.000.000 de unidades de código UTF-16.", "invalid": "No se pudo leer el CSV. Comprueba el separador y las comillas de las celdas.", "columns": "Usa encabezados únicos y no vacíos, y el mismo número de celdas en cada fila.", "tableLimit": "La entrada admite hasta 200 columnas y 50.000 filas de datos.", "noRows": "Añade al menos una fila de datos después del encabezado.", "selection": "Elige al menos una columna para convertirla en filas.", "names": "Introduce dos nombres distintos y no vacíos, sin saltos de línea. Deben diferir de todos los encabezados conservados.", "rowLimit": "El resultado superaría las 50.000 filas. Selecciona menos columnas o divide la entrada.", "outputLimit": "El resultado superaría 2.000.000 de unidades de código UTF-16. Selecciona menos columnas o divide la entrada."}
+  }
+}

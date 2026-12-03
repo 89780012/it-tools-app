@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "csv-unpivot": {
+      "name": "CSV do formato largo para o longo",
+      "description": "Transforme as colunas selecionadas do CSV em linhas e mantenha as demais como identificadores.",
+      "introduction": "Prepare um relatório mensal para gerar gráficos ou importá-lo em um banco de dados. Uma linha por produto com uma coluna para cada mês passa a ser uma linha por produto e mês, com o mês e seu valor em campos separados.",
+      "usage": ["Cole uma tabela com cabeçalho em Texto CSV. Defina o Separador e selecione Ler colunas.", "Em Colunas que virarão linhas, marque as colunas que quer expandir. Se precisar, edite Nome da coluna de atributos e Nome da coluna de valores.", "Selecione Converter para formato longo, confira a Prévia do CSV e clique em Baixar CSV para salvar o resultado completo."],
+      "faq": [{"question": "O que acontece com as células vazias e a ordem original?", "answer": "Uma célula vazia de uma coluna selecionada ainda gera uma linha, com valor vazio. A saída segue a ordem das linhas da origem e, dentro de cada uma, a ordem das colunas selecionadas no cabeçalho."}, {"question": "O arquivo baixado mantém os zeros à esquerda?", "answer": "O CSV preserva o texto das células, incluindo zeros à esquerda e conteúdos que parecem fórmulas. No editor de planilhas, importe os identificadores como texto e abra apenas dados de fontes confiáveis."}],
+      "meta": {"title": "Converter CSV do formato largo para o longo | Colunas em linhas", "description": "Transforme colunas CSV em linhas de atributos e valores. Preserve identificadores, renomeie campos e baixe o resultado no próprio navegador.", "keywords": "CSV formato longo, formato largo para longo, despivotar CSV, colunas em linhas, transformar CSV"}
+    }
+  },
+  "csvUnpivot": {
+    "input": "Entrada", "source": "Texto CSV", "hint": "Comece com um cabeçalho com nomes únicos. A entrada aceita até 1.000.000 de unidades de código UTF-16.",
+    "delimiter": "Separador", "comma": "Vírgula (,)", "semicolon": "Ponto e vírgula (;)", "read": "Ler colunas", "loaded": "Colunas: {columns}. Linhas de dados: {rows}.",
+    "select": "Colunas que virarão linhas", "selectHint": "Os valores das colunas desmarcadas são repetidos nas linhas correspondentes.", "attribute": "Nome da coluna de atributos", "value": "Nome da coluna de valores", "convert": "Converter para formato longo",
+    "result": "CSV em formato longo", "pending": "O resultado aparecerá aqui após a conversão.", "summary": "Linhas geradas: {rows}.", "preview": "Prévia do CSV", "previewLimit": "A prévia é parcial. O arquivo baixado contém todas as linhas.", "download": "Baixar CSV",
+    "errors": {"empty": "Cole um texto CSV primeiro.", "sourceLimit": "A entrada ultrapassa 1.000.000 de unidades de código UTF-16.", "invalid": "Não foi possível ler o CSV. Confira o separador e as aspas ao redor das células.", "columns": "Use nomes de coluna únicos e não vazios, com o mesmo número de células em cada linha.", "tableLimit": "A entrada aceita até 200 colunas e 50.000 linhas de dados.", "noRows": "Inclua pelo menos uma linha de dados após o cabeçalho.", "selection": "Selecione pelo menos uma coluna para transformar em linhas.", "names": "Informe dois nomes diferentes e não vazios, sem quebras de linha. Eles devem ser diferentes dos nomes das colunas mantidas.", "rowLimit": "O resultado passaria de 50.000 linhas. Selecione menos colunas ou divida os dados de entrada.", "outputLimit": "O resultado passaria de 2.000.000 de unidades de código UTF-16. Selecione menos colunas ou divida os dados de entrada."}
+  }
+}

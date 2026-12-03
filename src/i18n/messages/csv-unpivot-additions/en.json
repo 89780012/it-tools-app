@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "csv-unpivot": {
+      "name": "CSV Unpivot",
+      "description": "Turn selected CSV columns into rows and keep the remaining columns as identifiers.",
+      "introduction": "Prepare a monthly report for charting or a database import. For example, turn one row per product with a column for each month into one row per product and month, with the month and its value in separate fields.",
+      "usage": ["Paste a table with a header row into CSV text. Set the Separator and choose Read columns.", "Under Columns to turn into rows, tick the columns to expand. Edit the Attribute column name and Value column name if needed.", "Choose Convert to long format, check the CSV preview, and select Download CSV to save the full result."],
+      "faq": [{"question": "What happens to empty cells and the original order?", "answer": "An empty cell in a selected column still produces a row with an empty value. The output follows the original record order, then the order of the selected columns in the source header."}, {"question": "Does the download preserve leading zeros?", "answer": "The CSV preserves cell text, including leading zeros and formula-like text. When opening it in a spreadsheet, import identifiers as text and only open data you trust."}],
+      "meta": {"title": "Unpivot CSV | Convert Wide Tables to Long Format", "description": "Unpivot CSV columns into attribute and value rows. Keep identifier columns, rename the new fields, preview the result, and download CSV locally.", "keywords": "CSV unpivot, wide to long CSV, melt CSV, CSV reshape, columns to rows"}
+    }
+  },
+  "csvUnpivot": {
+    "input": "Input", "source": "CSV text", "hint": "Start with a header row with unique names. Input is limited to 1,000,000 UTF-16 code units.",
+    "delimiter": "Separator", "comma": "Comma (,)", "semicolon": "Semicolon (;)", "read": "Read columns", "loaded": "Columns: {columns}. Data rows: {rows}.",
+    "select": "Columns to turn into rows", "selectHint": "Unticked columns are repeated in each output row.", "attribute": "Attribute column name", "value": "Value column name", "convert": "Convert to long format",
+    "result": "Long-format CSV", "pending": "The result will appear here after conversion.", "summary": "Output rows: {rows}.", "preview": "CSV preview", "previewLimit": "The preview is shortened. The download contains all rows.", "download": "Download CSV",
+    "errors": {"empty": "Paste some CSV text first.", "sourceLimit": "The input exceeds 1,000,000 UTF-16 code units.", "invalid": "The CSV could not be read. Check the separator and the quotes around cells.", "columns": "Use unique, nonempty column names and the same number of cells in every row.", "tableLimit": "Input can contain up to 200 columns and 50,000 data rows.", "noRows": "Add at least one data row after the header.", "selection": "Choose at least one column to turn into rows.", "names": "Enter two distinct, nonempty names on a single line. They must differ from all retained column names.", "rowLimit": "The result would exceed 50,000 rows. Select fewer columns or split the input.", "outputLimit": "The result would exceed 2,000,000 UTF-16 code units. Select fewer columns or split the input."}
+  }
+}

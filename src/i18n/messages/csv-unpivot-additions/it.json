@@ -1,0 +1,19 @@
+{
+  "tools": {
+    "csv-unpivot": {
+      "name": "CSV da formato largo a lungo",
+      "description": "Trasforma le colonne CSV selezionate in righe e conserva le altre come identificativi.",
+      "introduction": "Prepara un report mensile per creare grafici o importarlo in un database. Una riga per prodotto con una colonna per ciascun mese diventa, ad esempio, una riga per prodotto e mese, con il mese e il relativo valore in due campi distinti.",
+      "usage": ["Incolla una tabella con intestazioni in Testo CSV. Imposta il Separatore e seleziona Leggi colonne.", "In Colonne da trasformare in righe, spunta le colonne da espandere. Se necessario, modifica Nome della colonna degli attributi e Nome della colonna dei valori.", "Seleziona Converti in formato lungo, controlla l’Anteprima CSV e premi Scarica CSV per salvare il risultato completo."],
+      "faq": [{"question": "Che cosa succede alle celle vuote e all’ordine originale?", "answer": "Una cella vuota di una colonna selezionata genera comunque una riga con un valore vuoto. L’output segue l’ordine delle righe originali e, all’interno di ciascuna, l’ordine delle colonne selezionate nell’intestazione."}, {"question": "Il file scaricato mantiene gli zeri iniziali?", "answer": "Il CSV conserva il testo delle celle, compresi gli zeri iniziali e i contenuti simili a formule. Nel foglio di calcolo, importa gli identificativi come testo e apri solo dati di cui ti fidi."}],
+      "meta": {"title": "Convertire CSV da formato largo a lungo | Unpivot", "description": "Trasforma le colonne CSV in righe di attributi e valori. Mantieni gli identificativi, rinomina i nuovi campi e scarica il risultato dal browser.", "keywords": "CSV formato lungo, formato largo a lungo, unpivot CSV, convertire colonne in righe, rimodellare CSV"}
+    }
+  },
+  "csvUnpivot": {
+    "input": "Dati di origine", "source": "Testo CSV", "hint": "Inizia con una riga di intestazioni univoche. Il limite è di 1.000.000 di unità di codice UTF-16.",
+    "delimiter": "Separatore", "comma": "Virgola (,)", "semicolon": "Punto e virgola (;)", "read": "Leggi colonne", "loaded": "Colonne: {columns}. Righe di dati: {rows}.",
+    "select": "Colonne da trasformare in righe", "selectHint": "I valori delle colonne non spuntate vengono ripetuti nelle righe corrispondenti.", "attribute": "Nome della colonna degli attributi", "value": "Nome della colonna dei valori", "convert": "Converti in formato lungo",
+    "result": "CSV in formato lungo", "pending": "Il risultato apparirà qui dopo la conversione.", "summary": "Righe generate: {rows}.", "preview": "Anteprima CSV", "previewLimit": "L’anteprima è parziale. Il file scaricato contiene tutte le righe.", "download": "Scarica CSV",
+    "errors": {"empty": "Prima incolla del testo CSV.", "sourceLimit": "L’input supera 1.000.000 di unità di codice UTF-16.", "invalid": "Impossibile leggere il CSV. Controlla il separatore e le virgolette intorno alle celle.", "columns": "Usa intestazioni univoche e non vuote e lo stesso numero di celle in ogni riga.", "tableLimit": "L’input può contenere fino a 200 colonne e 50.000 righe di dati.", "noRows": "Aggiungi almeno una riga di dati dopo l’intestazione.", "selection": "Scegli almeno una colonna da trasformare in righe.", "names": "Inserisci due nomi distinti e non vuoti, senza interruzioni di riga. Devono essere diversi dai nomi delle colonne mantenute.", "rowLimit": "Il risultato supererebbe 50.000 righe. Seleziona meno colonne o dividi i dati di origine.", "outputLimit": "Il risultato supererebbe 2.000.000 di unità di codice UTF-16. Seleziona meno colonne o dividi i dati di origine."}
+  }
+}
