@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "screen-pixel-density": {
+      "name": "Calcolatore della densità di pixel dello schermo",
+      "description": "Calcola la densità e il passo dei pixel e le dimensioni visibili dello schermo a partire dalla risoluzione e dalla diagonale.",
+      "meta": {
+        "title": "Calcolo della densità di pixel dello schermo (PPI)",
+        "description": "Usa la risoluzione nativa e la diagonale in pollici per calcolare i pixel per pollice, il passo dei pixel e la larghezza e l’altezza visibili del display.",
+        "keywords": "calcolatore PPI, pixel per pollice, densità di pixel, diagonale monitor, dimensioni schermo, passo dei pixel"
+      },
+      "introduction": "Confronta monitor di dimensioni diverse o stima lo spazio che la superficie visibile del pannello occupa sulla scrivania. Usa la risoluzione nativa e la diagonale indicate dal produttore oppure misura tu la diagonale visibile.",
+      "usage": [
+        "Inserisci la risoluzione nativa in Larghezza in pixel e Altezza in pixel. Seleziona «Carica esempio» per provare con un monitor da 2560 × 1440 pixel.",
+        "Indica la misura dell’area visibile in Diagonale (pollici), poi premi «Calcola».",
+        "Controlla le stime e salva il rapporto con «Copia» o «Scarica». Premi «Svuota» per ricominciare."
+      ],
+      "faq": [
+        { "question": "Quale diagonale devo inserire?", "answer": "Misura la distanza fra due angoli opposti dell’area visibile, senza includere la cornice. Il calcolo presuppone uno schermo piatto e rettangolare con pixel quadrati." },
+        { "question": "Il ridimensionamento dello schermo modifica i PPI?", "answer": "Il ridimensionamento del sistema operativo modifica la dimensione degli elementi dell’interfaccia. La densità fisica resta invariata. Usa il numero nativo di pixel del pannello." },
+        { "question": "Che cosa misura il passo dei pixel?", "answer": "È la distanza fra i centri di due pixel adiacenti. Il calcolo divide 25,4 millimetri per il valore PPI non arrotondato." }
+      ]
+    }
+  },
+  "screenDensity": {
+    "width": "Larghezza in pixel",
+    "height": "Altezza in pixel",
+    "diagonal": "Diagonale (pollici)",
+    "hint": "Usa il punto o la virgola per i decimali. Ometti i separatori delle migliaia.",
+    "calculate": "Calcola",
+    "density": "Densità di pixel (PPI)",
+    "pitch": "Passo dei pixel (mm)",
+    "activeWidth": "Larghezza visibile (cm)",
+    "activeHeight": "Altezza visibile (cm)",
+    "emptyResult": "Inserisci la risoluzione e la diagonale per calcolare i dati dello schermo.",
+    "ready": "I dati dello schermo sono stati calcolati.",
+    "copyError": "Impossibile copiare il rapporto. Usa «Scarica» per salvarlo.",
+    "errors": {
+      "resolution": "Inserisci un numero intero da 1 a {max}, senza separatori delle migliaia.",
+      "diagonal": "Inserisci una diagonale da {min} a {max} pollici, con al massimo tre decimali e senza separatori delle migliaia."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "screen-pixel-density": {
+      "name": "Calculateur de densité de pixels d’écran",
+      "description": "Calculez la densité de pixels, le pas de pixel et les dimensions visibles de l’écran à partir de sa définition et de sa diagonale.",
+      "meta": {
+        "title": "Calculer la densité de pixels d’un écran (PPI)",
+        "description": "Saisissez la définition native et la diagonale en pouces pour obtenir le nombre de pixels par pouce, le pas de pixel et les dimensions visibles de l’écran.",
+        "keywords": "calcul PPI, pixels par pouce, densité de pixels, diagonale d’écran, dimensions du moniteur, pas de pixel"
+      },
+      "introduction": "Comparez des moniteurs de tailles différentes ou estimez la place qu’occupe la surface visible de la dalle sur votre bureau. Utilisez la définition native et la diagonale indiquées par le constructeur, ou mesurez vous-même la diagonale visible.",
+      "usage": [
+        "Indiquez la définition native dans Largeur en pixels et Hauteur en pixels. Choisissez « Charger un exemple » pour essayer avec un écran de 2560 × 1440 pixels.",
+        "Renseignez la taille visible dans Diagonale (pouces), puis cliquez sur « Calculer ».",
+        "Consultez les estimations et enregistrez le rapport avec « Copier » ou « Télécharger ». Utilisez « Vider » pour recommencer."
+      ],
+      "faq": [
+        { "question": "Quelle diagonale faut-il saisir ?", "answer": "Mesurez la distance entre deux coins opposés de la surface visible, sans compter la bordure. Le calcul suppose une dalle plane et rectangulaire et des pixels carrés." },
+        { "question": "La mise à l’échelle modifie-t-elle la densité ?", "answer": "La mise à l’échelle du système modifie la taille des éléments de l’interface. La densité physique reste identique. Utilisez le nombre de pixels natif de la dalle." },
+        { "question": "Que mesure le pas de pixel ?", "answer": "C’est la distance qui sépare les centres de deux pixels voisins. Elle vaut 25,4 millimètres divisés par la densité en PPI avant arrondi." }
+      ]
+    }
+  },
+  "screenDensity": {
+    "width": "Largeur en pixels",
+    "height": "Hauteur en pixels",
+    "diagonal": "Diagonale (pouces)",
+    "hint": "Utilisez une virgule ou un point décimal, sans séparateur de milliers.",
+    "calculate": "Calculer",
+    "density": "Densité de pixels (PPI)",
+    "pitch": "Pas de pixel (mm)",
+    "activeWidth": "Largeur visible (cm)",
+    "activeHeight": "Hauteur visible (cm)",
+    "emptyResult": "Saisissez la définition et la diagonale pour calculer les caractéristiques de l’écran.",
+    "ready": "Les caractéristiques de l’écran ont été calculées.",
+    "copyError": "Impossible de copier le rapport. Utilisez « Télécharger » pour l’enregistrer.",
+    "errors": {
+      "resolution": "Saisissez un entier compris entre 1 et {max}, sans séparateur de milliers.",
+      "diagonal": "Saisissez une diagonale comprise entre {min} et {max} pouces, avec au plus trois décimales et sans séparateur de milliers."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "screen-pixel-density": {
+      "name": "Pixeldichte-Rechner für Bildschirme",
+      "description": "Berechne Pixeldichte, Pixelabstand und sichtbare Bildschirmmaße aus Auflösung und Diagonale.",
+      "meta": {
+        "title": "Bildschirm-Pixeldichte berechnen (PPI)",
+        "description": "Ermittle die Pixel pro Zoll, den Pixelabstand in Millimetern sowie die sichtbare Breite und Höhe eines Displays anhand seiner nativen Auflösung und Diagonale.",
+        "keywords": "PPI-Rechner, Pixel pro Zoll, Pixeldichte, Bildschirmauflösung, Pixelabstand, Monitorgröße"
+      },
+      "introduction": "Vergleiche Monitore mit verschiedenen Bildschirmgrößen oder schätze ab, wie viel Platz ihre sichtbare Fläche auf dem Schreibtisch beansprucht. Verwende die native Auflösung und die Diagonale aus dem Datenblatt. Die sichtbare Diagonale kannst du auch selbst messen.",
+      "usage": [
+        "Trage die native Auflösung unter Breite in Pixeln und Höhe in Pixeln ein. Mit „Beispiel laden“ kannst du einen Monitor mit 2560 × 1440 Pixeln ausprobieren.",
+        "Gib unter Diagonale (Zoll) die sichtbare Diagonale ein und wähle „Berechnen“.",
+        "Prüfe die Schätzwerte und sichere den Bericht mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnst du eine neue Berechnung."
+      ],
+      "faq": [
+        { "question": "Welche Diagonale soll ich eingeben?", "answer": "Miss von einer Ecke der sichtbaren Bildschirmfläche zur gegenüberliegenden Ecke. Der Rahmen zählt nicht mit. Die Berechnung geht von quadratischen Pixeln und einem flachen, rechteckigen Bildschirm aus." },
+        { "question": "Ändert die Anzeigeskalierung den PPI-Wert?", "answer": "Die Skalierung des Betriebssystems ändert die Darstellungsgröße von Bedienelementen. Die physische Pixeldichte bleibt gleich. Maßgeblich ist die native Pixelzahl des Displays." },
+        { "question": "Was bedeutet Pixelabstand?", "answer": "Er bezeichnet den Abstand zwischen den Mittelpunkten benachbarter Pixel. Der Rechner teilt dafür 25,4 Millimeter durch den ungerundeten PPI-Wert." }
+      ]
+    }
+  },
+  "screenDensity": {
+    "width": "Breite in Pixeln",
+    "height": "Höhe in Pixeln",
+    "diagonal": "Diagonale (Zoll)",
+    "hint": "Komma und Punkt sind als Dezimaltrennzeichen möglich. Lass Tausendertrennzeichen weg.",
+    "calculate": "Berechnen",
+    "density": "Pixeldichte (PPI)",
+    "pitch": "Pixelabstand (mm)",
+    "activeWidth": "Sichtbare Breite (cm)",
+    "activeHeight": "Sichtbare Höhe (cm)",
+    "emptyResult": "Gib Auflösung und Diagonale ein, um die Bildschirmwerte zu berechnen.",
+    "ready": "Die Bildschirmwerte wurden berechnet.",
+    "copyError": "Der Bericht konnte nicht kopiert werden. Speichere ihn über „Herunterladen“.",
+    "errors": {
+      "resolution": "Gib eine ganze Zahl zwischen 1 und {max} ohne Tausendertrennzeichen ein.",
+      "diagonal": "Gib eine Diagonale von {min} bis {max} Zoll mit höchstens drei Nachkommastellen und ohne Tausendertrennzeichen ein."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "screen-pixel-density": {
+      "name": "Calculadora de densidad de píxeles de pantalla",
+      "description": "Calcula la densidad de píxeles, su separación y las dimensiones del área visible a partir de la resolución y la diagonal.",
+      "meta": {
+        "title": "Calculadora de densidad de píxeles (PPI)",
+        "description": "Introduce la resolución nativa y la diagonal en pulgadas para obtener los píxeles por pulgada, la distancia entre píxeles y el tamaño visible de la pantalla.",
+        "keywords": "calculadora PPI, píxeles por pulgada, densidad de píxeles, tamaño de monitor, distancia entre píxeles"
+      },
+      "introduction": "Compara monitores de distintos tamaños o estima el espacio que ocupará el área visible del panel sobre tu escritorio. Usa la resolución nativa y la diagonal indicadas por el fabricante o mide la diagonal visible.",
+      "usage": [
+        "Escribe la resolución nativa en Ancho en píxeles y Alto en píxeles. Pulsa «Cargar ejemplo» para probar con un monitor de 2560 × 1440.",
+        "Indica la medida visible en Diagonal (pulgadas) y pulsa «Calcular».",
+        "Revisa las estimaciones y guarda el informe con «Copiar» o «Descargar». Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        { "question": "¿Qué diagonal debo introducir?", "answer": "Mide entre dos esquinas opuestas de la zona visible, sin incluir el marco. El cálculo supone píxeles cuadrados y una pantalla plana rectangular." },
+        { "question": "¿La escala de pantalla modifica los PPI?", "answer": "La escala del sistema cambia el tamaño de los elementos de la interfaz. La densidad física se mantiene, por lo que debes usar el número nativo de píxeles del panel." },
+        { "question": "¿Qué mide el paso de píxel?", "answer": "Es la distancia entre los centros de dos píxeles adyacentes. Se obtiene al dividir 25,4 milímetros entre los PPI sin redondear." }
+      ]
+    }
+  },
+  "screenDensity": {
+    "width": "Ancho en píxeles",
+    "height": "Alto en píxeles",
+    "diagonal": "Diagonal (pulgadas)",
+    "hint": "Usa una coma o un punto decimal. No uses separadores de miles.",
+    "calculate": "Calcular",
+    "density": "Densidad de píxeles (PPI)",
+    "pitch": "Paso de píxel (mm)",
+    "activeWidth": "Ancho visible (cm)",
+    "activeHeight": "Alto visible (cm)",
+    "emptyResult": "Introduce la resolución y la diagonal para calcular los datos de la pantalla.",
+    "ready": "Se han calculado los datos de la pantalla.",
+    "copyError": "No se pudo copiar el informe. Pulsa «Descargar» para guardarlo.",
+    "errors": {
+      "resolution": "Introduce un número entero entre 1 y {max} sin separadores de miles.",
+      "diagonal": "Introduce una diagonal entre {min} y {max} pulgadas con hasta tres decimales y sin separadores de miles."
+    }
+  }
+}

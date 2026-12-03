@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "screen-pixel-density": {
+      "name": "Calculadora de densidade de píxeis do ecrã",
+      "description": "Calcula a densidade e o passo dos píxeis e as dimensões visíveis de um ecrã a partir da resolução e da diagonal.",
+      "meta": {
+        "title": "Calcular a densidade de píxeis do ecrã (PPI)",
+        "description": "Introduz a resolução nativa e a diagonal em polegadas para obter os píxeis por polegada, o passo dos píxeis e as dimensões visíveis do ecrã.",
+        "keywords": "calculadora PPI, píxeis por polegada, densidade de píxeis, tamanho de monitor, diagonal do ecrã, passo dos píxeis"
+      },
+      "introduction": "Compara monitores de tamanhos diferentes ou estima o espaço que a área visível do painel ocupa na secretária. Usa a resolução nativa e a diagonal indicadas pelo fabricante ou mede a diagonal visível.",
+      "usage": [
+        "Introduz a resolução nativa em Largura em píxeis e Altura em píxeis. Seleciona «Carregar exemplo» para experimentar com um monitor de 2560 × 1440 píxeis.",
+        "Indica a medida visível em Diagonal (polegadas) e seleciona «Calcular».",
+        "Consulta as estimativas e guarda o relatório com «Copiar» ou «Transferir». Seleciona «Limpar» para recomeçar."
+      ],
+      "faq": [
+        { "question": "Que diagonal devo introduzir?", "answer": "Mede a distância entre dois cantos opostos da área visível, sem incluir a moldura. O cálculo pressupõe píxeis quadrados e um painel plano e retangular." },
+        { "question": "A escala do ecrã altera os PPI?", "answer": "A escala do sistema operativo altera o tamanho dos elementos da interface. A densidade física mantém-se. Usa o número nativo de píxeis do painel." },
+        { "question": "O que mede o passo dos píxeis?", "answer": "É a distância entre os centros de dois píxeis adjacentes. Obtém-se dividindo 25,4 milímetros pelo valor de PPI antes do arredondamento." }
+      ]
+    }
+  },
+  "screenDensity": {
+    "width": "Largura em píxeis",
+    "height": "Altura em píxeis",
+    "diagonal": "Diagonal (polegadas)",
+    "hint": "Usa vírgula ou ponto decimal, sem separadores de milhares.",
+    "calculate": "Calcular",
+    "density": "Densidade de píxeis (PPI)",
+    "pitch": "Passo dos píxeis (mm)",
+    "activeWidth": "Largura visível (cm)",
+    "activeHeight": "Altura visível (cm)",
+    "emptyResult": "Introduz a resolução e a diagonal para calcular os dados do ecrã.",
+    "ready": "Foram calculados os dados do ecrã.",
+    "copyError": "Não foi possível copiar o relatório. Seleciona «Transferir» para o guardar.",
+    "errors": {
+      "resolution": "Introduz um número inteiro entre 1 e {max}, sem separadores de milhares.",
+      "diagonal": "Introduz uma diagonal entre {min} e {max} polegadas, com até três casas decimais e sem separadores de milhares."
+    }
+  }
+}

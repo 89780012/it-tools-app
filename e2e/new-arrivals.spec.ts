@@ -30,7 +30,7 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/zh/')
+  await page.goto('/zh/', { waitUntil: 'domcontentloaded' })
 
   const pet = page.getByTestId('new-arrivals')
   const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
@@ -146,7 +146,7 @@ test('homepage noticeboard lists the latest tools with localized links', async (
 test('mobile noticeboard keeps its choreography with reduced motion enabled', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 680, height: 300 })
-  await page.goto('/zh/')
+  await page.goto('/zh/', { waitUntil: 'domcontentloaded' })
   const pet = page.getByTestId('new-arrivals')
   const scene = pet.locator('.new-arrivals-scene')
   const cat = pet.locator('button[aria-controls="new-arrivals-board"]')

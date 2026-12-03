@@ -1,0 +1,42 @@
+{
+  "tools": {
+    "screen-pixel-density": {
+      "name": "Screen Pixel Density Calculator",
+      "description": "Calculate PPI, pixel pitch, and the visible width and height from a screen’s resolution and diagonal.",
+      "meta": {
+        "title": "Screen Pixel Density (PPI) Calculator",
+        "description": "Enter the native resolution and diagonal in inches to find a display’s pixels per inch, pixel spacing in millimeters, and visible dimensions in centimeters.",
+        "keywords": "PPI calculator, pixels per inch, screen pixel density, monitor size, pixel pitch, display resolution"
+      },
+      "introduction": "Compare monitors of different sizes or estimate how much room a panel’s visible area takes up on your desk. Use the manufacturer’s native resolution and diagonal, or measure the visible diagonal yourself.",
+      "usage": [
+        "Enter the native resolution in Pixel width and Pixel height. Choose Load example to try a 2560 × 1440 monitor.",
+        "Enter the visible size in Diagonal (inches), then choose Calculate.",
+        "Review the estimates and choose Copy or Download to save the report. Choose Clear to start over."
+      ],
+      "faq": [
+        { "question": "Which diagonal should I enter?", "answer": "Measure from one corner of the visible panel to the opposite corner and exclude the bezel. The calculation assumes square pixels and a flat rectangular display." },
+        { "question": "Does display scaling change PPI?", "answer": "Operating-system scaling changes the size of interface elements, while physical pixel density stays the same. Use the panel’s native pixel count for this calculation." },
+        { "question": "What does pixel pitch measure?", "answer": "It is the distance between the centers of adjacent pixels. The calculator divides 25.4 millimeters by the unrounded PPI." }
+      ]
+    }
+  },
+  "screenDensity": {
+    "width": "Pixel width",
+    "height": "Pixel height",
+    "diagonal": "Diagonal (inches)",
+    "hint": "Use a decimal point or comma. Omit thousands separators.",
+    "calculate": "Calculate",
+    "density": "Pixel density (PPI)",
+    "pitch": "Pixel pitch (mm)",
+    "activeWidth": "Visible width (cm)",
+    "activeHeight": "Visible height (cm)",
+    "emptyResult": "Enter the resolution and diagonal to calculate the display metrics.",
+    "ready": "Display metrics calculated.",
+    "copyError": "Could not copy the report. Use Download to save it.",
+    "errors": {
+      "resolution": "Enter a whole number from 1 to {max} without thousands separators.",
+      "diagonal": "Enter a diagonal from {min} to {max} inches with up to 3 decimal places and no thousands separators."
+    }
+  }
+}
