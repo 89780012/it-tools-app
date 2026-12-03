@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "video-bitrate-calculator": {
+      "name": "Calculadora de tasa de bits y tamaño de vídeo",
+      "description": "Estima cuánto ocupará un vídeo a partir de su duración y sus tasas de bits medias, o calcula la tasa de vídeo para un tamaño objetivo.",
+      "meta": {
+        "title": "Calculadora de tasa de bits y tamaño de vídeo",
+        "description": "Planifica tus exportaciones en MB, MiB, GB o GiB. Usa la duración y la tasa de audio para estimar el tamaño del archivo o la tasa de bits de vídeo disponible.",
+        "keywords": "calculadora de bitrate de vídeo, tasa de bits, tamaño de vídeo, tasa de audio, exportar vídeo, límite de subida"
+      },
+      "introduction": "Comprueba cuánto espacio necesitará una grabación o elige la tasa de bits media antes de exportar un vídeo con límite de subida. El cálculo incluye las pistas de imagen y sonido.",
+      "usage": [
+        "En Modo de cálculo, elige Estimar tamaño del archivo o Calcular tasa de vídeo. Pulsa Cargar ejemplo para rellenar los datos de un vídeo de diez minutos.",
+        "Indica la Duración, la Unidad de duración y la Tasa de audio (kb/s). Según el modo, introduce la Tasa de vídeo (kb/s) o el Tamaño objetivo. Elige la Unidad de tamaño y pulsa Calcular.",
+        "Revisa el resultado y guarda el informe con Copiar o Descargar. Pulsa Vaciar para restablecer los campos."
+      ],
+      "faq": [
+        { "question": "¿Coincidirá el tamaño exportado con la estimación?", "answer": "El cálculo multiplica la tasa de bits media total por la duración y divide por ocho para obtener bytes. Los datos del contenedor, los subtítulos y la tasa media real del codificador pueden alterar el tamaño final. Deja margen si hay un límite de subida estricto." },
+        { "question": "¿Qué tasa de audio debo introducir?", "answer": "Suma las tasas medias de todas las pistas de audio, o introduce cero si el vídeo no tiene sonido. Si el audio por sí solo alcanza o supera el tamaño objetivo, aumenta el tamaño o reduce la tasa de audio." },
+        { "question": "¿En qué se diferencian MB y MiB?", "answer": "Un MB equivale a 1.000.000 de bytes y un MiB a 1.048.576 bytes. GB y GiB también usan potencias de 1.000 y 1.024, respectivamente. Un kb/s son 1.000 bits por segundo en ambos modos." }
+      ]
+    }
+  },
+  "videoBitrate": {
+    "mode": "Modo de cálculo",
+    "duration": "Duración",
+    "durationUnit": "Unidad de duración",
+    "audio": "Tasa de audio (kb/s)",
+    "video": "Tasa de vídeo (kb/s)",
+    "size": "Tamaño objetivo",
+    "sizeUnit": "Unidad de tamaño",
+    "options": { "estimateSize": "Estimar tamaño del archivo", "targetBitrate": "Calcular tasa de vídeo", "seconds": "Segundos", "minutes": "Minutos", "hours": "Horas" },
+    "calculate": "Calcular",
+    "estimatedSize": "Tamaño estimado del archivo",
+    "videoBudget": "Tasa de vídeo disponible",
+    "totalBitrate": "Tasa de bits total",
+    "hint": "Usa hasta tres decimales con punto o coma. Omite los separadores de miles. Introduce 0 si no hay pistas de audio.",
+    "emptyResult": "Introduce los datos del vídeo y pulsa Calcular para ver la estimación.",
+    "ready": "Estimación calculada.",
+    "approximation": "Estimación basada en las tasas de bits medias, sin contar los datos del contenedor ni otras pistas.",
+    "copyError": "No se pudo copiar el informe. Pulsa Descargar para guardarlo.",
+    "errors": { "positive": "Introduce un valor de 0,001 a 1 millón con hasta tres decimales.", "audioRange": "Introduce una tasa de audio de 0 a 1 millón de kb/s con hasta tres decimales.", "audioBudget": "El audio ocupa todo el tamaño objetivo o lo supera. Aumenta el tamaño o reduce la tasa de audio." }
+  }
+}

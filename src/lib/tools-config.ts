@@ -180,6 +180,7 @@ export const toolsConfig: ToolCategory[] = [
     ['icon-designer', 'palette'],
     ['base64-file-converter', 'file-code'],
     ['image-to-dot-matrix', 'grid-3x3'],
+    ['video-bitrate-calculator', 'file-input'],
   ]),
   category('crypto', 'crypto', 'shield', [
     ['hkdf-generator', 'key'],

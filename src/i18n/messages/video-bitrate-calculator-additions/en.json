@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "video-bitrate-calculator": {
+      "name": "Video Bitrate and File Size Calculator",
+      "description": "Estimate a video’s file size from its duration and average bitrates, or work out a video bitrate for a target size.",
+      "meta": {
+        "title": "Video Bitrate and File Size Calculator",
+        "description": "Plan video exports in MB, MiB, GB or GiB. Use your clip duration and audio bitrate to estimate file size or calculate a video bitrate budget.",
+        "keywords": "video bitrate calculator, video file size, target size, audio bitrate, video export, encoding budget"
+      },
+      "introduction": "Check whether a recording will fit on your drive or choose an average bitrate before exporting a clip for an upload limit. The calculation accounts for both video and audio streams.",
+      "usage": [
+        "Under Calculation mode, choose Estimate file size or Find video bitrate. Use Load example to fill in a ten-minute clip.",
+        "Set Duration and Duration unit, then enter Audio bitrate (kb/s). In the first mode, enter Video bitrate (kb/s). In the second, enter Target file size. Choose File size unit and select Calculate.",
+        "Review the estimate and use Copy or Download to save the report. Choose Clear to reset the fields."
+      ],
+      "faq": [
+        { "question": "Will the exported file match the estimate?", "answer": "The calculation multiplies the sum of the average bitrates by the duration and divides by eight to convert bits to bytes. Container overhead, subtitles and differences in the encoder’s actual average bitrate can change the final size. Leave extra room under a hard upload limit." },
+        { "question": "What audio bitrate should I enter?", "answer": "Add the average bitrates of all audio tracks, or enter zero for silent video. If the audio alone fills or exceeds the target size, increase the target or lower the audio bitrate." },
+        { "question": "How do MB and MiB differ?", "answer": "An MB is 1,000,000 bytes and a MiB is 1,048,576 bytes. GB and GiB likewise use powers of 1,000 and 1,024 respectively. One kb/s is 1,000 bits per second in either mode." }
+      ]
+    }
+  },
+  "videoBitrate": {
+    "mode": "Calculation mode",
+    "duration": "Duration",
+    "durationUnit": "Duration unit",
+    "audio": "Audio bitrate (kb/s)",
+    "video": "Video bitrate (kb/s)",
+    "size": "Target file size",
+    "sizeUnit": "File size unit",
+    "options": { "estimateSize": "Estimate file size", "targetBitrate": "Find video bitrate", "seconds": "Seconds", "minutes": "Minutes", "hours": "Hours" },
+    "calculate": "Calculate",
+    "estimatedSize": "Estimated file size",
+    "videoBudget": "Video bitrate budget",
+    "totalBitrate": "Total bitrate",
+    "hint": "Use up to three decimal places with a point or comma. Omit thousands separators. Enter 0 for audio if there are no audio tracks.",
+    "emptyResult": "Enter the clip details and choose Calculate to see the estimate.",
+    "ready": "Estimate calculated.",
+    "approximation": "Estimate based on average bitrates. Container overhead and other tracks are excluded.",
+    "copyError": "Could not copy the report. Use Download to save it.",
+    "errors": { "positive": "Enter a value from 0.001 to 1 million with up to three decimal places.", "audioRange": "Enter an audio bitrate from 0 to 1 million kb/s with up to three decimal places.", "audioBudget": "The audio uses all or more of the target size. Increase the target or lower the audio bitrate." }
+  }
+}

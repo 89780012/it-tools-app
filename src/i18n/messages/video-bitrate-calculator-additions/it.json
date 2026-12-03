@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "video-bitrate-calculator": {
+      "name": "Calcolatore di bitrate e dimensioni video",
+      "description": "Stima la dimensione di un video da durata e bitrate medi, oppure ricava il bitrate video per una dimensione obiettivo.",
+      "meta": {
+        "title": "Calcola bitrate video e dimensione del file",
+        "description": "Pianifica le esportazioni in MB, MiB, GB o GiB. Usa la durata e il bitrate audio per stimare la dimensione del file o il bitrate disponibile per il video.",
+        "keywords": "calcolo bitrate video, dimensione file video, bitrate audio, dimensione obiettivo, esportazione video, limite caricamento"
+      },
+      "introduction": "Verifica lo spazio necessario per una registrazione o scegli il bitrate medio prima di esportare un video con un limite di caricamento. Il calcolo comprende sia il video sia l’audio.",
+      "usage": [
+        "In Modalità di calcolo, scegli Stima dimensione del file o Ricava bitrate video. Carica esempio compila i dati di un video di dieci minuti.",
+        "Imposta Durata e Unità di durata, poi inserisci il Bitrate audio (kb/s). A seconda della modalità, indica il Bitrate video (kb/s) o la Dimensione obiettivo. Scegli l’Unità di dimensione e premi Calcola.",
+        "Controlla la stima e salva il rapporto con Copia o Scarica. Premi Svuota per azzerare i campi."
+      ],
+      "faq": [
+        { "question": "Il file esportato avrà le dimensioni stimate?", "answer": "Il calcolo moltiplica il bitrate medio totale per la durata e divide il risultato per otto per ottenere i byte. I dati del contenitore, i sottotitoli e il bitrate medio effettivo dell’encoder possono incidere sulla dimensione finale. Lascia un margine se il limite di caricamento è rigido." },
+        { "question": "Quale bitrate audio devo inserire?", "answer": "Somma i bitrate medi di tutte le tracce audio, oppure inserisci zero se il video è muto. Se l’audio da solo raggiunge o supera la dimensione obiettivo, aumenta la dimensione o riduci il bitrate audio." },
+        { "question": "Qual è la differenza tra MB e MiB?", "answer": "Un MB corrisponde a 1.000.000 di byte e un MiB a 1.048.576 byte. Allo stesso modo, GB e GiB usano potenze di 1.000 e 1.024 rispettivamente. Un kb/s equivale a 1.000 bit al secondo in entrambe le modalità." }
+      ]
+    }
+  },
+  "videoBitrate": {
+    "mode": "Modalità di calcolo",
+    "duration": "Durata",
+    "durationUnit": "Unità di durata",
+    "audio": "Bitrate audio (kb/s)",
+    "video": "Bitrate video (kb/s)",
+    "size": "Dimensione obiettivo",
+    "sizeUnit": "Unità di dimensione",
+    "options": { "estimateSize": "Stima dimensione del file", "targetBitrate": "Ricava bitrate video", "seconds": "Secondi", "minutes": "Minuti", "hours": "Ore" },
+    "calculate": "Calcola",
+    "estimatedSize": "Dimensione stimata del file",
+    "videoBudget": "Bitrate video disponibile",
+    "totalBitrate": "Bitrate totale",
+    "hint": "Usa al massimo tre decimali, con il punto o la virgola. Ometti i separatori delle migliaia. Inserisci 0 se il video non ha tracce audio.",
+    "emptyResult": "Inserisci i dati del video e premi Calcola per vedere la stima.",
+    "ready": "Stima calcolata.",
+    "approximation": "Stima basata sui bitrate medi, esclusi i dati del contenitore e le altre tracce.",
+    "copyError": "Impossibile copiare il rapporto. Premi Scarica per salvarlo.",
+    "errors": { "positive": "Inserisci un valore tra 0,001 e 1 milione, con al massimo tre decimali.", "audioRange": "Inserisci un bitrate audio tra 0 e 1 milione di kb/s, con al massimo tre decimali.", "audioBudget": "L’audio occupa tutto lo spazio previsto o lo supera. Aumenta la dimensione obiettivo o riduci il bitrate audio." }
+  }
+}

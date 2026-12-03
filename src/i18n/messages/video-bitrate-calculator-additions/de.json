@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "video-bitrate-calculator": {
+      "name": "Rechner für Videobitrate und Dateigröße",
+      "description": "Schätze die Dateigröße anhand der Dauer und der mittleren Bitraten oder ermittle die Videobitrate für eine Zielgröße.",
+      "meta": {
+        "title": "Videobitrate und Dateigröße berechnen",
+        "description": "Plane deinen Videoexport in MB, MiB, GB oder GiB. Berechne anhand der Dauer und der Audiobitrate die Dateigröße oder die verfügbare Videobitrate.",
+        "keywords": "Videobitrate berechnen, Videodateigröße, Audiobitrate, Zielgröße, Videoexport, Uploadlimit"
+      },
+      "introduction": "Prüfe vor einer Aufnahme den Platzbedarf oder lege vor dem Export eine durchschnittliche Bitrate für ein Uploadlimit fest. Der Rechner berücksichtigt Bild und Ton.",
+      "usage": [
+        "Wähle unter Berechnungsmodus die Option Dateigröße schätzen oder Videobitrate ermitteln. Mit Beispiel laden übernimmst du die Daten eines zehnminütigen Clips.",
+        "Wähle Dauer und Zeiteinheit und gib die Audiobitrate (kb/s) ein. Gib je nach Modus die Videobitrate (kb/s) oder die Zielgröße ein. Wähle die Größeneinheit und klicke auf Berechnen.",
+        "Prüfe die Schätzung. Mit Kopieren oder Herunterladen speicherst du den Bericht. Leeren setzt die Felder zurück."
+      ],
+      "faq": [
+        { "question": "Stimmt die exportierte Dateigröße mit der Schätzung überein?", "answer": "Der Rechner multipliziert die mittlere Gesamtbitrate mit der Dauer und teilt durch acht, um Bytes zu erhalten. Containerdaten, Untertitel und die tatsächliche mittlere Bitrate des Encoders können die Größe verändern. Lasse bei einem festen Uploadlimit etwas Spielraum." },
+        { "question": "Welche Audiobitrate soll ich eingeben?", "answer": "Addiere die mittleren Bitraten aller Tonspuren. Für ein stummes Video gibst du null ein. Wenn der Ton die Zielgröße bereits ausschöpft oder überschreitet, erhöhe die Zielgröße oder senke die Audiobitrate." },
+        { "question": "Was ist der Unterschied zwischen MB und MiB?", "answer": "Ein MB entspricht 1.000.000 Byte, ein MiB 1.048.576 Byte. Auch GB und GiB beruhen auf Potenzen von 1.000 beziehungsweise 1.024. Ein kb/s entspricht in beiden Modi 1.000 Bit pro Sekunde." }
+      ]
+    }
+  },
+  "videoBitrate": {
+    "mode": "Berechnungsmodus",
+    "duration": "Dauer",
+    "durationUnit": "Zeiteinheit",
+    "audio": "Audiobitrate (kb/s)",
+    "video": "Videobitrate (kb/s)",
+    "size": "Zielgröße",
+    "sizeUnit": "Größeneinheit",
+    "options": { "estimateSize": "Dateigröße schätzen", "targetBitrate": "Videobitrate ermitteln", "seconds": "Sekunden", "minutes": "Minuten", "hours": "Stunden" },
+    "calculate": "Berechnen",
+    "estimatedSize": "Geschätzte Dateigröße",
+    "videoBudget": "Verfügbare Videobitrate",
+    "totalBitrate": "Gesamtbitrate",
+    "hint": "Verwende höchstens drei Nachkommastellen mit Punkt oder Komma. Lass Tausendertrennzeichen weg. Gib bei Videos ohne Tonspur für Audio 0 ein.",
+    "emptyResult": "Gib die Daten des Clips ein und wähle Berechnen, um die Schätzung zu sehen.",
+    "ready": "Schätzung berechnet.",
+    "approximation": "Schätzung anhand mittlerer Bitraten, ohne Containerdaten und weitere Spuren.",
+    "copyError": "Der Bericht konnte nicht kopiert werden. Wähle Herunterladen, um ihn zu speichern.",
+    "errors": { "positive": "Gib einen Wert von 0,001 bis 1 Million mit höchstens drei Nachkommastellen ein.", "audioRange": "Gib eine Audiobitrate von 0 bis 1 Million kb/s mit höchstens drei Nachkommastellen ein.", "audioBudget": "Der Ton schöpft die Zielgröße aus oder überschreitet sie. Erhöhe die Zielgröße oder senke die Audiobitrate." }
+  }
+}

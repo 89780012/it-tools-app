@@ -86,6 +86,7 @@ const aliases: Record<string, string> = {
     'resize crop rotate convert webp 图片缩放 图片裁剪 图片转换 批量',
   'aspect-ratio-calculator': 'resolution resize dimensions 16:9 4:3 分辨率 等比缩放 宽高比',
   'screen-pixel-density': 'ppi pixels per inch pixel pitch display density 每英寸像素 像素间距 屏幕ppi',
+  'video-bitrate-calculator': 'video bitrate file size encoding export audio kbps mbps storage budget 视频码率 视频比特率 体积 容量 编码 导出',
   'csv-table-editor': 'tsv spreadsheet table 表格 去重 合并csv',
   'data-to-sql': 'insert mysql postgres sqlite sqlserver 导入数据',
   'chmod-calculator': 'linux permissions rwx 755 644 权限',
@@ -207,6 +208,7 @@ const workflows = [
     'icon-designer',
   ],
   ['screen-pixel-density', 'aspect-ratio-calculator', 'image-compressor'],
+  ['video-bitrate-calculator', 'transfer-time-calculator', 'aspect-ratio-calculator', 'srt-time-shifter'],
   [
     'chmod-calculator',
     'linux-log-helper',

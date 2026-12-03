@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "video-bitrate-calculator": {
+      "name": "Calculateur de débit vidéo et de taille de fichier",
+      "description": "Estimez la taille d’une vidéo à partir de sa durée et de ses débits moyens, ou calculez le débit vidéo pour une taille cible.",
+      "meta": {
+        "title": "Calculer le débit vidéo ou la taille d’un fichier vidéo",
+        "description": "Préparez vos exports vidéo en MB, MiB, GB ou GiB. Calculez la taille du fichier ou le débit vidéo disponible selon la durée et le débit audio.",
+        "keywords": "calcul débit vidéo, taille fichier vidéo, débit audio, taille cible, export vidéo, limite de téléversement"
+      },
+      "introduction": "Évaluez l’espace nécessaire avant d’enregistrer ou choisissez un débit moyen avant d’exporter une vidéo soumise à une limite de taille. Le calcul tient compte de l’image et du son.",
+      "usage": [
+        "Dans Mode de calcul, choisissez Estimer la taille du fichier ou Calculer le débit vidéo. Charger un exemple renseigne les valeurs d’une vidéo de dix minutes.",
+        "Renseignez la Durée, l’Unité de durée et le Débit audio (kb/s). Selon le mode, indiquez le Débit vidéo (kb/s) ou la Taille cible. Sélectionnez l’Unité de taille, puis Calculer.",
+        "Consultez l’estimation, puis utilisez Copier ou Télécharger pour conserver le rapport. Vider réinitialise les champs."
+      ],
+      "faq": [
+        { "question": "Le fichier exporté aura-t-il la taille estimée ?", "answer": "Le calcul multiplie le débit moyen total par la durée et divise le résultat par huit pour obtenir des octets. Les données du conteneur, les sous-titres et le débit moyen réel de l’encodeur peuvent modifier la taille finale. Prévoyez une marge si la taille maximale est stricte." },
+        { "question": "Quel débit audio faut-il saisir ?", "answer": "Additionnez les débits moyens de toutes les pistes audio ou saisissez zéro pour une vidéo sans son. Si l’audio atteint ou dépasse à lui seul la taille cible, augmentez celle-ci ou réduisez le débit audio." },
+        { "question": "Quelle est la différence entre MB et MiB ?", "answer": "Un MB vaut 1 000 000 octets et un MiB vaut 1 048 576 octets. GB et GiB reposent aussi sur des puissances de 1 000 et de 1 024 respectivement. Un kb/s vaut 1 000 bits par seconde dans les deux modes." }
+      ]
+    }
+  },
+  "videoBitrate": {
+    "mode": "Mode de calcul",
+    "duration": "Durée",
+    "durationUnit": "Unité de durée",
+    "audio": "Débit audio (kb/s)",
+    "video": "Débit vidéo (kb/s)",
+    "size": "Taille cible",
+    "sizeUnit": "Unité de taille",
+    "options": { "estimateSize": "Estimer la taille du fichier", "targetBitrate": "Calculer le débit vidéo", "seconds": "Secondes", "minutes": "Minutes", "hours": "Heures" },
+    "calculate": "Calculer",
+    "estimatedSize": "Taille estimée du fichier",
+    "videoBudget": "Débit vidéo disponible",
+    "totalBitrate": "Débit total",
+    "hint": "Utilisez jusqu’à trois décimales, avec un point ou une virgule. Évitez les séparateurs de milliers. Saisissez 0 en l’absence de piste audio.",
+    "emptyResult": "Renseignez les paramètres de la vidéo et choisissez Calculer pour afficher l’estimation.",
+    "ready": "Estimation calculée.",
+    "approximation": "Estimation à partir des débits moyens, hors données du conteneur et autres pistes.",
+    "copyError": "Impossible de copier le rapport. Utilisez Télécharger pour l’enregistrer.",
+    "errors": { "positive": "Saisissez une valeur comprise entre 0,001 et 1 million, avec trois décimales au maximum.", "audioRange": "Saisissez un débit audio compris entre 0 et 1 million de kb/s, avec trois décimales au maximum.", "audioBudget": "L’audio atteint ou dépasse la taille cible. Augmentez la taille cible ou réduisez le débit audio." }
+  }
+}
