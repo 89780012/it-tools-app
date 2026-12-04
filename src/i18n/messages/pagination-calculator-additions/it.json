@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "pagination-calculator": {
+      "name": "Calcolatore di offset per la paginazione",
+      "description": "Calcola il numero di pagine, l’offset da zero e l’intervallo di record di una pagina.",
+      "meta": {
+        "title": "Calcolatore di offset per la paginazione",
+        "description": "Calcola LIMIT, OFFSET e l’intervallo dei record usando il totale e i parametri di pagina. Esporta un report JSON per i test di API e query SQL.",
+        "keywords": "calcolatore paginazione, numero di pagine, record per pagina, offset, LIMIT OFFSET, paginazione SQL, paginazione API"
+      },
+      "introduction": "Quando sviluppi un’API o una tabella con paginazione, verifica quali record devono comparire in una pagina. Il report JSON fornisce i valori attesi per i test, compresi quelli sull’ultima pagina e sui risultati vuoti.",
+      "usage": [
+        "Compila «Totale record», «Record per pagina» e «Numero di pagina». Seleziona «Carica esempio» per provare con un’ultima pagina parziale.",
+        "Seleziona «Calcola» e controlla «Numero di pagine», «Offset» e «Intervallo di record».",
+        "Salva il report JSON con «Copia» o «Scarica». Usa «Svuota» per azzerare i campi."
+      ],
+      "faq": [
+        { "question": "Perché l’offset di pagina 5 è 100 con 25 record per pagina?", "answer": "Le pagine si numerano da 1. L’offset conta i record saltati prima della pagina, ossia (5 − 1) × 25. Il primo record della pagina 5 è quindi il 101." },
+        { "question": "Come viene gestita un’ultima pagina incompleta?", "answer": "Il valore di limit resta il numero di record per pagina richiesto. L’intervallo si ferma all’ultimo record disponibile. Con 103 record e 25 per pagina, la pagina 5 va dal record 101 al 103." },
+        { "question": "Cosa succede se non ci sono record?", "answer": "Con un totale di 0 è ammessa solo la pagina 1. Il report restituisce 0 in pageCount e offset, e null in firstRecord e lastRecord." }
+      ]
+    }
+  },
+  "paginationCalculator": {
+    "hint": "Inserisci numeri interi fino a 9007199254740991 senza separatori. Le pagine si numerano da 1.",
+    "total": "Totale record",
+    "size": "Record per pagina",
+    "page": "Numero di pagina",
+    "calculate": "Calcola",
+    "pageCount": "Numero di pagine",
+    "offset": "Offset",
+    "range": "Intervallo di record",
+    "noRecords": "Nessun record",
+    "emptyResult": "Calcola una pagina per visualizzare l’offset e l’intervallo dei record.",
+    "report": "Report JSON",
+    "errors": {
+      "total": "Inserisci un intero da 0 a 9007199254740991 in «Totale record».",
+      "size": "Inserisci un intero da 1 a 9007199254740991 in «Record per pagina».",
+      "page": "Inserisci un intero da 1 a 9007199254740991 in «Numero di pagina».",
+      "outOfRange": "Per questi dati, inserisci un numero di pagina da 1 a {lastPage}."
+    }
+  }
+}

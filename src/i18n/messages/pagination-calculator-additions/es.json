@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "pagination-calculator": {
+      "name": "Calculadora de desplazamiento para paginación",
+      "description": "Calcula el total de páginas, el desplazamiento desde cero y el intervalo de registros de una página.",
+      "meta": {
+        "title": "Calculadora de desplazamiento para paginación",
+        "description": "Calcula el límite, el desplazamiento y el intervalo a partir del total de registros, el tamaño y el número de página. Exporta el resultado en JSON para pruebas de API o SQL.",
+        "keywords": "calculadora de paginación, tamaño de página, total de páginas, desplazamiento, LIMIT OFFSET, paginación API, paginación SQL"
+      },
+      "introduction": "Comprueba qué registros debe devolver cada página al implementar o probar una API paginada o una tabla. El informe JSON sirve como resultado esperado en pruebas de la última página y de consultas sin resultados.",
+      "usage": [
+        "Rellena «Total de registros», «Registros por página» y «Número de página». Selecciona «Cargar ejemplo» para probar una última página incompleta.",
+        "Selecciona «Calcular» y revisa «Total de páginas», «Desplazamiento» e «Intervalo de registros».",
+        "Usa «Copiar» o «Descargar» para guardar el informe JSON. Selecciona «Vaciar» para restablecer los campos."
+      ],
+      "faq": [
+        { "question": "¿Por qué la página 5 tiene un desplazamiento de 100 con 25 registros por página?", "answer": "Las páginas se numeran desde 1. El desplazamiento cuenta los registros que se saltan, así que se calcula como (5 − 1) × 25. El primer registro de esa página es el 101." },
+        { "question": "¿Qué pasa si la última página está incompleta?", "answer": "El valor de limit sigue siendo el tamaño solicitado y el intervalo termina como máximo en el último registro disponible. Con 103 registros y 25 por página, la página 5 abarca del 101 al 103." },
+        { "question": "¿Qué ocurre si no hay registros?", "answer": "Con un total de 0 solo se admite la página 1. El informe devuelve 0 en pageCount y offset, y null en firstRecord y lastRecord." }
+      ]
+    }
+  },
+  "paginationCalculator": {
+    "hint": "Introduce números enteros de hasta 9007199254740991 sin separadores. La numeración empieza en 1.",
+    "total": "Total de registros",
+    "size": "Registros por página",
+    "page": "Número de página",
+    "calculate": "Calcular",
+    "pageCount": "Total de páginas",
+    "offset": "Desplazamiento",
+    "range": "Intervalo de registros",
+    "noRecords": "Sin registros",
+    "emptyResult": "Calcula una página para ver aquí su desplazamiento y su intervalo de registros.",
+    "report": "Informe JSON",
+    "errors": {
+      "total": "Introduce un entero entre 0 y 9007199254740991 en «Total de registros».",
+      "size": "Introduce un entero entre 1 y 9007199254740991 en «Registros por página».",
+      "page": "Introduce un entero entre 1 y 9007199254740991 en «Número de página».",
+      "outOfRange": "Este conjunto de datos admite números de página del 1 al {lastPage}."
+    }
+  }
+}

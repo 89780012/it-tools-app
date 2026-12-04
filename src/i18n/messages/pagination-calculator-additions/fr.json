@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "pagination-calculator": {
+      "name": "Calculateur de décalage de pagination",
+      "description": "Calculez le nombre de pages, le décalage à partir de zéro et la plage d’enregistrements d’une page.",
+      "meta": {
+        "title": "Calculateur de décalage de pagination",
+        "description": "Calculez LIMIT, OFFSET et la plage d’enregistrements à partir du total et des paramètres de page. Exportez un rapport JSON pour vos tests d’API ou de SQL.",
+        "keywords": "calculateur de pagination, nombre de pages, taille de page, décalage, LIMIT OFFSET, pagination SQL, pagination API"
+      },
+      "introduction": "Lors du développement d’une API paginée ou d’un tableau, vérifiez quels enregistrements doivent figurer sur chaque page. Le rapport JSON fournit les valeurs attendues pour tester une dernière page partielle ou un résultat vide.",
+      "usage": [
+        "Renseignez « Nombre total d’enregistrements », « Enregistrements par page » et « Numéro de page ». « Charger un exemple » permet de tester une dernière page incomplète.",
+        "Sélectionnez « Calculer », puis vérifiez « Nombre de pages », « Décalage » et « Plage d’enregistrements ».",
+        "Enregistrez le rapport JSON avec « Copier » ou « Télécharger ». Utilisez « Vider » pour réinitialiser les champs."
+      ],
+      "faq": [
+        { "question": "Pourquoi le décalage vaut-il 100 à la page 5 avec 25 enregistrements par page ?", "answer": "La numérotation commence à 1. Le décalage compte les enregistrements qui précèdent la page, soit (5 − 1) × 25. La page 5 commence à l’enregistrement 101." },
+        { "question": "Que se passe-t-il si la dernière page est incomplète ?", "answer": "La valeur limit reste la taille de page demandée. La plage s’arrête au dernier enregistrement disponible. Avec 103 enregistrements et 25 par page, la page 5 contient les enregistrements 101 à 103." },
+        { "question": "Et si aucun enregistrement n’est disponible ?", "answer": "Avec un total de 0, seule la page 1 est autorisée. Le rapport indique 0 pour pageCount et offset, et null pour firstRecord et lastRecord." }
+      ]
+    }
+  },
+  "paginationCalculator": {
+    "hint": "Saisissez des entiers jusqu’à 9007199254740991, sans séparateurs. Les pages sont numérotées à partir de 1.",
+    "total": "Nombre total d’enregistrements",
+    "size": "Enregistrements par page",
+    "page": "Numéro de page",
+    "calculate": "Calculer",
+    "pageCount": "Nombre de pages",
+    "offset": "Décalage",
+    "range": "Plage d’enregistrements",
+    "noRecords": "Aucun enregistrement",
+    "emptyResult": "Calculez une page pour afficher son décalage et sa plage d’enregistrements.",
+    "report": "Rapport JSON",
+    "errors": {
+      "total": "Saisissez un entier entre 0 et 9007199254740991 dans « Nombre total d’enregistrements ».",
+      "size": "Saisissez un entier entre 1 et 9007199254740991 dans « Enregistrements par page ».",
+      "page": "Saisissez un entier entre 1 et 9007199254740991 dans « Numéro de page ».",
+      "outOfRange": "Saisissez un numéro de page compris entre 1 et {lastPage} pour ces données."
+    }
+  }
+}

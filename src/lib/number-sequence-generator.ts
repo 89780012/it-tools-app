@@ -1,6 +1,7 @@
+import { normalizeDecimalDigits } from './decimal-digits'
+
 export const MAX_SEQUENCE_ITEMS = 10_000
 const maxDigits = 30
-const digitSets = ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹', '०१२३४५६७८९', '０１２３４５６７８９']
 
 export const sequenceFields = ['start', 'end', 'step', 'padding'] as const
 export type SequenceField = typeof sequenceFields[number]
@@ -13,8 +14,7 @@ export type SequenceResult =
 function parseInteger(input: string): bigint | undefined {
   const trimmed = input.trim()
   if (trimmed.length > maxDigits + 1) return undefined
-  const normalized = trimmed
-    .replace(/[٠-٩۰-۹०-९０-９]/g, digit => String(digitSets.find(set => set.includes(digit))!.indexOf(digit)))
+  const normalized = normalizeDecimalDigits(trimmed)
     .replace(/[−－]/g, '-')
     .replace(/＋/g, '+')
   if (!/^[+-]?\d{1,30}$/.test(normalized)) return undefined

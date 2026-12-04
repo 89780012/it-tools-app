@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "pagination-calculator": {
+      "name": "Calculadora de offset de paginação",
+      "description": "Calcule o total de páginas, o offset a partir de zero e o intervalo de registos de uma página.",
+      "meta": {
+        "title": "Calculadora de offset de paginação",
+        "description": "Calcule o limite, o offset e o intervalo de registos a partir do total e dos parâmetros de página. Exporte um relatório JSON para testar paginação em APIs e SQL.",
+        "keywords": "calculadora de paginação, total de páginas, registos por página, offset, LIMIT OFFSET, paginação SQL, paginação API"
+      },
+      "introduction": "Ao desenvolver ou testar uma API ou tabela paginada, confirme que registos devem aparecer numa determinada página. Use o relatório JSON como resultado esperado nos testes da última página e de conjuntos sem registos.",
+      "usage": [
+        "Preencha «Total de registos», «Registos por página» e «Número da página». Selecione «Carregar exemplo» para experimentar uma última página incompleta.",
+        "Selecione «Calcular» e consulte «Total de páginas», «Offset» e «Intervalo de registos».",
+        "Guarde o relatório JSON com «Copiar» ou «Transferir». Selecione «Limpar» para repor os campos."
+      ],
+      "faq": [
+        { "question": "Por que motivo o offset da página 5 é 100 com 25 registos por página?", "answer": "As páginas são numeradas a partir de 1. O offset conta os registos que antecedem a página, ou seja, (5 − 1) × 25. O primeiro registo da página 5 é o 101." },
+        { "question": "O que acontece se a última página estiver incompleta?", "answer": "O valor de limit continua a ser o tamanho de página pedido. O intervalo termina no último registo disponível. Com 103 registos e 25 por página, a página 5 abrange os registos 101 a 103." },
+        { "question": "O que acontece se não houver registos?", "answer": "Com um total de 0, só se pode pedir a página 1. O relatório apresenta 0 em pageCount e offset, e null em firstRecord e lastRecord." }
+      ]
+    }
+  },
+  "paginationCalculator": {
+    "hint": "Introduza números inteiros até 9007199254740991 sem separadores. As páginas são numeradas a partir de 1.",
+    "total": "Total de registos",
+    "size": "Registos por página",
+    "page": "Número da página",
+    "calculate": "Calcular",
+    "pageCount": "Total de páginas",
+    "offset": "Offset",
+    "range": "Intervalo de registos",
+    "noRecords": "Sem registos",
+    "emptyResult": "Calcule uma página para ver aqui o offset e o intervalo de registos.",
+    "report": "Relatório JSON",
+    "errors": {
+      "total": "Introduza um inteiro entre 0 e 9007199254740991 em «Total de registos».",
+      "size": "Introduza um inteiro entre 1 e 9007199254740991 em «Registos por página».",
+      "page": "Introduza um inteiro entre 1 e 9007199254740991 em «Número da página».",
+      "outOfRange": "Para estes dados, introduza um número de página entre 1 e {lastPage}."
+    }
+  }
+}

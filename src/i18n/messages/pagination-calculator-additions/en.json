@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "pagination-calculator": {
+      "name": "Pagination Offset Calculator",
+      "description": "Calculate the page count, zero-based offset, and record range for a page of results.",
+      "meta": {
+        "title": "Pagination Offset Calculator",
+        "description": "Enter the total records, page size, and page number to calculate limit, offset, and record bounds. Copy or download a JSON report for API and SQL pagination tests.",
+        "keywords": "pagination calculator, page count, page size, limit offset, SQL pagination, API pagination, record range"
+      },
+      "introduction": "Check which records a numbered page should return when you implement or test a paginated API or table. The JSON report gives you expected values for test fixtures, including the last page and the empty-results case.",
+      "usage": [
+        "Enter Total records, Page size, and Page number. Select Load example to try a partially filled last page.",
+        "Select Calculate and check Total pages, Offset, and Record range in the results.",
+        "Use Copy or Download to save the JSON report. Select Clear to reset the fields."
+      ],
+      "faq": [
+        { "question": "Why does page 5 have an offset of 100 with a page size of 25?", "answer": "Page numbers start at 1. The offset counts records skipped before the page, so it equals (5 − 1) × 25. The first record on that page is number 101." },
+        { "question": "How does the report handle a partial last page?", "answer": "The limit remains the requested page size. The last record is capped at the total. For 103 records at 25 per page, page 5 covers records 101–103." },
+        { "question": "What happens if there are no records?", "answer": "For a total of 0, only page 1 can be requested. The report returns 0 for pageCount and offset, and null for firstRecord and lastRecord." }
+      ]
+    }
+  },
+  "paginationCalculator": {
+    "hint": "Use whole numbers up to 9007199254740991 without separators. Page numbering starts at 1.",
+    "total": "Total records",
+    "size": "Page size",
+    "page": "Page number",
+    "calculate": "Calculate",
+    "pageCount": "Total pages",
+    "offset": "Offset",
+    "range": "Record range",
+    "noRecords": "No records",
+    "emptyResult": "Calculate a page to see its offset and record range here.",
+    "report": "JSON report",
+    "errors": {
+      "total": "Enter a whole number from 0 to 9007199254740991 for Total records.",
+      "size": "Enter a whole number from 1 to 9007199254740991 for Page size.",
+      "page": "Enter a whole number from 1 to 9007199254740991 for Page number.",
+      "outOfRange": "Enter a page number from 1 to {lastPage} for this dataset."
+    }
+  }
+}

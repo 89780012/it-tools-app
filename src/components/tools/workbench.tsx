@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
 
 export function Workbench({
   toolId,
@@ -114,6 +115,7 @@ export function Output({
   allowEmpty = false,
   dir = 'ltr',
   fixedHeight = false,
+  actionsClassName,
 }: {
   value: string
   filename?: string
@@ -121,6 +123,7 @@ export function Output({
   allowEmpty?: boolean
   dir?: 'ltr' | 'rtl' | 'auto'
   fixedHeight?: boolean
+  actionsClassName?: string
 }) {
   const t = useTranslations('workbench')
   const [notice, setNotice] = useState('')
@@ -150,7 +153,7 @@ export function Output({
           dir={dir}
         />
       </label>
-      <div className="flex flex-wrap gap-2">
+      <div className={cn('flex flex-wrap gap-2', actionsClassName)}>
         <Button
           type="button"
           variant="outline"

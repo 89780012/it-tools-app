@@ -1,0 +1,43 @@
+{
+  "tools": {
+    "pagination-calculator": {
+      "name": "Offset-Rechner für Seitennavigation",
+      "description": "Berechne die Seitenanzahl, den Offset ab null und den Datensatzbereich einer Ergebnisseite.",
+      "meta": {
+        "title": "Offset-Rechner für Seitennavigation",
+        "description": "Berechne LIMIT, OFFSET und den Datensatzbereich aus Gesamtzahl, Seitengröße und Seitennummer. Exportiere die Ergebnisse als JSON für API- und SQL-Tests.",
+        "keywords": "Offset-Rechner, Seitennavigation, Paginierung, Seitenanzahl, Seitengröße, SQL LIMIT OFFSET, API-Paginierung"
+      },
+      "introduction": "Prüfe beim Entwickeln einer API oder Tabelle mit Seitennavigation, welche Datensätze auf eine bestimmte Seite gehören. Der JSON-Bericht liefert Sollwerte für Testfälle, etwa für die letzte Seite oder für eine leere Ergebnismenge.",
+      "usage": [
+        "Fülle die Felder „Datensätze insgesamt“, „Datensätze pro Seite“ und „Seitennummer“ aus. Mit „Beispiel laden“ kannst du eine teilweise gefüllte letzte Seite testen.",
+        "Wähle „Berechnen“ und prüfe die Werte unter „Seitenanzahl“, „Offset“ und „Datensatzbereich“.",
+        "Speichere den JSON-Bericht mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ setzt du die Felder zurück."
+      ],
+      "faq": [
+        { "question": "Warum ist der Offset auf Seite 5 bei 25 Datensätzen pro Seite gleich 100?", "answer": "Die Seitennummerierung beginnt bei 1. Der Offset zählt die übersprungenen Datensätze und beträgt daher (5 − 1) × 25. Auf Seite 5 erscheint zuerst Datensatz 101." },
+        { "question": "Wie wird eine teilweise gefüllte letzte Seite behandelt?", "answer": "Der Wert limit entspricht weiterhin der Seitengröße. Der Bereich endet spätestens beim letzten verfügbaren Datensatz. Bei 103 Datensätzen und 25 pro Seite umfasst Seite 5 die Datensätze 101 bis 103." },
+        { "question": "Was passiert, wenn keine Datensätze vorhanden sind?", "answer": "Bei 0 Datensätzen ist nur Seite 1 zulässig. Im Bericht steht bei pageCount und offset jeweils 0 und bei firstRecord und lastRecord jeweils null." }
+      ]
+    }
+  },
+  "paginationCalculator": {
+    "hint": "Gib ganze Zahlen bis 9007199254740991 ohne Trennzeichen ein. Die Seitennummerierung beginnt bei 1.",
+    "total": "Datensätze insgesamt",
+    "size": "Datensätze pro Seite",
+    "page": "Seitennummer",
+    "calculate": "Berechnen",
+    "pageCount": "Seitenanzahl",
+    "offset": "Offset",
+    "range": "Datensatzbereich",
+    "noRecords": "Keine Datensätze",
+    "emptyResult": "Nach der Berechnung erscheinen hier Offset und Datensatzbereich.",
+    "report": "JSON-Bericht",
+    "errors": {
+      "total": "Gib für „Datensätze insgesamt“ eine ganze Zahl von 0 bis 9007199254740991 ein.",
+      "size": "Gib für „Datensätze pro Seite“ eine ganze Zahl von 1 bis 9007199254740991 ein.",
+      "page": "Gib für „Seitennummer“ eine ganze Zahl von 1 bis 9007199254740991 ein.",
+      "outOfRange": "Für diese Datensätze sind Seitennummern von 1 bis {lastPage} möglich."
+    }
+  }
+}
