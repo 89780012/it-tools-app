@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "number-sequence-generator": {
+      "name": "Generador de secuencias numéricas",
+      "description": "Genera una lista ascendente o descendente de números enteros con un paso a medida y ceros iniciales opcionales.",
+      "meta": {
+        "title": "Generador de secuencias numéricas",
+        "description": "Crea hasta 10 000 números para etiquetas, hojas de cálculo o datos de prueba. Define el intervalo y el paso, y guarda la lista como texto o CSV.",
+        "keywords": "generador de secuencias numéricas, intervalo de enteros, numeración consecutiva, progresión aritmética, ceros iniciales, lista CSV"
+      },
+      "introduction": "Prepara identificadores de registros o etiquetas numeradas sin rellenar la serie a mano en una hoja de cálculo. Un paso fijo sirve para seleccionar filas a intervalos regulares y los ceros iniciales ayudan a alinear los códigos.",
+      "usage": [
+        "Escribe el primer número en Inicio y el límite en Fin. Usa Cargar ejemplo para probar con valores de muestra.",
+        "Indica un entero positivo en Paso. Para añadir ceros a la izquierda, rellena Mínimo de dígitos.",
+        "En Formato de salida, elige Un número por línea o Una sola fila CSV y pulsa Generar. Usa Copiar o Descargar para guardar la secuencia, o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        { "question": "¿Se incluye siempre el valor final?", "answer": "La secuencia parte de Inicio y solo incluye Fin si algún paso llega exactamente a ese valor. Por ejemplo, con Inicio 10, Fin 3 y Paso 4 se obtienen 10 y 6. Si ambos límites coinciden, se obtiene un solo número." },
+        { "question": "¿Cómo se rellenan los números negativos?", "answer": "El mínimo de dígitos se aplica después del signo. Con un mínimo de 3, −7 se escribe -007. Si la hoja de cálculo elimina los ceros iniciales o redondea los enteros largos, importa los valores como texto." },
+        { "question": "¿Qué longitud puede tener la secuencia?", "answer": "Inicio, Fin y Paso admiten hasta 30 dígitos cada uno. Escribe enteros sin separadores de millares. La lista admite hasta 10 000 elementos. Si los supera, aumenta el paso o acorta el intervalo." }
+      ]
+    }
+  },
+  "numberSequence": {
+    "hint": "Escribe números enteros. Si Inicio es mayor que Fin, la secuencia será descendente.",
+    "start": "Inicio",
+    "end": "Fin",
+    "step": "Paso",
+    "padding": "Mínimo de dígitos",
+    "format": "Formato de salida",
+    "lines": "Un número por línea",
+    "csv": "Una sola fila CSV",
+    "generate": "Generar",
+    "emptyResult": "Aquí aparecerá la secuencia generada.",
+    "count": "Números generados: {count}",
+    "result": "Secuencia generada",
+    "errors": {
+      "start": "Escribe un entero de hasta 30 dígitos en Inicio.",
+      "end": "Escribe un entero de hasta 30 dígitos en Fin.",
+      "step": "Escribe un entero positivo de hasta 30 dígitos en Paso.",
+      "padding": "Deja Mínimo de dígitos vacío o introduce un entero entre 0 y 30.",
+      "limit": "La secuencia supera los 10 000 elementos. Aumenta el paso o acorta el intervalo."
+    }
+  }
+}

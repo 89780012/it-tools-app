@@ -57,6 +57,7 @@ export const toolsConfig: ToolCategory[] = [
     ['fraction-calculator', 'hash'],
     ['descriptive-statistics', 'hash'],
     ['weighted-average-calculator', 'hash'],
+    ['number-sequence-generator', 'hash'],
     ['iban-validator', 'hash'],
     ['coordinate-distance-calculator', 'map-pin'],
     ['geohash-converter', 'map-pin'],

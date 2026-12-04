@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "number-sequence-generator": {
+      "name": "Générateur de suites de nombres",
+      "description": "Créez une suite croissante ou décroissante d’entiers avec le pas de votre choix et, si besoin, des zéros à gauche.",
+      "meta": {
+        "title": "Générateur de suites de nombres",
+        "description": "Créez jusqu’à 10 000 nombres pour vos étiquettes, feuilles de calcul ou données de test. Réglez les bornes et le pas, puis exportez en texte ou en CSV.",
+        "keywords": "générateur de suites de nombres, intervalle d’entiers, numérotation, suite arithmétique, zéros à gauche, liste CSV"
+      },
+      "introduction": "Préparez des identifiants ou des étiquettes numérotées sans étirer une série dans un tableur. Un pas fixe permet de relever des numéros de ligne à intervalles réguliers. Un nombre minimal de chiffres donne des étiquettes de largeur uniforme.",
+      "usage": [
+        "Saisissez le premier nombre dans Début et la borne dans Fin. Utilisez Charger un exemple pour tester une plage prédéfinie.",
+        "Indiquez un entier positif dans Pas. Pour ajouter des zéros à gauche, renseignez Nombre minimal de chiffres.",
+        "Dans Format de sortie, choisissez Un nombre par ligne ou Une seule ligne CSV, puis cliquez sur Générer. Utilisez Copier ou Télécharger pour conserver la suite, ou Vider pour recommencer."
+      ],
+      "faq": [
+        { "question": "La borne de fin est-elle toujours incluse ?", "answer": "La suite part de Début et n’inclut Fin que si elle atteint exactement cette borne. Avec un début à 10, une fin à 3 et un pas de 4, on obtient 10 et 6. Deux bornes identiques donnent un seul nombre." },
+        { "question": "Comment sont complétés les nombres négatifs ?", "answer": "Le nombre minimal de chiffres s’applique après le signe. Avec un minimum de trois chiffres, −7 devient -007. Si votre tableur enlève les zéros à gauche ou arrondit les grands entiers, importez les valeurs comme texte." },
+        { "question": "Combien de nombres peut-on générer ?", "answer": "Les deux bornes et le pas acceptent jusqu’à 30 chiffres chacun. Saisissez des entiers sans séparateur de milliers. Une suite peut contenir jusqu’à 10 000 valeurs. Au-delà, augmentez le pas ou réduisez l’intervalle." }
+      ]
+    }
+  },
+  "numberSequence": {
+    "hint": "Saisissez des entiers. La suite est décroissante si Début est supérieur à Fin.",
+    "start": "Début",
+    "end": "Fin",
+    "step": "Pas",
+    "padding": "Nombre minimal de chiffres",
+    "format": "Format de sortie",
+    "lines": "Un nombre par ligne",
+    "csv": "Une seule ligne CSV",
+    "generate": "Générer",
+    "emptyResult": "La suite générée s’affichera ici.",
+    "count": "Nombres générés : {count}",
+    "result": "Suite générée",
+    "errors": {
+      "start": "Saisissez un entier de 30 chiffres maximum dans Début.",
+      "end": "Saisissez un entier de 30 chiffres maximum dans Fin.",
+      "step": "Saisissez un entier positif de 30 chiffres maximum dans Pas.",
+      "padding": "Laissez Nombre minimal de chiffres vide ou saisissez un entier de 0 à 30.",
+      "limit": "La suite dépasse 10 000 valeurs. Augmentez le pas ou réduisez l’intervalle."
+    }
+  }
+}

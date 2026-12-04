@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "number-sequence-generator": {
+      "name": "Number Sequence Generator",
+      "description": "Generate an ascending or descending list of integers with a custom step and optional zero padding.",
+      "meta": {
+        "title": "Number Sequence Generator",
+        "description": "Create up to 10,000 sequential numbers for labels, spreadsheets, or test data. Set the range and step, then copy or download the list as text or CSV.",
+        "keywords": "number sequence generator, integer range, sequential IDs, arithmetic sequence, zero padding, CSV number list"
+      },
+      "introduction": "Generate matching sets of record IDs or numbered labels without dragging a fill handle through a spreadsheet. A fixed step is useful for sampling row numbers, and a minimum digit count keeps labels aligned.",
+      "usage": [
+        "Enter the first number in Start and the boundary in End. Use Load example to try a sample range.",
+        "Set Step to a positive whole number. To add leading zeros, enter a value in Minimum digits.",
+        "Choose One number per line or Single CSV row under Output format, then select Generate. Use Copy or Download to save the sequence, or Clear to start over."
+      ],
+      "faq": [
+        { "question": "Is the end number always included?", "answer": "The sequence starts at Start. It includes End only if repeated steps land exactly on it. For example, Start 10, End 3 and Step 4 produce 10 and 6. Equal bounds produce one number." },
+        { "question": "What happens when I pad a negative number?", "answer": "Minimum digits counts the digits after the sign. With a width of 3, −7 is written as -007. If a spreadsheet removes leading zeros or rounds long integers, import the values as text." },
+        { "question": "How large can a sequence be?", "answer": "Start, End and Step can each have up to 30 digits. Use whole numbers without grouping separators. A list may contain up to 10,000 items. Increase Step or narrow the range if the list is too long." }
+      ]
+    }
+  },
+  "numberSequence": {
+    "hint": "Enter whole numbers. The sequence descends when Start is greater than End.",
+    "start": "Start",
+    "end": "End",
+    "step": "Step",
+    "padding": "Minimum digits",
+    "format": "Output format",
+    "lines": "One number per line",
+    "csv": "Single CSV row",
+    "generate": "Generate",
+    "emptyResult": "The generated sequence will appear here.",
+    "count": "Numbers generated: {count}",
+    "result": "Generated sequence",
+    "errors": {
+      "start": "Enter a starting integer with up to 30 digits.",
+      "end": "Enter an ending integer with up to 30 digits.",
+      "step": "Enter a positive whole number with up to 30 digits for Step.",
+      "padding": "Leave Minimum digits blank or enter a whole number from 0 to 30.",
+      "limit": "The sequence exceeds 10,000 items. Increase Step or narrow the range."
+    }
+  }
+}

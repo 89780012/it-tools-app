@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "number-sequence-generator": {
+      "name": "Zahlenfolgen-Generator",
+      "description": "Erzeuge auf- oder absteigende Listen aus ganzen Zahlen mit frei wählbarer Schrittweite und optionalen führenden Nullen.",
+      "meta": {
+        "title": "Zahlenfolgen-Generator",
+        "description": "Erstelle bis zu 10.000 fortlaufende Nummern für Etiketten, Tabellen oder Testdaten. Lege Bereich und Schrittweite fest und speichere die Liste als Text oder CSV.",
+        "keywords": "Zahlenfolgen-Generator, Ganzzahlbereich, fortlaufende Nummern, arithmetische Folge, führende Nullen, CSV-Zahlenliste"
+      },
+      "introduction": "Nummeriere Datensätze und Etiketten in einem Durchgang. Mit einer festen Schrittweite kannst du zum Beispiel jede fünfte Zeilennummer ausgeben. Gleich lange Nummern eignen sich für einheitliche Beschriftungen.",
+      "usage": [
+        "Trage unter Startwert die erste Zahl und unter Endwert die Grenze ein. Mit Beispiel laden kannst du eine Vorlage ausprobieren.",
+        "Gib unter Schrittweite eine positive ganze Zahl ein. Wenn du führende Nullen möchtest, fülle das Feld Mindestanzahl an Stellen aus.",
+        "Wähle unter Ausgabeformat Eine Zahl pro Zeile oder Einzelne CSV-Zeile und klicke auf Erzeugen. Sichere das Ergebnis mit Kopieren oder Herunterladen. Leeren setzt die Eingaben zurück."
+      ],
+      "faq": [
+        { "question": "Ist der Endwert immer in der Liste enthalten?", "answer": "Die Folge beginnt beim Startwert und enthält den Endwert nur, wenn sie ihn mit der gewählten Schrittweite genau erreicht. Bei Startwert 10, Endwert 3 und Schrittweite 4 erhältst du 10 und 6. Bei gleichen Grenzen gibt es genau eine Zahl." },
+        { "question": "Wie werden negative Zahlen mit Nullen aufgefüllt?", "answer": "Nur die Stellen nach dem Minuszeichen zählen. Bei mindestens drei Stellen wird aus −7 also -007. Importiere die Werte als Text, wenn dein Tabellenprogramm führende Nullen entfernt oder lange Zahlen rundet." },
+        { "question": "Wie lang darf die Folge sein?", "answer": "Startwert, Endwert und Schrittweite dürfen jeweils bis zu 30 Stellen haben. Gib ganze Zahlen ohne Tausendertrennzeichen ein. Pro Folge sind bis zu 10.000 Werte möglich. Bei Bedarf erhöhe die Schrittweite oder verkleinere den Bereich." }
+      ]
+    }
+  },
+  "numberSequence": {
+    "hint": "Gib ganze Zahlen ein. Liegt der Startwert über dem Endwert, läuft die Folge abwärts.",
+    "start": "Startwert",
+    "end": "Endwert",
+    "step": "Schrittweite",
+    "padding": "Mindestanzahl an Stellen",
+    "format": "Ausgabeformat",
+    "lines": "Eine Zahl pro Zeile",
+    "csv": "Einzelne CSV-Zeile",
+    "generate": "Erzeugen",
+    "emptyResult": "Hier erscheint die erzeugte Zahlenfolge.",
+    "count": "Erzeugte Zahlen: {count}",
+    "result": "Erzeugte Zahlenfolge",
+    "errors": {
+      "start": "Gib eine ganze Zahl mit bis zu 30 Stellen als Startwert ein.",
+      "end": "Gib eine ganze Zahl mit bis zu 30 Stellen als Endwert ein.",
+      "step": "Gib als Schrittweite eine positive ganze Zahl mit bis zu 30 Stellen ein.",
+      "padding": "Lass das Feld Mindestanzahl an Stellen frei oder gib eine ganze Zahl von 0 bis 30 ein.",
+      "limit": "Die Folge enthält mehr als 10.000 Werte. Erhöhe die Schrittweite oder verkleinere den Bereich."
+    }
+  }
+}

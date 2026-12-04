@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "number-sequence-generator": {
+      "name": "Gerador de sequências numéricas",
+      "description": "Gere uma lista crescente ou decrescente de números inteiros com passo ajustável e zeros opcionais à esquerda.",
+      "meta": {
+        "title": "Gerador de sequências numéricas",
+        "description": "Crie até 10 000 números para etiquetas, folhas de cálculo ou dados de teste. Defina o intervalo e o passo e guarde a lista como texto ou CSV.",
+        "keywords": "gerador de sequências numéricas, intervalo de inteiros, numeração sequencial, progressão aritmética, zeros à esquerda, lista CSV"
+      },
+      "introduction": "Prepare identificadores de registos ou etiquetas numeradas sem arrastar a seleção numa folha de cálculo. Um passo fixo permite selecionar linhas a intervalos regulares, e os zeros à esquerda deixam os códigos com um tamanho uniforme.",
+      "usage": [
+        "Introduza o primeiro número em Início e o limite em Fim. Selecione Carregar exemplo para experimentar um intervalo predefinido.",
+        "Em Passo, introduza um número inteiro positivo. Preencha Mínimo de algarismos para adicionar zeros à esquerda.",
+        "Em Formato de saída, selecione Um número por linha ou Uma única linha CSV e clique em Gerar. Use Copiar ou Transferir para guardar a lista, ou Limpar para começar de novo."
+      ],
+      "faq": [
+        { "question": "O valor final aparece sempre na lista?", "answer": "A sequência começa em Início e só inclui Fim quando um passo chega exatamente a esse valor. Com início 10, fim 3 e passo 4, o resultado é 10 e 6. Se os limites coincidirem, obtém-se um único número." },
+        { "question": "Como são preenchidos os números negativos?", "answer": "O mínimo só conta os algarismos depois do sinal. Com um mínimo de 3, −7 é escrito como -007. Se a folha de cálculo remover os zeros à esquerda ou arredondar números longos, importe os valores como texto." },
+        { "question": "Qual é o tamanho máximo da sequência?", "answer": "Início, Fim e Passo aceitam até 30 algarismos cada. Introduza inteiros sem separadores de milhares. Uma sequência pode ter até 10 000 elementos. Acima desse limite, aumente o passo ou reduza o intervalo." }
+      ]
+    }
+  },
+  "numberSequence": {
+    "hint": "Introduza números inteiros. Se Início for maior do que Fim, a sequência é decrescente.",
+    "start": "Início",
+    "end": "Fim",
+    "step": "Passo",
+    "padding": "Mínimo de algarismos",
+    "format": "Formato de saída",
+    "lines": "Um número por linha",
+    "csv": "Uma única linha CSV",
+    "generate": "Gerar",
+    "emptyResult": "A sequência gerada aparece aqui.",
+    "count": "Números gerados: {count}",
+    "result": "Sequência gerada",
+    "errors": {
+      "start": "Introduza um inteiro de até 30 algarismos em Início.",
+      "end": "Introduza um inteiro de até 30 algarismos em Fim.",
+      "step": "Introduza um inteiro positivo de até 30 algarismos em Passo.",
+      "padding": "Deixe Mínimo de algarismos em branco ou introduza um inteiro entre 0 e 30.",
+      "limit": "A sequência excede 10 000 elementos. Aumente o passo ou reduza o intervalo."
+    }
+  }
+}

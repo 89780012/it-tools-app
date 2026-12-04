@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "number-sequence-generator": {
+      "name": "Generatore di sequenze numeriche",
+      "description": "Genera una lista crescente o decrescente di interi con passo personalizzato e zeri iniziali facoltativi.",
+      "meta": {
+        "title": "Generatore di sequenze numeriche",
+        "description": "Crea fino a 10.000 numeri per etichette, fogli di calcolo o dati di test. Imposta l’intervallo e il passo, poi esporta l’elenco come testo o CSV.",
+        "keywords": "generatore di sequenze numeriche, intervallo di interi, numerazione progressiva, progressione aritmetica, zeri iniziali, elenco CSV"
+      },
+      "introduction": "Prepara identificativi per i record o etichette numerate senza trascinare il quadratino di riempimento in un foglio di calcolo. Un passo fisso permette di selezionare righe a intervalli regolari e gli zeri iniziali rendono omogenee le etichette.",
+      "usage": [
+        "Inserisci il primo numero in Inizio e il limite in Fine. Seleziona Carica esempio per provare un intervallo già impostato.",
+        "Imposta in Passo un numero intero positivo. Compila Cifre minime per aggiungere zeri iniziali.",
+        "In Formato di uscita scegli Un numero per riga o Un’unica riga CSV, poi premi Genera. Usa Copia o Scarica per salvare l’elenco, oppure Svuota per ricominciare."
+      ],
+      "faq": [
+        { "question": "Il valore finale è sempre incluso?", "answer": "La sequenza parte da Inizio e include Fine solo se uno dei passi raggiunge esattamente quel valore. Con inizio 10, fine 3 e passo 4 si ottengono 10 e 6. Se gli estremi coincidono si ottiene un solo numero." },
+        { "question": "Come vengono aggiunti gli zeri ai numeri negativi?", "answer": "Il minimo di cifre si applica dopo il segno. Con almeno tre cifre, −7 diventa -007. Se il foglio di calcolo elimina gli zeri iniziali o arrotonda gli interi lunghi, importa i valori come testo." },
+        { "question": "Quanto può essere lunga la sequenza?", "answer": "Inizio, Fine e Passo accettano fino a 30 cifre ciascuno. Inserisci interi senza separatori delle migliaia. L’elenco può contenere al massimo 10.000 numeri. Se superi il limite, aumenta il passo o riduci l’intervallo." }
+      ]
+    }
+  },
+  "numberSequence": {
+    "hint": "Inserisci numeri interi. Se Inizio è maggiore di Fine, la sequenza è decrescente.",
+    "start": "Inizio",
+    "end": "Fine",
+    "step": "Passo",
+    "padding": "Cifre minime",
+    "format": "Formato di uscita",
+    "lines": "Un numero per riga",
+    "csv": "Un’unica riga CSV",
+    "generate": "Genera",
+    "emptyResult": "La sequenza generata comparirà qui.",
+    "count": "Numeri generati: {count}",
+    "result": "Sequenza generata",
+    "errors": {
+      "start": "Inserisci in Inizio un intero di massimo 30 cifre.",
+      "end": "Inserisci in Fine un intero di massimo 30 cifre.",
+      "step": "Inserisci in Passo un intero positivo di massimo 30 cifre.",
+      "padding": "Lascia Cifre minime vuoto o inserisci un intero da 0 a 30.",
+      "limit": "La sequenza supera i 10.000 numeri. Aumenta il passo o riduci l’intervallo."
+    }
+  }
+}
