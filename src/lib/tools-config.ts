@@ -56,6 +56,7 @@ export const toolsConfig: ToolCategory[] = [
     ['modular-inverse-calculator', 'hash'],
     ['fraction-calculator', 'hash'],
     ['descriptive-statistics', 'hash'],
+    ['weighted-average-calculator', 'hash'],
     ['iban-validator', 'hash'],
     ['coordinate-distance-calculator', 'map-pin'],
     ['geohash-converter', 'map-pin'],

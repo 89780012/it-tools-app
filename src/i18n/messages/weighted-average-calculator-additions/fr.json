@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "weighted-average-calculator": {
+      "name": "Calculatrice de moyenne pondérée",
+      "description": "Calculez la moyenne pondérée de valeurs associées à des poids et consultez la somme des poids.",
+      "meta": {
+        "title": "Calculatrice de moyenne pondérée",
+        "description": "Calculez une moyenne pondérée de notes, de mesures répétées ou de groupes de tailles différentes. Collez les valeurs et les poids, puis téléchargez le résultat.",
+        "keywords": "calcul moyenne pondérée, moyenne avec coefficients, notes et crédits, fréquences, moyennes de groupes"
+      },
+      "introduction": "Pondérez les notes par les crédits et les mesures répétées par leur fréquence. Pour réunir les moyennes de plusieurs groupes, prenez leurs effectifs comme poids. Plus le poids est grand, plus la valeur influe sur le résultat.",
+      "usage": [
+        "Dans Valeurs et poids, collez une paire par ligne en commençant par la valeur. Séparez les deux nombres par une espace, une tabulation ou un point-virgule. Cliquez sur Charger un exemple pour voir le format.",
+        "Cliquez sur Calculer pour afficher la moyenne pondérée, la somme des poids et le nombre de paires. Si une erreur signale une ligne, corrigez-la puis relancez le calcul.",
+        "Enregistrez le résultat avec Copier ou Télécharger. Cliquez sur Vider pour commencer un nouveau calcul."
+      ],
+      "faq": [
+        { "question": "La somme des poids doit-elle valoir 100 ?", "answer": "Toute somme positive convient. La calculatrice multiplie chaque valeur par son poids, puis divise la somme des produits par la somme des poids. Des poids de 2 et 3 donnent la même moyenne que 40 et 60." },
+        { "question": "Peut-on saisir des valeurs négatives ou des poids nuls ?", "answer": "Les valeurs vont de −1 milliard à 1 milliard et les poids de 0 à 1 milliard. Une paire de poids nul est comptée et sa contribution au calcul est nulle. Au moins un poids doit être positif." },
+        { "question": "Quels formats et quelles limites faut-il respecter ?", "answer": "Saisissez jusqu’à six décimales avec un point ou une virgule, sans séparateur de milliers. Les lignes vides sont ignorées dans le calcul. La saisie est limitée à 1 000 lignes et 50 000 caractères. La moyenne est arrondie à six décimales, en s’éloignant de zéro à mi-chemin." }
+      ]
+    }
+  },
+  "weightedAverage": {
+    "pairs": "Valeurs et poids",
+    "hint": "Saisissez une valeur et son poids par ligne, par exemple 80 2. Séparez-les par une espace, une tabulation ou un point-virgule.",
+    "calculate": "Calculer",
+    "average": "Moyenne pondérée",
+    "totalWeight": "Somme des poids",
+    "count": "Nombre de paires",
+    "emptyResult": "Saisissez vos données, puis cliquez sur Calculer pour voir le résultat.",
+    "precision": "La moyenne pondérée est arrondie à six décimales.",
+    "copyError": "Impossible de copier le rapport. Utilisez Télécharger pour l’enregistrer.",
+    "errors": {
+      "pair": "Ligne {line} : saisissez exactement une valeur et un poids.",
+      "value": "Ligne {line} : saisissez une valeur entre −1 milliard et 1 milliard, avec au plus six décimales.",
+      "weight": "Ligne {line} : saisissez un poids entre 0 et 1 milliard, avec au plus six décimales.",
+      "length": "La saisie ne doit pas dépasser 50 000 caractères.",
+      "lines": "La saisie ne doit pas dépasser 1 000 lignes, lignes vides comprises.",
+      "empty": "Saisissez au moins une paire composée d’une valeur et d’un poids.",
+      "zeroWeight": "Au moins un poids doit être supérieur à zéro."
+    }
+  }
+}

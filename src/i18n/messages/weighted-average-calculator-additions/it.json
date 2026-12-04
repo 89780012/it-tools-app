@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "weighted-average-calculator": {
+      "name": "Calcolatore della media ponderata",
+      "description": "Calcola la media ponderata di valori associati a pesi e visualizza la somma dei pesi.",
+      "meta": {
+        "title": "Calcolatore della media ponderata",
+        "description": "Calcola la media ponderata di voti, osservazioni ripetute o gruppi di dimensioni diverse. Incolla i valori con i relativi pesi e scarica il risultato.",
+        "keywords": "calcolo media ponderata, media voti per crediti, pesi e frequenze, medie di gruppi"
+      },
+      "introduction": "Usa i crediti per ponderare i voti e le frequenze per riassumere osservazioni ripetute. Per combinare le medie di più gruppi, usa come peso il numero di elementi di ciascun gruppo. Un peso maggiore dà al valore più influenza sul risultato.",
+      "usage": [
+        "In Valori e pesi, incolla una coppia per riga indicando prima il valore. Separa i due numeri con uno spazio, una tabulazione o un punto e virgola. Seleziona Carica esempio per provare il formato.",
+        "Seleziona Calcola per vedere la media ponderata, la somma dei pesi e il numero di coppie. Se un errore indica una riga, correggila e ripeti il calcolo.",
+        "Salva il risultato con Copia o Scarica. Seleziona Svuota per iniziare un nuovo calcolo."
+      ],
+      "faq": [
+        { "question": "La somma dei pesi deve essere pari a 100?", "answer": "Va bene qualsiasi somma positiva. Il calcolatore moltiplica ogni valore per il suo peso e divide la somma dei prodotti per la somma dei pesi. I pesi 2 e 3 danno la stessa media dei pesi 40 e 60." },
+        { "question": "Posso usare valori negativi o pesi pari a zero?", "answer": "I valori possono andare da −1 miliardo a 1 miliardo e i pesi da 0 a 1 miliardo. Una coppia con peso zero viene contata e contribuisce zero al calcolo. Almeno un peso deve essere positivo." },
+        { "question": "Quali sono i formati e i limiti di immissione?", "answer": "Usa fino a sei cifre decimali con il punto o la virgola e ometti i separatori delle migliaia. Le righe vuote vengono ignorate nel calcolo. Puoi inserire fino a 1.000 righe e 50.000 caratteri. La media viene arrotondata a sei decimali e i valori esattamente a metà vengono arrotondati allontanandosi da zero." }
+      ]
+    }
+  },
+  "weightedAverage": {
+    "pairs": "Valori e pesi",
+    "hint": "Inserisci un valore e il suo peso per riga, ad esempio 80 2. Separali con uno spazio, una tabulazione o un punto e virgola.",
+    "calculate": "Calcola",
+    "average": "Media ponderata",
+    "totalWeight": "Somma dei pesi",
+    "count": "Numero di coppie",
+    "emptyResult": "Inserisci i dati e seleziona Calcola per vedere il risultato.",
+    "precision": "La media ponderata è arrotondata a sei decimali.",
+    "copyError": "Impossibile copiare il resoconto. Usa Scarica per salvarlo.",
+    "errors": {
+      "pair": "La riga {line} deve contenere esattamente un valore e un peso.",
+      "value": "Nella riga {line} inserisci un valore tra −1 miliardo e 1 miliardo con al massimo sei decimali.",
+      "weight": "Nella riga {line} inserisci un peso tra 0 e 1 miliardo con al massimo sei decimali.",
+      "length": "Inserisci al massimo 50.000 caratteri.",
+      "lines": "Inserisci al massimo 1.000 righe, comprese quelle vuote.",
+      "empty": "Inserisci almeno una coppia di valore e peso.",
+      "zeroWeight": "Almeno un peso deve essere maggiore di zero."
+    }
+  }
+}

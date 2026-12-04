@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "weighted-average-calculator": {
+      "name": "Rechner für den gewichteten Durchschnitt",
+      "description": "Berechne den gewichteten Mittelwert aus Wertepaaren und prüfe die Summe der Gewichte.",
+      "meta": {
+        "title": "Rechner für den gewichteten Durchschnitt",
+        "description": "Berechne gewichtete Durchschnitte für Noten, wiederholte Messwerte oder ungleich große Gruppen. Füge Werte mit Gewichten ein und lade das Ergebnis herunter.",
+        "keywords": "gewichteter Durchschnitt, gewichtetes Mittel berechnen, Notendurchschnitt Leistungspunkte, Häufigkeit, Gruppenmittelwerte"
+      },
+      "introduction": "Gewichte Kursnoten nach Leistungspunkten oder wiederholte Messwerte nach ihrer Häufigkeit. Um Durchschnitte mehrerer Gruppen zusammenzufassen, verwende die jeweilige Gruppengröße als Gewicht. Je größer das Gewicht, desto stärker beeinflusst der Wert das Ergebnis.",
+      "usage": [
+        "Füge unter „Werte und Gewichte“ pro Zeile ein Paar ein, zuerst den Wert. Trenne die Zahlen mit einem Leerzeichen, Tabulator oder Semikolon. „Beispiel laden“ zeigt das passende Format.",
+        "Wähle „Berechnen“, um den gewichteten Durchschnitt, die Summe der Gewichte und die Anzahl der Paare zu sehen. Korrigiere bei einem Fehler die angegebene Zeile und berechne erneut.",
+        "Speichere das Ergebnis mit „Kopieren“ oder „Herunterladen“. Wähle „Leeren“, um eine neue Berechnung zu beginnen."
+      ],
+      "faq": [
+        { "question": "Müssen sich die Gewichte zu 100 addieren?", "answer": "Jede positive Summe ist möglich. Der Rechner multipliziert jeden Wert mit seinem Gewicht und teilt die Summe dieser Produkte durch die Summe der Gewichte. Die Gewichte 2 und 3 ergeben denselben Durchschnitt wie 40 und 60." },
+        { "question": "Sind negative Werte oder Gewichte von null erlaubt?", "answer": "Werte dürfen zwischen −1 Milliarde und 1 Milliarde liegen, Gewichte zwischen 0 und 1 Milliarde. Ein Paar mit Gewicht null wird mitgezählt und trägt nichts zur Berechnung bei. Mindestens ein Gewicht muss positiv sein." },
+        { "question": "Welche Zahlenformate und Grenzen gelten?", "answer": "Verwende bis zu sechs Nachkommastellen mit Punkt oder Komma und lasse Tausendertrennzeichen weg. Leerzeilen fließen nicht in die Berechnung ein. Die Eingabe ist auf 1.000 Zeilen und 50.000 Zeichen begrenzt. Der Durchschnitt wird auf sechs Nachkommastellen gerundet, bei exakter Hälfte von null weg." }
+      ]
+    }
+  },
+  "weightedAverage": {
+    "pairs": "Werte und Gewichte",
+    "hint": "Gib pro Zeile einen Wert und sein Gewicht ein, etwa 80 2. Trenne die Zahlen mit einem Leerzeichen, Tabulator oder Semikolon.",
+    "calculate": "Berechnen",
+    "average": "Gewichteter Durchschnitt",
+    "totalWeight": "Summe der Gewichte",
+    "count": "Anzahl der Paare",
+    "emptyResult": "Gib die Daten ein und wähle „Berechnen“, um das Ergebnis zu sehen.",
+    "precision": "Der gewichtete Durchschnitt wird auf sechs Nachkommastellen gerundet.",
+    "copyError": "Der Bericht konnte nicht kopiert werden. Speichere ihn mit „Herunterladen“.",
+    "errors": {
+      "pair": "Zeile {line} muss genau einen Wert und ein Gewicht enthalten.",
+      "value": "Gib in Zeile {line} einen Wert zwischen −1 Milliarde und 1 Milliarde mit bis zu sechs Nachkommastellen ein.",
+      "weight": "Gib in Zeile {line} ein Gewicht zwischen 0 und 1 Milliarde mit bis zu sechs Nachkommastellen ein.",
+      "length": "Gib höchstens 50.000 Zeichen ein.",
+      "lines": "Gib höchstens 1.000 Zeilen einschließlich Leerzeilen ein.",
+      "empty": "Gib mindestens ein Paar aus Wert und Gewicht ein.",
+      "zeroWeight": "Mindestens ein Gewicht muss größer als null sein."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "weighted-average-calculator": {
+      "name": "Calculadora de media ponderada",
+      "description": "Calcula la media ponderada de pares de valores y pesos y consulta la suma de los pesos.",
+      "meta": {
+        "title": "Calculadora de media ponderada",
+        "description": "Calcula medias ponderadas de notas, observaciones repetidas o grupos de distinto tamaño. Pega los valores y sus pesos y descarga el resultado.",
+        "keywords": "calculadora de media ponderada, promedio ponderado, notas por créditos, frecuencias, medias de grupos"
+      },
+      "introduction": "Usa los créditos como pesos de las notas, las frecuencias de las observaciones repetidas o el tamaño de cada grupo para combinar sus medias. Cuanto mayor es el peso, más influye el valor en el resultado.",
+      "usage": [
+        "En Valores y pesos, pega un par por línea, con el valor primero. Separa los números con un espacio, una tabulación o un punto y coma. Pulsa Cargar ejemplo para ver el formato.",
+        "Pulsa Calcular para ver la media ponderada, la suma de los pesos y el número de pares. Si un error indica una línea, corrígela y vuelve a calcular.",
+        "Guarda el resultado con Copiar o Descargar. Pulsa Vaciar para empezar otro cálculo."
+      ],
+      "faq": [
+        { "question": "¿Los pesos tienen que sumar 100?", "answer": "Sirve cualquier suma positiva. La calculadora multiplica cada valor por su peso y divide la suma de esos productos entre la suma de los pesos. Usar pesos de 2 y 3 da la misma media que usar 40 y 60." },
+        { "question": "¿Puedo usar valores negativos o pesos de cero?", "answer": "Los valores pueden ir de −1000 millones a 1000 millones y los pesos de 0 a 1000 millones. Un par con peso cero cuenta como par y aporta cero al cálculo. Al menos un peso debe ser positivo." },
+        { "question": "¿Qué formato y límites se admiten?", "answer": "Usa hasta seis decimales separados por punto o coma y omite el separador de miles. Las líneas vacías se omiten del cálculo. La entrada admite hasta 1000 líneas y 50 000 caracteres. La media se redondea a seis decimales y los empates se resuelven alejándose de cero." }
+      ]
+    }
+  },
+  "weightedAverage": {
+    "pairs": "Valores y pesos",
+    "hint": "Introduce un valor y su peso por línea, por ejemplo 80 2. Sepáralos con un espacio, una tabulación o un punto y coma.",
+    "calculate": "Calcular",
+    "average": "Media ponderada",
+    "totalWeight": "Suma de los pesos",
+    "count": "Número de pares",
+    "emptyResult": "Introduce los datos y pulsa Calcular para ver el resultado.",
+    "precision": "La media ponderada se redondea a seis decimales.",
+    "copyError": "No se pudo copiar el informe. Usa Descargar para guardarlo.",
+    "errors": {
+      "pair": "Línea {line}: introduce exactamente un valor y un peso.",
+      "value": "Línea {line}: introduce un valor entre −1000 millones y 1000 millones con hasta seis decimales.",
+      "weight": "Línea {line}: introduce un peso entre 0 y 1000 millones con hasta seis decimales.",
+      "length": "Introduce como máximo 50 000 caracteres.",
+      "lines": "Introduce como máximo 1000 líneas, incluidas las vacías.",
+      "empty": "Introduce al menos un par de valor y peso.",
+      "zeroWeight": "Al menos un peso debe ser mayor que cero."
+    }
+  }
+}

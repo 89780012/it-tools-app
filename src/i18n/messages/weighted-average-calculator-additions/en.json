@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "weighted-average-calculator": {
+      "name": "Weighted Average Calculator",
+      "description": "Calculate a weighted mean from value and weight pairs and see the total weight used.",
+      "meta": {
+        "title": "Weighted Average Calculator",
+        "description": "Calculate a weighted average for grades, repeated observations or groups of unequal sizes. Paste value and weight pairs and download the result.",
+        "keywords": "weighted average calculator, weighted mean, credit-weighted grades, frequency weights, group averages"
+      },
+      "introduction": "Use credits as weights for course grades, frequencies for repeated observations, or group sizes to combine group averages. Each value contributes in proportion to its weight.",
+      "usage": [
+        "In Values and weights, paste one pair per line with the value first. Separate the two numbers with a space, tab or semicolon. Select Load example to try the format.",
+        "Select Calculate to see the weighted average, total weight and number of pairs. If an error names a line, correct that line and calculate again.",
+        "Use Copy or Download to save the result. Select Clear to start a new calculation."
+      ],
+      "faq": [
+        { "question": "Do the weights have to add up to 100?", "answer": "Any positive total works. The calculator divides the sum of each value times its weight by the sum of the weights. Weights of 2 and 3 give the same average as 40 and 60." },
+        { "question": "Can I enter negative values or zero weights?", "answer": "Values can range from −1 billion to 1 billion and weights from 0 to 1 billion. A zero-weight pair counts toward the pair count and contributes zero to the calculation. At least one weight must be positive." },
+        { "question": "What number format and limits apply?", "answer": "Use up to six decimal places with a decimal point or comma and omit grouping separators. Blank lines are ignored in the calculation. Input is limited to 1,000 lines and 50,000 characters. The average is rounded to six decimal places, with ties rounded away from zero." }
+      ]
+    }
+  },
+  "weightedAverage": {
+    "pairs": "Values and weights",
+    "hint": "Enter one value and weight per line, for example 80 2. Use a space, tab or semicolon between them.",
+    "calculate": "Calculate",
+    "average": "Weighted average",
+    "totalWeight": "Total weight",
+    "count": "Number of pairs",
+    "emptyResult": "Enter your data and select Calculate to see the result.",
+    "precision": "The weighted average is rounded to six decimal places.",
+    "copyError": "Could not copy the report. Use Download to save it.",
+    "errors": {
+      "pair": "Line {line}: enter exactly one value and one weight.",
+      "value": "Line {line}: enter a value from −1 billion to 1 billion with up to six decimal places.",
+      "weight": "Line {line}: enter a weight from 0 to 1 billion with up to six decimal places.",
+      "length": "Use no more than 50,000 characters.",
+      "lines": "Use no more than 1,000 lines, including blank lines.",
+      "empty": "Enter at least one value and weight pair.",
+      "zeroWeight": "At least one weight must be greater than zero."
+    }
+  }
+}
