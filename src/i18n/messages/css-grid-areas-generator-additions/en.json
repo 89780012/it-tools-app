@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-grid-areas-generator": {
+      "name": "CSS Grid Areas Generator",
+      "description": "Turn a text grid into CSS named areas. Preview the layout and check that every area is rectangular.",
+      "introduction": "Sketch the zones of a dashboard or page before writing the stylesheet. Repeating a name makes that zone span several cells, so you can check the footprint of a sidebar, header or content panel in the preview.",
+      "usage": [
+        "Enter one row per line in Layout rows or select Load example.",
+        "Select Generate CSS to check the layout and see the Grid preview and Generated CSS.",
+        "Select Copy or Download, then use the classes from the CSS in your markup. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How do I mark a span or leave an empty cell?",
+          "answer": "Repeat the same case-sensitive name in every cell of a single rectangle. Use a single dot (.) for an empty cell. Each nonblank line must have the same number of cells."
+        },
+        {
+          "question": "Which names and grid sizes are accepted?",
+          "answer": "Start a name with an ASCII letter or an underscore. Use up to 32 ASCII letters, digits, underscores or hyphens in total. Reserved CSS names such as auto and span are rejected. The grid can have up to 12 rows and 12 columns."
+        },
+        {
+          "question": "How do I apply the generated stylesheet?",
+          "answer": "Add the layout-grid class to the container and give one direct child the matching class for each area you use. The generated columns have equal widths and the rows size to content. The preview reads left to right. In your page, placement follows the container’s writing direction."
+        }
+      ],
+      "meta": {
+        "title": "CSS Grid Areas Generator",
+        "description": "Generate grid-template-areas rules from a text grid, validate rows and rectangular areas, preview the layout and download the CSS.",
+        "keywords": "CSS grid generator, grid-template-areas, grid-area, named grid areas, CSS layout preview, rectangular grid areas"
+      }
+    }
+  },
+  "cssGridAreas": {
+    "layout": "Layout rows",
+    "hint": "Enter one row per line and separate cells with spaces or tabs. Use a dot (.) for an empty cell. Blank lines are ignored.",
+    "generate": "Generate CSS",
+    "preview": "Grid preview",
+    "css": "Generated CSS",
+    "summary": "Rows: {rows} · Columns: {columns}",
+    "emptyResult": "Generate CSS to see the preview and stylesheet.",
+    "errors": {
+      "empty": "Enter at least one layout row.",
+      "tooLong": "Keep the input within 8,192 UTF-16 code units.",
+      "rows": "Use at most 12 nonblank rows.",
+      "columns": "Line {line} has more than 12 columns.",
+      "width": "Line {line} must have the same number of cells as the first nonblank line.",
+      "name": "Line {line}, column {column} uses an invalid or reserved name. Enter a valid name or a dot (.).",
+      "rectangle": "Area {name} must fill a single rectangle."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-grid-areas-generator": {
+      "name": "Generador de áreas de CSS Grid",
+      "description": "Convierte una cuadrícula de texto en áreas con nombre de CSS. Previsualiza el diseño y comprueba que cada área sea rectangular.",
+      "introduction": "Esboza la estructura de una página o un panel antes de escribir la hoja de estilos. Repite un nombre en varias celdas y comprueba en la vista previa cuánto espacio ocuparán la cabecera, la barra lateral o el contenido.",
+      "usage": [
+        "Escribe una fila por línea en «Filas del diseño» o pulsa «Cargar ejemplo».",
+        "Pulsa «Generar CSS» para comprobar el diseño y ver la vista previa de la cuadrícula y el CSS generado.",
+        "Pulsa «Copiar» o «Descargar» y usa en el HTML las clases del CSS. Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo extiendo un área o dejo una celda vacía?",
+          "answer": "Repite el mismo nombre en todas las celdas de un único rectángulo. Se distinguen mayúsculas y minúsculas. Usa un punto (.) para una celda vacía. Las líneas no vacías deben tener el mismo número de celdas."
+        },
+        {
+          "question": "¿Qué nombres y dimensiones se admiten?",
+          "answer": "El nombre empieza por una letra ASCII o un guion bajo. Puede tener hasta 32 caracteres entre letras ASCII, cifras, guiones y guiones bajos. Se excluyen los nombres reservados por CSS, como auto y span. El límite es de 12 filas y 12 columnas."
+        },
+        {
+          "question": "¿Cómo aplico la hoja de estilos generada?",
+          "answer": "Añade la clase layout-grid al contenedor y asigna a un hijo directo la clase correspondiente a cada área que uses. Las columnas tienen el mismo ancho y las filas se ajustan al contenido. La vista previa va de izquierda a derecha. En la página, la colocación sigue la dirección de escritura del contenedor."
+        }
+      ],
+      "meta": {
+        "title": "Generador de áreas de CSS Grid",
+        "description": "Genera reglas grid-template-areas a partir de texto, comprueba las filas y las áreas rectangulares, previsualiza la cuadrícula y descarga el CSS.",
+        "keywords": "generador CSS Grid, grid-template-areas, grid-area, áreas con nombre, diseño de cuadrícula, vista previa CSS"
+      }
+    }
+  },
+  "cssGridAreas": {
+    "layout": "Filas del diseño",
+    "hint": "Escribe una fila por línea y separa las celdas con espacios o tabulaciones. Un punto (.) representa una celda vacía. Se omiten las líneas en blanco.",
+    "generate": "Generar CSS",
+    "preview": "Vista previa de la cuadrícula",
+    "css": "CSS generado",
+    "summary": "Filas: {rows} · Columnas: {columns}",
+    "emptyResult": "Genera el CSS para ver la cuadrícula y la hoja de estilos.",
+    "errors": {
+      "empty": "Escribe al menos una fila.",
+      "tooLong": "El texto admite hasta 8192 unidades de código UTF-16.",
+      "rows": "Usa como máximo 12 filas no vacías.",
+      "columns": "La línea {line} tiene más de 12 columnas.",
+      "width": "La línea {line} debe tener el mismo número de celdas que la primera línea no vacía.",
+      "name": "La línea {line}, columna {column}, contiene un nombre no válido o reservado. Escribe un nombre válido o un punto (.).",
+      "rectangle": "El área {name} debe ocupar un único rectángulo completo."
+    }
+  }
+}

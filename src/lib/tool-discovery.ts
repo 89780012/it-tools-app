@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'css-grid-areas-generator': 'css grid template areas named areas visual layout grid area 网格布局 命名区域 区域模板',
   'spreadsheet-column-converter': 'Excel XFD A1 spreadsheet column letter column number column index range 表格列号 列字母 列标 列序号 列范围',
   'csv-splitter': 'CSV split by rows chunk batch upload CSV ZIP CSV 拆分 分批 分割 按行拆表',
   'csv-unpivot': 'CSV wide to long melt reshape columns to rows normalize denormalized spreadsheet 宽表转长表 逆透视 取消透视 列转行',
@@ -116,6 +117,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['css-grid-areas-generator', 'css-formatter', 'css-transform-matrix', 'css-clamp-generator'],
   ['levenshtein-calculator', 'text-diff', 'unicode-inspector', 'unicode-normalizer', 'text-batch-processor'],
   ['unicode-inspector', 'unicode-normalizer', 'hex-encoder-decoder', 'string-escape', 'text-diff'],
   ['ipv4-cidr-subtractor', 'ipv4-cidr-aggregator', 'subnet-calculator', 'ipv6-subnet-calculator', 'firewall-cheatsheet'],

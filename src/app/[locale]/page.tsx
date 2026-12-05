@@ -17,6 +17,8 @@ import { Link } from '@/i18n/navigation'
 import { toolIconMap } from '@/components/app-sidebar'
 
 type ToolView = 'all' | 'favorites' | 'recent'
+const categoryButtonClassName =
+  'max-sm:h-auto max-sm:min-h-8 max-sm:min-w-0 max-sm:justify-start max-sm:whitespace-normal max-sm:break-words max-sm:px-2 max-sm:py-1 max-sm:text-start max-sm:text-xs'
 
 export default function Home() {
   const t = useTranslations()
@@ -47,7 +49,7 @@ export default function Home() {
       (tool) =>
         (!selectedCategory || tool.category === selectedCategory) &&
         (view !== 'favorites' || favorites.includes(tool.id)) &&
-        matchesTool(tool, query, t),
+        (!query || matchesTool(tool, query, t)),
     )
   }, [searchQuery, selectedCategory, t, favorites, recent, view])
   const pageSize = 36
@@ -131,12 +133,13 @@ export default function Home() {
         </p>
       )}
       <div
-        className="flex flex-wrap gap-2"
+        className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap sm:gap-2"
         role="group"
         aria-label={t('home.all_categories')}
       >
         <Button
           size="sm"
+          className={categoryButtonClassName}
           variant={selectedCategory === null ? 'secondary' : 'ghost'}
           aria-pressed={selectedCategory === null}
           onClick={() => setSelectedCategory(null)}
@@ -147,6 +150,7 @@ export default function Home() {
           <Button
             size="sm"
             key={category.id}
+            className={categoryButtonClassName}
             data-testid={`category-${category.id}`}
             variant={selectedCategory === category.id ? 'secondary' : 'ghost'}
             aria-pressed={selectedCategory === category.id}

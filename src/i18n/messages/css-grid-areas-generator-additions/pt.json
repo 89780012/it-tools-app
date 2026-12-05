@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-grid-areas-generator": {
+      "name": "Gerador de áreas do CSS Grid",
+      "description": "Converta uma grade de texto em áreas nomeadas do CSS, visualize o layout e verifique se cada área é retangular.",
+      "introduction": "Esboce uma página ou um painel antes de escrever a folha de estilos. Repita um nome em várias células para conferir na prévia o espaço ocupado pelo cabeçalho, pela barra lateral ou pelo conteúdo.",
+      "usage": [
+        "Digite uma linha da grade por linha de texto em «Linhas do layout» ou selecione «Carregar exemplo».",
+        "Selecione «Gerar CSS» para validar o layout e conferir a prévia da grade e o CSS gerado.",
+        "Selecione «Copiar» ou «Transferir» e use no HTML as classes do CSS. Selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Como estender uma área ou deixar uma célula vazia?",
+          "answer": "Repita o mesmo nome em todas as células de um único retângulo. Maiúsculas e minúsculas são distintas. Use um ponto (.) para uma célula vazia. Todas as linhas preenchidas devem ter a mesma quantidade de células."
+        },
+        {
+          "question": "Quais nomes e dimensões são aceitos?",
+          "answer": "O nome começa com uma letra ASCII ou um sublinhado. Use até 32 caracteres no total entre letras ASCII, dígitos, sublinhados e hífens. Nomes reservados do CSS, como auto e span, são excluídos. O limite é de 12 linhas e 12 colunas."
+        },
+        {
+          "question": "Como aplicar a folha de estilos gerada?",
+          "answer": "Adicione a classe layout-grid ao contêiner e a classe correspondente a um filho direto para cada área utilizada. As colunas têm a mesma largura e as linhas se ajustam ao conteúdo. A prévia vai da esquerda para a direita. Na página, o posicionamento segue a direção de escrita do contêiner."
+        }
+      ],
+      "meta": {
+        "title": "Gerador de áreas do CSS Grid",
+        "description": "Gere regras grid-template-areas a partir de texto, valide linhas e áreas retangulares, visualize a grade e baixe o CSS.",
+        "keywords": "gerador CSS Grid, grid-template-areas, grid-area, áreas nomeadas, layout de grade, prévia CSS"
+      }
+    }
+  },
+  "cssGridAreas": {
+    "layout": "Linhas do layout",
+    "hint": "Digite uma linha da grade por linha de texto, separando as células com espaços ou tabulações. Use um ponto (.) para uma célula vazia. Linhas em branco são ignoradas.",
+    "generate": "Gerar CSS",
+    "preview": "Prévia da grade",
+    "css": "CSS gerado",
+    "summary": "Linhas: {rows} · Colunas: {columns}",
+    "emptyResult": "Gere o CSS para visualizar a grade e a folha de estilos.",
+    "errors": {
+      "empty": "Digite pelo menos uma linha.",
+      "tooLong": "O texto pode ter até 8192 unidades de código UTF-16.",
+      "rows": "Use no máximo 12 linhas não vazias.",
+      "columns": "A linha {line} tem mais de 12 colunas.",
+      "width": "A linha {line} deve ter a mesma quantidade de células da primeira linha não vazia.",
+      "name": "Na linha {line}, coluna {column}, há um nome inválido ou reservado. Digite um nome válido ou um ponto (.).",
+      "rectangle": "A área {name} deve preencher um único retângulo."
+    }
+  }
+}

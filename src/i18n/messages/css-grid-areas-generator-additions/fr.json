@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-grid-areas-generator": {
+      "name": "Générateur de zones CSS Grid",
+      "description": "Transformez une grille de texte en zones CSS nommées, prévisualisez la disposition et vérifiez que chaque zone est rectangulaire.",
+      "introduction": "Esquissez une page ou un tableau de bord avant de rédiger la feuille de style. Répétez un nom sur plusieurs cellules pour visualiser la place occupée par l’en-tête, la barre latérale ou le contenu.",
+      "usage": [
+        "Saisissez une rangée par ligne dans « Rangées de la grille » ou choisissez « Charger un exemple ».",
+        "Cliquez sur « Générer le CSS » pour valider la disposition et consulter l’aperçu de la grille et le CSS généré.",
+        "Utilisez « Copier » ou « Télécharger », puis ajoutez les classes CSS au HTML. Choisissez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment étendre une zone ou laisser une cellule vide ?",
+          "answer": "Répétez exactement le même nom dans toutes les cellules d’un seul rectangle. La casse compte. Un point (.) indique une cellule vide. Les lignes non vides doivent avoir le même nombre de cellules."
+        },
+        {
+          "question": "Quels noms et dimensions sont acceptés ?",
+          "answer": "Un nom commence par une lettre ASCII ou un tiret bas. Il contient au plus 32 lettres ASCII, chiffres, tirets ou tirets bas. Les noms CSS réservés comme auto et span sont exclus. La grille est limitée à 12 rangées et 12 colonnes."
+        },
+        {
+          "question": "Comment appliquer la feuille de style générée ?",
+          "answer": "Ajoutez la classe layout-grid au conteneur et la classe correspondante à un enfant direct pour chaque zone utilisée. Les colonnes ont la même largeur et les rangées s’ajustent au contenu. L’aperçu se lit de gauche à droite. Sur la page, le placement suit le sens d’écriture du conteneur."
+        }
+      ],
+      "meta": {
+        "title": "Générateur de zones CSS Grid",
+        "description": "Créez des règles grid-template-areas à partir de texte, validez les zones rectangulaires, prévisualisez le résultat et téléchargez le CSS.",
+        "keywords": "générateur CSS Grid, grid-template-areas, grid-area, zones nommées, grille CSS, aperçu de disposition"
+      }
+    }
+  },
+  "cssGridAreas": {
+    "layout": "Rangées de la grille",
+    "hint": "Saisissez une rangée par ligne. Séparez les cellules par des espaces ou des tabulations. Un point (.) représente une cellule vide. Les lignes vides sont ignorées.",
+    "generate": "Générer le CSS",
+    "preview": "Aperçu de la grille",
+    "css": "CSS généré",
+    "summary": "Rangées : {rows} · Colonnes : {columns}",
+    "emptyResult": "Générez le CSS pour voir l’aperçu et la feuille de style.",
+    "errors": {
+      "empty": "Saisissez au moins une rangée.",
+      "tooLong": "La saisie est limitée à 8 192 unités de code UTF-16.",
+      "rows": "Saisissez au maximum 12 rangées non vides.",
+      "columns": "La ligne {line} contient plus de 12 colonnes.",
+      "width": "La ligne {line} doit avoir autant de cellules que la première ligne non vide.",
+      "name": "La ligne {line}, colonne {column}, contient un nom invalide ou réservé. Saisissez un nom valide ou un point (.).",
+      "rectangle": "La zone {name} doit remplir un seul rectangle."
+    }
+  }
+}

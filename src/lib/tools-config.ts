@@ -161,6 +161,7 @@ export const toolsConfig: ToolCategory[] = [
     ['password-generator', 'key'],
   ]),
   category('frontend', 'frontend', 'palette', [
+    ['css-grid-areas-generator', 'grid-3x3'],
     ['css-transform-matrix', 'grid-3x3'],
     ['data-url-parser', 'file-code'],
     ['mailto-link-builder', 'link'],

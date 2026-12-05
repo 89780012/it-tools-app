@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-grid-areas-generator": {
+      "name": "Generatore di aree CSS Grid",
+      "description": "Trasforma una griglia di testo in aree CSS con nome. Guarda l’anteprima e verifica che ogni area sia rettangolare.",
+      "introduction": "Abbozza la struttura di una pagina o di una dashboard prima di scrivere il foglio di stile. Ripeti un nome in più celle per verificare quanto spazio occupano l’intestazione, la barra laterale o il contenuto.",
+      "usage": [
+        "Inserisci una riga per linea in «Righe del layout» oppure seleziona «Carica esempio».",
+        "Seleziona «Genera CSS» per controllare il layout e vedere l’anteprima della griglia e il CSS generato.",
+        "Seleziona «Copia» o «Scarica» e usa le classi del CSS nel codice HTML. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come estendo un’area o lascio una cella vuota?",
+          "answer": "Ripeti lo stesso nome in tutte le celle di un unico rettangolo. Maiuscole e minuscole sono distinte. Usa un singolo punto (.) per una cella vuota. Le righe non vuote devono avere lo stesso numero di celle."
+        },
+        {
+          "question": "Quali nomi e dimensioni sono ammessi?",
+          "answer": "Il nome inizia con una lettera ASCII o un trattino basso. Può contenere fino a 32 caratteri tra lettere ASCII, cifre, trattini e trattini bassi. Sono esclusi i nomi CSS riservati come auto e span. La griglia può avere fino a 12 righe e 12 colonne."
+        },
+        {
+          "question": "Come applico il foglio di stile generato?",
+          "answer": "Assegna la classe layout-grid al contenitore e la classe corrispondente a un figlio diretto per ogni area che usi. Le colonne hanno la stessa larghezza e le righe si adattano al contenuto. L’anteprima si legge da sinistra a destra. Nella pagina si segue la direzione di scrittura del contenitore."
+        }
+      ],
+      "meta": {
+        "title": "Generatore di aree CSS Grid",
+        "description": "Genera regole grid-template-areas da una griglia di testo, controlla righe e aree rettangolari, esamina l’anteprima e scarica il CSS.",
+        "keywords": "generatore CSS Grid, grid-template-areas, grid-area, aree con nome, griglia CSS, anteprima layout"
+      }
+    }
+  },
+  "cssGridAreas": {
+    "layout": "Righe del layout",
+    "hint": "Inserisci una riga della griglia per linea e separa le celle con spazi o tabulazioni. Usa un punto (.) per una cella vuota. Le righe vuote vengono ignorate.",
+    "generate": "Genera CSS",
+    "preview": "Anteprima della griglia",
+    "css": "CSS generato",
+    "summary": "Righe: {rows} · Colonne: {columns}",
+    "emptyResult": "Genera il CSS per visualizzare l’anteprima e il foglio di stile.",
+    "errors": {
+      "empty": "Inserisci almeno una riga.",
+      "tooLong": "L’input può contenere al massimo 8192 unità di codice UTF-16.",
+      "rows": "Inserisci al massimo 12 righe non vuote.",
+      "columns": "La riga {line} ha più di 12 colonne.",
+      "width": "La riga {line} deve avere lo stesso numero di celle della prima riga non vuota.",
+      "name": "Alla riga {line}, colonna {column}, il nome non è valido o è riservato. Inserisci un nome valido o un punto (.).",
+      "rectangle": "L’area {name} deve riempire un solo rettangolo."
+    }
+  }
+}

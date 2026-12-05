@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-grid-areas-generator": {
+      "name": "Generator für benannte CSS-Grid-Bereiche",
+      "description": "Erzeuge benannte CSS-Grid-Bereiche aus einem Textraster. Prüfe die Anordnung in der Vorschau und erkenne Bereiche, die kein Rechteck bilden.",
+      "introduction": "Skizziere ein Dashboard oder eine Seite, bevor du das Stylesheet schreibst. Wenn ein Name in mehreren Zellen steht, zeigt die Vorschau, wie viele Zeilen und Spalten der Kopfbereich, die Seitenleiste oder der Inhalt belegt.",
+      "usage": [
+        "Gib unter „Layoutzeilen“ je eine Rasterzeile pro Textzeile ein oder wähle „Beispiel laden“.",
+        "Wähle „CSS erzeugen“, um den Entwurf zu prüfen und die Rastervorschau und das erzeugte CSS zu sehen.",
+        "Wähle „Kopieren“ oder „Herunterladen“ und verwende die CSS-Klassen im HTML. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wie fasse ich Zellen zusammen oder lasse sie frei?",
+          "answer": "Verwende in allen Zellen eines einzigen Rechtecks denselben Namen. Groß- und Kleinschreibung ist relevant. Ein einzelner Punkt (.) steht für eine freie Zelle. Alle nicht leeren Zeilen brauchen gleich viele Zellen."
+        },
+        {
+          "question": "Welche Namen und Rastergrößen sind möglich?",
+          "answer": "Ein Name beginnt mit einem ASCII-Buchstaben oder Unterstrich und darf bis zu 32 ASCII-Buchstaben, Ziffern, Unterstriche oder Bindestriche enthalten. Reservierte CSS-Namen wie auto und span sind ausgeschlossen. Das Raster darf bis zu 12 Zeilen und 12 Spalten haben."
+        },
+        {
+          "question": "Wie wende ich das erzeugte Stylesheet an?",
+          "answer": "Gib dem Container die Klasse layout-grid und einem direkten Kindelement je verwendetem Bereich die zugehörige Klasse. Alle Spalten sind gleich breit und die Zeilenhöhe richtet sich nach dem Inhalt. Die Vorschau läuft von links nach rechts. Auf der Seite gilt die Schreibrichtung des Containers."
+        }
+      ],
+      "meta": {
+        "title": "Generator für benannte CSS-Grid-Bereiche",
+        "description": "Erzeuge grid-template-areas aus einem Textraster, prüfe Zeilen und rechteckige Bereiche und lade das CSS mit Vorschau herunter.",
+        "keywords": "CSS-Grid-Generator, grid-template-areas, grid-area, benannte Rasterbereiche, Rasterlayout, CSS-Vorschau"
+      }
+    }
+  },
+  "cssGridAreas": {
+    "layout": "Layoutzeilen",
+    "hint": "Gib eine Rasterzeile pro Textzeile ein. Trenne Zellen durch Leerzeichen oder Tabulatoren. Ein Punkt (.) steht für eine freie Zelle. Leerzeilen werden übersprungen.",
+    "generate": "CSS erzeugen",
+    "preview": "Rastervorschau",
+    "css": "Erzeugtes CSS",
+    "summary": "Zeilen: {rows} · Spalten: {columns}",
+    "emptyResult": "Erzeuge CSS, um die Vorschau und das Stylesheet zu sehen.",
+    "errors": {
+      "empty": "Gib mindestens eine Layoutzeile ein.",
+      "tooLong": "Die Eingabe darf höchstens 8192 UTF-16-Codeeinheiten lang sein.",
+      "rows": "Gib höchstens 12 nicht leere Zeilen ein.",
+      "columns": "Zeile {line} enthält mehr als 12 Spalten.",
+      "width": "Zeile {line} muss so viele Zellen haben wie die erste nicht leere Zeile.",
+      "name": "In Zeile {line}, Spalte {column} steht ein ungültiger oder reservierter Name. Gib einen gültigen Namen oder einen Punkt (.) ein.",
+      "rectangle": "Der Bereich {name} muss genau ein Rechteck ausfüllen."
+    }
+  }
+}
