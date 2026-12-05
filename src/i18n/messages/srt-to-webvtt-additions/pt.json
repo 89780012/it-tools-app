@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "srt-to-webvtt": {
+      "name": "Conversor de SRT para WebVTT",
+      "description": "Converta legendas SubRip num ficheiro WebVTT para vídeos na web.",
+      "introduction": "Reutilize uma tradução existente numa faixa de legendas de um vídeo HTML. A conversão conserva os tempos de início e de fim e coloca os blocos por ordem cronológica para reprodução na web.",
+      "usage": [
+        "Cole o texto em Legendas SRT, selecione Abrir ficheiro SRT para ler um ficheiro UTF-8 local ou escolha Carregar exemplo.",
+        "Selecione Converter para WebVTT e verifique o número de blocos e o Resultado WebVTT.",
+        "Selecione Copiar para reutilizar o texto ou Transferir para guardar subtitles.vtt. Selecione Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Que formato SRT é aceite?",
+          "answer": "Separe os blocos numerados com linhas em branco. Cada bloco precisa de um número positivo com até nove algarismos, uma linha HH:MM:SS,mmm --> HH:MM:SS,mmm e pelo menos uma linha de texto. O fim tem de ser posterior ao início. O limite é de 1 000 blocos e 200 000 unidades de código UTF-16."
+        },
+        {
+          "question": "O que acontece às sobreposições, à numeração e à formatação?",
+          "answer": "As sobreposições e as quebras de linha são preservadas. Os blocos são ordenados por tempo de início e perdem a numeração SRT. Etiquetas como <i> e referências a caracteres já presentes aparecem como texto literal no leitor. As linhas de tempos com extensões de posicionamento são rejeitadas."
+        },
+        {
+          "question": "Como uso o ficheiro .vtt num site?",
+          "answer": "Sirva o ficheiro com o tipo text/vtt e coloque o URL no atributo src de <track> no vídeo HTML. Defina o idioma e o nome da faixa de acordo com as legendas."
+        }
+      ],
+      "meta": {
+        "title": "Conversor de SRT para WebVTT",
+        "description": "Converta legendas SRT para WebVTT no navegador. Valide os tempos, reveja o resultado e transfira um ficheiro .vtt para vídeos HTML.",
+        "keywords": "SRT para VTT, SubRip para WebVTT, conversor de legendas, legendas HTML5, faixa de legendas"
+      }
+    }
+  },
+  "srtToWebVtt": {
+    "source": "Legendas SRT",
+    "hint": "Cole blocos SubRip numerados ou abra um ficheiro .srt em UTF-8. Separe os blocos com linhas em branco.",
+    "file": "Abrir ficheiro SRT",
+    "convert": "Converter para WebVTT",
+    "output": "Resultado WebVTT",
+    "reading": "A ler o ficheiro de legendas…",
+    "summary": "Blocos convertidos: {count}",
+    "emptyResult": "Converta as legendas para ver o resultado WebVTT.",
+    "errors": {
+      "empty": "Introduza pelo menos um bloco de legendas SRT.",
+      "length": "O texto pode ter até 200 000 unidades de código UTF-16.",
+      "characters": "O texto contém um caráter de controlo não suportado ou uma sequência Unicode inválida.",
+      "count": "Use até 1 000 blocos de legendas.",
+      "format": "O bloco {cue} precisa de um número positivo, uma linha de tempos SubRip e texto.",
+      "order": "O fim do bloco {cue} tem de ser posterior ao início.",
+      "fileSize": "Escolha um ficheiro com até 600 000 bytes.",
+      "fileRead": "Não foi possível ler o ficheiro. Tente abri-lo novamente.",
+      "fileEncoding": "O ficheiro não contém UTF-8 válido. Guarde-o em UTF-8 ou cole o texto das legendas."
+    }
+  }
+}

@@ -6,6 +6,7 @@ test('catalog pages, category navigation and global search remain reachable', as
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/')
+  await expect(page.getByRole('main')).toHaveCount(1)
   const sidebar = page.locator('[data-slot="sidebar-container"]')
   await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(0)
   await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(Math.min(36, visibleTools.length))
@@ -43,6 +44,7 @@ test('catalog pages, category navigation and global search remain reachable', as
   await dialog.getByRole('textbox').fill(lastTool.id)
   await dialog.locator(`a[href="${lastTool.path}"]`).click()
   await expect(page).toHaveURL(new RegExp(`${lastTool.path}$`))
+  await expect(page.getByRole('main')).toHaveCount(1)
   await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', lastTool.path)
   expect(errors).toEqual([])
 })

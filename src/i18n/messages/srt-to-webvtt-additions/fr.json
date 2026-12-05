@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "srt-to-webvtt": {
+      "name": "Convertisseur SRT vers WebVTT",
+      "description": "Convertissez des sous-titres SubRip en fichier WebVTT pour une vidéo web.",
+      "introduction": "Réutilisez une traduction existante dans une piste de sous-titres pour une vidéo HTML. Le convertisseur conserve les heures de début et de fin et classe les sous-titres par ordre chronologique pour la lecture sur le web.",
+      "usage": [
+        "Collez le texte dans Sous-titres SRT, sélectionnez Ouvrir un fichier SRT pour lire un fichier UTF-8 local, ou choisissez Charger un exemple.",
+        "Sélectionnez Convertir en WebVTT, puis vérifiez le nombre de blocs et le Résultat WebVTT.",
+        "Sélectionnez Copier pour réutiliser le texte ou Télécharger pour enregistrer subtitles.vtt. Sélectionnez Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quel format SRT est accepté ?",
+          "answer": "Séparez les blocs numérotés par des lignes vides. Chaque bloc doit contenir un numéro positif de neuf chiffres au maximum, une ligne HH:MM:SS,mmm --> HH:MM:SS,mmm et au moins une ligne de texte. La fin doit suivre le début. Les limites sont de 1 000 blocs et 200 000 unités de code UTF-16."
+        },
+        {
+          "question": "Que deviennent les chevauchements, les numéros et la mise en forme ?",
+          "answer": "Les chevauchements et les retours à la ligne sont conservés. Les blocs sont triés par heure de début et les numéros SRT sont retirés. Les balises comme <i> et les références de caractères existantes apparaissent telles quelles dans le lecteur. Les lignes de minutage avec des paramètres de position sont refusées."
+        },
+        {
+          "question": "Comment utiliser le fichier .vtt sur un site ?",
+          "answer": "Servez le fichier avec le type text/vtt et indiquez son URL dans l’attribut src de <track> dans la vidéo HTML. Indiquez la langue et le libellé correspondant aux sous-titres."
+        }
+      ],
+      "meta": {
+        "title": "Convertisseur SRT vers WebVTT",
+        "description": "Convertissez des sous-titres SRT en WebVTT dans le navigateur. Vérifiez le minutage et téléchargez un fichier .vtt pour vidéo HTML.",
+        "keywords": "SRT vers VTT, SubRip vers WebVTT, convertir des sous-titres, sous-titres HTML5, piste de sous-titres"
+      }
+    }
+  },
+  "srtToWebVtt": {
+    "source": "Sous-titres SRT",
+    "hint": "Collez des blocs SubRip numérotés ou ouvrez un fichier .srt en UTF-8. Séparez les blocs par des lignes vides.",
+    "file": "Ouvrir un fichier SRT",
+    "convert": "Convertir en WebVTT",
+    "output": "Résultat WebVTT",
+    "reading": "Lecture du fichier de sous-titres…",
+    "summary": "Nombre de blocs convertis : {count}",
+    "emptyResult": "Convertissez les sous-titres pour voir le résultat WebVTT.",
+    "errors": {
+      "empty": "Saisissez au moins un bloc de sous-titres SRT.",
+      "length": "La saisie est limitée à 200 000 unités de code UTF-16.",
+      "characters": "La saisie contient un caractère de contrôle non pris en charge ou une séquence Unicode invalide.",
+      "count": "Utilisez au plus 1 000 blocs de sous-titres.",
+      "format": "Le bloc {cue} doit comporter un numéro positif, une ligne de minutage SubRip et du texte.",
+      "order": "La fin du bloc {cue} doit suivre son début.",
+      "fileSize": "Choisissez un fichier de 600 000 octets au maximum.",
+      "fileRead": "Impossible de lire le fichier. Essayez de le rouvrir.",
+      "fileEncoding": "Le fichier ne contient pas de texte UTF-8 valide. Enregistrez-le en UTF-8 ou collez son texte."
+    }
+  }
+}

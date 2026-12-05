@@ -111,6 +111,7 @@ export function downloadBlob(blob: Blob, filename: string) {
 export function Output({
   value,
   filename = 'result.txt',
+  mimeType,
   label,
   allowEmpty = false,
   dir = 'ltr',
@@ -119,6 +120,7 @@ export function Output({
 }: {
   value: string
   filename?: string
+  mimeType?: string
   label?: string
   allowEmpty?: boolean
   dir?: 'ltr' | 'rtl' | 'auto'
@@ -174,7 +176,7 @@ export function Output({
           type="button"
           variant="outline"
           disabled={!allowEmpty && !value}
-          onClick={() => downloadText(value, filename)}
+          onClick={() => downloadText(value, filename, mimeType)}
         >
           <Download className="me-2 size-4" />
           {t('download')}

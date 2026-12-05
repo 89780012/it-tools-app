@@ -133,6 +133,7 @@ export const toolsConfig: ToolCategory[] = [
     ['xml-formatter', 'file-code'],
   ]),
   category('text', 'text', 'file-text', [
+    ['srt-to-webvtt', 'file-text'],
     ['html-entity-converter', 'code-xml'],
     ['cobs-converter', 'binary'],
     ['bencode-decoder', 'code-xml'],

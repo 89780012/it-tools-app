@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'srt-to-webvtt': 'SRT VTT SubRip HTML5 track captions subtitles convert subtitles for web video 字幕格式 网页字幕 字幕转换',
   'css-grid-areas-generator': 'css grid template areas named areas visual layout grid area 网格布局 命名区域 区域模板',
   'spreadsheet-column-converter': 'Excel XFD A1 spreadsheet column letter column number column index range 表格列号 列字母 列标 列序号 列范围',
   'csv-splitter': 'CSV split by rows chunk batch upload CSV ZIP CSV 拆分 分批 分割 按行拆表',
@@ -117,6 +118,7 @@ export function matchesTool(
     .every((word) => text.includes(word))
 }
 const workflows = [
+  ['srt-to-webvtt', 'srt-time-shifter', 'video-bitrate-calculator'],
   ['css-grid-areas-generator', 'css-formatter', 'css-transform-matrix', 'css-clamp-generator'],
   ['levenshtein-calculator', 'text-diff', 'unicode-inspector', 'unicode-normalizer', 'text-batch-processor'],
   ['unicode-inspector', 'unicode-normalizer', 'hex-encoder-decoder', 'string-escape', 'text-diff'],

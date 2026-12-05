@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "srt-to-webvtt": {
+      "name": "SRT-zu-WebVTT-Konverter",
+      "description": "Wandle SubRip-Untertitel in eine WebVTT-Datei für Webvideos um.",
+      "introduction": "Verwende eine vorhandene Übersetzung als Untertitelspur eines HTML-Videos. Beim Umwandeln bleiben die Start- und Endzeiten erhalten. Der Konverter sortiert die Untertitel chronologisch für die Wiedergabe im Web.",
+      "usage": [
+        "Füge den Text in SRT-Untertitel ein, öffne über SRT-Datei öffnen eine lokale UTF-8-Datei oder wähle Beispiel laden.",
+        "Wähle In WebVTT umwandeln. Prüfe die Anzahl der Untertitel und die WebVTT-Ausgabe.",
+        "Wähle Kopieren, um den Text weiterzuverwenden, oder Herunterladen, um subtitles.vtt zu speichern. Mit Leeren kannst du von vorn beginnen."
+      ],
+      "faq": [
+        {
+          "question": "Welches SRT-Format wird unterstützt?",
+          "answer": "Trenne nummerierte Untertitelblöcke durch Leerzeilen. Jeder Block braucht eine positive Nummer mit höchstens neun Ziffern, eine Zeile mit HH:MM:SS,mmm --> HH:MM:SS,mmm und mindestens eine Textzeile. Das Ende muss nach dem Start liegen. Das Limit liegt bei 1.000 Blöcken und 200.000 UTF-16-Codeeinheiten."
+        },
+        {
+          "question": "Was passiert mit Überschneidungen, Nummern und Formatierungen?",
+          "answer": "Überschneidungen und Zeilenumbrüche bleiben erhalten. Die Untertitel werden nach Startzeit sortiert. Die SRT-Nummern entfallen. Tags wie <i> und vorhandene Zeichenreferenzen erscheinen im Player als wörtlicher Text. Positionsangaben in der Zeitzeile werden abgelehnt."
+        },
+        {
+          "question": "Wie verwende ich die .vtt-Datei auf einer Website?",
+          "answer": "Stelle die Datei als text/vtt bereit und trage ihre URL in das src-Attribut von <track> im HTML-Video ein. Lege Sprache und Bezeichnung der Untertitelspur fest."
+        }
+      ],
+      "meta": {
+        "title": "SRT-zu-WebVTT-Konverter",
+        "description": "SRT-Untertitel im Browser in WebVTT umwandeln. Zeitangaben prüfen, die Ausgabe ansehen und eine .vtt-Datei für HTML-Videos herunterladen.",
+        "keywords": "SRT zu VTT, SubRip in WebVTT umwandeln, Untertitel konvertieren, HTML5-Untertitel, Untertitelspur"
+      }
+    }
+  },
+  "srtToWebVtt": {
+    "source": "SRT-Untertitel",
+    "hint": "Füge nummerierte SubRip-Untertitel ein oder öffne eine UTF-8-Datei im .srt-Format. Trenne die Blöcke durch Leerzeilen.",
+    "file": "SRT-Datei öffnen",
+    "convert": "In WebVTT umwandeln",
+    "output": "WebVTT-Ausgabe",
+    "reading": "Untertiteldatei wird gelesen…",
+    "summary": "Umgewandelte Untertitelblöcke: {count}",
+    "emptyResult": "Wandle Untertitel um, um die WebVTT-Ausgabe zu sehen.",
+    "errors": {
+      "empty": "Gib mindestens einen SRT-Untertitelblock ein.",
+      "length": "Die Eingabe darf höchstens 200.000 UTF-16-Codeeinheiten umfassen.",
+      "characters": "Die Eingabe enthält ein unzulässiges Steuerzeichen oder eine ungültige Unicode-Sequenz.",
+      "count": "Verwende höchstens 1.000 Untertitelblöcke.",
+      "format": "Block {cue} braucht eine positive Nummer, eine SubRip-Zeitzeile und Untertiteltext.",
+      "order": "Das Ende von Block {cue} muss nach dem Start liegen.",
+      "fileSize": "Wähle eine Datei mit höchstens 600.000 Byte.",
+      "fileRead": "Die Datei konnte nicht gelesen werden. Öffne sie erneut.",
+      "fileEncoding": "Die Datei enthält kein gültiges UTF-8. Speichere sie als UTF-8 oder füge den Untertiteltext ein."
+    }
+  }
+}

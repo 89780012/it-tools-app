@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "srt-to-webvtt": {
+      "name": "SRT 转 WebVTT 转换器",
+      "description": "把 SubRip 字幕转换成适用于网页视频的 WebVTT 文件。",
+      "introduction": "把已有译制字幕接入 HTML 视频时，可以直接沿用每条字幕的起止时间。转换器会按开始时间排列字幕，生成网页播放器可读取的文件。",
+      "usage": [
+        "在「SRT 字幕」中粘贴内容，或点击「打开 SRT 文件」读取本地 UTF-8 文件。也可以点击「载入示例」。",
+        "点击「转换为 WebVTT」，查看已转换的字幕条数和「WebVTT 输出」。",
+        "点击「复制」复用文本，或点击「下载」保存 subtitles.vtt。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "支持什么格式的 SRT？",
+          "answer": "每条字幕包含最多九位的正整数编号、一行 HH:MM:SS,mmm --> HH:MM:SS,mmm 时间码和至少一行正文。字幕条目之间用空行分隔，结束时间必须晚于开始时间。最多支持 1,000 条字幕和 200,000 个 UTF-16 代码单元。"
+        },
+        {
+          "question": "如何处理重叠字幕、编号和样式？",
+          "answer": "保留时间重叠和正文换行，按开始时间排序并去掉 SRT 编号。<i> 等标签及已有的实体引用会在播放器中按原文显示。带定位扩展的时间码行会报错。"
+        },
+        {
+          "question": "如何在网页中使用 .vtt 文件？",
+          "answer": "以 text/vtt 类型提供该文件，把 HTML 视频元素中 <track> 的 src 指向它，并为轨道设置对应的字幕语言和名称。"
+        }
+      ],
+      "meta": {
+        "title": "SRT 转 WebVTT 转换器",
+        "description": "在浏览器中将 SRT 字幕转为 WebVTT，校验字幕时间、预览转换结果并下载网页视频使用的 .vtt 文件。",
+        "keywords": "SRT 转 VTT, SRT 转 WebVTT, SubRip 字幕转换, 网页字幕, HTML 视频字幕轨道"
+      }
+    }
+  },
+  "srtToWebVtt": {
+    "source": "SRT 字幕",
+    "hint": "粘贴带编号的 SubRip 字幕，或打开 UTF-8 编码的 .srt 文件。字幕条目之间用空行分隔。",
+    "file": "打开 SRT 文件",
+    "convert": "转换为 WebVTT",
+    "output": "WebVTT 输出",
+    "reading": "正在读取字幕文件…",
+    "summary": "已转换 {count} 条字幕",
+    "emptyResult": "转换字幕后可在此查看 WebVTT 输出。",
+    "errors": {
+      "empty": "请输入至少一条 SRT 字幕。",
+      "length": "输入不得超过 200,000 个 UTF-16 代码单元。",
+      "characters": "输入包含不支持的控制字符或无效的 Unicode 序列。",
+      "count": "字幕不得超过 1,000 条。",
+      "format": "第 {cue} 条字幕需要正整数编号、SubRip 时间码行和字幕正文。",
+      "order": "第 {cue} 条字幕的结束时间必须晚于开始时间。",
+      "fileSize": "请选择不超过 600,000 字节的文件。",
+      "fileRead": "无法读取文件，请重新打开。",
+      "fileEncoding": "文件不是有效的 UTF-8 编码。请另存为 UTF-8 或粘贴字幕文本。"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "srt-to-webvtt": {
+      "name": "SRT to WebVTT Converter",
+      "description": "Convert SubRip subtitles to a WebVTT file for web video.",
+      "introduction": "Use an existing subtitle translation with an HTML video track. The converter keeps each cue’s start and end times and puts the cues in chronological order so the file is ready for a web player.",
+      "usage": [
+        "Paste the subtitles in SRT subtitles, select Open SRT file for a local UTF-8 file, or choose Load example.",
+        "Select Convert to WebVTT and review the cue count and WebVTT output.",
+        "Select Copy to reuse the text or Download to save subtitles.vtt. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "What SRT format can I use?",
+          "answer": "Use numbered cues separated by blank lines. Each cue needs a positive number of up to nine digits, a line with HH:MM:SS,mmm --> HH:MM:SS,mmm, and at least one line of text. The end must be later than the start. Limits are 1,000 cues and 200,000 UTF-16 code units."
+        },
+        {
+          "question": "What happens to overlapping cues, numbering and formatting?",
+          "answer": "Overlaps and line breaks are preserved. Cues are sorted by start time and SRT numbers are dropped. Tags such as <i> and existing entity references appear as literal text in the player. Timing lines with positioning extensions are rejected."
+        },
+        {
+          "question": "How do I use the .vtt file on a website?",
+          "answer": "Serve it as text/vtt and point an HTML video element’s <track> src at the file. Set the track language and label to match your subtitles."
+        }
+      ],
+      "meta": {
+        "title": "SRT to WebVTT Converter",
+        "description": "Convert SRT subtitles to WebVTT in your browser. Validate cue timing, preview the result and download a .vtt file for HTML video.",
+        "keywords": "SRT to VTT, SubRip to WebVTT, subtitle converter, HTML5 subtitles, video caption track"
+      }
+    }
+  },
+  "srtToWebVtt": {
+    "source": "SRT subtitles",
+    "hint": "Paste numbered SubRip cues or open a UTF-8 .srt file. Separate cues with blank lines.",
+    "file": "Open SRT file",
+    "convert": "Convert to WebVTT",
+    "output": "WebVTT output",
+    "reading": "Reading subtitle file…",
+    "summary": "Cues converted: {count}",
+    "emptyResult": "Convert subtitles to see the WebVTT output.",
+    "errors": {
+      "empty": "Enter at least one SRT cue.",
+      "length": "Keep the input within 200,000 UTF-16 code units.",
+      "characters": "The input contains an unsupported control character or an invalid Unicode sequence.",
+      "count": "Use no more than 1,000 cues.",
+      "format": "Cue {cue} needs a positive number, a SubRip timing line and subtitle text.",
+      "order": "Cue {cue} must end after it starts.",
+      "fileSize": "Choose a file of at most 600,000 bytes.",
+      "fileRead": "The file could not be read. Try opening it again.",
+      "fileEncoding": "This file is not valid UTF-8. Save it as UTF-8 or paste the subtitle text."
+    }
+  }
+}
