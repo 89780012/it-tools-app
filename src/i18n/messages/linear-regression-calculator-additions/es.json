@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "linear-regression-calculator": {
+      "name": "Calculadora de regresión lineal",
+      "description": "Ajusta una recta a pares de valores X e Y y examina el ajuste y los residuos.",
+      "meta": {
+        "title": "Calculadora de regresión lineal con diagrama de dispersión",
+        "description": "Ajusta datos pareados por mínimos cuadrados. Consulta la pendiente, la ordenada en el origen, R² y el gráfico, y exporta los valores ajustados y los residuos en JSON.",
+        "keywords": "calculadora de regresión lineal, mínimos cuadrados, diagrama de dispersión, pendiente, ordenada en el origen, coeficiente de determinación, residuos"
+      },
+      "introduction": "Ajusta una tendencia a mediciones pareadas, como el tiempo transcurrido y la temperatura registrada. El diagrama muestra dónde cae cada observación respecto a la recta y los residuos exportados permiten examinar las desviaciones de forma individual.",
+      "usage": [
+        "Pega un par de valores por línea en Pares de X e Y o pulsa Cargar ejemplo.",
+        "Pulsa Ajustar recta para ver la Pendiente, la Ordenada en el origen, R² y el diagrama de dispersión.",
+        "Usa Copiar o Descargar para guardar el informe JSON, o pulsa Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué formato deben tener los datos?",
+          "answer": "Introduce un par por línea sin encabezado. Separa los valores con una coma, un punto y coma, un tabulador o un espacio. Usa el punto decimal. Se admiten la notación científica y las líneas en blanco."
+        },
+        {
+          "question": "¿Qué significan fittedY y residual en el informe?",
+          "answer": "fittedY es el valor predicho por la recta para la X de esa fila. residual es la diferencia entre la Y observada y la predicha. line indica el número de línea original y cuenta las líneas en blanco anteriores."
+        },
+        {
+          "question": "¿Qué pasa si todos los valores de X o de Y son iguales?",
+          "answer": "Si las X son iguales, la pendiente no se puede determinar y el cálculo devuelve un error. Si las X varían y las Y son iguales, la recta es horizontal y R² aparece como null."
+        }
+      ]
+    }
+  },
+  "linearRegression": {
+    "coordinates": "Pares de X e Y",
+    "hint": "Introduce un par por línea, como 1, 2. Usa una coma, un punto y coma, un tabulador o un espacio entre los valores. Usa el punto decimal y omite el encabezado.",
+    "calculate": "Ajustar recta",
+    "pointCount": "Observaciones",
+    "slope": "Pendiente",
+    "intercept": "Ordenada en el origen",
+    "rSquared": "R²",
+    "undefined": "No definido",
+    "emptyResult": "Ajusta una recta para ver aquí los resultados y el diagrama de dispersión.",
+    "chart": "Diagrama de dispersión con X en el eje horizontal e Y en el eje vertical",
+    "points": "Valores observados",
+    "fit": "Recta ajustada",
+    "report": "Informe JSON",
+    "errors": {
+      "length": "Introduce un máximo de 100 000 caracteres.",
+      "lines": "Introduce un máximo de 2 000 líneas, incluidas las vacías.",
+      "tooFew": "Introduce al menos dos pares de X e Y.",
+      "constantX": "Introduce al menos dos valores de X distintos para ajustar la recta.",
+      "pair": "La línea {line} debe contener exactamente un valor de X y otro de Y.",
+      "number": "La línea {line} contiene un número inválido. Usa el punto decimal o la notación científica.",
+      "magnitude": "En la línea {line}, el valor absoluto de cada número distinto de cero debe estar entre 1e−12 y 1e12."
+    }
+  }
+}

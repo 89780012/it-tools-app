@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "linear-regression-calculator": {
+      "name": "Rechner für lineare Regression",
+      "description": "Passe eine Gerade an X- und Y-Wertepaare an und untersuche Anpassung und Residuen.",
+      "meta": {
+        "title": "Lineare Regression berechnen mit Streudiagramm und Residuen",
+        "description": "Berechne eine Ausgleichsgerade nach der Methode der kleinsten Quadrate. Zeige Steigung, Achsenabschnitt, R² und Streudiagramm an und exportiere Schätzwerte und Residuen als JSON.",
+        "keywords": "lineare Regression Rechner, kleinste Quadrate, Streudiagramm, Steigung, Achsenabschnitt, Bestimmtheitsmaß, Residuen"
+      },
+      "introduction": "Passe eine Trendgerade an Messwertpaare wie verstrichene Zeit und gemessene Temperatur an. Das Streudiagramm zeigt die Lage der Messpunkte zur Geraden. Anhand der exportierten Residuen kannst du einzelne Abweichungen untersuchen.",
+      "usage": [
+        "Füge unter X- und Y-Wertepaare ein Wertepaar pro Zeile ein oder wähle „Beispiel laden“.",
+        "Wähle „Gerade anpassen“, um Steigung, Y-Achsenabschnitt, R² und Streudiagramm zu sehen.",
+        "Speichere den JSON-Bericht mit „Kopieren“ oder „Herunterladen“. Setze das Feld mit „Leeren“ zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welches Eingabeformat wird unterstützt?",
+          "answer": "Gib pro Zeile ein Wertepaar ohne Kopfzeile ein. Komma, Semikolon, Tabulator und Leerzeichen sind als Trennzeichen möglich. Verwende einen Dezimalpunkt. Leerzeilen werden übersprungen und wissenschaftliche Schreibweise wird unterstützt."
+        },
+        {
+          "question": "Was bedeuten fittedY und residual im Bericht?",
+          "answer": "fittedY ist der Wert, den die Gerade für das jeweilige X vorhersagt. residual ist der beobachtete Y-Wert abzüglich des Schätzwerts. line ist die ursprüngliche Zeilennummer einschließlich vorausgehender Leerzeilen."
+        },
+        {
+          "question": "Was passiert, wenn alle X- oder Y-Werte gleich sind?",
+          "answer": "Bei identischen X-Werten gibt es keine eindeutige Steigung. Der Rechner meldet dann einen Fehler. Bei identischen Y-Werten und unterschiedlichen X-Werten ist die Gerade waagerecht und R² wird als null ausgegeben."
+        }
+      ]
+    }
+  },
+  "linearRegression": {
+    "coordinates": "X- und Y-Wertepaare",
+    "hint": "Gib ein Paar pro Zeile ein, zum Beispiel 1, 2. Trenne die Werte durch Komma, Semikolon, Tabulator oder Leerzeichen. Verwende einen Dezimalpunkt und lass die Kopfzeile weg.",
+    "calculate": "Gerade anpassen",
+    "pointCount": "Messpunkte",
+    "slope": "Steigung",
+    "intercept": "Y-Achsenabschnitt",
+    "rSquared": "R²",
+    "undefined": "Nicht definiert",
+    "emptyResult": "Passe eine Gerade an, um hier das Ergebnis und das Streudiagramm zu sehen.",
+    "chart": "Streudiagramm mit X auf der horizontalen und Y auf der vertikalen Achse",
+    "points": "Beobachtete Werte",
+    "fit": "Ausgleichsgerade",
+    "report": "JSON-Bericht",
+    "errors": {
+      "length": "Gib höchstens 100.000 Zeichen ein.",
+      "lines": "Gib höchstens 2.000 Zeilen einschließlich Leerzeilen ein.",
+      "tooFew": "Gib mindestens zwei X- und Y-Wertepaare ein.",
+      "constantX": "Für eine Ausgleichsgerade brauchst du mindestens zwei verschiedene X-Werte.",
+      "pair": "Zeile {line} muss genau einen X- und einen Y-Wert enthalten.",
+      "number": "Zeile {line} enthält eine ungültige Zahl. Verwende den Dezimalpunkt oder die wissenschaftliche Schreibweise.",
+      "magnitude": "In Zeile {line} muss der Betrag jeder Zahl ungleich null zwischen 1e−12 und 1e12 liegen."
+    }
+  }
+}

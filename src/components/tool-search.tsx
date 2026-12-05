@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useTranslations } from '@/i18n/compat'
 import { Link } from '@/i18n/navigation'
@@ -27,8 +27,11 @@ export function ToolSearch() {
     window.addEventListener('keydown', handle)
     return () => window.removeEventListener('keydown', handle)
   }, [])
-  const matches = allTools
-    .filter((tool) => matchesTool(tool, query, t))
+  const matches = useMemo(() => {
+    if (!open) return []
+    if (!query.trim()) return allTools
+    return allTools.filter((tool) => matchesTool(tool, query, t))
+  }, [open, query, t])
 
   const results = matches.slice(0, 15)
   return (

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "linear-regression-calculator": {
+      "name": "Calcolatore di regressione lineare",
+      "description": "Adatta una retta a coppie di valori X e Y ed esamina l’adattamento e i residui.",
+      "meta": {
+        "title": "Calcolatore di regressione lineare con grafico a dispersione",
+        "description": "Adatta una retta con il metodo dei minimi quadrati. Visualizza pendenza, intercetta, R² e grafico a dispersione. Esporta i valori stimati e i residui in JSON.",
+        "keywords": "calcolatore regressione lineare, minimi quadrati, grafico a dispersione, pendenza, intercetta, coefficiente di determinazione, residui"
+      },
+      "introduction": "Calcola una retta di tendenza per misure abbinate, ad esempio il tempo trascorso e la temperatura rilevata. Il grafico mostra la posizione delle osservazioni rispetto alla retta. Esporta i residui per esaminare gli scostamenti delle singole misure.",
+      "usage": [
+        "Incolla una coppia per riga nel campo Coppie X e Y oppure seleziona Carica esempio.",
+        "Seleziona Calcola la retta per visualizzare Pendenza, Intercetta sull’asse Y, R² e il grafico a dispersione.",
+        "Usa Copia o Scarica per salvare il report JSON, oppure seleziona Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quale formato devono avere i dati?",
+          "answer": "Inserisci una coppia per riga senza intestazione. Separa i valori con una virgola, un punto e virgola, una tabulazione o uno spazio. Usa il punto decimale. Le righe vuote vengono ignorate e la notazione scientifica è ammessa."
+        },
+        {
+          "question": "Che cosa indicano fittedY e residual nel report?",
+          "answer": "fittedY è il valore stimato dalla retta per il valore X di quella riga. residual è la differenza tra il valore Y osservato e quello stimato. line indica la riga originale e tiene conto delle righe vuote precedenti."
+        },
+        {
+          "question": "Che cosa succede quando tutti i valori di X o di Y coincidono?",
+          "answer": "Se le X coincidono, la pendenza non è univoca e il calcolatore segnala un errore. Se le X variano e le Y coincidono, la retta è orizzontale e il report restituisce null per R²."
+        }
+      ]
+    }
+  },
+  "linearRegression": {
+    "coordinates": "Coppie X e Y",
+    "hint": "Inserisci una coppia per riga, ad esempio 1, 2. Separa i valori con una virgola, un punto e virgola, una tabulazione o uno spazio. Usa il punto decimale e ometti l’intestazione.",
+    "calculate": "Calcola la retta",
+    "pointCount": "Osservazioni",
+    "slope": "Pendenza",
+    "intercept": "Intercetta sull’asse Y",
+    "rSquared": "R²",
+    "undefined": "Non definito",
+    "emptyResult": "Calcola la retta per visualizzare qui i risultati e il grafico a dispersione.",
+    "chart": "Grafico a dispersione con X sull’asse orizzontale e Y su quello verticale",
+    "points": "Valori osservati",
+    "fit": "Retta di regressione",
+    "report": "Report JSON",
+    "errors": {
+      "length": "Inserisci al massimo 100.000 caratteri.",
+      "lines": "Inserisci al massimo 2.000 righe, comprese quelle vuote.",
+      "tooFew": "Inserisci almeno due coppie X e Y.",
+      "constantX": "Inserisci almeno due valori X distinti per calcolare la retta.",
+      "pair": "La riga {line} deve contenere esattamente un valore di X e uno di Y.",
+      "number": "La riga {line} contiene un numero non valido. Usa il punto decimale o la notazione scientifica.",
+      "magnitude": "Nella riga {line}, il valore assoluto di ogni numero diverso da zero deve essere compreso tra 1e−12 e 1e12."
+    }
+  }
+}

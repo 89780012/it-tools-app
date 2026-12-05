@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "linear-regression-calculator": {
+      "name": "Linear Regression Calculator",
+      "description": "Fit a straight line to paired X and Y values and inspect the fit and residuals.",
+      "meta": {
+        "title": "Linear Regression Calculator with Scatter Plot and Residuals",
+        "description": "Fit paired data by ordinary least squares. View the slope, intercept, R² and scatter plot, and export fitted values and residuals as JSON.",
+        "keywords": "linear regression calculator, ordinary least squares, scatter plot, slope, intercept, R squared, residuals"
+      },
+      "introduction": "Fit a trend line to paired measurements such as elapsed time and recorded temperature. Use the scatter plot to see where observations sit relative to the line, and use the exported residuals to examine individual departures from the fit.",
+      "usage": [
+        "Paste one X and Y pair per line into X and Y pairs, or select Load example.",
+        "Select Fit line to see the Slope, Y-intercept, R² and scatter plot.",
+        "Use Copy or Download for the JSON report, or select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which input format does the calculator accept?",
+          "answer": "Enter one pair per line without a header, using a comma, semicolon, tab or space between the values. Use a decimal point rather than a decimal comma. Blank lines are skipped and scientific notation is accepted."
+        },
+        {
+          "question": "What do fittedY and residual mean in the report?",
+          "answer": "fittedY is the value predicted by the line at that row’s X. The residual is the observed Y minus the fitted Y. The line field identifies the original input line, including any preceding blank lines."
+        },
+        {
+          "question": "What happens if all X or Y values are equal?",
+          "answer": "Identical X values do not determine a unique slope, so the tool reports an error. Identical Y values with varying X produce a horizontal line and the report gives R² as null."
+        }
+      ]
+    }
+  },
+  "linearRegression": {
+    "coordinates": "X and Y pairs",
+    "hint": "Enter one pair per line, such as 1, 2. Separate values with a comma, semicolon, tab or space. Use a decimal point and omit the header.",
+    "calculate": "Fit line",
+    "pointCount": "Observations",
+    "slope": "Slope",
+    "intercept": "Y-intercept",
+    "rSquared": "R²",
+    "undefined": "Undefined",
+    "emptyResult": "Fit a line to see the results and scatter plot here.",
+    "chart": "Scatter plot with X on the horizontal axis and Y on the vertical axis",
+    "points": "Observed values",
+    "fit": "Fitted line",
+    "report": "JSON report",
+    "errors": {
+      "length": "Enter no more than 100,000 characters.",
+      "lines": "Enter no more than 2,000 lines, including blank lines.",
+      "tooFew": "Enter at least two X and Y pairs.",
+      "constantX": "Enter at least two distinct X values to fit a line.",
+      "pair": "Line {line} must contain exactly one X value and one Y value.",
+      "number": "Line {line} contains an invalid number. Use a decimal point or scientific notation.",
+      "magnitude": "On line {line}, each nonzero magnitude must be between 1e−12 and 1e12."
+    }
+  }
+}

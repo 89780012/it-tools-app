@@ -56,6 +56,7 @@ export const toolsConfig: ToolCategory[] = [
     ['modular-inverse-calculator', 'hash'],
     ['fraction-calculator', 'hash'],
     ['descriptive-statistics', 'hash'],
+    ['linear-regression-calculator', 'git-compare'],
     ['weighted-average-calculator', 'hash'],
     ['number-sequence-generator', 'hash'],
     ['pagination-calculator', 'table'],

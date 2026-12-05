@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "linear-regression-calculator": {
+      "name": "Calculatrice de régression linéaire",
+      "description": "Ajustez une droite à des couples de valeurs X et Y et examinez l’ajustement et les résidus.",
+      "meta": {
+        "title": "Calculatrice de régression linéaire avec nuage de points",
+        "description": "Ajustez vos données par les moindres carrés. Consultez la pente, l’ordonnée à l’origine, le R² et le nuage de points. Exportez les valeurs ajustées et les résidus en JSON.",
+        "keywords": "calculatrice de régression linéaire, moindres carrés, nuage de points, pente, ordonnée à l’origine, coefficient de détermination, résidus"
+      },
+      "introduction": "Ajustez une droite de tendance à des mesures appariées, par exemple le temps écoulé et la température relevée. Le nuage de points montre la position de chaque mesure par rapport à la droite. Les résidus exportés permettent d’examiner les écarts un par un.",
+      "usage": [
+        "Collez un couple par ligne dans Couples X et Y ou cliquez sur Charger un exemple.",
+        "Cliquez sur Ajuster la droite pour consulter la Pente, l’Ordonnée à l’origine, le R² et le nuage de points.",
+        "Utilisez Copier ou Télécharger pour enregistrer le rapport JSON. Cliquez sur Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quel format de données la calculatrice accepte-t-elle ?",
+          "answer": "Saisissez un couple par ligne sans en-tête, séparé par une virgule, un point-virgule, une tabulation ou une espace. Utilisez un point décimal. Les lignes vides sont ignorées et la notation scientifique est acceptée."
+        },
+        {
+          "question": "Que signifient fittedY et residual dans le rapport ?",
+          "answer": "fittedY est la valeur prédite par la droite pour le X de la ligne. Le champ residual donne le Y observé moins le Y prédit. Le champ line indique le numéro de ligne d’origine, avec les lignes vides précédentes."
+        },
+        {
+          "question": "Que se passe-t-il si tous les X ou tous les Y sont identiques ?",
+          "answer": "Si tous les X sont identiques, aucune pente unique ne peut être calculée et l’outil affiche une erreur. Si les X varient et que tous les Y sont identiques, la droite est horizontale et le rapport indique null pour le R²."
+        }
+      ]
+    }
+  },
+  "linearRegression": {
+    "coordinates": "Couples X et Y",
+    "hint": "Saisissez un couple par ligne, par exemple 1, 2. Séparez les valeurs par une virgule, un point-virgule, une tabulation ou une espace. Utilisez un point décimal et omettez l’en-tête.",
+    "calculate": "Ajuster la droite",
+    "pointCount": "Observations",
+    "slope": "Pente",
+    "intercept": "Ordonnée à l’origine",
+    "rSquared": "R²",
+    "undefined": "Indéfini",
+    "emptyResult": "Ajustez une droite pour afficher ici les résultats et le nuage de points.",
+    "chart": "Nuage de points avec X sur l’axe horizontal et Y sur l’axe vertical",
+    "points": "Valeurs observées",
+    "fit": "Droite ajustée",
+    "report": "Rapport JSON",
+    "errors": {
+      "length": "Saisissez au maximum 100 000 caractères.",
+      "lines": "Saisissez au maximum 2 000 lignes, lignes vides comprises.",
+      "tooFew": "Saisissez au moins deux couples X et Y.",
+      "constantX": "Saisissez au moins deux valeurs de X différentes pour ajuster une droite.",
+      "pair": "La ligne {line} doit contenir exactement une valeur de X et une valeur de Y.",
+      "number": "La ligne {line} contient un nombre invalide. Utilisez un point décimal ou la notation scientifique.",
+      "magnitude": "À la ligne {line}, la valeur absolue de chaque nombre non nul doit être comprise entre 1e−12 et 1e12."
+    }
+  }
+}

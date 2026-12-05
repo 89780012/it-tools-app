@@ -6,10 +6,12 @@ import { visibleTools } from '@/lib/tools-config'
 import releases from '@/lib/tool-releases.json'
 import './new-arrivals.css'
 
-const latestTools = releases.flatMap(release => {
+const latestTools: (typeof visibleTools)[number][] = []
+for (const release of releases) {
   const tool = visibleTools.find(tool => tool.id === release.id)
-  return tool ? [tool] : []
-}).slice(0, 3)
+  if (tool) latestTools.push(tool)
+  if (latestTools.length === 3) break
+}
 
 type Phase = 'peeking' | 'walking' | 'showing' | 'running' | 'resting' | 'opened'
 

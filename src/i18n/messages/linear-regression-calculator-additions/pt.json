@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "linear-regression-calculator": {
+      "name": "Calculadora de regressão linear",
+      "description": "Ajuste uma reta a pares de valores X e Y e analise o ajuste e os resíduos.",
+      "meta": {
+        "title": "Calculadora de regressão linear com gráfico de dispersão",
+        "description": "Ajuste dados emparelhados por mínimos quadrados. Consulte o declive, a ordenada na origem, o R² e o gráfico. Exporte os valores ajustados e os resíduos em JSON.",
+        "keywords": "calculadora de regressão linear, mínimos quadrados, gráfico de dispersão, declive, ordenada na origem, coeficiente de determinação, resíduos"
+      },
+      "introduction": "Ajuste uma reta de tendência a medições emparelhadas, como o tempo decorrido e a temperatura registada. O gráfico mostra a posição das observações em relação à reta. Use os resíduos exportados para analisar os desvios de cada medição.",
+      "usage": [
+        "Cole um par de valores por linha em Pares de X e Y ou selecione Carregar exemplo.",
+        "Selecione Ajustar reta para ver o Declive, a Ordenada na origem, o R² e o gráfico de dispersão.",
+        "Use Copiar ou Transferir para guardar o relatório JSON. Selecione Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Que formato de dados é aceite?",
+          "answer": "Introduza um par por linha sem cabeçalho. Separe os valores por vírgula, ponto e vírgula, tabulação ou espaço. Use o ponto decimal. As linhas em branco são ignoradas e pode usar notação científica."
+        },
+        {
+          "question": "O que significam fittedY e residual no relatório?",
+          "answer": "fittedY é o valor que a reta prevê para o X dessa linha. residual é o Y observado menos o Y previsto. O campo line indica o número da linha original, incluindo as linhas em branco anteriores."
+        },
+        {
+          "question": "O que acontece se todos os valores de X ou Y forem iguais?",
+          "answer": "Se todos os X forem iguais, não há um declive único e a calculadora mostra um erro. Se os X variarem e todos os Y forem iguais, a reta é horizontal e o relatório apresenta null para R²."
+        }
+      ]
+    }
+  },
+  "linearRegression": {
+    "coordinates": "Pares de X e Y",
+    "hint": "Introduza um par por linha, por exemplo 1, 2. Use vírgula, ponto e vírgula, tabulação ou espaço para separar os valores. Use o ponto decimal e omita o cabeçalho.",
+    "calculate": "Ajustar reta",
+    "pointCount": "Observações",
+    "slope": "Declive",
+    "intercept": "Ordenada na origem",
+    "rSquared": "R²",
+    "undefined": "Indefinido",
+    "emptyResult": "Ajuste uma reta para ver aqui os resultados e o gráfico de dispersão.",
+    "chart": "Gráfico de dispersão com X no eixo horizontal e Y no eixo vertical",
+    "points": "Valores observados",
+    "fit": "Reta ajustada",
+    "report": "Relatório JSON",
+    "errors": {
+      "length": "Introduza no máximo 100 000 caracteres.",
+      "lines": "Introduza no máximo 2 000 linhas, incluindo as linhas em branco.",
+      "tooFew": "Introduza pelo menos dois pares de X e Y.",
+      "constantX": "Introduza pelo menos dois valores distintos de X para ajustar a reta.",
+      "pair": "A linha {line} tem de conter exatamente um valor de X e um de Y.",
+      "number": "A linha {line} contém um número inválido. Use o ponto decimal ou a notação científica.",
+      "magnitude": "Na linha {line}, o valor absoluto de cada número diferente de zero tem de estar entre 1e−12 e 1e12."
+    }
+  }
+}
