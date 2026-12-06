@@ -33,12 +33,17 @@ test('catalog pages, category navigation and global search remain reachable', as
   await page.goto('/')
   await expect(page.getByRole('main')).toHaveCount(1)
   const sidebar = page.locator('[data-slot="sidebar-container"]')
-  expect(await sidebar.getByTestId(/^sidebar-category-/).evaluateAll(buttons =>
+  const sidebarCategoryIds = await sidebar.getByTestId(/^sidebar-category-/).evaluateAll(buttons =>
     buttons.map(button => button.getAttribute('data-testid')?.replace('sidebar-category-', '')),
-  )).toEqual([
+  )
+  expect(sidebarCategoryIds.slice(0, 12)).toEqual([
     'developer', 'json-converters', 'json-tools', 'image', 'generators', 'docker',
     'text', 'crypto', 'network', 'time', 'api', 'frontend',
   ])
+  const catalogCategoryIds = await page.locator('main [data-testid^="category-"]').evaluateAll(buttons =>
+    buttons.map(button => button.getAttribute('data-testid')?.replace('category-', '')),
+  )
+  expect(catalogCategoryIds).toEqual(sidebarCategoryIds)
   const jsonCategory = sidebar.getByTestId('sidebar-category-json-tools')
   const jsonLinks = jsonCategory.locator('..').locator('a[href*="/tools/"]')
   await expect(jsonCategory).toHaveAttribute('aria-expanded', 'true')
@@ -85,6 +90,13 @@ test('catalog pages, category navigation and global search remain reachable', as
   const developerLinks = developerCategory.locator('..').locator('a[href*="/tools/"]')
   await expect(developerLinks).toHaveCount(8)
   await expect(developerLinks.first()).toHaveAttribute('href', '/tools/git-cheatsheet')
+  await sidebar.getByTestId('sidebar-browse-developer').click()
+  await expect(page.getByTestId('category-developer')).toHaveAttribute('aria-pressed', 'true')
+  const developerPaths = await developerLinks.evaluateAll(links => links.map(link => link.getAttribute('href')))
+  const cardLinks = page.locator('[data-testid^="tool-card-"] a')
+  await expect(cardLinks.first()).toHaveAttribute('href', '/tools/git-cheatsheet')
+  expect((await cardLinks.evaluateAll(links => links.map(link => link.getAttribute('href')))).slice(0, developerPaths.length))
+    .toEqual(developerPaths)
   const trigger = page.getByRole('button', { name: 'Toggle Sidebar' })
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')

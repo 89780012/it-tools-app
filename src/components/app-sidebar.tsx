@@ -19,76 +19,6 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 
-// The first eight visible tools in each category, ordered by their first appearance in the catalog.
-const earlyToolIds: Record<string, string[]> = {
-  'json-tools': [
-    'json-formatter', 'json-visualizer', 'json-generator', 'json-diff',
-    'json-key-fixer', 'jsonpath-query', 'json-schema-validator', 'json-merge-patch',
-  ],
-  'json-converters': [
-    'json-to-csv', 'json-to-yaml', 'json-to-xml', 'xml-to-json',
-    'csv-to-json', 'yaml-to-json', 'json-to-toml', 'toml-to-json',
-  ],
-  text: [
-    'base64-encoder-decoder', 'url-encoder-decoder', 'hex-encoder-decoder', 'binary-encoder-decoder',
-    'text-diff', 'text-batch-processor', 'string-escape', 'text-set-operations',
-  ],
-  crypto: [
-    'md5-hash', 'sha256-hash', 'sha1-hash', 'aes-encrypt-decrypt',
-    'jwt-decoder', 'rsa-encrypt-decrypt', 'hmac-generator', 'nginx-certificate-generator',
-  ],
-  generators: ['password-generator', 'uuid-generator', 'json-to-types'],
-  image: [
-    'qr-code-generator', 'svg-placeholder-generator', 'base64-file-converter', 'icon-designer',
-    'image-to-dot-matrix', 'image-compressor', 'qr-code-reader', 'aspect-ratio-calculator',
-  ],
-  network: [
-    'ip-lookup', 'url-parser', 'subnet-calculator', 'dns-lookup',
-    'tls-checker', 'ipv6-subnet-calculator', 'ipv4-cidr-aggregator', 'mac-address-converter',
-  ],
-  time: ['time-converter', 'cron-expression-parser', 'date-duration-calculator', 'iso-week-calculator', 'iso-duration-converter'],
-  docker: ['docker-run-to-compose', 'docker-cheatsheet', 'docker-image-reference'],
-  frontend: [
-    'color-converter', 'markdown-preview', 'css-formatter', 'color-contrast-checker',
-    'css-clamp-generator', 'css-cubic-bezier', 'css-box-shadow-generator', 'css-gradient-generator',
-  ],
-  api: [
-    'curl-converter', 'stream-debugger', 'http-header-parser', 'cache-control-analyzer',
-    'content-disposition-parser', 'http-range-parser', 'accept-language-analyzer', 'etag-checker',
-  ],
-  developer: [
-    'git-cheatsheet', 'linux-log-helper', 'nginx-cheatsheet', 'firewall-cheatsheet',
-    'regex-tester', 'sql-formatter', 'number-base-converter', 'data-to-sql',
-  ],
-}
-
-// Keep the category order from the 2026-01-01 catalog, followed by categories added later.
-const sidebarCategoryIds = [
-  'developer',
-  'json-converters',
-  'json-tools',
-  'image',
-  'generators',
-  'docker',
-  'text',
-  'crypto',
-  'network',
-  'time',
-  'api',
-  'frontend',
-]
-
-const categoryOrder = new Map(sidebarCategoryIds.map((id, index) => [id, index]))
-const sidebarCategories = visibleToolsConfig.map(category => {
-  const toolOrder = new Map((earlyToolIds[category.id] ?? []).map((id, index) => [id, index]))
-  const tools = [...category.tools].sort((left, right) =>
-    (toolOrder.get(left.id) ?? toolOrder.size) - (toolOrder.get(right.id) ?? toolOrder.size),
-  )
-  return { ...category, tools }
-}).sort((left, right) =>
-  (categoryOrder.get(left.id) ?? categoryOrder.size) - (categoryOrder.get(right.id) ?? categoryOrder.size),
-)
-
 function SidebarToolLink({ tool, currentPath, onNavigate, saved, toggleFavorite }: {
   tool: Tool
   currentPath: string
@@ -138,7 +68,7 @@ export function AppSidebar() {
   const pathname = usePathname()
   const { isMobile, open, setOpenMobile } = useSidebar()
   const { favorites, toggleFavorite } = useToolPreferences()
-  const activeCategory = sidebarCategories.find(category =>
+  const activeCategory = visibleToolsConfig.find(category =>
     category.tools.some(tool => tool.path === pathname),
   )?.id ?? 'json-tools'
   const [expandedCategory, setExpandedCategory] = useState<string | null>(activeCategory)
@@ -158,7 +88,7 @@ export function AppSidebar() {
         <nav aria-label={t('homeExtras.all')}>
           <SidebarGroup>
             <SidebarMenu>
-              {sidebarCategories.map(category => {
+              {visibleToolsConfig.map(category => {
                 const isExpanded = expandedCategory === category.id
                 const currentTool = category.tools.find(tool => tool.path === pathname)
                 const preview = category.tools.slice(0, 8)

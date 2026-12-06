@@ -1,7 +1,8 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { toolsConfig } from '../tools-config'
+import { toolsConfig, visibleTools, visibleToolsConfig } from '../tools-config'
+import releases from '../tool-releases.json'
 
 describe('tool catalog', () => {
   const allTools = toolsConfig.flatMap((category) => category.tools)
@@ -18,6 +19,17 @@ describe('tool catalog', () => {
         expect(tool.category).toBe(category.id)
         expect(tool.path).toBe(`/tools/${tool.id}`)
       }
+    }
+  })
+
+  it('appends published tools after historical tools in the full catalog and each category', () => {
+    const publishedIds = releases.map(({ id }) => id).reverse()
+    const publishedSet = new Set(publishedIds)
+    for (const tools of [visibleTools, ...visibleToolsConfig.map(category => category.tools)]) {
+      const ids = tools.map(({ id }) => id)
+      const toolsInView = new Set(ids)
+      const published = publishedIds.filter(id => toolsInView.has(id))
+      expect(ids).toEqual([...ids.filter(id => !publishedSet.has(id)), ...published])
     }
   })
 
