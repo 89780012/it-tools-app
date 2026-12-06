@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "css-flexbox-generator": {
+      "name": "Gerador de CSS Flexbox",
+      "description": "Ajuste o alinhamento, a quebra de linha, o espaçamento e o tamanho dos itens. Visualize o layout Flexbox e copie o CSS.",
+      "introduction": "Experimente a disposição de uma barra de navegação, de um grupo de botões ou de uma fileira de cartões antes de editar a folha de estilos. Os itens numerados mostram a ordem em que o navegador os posiciona e quando passam para outra linha.",
+      "usage": [
+        "Escolha Direção, Quebra de linha, Alinhamento no eixo principal e Alinhamento no eixo transversal ou selecione Carregar exemplo.",
+        "Preencha Espaçamento, Tamanho base e Itens na prévia. Ative Permitir que os itens cresçam para ver como o espaço livre é distribuído. A prévia e o CSS são atualizados a cada alteração.",
+        "Use Copiar ou Transferir para salvar o CSS gerado. Selecione Limpar para esvaziar os campos numéricos e restaurar as opções."
+      ],
+      "faq": [
+        {
+          "question": "Como uso o CSS gerado?",
+          "answer": "Aplique .flex-container ao elemento pai e .flex-item aos filhos diretos. A quantidade de itens, as dimensões e a aparência da prévia são ilustrativas. Para distribuir itens em várias colunas no seu layout, limite a altura do contêiner."
+        },
+        {
+          "question": "Como o espaçamento e o alinhamento se combinam?",
+          "answer": "O espaçamento define a distância mínima entre vizinhos. Depois de calcular o tamanho dos itens, valores como space-between podem distribuir o espaço que sobrar no eixo principal."
+        },
+        {
+          "question": "O que o tamanho base controla?",
+          "answer": "Ele é o tamanho inicial no eixo principal. Os itens podem encolher se faltar espaço. Permitir que os itens cresçam distribui o espaço livre entre os itens da mesma linha."
+        }
+      ],
+      "meta": {
+        "title": "Gerador de CSS Flexbox",
+        "description": "Gere CSS Flexbox com prévia em tempo real. Ajuste direção, quebra de linha, alinhamento, espaçamento e flex-basis. Copie ou baixe os estilos.",
+        "keywords": "gerador de CSS Flexbox, prévia Flexbox, layout flexível, flex-basis, justify-content, align-items"
+      }
+    }
+  },
+  "cssFlexboxGenerator": {
+    "direction": "Direção",
+    "wrap": "Quebra de linha",
+    "justify": "Alinhamento no eixo principal",
+    "align": "Alinhamento no eixo transversal",
+    "gap": "Espaçamento (px)",
+    "basis": "Tamanho base (px)",
+    "items": "Itens na prévia",
+    "grow": "Permitir que os itens cresçam",
+    "preview": "Prévia em tempo real",
+    "previewHint": "Os itens numerados seguem o sentido de leitura da página. A altura fixa permite testar a passagem para outra coluna.",
+    "css": "CSS gerado",
+    "empty": "Informe valores válidos em Espaçamento, Tamanho base e Itens na prévia para ver o resultado.",
+    "range": "Números inteiros de {min} a {max}",
+    "invalid": "Digite um número inteiro entre {min} e {max}."
+  }
+}

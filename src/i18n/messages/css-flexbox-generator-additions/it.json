@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "css-flexbox-generator": {
+      "name": "Generatore CSS Flexbox",
+      "description": "Regola allineamento, disposizione su più righe, spaziatura e dimensioni. Visualizza il layout Flexbox e copia il CSS generato.",
+      "introduction": "Prova la disposizione di una barra di navigazione, di un gruppo di pulsanti o di una fila di schede prima di modificare il foglio di stile. I numeri mostrano in che ordine il browser dispone gli elementi e quando li manda a capo.",
+      "usage": [
+        "Scegli Direzione, Disposizione su più righe, Allineamento sull’asse principale e Allineamento sull’asse trasversale, oppure seleziona Carica esempio.",
+        "Inserisci Spaziatura, Dimensione di base ed Elementi di anteprima. Attiva Consenti agli elementi di espandersi per osservare la distribuzione dello spazio libero. Anteprima e CSS si aggiornano a ogni modifica.",
+        "Usa Copia o Scarica per salvare il CSS generato. Seleziona Svuota per svuotare i campi numerici e ripristinare le opzioni."
+      ],
+      "faq": [
+        {
+          "question": "Come uso il CSS generato?",
+          "answer": "Assegna .flex-container all’elemento genitore e .flex-item ai suoi figli diretti. Il numero di elementi, le dimensioni e la decorazione dell’anteprima servono per la dimostrazione. Per distribuire gli elementi su più colonne, limita l’altezza del contenitore."
+        },
+        {
+          "question": "Come interagiscono spaziatura e allineamento?",
+          "answer": "La spaziatura stabilisce la distanza minima tra elementi adiacenti. Una volta calcolate le dimensioni, valori come space-between possono distribuire lo spazio in eccesso lungo l’asse principale."
+        },
+        {
+          "question": "Cosa controlla la dimensione di base?",
+          "answer": "È la misura iniziale sull’asse principale. Gli elementi possono restringersi se lo spazio scarseggia. L’opzione Consenti agli elementi di espandersi permette di ripartire lo spazio libero tra quelli sulla stessa riga."
+        }
+      ],
+      "meta": {
+        "title": "Generatore CSS Flexbox",
+        "description": "Genera CSS Flexbox con anteprima in tempo reale. Regola direzione, disposizione su più righe, allineamento, spaziatura e flex-basis. Copia o scarica gli stili.",
+        "keywords": "generatore CSS Flexbox, anteprima Flexbox, layout flessibile, flex-basis, justify-content, align-items"
+      }
+    }
+  },
+  "cssFlexboxGenerator": {
+    "direction": "Direzione",
+    "wrap": "Disposizione su più righe",
+    "justify": "Allineamento sull’asse principale",
+    "align": "Allineamento sull’asse trasversale",
+    "gap": "Spaziatura (px)",
+    "basis": "Dimensione di base (px)",
+    "items": "Elementi di anteprima",
+    "grow": "Consenti agli elementi di espandersi",
+    "preview": "Anteprima in tempo reale",
+    "previewHint": "Gli elementi numerati seguono il senso di lettura della pagina. L’altezza fissa permette di provare il passaggio a una nuova colonna.",
+    "css": "CSS generato",
+    "empty": "Inserisci valori validi per Spaziatura, Dimensione di base ed Elementi di anteprima per vedere il risultato.",
+    "range": "Numeri interi da {min} a {max}",
+    "invalid": "Inserisci un numero intero tra {min} e {max}."
+  }
+}

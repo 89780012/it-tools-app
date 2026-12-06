@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "css-flexbox-generator": {
+      "name": "Générateur CSS Flexbox",
+      "description": "Ajustez l’alignement, le retour à la ligne, l’espacement et la taille des éléments. Visualisez la disposition Flexbox et copiez le CSS.",
+      "introduction": "Préparez une barre de navigation, un groupe de boutons ou une rangée de cartes avant de modifier votre feuille de style. Les éléments numérotés aident à suivre l’ordre choisi par le navigateur et à repérer les retours à la ligne.",
+      "usage": [
+        "Choisissez la Direction, le Retour à la ligne, l’Alignement sur l’axe principal et l’Alignement sur l’axe transversal, ou cliquez sur Charger un exemple.",
+        "Renseignez l’Espacement, la Taille de base et le Nombre d’éléments d’aperçu. Activez Autoriser l’agrandissement pour observer la répartition de l’espace libre. L’aperçu et le CSS suivent vos modifications.",
+        "Utilisez Copier ou Télécharger pour conserver le CSS. Cliquez sur Vider pour vider les champs numériques et réinitialiser les options."
+      ],
+      "faq": [
+        {
+          "question": "Comment utiliser le CSS généré ?",
+          "answer": "Ajoutez la classe .flex-container au parent et la classe .flex-item à ses enfants directs. Le nombre d’éléments, les dimensions et la décoration de l’aperçu servent à la démonstration. Pour répartir vos éléments sur plusieurs colonnes, limitez la hauteur du conteneur."
+        },
+        {
+          "question": "Comment l’espacement et l’alignement se combinent-ils ?",
+          "answer": "L’espacement fixe l’écart minimal entre deux éléments voisins. Une fois leurs dimensions calculées, des valeurs comme space-between peuvent répartir l’espace supplémentaire sur l’axe principal."
+        },
+        {
+          "question": "Quel est le rôle de la taille de base ?",
+          "answer": "C’est la taille de départ sur l’axe principal. Les éléments peuvent rétrécir si l’espace manque. L’option Autoriser l’agrandissement leur permet de se partager l’espace libre d’une même ligne."
+        }
+      ],
+      "meta": {
+        "title": "Générateur CSS Flexbox",
+        "description": "Créez du CSS Flexbox avec un aperçu en direct. Réglez la direction, le retour à la ligne, l’alignement, l’espacement et flex-basis. Copiez ou téléchargez les styles.",
+        "keywords": "générateur CSS Flexbox, aperçu Flexbox, mise en page flexible, flex-basis, justify-content, align-items"
+      }
+    }
+  },
+  "cssFlexboxGenerator": {
+    "direction": "Direction",
+    "wrap": "Retour à la ligne",
+    "justify": "Alignement sur l’axe principal",
+    "align": "Alignement sur l’axe transversal",
+    "gap": "Espacement (px)",
+    "basis": "Taille de base (px)",
+    "items": "Nombre d’éléments d’aperçu",
+    "grow": "Autoriser l’agrandissement",
+    "preview": "Aperçu en direct",
+    "previewHint": "Les éléments numérotés suivent le sens de lecture de la page. La hauteur fixe permet de tester le passage à la colonne suivante.",
+    "css": "CSS généré",
+    "empty": "Renseignez des valeurs valides pour l’Espacement, la Taille de base et le Nombre d’éléments d’aperçu pour afficher le résultat.",
+    "range": "Nombres entiers de {min} à {max}",
+    "invalid": "Saisissez un nombre entier entre {min} et {max}."
+  }
+}

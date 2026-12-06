@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'css-flexbox-generator': 'CSS flex box layout playground justify-content align-items flex-wrap flex-basis 弹性盒子 弹性布局 对齐 换行',
   'css-unicode-range-generator': 'CSS unicode-range @font-face font subset font subsetting webfont code points wildcard 字体子集 网页字体 码点 通配符',
   'srt-to-webvtt': 'SRT VTT SubRip HTML5 track captions subtitles convert subtitles for web video 字幕格式 网页字幕 字幕转换',
   'css-grid-areas-generator': 'css grid template areas named areas visual layout grid area 网格布局 命名区域 区域模板',
@@ -121,7 +122,7 @@ export function matchesTool(
 const workflows = [
   ['css-unicode-range-generator', 'unicode-inspector', 'unicode-normalizer', 'css-formatter'],
   ['srt-to-webvtt', 'srt-time-shifter', 'video-bitrate-calculator'],
-  ['css-grid-areas-generator', 'css-formatter', 'css-transform-matrix', 'css-clamp-generator'],
+  ['css-grid-areas-generator', 'css-flexbox-generator', 'css-formatter', 'css-transform-matrix', 'css-clamp-generator'],
   ['levenshtein-calculator', 'text-diff', 'unicode-inspector', 'unicode-normalizer', 'text-batch-processor'],
   ['unicode-inspector', 'unicode-normalizer', 'hex-encoder-decoder', 'string-escape', 'text-diff'],
   ['ipv4-cidr-subtractor', 'ipv4-cidr-aggregator', 'subnet-calculator', 'ipv6-subnet-calculator', 'firewall-cheatsheet'],

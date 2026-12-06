@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "css-flexbox-generator": {
+      "name": "CSS Flexbox Generator",
+      "description": "Preview a Flexbox layout as you adjust alignment, wrapping, gaps and item sizing. Copy the generated CSS.",
+      "introduction": "Prototype a navigation bar, a group of buttons, or a row of cards before you edit your stylesheet. The numbered items show how a browser positions the children and where they wrap as the available space changes.",
+      "usage": [
+        "Choose Direction, Wrapping, Main-axis alignment and Cross-axis alignment, or select Load example.",
+        "Enter Gap, Item basis and Preview items. Toggle Let items grow to see how extra space is distributed. The preview and CSS update as you edit.",
+        "Use Copy or Download to save the generated CSS. Select Clear to empty the numeric fields and reset the options."
+      ],
+      "faq": [
+        {
+          "question": "How do I use the generated CSS?",
+          "answer": "Assign .flex-container to the parent and .flex-item to its direct children. The preview's item count, dimensions and decoration are for the demo. Column wrapping in your own layout needs a constrained container height."
+        },
+        {
+          "question": "How do gap and alignment interact?",
+          "answer": "The gap sets a minimum space between neighbors. Values such as space-between can distribute extra space along the main axis after the flex items have been sized."
+        },
+        {
+          "question": "What does the item basis control?",
+          "answer": "The basis is the starting size on the main axis. All items may shrink when space is tight. Let items grow allows them to share positive free space on the same line."
+        }
+      ],
+      "meta": {
+        "title": "CSS Flexbox Generator",
+        "description": "Build Flexbox CSS with a live preview. Adjust direction, wrapping, alignment, gap and flex-basis, then copy or download the container and item styles.",
+        "keywords": "CSS Flexbox generator, Flexbox playground, flex layout, flex-basis, justify-content, align-items"
+      }
+    }
+  },
+  "cssFlexboxGenerator": {
+    "direction": "Direction",
+    "wrap": "Wrapping",
+    "justify": "Main-axis alignment",
+    "align": "Cross-axis alignment",
+    "gap": "Gap (px)",
+    "basis": "Item basis (px)",
+    "items": "Preview items",
+    "grow": "Let items grow",
+    "preview": "Live preview",
+    "previewHint": "The numbered items follow the page’s reading direction. The preview has a fixed height for testing column wrapping.",
+    "css": "Generated CSS",
+    "empty": "Enter valid values for Gap, Item basis and Preview items to see the result.",
+    "range": "{min}–{max}, whole numbers",
+    "invalid": "Enter a whole number from {min} to {max}."
+  }
+}

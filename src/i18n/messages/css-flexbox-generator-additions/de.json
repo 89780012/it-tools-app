@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "css-flexbox-generator": {
+      "name": "CSS-Flexbox-Generator",
+      "description": "Passe Ausrichtung, Umbruch, Abstände und Elementgrößen an. Sieh dir das Flexbox-Layout an und kopiere den erzeugten CSS-Code.",
+      "introduction": "Probiere den Aufbau einer Navigationsleiste, einer Schaltflächengruppe oder einer Kartenreihe aus, bevor du dein Stylesheet änderst. An den Nummern erkennst du, wie der Browser die Elemente anordnet und wann sie umgebrochen werden.",
+      "usage": [
+        "Wähle Richtung, Umbruch, Ausrichtung auf der Hauptachse und Ausrichtung auf der Querachse oder klicke auf Beispiel laden.",
+        "Gib Abstand, Basisgröße und Anzahl der Vorschauelemente ein. Aktiviere Elemente wachsen lassen, um die Verteilung des freien Platzes zu sehen. Vorschau und CSS aktualisieren sich bei jeder Änderung.",
+        "Speichere den CSS-Code mit Kopieren oder Herunterladen. Leeren entfernt die Zahlenwerte und setzt die Optionen zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie verwende ich den erzeugten CSS-Code?",
+          "answer": "Gib dem Elternteil die Klasse .flex-container und seinen direkten Kindern die Klasse .flex-item. Elementanzahl, Maße und Gestaltung der Vorschau dienen der Demonstration. Für den Umbruch bei Spalten braucht dein Container eine begrenzte Höhe."
+        },
+        {
+          "question": "Wie wirken Abstand und Ausrichtung zusammen?",
+          "answer": "Der Abstand gibt den Mindestzwischenraum vor. Nach der Größenberechnung können Werte wie space-between zusätzlichen Platz auf der Hauptachse verteilen."
+        },
+        {
+          "question": "Was legt die Basisgröße fest?",
+          "answer": "Sie ist die Ausgangsgröße auf der Hauptachse. Bei Platzmangel können die Elemente schrumpfen. Mit Elemente wachsen lassen teilen sich die Elemente einer Zeile oder Spalte den freien Platz."
+        }
+      ],
+      "meta": {
+        "title": "CSS-Flexbox-Generator",
+        "description": "Erzeuge CSS für Flexbox mit Live-Vorschau. Stelle Richtung, Umbruch, Ausrichtung, Abstand und flex-basis ein und kopiere die Stile oder lade sie herunter.",
+        "keywords": "CSS-Flexbox-Generator, Flexbox-Vorschau, flexibles Layout, flex-basis, justify-content, align-items"
+      }
+    }
+  },
+  "cssFlexboxGenerator": {
+    "direction": "Richtung",
+    "wrap": "Umbruch",
+    "justify": "Ausrichtung auf der Hauptachse",
+    "align": "Ausrichtung auf der Querachse",
+    "gap": "Abstand (px)",
+    "basis": "Basisgröße (px)",
+    "items": "Anzahl der Vorschauelemente",
+    "grow": "Elemente wachsen lassen",
+    "preview": "Live-Vorschau",
+    "previewHint": "Die nummerierten Elemente folgen der Leserichtung der Seite. Mit der festen Höhe lässt sich der Umbruch bei Spalten testen.",
+    "css": "Erzeugter CSS-Code",
+    "empty": "Gib gültige Werte für Abstand, Basisgröße und Anzahl der Vorschauelemente ein, um das Ergebnis zu sehen.",
+    "range": "Ganze Zahlen von {min} bis {max}",
+    "invalid": "Gib eine ganze Zahl zwischen {min} und {max} ein."
+  }
+}

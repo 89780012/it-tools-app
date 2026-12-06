@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "css-flexbox-generator": {
+      "name": "Generador de CSS Flexbox",
+      "description": "Ajusta la alineación, los saltos de línea, la separación y el tamaño de los elementos. Previsualiza el diseño Flexbox y copia el CSS.",
+      "introduction": "Ensaya la disposición de una barra de navegación, un grupo de botones o una fila de tarjetas antes de editar tu hoja de estilos. Los números permiten seguir el orden de los elementos y ver cuándo el navegador los mueve a otra línea.",
+      "usage": [
+        "Elige Dirección, Salto de línea, Alineación en el eje principal y Alineación en el eje transversal, o selecciona Cargar ejemplo.",
+        "Indica la Separación, el Tamaño base y el Número de elementos de muestra. Activa Permitir que los elementos crezcan para ver cómo se reparte el espacio libre. La vista previa y el CSS se actualizan al editar.",
+        "Usa Copiar o Descargar para guardar el CSS. Selecciona Vaciar para vaciar los valores numéricos y restablecer las opciones."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo aplico el CSS generado?",
+          "answer": "Añade .flex-container al elemento padre y .flex-item a sus hijos directos. El número de elementos, las dimensiones y la decoración de la vista previa son ilustrativos. Para que las columnas se envuelvan en tu diseño, limita la altura del contenedor."
+        },
+        {
+          "question": "¿Cómo se combinan la separación y la alineación?",
+          "answer": "La separación marca el espacio mínimo entre vecinos. Después de calcular el tamaño de los elementos, valores como space-between pueden repartir el espacio libre en el eje principal."
+        },
+        {
+          "question": "¿Para qué sirve el tamaño base?",
+          "answer": "Es el tamaño inicial en el eje principal. Los elementos pueden encogerse si falta espacio. Permitir que los elementos crezcan reparte el espacio libre entre los elementos de la misma línea."
+        }
+      ],
+      "meta": {
+        "title": "Generador de CSS Flexbox",
+        "description": "Genera CSS Flexbox con vista previa en directo. Ajusta la dirección, los saltos de línea, la alineación, la separación y flex-basis. Copia o descarga los estilos.",
+        "keywords": "generador Flexbox CSS, diseño flexible CSS, vista previa Flexbox, flex-basis, justify-content, align-items"
+      }
+    }
+  },
+  "cssFlexboxGenerator": {
+    "direction": "Dirección",
+    "wrap": "Salto de línea",
+    "justify": "Alineación en el eje principal",
+    "align": "Alineación en el eje transversal",
+    "gap": "Separación (px)",
+    "basis": "Tamaño base (px)",
+    "items": "Número de elementos de muestra",
+    "grow": "Permitir que los elementos crezcan",
+    "preview": "Vista previa en directo",
+    "previewHint": "Los elementos numerados siguen el sentido de lectura de la página. La altura es fija para probar el salto entre columnas.",
+    "css": "CSS generado",
+    "empty": "Introduce valores válidos en Separación, Tamaño base y Número de elementos de muestra para ver el resultado.",
+    "range": "Números enteros de {min} a {max}",
+    "invalid": "Introduce un número entero entre {min} y {max}."
+  }
+}
