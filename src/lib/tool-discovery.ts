@@ -106,20 +106,85 @@ export function matchesTool(
   query: string,
   translate: (key: string) => string,
 ) {
-  const text = [
-    tool.id,
-    translate(tool.nameKey),
-    translate(tool.descriptionKey),
-    aliases[tool.id] ?? '',
-  ]
-    .join(' ')
-    .toLocaleLowerCase()
-  return query
-    .trim()
-    .toLocaleLowerCase()
-    .split(/\s+/)
-    .every((word) => text.includes(word))
+  return searchTools([tool], query, translate).length > 0
 }
+
+const commonQueries = new Map([
+  ['json', ['json-formatter', 'json-schema-validator', 'json-to-yaml']],
+  ['dns', ['dns-lookup', 'reverse-dns-converter']],
+  ['timestamp', ['time-converter']],
+  ['时间戳', ['time-converter']],
+  ['image', ['image-compressor', 'aspect-ratio-calculator']],
+  ['图片', ['image-compressor', 'aspect-ratio-calculator']],
+])
+
+const searchPhrases: Record<string, string[]> = {
+  'json-formatter': ['美化 JSON', 'JSON 美化', '格式化 JSON', 'JSON 格式化', 'format JSON', 'pretty print JSON'],
+  'json-to-yaml': ['JSON 转 YAML', 'JSON 转成 YAML', 'convert JSON to YAML'],
+  'time-converter': ['时间戳转日期', '日期转时间戳', 'timestamp to date', 'date to timestamp'],
+  'dns-lookup': ['查域名解析', '域名解析查询', 'look up DNS records'],
+}
+
+function normalizeSearch(text: string) {
+  return text.normalize('NFKC').toLowerCase().replace(/[-_\p{Z}\s]+/gu, ' ').trim()
+}
+
+export function searchTools(
+  candidates: Tool[],
+  query: string,
+  translate: (key: string) => string,
+  favorites: readonly string[] = [],
+  recent: readonly string[] = [],
+) {
+  const term = normalizeSearch(query)
+  if (!term) return candidates
+  const slug = query.trim().toLowerCase()
+  if (slug.includes('-') && toolsById.has(slug)) {
+    return candidates.filter(tool => tool.id === slug)
+  }
+
+  const words = term.split(' ')
+  const common = commonQueries.get(term) ?? []
+  const saved = new Set(favorites)
+  const opened = new Set(recent)
+  const matches: { tool: Tool; relevance: number; preference: number }[] = []
+  for (const tool of candidates) {
+    const name = normalizeSearch(translate(tool.nameKey))
+    const id = normalizeSearch(tool.id)
+    const names = [name, id, ...(searchPhrases[tool.id] ?? []).map(normalizeSearch)]
+    const alias = normalizeSearch(aliases[tool.id] ?? '')
+    const description = normalizeSearch(translate(tool.descriptionKey))
+    const includesWords = (value: string) => words.every(word => value.includes(word))
+    const commonPosition = common.indexOf(tool.id)
+    let relevance: number
+    if (names.includes(term)) relevance = 100
+    else if (commonPosition >= 0) relevance = 90 - commonPosition
+    else if (names.some(value => value.startsWith(term))) relevance = 80
+    else if (names.some(includesWords)) relevance = 70
+    else if (includesWords(alias)) relevance = 60
+    else if (includesWords(`${names.join(' ')} ${alias} ${description}`)) relevance = 50
+    else continue
+    const preference = Number(saved.has(tool.id)) * 2 + Number(opened.has(tool.id))
+    matches.push({ tool, relevance, preference })
+  }
+  return matches
+    .sort((left, right) => right.relevance - left.relevance || right.preference - left.preference)
+    .map(({ tool }) => tool)
+}
+
+const toolsById = new Map(allTools.map(tool => [tool.id, tool]))
+
+export function visibleToolsForIds(ids: readonly string[]) {
+  return ids.flatMap(id => {
+    const tool = toolsById.get(id)
+    return tool ? [tool] : []
+  })
+}
+
+export const recommendedToolIds = [
+  'json-formatter', 'time-converter', 'regex-tester',
+  'dns-lookup', 'url-encoder-decoder', 'image-compressor',
+]
 const workflows = [
   ['css-unicode-range-generator', 'unicode-inspector', 'unicode-normalizer', 'css-formatter'],
   ['srt-to-webvtt', 'srt-time-shifter', 'video-bitrate-calculator'],

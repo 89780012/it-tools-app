@@ -15,7 +15,7 @@ test('path success, errors, exact exports, keyboard and saved discovery', async 
   await page.getByTestId('tool-search').fill('POSIX')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), base = tool.locator('#path-base'), input = tool.locator('#path-input')
   const run = tool.getByRole('button', { name: t.run, exact: true })
   await expect(base).toHaveAccessibleName(t.base); await expect(input).toHaveAccessibleName(t.input)

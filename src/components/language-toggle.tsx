@@ -1,7 +1,8 @@
 "use client"
 
 import { Languages } from "lucide-react"
-import { loadLocaleMessages, useLocale } from '@/i18n/compat';
+import { useLocation, useNavigate } from 'react-router-dom'
+import { loadLocaleMessages, localePath, useLocale } from '@/i18n/compat';
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -9,14 +10,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useRouter, usePathname } from '@/i18n/navigation';
+import { usePathname } from '@/i18n/navigation';
 import { setLocale } from '@/i18n/index';
 import { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/compat';
 
 export function LanguageToggle() {
-  const router = useRouter()
+  const navigate = useNavigate()
   const pathname = usePathname()
+  const { search, hash } = useLocation()
   const locale = useLocale()
   const t = useTranslations('common.languages');
 
@@ -28,7 +30,7 @@ export function LanguageToggle() {
     await loadLocaleMessages(newLocale);
 
     // 本地化 React Router 导航自动处理语言前缀
-    router.push(pathname, { locale: newLocale });
+    navigate({ pathname: localePath(pathname, newLocale), search, hash });
   }
 
   return (

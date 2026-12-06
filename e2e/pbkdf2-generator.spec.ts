@@ -15,7 +15,7 @@ test('derivation, byte encodings, errors, exports and saved discovery', async ({
   await page.getByTestId('tool-search').fill('key derivation')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), run = tool.getByRole('button', { name: t.run, exact: true })
   await tool.getByRole('button', { name: 'Load example', exact: true }).click()
   await expect(field(page, 'password')).toBeFocused()

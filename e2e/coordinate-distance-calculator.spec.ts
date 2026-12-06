@@ -22,7 +22,7 @@ test('discovery, keyboard, known route, swap, copy, download and saved catalog v
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
   const tool = page.locator(`[data-tool="${id}"]`);
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(tool.locator('#distance-latitudeA')).toBeFocused();
   await page.keyboard.press('Tab'); await expect(tool.locator('#distance-longitudeA')).toBeFocused();

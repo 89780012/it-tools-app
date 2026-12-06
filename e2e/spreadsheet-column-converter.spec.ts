@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { locales, type Locale } from '../src/i18n/config'
 
 const id = 'spreadsheet-column-converter'
@@ -10,13 +10,6 @@ function readMessages(locale: Locale) {
   const messages = JSON.parse(readFileSync(`src/i18n/messages/${id}-additions/${locale}.json`, 'utf8'))
   const shared = JSON.parse(readFileSync(`src/i18n/messages/core-additions/${locale}.json`, 'utf8')).workbench
   return { text: messages.spreadsheetColumns, content: messages.tools[id], shared }
-}
-
-async function dismissNoticeboard(page: Page) {
-  const notice = page.getByTestId('new-arrivals')
-  await expect(notice).toHaveAttribute('data-phase', 'showing')
-  await notice.locator('#new-arrivals-board button').press('Enter')
-  await expect(notice).toHaveAttribute('data-phase', 'resting')
 }
 
 test('desktop keyboard search, conversion, export, and saved navigation', async ({ page }, info) => {
@@ -34,7 +27,6 @@ test('desktop keyboard search, conversion, export, and saved navigation', async 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await dismissNoticeboard(page)
   await page.getByTestId('tool-search').fill(id)
   await page.getByTestId(`favorite-${id}`).click()
   expect(toolChunks).toHaveLength(0)
@@ -43,7 +35,6 @@ test('desktop keyboard search, conversion, export, and saved navigation', async 
   await dialog.getByRole('textbox').fill('Excel XFD')
   await dialog.locator(`a[href="${path}"]`).press('Enter')
   await expect(page).toHaveURL(new RegExp(`${path}$`))
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
   expect(toolChunks).toHaveLength(1)
   await expect(page.locator('main a[href="/tools/csv-table-editor"]')).toBeVisible()
   await expect(page.locator('main a[href="/tools/csv-pivot-table"]')).toBeVisible()
@@ -102,7 +93,7 @@ test('desktop keyboard search, conversion, export, and saved navigation', async 
   await tool.getByRole('button', { name: shared.clear, exact: true }).press('Enter')
   await expect(input).toHaveValue('')
   await expect(tool.getByRole('alert')).toHaveCount(0)
-  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await page.getByTestId('header-catalog').click()
   await page.getByTestId('view-favorites').click()
   await expect(page.getByTestId(`tool-card-${id}`)).toBeVisible()
   await page.getByTestId('view-recent').click()
@@ -119,7 +110,6 @@ for (const locale of locales) {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto(prefix || '/')
-    await dismissNoticeboard(page)
     if (locale === 'en' || locale === 'ar') {
       const scripts = await page.evaluate(() => performance.getEntriesByType('resource')
         .filter((entry): entry is PerformanceResourceTiming => entry instanceof PerformanceResourceTiming)

@@ -23,7 +23,7 @@ test('discovery, keyboard, conversion, copy/download, bounds and saved tools', a
   await page.getByTestId('tool-search').fill('Punycode')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#idn-input'), t = messages('en').idn
   const run = tool.getByRole('button', { name: t.run, exact: true }), output = tool.getByTestId('tool-output')
   await tool.getByRole('button', { name: 'Load example', exact: true }).click()

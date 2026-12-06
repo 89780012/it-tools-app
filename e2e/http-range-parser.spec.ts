@@ -27,7 +27,6 @@ test('search, exact range resolution, keyboard, export, favorites and history',a
  await page.goto('/');await page.getByTestId('tool-search').fill('partial content');
  await page.getByTestId(`favorite-${id}`).click();await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
  await expect(page).toHaveURL(new RegExp(`${path}$`));
- await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href',path);
  const tool=page.locator(`[data-tool="${id}"]`),input=tool.getByLabel('Range request header',{exact:true}),size=tool.getByLabel('Representation size in bytes',{exact:true});
  const run=tool.getByRole('button',{name:'Analyze ranges',exact:true}),output=tool.getByLabel('Analysis JSON',{exact:true});
  await tool.getByRole('button',{name:'Load example',exact:true}).click();await expect(input).toBeFocused();

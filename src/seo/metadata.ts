@@ -1,28 +1,34 @@
-import { locales } from '@/i18n/config'
+import { defaultLocale, locales, type Locale } from '@/i18n/config'
 
-// Parity baseline: 89780012/it-tools-app main, 6437a2904c88123150bf56640b26069be30d50cc.
-// Keep upstream's metadata inheritance and exceptions, including its limited alternates.
 export const productionUrl = 'https://www.toolkitpub.com'
-const siteTitle = 'IT Tools Collection - Developer Toolbox'
-const socialDescription = 'All-in-one online developer tools collection with 30+ utilities: JSON formatter/converter/visualizer, Base64/URL encoder-decoder, MD5/SHA256/AES/RSA encryption, QR code generator, UUID generator, Cron parser, Docker run to compose converter, IP lookup, timestamp converter. Completely free, no installation required.'
+const openGraphLocales: Record<Locale, string> = {
+  zh: 'zh_CN', en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', it: 'it_IT',
+  pt: 'pt_BR', ru: 'ru_RU', ja: 'ja_JP', ko: 'ko_KR', ar: 'ar_AR', hi: 'hi_IN',
+}
 const pageMetadataTools = new Set(['cron-expression-parser', 'firewall-cheatsheet', 'git-cheatsheet', 'ip-lookup', 'linux-log-helper', 'nginx-cheatsheet', 'time-converter'])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
 
 export function getSeoHead(locale: string, page: string, toolId: string | undefined, t: (key: string) => string, baseUrl = productionUrl): SeoHead {
-  const homeUrl = `${productionUrl}${locale === 'en' ? '' : `/${locale}`}`
   const tags: HeadTag[] = []
   const meta = (name: string, content: string, property = false) => tags.push({ tag: 'meta', attrs: { [property ? 'property' : 'name']: name, content } })
   const link = (rel: string, href: string, hreflang?: string) => tags.push({ tag: 'link', attrs: { rel, href, ...(hreflang ? { hreflang } : {}) } })
   const isTool = page === 'tools' && !!toolId
   const isChangelog = page === 'changelog'
-  const namespace = isTool ? `tools.${toolId}.meta` : 'changelog.meta'
-  const title = isTool || isChangelog ? `${t(`${namespace}.title`)} - IT Tools Collection` : siteTitle
-  const rawTitle = isTool || isChangelog ? t(`${namespace}.title`) : siteTitle
-  const description = isTool || isChangelog ? t(`${namespace}.description`) : 'Discover 50+ developer tools for JSON processing, text conversion, encryption, network debugging, and image editing. Free, privacy-focused, updated weekly!'
+  const isHome = !isTool && !isChangelog
+  const pagePath = isTool ? `/tools/${toolId}` : isChangelog ? '/changelog' : ''
+  const urlFor = (language: string, path: string, origin = productionUrl) =>
+    `${origin.replace(/\/$/, '')}${language === defaultLocale ? '' : `/${language}`}${path}`
+  const pageUrl = urlFor(locale, pagePath, isTool ? baseUrl : productionUrl)
+  const homeTitle = t('homeSeo.title')
+  const homeDescription = t('homeSeo.description')
+  const namespace = isTool ? `tools.${toolId}.meta` : isChangelog ? 'changelog.meta' : 'homeSeo'
+  const rawTitle = t(`${namespace}.title`)
+  const title = isHome ? rawTitle : `${rawTitle} - IT Tools Collection`
+  const description = t(`${namespace}.description`)
   meta('description', description)
   meta('author', 'ToolkitPub')
-  meta('keywords', isTool || isChangelog ? t(`${namespace}.keywords`) : 'developer tools, utilities for developers, format converters, JSON utilities, image processing tools, encryption tools, network debugging tools, high performance tools')
+  meta('keywords', t(`${namespace}.keywords`))
   meta('creator', 'ToolkitPub')
   meta('publisher', 'ToolkitPub')
   meta('robots', 'index, follow')
@@ -33,30 +39,30 @@ export function getSeoHead(locale: string, page: string, toolId: string | undefi
   // Upstream emits this as a metadata tag, rather than a JSON-LD script.
   meta('application/ld+json', JSON.stringify({
     '@context': 'https://schema.org', '@type': 'WebApplication', name: 'IT Tools Collection',
-    description: 'All-in-one online developer tools collection with 30+ utilities including JSON formatter/converter/visualizer, Base64/URL encoder-decoder, MD5/SHA256/AES/RSA encryption, QR code generator, UUID generator, Cron parser, Docker run to compose converter, IP lookup, and timestamp converter. Completely free with multi-language support.',
-    url: homeUrl, applicationCategory: 'DeveloperApplication', operatingSystem: 'All',
+    description: homeDescription,
+    url: urlFor(locale, ''), applicationCategory: 'DeveloperApplication', operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'ToolkitPub' },
   }))
 
-  const inheritsAlternates = !isTool || toolId === 'linux-log-helper'
-  const toolUrl = `${baseUrl.replace(/\/$/, '')}/${locale === 'en' ? '' : `${locale}/`}tools/${toolId}`
-  link('canonical', inheritsAlternates ? homeUrl : toolUrl)
-  const alternateLocales = inheritsAlternates ? ['en', 'zh', 'hi', 'x-default'] : toolId === 'json-key-fixer' ? ['en', 'zh', 'hi', 'de'] : ['en', ...locales.filter(value => value !== 'en')]
+  link('canonical', pageUrl)
+  const alternateLocales = toolId === 'json-key-fixer' && isTool
+    ? ['en', 'zh', 'hi', 'de']
+    : [defaultLocale, ...locales.filter(language => language !== defaultLocale)]
   for (const alternateLocale of alternateLocales) {
     const origin = toolId === 'json-key-fixer' && isTool ? baseUrl.replace(/\/$/, '') : productionUrl
-    const prefix = alternateLocale === 'en' || alternateLocale === 'x-default' ? '' : `/${alternateLocale}`
-    link('alternate', `${origin}${prefix}${inheritsAlternates ? '' : `/tools/${toolId}`}`, alternateLocale)
+    link('alternate', urlFor(alternateLocale, pagePath, origin), alternateLocale)
   }
+  if (isHome) link('alternate', urlFor(defaultLocale, ''), 'x-default')
 
   meta('og:title', rawTitle, true)
-  meta('og:description', isTool || isChangelog ? description : `${socialDescription}, multi-language support.`.replace('required.,', 'required,'), true)
-  if (!isTool && !isChangelog) {
+  meta('og:description', description, true)
+  if (isHome) {
     meta('og:type', 'website', true)
-    meta('og:locale', locale === 'zh' ? 'zh_CN' : 'en_US', true)
-    meta('og:url', homeUrl, true)
+    meta('og:locale', openGraphLocales[locale as Locale] ?? openGraphLocales[defaultLocale], true)
+    meta('og:url', pageUrl, true)
     meta('og:site_name', 'IT Tools Collection', true)
     for (const [file, width, height, alt] of [
-      ['og-image.png', '1200', '630', siteTitle],
+      ['og-image.png', '1200', '630', homeTitle],
       ['og-image-small.png', '600', '315', 'IT Tools Collection Tools Preview'],
     ]) {
       meta('og:image', `${baseUrl.replace(/\/$/, '')}/${file}`, true)
@@ -66,13 +72,13 @@ export function getSeoHead(locale: string, page: string, toolId: string | undefi
     }
   } else {
     if (isChangelog || pageMetadataTools.has(toolId!) || toolId === 'docker-cheatsheet' || toolId === 'json-key-fixer') meta('og:type', 'website', true)
-    if (isTool && !pageMetadataTools.has(toolId!)) meta('og:url', toolUrl, true)
+    if (isChangelog || toolId === 'linux-log-helper' || (isTool && !pageMetadataTools.has(toolId!))) meta('og:url', pageUrl, true)
   }
 
   meta('twitter:card', 'summary_large_image')
   const inheritsTwitter = !isTool
-  meta('twitter:title', inheritsTwitter ? siteTitle : rawTitle)
-  meta('twitter:description', inheritsTwitter ? socialDescription : description)
+  meta('twitter:title', rawTitle)
+  meta('twitter:description', description)
   if (inheritsTwitter) {
     meta('twitter:site', '@ToolkitPub')
     meta('twitter:creator', '@ToolkitPub')

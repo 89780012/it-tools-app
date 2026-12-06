@@ -300,7 +300,7 @@ The existing 12 locale resources remain in `src/i18n/messages/` (`zh`, `en`, `es
 
 New translations live in `src/i18n/messages/*-additions/{locale}.json`. `src/i18n/additions.ts` deep-merges them with the original locale files for both browser rendering and SEO. Keep all 12 files in each group synchronized; tests check every new key, interpolation parameter and tool metadata entry.
 
-SEO metadata retains the original title templates, canonical/hreflang exceptions, Open Graph, Twitter, robots directives and site verification for existing tools. New tools have localized metadata and the same client/prerender rules. The build renders React components so crawlers receive content and internal links before JavaScript runs. See [SEO parity audit](docs/seo-parity-audit.md) for the migration baseline and retained upstream exceptions.
+The homepage has localized titles, descriptions and social metadata in all 12 languages, with a canonical URL for each locale and an English `x-default` alternate. The changelog and Linux Log Helper use their own canonical URLs and language alternates. The build prerenders React content and links for crawlers. The [SEO parity audit](docs/seo-parity-audit.md) documents the migration baseline.
 
 ## Go API configuration
 

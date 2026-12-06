@@ -22,7 +22,7 @@ test('search, keyboard, validation, report copy/download and saved catalog acces
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#iban-input');
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(input).toBeFocused(); await page.keyboard.press('Tab');
   await expect(tool.getByRole('button', { name: 'Validate', exact: true })).toBeFocused();

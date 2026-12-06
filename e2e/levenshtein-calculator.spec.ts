@@ -12,7 +12,7 @@ test('edit distance, empty texts, errors, exports, keyboard and saved discovery'
   await page.getByTestId('tool-search').fill('edit distance')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), source = tool.locator('#levenshtein-source'), target = tool.locator('#levenshtein-target')
   const run = tool.getByRole('button', { name: t.run, exact: true })
   await expect(source).toHaveAccessibleName(t.source); await expect(target).toHaveAccessibleName(t.target)

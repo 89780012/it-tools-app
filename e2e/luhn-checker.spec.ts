@@ -39,9 +39,6 @@ test("discovery, batch validation, generation, exact copy/download, errors and c
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole("link").click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
-  await expect(
-    page.locator('[data-slot="sidebar-container"] a[aria-current="page"]'),
-  ).toHaveAttribute("href", path);
   const tool = page.locator(`[data-tool="${id}"]`);
   const input = tool.getByLabel("Numbers, one per line", { exact: true });
   const output = tool.getByLabel("Results (TSV)", { exact: true });

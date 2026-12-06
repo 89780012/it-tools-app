@@ -22,7 +22,7 @@ test('search, keyboard, exact operations, report copy/download and saved catalog
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
   const tool = page.locator(`[data-tool="${id}"]`), left = tool.locator('#fraction-left'), right = tool.locator('#fraction-right');
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(left).toBeFocused(); await page.keyboard.press('Tab'); await expect(right).toBeFocused();
   await page.keyboard.press('Tab'); await expect(tool.getByLabel('Operation', { exact: true })).toBeFocused();

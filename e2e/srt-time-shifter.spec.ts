@@ -24,7 +24,7 @@ test('SRT shifts: discovery, keyboard, exact copy/download, failure recovery and
   await page.getByTestId('tool-search').fill(id)
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), source = tool.locator('#srt-source'), offset = tool.locator('#srt-offset')
   const run = tool.getByRole('button', { name: t.run, exact: true })
   await expect(source).toHaveAccessibleName(t.source); await expect(offset).toHaveAccessibleName(t.offset)

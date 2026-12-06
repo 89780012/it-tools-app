@@ -17,6 +17,22 @@ const mount = () =>
   )
 
 describe('home workflows', () => {
+  it('opens the full catalog and ranks common tool searches', () => {
+    mount()
+    expect(screen.getByRole('heading', { name: 'All tools' })).toBeInTheDocument()
+    expect(screen.getAllByTestId(/^tool-card-/)).toHaveLength(36)
+    fireEvent.change(screen.getByTestId('tool-search'), { target: { value: 'JSON' } })
+    expect(screen.getAllByTestId(/^tool-card-/)[0]).toHaveAttribute('data-testid', 'tool-card-json-formatter')
+    fireEvent.change(screen.getByTestId('tool-search'), { target: { value: 'JSON Patch' } })
+    expect(screen.getAllByTestId(/^tool-card-/)[0]).toHaveAttribute('data-testid', 'tool-card-json-patch')
+  })
+  it('shows saved favorites in their stored order', () => {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(['text-diff', 'json-formatter']))
+    mount()
+    fireEvent.click(screen.getByTestId('view-favorites'))
+    expect(screen.getAllByTestId(/^tool-card-/).map(card => card.dataset.testid))
+      .toEqual(['tool-card-text-diff', 'tool-card-json-formatter'])
+  })
   it('favorites a tool independently of navigation, filters it and persists after remount', () => {
     const first = mount()
     fireEvent.change(screen.getByTestId('tool-search'), { target: { value: 'json-formatter' } })
@@ -42,6 +58,7 @@ describe('home workflows', () => {
     expect(screen.getByText(/Save frequently used tools/)).toBeInTheDocument()
   })
   it('paginates the full catalog, restores the page and resets on filtering', () => {
+    window.history.replaceState({}, '', '/?view=all')
     const first = mount()
     expect(screen.getAllByTestId(/^tool-card-/)).toHaveLength(36)
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))

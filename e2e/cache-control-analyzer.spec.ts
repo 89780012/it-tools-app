@@ -40,9 +40,6 @@ test("discovery, response semantics, quoted values, exact export, validation and
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole("link").click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
-  await expect(
-    page.locator('[data-slot="sidebar-container"] a[aria-current="page"]'),
-  ).toHaveAttribute("href", path);
   const tool = page.locator(`[data-tool="${id}"]`);
   const input = tool.getByLabel("Cache-Control response value", {
     exact: true,

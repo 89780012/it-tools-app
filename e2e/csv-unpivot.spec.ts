@@ -12,13 +12,6 @@ function messagesFor(locale: Locale) {
   return { text: messages.csvUnpivot, content: messages.tools[id], shared }
 }
 
-async function dismissNoticeboard(page: Page) {
-  const notice = page.getByTestId('new-arrivals')
-  await expect(notice).toHaveAttribute('data-phase', 'showing')
-  await notice.locator('#new-arrivals-board button').press('Enter')
-  await expect(notice).toHaveAttribute('data-phase', 'resting')
-}
-
 async function checkWidth(page: Page) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 }
@@ -38,7 +31,6 @@ test('desktop keyboard workflow, semicolon CSV download and directory shortcuts'
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await dismissNoticeboard(page)
   await page.getByTestId('tool-search').fill(id)
   await page.getByTestId(`favorite-${id}`).click()
   expect(routeChunks).toHaveLength(0)
@@ -48,7 +40,6 @@ test('desktop keyboard workflow, semicolon CSV download and directory shortcuts'
   await dialog.getByRole('textbox').fill('CSV wide to long')
   await dialog.locator(`a[href="${path}"]`).press('Enter')
   await expect(page).toHaveURL(new RegExp(`${path}$`))
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
   expect(routeChunks).toHaveLength(1)
 
   const tool = page.locator(`[data-tool="${id}"]`)
@@ -116,7 +107,7 @@ test('desktop keyboard workflow, semicolon CSV download and directory shortcuts'
   const fullRows = Array.from({ length: 21 }, (_, index) => `id${index};week;${index}`)
   expect(readFileSync((await full.path())!, 'utf8')).toBe(['id;period;value', ...fullRows].join('\r\n'))
 
-  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await page.getByTestId('header-catalog').click()
   await page.getByTestId('view-favorites').click()
   await expect(page.getByTestId(`tool-card-${id}`)).toBeVisible()
   await page.getByTestId('view-recent').click()
@@ -133,7 +124,6 @@ for (const locale of locales) {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto(prefix || '/')
-    await dismissNoticeboard(page)
     if (locale === 'en' || locale === 'ar') {
       const scripts = await page.evaluate(() => performance.getEntriesByType('resource')
         .filter((resource): resource is PerformanceResourceTiming => resource instanceof PerformanceResourceTiming)

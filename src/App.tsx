@@ -5,7 +5,7 @@ import { defaultLocale } from '@/i18n/config'
 import { applySeoHead, getSeoHead } from '@/seo/metadata'
 import { Header } from '@/components/header'
 import { AppSidebar } from '@/components/app-sidebar'
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar'
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { Toaster } from '@/components/ui/toaster'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { LoadingBar } from '@/components/loading-bar'
@@ -71,13 +71,13 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
           <NavigationEvents />
           <AppSidebar />
           <SidebarInset>
-            <Header />
-            <main className="min-h-[calc(100vh-4rem)] flex-1 overflow-auto p-4">{content}</main>
+            <Header toolId={validTool ? route.toolId : undefined} />
+            <main className="min-h-[calc(100vh-var(--app-header-height))] overflow-auto p-4">{content}</main>
           </SidebarInset>
           <Toaster />
         </SidebarProvider>
       </TooltipProvider>
-      <NewArrivals />
+      <NewArrivals showOnEntry={route.page !== 'home' || new URLSearchParams(location.search).get('view') === 'all'} />
     </LocaleProvider>
   )
 }

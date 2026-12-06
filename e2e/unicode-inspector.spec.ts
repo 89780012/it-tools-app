@@ -24,7 +24,7 @@ test('discovery, keyboard, exact encodings, all-row export, errors, pagination a
   await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(1)
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#unicode-input')
   const run = tool.getByRole('button', { name: t.run, exact: true }), output = tool.getByTestId('tool-output')
   await tool.getByRole('button', { name: 'Load example', exact: true }).click()

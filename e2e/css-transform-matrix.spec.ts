@@ -27,7 +27,7 @@ test('desktop calculation, browser reference, keyboard, exports and discovery', 
   await page.getByTestId(`favorite-${id}`).click()
   expect(toolAssets).toHaveLength(0)
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
 
   const tool = page.locator(`[data-tool="${id}"]`)
   const source = tool.getByRole('textbox', { name: t.source })

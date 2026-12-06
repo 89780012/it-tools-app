@@ -1,5 +1,5 @@
-import { matchesTool } from '@/lib/tool-discovery'
-import { useMemo, useState } from 'react'
+import { searchTools, visibleToolsForIds } from '@/lib/tool-discovery'
+import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslations } from '@/i18n/compat'
 import { visibleTools as allTools, visibleToolsConfig as toolsConfig } from '@/lib/tools-config'
@@ -14,9 +14,8 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Search, Heart, Clock, Grid2X2 } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { toolIconMap } from '@/components/app-sidebar'
+import { toolIconMap } from '@/components/tool-icons'
 
-type ToolView = 'all' | 'favorites' | 'recent'
 const categoryButtonClassName =
   'max-sm:h-auto max-sm:min-h-8 max-sm:min-w-0 max-sm:justify-start max-sm:whitespace-normal max-sm:break-words max-sm:px-2 max-sm:py-1 max-sm:text-start max-sm:text-xs'
 
@@ -27,6 +26,8 @@ export default function Home() {
   const [params, setParams] = useSearchParams()
   const searchQuery = params.get('q') ?? ''
   const selectedCategory = params.get('category')
+  const requestedView = params.get('view')
+  const view = requestedView === 'favorites' || requestedView === 'recent' ? requestedView : 'all'
   const updateFilter = (key: string, value: string | null) => setParams(previous => {
     const next = new URLSearchParams(previous)
     if (value) next.set(key, value)
@@ -36,21 +37,11 @@ export default function Home() {
   }, { replace: true })
   const setSearchQuery = (value: string) => updateFilter('q', value)
   const setSelectedCategory = (value: string | null) => updateFilter('category', value)
-  const [view, setView] = useState<ToolView>('all')
-  const { favorites, recent, storageAvailable, toggleFavorite, clearRecent } =
-    useToolPreferences()
+  const { favorites, recent, storageAvailable, toggleFavorite, clearRecent } = useToolPreferences()
   const filteredTools = useMemo(() => {
-    const query = searchQuery.trim().toLocaleLowerCase()
-    const candidates =
-      view === 'recent'
-        ? recent.flatMap((id) => allTools.filter((tool) => tool.id === id))
-        : allTools
-    return candidates.filter(
-      (tool) =>
-        (!selectedCategory || tool.category === selectedCategory) &&
-        (view !== 'favorites' || favorites.includes(tool.id)) &&
-        (!query || matchesTool(tool, query, t)),
-    )
+    const candidates = view === 'all' ? allTools : visibleToolsForIds(view === 'recent' ? recent : favorites)
+    const available = selectedCategory ? candidates.filter(tool => tool.category === selectedCategory) : candidates
+    return searchTools(available, searchQuery, t, favorites, recent)
   }, [searchQuery, selectedCategory, t, favorites, recent, view])
   const pageSize = 36
   const pages = Math.max(1, Math.ceil(filteredTools.length / pageSize))
@@ -70,31 +61,34 @@ export default function Home() {
 
   return (
     <section
-      className="container mx-auto space-y-6 p-2 md:p-6"
+      className="container mx-auto w-full space-y-5 p-2 md:space-y-6 md:p-6"
       data-testid="tool-home"
     >
-      <header className="flex flex-col gap-6 border-b pb-5">
+      <header className="flex flex-col gap-4 border-b pb-5">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
-            {t('home.all_tools')}
+            {searchQuery.trim() ? x('results') : x(view)}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
             {t('home.showing_tools', { count: filteredTools.length })}
           </p>
         </div>
-        <div className="relative w-full md:max-w-md">
+        <div className="relative w-full md:max-w-lg">
           <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             data-testid="tool-search"
             aria-label={x('search')}
-            placeholder={x('search')}
+            placeholder={x('searchExample')}
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            className="ps-10"
+            className="bg-background ps-10"
           />
         </div>
       </header>
+      {!storageAvailable && (
+        <p role="status" className="rounded-md border p-3 text-sm text-muted-foreground">{x('storageUnavailable')}</p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           className="flex flex-wrap gap-2"
@@ -107,10 +101,13 @@ export default function Home() {
               data-testid={`view-${id}`}
               variant={view === id ? 'default' : 'outline'}
               aria-pressed={view === id}
-              onClick={() => {
-                setView(id)
-                setSelectedCategory(null)
-              }}
+              onClick={() => setParams(previous => {
+                const next = new URLSearchParams(previous)
+                next.set('view', id)
+                next.delete('category')
+                next.delete('page')
+                return next
+              })}
             >
               <Icon className="me-2 size-4" />
               {x(id)}
@@ -124,14 +121,6 @@ export default function Home() {
           </Button>
         )}
       </div>
-      {!storageAvailable && (
-        <p
-          role="status"
-          className="rounded-md border p-3 text-sm text-muted-foreground"
-        >
-          {x('storageUnavailable')}
-        </p>
-      )}
       <div
         className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap sm:gap-2"
         role="group"

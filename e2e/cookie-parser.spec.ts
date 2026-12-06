@@ -13,7 +13,7 @@ test('Cookie success, failures, exact exports, keyboard and saved discovery', as
   await page.getByTestId('tool-search').fill('Cookie')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#cookie-input'), run = tool.getByRole('button', { name: t.run, exact: true })
   await expect(input).toHaveAccessibleName(t.input)
   await run.click(); await expect(tool.getByRole('alert')).toHaveText(t.errors.empty)

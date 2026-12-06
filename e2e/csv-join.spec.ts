@@ -30,7 +30,6 @@ test('desktop keyboard search, all join modes, CSV download, and saved navigatio
   await dialog.getByRole('textbox').fill('CSV lookup')
   await dialog.locator(`a[href="${path}"]`).press('Enter')
   await expect(page).toHaveURL(new RegExp(`${path}$`))
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
   expect(pageChunks).toHaveLength(1)
 
   const tool = page.locator(`[data-tool="${id}"]`)

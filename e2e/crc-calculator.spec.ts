@@ -43,9 +43,7 @@ test("discovery, keyboard, checksums, clipboard, downloads, binary files and err
   await page.getByTestId("tool-search").fill("cyclic redundancy");
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole("link").click();
-  await expect(
-    page.locator('[data-slot="sidebar-container"] a[aria-current="page"]'),
-  ).toHaveAttribute("href", path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`),
     input = tool.locator("#crc-input"),
     mode = tool.locator("#crc-mode");

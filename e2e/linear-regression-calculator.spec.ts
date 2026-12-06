@@ -15,8 +15,6 @@ function messagesFor(locale: Locale) {
 async function openHome(page: Page, path: string) {
   await page.goto(path)
   const notice = page.getByTestId('new-arrivals')
-  await expect(notice).toHaveAttribute('data-phase', 'showing')
-  await notice.locator('#new-arrivals-board button').press('Enter')
   await expect(notice).toHaveAttribute('data-phase', 'resting')
 }
 
@@ -43,14 +41,10 @@ test('desktop keyboard discovery, model export, constant series and saved tools'
   expect(toolChunks).toHaveLength(0)
   await page.keyboard.press('Control+k')
   const search = page.getByRole('dialog')
-  await expect(search.locator('a[href^="/tools/"]')).toHaveCount(15)
+  await expect(search.locator('a[href^="/tools/"]')).toHaveCount(6)
   await search.getByRole('textbox').fill('ols least squares residual')
   await search.locator(`a[href="${route}"]`).press('Enter')
   await expect(page).toHaveURL(new RegExp(`${route}$`))
-  const sidebar = page.locator('[data-slot="sidebar-container"]')
-  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', route)
-  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
-  await expect(sidebar.getByTestId('sidebar-browse-developer')).toBeVisible()
 
   const tool = page.locator(`[data-tool="${id}"]`)
   const input = tool.getByRole('textbox', { name: text.coordinates, exact: true })
@@ -110,7 +104,7 @@ test('desktop keyboard discovery, model export, constant series and saved tools'
   await expect(tool.getByText(text.undefined, { exact: true })).toBeVisible()
   expect(JSON.parse(await output.inputValue())).toMatchObject({ slope: 0, intercept: 5, rSquared: null })
 
-  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await page.getByTestId('header-catalog').click()
   await page.getByTestId('view-favorites').click()
   await expect(page.getByTestId(`tool-card-${id}`)).toBeVisible()
   await page.getByTestId('view-recent').click()

@@ -21,7 +21,7 @@ test('discovery, keyboard execution, cycle, export, favorites and recent tools',
   await page.goto('/'); await page.getByTestId('tool-search').fill('topological sort');
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#dependency-input');
   await tool.getByRole('button', { name: 'Load example', exact: true }).click(); await expect(input).toBeFocused();
   await page.keyboard.press('Tab'); await expect(tool.getByRole('button', { name: 'Sort dependencies', exact: true })).toBeFocused();

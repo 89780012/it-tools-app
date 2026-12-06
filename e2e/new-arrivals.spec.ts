@@ -30,7 +30,7 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/zh/', { waitUntil: 'domcontentloaded' })
+  await page.goto('/zh/?view=all', { waitUntil: 'domcontentloaded' })
 
   const pet = page.getByTestId('new-arrivals')
   const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
@@ -53,9 +53,6 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   const panelBox = (await panel.boundingBox())!
   expect(panelBox.x + panelBox.width / 2).toBeCloseTo(720, 0)
 
-  const layoutBefore = await page.getByTestId('view-all').boundingBox()
-  const searchBox = (await page.getByTestId('tool-search').boundingBox())!
-  expect(layoutBefore!.y - searchBox.y - searchBox.height).toBeLessThan(70)
   const firstLink = pet.getByRole('link').first()
   const toolName = await firstLink.innerText()
   await firstLink.click()
@@ -87,10 +84,11 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await expect(cat).toHaveAccessibleName('Show new tools')
 
-  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await page.getByTestId('header-catalog').click()
   await expect(page).toHaveURL(/\/$/)
   await expect(pet).toHaveAttribute('data-phase', 'resting')
-  expect((await page.getByTestId('view-all').boundingBox())?.y).toBe(layoutBefore?.y)
+  await expect(page.getByRole('heading', { name: 'All tools', exact: true })).toBeVisible()
+  await expect(page.getByTestId('view-all')).toHaveAttribute('aria-pressed', 'true')
   await page.evaluate(() => window.scrollTo({ top: 150, behavior: 'instant' }))
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
   expect(await cat.boundingBox()).toEqual(dock)
@@ -110,8 +108,8 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   expect(await cat.boundingBox()).toEqual(dock)
 
-  await page.reload()
-  await expect(pet).toHaveAttribute('data-phase', 'showing')
+  await page.goto('/')
+  await expect(pet).toHaveAttribute('data-phase', 'resting')
   expect(errors).toEqual([])
 })
 
@@ -130,6 +128,8 @@ test('homepage noticeboard lists the latest tools with localized links', async (
     const response = await page.goto(homepage, { waitUntil: 'domcontentloaded' })
     const cacheStatus = response?.headers()['cf-cache-status'] ?? 'none'
     const pet = page.getByTestId('new-arrivals')
+    await expect(pet).toHaveAttribute('data-phase', 'resting')
+    await pet.locator('button[aria-controls="new-arrivals-board"]').click()
     const links = pet.getByRole('link')
     await expect(links, `Noticeboard links on ${homepage} (CF-Cache-Status: ${cacheStatus})`)
       .toHaveCount(latestReleases.length)
@@ -146,7 +146,7 @@ test('homepage noticeboard lists the latest tools with localized links', async (
 test('mobile noticeboard keeps its choreography with reduced motion enabled', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 680, height: 300 })
-  await page.goto('/zh/', { waitUntil: 'domcontentloaded' })
+  await page.goto('/zh/?view=all', { waitUntil: 'domcontentloaded' })
   const pet = page.getByTestId('new-arrivals')
   const scene = pet.locator('.new-arrivals-scene')
   const cat = pet.locator('button[aria-controls="new-arrivals-board"]')

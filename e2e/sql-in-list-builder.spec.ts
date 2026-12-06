@@ -31,7 +31,7 @@ test('discovery, keyboard, four dialects, clipboard/download and saved tools', a
   await page.getByTestId('tool-search').fill('batch IDs')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#sql-in-values')
   const run = tool.getByRole('button', { name: messages('en').sqlIn.run, exact: true })
   await tool.getByRole('button', { name: 'Load example', exact: true }).click()

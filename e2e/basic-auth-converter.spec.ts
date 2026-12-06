@@ -13,7 +13,7 @@ test('encode/decode, strict errors, exports, keyboard, favorites and recent disc
   await page.getByTestId('tool-search').fill('Basic')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), user = tool.locator('#basic-auth-username'), password = tool.locator('#basic-auth-password'), mode = tool.getByRole('combobox')
   await expect(user).toHaveAccessibleName(t.username); await expect(password).toHaveAccessibleName(t.password)
   await tool.getByRole('button', { name: t.encode, exact: true }).click()

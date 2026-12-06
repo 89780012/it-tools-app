@@ -22,7 +22,6 @@ test('discovery, keyboard, bounds, copy, downloads, favorites and recent history
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
   const tool = page.locator(`[data-tool="${id}"]`), output = tool.getByTestId('tool-output').first();
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(tool.locator('#geohash-latitude')).toBeFocused();

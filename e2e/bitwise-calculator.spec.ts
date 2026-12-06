@@ -23,7 +23,7 @@ test('discovery, keyboard, exact results, export, errors and saved tools', async
   await page.getByTestId('tool-search').fill('bitmask')
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href',path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool=page.locator(`[data-tool="${id}"]`),a=tool.locator('#bitwise-a'),b=tool.locator('#bitwise-b')
   const run=tool.getByRole('button',{name:t.run,exact:true}),output=tool.getByTestId('tool-output')
   await tool.getByRole('button',{name:'Load example',exact:true}).click()

@@ -88,11 +88,10 @@ export async function auditLocaleInteraction(nextLocale) {
     await go('json-to-toml')
     const pending = JSON.parse(sessionStorage.getItem('locale-switch-pending') || 'null')
     const menuSwitch = pending?.locale === locale && location.pathname === pending.path
-    const sidebar = document.querySelector('[data-slot="sidebar-container"]')?.getBoundingClientRect()
-    const main = document.querySelector('main main').getBoundingClientRect()
-    const overlap = sidebar ? Math.max(0, Math.min(sidebar.right, main.right) - Math.max(sidebar.left, main.left)) : 0
-    const result = { locale, title, heading, localizedTitle, roundTrip, menuSwitch, direction: document.documentElement.dir, sidebarOverlap: overlap, errors }
-    result.passed = localizedTitle && roundTrip && overlap <= 1 && errors.length === 0 && (!pending || menuSwitch)
+    const { scrollWidth, clientWidth } = document.documentElement
+    const horizontalOverflow = scrollWidth - clientWidth
+    const result = { locale, title, heading, localizedTitle, roundTrip, menuSwitch, direction: document.documentElement.dir, horizontalOverflow, errors }
+    result.passed = localizedTitle && roundTrip && horizontalOverflow <= 1 && errors.length === 0 && (!pending || menuSwitch)
     const results = JSON.parse(sessionStorage.getItem('locale-interaction-results') || '[]')
     results.push(result)
     sessionStorage.setItem('locale-interaction-results', JSON.stringify(results))

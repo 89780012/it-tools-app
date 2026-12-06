@@ -100,28 +100,58 @@ def check_help(info, headings, locale, tool_id, english):
     return expected
 
 
-def check_page(html, locale, tool_id, info, locales, help_text):
-    page = Page(html)
-    url = lambda language: f'{ORIGIN}{"" if language == "en" else "/" + language}/tools/{tool_id}'
+def localized_route(language, path):
+    return ('' if language == 'en' else f'/{language}') + path
+
+
+def check_head(page, locale, path, locales):
+    alternates = {language: ORIGIN + localized_route(language, path) for language in locales}
+    if not path:
+        alternates['x-default'] = ORIGIN
     require(page.lang == locale, f'{locale}: html lang 不正确')
     require(page.direction == ('rtl' if locale == 'ar' else 'ltr'), f'{locale}: 文字方向不正确')
+    canonical = [link.get('href') for link in page.links if link.get('rel') == 'canonical']
+    require(canonical == [alternates[locale]], f'{locale}{path}: canonical 缺失、重复或不正确')
+    links = [link for link in page.links if link.get('rel') == 'alternate']
+    require(len(links) == len(alternates), f'{locale}{path}: hreflang 数量不正确')
+    require({link.get('hreflang'): link.get('href') for link in links} == alternates, f'{locale}{path}: hreflang 目标不完整')
+    require(not any('noindex' in meta.get('content', '').lower() for meta in page.metas if meta.get('name') in ('robots', 'googlebot')), f'{locale}{path}: 页面禁止索引')
+
+
+def check_homepage(html, locale, messages, english, locales):
+    page = Page(html)
+    check_head(page, locale, '', locales)
+    info = messages.get('homeSeo', {})
+    for key in ('title', 'description', 'keywords'):
+        value = info.get(key)
+        require(isinstance(value, str) and bool(value.strip()), f'{locale}: 首页缺少 homeSeo.{key}')
+        if locale != 'en':
+            require(value != english['homeSeo'][key], f'{locale}: 首页 homeSeo.{key} 仍为英文副本')
+    require(page.title == info['title'], f'{locale}: 首页 SEO 标题不匹配')
+    for attribute, key, expected in [
+        ('name', 'description', info['description']), ('name', 'keywords', info['keywords']),
+        ('property', 'og:title', info['title']), ('property', 'og:description', info['description']),
+        ('name', 'twitter:title', info['title']), ('name', 'twitter:description', info['description']),
+    ]:
+        values = [meta.get('content') for meta in page.metas if meta.get(attribute) == key]
+        require(values == [expected], f'{locale}: 首页 {key} 缺失、重复或不匹配')
+    require('The server did not finish this Suspense boundary' not in html and 'Switched to client rendering' not in html, f'{locale}: 首页预渲染未完成')
+
+
+def check_page(html, locale, tool_id, info, locales, help_text):
+    page = Page(html)
+    check_head(page, locale, f'/tools/{tool_id}', locales)
     require(page.title == info['meta']['title'] + ' - IT Tools Collection', f'{locale}: SEO 标题不匹配')
     require(any(info['name'] == heading.strip() for heading in page.headings), f'{locale}: 缺少本地化预渲染 h1')
     for field, expected in help_text.items():
         actual = [part.strip() for part in page.help_text[field]]
         require(actual == [part.strip() for part in expected], f'{locale}/{tool_id}: 预渲染正文 {field} 缺失、重复或不匹配')
-    canonical = [link.get('href') for link in page.links if link.get('rel') == 'canonical']
-    require(canonical == [url(locale)], f'{locale}: canonical 缺失、重复或不正确')
-    alternates = [link for link in page.links if link.get('rel') == 'alternate']
-    require(len(alternates) == len(locales), f'{locale}: hreflang 数量不正确')
-    require({link.get('hreflang'): link.get('href') for link in alternates} == {language: url(language) for language in locales}, f'{locale}: hreflang 目标不完整')
     for key in ('description', 'keywords'):
         values = [meta.get('content') for meta in page.metas if meta.get('name') == key]
         require(values == [info['meta'][key]], f'{locale}: meta {key} 缺失、重复或不匹配')
     for attribute, key, expected in [('property', 'og:title', info['meta']['title']), ('property', 'og:description', info['meta']['description']), ('name', 'twitter:title', info['meta']['title']), ('name', 'twitter:description', info['meta']['description'])]:
         values = [meta.get('content') for meta in page.metas if meta.get(attribute) == key]
         require(values == [expected], f'{locale}: {key} 不匹配')
-    require(not any('noindex' in meta.get('content', '').lower() for meta in page.metas if meta.get('name') in ('robots', 'googlebot')), f'{locale}: 页面禁止索引')
     require('The server did not finish this Suspense boundary' not in html and 'Switched to client rendering' not in html, f'{locale}: 预渲染未完成')
 
 
@@ -154,6 +184,13 @@ def check(project, tool_ids):
         messages = english if locale == 'en' else load_messages(dictionaries, locale)
         tree = ET.parse(project / f'dist/sitemap-{locale}.xml')
         urls = Counter(node.text for node in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'))
+        home_route = localized_route(locale, '')
+        check_homepage((project / f'dist{home_route}/index.html').read_text(), locale, messages, english, locales)
+        require(urls[ORIGIN + home_route] == 1, f'{locale}: sitemap 缺少首页或有重复')
+        for route in ('/changelog', '/tools/linux-log-helper'):
+            page = localized_route(locale, route)
+            check_head(Page((project / f'dist{page}/index.html').read_text()), locale, route, locales)
+            require(urls[ORIGIN + page] == 1, f'{locale}{route}: sitemap 缺少页面或有重复')
         for tool_id in tool_ids:
             info = messages.get('tools', {}).get(tool_id, {})
             english_info = english.get('tools', {}).get(tool_id, {})
@@ -163,10 +200,10 @@ def check(project, tool_ids):
                 require(info['description'] != english_info.get('description'), f'{locale}/{tool_id}: 工具描述仍为英文副本')
                 require(info['meta']['description'] != english_info.get('meta', {}).get('description'), f'{locale}/{tool_id}: SEO 描述仍为英文副本')
             help_text = check_help(info, messages.get('seo', {}), locale, tool_id, english)
-            route = f'{"" if locale == "en" else "/" + locale}/tools/{tool_id}'
+            route = localized_route(locale, f'/tools/{tool_id}')
             check_page((project / f'dist{route}/index.html').read_text(), locale, tool_id, info, locales, help_text)
             require(urls[ORIGIN + route] == 1, f'{locale}/{tool_id}: sitemap 缺少工具 URL 或有重复')
-    print(f'{len(tool_ids)} 个工具的 12 语言预渲染正文、元数据、可索引性及 sitemap 检查通过。')
+    print(f'12 语言首页 SEO、更新日志和 Linux 日志助手的 canonical 与 hreflang，以及 {len(tool_ids)} 个工具的预渲染正文、元数据和 sitemap 检查通过。')
 
 
 if __name__ == '__main__':

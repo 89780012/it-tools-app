@@ -60,14 +60,15 @@ const confettiPieces = Array.from({ length: 20 }, (_, index) => {
   } as CSSProperties
 })
 
-export function NewArrivals() {
+export function NewArrivals({ showOnEntry = true }: { showOnEntry?: boolean }) {
   const t = useTranslations()
   const n = useTranslations('newArrivals')
   const [phase, setPhase] = useState<Phase | null>(null)
   const catButton = useRef<HTMLButtonElement>(null)
+  const initialPhase = useRef<Phase>(showOnEntry ? 'peeking' : 'resting')
 
   useEffect(() => {
-    setPhase('peeking')
+    setPhase(initialPhase.current)
   }, [])
 
   if (!phase || !latestTools.length) return null

@@ -22,7 +22,7 @@ test('discovery, keyboard, rounding, raw NaN, copy/download, favorites and histo
   await page.goto('/'); await page.getByTestId('tool-search').fill('IEEE 754');
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#float-input');
   const run = tool.getByRole('button', { name: 'Convert', exact: true });
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();

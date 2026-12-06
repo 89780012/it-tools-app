@@ -14,10 +14,6 @@ function messagesFor(locale: Locale) {
 
 async function openHome(page: Page, url: string) {
   await page.goto(url, { waitUntil: 'domcontentloaded' })
-  const notice = page.getByTestId('new-arrivals')
-  await expect(notice).toHaveAttribute('data-phase', 'showing')
-  await notice.locator('#new-arrivals-board button').press('Enter')
-  await expect(notice).toHaveAttribute('data-phase', 'resting')
 }
 
 async function checkWidth(page: Page) {
@@ -46,10 +42,6 @@ test('desktop keyboard search, exact CSV output, item limit, export and discover
   await dialog.getByRole('textbox').fill('arithmetic progression zero padding')
   await dialog.locator(`a[href="${routePath}"]`).press('Enter')
   await expect(page).toHaveURL(new RegExp(`${routePath}$`))
-  const sidebar = page.locator('[data-slot="sidebar-container"]')
-  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', routePath)
-  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
-  await expect(sidebar.getByTestId('sidebar-browse-developer')).toBeVisible()
   expect(routeChunks).toHaveLength(1)
 
   const tool = page.locator(`[data-tool="${id}"]`)
@@ -110,7 +102,7 @@ test('desktop keyboard search, exact CSV output, item limit, export and discover
     await page.screenshot({ path: info.outputPath(`desktop-${color}.png`), fullPage: true, animations: 'disabled' })
   }
 
-  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await page.getByTestId('header-catalog').click()
   await page.getByTestId('view-favorites').click()
   await expect(page.getByTestId(`tool-card-${id}`)).toBeVisible()
   await page.getByTestId('view-recent').click()

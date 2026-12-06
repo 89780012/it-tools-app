@@ -12,13 +12,6 @@ function messagesFor(locale: Locale) {
   return { text: messages.cssUnicodeRangeGenerator, content: messages.tools[id], shared }
 }
 
-async function closeNoticeboard(page: Page) {
-  const notice = page.getByTestId('new-arrivals')
-  await expect(notice).toHaveAttribute('data-phase', 'showing')
-  await notice.locator('#new-arrivals-board button').press('Enter')
-  await expect(notice).toHaveAttribute('data-phase', 'resting')
-}
-
 async function checkPageWidth(page: Page) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 }
@@ -38,20 +31,15 @@ test('desktop keyboard discovery, native CSS parsing, exports, themes and saved 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/')
-  await closeNoticeboard(page)
   await page.getByTestId('tool-search').fill(id)
   await page.getByTestId('favorite-' + id).click()
   expect(pageChunks).toHaveLength(0)
   await page.keyboard.press('Control+k')
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('a[href^="/tools/"]')).toHaveCount(15)
+  await expect(dialog.locator('a[href^="/tools/"]')).toHaveCount(6)
   await dialog.getByRole('textbox').fill('font subsetting')
   await dialog.locator('a[href="' + route + '"]').press('Enter')
   await expect(page).toHaveURL(new RegExp(route + '$'))
-  const sidebar = page.locator('[data-slot="sidebar-container"]')
-  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', route)
-  await expect(sidebar.getByTestId('sidebar-browse-frontend')).toBeVisible()
-  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
 
   const tool = page.locator('[data-tool="' + id + '"]')
   const sample = tool.getByRole('textbox', { name: text.sample, exact: true })
@@ -114,7 +102,7 @@ test('desktop keyboard discovery, native CSS parsing, exports, themes and saved 
   await expect(tool.getByRole('alert')).toHaveText(text.errors.empty)
   await expect(sample).toHaveAccessibleDescription(text.sampleHint + ' ' + text.errors.empty)
 
-  await page.locator('[data-sidebar="header"] a[href="/"]').click()
+  await page.getByTestId('header-catalog').click()
   for (const view of ['favorites', 'recent']) {
     await page.getByTestId('view-' + view).click()
     await expect(page.getByTestId('tool-card-' + id)).toBeVisible()
@@ -131,7 +119,6 @@ for (const locale of locales) {
     await page.setViewportSize({ width: rtl ? 320 : 390, height: 844 })
     await page.emulateMedia({ colorScheme: rtl ? 'dark' : 'light', reducedMotion: 'reduce' })
     await page.goto(prefix || '/')
-    await closeNoticeboard(page)
     await page.getByTestId('tool-search').fill(content.name)
     const link = page.getByTestId('tool-card-' + id).locator('a[href="' + prefix + route + '"]')
     await expect(link).toContainText(content.name)

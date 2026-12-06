@@ -28,7 +28,6 @@ test('search, keyboard, both examples, boundaries, copy, downloads, favorites an
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#roman-input');
   const mode = tool.getByLabel('Conversion direction'), run = tool.getByRole('button', { name: 'Convert', exact: true });
   const output = tool.getByLabel('Conversion result');

@@ -21,7 +21,7 @@ test('discovery, keyboard, comparison, clipboard/download and saved tools', asyn
   await page.goto('/'); await page.getByTestId('tool-search').fill('conditional request');
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`), current = tool.locator('#etag-current'), header = tool.locator('#etag-header');
   await tool.getByRole('button', { name: 'Load example', exact: true }).click(); await expect(current).toBeFocused();
   await page.keyboard.press('Tab'); await expect(tool.locator('#etag-condition')).toBeFocused();

@@ -32,7 +32,7 @@ test('Link parsing, failures, exact exports, keyboard, favorites and recent use'
   await page.getByTestId('tool-search').fill(id)
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#link-header')
   const run = tool.getByRole('button', { name: t.run, exact: true })
   await expect(input).toHaveAccessibleName(t.header)

@@ -21,7 +21,7 @@ test('discovery, keyboard, exact results, copy/download, clear and saved catalog
   await page.goto('/'); await page.getByTestId('tool-search').fill('extended Euclidean');
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`), value = tool.locator('#inverse-value'), modulus = tool.locator('#inverse-modulus');
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(value).toBeFocused(); await page.keyboard.press('Tab'); await expect(modulus).toBeFocused();

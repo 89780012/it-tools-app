@@ -24,7 +24,7 @@ test('discovery, keyboard, example, copy/download, file bytes, favorites and his
   await page.goto('/'); await page.getByTestId('tool-search').fill('SRI integrity');
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#sri-text'), metadata = tool.locator('#sri-metadata');
   const run = tool.getByRole('button', { name: 'Generate / verify', exact: true });
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();

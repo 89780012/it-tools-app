@@ -7,7 +7,7 @@
 `it-tools-daily.timer` 每天北京时间 **09:00** 启动 `it-tools-daily.service`，调用控制器 `continuous-tools.py --daily-limit 3`，按以下顺序串行执行：
 
 1. 读取 Git 中实际工具页面数量，持久化下一任务编号。
-2. 在独立 worktree 中新增一个不重复且完整可用的工具。
+2. 从 `origin/main` 创建独立 worktree，新增一个完整可用且与目录中现有工具不同的工具。
 3. 评估整站的导航、搜索、移动端、RTL、无障碍和性能；需要时自主调整共享网站布局，并补齐 12 语言。
 4. 检查恰好新增一个工具且未移除旧工具，以及本轮布局评估 JSON 和浏览器测试是否存在。
 5. 更新 `src/lib/tool-releases.json` 后执行生产构建、独立的 12 语言预渲染 SEO 产物检查（`script/check-tool-seo.py`）、全量前端测试、新工具和公共导航 Playwright 测试、Go 测试及 `go vet`。同时通过浏览器确认 12 种语言的首页小猫告示牌按顺序展示最新 3 个可见工具，本轮工具排第一且链接指向对应语言的页面。
@@ -25,7 +25,7 @@
 - 单工具开发、验证和发布：`script/daily-tool.sh`。
 - 开发与布局评估要求：`script/daily-tool-prompt.md`。
 - API 有限重试与会话恢复：`script/daily-tool-codex.py`。
-- `script/check-tool-seo.py` 校验新工具 12 种语言的实际 HTML。工具介绍、使用步骤及 FAQ 问答必须出现在预渲染 HTML 中。脚本还校验 h1、标题、描述、关键词、canonical、hreflang、社交元数据、可索引性和 sitemap。正文翻译缺失、沿用英文或未渲染时，发布检查会失败。
+- `script/check-tool-seo.py` 校验 12 种语言的首页预渲染 SEO 及新工具实际 HTML。首页检查标题、描述、社交标签、canonical、12 种语言 hreflang 和 `x-default`，同时核对更新日志与 Linux 日志助手的 canonical 和 hreflang。新工具检查本地化 h1、元数据、可索引性、sitemap、工具介绍、使用步骤及 FAQ 问答。
 - 生产预览浏览器测试配置：`playwright.automation.config.ts`。
 - 服务和定时器：`script/systemd/it-tools-daily.service`、`script/systemd/it-tools-daily.timer`。
 - 本机参数：`/etc/it-tools-daily.env`，权限 0600，格式见 `script/systemd/it-tools-daily.env.example`。
@@ -77,7 +77,7 @@ bash deploy.sh status
 
 每轮日志目录为 `/var/lib/it-tools-daily/runs/continuous-NNNNNN.随机后缀/`，保留 `run.log`、`prompt.md`、每次尝试的 `events.attempt-N.jsonl`、`codex.attempt-N.stderr.log` 和 `summary.md`。`events.jsonl`、`codex.stderr.log` 指向最近一次 API 尝试。发布恢复轮不会再次运行模型，因此该轮可能没有新的 summary；原开发报告保留在先前日志目录。`continuous-NNNNNN.last-run` 指向最近一次开发运行。
 
-布局评估随代码提交到 `docs/tool-reviews/continuous-NNNNNN.json`，记录是否修改布局、具体理由与验证。新工具必须提供 `e2e/工具ID.spec.ts`。公共导航回归测试限制首页每页最多 36 个卡片，侧栏最多展开一个分类、最多展示 8 个工具，并验证全部分类入口、搜索、移动端、RTL 及主题。当前工具不在该分类前 8 项时仍加入侧栏预览。
+布局评估随代码提交到 `docs/tool-reviews/continuous-NNNNNN.json`，记录是否修改布局、具体理由与验证。新工具必须提供 `e2e/工具ID.spec.ts`。公共导航回归验证首页「全部工具」每页最多 36 个卡片、侧栏一级分类顺序、早期工具预览、收藏、搜索、切换语言保留筛选、移动端、RTL 及主题。侧栏一次展开一个分类，展示最早的 8 个工具，并在需要时额外显示当前工具。
 
 ## 暂停、恢复
 
@@ -94,6 +94,8 @@ sudo systemctl start it-tools-daily.service
 服务停止会结束本服务进程组。重启后使用持久化 active 编号恢复，不要手动删除状态、分支或 worktree 来重做。失败任务的临时目录会保留，成功任务仅清理状态干净的临时目录，不删除主目录或旧工具。
 
 ## 验证与部署说明
+
+局域网预览使用容器 `it-tools-home-preview`，地址为 `http://192.168.0.108:4175/zh`，本机也可访问 `http://127.0.0.1:4175/zh`。公网每天发布的生产容器使用宿主机端口 `8080`。定时发布前的独立浏览器预览由 Playwright 在 `127.0.0.1:14280` 临时启动。
 
 Python 本地 Git 集成测试使用替身模型、测试命令和部署命令，验证测试失败不发布、原会话恢复、推送或部署中断恢复、最后一轮部署、串行顺序、完成目标和目录清理。它们不消耗真实模型额度，也不新增线上工具。前端全量 Vitest、生产构建及导航 Playwright 另外验证实际网站。
 

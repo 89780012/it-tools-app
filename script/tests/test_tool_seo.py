@@ -37,6 +37,14 @@ class SeoChecks(unittest.TestCase):
     def test_complete_output_passes(self):
         self.verify(self.html)
 
+    def test_homepage_requires_all_locales_plus_x_default(self):
+        html = self.html.replace('/tools/demo', '').replace('Demo SEO - IT Tools Collection', 'Demo SEO')
+        html = html.replace('</head>', '<link rel="alternate" hreflang="x-default" href="https://www.toolkitpub.com"></head>')
+        messages = {'homeSeo': self.info['meta']}
+        checker.check_homepage(html, 'en', messages, messages, self.locales)
+        with self.assertRaisesRegex(ValueError, 'hreflang'):
+            checker.check_homepage(html.replace('hreflang="x-default"', 'hreflang="en"'), 'en', messages, messages, self.locales)
+
     def test_missing_or_incorrect_localized_metadata_is_rejected(self):
         for html in [self.html.replace('lang="en"', 'lang="zh"'), self.html.replace('<h1>Demo tool</h1>', ''), self.html.replace('<title>Demo SEO', '<title>Wrong'), self.html.replace('content="Useful description"', 'content=""'), self.html.replace('hreflang="ar"', 'hreflang="en"')]:
             with self.subTest(html=html[-80:]), self.assertRaises(ValueError):

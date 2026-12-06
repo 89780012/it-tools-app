@@ -29,7 +29,6 @@ test('search, keyboard validation, checksums, conversion, export, favorites and 
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
   const tool = page.locator(`[data-tool="${id}"]`);
   const input = tool.getByLabel('ISBN book number');
   const run = tool.getByRole('button', { name: 'Validate and convert', exact: true });

@@ -22,7 +22,7 @@ test('discovery, keyboard, exact fields, copy/download, clear, favorites and his
   await page.goto('/'); await page.getByTestId('tool-search').fill('UUID timestamp');
   await page.getByTestId(`favorite-${id}`).click();
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click();
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path);
+  await expect(page).toHaveURL(new RegExp(path + '$'));
   const tool = page.locator(`[data-tool="${id}"]`), input = tool.locator('#uuid-input');
   await tool.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(input).toHaveValue(example); await expect(input).toBeFocused();

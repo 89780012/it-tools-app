@@ -2,13 +2,98 @@ import { test, expect } from '@playwright/test'
 import { locales } from '../src/i18n/config'
 import { visibleTools, visibleToolsConfig } from '../src/lib/tools-config'
 
+test('changing language preserves catalog filters, view, page and fragment', async ({ page }) => {
+  const suffix = '?q=JSON&category=json-tools&view=favorites&page=2#tools'
+  await page.goto(`/zh${suffix}`)
+  const language = page.getByRole('button', { name: 'Toggle language' })
+  await language.click()
+  await page.getByRole('menuitem', { name: 'English', exact: true }).click()
+  await expect(page).toHaveURL(url => url.pathname === '/' && url.search + url.hash === suffix)
+  await expect(page.getByTestId('tool-search')).toHaveValue('JSON')
+  await expect(page.getByTestId('view-favorites')).toHaveAttribute('aria-pressed', 'true')
+  await language.click()
+  await page.getByRole('menuitem', { name: '中文', exact: true }).click()
+  await expect(page).toHaveURL(url => url.pathname === '/zh' && url.search + url.hash === suffix)
+})
+
+const earlyJsonPaths = [
+  '/tools/json-formatter',
+  '/tools/json-visualizer',
+  '/tools/json-generator',
+  '/tools/json-diff',
+  '/tools/json-key-fixer',
+  '/tools/jsonpath-query',
+  '/tools/json-schema-validator',
+  '/tools/json-merge-patch',
+]
+
 test('catalog pages, category navigation and global search remain reachable', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/')
   await expect(page.getByRole('main')).toHaveCount(1)
   const sidebar = page.locator('[data-slot="sidebar-container"]')
-  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(0)
+  expect(await sidebar.getByTestId(/^sidebar-category-/).evaluateAll(buttons =>
+    buttons.map(button => button.getAttribute('data-testid')?.replace('sidebar-category-', '')),
+  )).toEqual([
+    'developer', 'json-converters', 'json-tools', 'image', 'generators', 'docker',
+    'text', 'crypto', 'network', 'time', 'api', 'frontend',
+  ])
+  const jsonCategory = sidebar.getByTestId('sidebar-category-json-tools')
+  const jsonLinks = jsonCategory.locator('..').locator('a[href*="/tools/"]')
+  await expect(jsonCategory).toHaveAttribute('aria-expanded', 'true')
+  await expect(jsonLinks).toHaveCount(earlyJsonPaths.length)
+  expect(await jsonLinks.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(earlyJsonPaths)
+  const favorite = sidebar.getByTestId('sidebar-favorite-json-formatter')
+  await expect(favorite).toHaveCSS('opacity', '0')
+  await jsonLinks.first().focus()
+  await page.keyboard.press('Tab')
+  await expect(favorite).toBeFocused()
+  await expect(favorite).toHaveCSS('opacity', '1')
+  await favorite.blur()
+  await jsonLinks.first().hover()
+  await expect(favorite).toHaveCSS('opacity', '1')
+  await expect(sidebar.getByTestId('sidebar-favorite-json-visualizer')).toHaveCSS('opacity', '0')
+  await favorite.click()
+  await expect(favorite).toHaveAttribute('aria-pressed', 'true')
+  await expect(page).toHaveURL(/\/$/)
+  await page.getByTestId('view-favorites').click()
+  await expect(favorite).toHaveCSS('opacity', '1')
+  await expect.poll(() => favorite.locator('svg').evaluate(icon => {
+    const style = getComputedStyle(icon)
+    return style.fill === style.color
+  })).toBe(true)
+  await expect(page.getByTestId('tool-card-json-formatter')).toBeVisible()
+  await favorite.click()
+  await expect(page.getByTestId('tool-card-json-formatter')).toHaveCount(0)
+  await page.getByTestId('header-catalog').hover()
+  await expect(favorite).toHaveCSS('opacity', '0')
+  await expect(sidebar.getByRole('heading', { name: 'Classic tools' })).toHaveCount(0)
+  const sidebarHeader = await sidebar.locator('[data-slot="sidebar-header"]').boundingBox()
+  const topHeader = await page.getByRole('banner').boundingBox()
+  expect(topHeader!.height).toBe(52)
+  expect(sidebarHeader!.y + sidebarHeader!.height).toBe(topHeader!.y + topHeader!.height)
+
+  const textCategory = sidebar.getByTestId('sidebar-category-text')
+  await textCategory.click()
+  const textLinks = textCategory.locator('..').locator('a[href*="/tools/"]')
+  await expect(textLinks.nth(0)).toHaveAttribute('href', '/tools/base64-encoder-decoder')
+  await expect(textLinks.nth(1)).toHaveAttribute('href', '/tools/url-encoder-decoder')
+
+  const developerCategory = sidebar.getByTestId('sidebar-category-developer')
+  await developerCategory.click()
+  const developerLinks = developerCategory.locator('..').locator('a[href*="/tools/"]')
+  await expect(developerLinks).toHaveCount(8)
+  await expect(developerLinks.first()).toHaveAttribute('href', '/tools/git-cheatsheet')
+  const trigger = page.getByRole('button', { name: 'Toggle Sidebar' })
+  await trigger.click()
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await expect(sidebar).toHaveAttribute('inert', '')
+  await expect(developerCategory).not.toBeInViewport()
+  await trigger.click()
+  await expect(developerCategory).toBeVisible()
+  await page.getByTestId('header-catalog').click()
+  await expect(page.getByRole('heading', { name: 'All tools', exact: true })).toBeVisible()
   await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(Math.min(36, visibleTools.length))
   if (visibleTools.length > 36) {
     await page.getByRole('button', { name: 'Next', exact: true }).click()
@@ -27,16 +112,15 @@ test('catalog pages, category navigation and global search remain reachable', as
     await expect(page.getByTestId(`tool-card-${visibleTools.at(-1)!.id}`)).toBeVisible()
   }
   const category = visibleToolsConfig.find(group => group.tools.length > 8)!
-  await sidebar.getByTestId(`sidebar-category-${category.id}`).click()
-  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
-  await sidebar.getByTestId(`sidebar-browse-${category.id}`).click()
+  const filter = page.getByTestId(`category-${category.id}`)
+  await filter.click()
+  await expect(filter).toHaveAttribute('aria-pressed', 'true')
   await expect(page).toHaveURL(new RegExp(`category=${category.id}`))
   await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(Math.min(36, category.tools.length))
   const lastInCategory = category.tools.at(-1)!
   await page.getByTestId('tool-search').fill(lastInCategory.id)
   await page.getByTestId(`tool-card-${lastInCategory.id}`).getByRole('link').click()
-  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', lastInCategory.path)
-  await expect(sidebar.locator('a[href*="/tools/"]')).toHaveCount(8)
+  await expect(page).toHaveURL(new RegExp(`${lastInCategory.path}$`))
   const lastTool = visibleTools.at(-1)!
   await page.goto('/')
   await page.keyboard.press('Control+k')
@@ -46,6 +130,9 @@ test('catalog pages, category navigation and global search remain reachable', as
   await expect(page).toHaveURL(new RegExp(`${lastTool.path}$`))
   await expect(page.getByRole('main')).toHaveCount(1)
   await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', lastTool.path)
+  const sidebarBounds = await sidebar.boundingBox()
+  const mainBounds = await page.locator('header + main').boundingBox()
+  expect(mainBounds!.x).toBeGreaterThanOrEqual(sidebarBounds!.x + sidebarBounds!.width - 1)
   expect(errors).toEqual([])
 })
 
@@ -55,8 +142,8 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
     await page.goto(locale === 'en' ? '/' : `/${locale}`)
     await expect(page.locator('html')).toHaveAttribute('lang', locale)
     await expect(page.getByTestId('tool-search')).toBeVisible()
-    const firstCard = page.getByTestId(`tool-card-${visibleTools[0].id}`)
-    await expect.poll(() => firstCard.evaluate(card => innerHeight - card.getBoundingClientRect().top))
+    const search = page.getByTestId('tool-search')
+    await expect.poll(() => search.evaluate(input => innerHeight - input.getBoundingClientRect().top))
       .toBeGreaterThan(70)
     const initialScripts = await page.evaluate(() => performance.getEntriesByType('resource')
       .map(resource => new URL(resource.name).pathname)
@@ -68,6 +155,7 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
       expect(initialScripts.length).toBeLessThanOrEqual(3)
     }
     if (locale === 'pt') {
+      await page.getByTestId('header-catalog').click()
       await expect(page.getByRole('heading', { name: 'Todas as ferramentas', exact: true })).toBeVisible()
       await expect(page.getByText(`${visibleTools.length} ferramentas no total`, { exact: true })).toBeVisible()
       const category = page.getByTestId('category-frontend')
@@ -93,18 +181,15 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
     await page.getByTestId('tool-search').fill(visibleTools.at(-1)!.id)
     await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(1)
     await page.locator('[data-testid^="tool-card-"] a').click()
-    await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
-    const sheet = page.getByRole('dialog')
-    const active = sheet.locator('a[aria-current="page"]')
-    await expect(active).toBeVisible()
-    await active.click()
-    await expect(sheet).toBeHidden()
     await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-    await page.goto(locale === 'en' ? '/' : `/${locale}`)
+    await page.getByTestId('header-catalog').click()
+    await expect(search).toBeVisible()
+    await expect(page.getByTestId('view-all')).toHaveAttribute('aria-pressed', 'true')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     await page.screenshot({ path: info.outputPath(`${locale}-mobile-home.png`) })
-    await page.getByRole('navigation').scrollIntoViewIfNeeded()
+    await page.getByTestId('header-catalog').click()
+    await page.locator('main nav').scrollIntoViewIfNeeded()
     await page.screenshot({ path: info.outputPath(`${locale}-mobile-pagination.png`) })
   }
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -117,4 +202,41 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
     await expect(page.locator('html')).toHaveClass(new RegExp(theme.toLowerCase()))
     await page.screenshot({ path: info.outputPath(`${theme.toLowerCase()}-desktop.png`), fullPage: false })
   }
+})
+
+test('Chinese catalog supports favorites and ranked keyboard search', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/zh')
+  await expect(page.getByRole('heading', { name: '全部工具', exact: true })).toBeVisible()
+  const trigger = page.getByRole('button', { name: 'Toggle Sidebar' })
+  await trigger.click()
+  const drawer = page.getByRole('dialog')
+  const jsonCategory = drawer.getByTestId('sidebar-category-json-tools')
+  await expect(jsonCategory).toHaveAttribute('aria-expanded', 'true')
+  const links = jsonCategory.locator('..').locator('a[href*="/tools/"]')
+  await expect(links).toHaveCount(earlyJsonPaths.length)
+  expect(await links.evaluateAll(items => items.map(link => link.getAttribute('href'))))
+    .toEqual(earlyJsonPaths.map(path => `/zh${path}`))
+  const sidebarFavorite = drawer.getByTestId('sidebar-favorite-json-formatter')
+  await sidebarFavorite.click()
+  await expect(sidebarFavorite).toHaveAttribute('aria-pressed', 'true')
+  await expect(drawer).toBeVisible()
+  await expect(page).toHaveURL(/\/zh$/)
+  await links.first().click()
+  await expect(drawer).toBeHidden()
+  await expect(page.getByTestId('tool-page-favorite')).toHaveAttribute('aria-pressed', 'true')
+  await page.getByTestId('header-catalog').click()
+  await page.getByTestId('view-favorites').click()
+  await expect(page.getByTestId('tool-card-json-formatter')).toBeVisible()
+  await page.getByTestId('view-all').click()
+  await page.getByTestId('tool-search').fill('JSON')
+  await expect(page.getByTestId('tool-card-json-formatter')).toBeVisible()
+  expect(await page.locator('[data-testid^="tool-card-"]').first().getAttribute('data-testid')).toBe('tool-card-json-formatter')
+  await page.keyboard.press('Control+k')
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox').fill('美化 JSON')
+  await page.keyboard.press('ArrowDown')
+  await expect(dialog.locator('a[href="/zh/tools/json-formatter"]')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/zh\/tools\/json-formatter$/)
 })

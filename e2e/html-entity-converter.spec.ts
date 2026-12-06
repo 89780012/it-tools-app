@@ -24,7 +24,7 @@ test('desktop conversion, exports, safety, keyboard and discovery', async ({ pag
   await page.getByTestId('tool-search').fill(id)
   await page.getByTestId(`favorite-${id}`).click()
   await page.getByTestId(`tool-card-${id}`).getByRole('link').click()
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
+  await expect(page).toHaveURL(new RegExp(path + '$'))
   const tool = toolFor(page), input = page.locator('#entity-input'), mode = page.locator('#entity-mode')
   const run = tool.getByRole('button', { name: t.run, exact: true })
   await expect(input).toHaveAccessibleName(t.input)

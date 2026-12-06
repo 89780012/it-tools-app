@@ -29,7 +29,6 @@ test('keyboard discovery, count and sum, validation, export and saved navigation
   await dialog.getByRole('textbox').fill('crosstab')
   await dialog.locator(`a[href="${path}"]`).press('Enter')
   await expect(page).toHaveURL(new RegExp(`${path}$`))
-  await expect(page.locator('[data-slot="sidebar-container"] a[aria-current="page"]')).toHaveAttribute('href', path)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('CSV Pivot Table')
   expect(pages).toHaveLength(1)
 
