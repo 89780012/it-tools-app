@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Search, Heart, Clock, Grid2X2 } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { toolIconMap } from '@/components/tool-icons'
+import { MoreSites } from '@/components/more-sites'
 
 const categoryButtonClassName =
   'max-sm:h-auto max-sm:min-h-8 max-sm:min-w-0 max-sm:justify-start max-sm:whitespace-normal max-sm:break-words max-sm:px-2 max-sm:py-1 max-sm:text-start max-sm:text-xs'
@@ -216,6 +217,7 @@ export default function Home() {
                 : t('home.no_tools_found')}
         </p>
       )}
+      <MoreSites />
     </section>
   )
 }
