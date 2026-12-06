@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "Générateur de plages Unicode pour CSS",
+      "description": "Combinez un texte d’exemple et des plages existantes dans une déclaration unicode-range compacte pour vos polices web.",
+      "introduction": "Partez du texte d’une page pour indiquer au navigateur quand charger une police déclarée avec @font-face. Pour un site multilingue, vous pouvez ajouter les caractères d’une traduction aux plages de la feuille de style et vérifier le résultat avant de modifier la règle.",
+      "usage": [
+        "Collez le contenu dans « Texte d’exemple », saisissez une liste dans « Plages Unicode existantes » ou cliquez sur « Charger un exemple ». Les deux champs peuvent être utilisés ensemble.",
+        "Cochez « Ignorer les espaces du texte d’exemple » pour omettre les espaces, les sauts de ligne et les autres blancs Unicode. Cliquez sur « Générer le CSS ».",
+        "Cliquez sur « Copier » pour intégrer la déclaration à votre règle @font-face, ou sur « Télécharger » pour l’enregistrer comme texte. « Vider » réinitialise les champs et la case à cocher."
+      ],
+      "faq": [
+        {
+          "question": "Quels formats de plages sont acceptés ?",
+          "answer": "Séparez par des virgules les points isolés (U+41), les intervalles avec bornes incluses (U+41-5A) ou les valeurs génériques en fin de plage (U+4??). Collez uniquement les valeurs. L’outil trie et fusionne les plages contiguës ou qui se chevauchent."
+        },
+        {
+          "question": "Comment sont comptés les espaces, les émojis et les accents ?",
+          "answer": "Tous les points de code du texte sont inclus par défaut. L’option d’ignorer les espaces ne concerne que le texte d’exemple. Un caractère supplémentaire comme 😀 correspond à un point de code. Les accents combinatoires et les séquences d’émojis peuvent en compter plusieurs. Le texte est utilisé sans normalisation."
+        },
+        {
+          "question": "Cela réduit-il la taille du fichier de police ?",
+          "answer": "L’outil génère une déclaration CSS. Un utilitaire de sous-ensemble permet de créer un fichier de police allégé. Le navigateur tient compte à la fois de la déclaration et des caractères présents dans la police référencée."
+        }
+      ],
+      "meta": {
+        "title": "Générateur de plages Unicode pour CSS",
+        "description": "Générez unicode-range à partir de texte ou de plages Unicode, fusionnez les intervalles et copiez ou téléchargez le résultat pour @font-face.",
+        "keywords": "plage Unicode CSS, sous-ensemble de police, point de code Unicode, police web, @font-face"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "Texte d’exemple",
+    "sampleHint": "Collez les caractères à inclure, dans la limite de 100 000 unités de code UTF-16.",
+    "ranges": "Plages Unicode existantes",
+    "rangesHint": "Séparez les valeurs par des virgules, comme dans U+41, U+61-7A, U+4??.",
+    "ignoreWhitespace": "Ignorer les espaces du texte d’exemple",
+    "generate": "Générer le CSS",
+    "output": "Déclaration CSS",
+    "summary": "Points de code : {count} · Plages : {ranges}",
+    "emptyResult": "Générez le CSS pour afficher la déclaration ici.",
+    "errors": {
+      "empty": "Saisissez un texte d’exemple ou au moins une plage Unicode.",
+      "sampleTooLong": "Limitez le texte d’exemple à 100 000 unités de code UTF-16.",
+      "listTooLong": "Limitez la liste à 20 000 unités de code UTF-16.",
+      "invalidText": "Le texte contient une unité de substitution Unicode isolée. Remplacez-la ou supprimez-la.",
+      "invalidRange": "Vérifiez l’élément {item} de la liste. Utilisez la notation U+ avec des bornes croissantes et un maximum de U+10FFFF."
+    }
+  }
+}

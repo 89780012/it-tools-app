@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "Generador de rangos Unicode para CSS",
+      "description": "Convierte texto de muestra y rangos existentes en una declaración unicode-range compacta para fuentes web.",
+      "introduction": "Parte del texto de una página para indicar al navegador cuándo debe cargar una fuente declarada con @font-face. Si mantienes un sitio traducido, puedes combinar los caracteres de cada versión con los rangos de tu hoja de estilos y revisar el resultado antes de actualizarla.",
+      "usage": [
+        "Pega el contenido en «Texto de muestra», escribe una lista en «Rangos Unicode existentes» o pulsa «Cargar ejemplo». Puedes usar ambos campos a la vez.",
+        "Para omitir espacios, saltos de línea y otros caracteres de espacio, marca «Ignorar espacios en el texto de muestra». Pulsa «Generar CSS».",
+        "Pulsa «Copiar» para pegar la declaración en tu regla @font-face o «Descargar» para guardarla como texto. «Vaciar» limpia los campos y desmarca la casilla."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué formatos de rango puedo pegar?",
+          "answer": "Separa con comas los puntos individuales (U+41), los intervalos con ambos extremos incluidos (U+41-5A) o los comodines al final (U+4??). Introduce solo los valores. El generador los ordena y une los rangos solapados o contiguos."
+        },
+        {
+          "question": "¿Cómo se cuentan los espacios, los emojis y los acentos?",
+          "answer": "De forma predeterminada se incluyen todos los puntos de código del texto. La opción de omitir espacios solo afecta al texto de muestra. Un carácter suplementario como 😀 ocupa un punto, mientras que los acentos combinantes y las secuencias de emojis pueden ocupar varios. El texto se usa sin normalización."
+        },
+        {
+          "question": "¿Esto reduce el tamaño del archivo de fuente?",
+          "answer": "Obtienes una declaración CSS. Para crear un archivo más pequeño, usa una herramienta de subconjuntos de fuentes. El navegador usa la declaración junto con los caracteres que realmente contiene la fuente."
+        }
+      ],
+      "meta": {
+        "title": "Generador de rangos Unicode para CSS",
+        "description": "Genera unicode-range para CSS a partir de texto o rangos Unicode. Combina intervalos y copia o descarga la declaración para @font-face.",
+        "keywords": "rangos Unicode CSS, subconjunto de fuente, fuentes web, puntos de código, @font-face"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "Texto de muestra",
+    "sampleHint": "Pega los caracteres que quieras incluir, hasta 100.000 unidades de código UTF-16.",
+    "ranges": "Rangos Unicode existentes",
+    "rangesHint": "Separa los valores con comas, como en U+41, U+61-7A, U+4??.",
+    "ignoreWhitespace": "Ignorar espacios en el texto de muestra",
+    "generate": "Generar CSS",
+    "output": "Declaración CSS",
+    "summary": "Puntos de código: {count} · Rangos: {ranges}",
+    "emptyResult": "Genera el CSS para ver aquí la declaración.",
+    "errors": {
+      "empty": "Introduce texto de muestra o al menos un rango Unicode.",
+      "sampleTooLong": "Limita el texto de muestra a 100.000 unidades de código UTF-16.",
+      "listTooLong": "Limita la lista a 20.000 unidades de código UTF-16.",
+      "invalidText": "El texto contiene una unidad sustituta Unicode sin pareja. Sustitúyela o elimínala.",
+      "invalidRange": "Revisa el elemento {item} de la lista. Usa la notación U+ con límites en orden ascendente y un máximo de U+10FFFF."
+    }
+  }
+}

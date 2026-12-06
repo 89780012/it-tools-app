@@ -81,6 +81,14 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
       await expect(allCategories).toHaveAttribute('aria-pressed', 'true')
       await page.getByTestId('tool-search').fill('zzzz-no-matching-tool')
       await expect(page.getByText('Nenhuma ferramenta encontrada', { exact: true })).toBeVisible()
+      for (const [id, term, name] of [
+        ['git-cheatsheet', 'repositórios remotos', 'Guia rápido de comandos do Git'],
+        ['nginx-cheatsheet', 'configuração do Nginx', 'Guia rápido de configuração do Nginx'],
+        ['firewall-cheatsheet', 'firewalls no Linux', 'Guia rápido de firewalls no Linux'],
+      ]) {
+        await page.getByTestId('tool-search').fill(term)
+        await expect(page.getByTestId('tool-card-' + id).getByRole('link', { name })).toBeVisible()
+      }
     }
     await page.getByTestId('tool-search').fill(visibleTools.at(-1)!.id)
     await expect(page.locator('[data-testid^="tool-card-"]')).toHaveCount(1)

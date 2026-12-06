@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "CSS-Generator für Unicode-Bereiche",
+      "description": "Erstellt aus einem Beispieltext und vorhandenen Bereichen eine kompakte unicode-range-Angabe für Webschriften.",
+      "introduction": "Lege anhand des Textes auf einer Seite fest, wann der Browser eine mit @font-face eingebundene Schrift laden soll. Bei mehrsprachigen Websites kannst du die Zeichen der Übersetzungen mit den Bereichen aus deinem Stylesheet zusammenführen und das Ergebnis vor der Übernahme prüfen.",
+      "usage": [
+        "Füge Inhalte in „Beispieltext“ und gegebenenfalls eine Liste in „Vorhandene Unicode-Bereiche“ ein oder wähle „Beispiel laden“. Beide Felder lassen sich gemeinsam verwenden.",
+        "Aktiviere „Leerraum im Beispieltext ignorieren“, wenn Leerzeichen, Zeilenumbrüche und andere Unicode-Leerraumzeichen entfallen sollen. Wähle „CSS erzeugen“.",
+        "Übernimm die Deklaration per „Kopieren“ in deine @font-face-Regel oder speichere sie per „Herunterladen“ als Text. „Leeren“ setzt die Felder und das Kontrollkästchen zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welche Bereichsformate kann ich eingeben?",
+          "answer": "Trenne einzelne Codepunkte (U+41), Intervalle mit eingeschlossenen Grenzen (U+41-5A) und Platzhalter am Ende (U+4??) durch Kommas. Gib nur die Werte ein. Der Generator sortiert sie und fasst überlappende und benachbarte Bereiche zusammen."
+        },
+        {
+          "question": "Wie werden Leerzeichen, Emojis und Akzente gezählt?",
+          "answer": "Standardmäßig werden alle Codepunkte berücksichtigt. Die Leerraumoption gilt nur für den Beispieltext. Ein einzelnes Zeichen außerhalb der mehrsprachigen Basisebene wie 😀 belegt einen Codepunkt. Kombinierende Akzente und Emoji-Sequenzen können mehrere belegen. Der Text wird ohne Normalisierung übernommen."
+        },
+        {
+          "question": "Wird die Schriftdatei dadurch kleiner?",
+          "answer": "Das Werkzeug erstellt eine CSS-Deklaration. Eine kleinere Schriftdatei erzeugst du mit einem Programm zum Erstellen von Schrift-Subsets. Der Browser berücksichtigt die Deklaration und die tatsächlich in der Schrift vorhandenen Zeichen."
+        }
+      ],
+      "meta": {
+        "title": "CSS-Generator für Unicode-Bereiche",
+        "description": "Erzeuge CSS unicode-range aus Text oder einer Liste von Unicode-Bereichen. Fasse Bereiche zusammen und übernimm die Deklaration in @font-face.",
+        "keywords": "CSS Unicode-Bereich, Schrift-Subset, Webschrift, Unicode-Codepunkte, @font-face, unicode-range"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "Beispieltext",
+    "sampleHint": "Füge die gewünschten Zeichen ein. Maximal 100.000 UTF-16-Codeeinheiten.",
+    "ranges": "Vorhandene Unicode-Bereiche",
+    "rangesHint": "Trenne die Werte durch Kommas, wie in U+41, U+61-7A, U+4??.",
+    "ignoreWhitespace": "Leerraum im Beispieltext ignorieren",
+    "generate": "CSS erzeugen",
+    "output": "CSS-Deklaration",
+    "summary": "Codepunkte: {count} · Bereiche: {ranges}",
+    "emptyResult": "Hier erscheint die erzeugte CSS-Deklaration.",
+    "errors": {
+      "empty": "Gib Beispieltext oder mindestens einen Unicode-Bereich ein.",
+      "sampleTooLong": "Der Beispieltext darf höchstens 100.000 UTF-16-Codeeinheiten enthalten.",
+      "listTooLong": "Die Bereichsliste darf höchstens 20.000 UTF-16-Codeeinheiten enthalten.",
+      "invalidText": "Der Text enthält einen einzelnen UTF-16-Surrogatwert. Entferne oder ersetze ihn.",
+      "invalidRange": "Prüfe Eintrag {item} in der Liste. Verwende die U+-Schreibweise mit aufsteigenden Grenzen bis U+10FFFF."
+    }
+  }
+}

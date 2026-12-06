@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "CSS 字体 Unicode 范围生成器",
+      "description": "把样文和已有范围合并为精简的 unicode-range 声明，用于网页字体。",
+      "introduction": "可以根据页面实际用到的文字，设置浏览器在什么情况下加载某个 @font-face 字体。维护多语言站点时，可将译文中的字符与样式表中的已有范围合并，确认结果后再更新字体规则。",
+      "usage": [
+        "在「样文」中粘贴页面文字，在「已有 Unicode 范围」中填写范围列表，或点击「载入示例」。两个输入框可以同时使用。",
+        "如需从样文中略过空格、换行及其他 Unicode 空白字符，勾选「忽略样文中的空白字符」，然后点击「生成 CSS」。",
+        "点击「复制」将 CSS 声明粘贴到 @font-face 规则中，或点击「下载」保存为文本。点击「清空」会清除两个输入框并取消勾选。"
+      ],
+      "faq": [
+        {
+          "question": "可以粘贴哪些范围格式？",
+          "answer": "用逗号分隔单个码点（U+41）、包含两端的区间（U+41-5A），或末尾带通配符的范围（U+4??）。只填写这些值。工具会排序，并合并重叠和相邻的区间。"
+        },
+        {
+          "question": "空格、表情符号和组合重音如何计数？",
+          "answer": "默认纳入样文中的所有码点。忽略空白的选项仅作用于样文。😀 这样的单个补充平面字符占一个码点，组合重音和表情序列可占多个。工具按原文处理，不做 Unicode 规范化。"
+        },
+        {
+          "question": "生成的声明会让字体文件变小吗？",
+          "answer": "此工具生成 CSS 声明。若要产生更小的字体文件，请使用字体子集化软件。浏览器会结合声明和所引用字体实际包含的字符决定是否使用该字体。"
+        }
+      ],
+      "meta": {
+        "title": "CSS 字体 Unicode 范围生成器",
+        "description": "根据文本或 Unicode 范围列表生成 CSS unicode-range 声明，合并相邻和重叠区间，复制或下载后用于 @font-face。",
+        "keywords": "CSS unicode-range, 网页字体, 字体子集, Unicode 范围生成器, Unicode 码点, @font-face"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "样文",
+    "sampleHint": "粘贴要纳入的字符，最多 100,000 个 UTF-16 代码单元。",
+    "ranges": "已有 Unicode 范围",
+    "rangesHint": "用逗号分隔各项，例如 U+41, U+61-7A, U+4??。",
+    "ignoreWhitespace": "忽略样文中的空白字符",
+    "generate": "生成 CSS",
+    "output": "CSS 声明",
+    "summary": "码点数 {count} · 区间数 {ranges}",
+    "emptyResult": "生成 CSS 后即可在这里查看声明。",
+    "errors": {
+      "empty": "请输入样文或至少一项 Unicode 范围。",
+      "sampleTooLong": "样文最多可包含 100,000 个 UTF-16 代码单元。",
+      "listTooLong": "范围列表最多可包含 20,000 个 UTF-16 代码单元。",
+      "invalidText": "样文中有未配对的 Unicode 代理代码单元，请替换或删除。",
+      "invalidRange": "请检查列表第 {item} 项。使用 U+ 格式，区间终点应不小于起点，且不得超过 U+10FFFF。"
+    }
+  }
+}

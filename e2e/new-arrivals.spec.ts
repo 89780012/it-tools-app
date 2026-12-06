@@ -188,7 +188,10 @@ test('a direct tool visit shows the announcement before the cat rests in the cor
   await expect(pet).toHaveAttribute('data-phase', 'showing')
   await pet.getByRole('button', { name: 'Got it' }).click()
   await expect(pet).toHaveAttribute('data-phase', 'resting')
-  await pet.getByRole('button', { name: 'Show new tools' }).click()
+  const cat = pet.getByRole('button', { name: 'Show new tools' })
+  await expect(cat).toHaveCSS('width', '48px')
+  await expect(cat).toHaveCSS('height', '48px')
+  await cat.click()
   await expect(pet).toHaveAttribute('data-phase', 'opened')
   await expect(pet.getByRole('link')).toHaveCount(3)
   const panel = (await pet.locator('#new-arrivals-board').boundingBox())!

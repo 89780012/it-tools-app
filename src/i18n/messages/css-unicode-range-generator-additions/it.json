@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "Generatore di intervalli Unicode per CSS",
+      "description": "Combina testo di esempio e intervalli esistenti in una dichiarazione unicode-range compatta per i font web.",
+      "introduction": "Usa il testo di una pagina per indicare al browser quando caricare un font definito con @font-face. Se gestisci un sito multilingue, puoi aggiungere i caratteri delle traduzioni agli intervalli del foglio di stile e controllare il risultato prima di aggiornare la regola.",
+      "usage": [
+        "Incolla il contenuto in «Testo di esempio», inserisci un elenco in «Intervalli Unicode esistenti» o seleziona «Carica esempio». Puoi compilare entrambi i campi.",
+        "Per escludere spazi, ritorni a capo e altri caratteri di spaziatura Unicode dal testo, seleziona «Ignora gli spazi nel testo di esempio». Premi «Genera CSS».",
+        "Usa «Copia» per incollare la dichiarazione nella regola @font-face o «Scarica» per salvarla come testo. «Svuota» azzera i due campi e la casella di controllo."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati sono ammessi?",
+          "answer": "Separa con virgole i singoli punti di codice (U+41), gli intervalli con estremi inclusi (U+41-5A) o i valori con caratteri jolly finali (U+4??). Inserisci solo i valori. Il generatore li ordina e unisce gli intervalli adiacenti o sovrapposti."
+        },
+        {
+          "question": "Come vengono contati spazi, emoji e accenti?",
+          "answer": "Per impostazione predefinita si includono tutti i punti di codice. L’opzione per ignorare gli spazi si applica al solo testo di esempio. Un carattere supplementare come 😀 occupa un punto di codice. Gli accenti combinanti e le sequenze di emoji possono occuparne diversi. Il testo viene usato senza normalizzazione."
+        },
+        {
+          "question": "La dichiarazione riduce le dimensioni del font?",
+          "answer": "Il generatore produce una dichiarazione CSS. Per creare un file più piccolo serve un programma per creare sottoinsiemi di font. Il browser tiene conto della dichiarazione e dei caratteri realmente disponibili nel font."
+        }
+      ],
+      "meta": {
+        "title": "Generatore di intervalli Unicode per CSS",
+        "description": "Genera unicode-range per CSS da testo o intervalli Unicode. Unisci gli intervalli e copia o scarica la dichiarazione per @font-face.",
+        "keywords": "intervalli Unicode CSS, sottoinsieme di font, font web, punti di codice, @font-face"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "Testo di esempio",
+    "sampleHint": "Incolla i caratteri da includere, fino a 100.000 unità di codice UTF-16.",
+    "ranges": "Intervalli Unicode esistenti",
+    "rangesHint": "Separa i valori con virgole, come in U+41, U+61-7A, U+4??.",
+    "ignoreWhitespace": "Ignora gli spazi nel testo di esempio",
+    "generate": "Genera CSS",
+    "output": "Dichiarazione CSS",
+    "summary": "Punti di codice: {count} · Intervalli: {ranges}",
+    "emptyResult": "Genera il CSS per visualizzare qui la dichiarazione.",
+    "errors": {
+      "empty": "Inserisci del testo di esempio o almeno un intervallo Unicode.",
+      "sampleTooLong": "Il testo di esempio può contenere fino a 100.000 unità di codice UTF-16.",
+      "listTooLong": "L’elenco può contenere fino a 20.000 unità di codice UTF-16.",
+      "invalidText": "Il testo contiene un’unità surrogata Unicode senza coppia. Sostituiscila o rimuovila.",
+      "invalidRange": "Controlla la voce {item} dell’elenco. Usa la notazione U+ con estremi in ordine crescente e un massimo di U+10FFFF."
+    }
+  }
+}

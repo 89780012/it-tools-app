@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "CSS Unicode Range Generator",
+      "description": "Turn sample text and existing ranges into a compact unicode-range declaration for web fonts.",
+      "introduction": "Use the text from a page to define when the browser should load a particular @font-face font. You can combine the characters in a localized page with the existing ranges from your stylesheet, then inspect the result before editing the rule.",
+      "usage": [
+        "Paste your content in Sample text, enter a list in Existing Unicode ranges, or choose Load example. You can use both fields together.",
+        "If you want to omit spaces, line breaks and other Unicode whitespace from the sample, check Ignore whitespace in sample text. Select Generate CSS.",
+        "Use Copy to paste the CSS declaration into your @font-face rule, or Download to save it as text. Select Clear to reset both fields and the checkbox."
+      ],
+      "faq": [
+        {
+          "question": "Which range formats can I paste?",
+          "answer": "Use a comma-separated list of single points (U+41), inclusive intervals (U+41-5A) or trailing wildcards (U+4??). Enter the values only. The generator sorts them and merges overlaps and adjacent intervals."
+        },
+        {
+          "question": "How are spaces, emoji and accents counted?",
+          "answer": "By default, every code point in the sample is included. The whitespace option applies only to Sample text. A single supplementary character such as 😀 takes one code point. Combining accents and emoji sequences can take several. The sample is used without normalization."
+        },
+        {
+          "question": "Does this create a smaller font file?",
+          "answer": "It generates a CSS declaration. Use a font subsetting program to create font files. A browser uses the declaration together with the characters actually present in the referenced font."
+        }
+      ],
+      "meta": {
+        "title": "CSS Unicode Range Generator",
+        "description": "Generate a CSS unicode-range declaration from text or a list of Unicode ranges. Merge adjacent ranges and copy or download the result for @font-face.",
+        "keywords": "CSS unicode-range, CSS font subset, @font-face, Unicode range generator, web font code points"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "Sample text",
+    "sampleHint": "Paste characters to include, up to 100,000 UTF-16 code units.",
+    "ranges": "Existing Unicode ranges",
+    "rangesHint": "Enter comma-separated values such as U+41, U+61-7A, U+4??.",
+    "ignoreWhitespace": "Ignore whitespace in sample text",
+    "generate": "Generate CSS",
+    "output": "CSS declaration",
+    "summary": "Code points: {count} · Ranges: {ranges}",
+    "emptyResult": "Generate CSS to see the declaration here.",
+    "errors": {
+      "empty": "Enter sample text or at least one Unicode range.",
+      "sampleTooLong": "Limit the sample to 100,000 UTF-16 code units.",
+      "listTooLong": "Limit the range list to 20,000 UTF-16 code units.",
+      "invalidText": "The sample contains an unpaired Unicode surrogate. Replace or remove it.",
+      "invalidRange": "Check list item {item}. Use U+ notation and increasing bounds up to U+10FFFF."
+    }
+  }
+}

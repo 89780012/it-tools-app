@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "css-unicode-range-generator": {
+      "name": "Gerador de intervalos Unicode para CSS",
+      "description": "Junte texto de exemplo e intervalos existentes numa declaração unicode-range compacta para tipos de letra na web.",
+      "introduction": "Use o texto de uma página para indicar ao navegador quando deve carregar um tipo de letra declarado com @font-face. Num site multilingue, pode juntar os caracteres das traduções aos intervalos da folha de estilos e rever o resultado antes de atualizar a regra.",
+      "usage": [
+        "Cole o conteúdo em «Texto de exemplo», introduza uma lista em «Intervalos Unicode existentes» ou escolha «Carregar exemplo». Pode usar os dois campos em simultâneo.",
+        "Para omitir espaços, quebras de linha e outros espaços em branco Unicode do texto, marque «Ignorar espaços em branco no texto de exemplo». Selecione «Gerar CSS».",
+        "Use «Copiar» para colar a declaração na regra @font-face ou «Transferir» para a guardar como texto. «Limpar» repõe os campos e a caixa de seleção."
+      ],
+      "faq": [
+        {
+          "question": "Que formatos de intervalo posso colar?",
+          "answer": "Separe por vírgulas os pontos de código individuais (U+41), os intervalos com limites inclusivos (U+41-5A) ou os valores com carateres universais no fim (U+4??). Introduza apenas os valores. Os intervalos sobrepostos ou consecutivos são ordenados e unidos."
+        },
+        {
+          "question": "Como se contam espaços, emojis e acentos?",
+          "answer": "Por predefinição, incluem-se todos os pontos de código. A opção de ignorar espaços afeta apenas o texto de exemplo. Um carácter suplementar como 😀 ocupa um ponto de código. Acentos combinantes e sequências de emojis podem ocupar vários. O texto é usado sem normalização."
+        },
+        {
+          "question": "Isto reduz o tamanho do ficheiro do tipo de letra?",
+          "answer": "A ferramenta gera uma declaração CSS. Para criar um ficheiro mais pequeno, use um programa para criar subconjuntos de fontes. O navegador considera tanto a declaração como os caracteres que a fonte contém."
+        }
+      ],
+      "meta": {
+        "title": "Gerador de intervalos Unicode para CSS",
+        "description": "Gere unicode-range a partir de texto ou intervalos Unicode. Una os intervalos e copie ou transfira a declaração CSS para @font-face.",
+        "keywords": "intervalos Unicode CSS, subconjunto de fonte, tipos de letra web, pontos de código, @font-face"
+      }
+    }
+  },
+  "cssUnicodeRangeGenerator": {
+    "sample": "Texto de exemplo",
+    "sampleHint": "Cole os caracteres a incluir, até 100 000 unidades de código UTF-16.",
+    "ranges": "Intervalos Unicode existentes",
+    "rangesHint": "Separe os valores por vírgulas, como em U+41, U+61-7A, U+4??.",
+    "ignoreWhitespace": "Ignorar espaços em branco no texto de exemplo",
+    "generate": "Gerar CSS",
+    "output": "Declaração CSS",
+    "summary": "Pontos de código: {count} · Intervalos: {ranges}",
+    "emptyResult": "Gere o CSS para ver a declaração aqui.",
+    "errors": {
+      "empty": "Introduza texto de exemplo ou pelo menos um intervalo Unicode.",
+      "sampleTooLong": "O texto de exemplo pode ter até 100 000 unidades de código UTF-16.",
+      "listTooLong": "A lista pode ter até 20 000 unidades de código UTF-16.",
+      "invalidText": "O texto contém uma unidade substituta Unicode sem par. Substitua-a ou remova-a.",
+      "invalidRange": "Verifique o item {item} da lista. Use a notação U+ com limites em ordem crescente e um máximo de U+10FFFF."
+    }
+  }
+}
