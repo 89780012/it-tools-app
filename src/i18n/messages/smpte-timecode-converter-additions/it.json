@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "smpte-timecode-converter": {
+      "name": "Convertitore di timecode SMPTE",
+      "description": "Converti il timecode video SMPTE in un indice dei fotogrammi a partire da zero e viceversa. Supporta la numerazione drop-frame a 29,97 e 59,94 fps.",
+      "introduction": "Verifica i punti di montaggio di una lista di taglio confrontandoli con gli indici usati da uno script, oppure risali al timecode di un fotogramma. Usa la frequenza e il metodo di numerazione della sequenza originale.",
+      "usage": [
+        "Scegli Direzione di conversione e Frequenza dei fotogrammi (fps). DF indica la numerazione drop-frame, NDF quella non-drop-frame.",
+        "Compila Timecode o Indice del fotogramma e premi Converti. Usa Carica esempio per provare le impostazioni selezionate.",
+        "Salva il risultato con Copia o Scarica. Svuota cancella il valore inserito e il risultato mantenendo le impostazioni."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa salta la numerazione drop-frame?",
+          "answer": "Salta alcuni numeri all’inizio di ogni minuto, tranne ogni dieci minuti. A 29,97 fps, dopo 00:00:59;29 viene 00:01:00;02. A 59,94 fps, il primo numero di quel minuto è 00:01:00;04. Tutti i fotogrammi del video vengono conservati."
+        },
+        {
+          "question": "Quali formati posso inserire?",
+          "answer": "Usa HH:MM:SS;FF per il drop-frame e HH:MM:SS:FF per il non-drop-frame, con due cifre per campo. L’indice parte da 0 al timecode zero e arriva all’ultimo fotogramma prima che il timecode riparta a 24 ore."
+        }
+      ],
+      "meta": {
+        "title": "Conversione tra timecode SMPTE e indice del fotogramma",
+        "description": "Converti timecode SMPTE e indici dei fotogrammi a partire da zero. Controlla i punti di montaggio con frequenze intere o frazionarie e drop-frame a 29,97 e 59,94 fps.",
+        "keywords": "convertitore timecode SMPTE, indice del fotogramma, numero fotogramma, drop-frame, non-drop-frame, montaggio video"
+      }
+    }
+  },
+  "smpteTimecode": {
+    "direction": "Direzione di conversione",
+    "rate": "Frequenza dei fotogrammi (fps)",
+    "toIndex": "Da timecode a indice",
+    "toTimecode": "Da indice a timecode",
+    "timecode": "Timecode",
+    "index": "Indice del fotogramma",
+    "timecodeHint": "Il campo dei fotogrammi va da 0 a {max}.",
+    "indexHint": "Inserisci un intero da 0 a {max}.",
+    "convert": "Converti",
+    "empty": "Inserisci un valore e premi Converti.",
+    "ready": "Conversione completata.",
+    "errors": {
+      "timecodeFormat": "Usa il formato mostrato sopra con due cifre per campo.",
+      "timecodeRange": "Controlla le ore (0–23), i minuti e i secondi (0–59) e l’intervallo dei fotogrammi indicato sopra.",
+      "skippedLabel": "La numerazione drop-frame salta questo numero. Inseriscine uno valido per quel minuto.",
+      "indexFormat": "L’indice del fotogramma può contenere solo cifre.",
+      "indexRange": "L’indice del fotogramma deve essere compreso tra 0 e {max}."
+    }
+  }
+}

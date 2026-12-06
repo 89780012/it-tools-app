@@ -179,6 +179,7 @@ export const toolsConfig: ToolCategory[] = [
     ['color-contrast-checker', 'eye'],
   ]),
   category('image', 'image', 'grid-3x3', [
+    ['smpte-timecode-converter', 'clock-8'],
     ['image-compressor', 'file-input'],
     ['aspect-ratio-calculator', 'square-dashed'],
     ['screen-pixel-density', 'grid-3x3'],

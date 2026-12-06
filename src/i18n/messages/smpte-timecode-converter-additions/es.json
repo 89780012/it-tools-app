@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "smpte-timecode-converter": {
+      "name": "Conversor de código de tiempo SMPTE",
+      "description": "Convierte códigos de tiempo SMPTE de vídeo en índices de fotograma desde cero y viceversa. Admite la numeración drop-frame a 29,97 y 59,94 fps.",
+      "introduction": "Comprueba los puntos de corte de una hoja de edición con los índices de un script o averigua el código de un fotograma numerado en la línea de tiempo. Usa la velocidad y la convención de numeración de la secuencia original.",
+      "usage": [
+        "Elige Sentido de conversión y Velocidad de fotogramas (fps). DF numera con saltos y NDF numera sin saltos.",
+        "Rellena Código de tiempo o Índice de fotograma y pulsa Convertir. Pulsa Cargar ejemplo para probar los ajustes actuales.",
+        "Pulsa Copiar o Descargar para guardar el resultado. Vaciar borra la entrada y el resultado y conserva los ajustes."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué omite la numeración drop-frame?",
+          "answer": "Omite números de fotograma al comienzo de cada minuto, salvo cada diez minutos. A 29,97 fps, a 00:00:59;29 le sigue 00:01:00;02. A 59,94 fps, el primer código de ese minuto es 00:01:00;04. El vídeo conserva todos sus fotogramas."
+        },
+        {
+          "question": "¿Qué formatos admite la entrada?",
+          "answer": "Usa HH:MM:SS;FF para drop-frame y HH:MM:SS:FF para non-drop-frame, con dos dígitos por campo. El índice empieza en 0 con el código de tiempo cero y llega hasta el último fotograma antes del reinicio a las 24 horas."
+        }
+      ],
+      "meta": {
+        "title": "Conversor SMPTE de código de tiempo a fotograma",
+        "description": "Convierte códigos SMPTE e índices de fotograma desde cero. Comprueba puntos de montaje a frecuencias enteras y fraccionarias, con drop-frame a 29,97 y 59,94 fps.",
+        "keywords": "conversor SMPTE, código de tiempo, índice de fotograma, numeración drop-frame, non-drop-frame, montaje de vídeo"
+      }
+    }
+  },
+  "smpteTimecode": {
+    "direction": "Sentido de conversión",
+    "rate": "Velocidad de fotogramas (fps)",
+    "toIndex": "De código de tiempo a índice",
+    "toTimecode": "De índice a código de tiempo",
+    "timecode": "Código de tiempo",
+    "index": "Índice de fotograma",
+    "timecodeHint": "El campo de fotograma va de 0 a {max}.",
+    "indexHint": "Introduce un entero entre 0 y {max}.",
+    "convert": "Convertir",
+    "empty": "Introduce un valor y pulsa Convertir.",
+    "ready": "Conversión lista.",
+    "errors": {
+      "timecodeFormat": "Usa el formato de arriba, con dos dígitos por campo.",
+      "timecodeRange": "Comprueba las horas (0–23), los minutos y los segundos (0–59) y el rango de fotogramas indicado arriba.",
+      "skippedLabel": "La numeración drop-frame omite este código. Introduce uno válido para ese minuto.",
+      "indexFormat": "El índice de fotograma solo puede contener dígitos.",
+      "indexRange": "El índice de fotograma debe estar entre 0 y {max}."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "smpte-timecode-converter": {
+      "name": "Convertisseur de timecode SMPTE",
+      "description": "Convertissez le timecode vidéo SMPTE en indice d’image à partir de zéro, et inversement. Le mode drop-frame est disponible à 29,97 et 59,94 i/s.",
+      "introduction": "Vérifiez les points de montage d’une feuille de repérage par rapport aux indices d’un script, ou retrouvez le code d’une image numérotée. Reprenez la cadence et le mode de numérotation de la séquence d’origine.",
+      "usage": [
+        "Choisissez Sens de conversion et Cadence (i/s). DF indique le mode drop-frame et NDF le mode non-drop-frame.",
+        "Saisissez une valeur dans Timecode ou Indice d’image, puis cliquez sur Convertir. Utilisez Charger un exemple pour essayer les réglages actuels.",
+        "Utilisez Copier ou Télécharger pour enregistrer le résultat. Vider efface la saisie et le résultat tout en conservant les réglages."
+      ],
+      "faq": [
+        {
+          "question": "Que saute la numérotation drop-frame ?",
+          "answer": "Elle saute des numéros d’image en début de minute, sauf toutes les dix minutes. À 29,97 i/s, 00:01:00;02 suit 00:00:59;29. À 59,94 i/s, cette minute commence par 00:01:00;04. Toutes les images vidéo sont conservées."
+        },
+        {
+          "question": "Quels formats puis-je saisir ?",
+          "answer": "Utilisez HH:MM:SS;FF en drop-frame et HH:MM:SS:FF en non-drop-frame, avec deux chiffres par champ. L’indice 0 correspond au timecode zéro. L’indice maximal correspond à la dernière image avant le retour à zéro à 24 heures."
+        }
+      ],
+      "meta": {
+        "title": "Conversion entre timecode SMPTE et indice d’image",
+        "description": "Passez du timecode SMPTE à l’indice d’image à partir de zéro. Vérifiez vos points de montage à des cadences entières ou fractionnaires, avec drop-frame à 29,97 et 59,94 i/s.",
+        "keywords": "convertisseur timecode SMPTE, code temporel, indice d’image, drop-frame, non-drop-frame, montage vidéo"
+      }
+    }
+  },
+  "smpteTimecode": {
+    "direction": "Sens de conversion",
+    "rate": "Cadence (i/s)",
+    "toIndex": "Timecode vers indice d’image",
+    "toTimecode": "Indice d’image vers timecode",
+    "timecode": "Timecode",
+    "index": "Indice d’image",
+    "timecodeHint": "Le champ des images va de 0 à {max}.",
+    "indexHint": "Saisissez un entier compris entre 0 et {max}.",
+    "convert": "Convertir",
+    "empty": "Saisissez une valeur et cliquez sur Convertir.",
+    "ready": "Conversion terminée.",
+    "errors": {
+      "timecodeFormat": "Suivez le format indiqué ci-dessus en saisissant deux chiffres par champ.",
+      "timecodeRange": "Vérifiez les heures (0–23), les minutes et secondes (0–59), ainsi que la plage des images indiquée ci-dessus.",
+      "skippedLabel": "Le mode drop-frame saute ce numéro. Saisissez un numéro valide pour cette minute.",
+      "indexFormat": "L’indice d’image doit uniquement contenir des chiffres.",
+      "indexRange": "L’indice d’image doit être compris entre 0 et {max}."
+    }
+  }
+}

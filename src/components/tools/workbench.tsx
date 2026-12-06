@@ -117,6 +117,7 @@ export function Output({
   dir = 'ltr',
   fixedHeight = false,
   actionsClassName,
+  textareaClassName,
 }: {
   value: string
   filename?: string
@@ -126,6 +127,7 @@ export function Output({
   dir?: 'ltr' | 'rtl' | 'auto'
   fixedHeight?: boolean
   actionsClassName?: string
+  textareaClassName?: string
 }) {
   const t = useTranslations('workbench')
   const [notice, setNotice] = useState('')
@@ -151,7 +153,7 @@ export function Output({
             target.setSelectionRange(caret, caret)
             target.scrollTo({ top: start ? 0 : target.scrollHeight, behavior: 'instant' })
           }}
-          className={`min-h-64 font-mono text-sm${fixedHeight ? ' h-64 field-sizing-fixed' : ''}`}
+          className={cn('min-h-64 font-mono text-sm', fixedHeight && 'h-64 field-sizing-fixed', textareaClassName)}
           dir={dir}
         />
       </label>

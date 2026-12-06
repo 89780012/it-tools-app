@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'smpte-timecode-converter': 'SMPTE timecode drop frame DF NDF NTSC video frame number index 29.97 59.94 30000/1001 60000/1001 时间码 丢帧 掉帧 帧索引 帧编号 剪辑',
   'css-flexbox-generator': 'CSS flex box layout playground justify-content align-items flex-wrap flex-basis 弹性盒子 弹性布局 对齐 换行',
   'css-unicode-range-generator': 'CSS unicode-range @font-face font subset font subsetting webfont code points wildcard 字体子集 网页字体 码点 通配符',
   'srt-to-webvtt': 'SRT VTT SubRip HTML5 track captions subtitles convert subtitles for web video 字幕格式 网页字幕 字幕转换',
@@ -223,7 +224,7 @@ const workflows = [
     'icon-designer',
   ],
   ['screen-pixel-density', 'aspect-ratio-calculator', 'image-compressor'],
-  ['video-bitrate-calculator', 'transfer-time-calculator', 'aspect-ratio-calculator', 'srt-time-shifter'],
+  ['video-bitrate-calculator', 'smpte-timecode-converter', 'transfer-time-calculator', 'aspect-ratio-calculator', 'srt-time-shifter'],
   [
     'chmod-calculator',
     'linux-log-helper',

@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "smpte-timecode-converter": {
+      "name": "SMPTE Timecode Converter",
+      "description": "Convert between SMPTE video timecode and zero-based frame indexes, including drop-frame numbering at 29.97 and 59.94 fps.",
+      "introduction": "Check edit points from a cue sheet against frame indexes in a script, or recover the timeline label for a numbered frame. Select the same frame rate and numbering convention used by the source timeline.",
+      "usage": [
+        "Choose Conversion direction and Frame rate (fps). The DF options use drop-frame numbering and the NDF options use non-drop-frame numbering.",
+        "Enter a value in Timecode or Frame index and select Convert. Select Load example to try a conversion with the current settings.",
+        "Use Copy or Download to save the result. Select Clear to empty the input and result while keeping the selected settings."
+      ],
+      "faq": [
+        {
+          "question": "What does drop-frame numbering skip?",
+          "answer": "It skips frame labels at the start of each minute except every tenth minute. At 29.97 fps, the label after 00:00:59;29 is 00:01:00;02. At 59.94 fps, the first label of that minute is 00:01:00;04. All video frames are retained."
+        },
+        {
+          "question": "Which formats can I enter?",
+          "answer": "Use HH:MM:SS;FF for drop-frame and HH:MM:SS:FF for non-drop-frame, with two digits per field. A frame index starts at 0 at the zero timecode and runs through the final frame before the timecode wraps at 24 hours."
+        }
+      ],
+      "meta": {
+        "title": "SMPTE Timecode to Frame Index Converter",
+        "description": "Convert SMPTE timecode to and from zero-based frame indexes. Check video edit points at integer and fractional rates, including 29.97 and 59.94 drop-frame.",
+        "keywords": "SMPTE timecode converter, timecode to frame index, frame number, drop-frame, non-drop-frame, 29.97 fps, 59.94 fps"
+      }
+    }
+  },
+  "smpteTimecode": {
+    "direction": "Conversion direction",
+    "rate": "Frame rate (fps)",
+    "toIndex": "Timecode to frame index",
+    "toTimecode": "Frame index to timecode",
+    "timecode": "Timecode",
+    "index": "Frame index",
+    "timecodeHint": "The frame field runs from 0 to {max}.",
+    "indexHint": "Enter an integer from 0 to {max}.",
+    "convert": "Convert",
+    "empty": "Enter a value and select Convert.",
+    "ready": "Conversion complete.",
+    "errors": {
+      "timecodeFormat": "Use the timecode format shown above, with two digits per field.",
+      "timecodeRange": "Check the hours (0–23), minutes and seconds (0–59), and the frame range shown above.",
+      "skippedLabel": "Drop-frame numbering skips this label. Use a valid frame label for this minute.",
+      "indexFormat": "Enter a frame index using digits only.",
+      "indexRange": "The frame index must be between 0 and {max}."
+    }
+  }
+}

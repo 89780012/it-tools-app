@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "smpte-timecode-converter": {
+      "name": "SMPTE-Timecode-Konverter",
+      "description": "Rechnet SMPTE-Timecodes und nullbasierte Frame-Indizes ineinander um. Unterstützt Drop-Frame-Nummerierung bei 29,97 und 59,94 fps.",
+      "introduction": "Gleiche Timecodes aus einer Schnittliste mit den Frame-Indizes eines Skripts ab oder ermittle den Timecode für einen einzelnen Frame auf der Timeline. Übernimm Bildrate und Nummerierungsart der Quell-Timeline.",
+      "usage": [
+        "Wähle die Umrechnungsrichtung und die Bildrate (fps). DF steht für Drop-Frame, NDF für Non-Drop-Frame.",
+        "Gib einen Timecode oder Frame-Index ein und klicke auf Umrechnen. Mit Beispiel laden kannst du die gewählten Einstellungen ausprobieren.",
+        "Sichere das Ergebnis mit Kopieren oder Herunterladen. Leeren löscht die Eingabe und das Ergebnis und behält die Einstellungen bei."
+      ],
+      "faq": [
+        {
+          "question": "Was überspringt die Drop-Frame-Nummerierung?",
+          "answer": "Sie überspringt am Anfang jeder Minute bestimmte Frame-Nummern, außer alle zehn Minuten. Bei 29,97 fps folgt auf 00:00:59;29 der Timecode 00:01:00;02. Bei 59,94 fps beginnt diese Minute mit 00:01:00;04. Alle Bilder bleiben erhalten."
+        },
+        {
+          "question": "Welche Eingabeformate werden unterstützt?",
+          "answer": "Nutze HH:MM:SS;FF für Drop-Frame und HH:MM:SS:FF für Non-Drop-Frame, jeweils mit zwei Ziffern pro Feld. Beim Null-Timecode ist der Frame-Index 0. Der letzte mögliche Index liegt unmittelbar vor dem Timecode-Überlauf nach 24 Stunden."
+        }
+      ],
+      "meta": {
+        "title": "SMPTE-Timecode und Frame-Index umrechnen",
+        "description": "Wandle SMPTE-Timecodes in nullbasierte Frame-Indizes um und umgekehrt. Prüfe Schnittpunkte bei ganzzahligen und gebrochenen Bildraten mit Drop-Frame bei 29,97 und 59,94 fps.",
+        "keywords": "SMPTE-Timecode-Konverter, Frame-Index, Bildnummer, Drop-Frame, Non-Drop-Frame, Videoschnitt"
+      }
+    }
+  },
+  "smpteTimecode": {
+    "direction": "Umrechnungsrichtung",
+    "rate": "Bildrate (fps)",
+    "toIndex": "Timecode zu Frame-Index",
+    "toTimecode": "Frame-Index zu Timecode",
+    "timecode": "Timecode",
+    "index": "Frame-Index",
+    "timecodeHint": "Das Frame-Feld reicht von 0 bis {max}.",
+    "indexHint": "Gib eine ganze Zahl von 0 bis {max} ein.",
+    "convert": "Umrechnen",
+    "empty": "Gib einen Wert ein und klicke auf Umrechnen.",
+    "ready": "Umrechnung abgeschlossen.",
+    "errors": {
+      "timecodeFormat": "Verwende das oben gezeigte Timecode-Format mit zwei Ziffern pro Feld.",
+      "timecodeRange": "Prüfe Stunden (0–23), Minuten und Sekunden (0–59) sowie den angegebenen Frame-Bereich.",
+      "skippedLabel": "Die Drop-Frame-Nummerierung überspringt diesen Timecode. Gib einen gültigen Frame für diese Minute an.",
+      "indexFormat": "Der Frame-Index darf nur Ziffern enthalten.",
+      "indexRange": "Der Frame-Index muss zwischen 0 und {max} liegen."
+    }
+  }
+}
