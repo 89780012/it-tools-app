@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "coordinate-format-converter": {
+      "name": "Convertitore di latitudine e longitudine",
+      "description": "Converti una coppia di coordinate tra gradi decimali e gradi, primi e secondi (DMS).",
+      "meta": {
+        "title": "Conversione di latitudine e longitudine | Gradi decimali e DMS",
+        "description": "Converti coordinate GPS tra gradi decimali e DMS, verifica i limiti di latitudine e longitudine e copia o scarica il risultato.",
+        "keywords": "convertitore di coordinate, gradi decimali, DMS, gradi primi secondi, GPS, latitudine, longitudine"
+      },
+      "introduction": "Una mappa può esportare un punto in gradi decimali con segno, mentre un appunto sul campo può indicarlo in gradi, primi e secondi. Converti la coppia nel formato richiesto da una mappa, un foglio di calcolo o un ricevitore GPS.",
+      "usage": [
+        "In Direzione della conversione, seleziona Da gradi decimali a DMS oppure Da DMS a gradi decimali.",
+        "Compila Latitudine e Longitudine, quindi seleziona Converti. Usa Carica esempio per provare il formato della direzione selezionata.",
+        "Il risultato mostra prima la latitudine. Seleziona Copia o Scarica per esportarlo, oppure Svuota per cancellare entrambi i campi."
+      ],
+      "faq": [
+        {
+          "question": "Come inserisco una coordinata a sud o a ovest?",
+          "answer": "Per i gradi decimali, usa il segno meno. Per DMS, aggiungi S per sud o W per ovest dopo i secondi, oppure usa solo un segno meno iniziale. Per la latitudine usa N o S, per la longitudine E o W."
+        },
+        {
+          "question": "Come viene arrotondato il risultato?",
+          "answer": "I gradi decimali hanno otto cifre decimali e i secondi DMS ne hanno tre. Si arrotonda al valore più vicino e, a parità di distanza, lontano dallo zero. A 60 secondi o primi scatta il riporto all’unità superiore. Una conversione inversa può cambiare le ultime cifre."
+        },
+        {
+          "question": "La conversione modifica il sistema di coordinate o il datum?",
+          "answer": "Cambia il modo di scrivere gli angoli. Usa lo stesso datum geodetico in ingresso e in uscita. Le coordinate proiettate, come le componenti est e nord UTM, richiedono un’altra trasformazione."
+        }
+      ]
+    }
+  },
+  "coordinateFormat": {
+    "direction": "Direzione della conversione",
+    "decimalToDms": "Da gradi decimali a DMS",
+    "dmsToDecimal": "Da DMS a gradi decimali",
+    "latitude": "Latitudine",
+    "longitude": "Longitudine",
+    "convert": "Converti",
+    "hint": {
+      "decimal": "Inserisci un numero con segno facoltativo per campo. Usa il punto o la virgola e fino a 12 decimali.",
+      "dms": "Separa i tre numeri con spazi o usa i simboli ° ′ ″. Inserisci un segno all’inizio oppure N/S/E/W alla fine. I secondi possono avere fino a 12 decimali."
+    },
+    "output": {
+      "decimal": "Gradi decimali (latitudine, longitudine)",
+      "dms": "DMS (latitudine, longitudine)"
+    },
+    "empty": "La coppia convertita apparirà qui.",
+    "ready": "Coordinate convertite.",
+    "errors": {
+      "required": "Inserisci una coordinata.",
+      "tooLong": "Usa al massimo 64 caratteri.",
+      "format": "Usa il formato indicato sopra e verifica il numero di decimali.",
+      "hemisphere": "Usa N o S per la latitudine ed E o W per la longitudine.",
+      "sign": "Usa un segno iniziale oppure una lettera dell’emisfero alla fine.",
+      "parts": "I primi devono essere interi inferiori a 60 e i secondi devono essere inferiori a 60.",
+      "range": "L’angolo deve essere compreso tra −{limit}° e {limit}°."
+    }
+  }
+}

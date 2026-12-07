@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "coordinate-format-converter": {
+      "name": "Conversor de latitude e longitude",
+      "description": "Converta um par de coordenadas entre graus decimais e graus, minutos e segundos (GMS).",
+      "meta": {
+        "title": "Conversão de latitude e longitude | Graus decimais e GMS",
+        "description": "Converta coordenadas GPS entre graus decimais e GMS, valide os limites da latitude e da longitude e copie ou transfira o par.",
+        "keywords": "conversor de coordenadas, graus decimais, GMS, graus minutos segundos, GPS, latitude, longitude"
+      },
+      "introduction": "Um mapa pode exportar um ponto em graus decimais com sinal, enquanto uma nota de campo pode registá-lo em graus, minutos e segundos. Converta o par para o formato exigido por um mapa, uma folha de cálculo ou um recetor GPS.",
+      "usage": [
+        "Em Sentido da conversão, escolha De graus decimais para GMS ou De GMS para graus decimais.",
+        "Preencha Latitude e Longitude e selecione Converter. Use Carregar exemplo para experimentar o formato selecionado.",
+        "O resultado apresenta primeiro a latitude. Selecione Copiar ou Transferir para o exportar, ou Limpar para apagar os dois campos."
+      ],
+      "faq": [
+        {
+          "question": "Como introduzo uma coordenada a sul ou a oeste?",
+          "answer": "Nos graus decimais, use o sinal de menos. Em GMS, acrescente S para sul ou W para oeste depois dos segundos, ou use apenas um sinal de menos no início. Use N ou S para latitude e E ou W para longitude."
+        },
+        {
+          "question": "Como é arredondado o resultado?",
+          "answer": "Os graus decimais têm oito casas decimais e os segundos em GMS têm três. O arredondamento é feito para o valor mais próximo e, em caso de empate, para o mais distante de zero. Ao chegar a 60 segundos ou minutos, avança uma unidade. A conversão inversa pode alterar os últimos algarismos."
+        },
+        {
+          "question": "A conversão muda o sistema de coordenadas ou o datum?",
+          "answer": "A conversão altera a forma de escrever os ângulos. Use o mesmo datum geodésico na entrada e na saída. Coordenadas projetadas, como as componentes este e norte UTM, exigem outra transformação."
+        }
+      ]
+    }
+  },
+  "coordinateFormat": {
+    "direction": "Sentido da conversão",
+    "decimalToDms": "De graus decimais para GMS",
+    "dmsToDecimal": "De GMS para graus decimais",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "convert": "Converter",
+    "hint": {
+      "decimal": "Introduza um número com sinal opcional em cada campo. Use um ponto ou uma vírgula e até 12 casas decimais.",
+      "dms": "Separe os três números com espaços ou use os símbolos ° ′ ″. Use um sinal no início ou N/S/E/W no fim. Os segundos podem ter até 12 casas decimais."
+    },
+    "output": {
+      "decimal": "Graus decimais (latitude, longitude)",
+      "dms": "GMS (latitude, longitude)"
+    },
+    "empty": "O par convertido será apresentado aqui.",
+    "ready": "Coordenadas convertidas.",
+    "errors": {
+      "required": "Introduza uma coordenada.",
+      "tooLong": "Use no máximo 64 caracteres.",
+      "format": "Use o formato indicado acima e verifique o número de casas decimais.",
+      "hemisphere": "Use N ou S para latitude e E ou W para longitude.",
+      "sign": "Use um sinal no início ou uma letra de hemisfério no fim.",
+      "parts": "Os minutos devem ser inteiros inferiores a 60 e os segundos devem ser inferiores a 60.",
+      "range": "O ângulo deve estar entre −{limit}° e {limit}°."
+    }
+  }
+}

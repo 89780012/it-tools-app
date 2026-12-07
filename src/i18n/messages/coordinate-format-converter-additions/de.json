@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "coordinate-format-converter": {
+      "name": "Umrechner für Breiten- und Längengrad",
+      "description": "Rechnet ein Koordinatenpaar zwischen Dezimalgrad und Grad, Minuten und Sekunden (DMS) um.",
+      "meta": {
+        "title": "Breiten- und Längengrad umrechnen | Dezimalgrad und DMS",
+        "description": "GPS-Koordinaten zwischen Dezimalgrad und DMS umrechnen, den Wertebereich prüfen und das formatierte Paar kopieren oder herunterladen.",
+        "keywords": "Koordinaten umrechnen, Dezimalgrad, DMS, Grad Minuten Sekunden, GPS, Breitengrad, Längengrad"
+      },
+      "introduction": "Eine Karte exportiert einen Wegpunkt möglicherweise in Dezimalgrad mit Vorzeichen, während er im Gelände in Grad, Minuten und Sekunden erfasst wurde. Rechne das Koordinatenpaar für eine Karte, eine Tabelle oder ein GPS-Gerät um.",
+      "usage": [
+        "Wähle unter Umrechnungsrichtung Dezimalgrad in DMS oder DMS in Dezimalgrad.",
+        "Gib die Werte in Breitengrad und Längengrad ein und wähle Umrechnen. Mit Beispiel laden kannst du die gewählte Richtung ausprobieren.",
+        "Das Ergebnis beginnt mit dem Breitengrad. Exportiere es über Kopieren oder Herunterladen. Über Leeren setzt du beide Felder zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie gebe ich eine südliche oder westliche Koordinate ein?",
+          "answer": "Verwende bei Dezimalgrad ein Minuszeichen. Bei DMS kannst du S für Süden oder W für Westen anhängen oder ein Minuszeichen voranstellen. Für den Breitengrad sind N und S zulässig, für den Längengrad E und W."
+        },
+        {
+          "question": "Wie wird das Ergebnis gerundet?",
+          "answer": "Dezimalgrad hat acht Nachkommastellen, DMS-Sekunden haben drei. Es wird auf den nächsten Wert gerundet, bei Gleichstand von null weg. Beim Erreichen von 60 Sekunden oder Minuten wird in die nächsthöhere Einheit übertragen. Bei der Rückumrechnung können sich die letzten Stellen ändern."
+        },
+        {
+          "question": "Ändert die Umrechnung das Koordinatensystem oder das Datum?",
+          "answer": "Die Winkel werden in einer anderen Schreibweise angegeben. Für Eingabe und Ausgabe gilt dasselbe geodätische Datum. Projizierte Koordinaten wie UTM-Ost- und Nordwerte benötigen eine eigene Transformation."
+        }
+      ]
+    }
+  },
+  "coordinateFormat": {
+    "direction": "Umrechnungsrichtung",
+    "decimalToDms": "Dezimalgrad in DMS",
+    "dmsToDecimal": "DMS in Dezimalgrad",
+    "latitude": "Breitengrad",
+    "longitude": "Längengrad",
+    "convert": "Umrechnen",
+    "hint": {
+      "decimal": "Gib pro Feld eine Zahl mit optionalem Vorzeichen ein. Punkt und Komma sind als Dezimaltrennzeichen möglich. Bis zu 12 Nachkommastellen.",
+      "dms": "Trenne die Zahlen durch Leerzeichen oder kennzeichne sie mit ° ′ ″. Verwende ein Vorzeichen am Anfang oder N/S/E/W am Ende. Sekunden dürfen bis zu 12 Nachkommastellen haben."
+    },
+    "output": {
+      "decimal": "Dezimalgrad (Breitengrad, Längengrad)",
+      "dms": "DMS (Breitengrad, Längengrad)"
+    },
+    "empty": "Hier erscheint das umgerechnete Koordinatenpaar.",
+    "ready": "Koordinaten umgerechnet.",
+    "errors": {
+      "required": "Gib eine Koordinate ein.",
+      "tooLong": "Verwende höchstens 64 Zeichen.",
+      "format": "Verwende das oben gezeigte Koordinatenformat und prüfe die Anzahl der Nachkommastellen.",
+      "hemisphere": "Verwende N oder S für den Breitengrad und E oder W für den Längengrad.",
+      "sign": "Verwende entweder ein Vorzeichen am Anfang oder einen Richtungsbuchstaben am Ende.",
+      "parts": "Minuten müssen ganze Zahlen unter 60 sein. Sekunden müssen ebenfalls unter 60 liegen.",
+      "range": "Der Winkel muss zwischen −{limit}° und {limit}° liegen."
+    }
+  }
+}

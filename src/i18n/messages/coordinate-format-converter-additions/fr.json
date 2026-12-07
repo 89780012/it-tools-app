@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "coordinate-format-converter": {
+      "name": "Convertisseur de latitude et de longitude",
+      "description": "Convertissez une paire de coordonnées entre degrés décimaux et degrés, minutes et secondes (DMS).",
+      "meta": {
+        "title": "Conversion de latitude et de longitude | Degrés décimaux et DMS",
+        "description": "Convertissez des coordonnées GPS entre degrés décimaux et DMS. Vérifiez les limites de latitude et de longitude, puis copiez ou téléchargez le résultat.",
+        "keywords": "convertisseur de coordonnées, degrés décimaux, DMS, degrés minutes secondes, GPS, latitude, longitude"
+      },
+      "introduction": "Une carte peut exporter un point en degrés décimaux signés alors qu’un relevé de terrain le donne en degrés, minutes et secondes. Obtenez le format attendu par une carte, un tableur ou un récepteur GPS.",
+      "usage": [
+        "Dans Sens de conversion, choisissez Degrés décimaux vers DMS ou DMS vers degrés décimaux.",
+        "Saisissez les valeurs dans Latitude et Longitude, puis cliquez sur Convertir. Utilisez Charger un exemple pour essayer le format sélectionné.",
+        "La latitude apparaît en premier. Cliquez sur Copier ou Télécharger pour exporter le résultat, ou sur Vider pour effacer les deux champs."
+      ],
+      "faq": [
+        {
+          "question": "Comment saisir une coordonnée sud ou ouest ?",
+          "answer": "En degrés décimaux, utilisez le signe moins. En DMS, ajoutez S pour le sud ou W pour l’ouest après les secondes, ou placez un signe moins en tête. Utilisez N ou S pour la latitude et E ou W pour la longitude."
+        },
+        {
+          "question": "Comment le résultat est-il arrondi ?",
+          "answer": "Les degrés décimaux ont huit décimales et les secondes DMS en ont trois. Le résultat est arrondi à la valeur la plus proche et, à mi-chemin, en s’éloignant de zéro. À 60 secondes ou minutes, l’unité supérieure est incrémentée. Un aller-retour peut modifier les derniers chiffres."
+        },
+        {
+          "question": "Le convertisseur change-t-il le système de coordonnées ou le référentiel ?",
+          "answer": "Il modifie l’écriture des angles. Conservez le même référentiel géodésique à l’entrée et à la sortie. Les coordonnées projetées, comme les composantes est et nord du système UTM, nécessitent une autre transformation."
+        }
+      ]
+    }
+  },
+  "coordinateFormat": {
+    "direction": "Sens de conversion",
+    "decimalToDms": "Degrés décimaux vers DMS",
+    "dmsToDecimal": "DMS vers degrés décimaux",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "convert": "Convertir",
+    "hint": {
+      "decimal": "Saisissez un nombre avec un signe facultatif dans chaque champ. Utilisez un point ou une virgule et jusqu’à 12 décimales.",
+      "dms": "Séparez les trois nombres par des espaces ou marquez-les avec ° ′ ″. Ajoutez un signe en tête ou N/S/E/W à la fin. Les secondes peuvent avoir jusqu’à 12 décimales."
+    },
+    "output": {
+      "decimal": "Degrés décimaux (latitude, longitude)",
+      "dms": "DMS (latitude, longitude)"
+    },
+    "empty": "La paire convertie s’affichera ici.",
+    "ready": "Coordonnées converties.",
+    "errors": {
+      "required": "Saisissez une coordonnée.",
+      "tooLong": "Utilisez au maximum 64 caractères.",
+      "format": "Respectez le format indiqué ci-dessus et vérifiez le nombre de décimales.",
+      "hemisphere": "Utilisez N ou S pour la latitude et E ou W pour la longitude.",
+      "sign": "Utilisez un signe en tête ou une lettre d’hémisphère à la fin.",
+      "parts": "Les minutes doivent être des entiers inférieurs à 60 et les secondes doivent être inférieures à 60.",
+      "range": "L’angle doit être compris entre −{limit}° et {limit}°."
+    }
+  }
+}

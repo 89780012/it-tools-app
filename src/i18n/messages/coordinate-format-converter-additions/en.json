@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "coordinate-format-converter": {
+      "name": "Latitude and Longitude Converter",
+      "description": "Convert a coordinate pair between decimal degrees and degrees, minutes, and seconds (DMS).",
+      "meta": {
+        "title": "Latitude and Longitude Converter | Decimal Degrees & DMS",
+        "description": "Convert GPS coordinates between decimal degrees and DMS. Check latitude and longitude ranges, then copy or download the formatted pair.",
+        "keywords": "coordinate converter, decimal degrees, DMS, degree minute second, GPS, latitude, longitude"
+      },
+      "introduction": "A map export might show a waypoint as signed decimals while a field note records degrees, minutes, and seconds. Use this converter to put one latitude–longitude pair into the format required by a map, spreadsheet, or GPS receiver.",
+      "usage": [
+        "Under Conversion direction, choose Decimal degrees to DMS or DMS to decimal degrees.",
+        "Enter the values in Latitude and Longitude, then select Convert. Select Load example to try the format for the current direction.",
+        "The result lists latitude first. Select Copy or Download to export it, or Clear to reset both fields."
+      ],
+      "faq": [
+        {
+          "question": "How do I enter a southern or western coordinate?",
+          "answer": "For decimal degrees, use a minus sign. For DMS, use S for south or W for west after the seconds, or use a leading minus sign by itself. Use N or S for latitude and E or W for longitude."
+        },
+        {
+          "question": "How is the output rounded?",
+          "answer": "Decimal degrees use eight decimal places, and DMS seconds use three. The converter rounds to the nearest value, with ties away from zero. When rounding reaches 60 seconds or minutes, it carries into the next unit. Converting back can change the final digits."
+        },
+        {
+          "question": "Does the converter change the coordinate system or datum?",
+          "answer": "It changes the angular notation of a latitude–longitude pair. Use the same geographic datum at both ends. Projected grid coordinates such as UTM eastings and northings require a separate transformation."
+        }
+      ]
+    }
+  },
+  "coordinateFormat": {
+    "direction": "Conversion direction",
+    "decimalToDms": "Decimal degrees to DMS",
+    "dmsToDecimal": "DMS to decimal degrees",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "convert": "Convert",
+    "hint": {
+      "decimal": "Enter a signed number in each field. Use a decimal point or comma and up to 12 fractional digits.",
+      "dms": "Enter three numbers separated by spaces or marked with ° ′ ″. Use a leading sign or a trailing N/S/E/W. Seconds may have up to 12 fractional digits."
+    },
+    "output": {
+      "decimal": "Decimal degrees (latitude, longitude)",
+      "dms": "DMS (latitude, longitude)"
+    },
+    "empty": "The converted pair will appear here.",
+    "ready": "Coordinates converted.",
+    "errors": {
+      "required": "Enter a coordinate.",
+      "tooLong": "Use at most 64 characters.",
+      "format": "Use the coordinate format shown above and check the number of fractional digits.",
+      "hemisphere": "Use N or S for latitude and E or W for longitude.",
+      "sign": "Use either a leading sign or a hemisphere letter.",
+      "parts": "Minutes must be whole numbers below 60, and seconds must be below 60.",
+      "range": "The angle must be between −{limit}° and {limit}°."
+    }
+  }
+}
