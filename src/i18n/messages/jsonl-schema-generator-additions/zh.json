@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "jsonl-schema-generator": {
+      "name": "JSONL Schema 生成器",
+      "description": "从多条 JSON Lines（NDJSON）记录推断用于校验单条记录的 draft-07 JSON Schema。",
+      "introduction": "将不同时刻采集的 API 响应或事件记录放在一起，起草校验单条记录的规则。每个非空行都是一个独立的 JSON 样本，工具会比较共有字段及类型差异。",
+      "usage": [
+        "在「JSON Lines 样本」中每行粘贴一个 JSON 值，或点击「载入示例」试用三条订单记录。",
+        "选择是否勾选「将共有属性设为必填」，然后点击「生成 Schema」。",
+        "检查「生成的 Schema」，点击「复制」或「下载」保存。点击「清空」可重置样本和选项。"
+      ],
+      "faq": [
+        {
+          "question": "如何判断属性是否必填？",
+          "answer": "勾选「将共有属性设为必填」时，只有在该位置的每个样本对象中都出现的字段才会标为必填。值为 null 的字段也算已出现。取消勾选后，所有字段均为可选。"
+        },
+        {
+          "question": "如何处理混合数组和空数组？",
+          "answer": "不同类型的数组元素用 anyOf 合并。整数和小数同时出现时采用 number 类型。如果同一位置的数组都为空，结果会放开该数组的元素类型。"
+        },
+        {
+          "question": "哪些规则需要手动补充？",
+          "answer": "请根据业务补充电子邮箱格式、枚举值或数值范围等约束。生成的 Schema 允许额外属性。用其他有代表性的数据验证后，再将它用于接口契约。"
+        }
+      ],
+      "meta": {
+        "title": "从 JSON Lines（NDJSON）生成 JSON Schema",
+        "description": "用多条 JSON Lines 样本推断单条记录的 draft-07 Schema，检查共有字段和混合类型，再复制或下载结果。",
+        "keywords": "JSONL Schema 生成器, NDJSON 转 JSON Schema, 记录模式推断, draft-07, 必填属性"
+      }
+    }
+  },
+  "jsonlSchemaGenerator": {
+    "sample": "JSON Lines 样本",
+    "hint": "每行输入一个完整的 JSON 值，空行会跳过。全批次最多 {length} 个 UTF-16 代码单元和 {values} 个值，最多嵌套 {depth} 层容器。",
+    "requireCommon": "将共有属性设为必填",
+    "generate": "生成 Schema",
+    "schema": "生成的 Schema",
+    "empty": "输入记录后点击「生成 Schema」。",
+    "ready": "已根据 {count} 条记录生成 Schema。",
+    "errors": {
+      "empty": "请输入至少一条 JSON Lines 记录。",
+      "syntax": "第 {line} 行、第 {column} 列的 JSON 语法有误。每行请输入一个完整的 JSON 值。",
+      "duplicate": "第 {line} 行、第 {column} 列存在重复属性名。请在该对象中只保留一次。",
+      "length": "样本超过 {length} 个 UTF-16 代码单元。",
+      "values": "样本超过 {values} 个 JSON 值。",
+      "depth": "嵌套超过 {depth} 层容器。",
+      "path": "以 JSON Pointer 表示的属性路径超过 {path} 个 UTF-16 代码单元。"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "jsonl-schema-generator": {
+      "name": "JSONL-Schema-Generator",
+      "description": "Leite aus mehreren JSON-Lines-Datensätzen (NDJSON) ein JSON-Schema nach Draft-07 für einen einzelnen Datensatz ab.",
+      "introduction": "Führe API-Antworten oder Ereignisdatensätze aus verschiedenen Zeitpunkten zusammen, um ein Schema für einen Datensatz zu entwerfen. Jede nicht leere Zeile ist ein eigenständiges JSON-Beispiel. Der Generator vergleicht Felder und Typen zeilenübergreifend.",
+      "usage": [
+        "Füge pro Zeile einen JSON-Wert in JSON-Lines-Beispiel ein oder wähle Beispiel laden, um drei Bestelldatensätze auszuprobieren.",
+        "Lege fest, ob Gemeinsame Eigenschaften als Pflichtfelder aktiviert sein soll. Wähle dann Schema erzeugen.",
+        "Prüfe das Erzeugte Schema und speichere es über Kopieren oder Herunterladen. Mit Leeren setzt du Beispiel und Einstellungen zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wann ist eine Eigenschaft ein Pflichtfeld?",
+          "answer": "Wenn Gemeinsame Eigenschaften als Pflichtfelder aktiviert ist, muss ein Feld in allen Objekten an dieser Stelle vorkommen. Ein Feld mit dem Wert null gilt als vorhanden. Ohne diese Option bleiben alle Felder optional."
+        },
+        {
+          "question": "Was passiert bei gemischten oder leeren Arrays?",
+          "answer": "Elemente unterschiedlicher Typen werden mit anyOf zusammengefasst. Bei ganzen Zahlen und Dezimalbrüchen wird number verwendet. Sind alle Arrays an einer Stelle leer, bleibt der Elementtyp offen."
+        },
+        {
+          "question": "Welche Regeln muss ich selbst ergänzen?",
+          "answer": "Ergänze fachliche Vorgaben wie E-Mail-Formate, zulässige Werte und Zahlenbereiche. Das erzeugte Schema erlaubt zusätzliche Eigenschaften. Prüfe es mit weiteren typischen Daten, bevor du es als Schnittstellenvertrag verwendest."
+        }
+      ],
+      "meta": {
+        "title": "JSON-Schema aus JSON Lines (NDJSON) erzeugen",
+        "description": "Leite aus mehreren JSON-Lines-Beispielen ein Draft-07-Schema für einen einzelnen Datensatz ab. Prüfe gemeinsame Felder und gemischte Typen und kopiere oder lade das Schema herunter.",
+        "keywords": "JSONL-Schema-Generator, NDJSON zu JSON-Schema, Schema aus Datensätzen ableiten, Draft-07"
+      }
+    }
+  },
+  "jsonlSchemaGenerator": {
+    "sample": "JSON-Lines-Beispiel",
+    "hint": "Gib einen JSON-Wert pro Zeile ein. Leerzeilen werden übersprungen. Grenzen: {length} UTF-16-Codeeinheiten, insgesamt {values} Werte und {depth} verschachtelte Container.",
+    "requireCommon": "Gemeinsame Eigenschaften als Pflichtfelder",
+    "generate": "Schema erzeugen",
+    "schema": "Erzeugtes Schema",
+    "empty": "Gib Datensätze ein und wähle Schema erzeugen.",
+    "ready": "Anzahl der Datensätze für das erzeugte Schema: {count}.",
+    "errors": {
+      "empty": "Gib mindestens einen Datensatz im JSON-Lines-Format ein.",
+      "syntax": "Ungültiges JSON in Zeile {line}, Spalte {column}. Gib pro Zeile einen vollständigen JSON-Wert ein.",
+      "duplicate": "Doppelter Eigenschaftsname in Zeile {line}, Spalte {column}. Entferne die Wiederholung aus diesem Objekt.",
+      "length": "Das Beispiel überschreitet {length} UTF-16-Codeeinheiten.",
+      "values": "Das Beispiel enthält mehr als {values} JSON-Werte.",
+      "depth": "Die Verschachtelung überschreitet {depth} Container.",
+      "path": "Ein als JSON Pointer angegebener Eigenschaftspfad überschreitet {path} UTF-16-Codeeinheiten."
+    }
+  }
+}

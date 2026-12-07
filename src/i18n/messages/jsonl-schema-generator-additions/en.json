@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "jsonl-schema-generator": {
+      "name": "JSONL Schema Generator",
+      "description": "Infer a draft-07 JSON Schema for individual records from a batch of JSON Lines (NDJSON).",
+      "introduction": "Combine API responses or event records captured at different times to draft a schema for a single record. Each nonblank line is an independent JSON sample, and the generator compares them to find shared fields and variations.",
+      "usage": [
+        "Paste one JSON value per line into JSON Lines sample, or select Load example to try three order records.",
+        "Choose whether to enable Require common properties, then select Generate schema.",
+        "Review Generated schema and use Copy or Download to save it. Select Clear to reset the sample and options."
+      ],
+      "faq": [
+        {
+          "question": "How are required properties chosen?",
+          "answer": "With Require common properties enabled, a field is required only if it appears in every object observed at that position. A field present with a null value still counts as present. Turn off the option to make every field optional."
+        },
+        {
+          "question": "What happens with mixed or empty arrays?",
+          "answer": "Items of different types are combined with anyOf. Integers and fractions together produce the number type. If all observed arrays at a position are empty, the schema leaves their item type open."
+        },
+        {
+          "question": "Which rules should I add by hand?",
+          "answer": "Add business rules such as email formats, allowed values or numeric ranges yourself. The generated schema allows extra properties. Test it with other representative payloads before using it as a contract."
+        }
+      ],
+      "meta": {
+        "title": "Generate JSON Schema from JSON Lines (NDJSON)",
+        "description": "Infer a draft-07 schema for one record from multiple JSON Lines samples. Review shared fields and mixed types, then copy or download the schema.",
+        "keywords": "JSONL schema generator, NDJSON to JSON Schema, infer record schema, draft-07, required properties"
+      }
+    }
+  },
+  "jsonlSchemaGenerator": {
+    "sample": "JSON Lines sample",
+    "hint": "Enter one JSON value per line. Blank lines are skipped. Limits are {length} UTF-16 code units, {values} values across all records and {depth} nested containers.",
+    "requireCommon": "Require common properties",
+    "generate": "Generate schema",
+    "schema": "Generated schema",
+    "empty": "Paste records and select Generate schema.",
+    "ready": "Schema generated from {count} record(s).",
+    "errors": {
+      "empty": "Enter at least one JSON Lines record.",
+      "syntax": "Invalid JSON at line {line}, column {column}. Enter one complete JSON value per line.",
+      "duplicate": "Duplicate property name at line {line}, column {column}. Keep only one occurrence in this object.",
+      "length": "The sample exceeds {length} UTF-16 code units.",
+      "values": "The sample exceeds {values} JSON values.",
+      "depth": "Nesting exceeds {depth} containers.",
+      "path": "A property path exceeds {path} UTF-16 code units as a JSON Pointer."
+    }
+  }
+}

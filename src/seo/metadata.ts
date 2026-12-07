@@ -16,6 +16,7 @@ export function getSeoHead(locale: string, page: string, toolId: string | undefi
   const isTool = page === 'tools' && !!toolId
   const isChangelog = page === 'changelog'
   const isHome = !isTool && !isChangelog
+  const hasSocialPreview = isHome || (isTool && toolId === 'jsonl-schema-generator')
   const pagePath = isTool ? `/tools/${toolId}` : isChangelog ? '/changelog' : ''
   const urlFor = (language: string, path: string, origin = productionUrl) =>
     `${origin.replace(/\/$/, '')}${language === defaultLocale ? '' : `/${language}`}${path}`
@@ -56,15 +57,16 @@ export function getSeoHead(locale: string, page: string, toolId: string | undefi
 
   meta('og:title', rawTitle, true)
   meta('og:description', description, true)
-  if (isHome) {
+  if (hasSocialPreview) {
     meta('og:type', 'website', true)
     meta('og:locale', openGraphLocales[locale as Locale] ?? openGraphLocales[defaultLocale], true)
     meta('og:url', pageUrl, true)
     meta('og:site_name', 'IT Tools Collection', true)
-    for (const [file, width, height, alt] of [
+    const images = [
       ['og-image.png', '1200', '630', homeTitle],
-      ['og-image-small.png', '600', '315', 'IT Tools Collection Tools Preview'],
-    ]) {
+    ]
+    if (isHome) images.push(['og-image-small.png', '600', '315', 'IT Tools Collection Tools Preview'])
+    for (const [file, width, height, alt] of images) {
       meta('og:image', `${baseUrl.replace(/\/$/, '')}/${file}`, true)
       meta('og:image:width', width, true)
       meta('og:image:height', height, true)
@@ -76,10 +78,9 @@ export function getSeoHead(locale: string, page: string, toolId: string | undefi
   }
 
   meta('twitter:card', 'summary_large_image')
-  const inheritsTwitter = !isTool
   meta('twitter:title', rawTitle)
   meta('twitter:description', description)
-  if (inheritsTwitter) {
+  if (!isTool || hasSocialPreview) {
     meta('twitter:site', '@ToolkitPub')
     meta('twitter:creator', '@ToolkitPub')
     meta('twitter:image', `${baseUrl.replace(/\/$/, '')}/og-image.png`)

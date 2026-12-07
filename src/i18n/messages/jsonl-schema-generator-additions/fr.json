@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "jsonl-schema-generator": {
+      "name": "Générateur de schéma JSONL",
+      "description": "Déduisez un JSON Schema draft-07 pour un enregistrement à partir de plusieurs lignes JSON Lines (NDJSON).",
+      "introduction": "Regroupez des réponses d’API ou des événements collectés à différents moments pour ébaucher le schéma d’un enregistrement. Chaque ligne non vide est un exemple JSON indépendant. Le générateur compare les champs communs et leurs différences.",
+      "usage": [
+        "Collez une valeur JSON par ligne dans Exemple JSON Lines, ou choisissez Charger un exemple pour tester trois commandes.",
+        "Choisissez d’activer ou non Rendre les propriétés communes obligatoires, puis sélectionnez Générer le schéma.",
+        "Relisez le Schéma généré et gardez-le avec Copier ou Télécharger. Sélectionnez Vider pour réinitialiser l’exemple et les options."
+      ],
+      "faq": [
+        {
+          "question": "Comment les propriétés obligatoires sont-elles déterminées ?",
+          "answer": "Lorsque Rendre les propriétés communes obligatoires est activé, un champ est obligatoire s’il figure dans tous les objets à cet emplacement. Un champ de valeur null compte comme présent. Désactivez l’option pour rendre tous les champs facultatifs."
+        },
+        {
+          "question": "Comment les tableaux mixtes ou vides sont-ils traités ?",
+          "answer": "Les éléments de types différents sont réunis avec anyOf. Des entiers et des nombres non entiers donnent le type number. Si tous les tableaux à cet emplacement sont vides, le type de leurs éléments reste libre."
+        },
+        {
+          "question": "Quelles règles faut-il ajouter soi-même ?",
+          "answer": "Ajoutez les règles métier, comme les formats d’adresse électronique, les valeurs autorisées ou les plages numériques. Le schéma généré accepte les propriétés supplémentaires. Testez-le avec d’autres données représentatives avant d’en faire un contrat d’interface."
+        }
+      ],
+      "meta": {
+        "title": "Générer un JSON Schema à partir de JSON Lines (NDJSON)",
+        "description": "Déduisez un schéma draft-07 pour un enregistrement à partir de plusieurs exemples JSON Lines. Relisez les champs communs et les types mixtes, puis copiez ou téléchargez le schéma.",
+        "keywords": "générateur de schéma JSONL, NDJSON vers JSON Schema, schéma d’enregistrement, draft-07"
+      }
+    }
+  },
+  "jsonlSchemaGenerator": {
+    "sample": "Exemple JSON Lines",
+    "hint": "Saisissez une valeur JSON par ligne. Les lignes vides sont ignorées. Limites : {length} unités de code UTF-16, {values} valeurs au total et {depth} conteneurs imbriqués.",
+    "requireCommon": "Rendre les propriétés communes obligatoires",
+    "generate": "Générer le schéma",
+    "schema": "Schéma généré",
+    "empty": "Saisissez les enregistrements et sélectionnez Générer le schéma.",
+    "ready": "Nombre d’enregistrements utilisés pour générer le schéma : {count}.",
+    "errors": {
+      "empty": "Saisissez au moins un enregistrement au format JSON Lines.",
+      "syntax": "JSON invalide à la ligne {line}, colonne {column}. Saisissez une valeur JSON complète par ligne.",
+      "duplicate": "Nom de propriété en double à la ligne {line}, colonne {column}. Conservez une seule occurrence dans cet objet.",
+      "length": "L’exemple dépasse {length} unités de code UTF-16.",
+      "values": "L’exemple contient plus de {values} valeurs JSON.",
+      "depth": "L’imbrication dépasse {depth} conteneurs.",
+      "path": "Un chemin de propriété exprimé en JSON Pointer dépasse {path} unités de code UTF-16."
+    }
+  }
+}

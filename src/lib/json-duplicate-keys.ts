@@ -18,9 +18,10 @@ export class DuplicateKeyError extends Error {
   constructor(public code: DuplicateKeyErrorCode, public position: JsonPosition) { super(code) }
 }
 export const DUPLICATE_KEYS_EXAMPLE = '{\n  "service": "api",\n  "port": 8080,\n  "port": 9090,\n  "database": { "host": "primary", "h\\u006fst": "replica" },\n  "nodes": [{ "id": 1 }, { "id": 2 }]\n}'
+export const JSON_INSPECTION_LIMITS = { length: 50_000, values: 2_000, depth: 32, path: 1_024 } as const
 
 export function inspectDuplicateKeys(source: string): DuplicateKeyResult {
-  if (source.length > 50_000) throw new DuplicateKeyError('length', { offset: 0, line: 1, column: 1 })
+  if (source.length > JSON_INSPECTION_LIMITS.length) throw new DuplicateKeyError('length', { offset: 0, line: 1, column: 1 })
   let i = 0, valueCount = 0, objectCount = 0
   const duplicates: DuplicateKey[] = [], starts = [0]
   for (let p = 0; p < source.length; p++) {
@@ -53,11 +54,11 @@ export function inspectDuplicateKeys(source: string): DuplicateKeyResult {
   const number = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y
   function value(pointer: string, depth: number) {
     whitespace()
-    if (pointer.length > 1024) fail('path')
-    if (++valueCount > 2000) fail('values')
+    if (pointer.length > JSON_INSPECTION_LIMITS.path) fail('path')
+    if (++valueCount > JSON_INSPECTION_LIMITS.values) fail('values')
     const c = source[i]
     if (c === '{' || c === '[') {
-      if (depth >= 32) fail('depth')
+      if (depth >= JSON_INSPECTION_LIMITS.depth) fail('depth')
       const open = i++, object = c === '{', close = object ? '}' : ']'
       if (object) objectCount++
       const keys = new Map<string, { first: number; group?: DuplicateKey }>()
@@ -68,7 +69,7 @@ export function inspectDuplicateKeys(source: string): DuplicateKeyResult {
         if (object) {
           const start = i, key = string(true)
           const child = `${pointer}/${key.replace(/~/g, '~0').replace(/\//g, '~1')}`
-          if (child.length > 1024) fail('path', start)
+          if (child.length > JSON_INSPECTION_LIMITS.path) fail('path', start)
           const previous = keys.get(key)
           if (previous) {
             if (!previous.group) {

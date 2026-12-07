@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'jsonl-schema-generator': 'infer record schema sample payload JSON Lines NDJSON JSONL draft-07 从样本推断模式 日志结构 批量样本',
   'smpte-timecode-converter': 'SMPTE timecode drop frame DF NDF NTSC video frame number index 29.97 59.94 30000/1001 60000/1001 时间码 丢帧 掉帧 帧索引 帧编号 剪辑',
   'css-flexbox-generator': 'CSS flex box layout playground justify-content align-items flex-wrap flex-basis 弹性盒子 弹性布局 对齐 换行',
   'css-unicode-range-generator': 'CSS unicode-range @font-face font subset font subsetting webfont code points wildcard 字体子集 网页字体 码点 通配符',
@@ -119,6 +120,7 @@ const commonQueries = new Map([
 ])
 
 const searchPhrases: Record<string, string[]> = {
+  'jsonl-schema-generator': ['NDJSON to JSON Schema', 'JSON Lines 转 Schema'],
   'json-formatter': ['美化 JSON', 'JSON 美化', '格式化 JSON', 'JSON 格式化', 'format JSON', 'pretty print JSON'],
   'json-to-yaml': ['JSON 转 YAML', 'JSON 转成 YAML', 'convert JSON to YAML'],
   'time-converter': ['时间戳转日期', '日期转时间戳', 'timestamp to date', 'date to timestamp'],
@@ -186,6 +188,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['jsonl-schema-generator', 'json-schema-validator', 'json-formatter', 'json-to-types'],
   ['css-unicode-range-generator', 'unicode-inspector', 'unicode-normalizer', 'css-formatter'],
   ['srt-to-webvtt', 'srt-time-shifter', 'video-bitrate-calculator'],
   ['css-grid-areas-generator', 'css-flexbox-generator', 'css-formatter', 'css-transform-matrix', 'css-clamp-generator'],

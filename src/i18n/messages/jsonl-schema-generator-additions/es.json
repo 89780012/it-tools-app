@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "jsonl-schema-generator": {
+      "name": "Generador de esquemas JSONL",
+      "description": "Infiere un JSON Schema draft-07 para cada registro a partir de un lote de JSON Lines (NDJSON).",
+      "introduction": "Combina respuestas de API o eventos capturados en distintos momentos para esbozar el esquema de un registro. Cada línea no vacía se toma como una muestra independiente y se compara con las demás para identificar campos comunes y variaciones.",
+      "usage": [
+        "Pega un valor JSON por línea en Muestra JSON Lines o selecciona Cargar ejemplo para probar con tres pedidos.",
+        "Elige si quieres activar Marcar propiedades comunes como obligatorias y selecciona Generar esquema.",
+        "Revisa Esquema generado y elige Copiar o Descargar para guardarlo. Selecciona Vaciar para restablecer la muestra y las opciones."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se decide qué propiedades son obligatorias?",
+          "answer": "Con Marcar propiedades comunes como obligatorias activado, un campo es obligatorio si aparece en todos los objetos de esa posición. Un campo con valor null se cuenta como presente. Si desactivas la opción, todos los campos son opcionales."
+        },
+        {
+          "question": "¿Qué ocurre con los arrays mixtos o vacíos?",
+          "answer": "Los elementos de tipos distintos se combinan con anyOf. Si hay enteros y números con decimales, se usa number. Si todos los arrays de una posición están vacíos, su tipo de elemento queda sin restringir."
+        },
+        {
+          "question": "¿Qué reglas debo añadir a mano?",
+          "answer": "Añade las reglas de negocio, como formatos de correo electrónico, valores permitidos o rangos numéricos. El esquema generado admite propiedades adicionales. Pruébalo con otros datos representativos antes de usarlo como contrato."
+        }
+      ],
+      "meta": {
+        "title": "Generar JSON Schema desde JSON Lines (NDJSON)",
+        "description": "Deduce un esquema draft-07 para un registro a partir de varias muestras JSON Lines. Revisa campos comunes y tipos mixtos y copia o descarga el esquema.",
+        "keywords": "generador de esquemas JSONL, NDJSON a JSON Schema, inferir esquema de registros, draft-07"
+      }
+    }
+  },
+  "jsonlSchemaGenerator": {
+    "sample": "Muestra JSON Lines",
+    "hint": "Introduce un valor JSON por línea. Se omiten las líneas vacías. Límites: {length} unidades de código UTF-16, {values} valores en total y {depth} contenedores anidados.",
+    "requireCommon": "Marcar propiedades comunes como obligatorias",
+    "generate": "Generar esquema",
+    "schema": "Esquema generado",
+    "empty": "Introduce los registros y selecciona Generar esquema.",
+    "ready": "Registros usados para generar el esquema: {count}.",
+    "errors": {
+      "empty": "Introduce al menos un registro en formato JSON Lines.",
+      "syntax": "JSON no válido en la línea {line}, columna {column}. Introduce un valor JSON completo por línea.",
+      "duplicate": "Nombre de propiedad duplicado en la línea {line}, columna {column}. Conserva una sola aparición en este objeto.",
+      "length": "La muestra supera las {length} unidades de código UTF-16.",
+      "values": "La muestra supera los {values} valores JSON.",
+      "depth": "El anidamiento supera los {depth} contenedores.",
+      "path": "Una ruta de propiedad expresada como JSON Pointer supera las {path} unidades de código UTF-16."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "jsonl-schema-generator": {
+      "name": "Generatore di schemi JSONL",
+      "description": "Ricava un JSON Schema draft-07 per un singolo record a partire da più righe JSON Lines (NDJSON).",
+      "introduction": "Riunisci risposte API o eventi raccolti in momenti diversi per creare la bozza dello schema di un record. Ogni riga non vuota è un esempio JSON indipendente. Il generatore confronta gli esempi per individuare i campi comuni e le differenze.",
+      "usage": [
+        "Incolla un valore JSON per riga in Esempio JSON Lines oppure seleziona Carica esempio per provare tre ordini.",
+        "Scegli se attivare Rendi obbligatorie le proprietà comuni, poi seleziona Genera schema.",
+        "Controlla lo Schema generato e usa Copia o Scarica per salvarlo. Seleziona Svuota per ripristinare il campo e le opzioni."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono scelte le proprietà obbligatorie?",
+          "answer": "Quando Rendi obbligatorie le proprietà comuni è attivo, un campo è obbligatorio solo se compare in tutti gli oggetti nella stessa posizione. Un campo con valore null conta come presente. Se disattivi l’opzione, tutti i campi diventano facoltativi."
+        },
+        {
+          "question": "Come vengono gestiti gli array misti o vuoti?",
+          "answer": "Gli elementi di tipi diversi vengono combinati con anyOf. Interi e numeri con parte decimale producono il tipo number. Se tutti gli array nella stessa posizione sono vuoti, il tipo dei loro elementi resta libero."
+        },
+        {
+          "question": "Quali regole devo aggiungere a mano?",
+          "answer": "Aggiungi le regole applicative, come i formati degli indirizzi e-mail, i valori ammessi o gli intervalli numerici. Lo schema generato consente proprietà aggiuntive. Provalo su altri dati rappresentativi prima di usarlo come contratto di interfaccia."
+        }
+      ],
+      "meta": {
+        "title": "Genera un JSON Schema da JSON Lines (NDJSON)",
+        "description": "Ricava uno schema draft-07 per un record da più esempi JSON Lines. Controlla i campi comuni e i tipi misti, quindi copia o scarica lo schema.",
+        "keywords": "generatore di schemi JSONL, da NDJSON a JSON Schema, schema di un record, draft-07"
+      }
+    }
+  },
+  "jsonlSchemaGenerator": {
+    "sample": "Esempio JSON Lines",
+    "hint": "Inserisci un valore JSON per riga. Le righe vuote vengono saltate. Limiti: {length} unità di codice UTF-16, {values} valori complessivi e {depth} contenitori annidati.",
+    "requireCommon": "Rendi obbligatorie le proprietà comuni",
+    "generate": "Genera schema",
+    "schema": "Schema generato",
+    "empty": "Inserisci i record e seleziona Genera schema.",
+    "ready": "Record usati per generare lo schema: {count}.",
+    "errors": {
+      "empty": "Inserisci almeno un record in formato JSON Lines.",
+      "syntax": "JSON non valido alla riga {line}, colonna {column}. Inserisci un valore JSON completo per riga.",
+      "duplicate": "Nome di proprietà duplicato alla riga {line}, colonna {column}. Mantieni una sola occorrenza in questo oggetto.",
+      "length": "L’esempio supera {length} unità di codice UTF-16.",
+      "values": "L’esempio contiene più di {values} valori JSON.",
+      "depth": "L’annidamento supera {depth} contenitori.",
+      "path": "Un percorso di proprietà espresso come JSON Pointer supera {path} unità di codice UTF-16."
+    }
+  }
+}
