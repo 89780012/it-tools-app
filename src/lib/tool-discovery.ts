@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'png-chunk-inspector': 'PNG metadata analyzer APNG IHDR IDAT IEND CRC-32 checksum chunk offset PNG 文件结构 块偏移 校验和',
   'jsonl-schema-generator': 'infer record schema sample payload JSON Lines NDJSON JSONL draft-07 从样本推断模式 日志结构 批量样本',
   'smpte-timecode-converter': 'SMPTE timecode drop frame DF NDF NTSC video frame number index 29.97 59.94 30000/1001 60000/1001 时间码 丢帧 掉帧 帧索引 帧编号 剪辑',
   'css-flexbox-generator': 'CSS flex box layout playground justify-content align-items flex-wrap flex-basis 弹性盒子 弹性布局 对齐 换行',

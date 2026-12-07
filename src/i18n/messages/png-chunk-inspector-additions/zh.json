@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "png-chunk-inspector": {
+      "name": "PNG 数据块检查器",
+      "description": "查看本地 PNG 文件的图像头、数据块偏移及 CRC-32 校验值。",
+      "introduction": "当导出的图像疑似损坏时，可以把它的图像头和数据块列表与正常文件对照。根据数据块的起始字节偏移，可在十六进制编辑器中定位问题。",
+      "usage": [
+        "点击「选择 PNG 文件」打开本地图像，或点击「载入示例」检查一个小型 RGBA PNG。",
+        "查看图像头和数据块表，对照「文件中的 CRC」和「计算的 CRC」查找不一致的数据块。",
+        "在「JSON 报告」下点击「复制」或「下载」保存完整结果。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "CRC 不一致意味着什么？",
+          "answer": "文件中的 CRC 与根据数据块类型及其数据计算出的值不同。这可能是字节损坏或被修改造成的。报告保留两个值，便于定位受影响的数据块。"
+        },
+        {
+          "question": "偏移与长度是怎样计算的？",
+          "answer": "偏移从文件的第 0 字节开始计数，指向数据块的四字节长度字段。「数据字节数」只计算块内的数据。即使表格分为多页，JSON 报告也包含全部数据块。"
+        },
+        {
+          "question": "工具能检查 PNG 或 APNG 的哪些内容？",
+          "answer": "工具检查签名、IHDR 基本字段、IDAT 排列、IEND 和各块的 CRC，并按类型列出动画块及元数据块。解码像素和完整验证 PNG 或 APNG 需要专用解码器。"
+        }
+      ],
+      "meta": {
+        "title": "PNG 数据块检查器与 CRC-32 校验",
+        "description": "打开 PNG，查看图像尺寸、颜色类型和数据块偏移，核对文件中的 CRC-32 与计算值，并导出 JSON 报告。",
+        "keywords": "PNG 数据块检查, PNG 文件结构, IHDR, IDAT, PNG 校验和, CRC-32, APNG 数据块"
+      }
+    }
+  },
+  "pngChunkInspector": {
+    "scrollTable": "横向滚动表格可查看全部列。",
+    "chooseFile": "选择 PNG 文件",
+    "hint": "支持最大 {size} MiB、最多 {chunks} 个数据块的 PNG 或 APNG。",
+    "empty": "选择文件或载入示例后即可查看数据块。",
+    "reading": "正在读取文件…",
+    "dimensions": "尺寸（像素）",
+    "color": "颜色类型",
+    "depth": "位深度",
+    "interlace": "隔行扫描",
+    "none": "无",
+    "exampleFile": "内置 PNG 示例",
+    "summary": "数据块数：{chunks} · 文件大小：{bytes} 字节",
+    "mismatches": "CRC 不一致的数据块数：{count}",
+    "allMatch": "所有数据块的 CRC 均匹配。",
+    "trailing": "IEND 后还有 {count} 字节",
+    "chunkTable": "PNG 数据块",
+    "chunkType": "类型",
+    "offset": "字节偏移",
+    "length": "数据字节数",
+    "stored": "文件中的 CRC",
+    "computed": "计算的 CRC",
+    "check": "CRC 校验",
+    "match": "匹配",
+    "mismatch": "不一致",
+    "report": "JSON 报告",
+    "colors": {
+      "0": "灰度",
+      "2": "RGB",
+      "3": "索引颜色",
+      "4": "带 Alpha 通道的灰度",
+      "6": "RGBA"
+    },
+    "errors": {
+      "size": "文件超过 {size} MiB。",
+      "signature": "PNG 签名缺失或不完整。",
+      "truncated": "起始偏移为 {offset} 字节的数据块不完整。",
+      "type": "偏移 {offset} 处的数据块类型无效。类型必须由四个 ASCII 字母组成。",
+      "header": "偏移 {offset} 处应该有有效的 IHDR 图像头。",
+      "duplicateHeader": "偏移 {offset} 处出现了第二个 IHDR 块。",
+      "missingIdat": "偏移 {offset} 处的 IEND 前没有 IDAT 块。",
+      "splitIdat": "偏移 {offset} 处的 IDAT 与前面的 IDAT 块不连续。",
+      "badEnd": "偏移 {offset} 处的 IEND 数据长度必须为零。",
+      "missingEnd": "读取到偏移 {offset} 时仍未找到 IEND 块。",
+      "chunkLimit": "读取到偏移 {offset} 时，数据块数已超过 {chunks}。",
+      "read": "浏览器无法读取文件，请重新选择。"
+    }
+  }
+}

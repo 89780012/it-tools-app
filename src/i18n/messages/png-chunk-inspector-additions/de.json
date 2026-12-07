@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "png-chunk-inspector": {
+      "name": "PNG-Blockinspektor",
+      "description": "Untersuche den PNG-Header, die Position der Blöcke und ihre CRC-32-Prüfsummen in einer lokalen Datei.",
+      "introduction": "Wenn ein exportiertes Bild beschädigt wirkt, vergleiche seinen Header und seine Blocktabelle mit einer funktionierenden Datei. Die Bytepositionen zeigen dir im Hex-Editor den Anfang jedes Blocks.",
+      "usage": [
+        "Wähle „PNG-Datei auswählen“, um ein lokales Bild zu öffnen, oder „Beispiel laden“ für eine kleine RGBA-Datei.",
+        "Prüfe den Header und die Blocktabelle. Vergleiche „Gespeicherte CRC“ und „Berechnete CRC“, um Abweichungen zu finden.",
+        "Speichere das vollständige Ergebnis unter „JSON-Bericht“ mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Was bedeutet eine abweichende CRC?",
+          "answer": "Die gespeicherte CRC weicht vom Wert ab, der aus Blocktyp und Nutzdaten berechnet wurde. Das kann auf beschädigte oder geänderte Bytes hinweisen. Im Bericht stehen beide Werte zur Suche nach dem betroffenen Block."
+        },
+        {
+          "question": "Wie werden Position und Länge gemessen?",
+          "answer": "Die Position zählt ab Byte null am Dateianfang und zeigt auf das vier Byte lange Längenfeld des Blocks. „Datenbytes“ zählt nur die Nutzdaten. Der JSON-Bericht enthält alle Blöcke, auch wenn die Tabelle mehrere Seiten hat."
+        },
+        {
+          "question": "Was wird bei PNG und APNG geprüft?",
+          "answer": "Das Werkzeug prüft die Signatur, die grundlegenden IHDR-Felder, die Position von IDAT, IEND und die CRC jedes Blocks. Animations- und Metadatenblöcke erscheinen mit ihrem Typ. Für die Pixeldarstellung und eine vollständige Formatprüfung ist ein separater Decoder nötig."
+        }
+      ],
+      "meta": {
+        "title": "PNG-Blockinspektor und CRC-32-Prüfung",
+        "description": "Öffne eine PNG-Datei, um Bildmaße, Farbtyp und Blockpositionen zu prüfen. Vergleiche gespeicherte und berechnete CRC-32-Werte und exportiere einen JSON-Bericht.",
+        "keywords": "PNG-Blockinspektor, PNG-Struktur, PNG-Blöcke, IHDR, IDAT, PNG-Prüfsumme, APNG"
+      }
+    }
+  },
+  "pngChunkInspector": {
+    "scrollTable": "Scrolle in der Tabelle seitwärts, um alle Spalten zu sehen.",
+    "chooseFile": "PNG-Datei auswählen",
+    "hint": "PNG oder APNG mit bis zu {size} MiB und {chunks} Blöcken.",
+    "empty": "Wähle eine Datei oder lade das Beispiel, um die Blöcke anzuzeigen.",
+    "reading": "Datei wird gelesen …",
+    "dimensions": "Abmessungen (px)",
+    "color": "Farbtyp",
+    "depth": "Bittiefe",
+    "interlace": "Zeilensprung",
+    "none": "Keiner",
+    "exampleFile": "Integriertes PNG-Beispiel",
+    "summary": "Gefundene Blöcke: {chunks} · Dateigröße: {bytes} B",
+    "mismatches": "Abweichende CRC-Werte: {count}",
+    "allMatch": "Die CRC-Werte aller Blöcke stimmen überein.",
+    "trailing": "Bytes nach IEND: {count}",
+    "chunkTable": "PNG-Blöcke",
+    "chunkType": "Typ",
+    "offset": "Byteposition",
+    "length": "Datenbytes",
+    "stored": "Gespeicherte CRC",
+    "computed": "Berechnete CRC",
+    "check": "CRC-Prüfung",
+    "match": "Stimmt überein",
+    "mismatch": "Weicht ab",
+    "report": "JSON-Bericht",
+    "colors": {
+      "0": "Graustufen",
+      "2": "RGB",
+      "3": "Indexfarben",
+      "4": "Graustufen mit Alpha",
+      "6": "RGBA"
+    },
+    "errors": {
+      "size": "Die Datei ist größer als {size} MiB.",
+      "signature": "Die PNG-Signatur fehlt oder ist unvollständig.",
+      "truncated": "Der Block ab Byte {offset} ist abgeschnitten.",
+      "type": "Der Block bei Byte {offset} hat einen ungültigen Typ. Er muss aus vier ASCII-Buchstaben bestehen.",
+      "header": "Bei Byte {offset} wurde ein gültiger IHDR-Header erwartet.",
+      "duplicateHeader": "Bei Byte {offset} steht ein unerwarteter zweiter IHDR-Block.",
+      "missingIdat": "Der IEND-Block bei Byte {offset} steht vor dem ersten IDAT-Block.",
+      "splitIdat": "Der IDAT-Block bei Byte {offset} ist von den vorangegangenen IDAT-Blöcken getrennt.",
+      "badEnd": "Der IEND-Block bei Byte {offset} muss leer sein.",
+      "missingEnd": "Bis Byte {offset} wurde kein IEND-Block gefunden.",
+      "chunkLimit": "Bei Byte {offset} sind mehr als {chunks} Blöcke vorhanden.",
+      "read": "Der Browser konnte die Datei nicht lesen. Wähle sie erneut aus."
+    }
+  }
+}

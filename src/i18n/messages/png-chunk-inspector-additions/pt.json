@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "png-chunk-inspector": {
+      "name": "Inspetor de blocos PNG",
+      "description": "Inspecione o cabeçalho de um PNG local, as posições dos blocos e as somas de verificação CRC-32.",
+      "introduction": "Se uma imagem exportada parecer danificada, compare o cabeçalho e a tabela de blocos com os de um ficheiro que funcione. As posições em bytes permitem localizar o início de cada bloco num editor hexadecimal.",
+      "usage": [
+        "Selecione «Escolher ficheiro PNG» para abrir uma imagem local ou «Carregar exemplo» para inspecionar um pequeno PNG RGBA.",
+        "Veja o cabeçalho e a tabela de blocos. Compare «CRC no ficheiro» e «CRC calculado» para encontrar diferenças.",
+        "Em «Relatório JSON», selecione «Copiar» ou «Transferir» para guardar o resultado completo. Selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "O que significa um CRC divergente?",
+          "answer": "O CRC guardado no ficheiro difere do valor calculado a partir do tipo e dos dados do bloco. Isso pode indicar bytes danificados ou alterados. O relatório conserva os dois valores para ajudar a localizar o bloco afetado."
+        },
+        {
+          "question": "Como se medem a posição e o comprimento?",
+          "answer": "A posição conta a partir do primeiro byte do ficheiro, numerado como zero, e aponta para o campo de comprimento de quatro bytes. «Bytes de dados» conta apenas os dados do bloco. O relatório JSON inclui todos os blocos, mesmo que a tabela tenha várias páginas."
+        },
+        {
+          "question": "O que é verificado num PNG ou APNG?",
+          "answer": "A ferramenta verifica a assinatura, os campos básicos de IHDR, a ordem dos blocos IDAT, IEND e o CRC de cada bloco. Lista os blocos de animação e metadados por tipo. É necessário um descodificador à parte para interpretar os píxeis e validar totalmente o formato."
+        }
+      ],
+      "meta": {
+        "title": "Inspetor de blocos PNG e verificação de CRC-32",
+        "description": "Abra um PNG para verificar as dimensões, o tipo de cor e as posições dos blocos. Compare os valores de CRC-32 e exporte um relatório JSON.",
+        "keywords": "inspetor de PNG, estrutura PNG, blocos PNG, IHDR, IDAT, soma de verificação CRC-32, APNG"
+      }
+    }
+  },
+  "pngChunkInspector": {
+    "scrollTable": "Desloque a tabela na horizontal para ver todas as colunas.",
+    "chooseFile": "Escolher ficheiro PNG",
+    "hint": "PNG ou APNG até {size} MiB e {chunks} blocos.",
+    "empty": "Escolha um ficheiro ou carregue o exemplo para ver os blocos.",
+    "reading": "A ler o ficheiro…",
+    "dimensions": "Dimensões (px)",
+    "color": "Tipo de cor",
+    "depth": "Profundidade de bits",
+    "interlace": "Entrelaçamento",
+    "none": "Nenhum",
+    "exampleFile": "Exemplo PNG integrado",
+    "summary": "Blocos encontrados: {chunks} · Tamanho do ficheiro: {bytes} B",
+    "mismatches": "CRC divergentes: {count}",
+    "allMatch": "Os CRC de todos os blocos coincidem.",
+    "trailing": "Bytes após IEND: {count}",
+    "chunkTable": "Blocos PNG",
+    "chunkType": "Tipo",
+    "offset": "Posição em bytes",
+    "length": "Bytes de dados",
+    "stored": "CRC no ficheiro",
+    "computed": "CRC calculado",
+    "check": "Verificação CRC",
+    "match": "Coincide",
+    "mismatch": "Diverge",
+    "report": "Relatório JSON",
+    "colors": {
+      "0": "Escala de cinzentos",
+      "2": "RGB",
+      "3": "Cor indexada",
+      "4": "Escala de cinzentos com alfa",
+      "6": "RGBA"
+    },
+    "errors": {
+      "size": "O ficheiro excede {size} MiB.",
+      "signature": "A assinatura PNG está incompleta ou em falta.",
+      "truncated": "O bloco que começa no byte {offset} está truncado.",
+      "type": "O bloco no byte {offset} tem um tipo inválido. O tipo deve ter quatro letras ASCII.",
+      "header": "Era esperado um cabeçalho IHDR válido no byte {offset}.",
+      "duplicateHeader": "Há um segundo bloco IHDR inesperado no byte {offset}.",
+      "missingIdat": "O bloco IEND no byte {offset} aparece antes de qualquer bloco IDAT.",
+      "splitIdat": "O bloco IDAT no byte {offset} está separado dos blocos IDAT anteriores.",
+      "badEnd": "O bloco IEND no byte {offset} deve estar vazio.",
+      "missingEnd": "A leitura chegou ao byte {offset} sem encontrar um bloco IEND.",
+      "chunkLimit": "O ficheiro excede {chunks} blocos no byte {offset}.",
+      "read": "O navegador não conseguiu ler o ficheiro. Volte a selecioná-lo."
+    }
+  }
+}

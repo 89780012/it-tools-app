@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "png-chunk-inspector": {
+      "name": "Inspecteur de blocs PNG",
+      "description": "Examinez l’en-tête d’un PNG local, la position des blocs et leurs sommes de contrôle CRC-32.",
+      "introduction": "Lorsqu’un export d’image semble défectueux, comparez son en-tête et sa table des blocs avec ceux d’un fichier fonctionnel. Les positions en octets permettent de retrouver chaque bloc dans un éditeur hexadécimal.",
+      "usage": [
+        "Sélectionnez « Choisir un fichier PNG » pour ouvrir une image locale ou « Charger un exemple » pour analyser un petit PNG RGBA.",
+        "Examinez l’en-tête et la table des blocs. Comparez « CRC enregistré » et « CRC calculé » pour repérer les écarts.",
+        "Sous « Rapport JSON », sélectionnez « Copier » ou « Télécharger » pour conserver le résultat complet. Utilisez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Que signifie un écart de CRC ?",
+          "answer": "Le CRC enregistré diffère de la valeur calculée à partir du type et des données du bloc. Cela peut signaler des octets endommagés ou modifiés. Le rapport conserve les deux valeurs pour faciliter le repérage du bloc."
+        },
+        {
+          "question": "Comment la position et la longueur sont-elles mesurées ?",
+          "answer": "La position compte à partir du premier octet du fichier, numéroté zéro, et désigne le champ de longueur de quatre octets. « Octets de données » compte uniquement les données du bloc. Le rapport JSON contient tous les blocs, même si la table comporte plusieurs pages."
+        },
+        {
+          "question": "Que vérifie l’outil dans un PNG ou un APNG ?",
+          "answer": "Il contrôle la signature, les champs de base d’IHDR, l’ordre des blocs IDAT, IEND et le CRC de chaque bloc. Il répertorie les blocs d’animation et de métadonnées par type. Un décodeur distinct est nécessaire pour décoder les pixels et vérifier entièrement le format."
+        }
+      ],
+      "meta": {
+        "title": "Inspecteur de blocs PNG et vérification CRC-32",
+        "description": "Ouvrez un PNG pour examiner ses dimensions, son type de couleur et la position de ses blocs. Comparez les CRC-32 enregistrés et calculés, puis exportez un rapport JSON.",
+        "keywords": "inspecteur PNG, structure PNG, blocs PNG, IHDR, IDAT, somme de contrôle CRC-32, APNG"
+      }
+    }
+  },
+  "pngChunkInspector": {
+    "scrollTable": "Faites défiler le tableau horizontalement pour voir toutes les colonnes.",
+    "chooseFile": "Choisir un fichier PNG",
+    "hint": "PNG ou APNG de {size} Mio et {chunks} blocs au maximum.",
+    "empty": "Choisissez un fichier ou chargez l’exemple pour afficher ses blocs.",
+    "reading": "Lecture du fichier…",
+    "dimensions": "Dimensions (px)",
+    "color": "Type de couleur",
+    "depth": "Profondeur en bits",
+    "interlace": "Entrelacement",
+    "none": "Aucun",
+    "exampleFile": "Exemple PNG intégré",
+    "summary": "Blocs trouvés : {chunks} · Taille du fichier : {bytes} octets",
+    "mismatches": "CRC différents : {count}",
+    "allMatch": "Les CRC de tous les blocs concordent.",
+    "trailing": "Octets après IEND : {count}",
+    "chunkTable": "Blocs PNG",
+    "chunkType": "Type",
+    "offset": "Position en octets",
+    "length": "Octets de données",
+    "stored": "CRC enregistré",
+    "computed": "CRC calculé",
+    "check": "Contrôle CRC",
+    "match": "Identique",
+    "mismatch": "Différent",
+    "report": "Rapport JSON",
+    "colors": {
+      "0": "Niveaux de gris",
+      "2": "RVB",
+      "3": "Couleurs indexées",
+      "4": "Niveaux de gris avec alpha",
+      "6": "RVB avec alpha"
+    },
+    "errors": {
+      "size": "Le fichier dépasse {size} Mio.",
+      "signature": "La signature PNG est absente ou incomplète.",
+      "truncated": "Le bloc qui commence à l’octet {offset} est tronqué.",
+      "type": "Le type du bloc à l’octet {offset} n’est pas valide. Il doit contenir quatre lettres ASCII.",
+      "header": "Un en-tête IHDR valide était attendu à l’octet {offset}.",
+      "duplicateHeader": "Un deuxième bloc IHDR inattendu se trouve à l’octet {offset}.",
+      "missingIdat": "Le bloc IEND à l’octet {offset} précède tout bloc IDAT.",
+      "splitIdat": "Le bloc IDAT à l’octet {offset} est séparé des blocs IDAT précédents.",
+      "badEnd": "Le bloc IEND à l’octet {offset} doit être vide.",
+      "missingEnd": "L’octet {offset} a été atteint sans trouver de bloc IEND.",
+      "chunkLimit": "Le fichier dépasse {chunks} blocs à l’octet {offset}.",
+      "read": "Le navigateur n’a pas pu lire le fichier. Sélectionnez-le à nouveau."
+    }
+  }
+}

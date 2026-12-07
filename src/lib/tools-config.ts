@@ -130,6 +130,7 @@ export const toolsConfig: ToolCategory[] = [
     ['screen-pixel-density', 'grid-3x3'],
     ['video-bitrate-calculator', 'file-input'],
     ['smpte-timecode-converter', 'clock-8'],
+    ['png-chunk-inspector', 'file-input'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],

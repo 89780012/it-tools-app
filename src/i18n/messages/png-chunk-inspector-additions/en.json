@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "png-chunk-inspector": {
+      "name": "PNG Chunk Inspector",
+      "description": "Inspect PNG headers, chunk offsets and CRC-32 checksums in a local file.",
+      "introduction": "When an image export looks suspicious, compare its header and chunk table with a working file. Byte offsets point to the start of each chunk for follow-up in a hex editor.",
+      "usage": [
+        "Select Choose PNG file to open a local image, or Load example to inspect a small RGBA PNG.",
+        "Review the header and chunk table. Compare Stored CRC and Computed CRC to find mismatches.",
+        "Use Copy or Download below JSON report to save the full result, or select Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "What does a CRC mismatch mean?",
+          "answer": "The stored CRC differs from the value computed over the chunk type and its payload. This can indicate damaged or altered bytes. The report keeps both values so you can locate the affected chunk."
+        },
+        {
+          "question": "What are the offset and length measured from?",
+          "answer": "The offset counts bytes from zero at the start of the file and points to the chunk's four-byte length field. Data bytes counts only the payload. The JSON report includes all chunks, even when the table spans several pages."
+        },
+        {
+          "question": "How much of a PNG or APNG is checked?",
+          "answer": "The tool checks the signature, basic IHDR fields, IDAT placement, IEND and each chunk CRC. It lists animation and metadata chunks by type. Pixel decoding and full PNG or APNG validation require a separate decoder."
+        }
+      ],
+      "meta": {
+        "title": "PNG Chunk Inspector and CRC-32 Checker",
+        "description": "Open a PNG to inspect image dimensions, color type and chunk offsets. Check stored and computed CRC-32 values and export a JSON report.",
+        "keywords": "PNG chunk inspector, PNG structure, IHDR, IDAT, PNG checksum, CRC-32, APNG chunks"
+      }
+    }
+  },
+  "pngChunkInspector": {
+    "scrollTable": "Scroll the table to see all columns.",
+    "chooseFile": "Choose PNG file",
+    "hint": "PNG or APNG up to {size} MiB and {chunks} chunks.",
+    "empty": "Choose a file or load the example to see its chunks.",
+    "reading": "Reading the file…",
+    "dimensions": "Dimensions (px)",
+    "color": "Color type",
+    "depth": "Bit depth",
+    "interlace": "Interlacing",
+    "none": "None",
+    "exampleFile": "Built-in PNG example",
+    "summary": "Chunks found: {chunks} · File size: {bytes} B",
+    "mismatches": "CRC mismatches: {count}",
+    "allMatch": "All chunk CRCs match.",
+    "trailing": "Bytes after IEND: {count}",
+    "chunkTable": "PNG chunks",
+    "chunkType": "Type",
+    "offset": "Byte offset",
+    "length": "Data bytes",
+    "stored": "Stored CRC",
+    "computed": "Computed CRC",
+    "check": "CRC check",
+    "match": "Match",
+    "mismatch": "Mismatch",
+    "report": "JSON report",
+    "colors": {
+      "0": "Grayscale",
+      "2": "RGB",
+      "3": "Indexed color",
+      "4": "Grayscale with alpha",
+      "6": "RGBA"
+    },
+    "errors": {
+      "size": "The file exceeds {size} MiB.",
+      "signature": "The PNG signature is missing or incomplete.",
+      "truncated": "The chunk starting at byte {offset} is truncated.",
+      "type": "The chunk at byte {offset} has an invalid type. A type must be four ASCII letters.",
+      "header": "Expected a valid IHDR header at byte {offset}.",
+      "duplicateHeader": "Unexpected second IHDR at byte {offset}.",
+      "missingIdat": "IEND at byte {offset} appears before any IDAT chunk.",
+      "splitIdat": "IDAT at byte {offset} is separated from the preceding IDAT chunks.",
+      "badEnd": "IEND at byte {offset} must have an empty payload.",
+      "missingEnd": "Reached byte {offset} without finding an IEND chunk.",
+      "chunkLimit": "The file exceeds {chunks} chunks at byte {offset}.",
+      "read": "The browser could not read the file. Choose it again."
+    }
+  }
+}
