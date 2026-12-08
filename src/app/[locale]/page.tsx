@@ -81,6 +81,8 @@ export default function Home() {
             data-testid="tool-search"
             aria-label={x('search')}
             placeholder={x('searchExample')}
+            // The client replaces the prerendered input after loading its locale.
+            disabled={import.meta.env.SSR}
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             className="bg-background ps-10"

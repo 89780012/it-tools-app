@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'wav-file-inspector': 'WAV RIFF WAVE audio metadata sample rate bit depth channels duration PCM audio header inspector 音频 文件 采样率 位深 声道 时长',
   'coordinate-format-converter': 'GPS GIS DMS DD decimal degrees sexagesimal degrees minutes seconds latitude longitude coordinate notation 经纬度 坐标格式 度分秒 十进制度',
   'png-chunk-inspector': 'PNG metadata analyzer APNG IHDR IDAT IEND CRC-32 checksum chunk offset PNG 文件结构 块偏移 校验和',
   'jsonl-schema-generator': 'infer record schema sample payload JSON Lines NDJSON JSONL draft-07 从样本推断模式 日志结构 批量样本',
@@ -295,6 +296,7 @@ const workflows = [
   ],
   ['screen-pixel-density', 'aspect-ratio-calculator', 'image-compressor'],
   ['video-bitrate-calculator', 'smpte-timecode-converter', 'transfer-time-calculator', 'aspect-ratio-calculator', 'srt-time-shifter'],
+  ['wav-file-inspector', 'video-bitrate-calculator', 'png-chunk-inspector', 'smpte-timecode-converter', 'file-hash', 'transfer-time-calculator', 'base64-file-converter'],
   [
     'chmod-calculator',
     'linux-log-helper',

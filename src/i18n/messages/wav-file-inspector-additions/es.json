@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "Inspector de archivos WAV",
+      "description": "Consulta la frecuencia de muestreo, los canales, la profundidad de bits, la duración y los bloques RIFF.",
+      "meta": {
+        "title": "Inspector de archivos WAV | Datos de audio y bloques RIFF",
+        "description": "Examina WAV PCM y de coma flotante IEEE en el navegador. Consulta el formato de muestreo, la duración y las posiciones de los bloques y exporta un informe JSON.",
+        "keywords": "inspector WAV, metadatos WAV, bloques RIFF, frecuencia de muestreo, profundidad de bits, PCM, cabecera WAV"
+      },
+      "introduction": "Comprueba que una grabación cumple los requisitos de entrega o localiza la cabecera de formato, los datos de audio y los bloques adicionales de una exportación WAV. El informe distingue el tamaño en bits de cada muestra de sus bits válidos.",
+      "usage": [
+        "Pulsa «Elegir archivo WAV» para examinar una grabación o «Cargar ejemplo» para probar con un archivo de un segundo.",
+        "Revisa los parámetros de audio y consulta el desplazamiento y el tamaño de los datos de cada bloque en la tabla «Bloques RIFF».",
+        "Pulsa «Copiar» o «Descargar» para exportar el informe JSON, o «Vaciar» para quitar el archivo y sus resultados."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué formatos WAV admite?",
+          "answer": "Admite RIFF/WAVE de orden de bytes menor primero, con un bloque fmt seguido de un bloque data. Lee PCM entero de 8, 16, 24 y 32 bits y coma flotante IEEE de 32 y 64 bits, incluido WAVE_FORMAT_EXTENSIBLE. Los WAV comprimidos, RF64, BW64 y RIFX quedan fuera del alcance."
+        },
+        {
+          "question": "¿Cómo se calculan la duración y el tamaño de los bloques?",
+          "answer": "La duración resulta de dividir las tramas completas del bloque data por la frecuencia de muestreo. La tabla muestra los desplazamientos de las cabeceras desde el inicio del archivo y el tamaño de los datos en bytes, sin sumar los 8 bytes de cabecera ni el relleno."
+        },
+        {
+          "question": "¿Qué incluye el informe JSON?",
+          "answer": "Incluye los parámetros de audio, el número de tramas, los recuentos de bytes y todos los bloques de nivel superior, incluidos los de otras páginas. Los bytes posteriores al final declarado de RIFF se cuentan por separado. La inspección solo lee la estructura del archivo."
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "Elegir archivo WAV",
+    "hint": "Hasta {size} MiB y {chunks} bloques de nivel superior.",
+    "reading": "Leyendo el archivo WAV…",
+    "empty": "Elige un archivo WAV para ver sus parámetros de audio y sus bloques.",
+    "exampleFile": "Ejemplo PCM de un segundo",
+    "summary": "{count} bloques · {bytes} bytes de archivo",
+    "trailing": "Hay {count} bytes adicionales después del final de RIFF.",
+    "codec": "Formato de muestreo",
+    "pcm": "PCM entero",
+    "float": "Coma flotante IEEE",
+    "sampleRate": "Frecuencia de muestreo",
+    "channels": "Canales",
+    "bitDepth": "Bits de contenedor",
+    "validBits": "Bits válidos",
+    "frames": "Tramas de audio",
+    "duration": "Duración",
+    "dataSize": "Datos de audio (bytes)",
+    "chunkTable": "Bloques RIFF",
+    "chunkId": "ID de bloque",
+    "offset": "Posición de cabecera",
+    "chunkSize": "Bytes de datos",
+    "report": "Informe JSON",
+    "errors": {
+      "read": "No se pudo leer el archivo.",
+      "size": "El archivo supera los {size} MiB.",
+      "container": "Elige un archivo RIFF/WAVE de orden de bytes menor primero. RF64, BW64 y RIFX no son compatibles.",
+      "signature": "El archivo carece de cabecera RIFF/WAVE.",
+      "truncated": "El tamaño RIFF, la longitud del bloque o el relleno no son válidos en el byte {offset}.",
+      "chunks": "El archivo contiene más de {chunks} bloques de nivel superior.",
+      "layout": "Se esperaba un bloque fmt seguido de un bloque data. Revisa el byte {offset}.",
+      "codec": "El códec del bloque fmt en el byte {offset} no es compatible. Usa PCM o coma flotante IEEE.",
+      "format": "El bloque fmt en el byte {offset} tiene parámetros de audio inválidos o incompatibles.",
+      "frames": "El bloque data en el byte {offset} termina con una trama incompleta."
+    }
+  }
+}

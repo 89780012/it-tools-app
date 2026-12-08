@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "Inspecteur de fichiers WAV",
+      "description": "Consultez la fréquence d’échantillonnage, les canaux, la résolution, la durée et les blocs RIFF d’un fichier WAV.",
+      "meta": {
+        "title": "Inspecteur WAV | Métadonnées audio et blocs RIFF",
+        "description": "Examinez les fichiers WAV PCM et IEEE à virgule flottante dans le navigateur. Consultez le format, la durée et les positions des blocs, puis exportez un rapport JSON.",
+        "keywords": "inspecteur WAV, métadonnées WAV, blocs RIFF, fréquence d’échantillonnage, résolution audio, PCM, en-tête WAV"
+      },
+      "introduction": "Vérifiez qu’un enregistrement respecte les spécifications de livraison ou repérez l’en-tête de format, les données audio et les blocs supplémentaires d’un export WAV. Le rapport distingue la taille de stockage d’un échantillon et son nombre de bits valides.",
+      "usage": [
+        "Sélectionnez « Choisir un fichier WAV » pour examiner un enregistrement ou « Charger un exemple » pour essayer un fichier d’une seconde.",
+        "Vérifiez les paramètres audio et consultez dans le tableau « Blocs RIFF » la position et la taille des données de chaque bloc.",
+        "Sélectionnez « Copier » ou « Télécharger » pour exporter le rapport JSON. « Vider » retire le fichier et les résultats."
+      ],
+      "faq": [
+        {
+          "question": "Quels formats WAV sont pris en charge ?",
+          "answer": "Le fichier doit être au format RIFF/WAVE petit-boutiste, avec un bloc fmt suivi d’un bloc data. L’outil lit le PCM entier à 8, 16, 24 ou 32 bits et le format IEEE à virgule flottante à 32 ou 64 bits, y compris WAVE_FORMAT_EXTENSIBLE. Les WAV compressés, RF64, BW64 et RIFX ne sont pas pris en charge."
+        },
+        {
+          "question": "Comment la durée et la taille des blocs sont-elles calculées ?",
+          "answer": "La durée correspond au nombre de trames complètes du bloc data divisé par la fréquence d’échantillonnage. Le tableau indique la position des en-têtes depuis le début du fichier et la taille des données en octets, hors en-tête de 8 octets et éventuel octet de bourrage."
+        },
+        {
+          "question": "Que contient le rapport JSON ?",
+          "answer": "Il comprend les paramètres audio, le nombre de trames, les décomptes d’octets et tous les blocs de premier niveau, y compris ceux des autres pages. Les octets après la fin RIFF déclarée sont comptés séparément. L’inspection porte sur la structure du fichier."
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "Choisir un fichier WAV",
+    "hint": "Jusqu’à {size} Mio et {chunks} blocs de premier niveau.",
+    "reading": "Lecture du fichier WAV…",
+    "empty": "Choisissez un fichier WAV pour afficher ses paramètres audio et ses blocs.",
+    "exampleFile": "Exemple PCM d’une seconde",
+    "summary": "{count} blocs · fichier de {bytes} octets",
+    "trailing": "{count} octets supplémentaires après la fin RIFF.",
+    "codec": "Format d’échantillon",
+    "pcm": "PCM entier",
+    "float": "Virgule flottante IEEE",
+    "sampleRate": "Fréquence d’échantillonnage",
+    "channels": "Canaux",
+    "bitDepth": "Bits de stockage",
+    "validBits": "Bits valides",
+    "frames": "Trames audio",
+    "duration": "Durée",
+    "dataSize": "Données audio (octets)",
+    "chunkTable": "Blocs RIFF",
+    "chunkId": "ID du bloc",
+    "offset": "Position de l’en-tête",
+    "chunkSize": "Octets de données",
+    "report": "Rapport JSON",
+    "errors": {
+      "read": "Impossible de lire le fichier.",
+      "size": "Le fichier dépasse {size} Mio.",
+      "container": "Choisissez un fichier RIFF/WAVE petit-boutiste. RF64, BW64 et RIFX ne sont pas pris en charge.",
+      "signature": "L’en-tête RIFF/WAVE est absent.",
+      "truncated": "La taille RIFF, la longueur du bloc ou le bourrage est invalide à l’octet {offset}.",
+      "chunks": "Le fichier contient plus de {chunks} blocs de premier niveau.",
+      "layout": "Un bloc fmt suivi d’un bloc data est attendu. Vérifiez l’octet {offset}.",
+      "codec": "Le codec du bloc fmt à l’octet {offset} n’est pas pris en charge. Utilisez le PCM ou le format IEEE à virgule flottante.",
+      "format": "Le bloc fmt à l’octet {offset} contient des paramètres audio invalides ou non pris en charge.",
+      "frames": "Le bloc data à l’octet {offset} se termine par une trame incomplète."
+    }
+  }
+}

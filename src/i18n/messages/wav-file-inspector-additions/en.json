@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "WAV File Inspector",
+      "description": "Inspect WAV audio for sample rate, channels, bit depth, duration and RIFF chunks.",
+      "meta": {
+        "title": "WAV File Inspector | Audio Metadata & RIFF Chunks",
+        "description": "Check PCM and IEEE float WAV files in your browser. View the sample format, duration and chunk offsets, then export a JSON report.",
+        "keywords": "WAV file inspector, WAV metadata, RIFF chunks, sample rate, bit depth, PCM audio, WAV header"
+      },
+      "introduction": "Check whether a recording matches a delivery specification or see where a WAV export stores its format header, audio data and extra chunks. The report includes both the sample container width and the number of valid bits.",
+      "usage": [
+        "Select Choose WAV file to inspect a recording, or select Load example to try a one-second file.",
+        "Review the audio settings and use the RIFF chunks table to check each chunk’s offset and payload size.",
+        "Select Copy or Download to export the JSON report. Select Clear to remove the file and its results."
+      ],
+      "faq": [
+        {
+          "question": "Which WAV formats are supported?",
+          "answer": "The tool reads little-endian RIFF/WAVE with one fmt chunk followed by one data chunk. It supports 8-, 16-, 24- and 32-bit integer PCM and 32- and 64-bit IEEE float, including WAVE_FORMAT_EXTENSIBLE. Compressed WAV and RF64, BW64 and RIFX are outside this scope."
+        },
+        {
+          "question": "How are duration and chunk sizes calculated?",
+          "answer": "Duration is the number of complete sample frames in the data chunk divided by the sample rate. The table shows zero-based offsets of chunk headers and sizes in bytes, excluding each 8-byte header and any padding."
+        },
+        {
+          "question": "What is included in the JSON report?",
+          "answer": "The report contains audio settings, frame count, byte counts and the full list of top-level chunks, including chunks on other pages. Bytes after the declared RIFF end are counted separately. The tool reads file structure without playing or modifying the samples."
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "Choose WAV file",
+    "hint": "Up to {size} MiB and {chunks} top-level chunks.",
+    "reading": "Reading WAV file…",
+    "empty": "Choose a WAV file to see its audio settings and chunks.",
+    "exampleFile": "One-second PCM example",
+    "summary": "{count} chunks · {bytes} file bytes",
+    "trailing": "{count} extra bytes after the RIFF end.",
+    "codec": "Sample format",
+    "pcm": "Integer PCM",
+    "float": "IEEE float",
+    "sampleRate": "Sample rate",
+    "channels": "Channels",
+    "bitDepth": "Container bits",
+    "validBits": "Valid bits",
+    "frames": "Sample frames",
+    "duration": "Duration",
+    "dataSize": "Audio data (bytes)",
+    "chunkTable": "RIFF chunks",
+    "chunkId": "Chunk ID",
+    "offset": "Header offset",
+    "chunkSize": "Payload bytes",
+    "report": "JSON report",
+    "errors": {
+      "read": "The file could not be read.",
+      "size": "The file exceeds {size} MiB.",
+      "container": "Choose a little-endian RIFF/WAVE file. RF64, BW64 and RIFX are unsupported.",
+      "signature": "The file does not have a RIFF/WAVE header.",
+      "truncated": "The RIFF size, chunk length or padding is invalid at byte {offset}.",
+      "chunks": "The file contains more than {chunks} top-level chunks.",
+      "layout": "Expected one fmt chunk followed by one data chunk. Check byte {offset}.",
+      "codec": "The codec in the fmt chunk at byte {offset} is unsupported. Use PCM or IEEE float.",
+      "format": "The fmt chunk at byte {offset} has invalid or unsupported audio settings.",
+      "frames": "The data chunk at byte {offset} ends with an incomplete sample frame."
+    }
+  }
+}

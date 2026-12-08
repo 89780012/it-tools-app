@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "Analizzatore di file WAV",
+      "description": "Esamina la frequenza di campionamento, i canali, la profondità in bit, la durata e i blocchi RIFF.",
+      "meta": {
+        "title": "Analizzatore WAV | Metadati audio e blocchi RIFF",
+        "description": "Controlla i file WAV PCM e a virgola mobile IEEE nel browser. Esamina formato, durata e posizioni dei blocchi ed esporta un rapporto JSON.",
+        "keywords": "analizzatore WAV, metadati WAV, blocchi RIFF, frequenza di campionamento, profondità in bit, audio PCM, intestazione WAV"
+      },
+      "introduction": "Controlla che una registrazione rispetti i requisiti di consegna oppure individua l’intestazione del formato, i dati audio e i blocchi aggiuntivi in un WAV esportato. Il rapporto distingue la dimensione del campione dai suoi bit validi.",
+      "usage": [
+        "Seleziona «Scegli file WAV» per esaminare una registrazione o «Carica esempio» per provare un file di un secondo.",
+        "Controlla i parametri audio e usa la tabella «Blocchi RIFF» per vedere la posizione e la dimensione dei dati di ogni blocco.",
+        "Seleziona «Copia» o «Scarica» per esportare il rapporto JSON. Seleziona «Svuota» per rimuovere il file e il risultato."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati WAV sono supportati?",
+          "answer": "Lo strumento legge RIFF/WAVE little-endian con un blocco fmt seguito da un blocco data. Supporta PCM intero a 8, 16, 24 e 32 bit e virgola mobile IEEE a 32 e 64 bit, anche in formato WAVE_FORMAT_EXTENSIBLE. WAV compressi, RF64, BW64 e RIFX non rientrano nei formati supportati."
+        },
+        {
+          "question": "Come vengono calcolate la durata e la dimensione dei blocchi?",
+          "answer": "La durata è il numero di frame completi del blocco data diviso per la frequenza di campionamento. La tabella riporta la posizione delle intestazioni dall’inizio del file e la dimensione dei dati in byte, esclusi gli 8 byte dell’intestazione e il riempimento."
+        },
+        {
+          "question": "Che cosa contiene il rapporto JSON?",
+          "answer": "Contiene i parametri audio, il numero di frame, i conteggi dei byte e tutti i blocchi di primo livello, inclusi quelli nelle altre pagine. I byte oltre la fine dichiarata di RIFF vengono contati a parte. Lo strumento legge la struttura del file senza modificare i campioni."
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "Scegli file WAV",
+    "hint": "Fino a {size} MiB e {chunks} blocchi di primo livello.",
+    "reading": "Lettura del file WAV…",
+    "empty": "Scegli un file WAV per vedere i parametri audio e i blocchi.",
+    "exampleFile": "Esempio PCM di un secondo",
+    "summary": "{count} blocchi · file di {bytes} byte",
+    "trailing": "{count} byte aggiuntivi dopo la fine di RIFF.",
+    "codec": "Formato del campione",
+    "pcm": "PCM intero",
+    "float": "Virgola mobile IEEE",
+    "sampleRate": "Frequenza di campionamento",
+    "channels": "Canali",
+    "bitDepth": "Bit del contenitore",
+    "validBits": "Bit validi",
+    "frames": "Frame audio",
+    "duration": "Durata",
+    "dataSize": "Dati audio (byte)",
+    "chunkTable": "Blocchi RIFF",
+    "chunkId": "ID del blocco",
+    "offset": "Posizione intestazione",
+    "chunkSize": "Byte di dati",
+    "report": "Rapporto JSON",
+    "errors": {
+      "read": "Impossibile leggere il file.",
+      "size": "Il file supera {size} MiB.",
+      "container": "Scegli un file RIFF/WAVE little-endian. RF64, BW64 e RIFX non sono supportati.",
+      "signature": "Manca l’intestazione RIFF/WAVE.",
+      "truncated": "Dimensione RIFF, lunghezza del blocco o riempimento non valido al byte {offset}.",
+      "chunks": "Il file contiene più di {chunks} blocchi di primo livello.",
+      "layout": "È previsto un blocco fmt seguito da un blocco data. Controlla il byte {offset}.",
+      "codec": "Il codec nel blocco fmt al byte {offset} non è supportato. Usa PCM o virgola mobile IEEE.",
+      "format": "Il blocco fmt al byte {offset} contiene parametri audio non validi o non supportati.",
+      "frames": "Il blocco data al byte {offset} termina con un frame incompleto."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "Inspetor de ficheiros WAV",
+      "description": "Consulte a taxa de amostragem, os canais, a profundidade de bits, a duração e os blocos RIFF.",
+      "meta": {
+        "title": "Inspetor de ficheiros WAV | Metadados de áudio e blocos RIFF",
+        "description": "Analise WAV PCM e de vírgula flutuante IEEE no navegador. Veja o formato, a duração e as posições dos blocos e exporte um relatório JSON.",
+        "keywords": "inspetor WAV, metadados WAV, blocos RIFF, taxa de amostragem, profundidade de bits, áudio PCM, cabeçalho WAV"
+      },
+      "introduction": "Confirme se uma gravação cumpre os requisitos de entrega ou localize o cabeçalho de formato, os dados de áudio e os blocos adicionais de uma exportação WAV. O relatório distingue o tamanho de cada amostra em bits dos seus bits válidos.",
+      "usage": [
+        "Selecione «Escolher ficheiro WAV» para analisar uma gravação ou «Carregar exemplo» para experimentar com um ficheiro de um segundo.",
+        "Verifique os parâmetros de áudio e consulte a posição e o tamanho dos dados de cada bloco na tabela «Blocos RIFF».",
+        "Selecione «Copiar» ou «Transferir» para exportar o relatório JSON. Use «Limpar» para remover o ficheiro e os resultados."
+      ],
+      "faq": [
+        {
+          "question": "Que formatos WAV são aceites?",
+          "answer": "A ferramenta lê RIFF/WAVE em little-endian com um bloco fmt seguido de um bloco data. Aceita PCM inteiro de 8, 16, 24 e 32 bits e vírgula flutuante IEEE de 32 e 64 bits, incluindo WAVE_FORMAT_EXTENSIBLE. WAV comprimido, RF64, BW64 e RIFX ficam fora do âmbito."
+        },
+        {
+          "question": "Como se calculam a duração e o tamanho dos blocos?",
+          "answer": "A duração é o número de quadros completos no bloco data dividido pela taxa de amostragem. A tabela mostra as posições dos cabeçalhos a partir do início do ficheiro e o tamanho dos dados em bytes, excluindo o cabeçalho de 8 bytes e o preenchimento."
+        },
+        {
+          "question": "O que inclui o relatório JSON?",
+          "answer": "Inclui parâmetros de áudio, número de quadros, contagens de bytes e todos os blocos de nível superior, mesmo os das restantes páginas. Os bytes após o fim declarado de RIFF são contados à parte. A ferramenta lê a estrutura do ficheiro e deixa as amostras intactas."
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "Escolher ficheiro WAV",
+    "hint": "Até {size} MiB e {chunks} blocos de nível superior.",
+    "reading": "A ler o ficheiro WAV…",
+    "empty": "Escolha um ficheiro WAV para ver os parâmetros de áudio e os blocos.",
+    "exampleFile": "Exemplo PCM de um segundo",
+    "summary": "{count} blocos · ficheiro de {bytes} bytes",
+    "trailing": "Há {count} bytes adicionais após o fim de RIFF.",
+    "codec": "Formato da amostra",
+    "pcm": "PCM inteiro",
+    "float": "Vírgula flutuante IEEE",
+    "sampleRate": "Taxa de amostragem",
+    "channels": "Canais",
+    "bitDepth": "Bits de armazenamento",
+    "validBits": "Bits válidos",
+    "frames": "Quadros de áudio",
+    "duration": "Duração",
+    "dataSize": "Dados de áudio (bytes)",
+    "chunkTable": "Blocos RIFF",
+    "chunkId": "ID do bloco",
+    "offset": "Posição do cabeçalho",
+    "chunkSize": "Bytes de dados",
+    "report": "Relatório JSON",
+    "errors": {
+      "read": "Não foi possível ler o ficheiro.",
+      "size": "O ficheiro excede {size} MiB.",
+      "container": "Escolha um ficheiro RIFF/WAVE em little-endian. RF64, BW64 e RIFX não são aceites.",
+      "signature": "Falta o cabeçalho RIFF/WAVE.",
+      "truncated": "O tamanho RIFF, o comprimento do bloco ou o preenchimento é inválido no byte {offset}.",
+      "chunks": "O ficheiro contém mais de {chunks} blocos de nível superior.",
+      "layout": "Era esperado um bloco fmt seguido de um bloco data. Verifique o byte {offset}.",
+      "codec": "O codec do bloco fmt no byte {offset} não é aceite. Use PCM ou vírgula flutuante IEEE.",
+      "format": "O bloco fmt no byte {offset} contém parâmetros de áudio inválidos ou incompatíveis.",
+      "frames": "O bloco data no byte {offset} termina com um quadro incompleto."
+    }
+  }
+}

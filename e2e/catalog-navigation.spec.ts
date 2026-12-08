@@ -16,6 +16,34 @@ test('changing language preserves catalog filters, view, page and fragment', asy
   await expect(page).toHaveURL(url => url.pathname === '/zh' && url.search + url.hash === suffix)
 })
 
+test('localized catalog search becomes editable when the dictionary is ready', async ({ page }) => {
+  let releaseDictionary!: () => void
+  const dictionaryReady = new Promise<void>(resolve => { releaseDictionary = resolve })
+  const dictionary = /\/(?:assets\/messages-ar-[\w-]+\.js|src\/i18n\/messages\/ar\.json)(?:\?|$)/
+  await page.route(dictionary, async route => {
+    await dictionaryReady
+    await route.continue()
+  })
+  const search = page.getByTestId('tool-search')
+  try {
+    const [response] = await Promise.all([
+      page.goto('/ar/', { waitUntil: 'domcontentloaded' }),
+      page.waitForRequest(dictionary),
+    ])
+    if ((await response!.text()).includes('data-testid="tool-search"')) {
+      await expect(search).toBeDisabled()
+    } else {
+      await expect(search).toHaveCount(0)
+    }
+  } finally {
+    releaseDictionary()
+  }
+  await expect(search).toBeEnabled()
+  await search.fill('wav-file-inspector')
+  await expect(page.getByTestId('tool-card-wav-file-inspector').getByRole('link'))
+    .toHaveAttribute('href', '/ar/tools/wav-file-inspector')
+})
+
 const earlyJsonPaths = [
   '/tools/json-formatter',
   '/tools/json-visualizer',

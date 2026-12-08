@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "WAV-Dateiprüfer",
+      "description": "Zeigt Abtastrate, Kanäle, Bittiefe, Dauer und RIFF-Blöcke von WAV-Dateien.",
+      "meta": {
+        "title": "WAV-Dateiprüfer | Audio-Metadaten und RIFF-Blöcke",
+        "description": "Prüfe WAV-Dateien mit PCM oder IEEE-Gleitkomma im Browser. Lies Abtastformat, Dauer und Blockpositionen aus und exportiere einen JSON-Bericht.",
+        "keywords": "WAV-Dateiprüfer, WAV-Metadaten, RIFF-Blöcke, Abtastrate, Bittiefe, PCM-Audio, WAV-Header"
+      },
+      "introduction": "Prüfe, ob eine Aufnahme die Lieferanforderungen erfüllt, oder ermittle die Position des Formatkopfs, der Audiodaten und zusätzlicher Blöcke in einem WAV-Export. Der Bericht weist die Speicherbreite und die gültigen Bits getrennt aus.",
+      "usage": [
+        "Wähle „WAV-Datei auswählen“, um eine Aufnahme zu prüfen, oder „Beispiel laden“, um eine einsekündige Datei zu öffnen.",
+        "Prüfe die Audiodaten. Die Tabelle „RIFF-Blöcke“ zeigt den Offset und die Nutzdatengröße jedes Blocks.",
+        "Wähle „Kopieren“ oder „Herunterladen“, um den JSON-Bericht zu exportieren. „Leeren“ entfernt die Datei und das Ergebnis."
+      ],
+      "faq": [
+        {
+          "question": "Welche WAV-Formate werden unterstützt?",
+          "answer": "Unterstützt werden Little-Endian-Dateien im RIFF/WAVE-Format mit einem fmt-Block, auf den ein data-Block folgt. Das Tool liest Ganzzahl-PCM mit 8, 16, 24 oder 32 Bit und IEEE-Gleitkomma mit 32 oder 64 Bit, auch als WAVE_FORMAT_EXTENSIBLE. Komprimiertes WAV, RF64, BW64 und RIFX liegen außerhalb des Prüfumfangs."
+        },
+        {
+          "question": "Wie werden Dauer und Blockgröße berechnet?",
+          "answer": "Die Dauer ergibt sich aus der Anzahl vollständiger Sample-Frames im data-Block geteilt durch die Abtastrate. Die Tabelle zeigt die Byteposition der Blockköpfe ab Dateianfang sowie die Nutzdatengröße ohne den 8-Byte-Kopf und etwaige Füllbytes."
+        },
+        {
+          "question": "Was enthält der JSON-Bericht?",
+          "answer": "Er enthält die Audioeinstellungen, die Anzahl der Sample-Frames, Byte-Zählwerte und sämtliche Blöcke der obersten Ebene, auch von anderen Tabellenseiten. Bytes nach dem deklarierten RIFF-Ende werden separat gezählt. Die Prüfung liest nur die Dateistruktur."
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "WAV-Datei auswählen",
+    "hint": "Bis zu {size} MiB und {chunks} Blöcke auf oberster Ebene.",
+    "reading": "WAV-Datei wird gelesen…",
+    "empty": "Wähle eine WAV-Datei aus, um Audioeinstellungen und Blöcke zu sehen.",
+    "exampleFile": "Einsekündiges PCM-Beispiel",
+    "summary": "{count} Blöcke · {bytes} Byte Dateigröße",
+    "trailing": "{count} zusätzliche Byte nach dem RIFF-Ende.",
+    "codec": "Abtastformat",
+    "pcm": "Ganzzahl-PCM",
+    "float": "IEEE-Gleitkomma",
+    "sampleRate": "Abtastrate",
+    "channels": "Kanäle",
+    "bitDepth": "Containerbits",
+    "validBits": "Gültige Bits",
+    "frames": "Sample-Frames",
+    "duration": "Dauer",
+    "dataSize": "Audiodaten (Byte)",
+    "chunkTable": "RIFF-Blöcke",
+    "chunkId": "Blockkennung",
+    "offset": "Kopf-Offset",
+    "chunkSize": "Nutzdaten (Byte)",
+    "report": "JSON-Bericht",
+    "errors": {
+      "read": "Die Datei konnte nicht gelesen werden.",
+      "size": "Die Datei überschreitet {size} MiB.",
+      "container": "Wähle eine Little-Endian-Datei im RIFF/WAVE-Format. RF64, BW64 und RIFX werden nicht unterstützt.",
+      "signature": "Der RIFF/WAVE-Header fehlt.",
+      "truncated": "RIFF-Größe, Blocklänge oder Füllbytes sind bei Byte {offset} ungültig.",
+      "chunks": "Die Datei enthält mehr als {chunks} Blöcke auf oberster Ebene.",
+      "layout": "Erwartet wird ein fmt-Block mit einem nachfolgenden data-Block. Prüfe Byte {offset}.",
+      "codec": "Der Codec im fmt-Block bei Byte {offset} wird nicht unterstützt. Verwende PCM oder IEEE-Gleitkomma.",
+      "format": "Der fmt-Block bei Byte {offset} enthält ungültige oder nicht unterstützte Audioeinstellungen.",
+      "frames": "Der data-Block bei Byte {offset} endet mit einem unvollständigen Sample-Frame."
+    }
+  }
+}

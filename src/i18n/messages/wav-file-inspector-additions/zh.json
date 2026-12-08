@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "wav-file-inspector": {
+      "name": "WAV 文件检查器",
+      "description": "查看 WAV 音频的采样率、声道数、位深、时长和 RIFF 数据块。",
+      "meta": {
+        "title": "WAV 文件检查器｜音频元数据与 RIFF 数据块",
+        "description": "在浏览器中检查整数 PCM 和 IEEE 浮点 WAV 文件，查看采样格式、时长及数据块偏移，并导出 JSON 报告。",
+        "keywords": "WAV 文件检查器, WAV 元数据, RIFF 数据块, 采样率, 位深, PCM 音频, WAV 文件头"
+      },
+      "introduction": "交付录音前可以用此工具核对音频规格，也可以在排查导出问题时定位格式头、音频数据和附加块。报告会分别列出每个样本占用的位数及其中的有效位数。",
+      "usage": [
+        "点击「选择 WAV 文件」检查录音，或点击「载入示例」查看一秒长的示例文件。",
+        "核对音频参数，并在「RIFF 数据块」表中查看各块的偏移和数据长度。",
+        "点击「复制」或「下载」导出 JSON 报告，或点击「清空」移除文件及结果。"
+      ],
+      "faq": [
+        {
+          "question": "支持哪些 WAV 格式？",
+          "answer": "支持小端 RIFF/WAVE。文件应包含一个 fmt 块，后接一个 data 块。支持 8、16、24 和 32 位整数 PCM 以及 32 和 64 位 IEEE 浮点，包括 WAVE_FORMAT_EXTENSIBLE。压缩 WAV、RF64、BW64 和 RIFX 超出解析范围。"
+        },
+        {
+          "question": "时长和数据块大小如何计算？",
+          "answer": "时长等于 data 块的完整采样帧数除以采样率。表格列出从文件起点算起的块头字节偏移及数据字节数。数据长度不含 8 字节块头和填充字节。"
+        },
+        {
+          "question": "JSON 报告包含什么？",
+          "answer": "报告包含音频参数、采样帧数、字节计数和全部顶层数据块，包括表格其他页中的条目。RIFF 声明末尾之后的字节单独计数。工具只读取文件结构，音频样本保持原样。"
+        }
+      ]
+    }
+  },
+  "wavInspector": {
+    "chooseFile": "选择 WAV 文件",
+    "hint": "最多 {size} MiB，且最多包含 {chunks} 个顶层数据块。",
+    "reading": "正在读取 WAV 文件…",
+    "empty": "选择 WAV 文件后，这里会显示音频参数和数据块。",
+    "exampleFile": "一秒钟的 PCM 示例",
+    "summary": "{count} 个数据块 · 文件大小 {bytes} 字节",
+    "trailing": "RIFF 末尾之后还有 {count} 个额外字节。",
+    "codec": "采样格式",
+    "pcm": "整数 PCM",
+    "float": "IEEE 浮点",
+    "sampleRate": "采样率",
+    "channels": "声道数",
+    "bitDepth": "容器位深",
+    "validBits": "有效位数",
+    "frames": "采样帧数",
+    "duration": "时长",
+    "dataSize": "音频数据（字节）",
+    "chunkTable": "RIFF 数据块",
+    "chunkId": "块标识",
+    "offset": "块头偏移",
+    "chunkSize": "数据字节数",
+    "report": "JSON 报告",
+    "errors": {
+      "read": "无法读取文件。",
+      "size": "文件超过 {size} MiB。",
+      "container": "请选择小端 RIFF/WAVE 文件。RF64、BW64 和 RIFX 超出解析范围。",
+      "signature": "文件缺少 RIFF/WAVE 文件头。",
+      "truncated": "字节偏移 {offset} 处的 RIFF 大小、数据块长度或填充无效。",
+      "chunks": "文件包含超过 {chunks} 个顶层数据块。",
+      "layout": "文件应包含一个 fmt 块，后接一个 data 块。请检查字节偏移 {offset}。",
+      "codec": "字节偏移 {offset} 处的 fmt 块使用了不受支持的编码。请选择 PCM 或 IEEE 浮点音频。",
+      "format": "字节偏移 {offset} 处的 fmt 块包含无效或不受支持的音频参数。",
+      "frames": "字节偏移 {offset} 处的 data 块末尾存在不完整的采样帧。"
+    }
+  }
+}

@@ -132,6 +132,7 @@ export const toolsConfig: ToolCategory[] = [
     ['video-bitrate-calculator', 'file-input'],
     ['smpte-timecode-converter', 'clock-8'],
     ['png-chunk-inspector', 'file-input'],
+    ['wav-file-inspector', 'file-input'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],
