@@ -13,90 +13,23 @@ import { useTranslations } from '@/i18n/compat';
 import { ToolSEOSection } from "@/components/seo/tool-seo-section"
 import CryptoJS from 'crypto-js'
 
-const IV_BYTES = 16
-const IV_BASE64_LENGTH = 24
-const byteFormats = ["text", "base64", "hex"] as const
-type ByteFormat = typeof byteFormats[number]
-type IvSource = "manual" | "key" | "ciphertext"
-
-function decodeBytes(value: string, format: ByteFormat) {
-  if (format === "base64") return CryptoJS.enc.Latin1.parse(atob(value))
-  if (format === "hex") {
-    const hex = value.trim()
-    if (hex.length % 2 !== 0 || /[^0-9a-f]/i.test(hex)) throw new Error("Invalid hex")
-    return CryptoJS.enc.Hex.parse(hex)
-  }
-  return CryptoJS.enc.Utf8.parse(value)
-}
-
-function generateValue(size: number, format: ByteFormat) {
-  if (format === "hex") return CryptoJS.lib.WordArray.random(size).toString(CryptoJS.enc.Hex)
-  if (format === "base64") return CryptoJS.lib.WordArray.random(size).toString(CryptoJS.enc.Base64)
-
-  let text = ""
-  while (text.length < size) {
-    const base64 = CryptoJS.lib.WordArray.random(size).toString(CryptoJS.enc.Base64)
-    text += base64.replace(/[^A-Za-z0-9]/g, "")
-  }
-  return text.slice(0, size)
-}
-
-const strictPkcs7: typeof CryptoJS.pad.Pkcs7 = {
-  pad: CryptoJS.pad.Pkcs7.pad,
-  unpad(data) {
-    const byteAt = (index: number) => (data.words[index >>> 2] >>> (24 - (index % 4) * 8)) & 0xff
-    const length = byteAt(data.sigBytes - 1)
-    if (length < 1 || length > IV_BYTES || length > data.sigBytes) throw new Error("Invalid PKCS#7 padding")
-    for (let index = data.sigBytes - length; index < data.sigBytes; index++) {
-      if (byteAt(index) !== length) throw new Error("Invalid PKCS#7 padding")
-    }
-    data.sigBytes -= length
-  },
-}
-
-function ByteFormatSelect({ field, value, onChange, disabled }: {
-  field: "key" | "iv"
-  value: ByteFormat
-  onChange: (value: ByteFormat) => void
-  disabled?: boolean
-}) {
-  const t = useTranslations("tools.aes-encrypt-decrypt")
-  const id = `aes-${field}-format`
-
-  return (
-    <div className="flex min-w-0 items-center gap-2">
-      <Label id={`${id}-label`} htmlFor={id}>{t("format_label")}</Label>
-      <Select value={value} onValueChange={onChange} disabled={disabled}>
-        <SelectTrigger id={id} aria-labelledby={`aes-${field}-label ${id}-label`}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {byteFormats.map((format) => <SelectItem key={format} value={format}>{t(`format_${format}`)}</SelectItem>)}
-        </SelectContent>
-      </Select>
-    </div>
-  )
-}
-
 export default function AesEncryptDecryptPage() {
-  const t = useTranslations("tools.aes-encrypt-decrypt")
-  const common = useTranslations("common")
+  const t = useTranslations();
 
   const [input, setInput] = useState("Secret message to encrypt")
   const [key, setKey] = useState("")
-  const [keyFormat, setKeyFormat] = useState<ByteFormat>("text")
   const [iv, setIv] = useState("")
-  const [ivFormat, setIvFormat] = useState<ByteFormat>("text")
-  const [ivSource, setIvSource] = useState<IvSource>("manual")
-  const [prependIv, setPrependIv] = useState(false)
   const [mode, setMode] = useState("CBC")
   const [padding, setPadding] = useState("PKCS7")
   const [output, setOutput] = useState("")
-  const [generatedIv, setGeneratedIv] = useState("")
   const [error, setError] = useState("")
+  const [isValid, setIsValid] = useState(true)
 
+  // 获取填充模式
   const getPaddingMode = () => {
     switch (padding) {
+      case "PKCS7":
+        return CryptoJS.pad.Pkcs7
       case "ISO10126":
         return CryptoJS.pad.Iso10126
       case "ISO97971":
@@ -108,91 +41,96 @@ export default function AesEncryptDecryptPage() {
       case "AnsiX923":
         return CryptoJS.pad.AnsiX923
       default:
-        return strictPkcs7
+        return CryptoJS.pad.Pkcs7
     }
   }
 
-  const readKey = () => {
-    const bytes = decodeBytes(key, keyFormat)
-    if (![16, 24, 32].includes(bytes.sigBytes)) throw new Error("Invalid AES key length")
-    return bytes
-  }
-
-  const readIv = (keyBytes: CryptoJS.lib.WordArray, value: string) => {
-    if (ivSource === "key") return CryptoJS.lib.WordArray.create(keyBytes.words.slice(0, IV_BYTES / 4), IV_BYTES)
-    const bytes = decodeBytes(value, ivSource === "ciphertext" ? "base64" : ivFormat)
-    if (bytes.sigBytes !== IV_BYTES) throw new Error("Invalid IV length")
-    return bytes
-  }
-
-  const showResult = (value: string, randomIv = "") => {
-    setOutput(value)
-    setGeneratedIv(randomIv)
-    setError("")
-  }
-
-  const showError = (message: string) => {
-    showResult("")
-    setError(message)
-  }
-
+  // AES加密实现（支持多种填充模式）
   const encryptText = () => {
-    if (!input.trim() || !key) return showError(t("missing_input_key"))
-
-    let keyBytes
-    try {
-      keyBytes = readKey()
-    } catch {
-      return showError(t("invalid_key"))
-    }
-
-    let ivValue = iv
-    let ivBytes
-    try {
-      if (ivSource === "manual" && !ivValue) ivValue = generateValue(IV_BYTES, ivFormat)
-      ivBytes = ivSource === "ciphertext" ? CryptoJS.lib.WordArray.random(IV_BYTES) : readIv(keyBytes, ivValue)
-    } catch {
-      return showError(t("invalid_iv"))
+    if (!input.trim() || !key.trim()) {
+      setError(t("tools.aes-encrypt-decrypt.missing_input_key"))
+      setOutput("")
+      setIsValid(false)
+      return
     }
 
     try {
-      const encrypted = CryptoJS.AES.encrypt(input, keyBytes, {
-        iv: ivBytes,
+      // 生成或使用提供的IV
+      let ivValue = iv.trim()
+      if (!ivValue) {
+        // 生成随机 IV
+        const randomIv = CryptoJS.lib.WordArray.random(16)
+        ivValue = randomIv.toString(CryptoJS.enc.Utf8)
+        setIv(ivValue)
+      }
+
+      // 使用 crypto-js 进行加密
+      const encrypted = CryptoJS.AES.encrypt(input, CryptoJS.enc.Utf8.parse(key), {
+        iv: CryptoJS.enc.Utf8.parse(ivValue),
         mode: CryptoJS.mode.CBC,
         padding: getPaddingMode()
       })
-      const ciphertext = encrypted.ciphertext.toString(CryptoJS.enc.Base64)
-      const base64Iv = ivBytes.toString(CryptoJS.enc.Base64)
-      if (ivSource === "manual" && !iv) setIv(ivValue)
-      showResult(prependIv ? base64Iv + ciphertext : ciphertext, ivSource === "ciphertext" && !prependIv ? base64Iv : "")
-    } catch {
-      showError(common("error"))
+
+      setOutput(encrypted.toString())
+      setError("")
+      setIsValid(true)
+    } catch (err) {
+      console.error(err)
+      setError(t("common.error"))
+      setOutput("")
+      setIsValid(false)
     }
   }
 
   const decryptText = () => {
-    try {
-      const keyBytes = readKey()
-      const encoded = input.trim()
-      const prefixLength = ivSource === "ciphertext" ? IV_BASE64_LENGTH : 0
-      const ivBytes = readIv(keyBytes, prefixLength ? encoded.slice(0, prefixLength) : iv)
-      const ciphertext = decodeBytes(encoded.slice(prefixLength), "base64")
-      if (ciphertext.sigBytes === 0 || ciphertext.sigBytes % IV_BYTES !== 0) {
-        throw new Error("Invalid ciphertext length")
-      }
+    if (!input.trim() || !key.trim() || !iv.trim()) {
+      setError(t("tools.aes-encrypt-decrypt.missing_input_key_iv"))
+      setOutput("")
+      setIsValid(false)
+      return
+    }
 
-      const decrypted = CryptoJS.AES.decrypt(CryptoJS.lib.CipherParams.create({ ciphertext }), keyBytes, {
-        iv: ivBytes,
+    try {
+      // 使用 crypto-js 进行解密
+      const decrypted = CryptoJS.AES.decrypt(input, CryptoJS.enc.Utf8.parse(key), {
+        iv: CryptoJS.enc.Utf8.parse(iv),
         mode: CryptoJS.mode.CBC,
         padding: getPaddingMode()
       })
 
       const decryptedText = decrypted.toString(CryptoJS.enc.Utf8)
-      if (!decryptedText) throw new Error("Empty plaintext")
-      showResult(decryptedText)
-    } catch {
-      showError(t("decrypt_failed"))
+      
+      if (!decryptedText) {
+        throw new Error("Decryption failed")
+      }
+      
+      setOutput(decryptedText)
+      setError("")
+      setIsValid(true)
+    } catch (err) {
+      console.error(err)
+      setError(t("tools.aes-encrypt-decrypt.decrypt_failed"))
+      setOutput("")
+      setIsValid(false)
     }
+  }
+
+  const generateRandomKey = () => {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+    let result = ''
+    for (let i = 0; i < 32; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length))
+    }
+    setKey(result)
+  }
+
+  const generateRandomIV = () => {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+    let result = ''
+    for (let i = 0; i < 16; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length))
+    }
+    setIv(result)
   }
 
   const copyToClipboard = async () => {
@@ -209,7 +147,9 @@ export default function AesEncryptDecryptPage() {
     setInput("")
     setKey("")
     setIv("")
-    showResult("")
+    setOutput("")
+    setError("")
+    setIsValid(true)
   }
 
   const downloadText = () => {
@@ -229,18 +169,18 @@ export default function AesEncryptDecryptPage() {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">{t("name")}</h1>
+        <h1 className="text-3xl font-bold">{t("tools.aes-encrypt-decrypt.name")}</h1>
         <p className="text-muted-foreground mt-2">
-          {t("description")}
+          {t("tools.aes-encrypt-decrypt.description")}
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>{t("input_title")}</CardTitle>
+            <CardTitle>{t("tools.aes-encrypt-decrypt.input_title")}</CardTitle>
             <CardDescription>
-              {t("input_desc")}
+              {t("tools.aes-encrypt-decrypt.input_desc")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -248,76 +188,54 @@ export default function AesEncryptDecryptPage() {
               value={input}
               onChange={(e) => {
                 setInput(e.target.value)
-                if (error) setError("")
+                if (error) {
+                  setError("")
+                  setIsValid(true)
+                }
               }}
-              placeholder={t("input_placeholder")}
-              className={getTextareaClasses('input', !error)}
+              placeholder={t("tools.aes-encrypt-decrypt.input_placeholder")}
+              className={getTextareaClasses('input', isValid)}
             />
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label id="aes-key-label" htmlFor="key">{t("key_label")}</Label>
-                <Button onClick={() => setKey(generateValue(32, keyFormat))} variant="outline" size="sm">
+                <Label htmlFor="key">{t("tools.aes-encrypt-decrypt.key_label")}</Label>
+                <Button onClick={generateRandomKey} variant="outline" size="sm">
                   <Key className="h-4 w-4 mr-1" />
-                  {t("generate_key")}
+                  {t("tools.aes-encrypt-decrypt.generate_key")}
                 </Button>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Input
-                  id="key"
-                  value={key}
-                  onChange={(e) => setKey(e.target.value)}
-                  placeholder={t("key_placeholder")}
-                  className="min-w-36 flex-1 font-mono text-sm"
-                />
-                <ByteFormatSelect field="key" value={keyFormat} onChange={setKeyFormat} />
-              </div>
+              <Input
+                id="key"
+                value={key}
+                onChange={(e) => setKey(e.target.value)}
+                placeholder={t("tools.aes-encrypt-decrypt.key_placeholder")}
+                className="font-mono text-sm"
+              />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label id="aes-iv-label" htmlFor="iv">{t("iv_label")}</Label>
-                <Button
-                  onClick={() => setIv(generateValue(IV_BYTES, ivFormat))}
-                  disabled={ivSource !== "manual"}
-                  variant="outline"
-                  size="sm"
-                >
+                <Label htmlFor="iv">{t("tools.aes-encrypt-decrypt.iv_label")}</Label>
+                <Button onClick={generateRandomIV} variant="outline" size="sm">
                   <Shield className="h-4 w-4 mr-1" />
-                  {t("generate_iv")}
+                  {t("tools.aes-encrypt-decrypt.generate_iv")}
                 </Button>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Input
-                  id="iv"
-                  value={iv}
-                  onChange={(e) => setIv(e.target.value)}
-                  placeholder={t("iv_placeholder")}
-                  disabled={ivSource !== "manual"}
-                  className="min-w-36 flex-1 font-mono text-sm"
-                />
-                <div className="flex min-w-0 items-center gap-2">
-                  <Label htmlFor="aes-iv-source">{t("iv_source_label")}</Label>
-                  <Select value={ivSource} onValueChange={(value) => setIvSource(value as IvSource)}>
-                    <SelectTrigger id="aes-iv-source" className="min-w-0">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="manual">{t("iv_source_manual")}</SelectItem>
-                      <SelectItem value="key">{t("iv_source_key")}</SelectItem>
-                      <SelectItem value="ciphertext">{t("iv_source_ciphertext")}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <ByteFormatSelect field="iv" value={ivFormat} onChange={setIvFormat} disabled={ivSource !== "manual"} />
-              </div>
+              <Input
+                id="iv"
+                value={iv}
+                onChange={(e) => setIv(e.target.value)}
+                placeholder={t("tools.aes-encrypt-decrypt.iv_placeholder")}
+                className="font-mono text-sm"
+              />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="mode">{t("mode_label")}</Label>
+              <Label htmlFor="mode">{t("tools.aes-encrypt-decrypt.mode_label")}</Label>
               <Select value={mode} onValueChange={setMode}>
                 <SelectTrigger>
-                  <SelectValue placeholder={t("select_mode")} />
+                  <SelectValue placeholder={t("tools.aes-encrypt-decrypt.select_mode")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="CBC">AES-CBC</SelectItem>
@@ -328,10 +246,10 @@ export default function AesEncryptDecryptPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="padding">{t("padding_label")}</Label>
+              <Label htmlFor="padding">{t("tools.aes-encrypt-decrypt.padding_label")}</Label>
               <Select value={padding} onValueChange={setPadding}>
                 <SelectTrigger>
-                  <SelectValue placeholder={t("select_padding")} />
+                  <SelectValue placeholder={t("tools.aes-encrypt-decrypt.select_padding")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="PKCS7">PKCS#7</SelectItem>
@@ -344,23 +262,18 @@ export default function AesEncryptDecryptPage() {
               </Select>
             </div>
 
-            <Label className="flex items-center gap-2">
-              <input type="checkbox" checked={prependIv} onChange={(event) => setPrependIv(event.target.checked)} />
-              {t("prepend_iv")}
-            </Label>
-
             {error && (
-              <div role="alert" className="text-destructive text-sm">{error}</div>
+              <div className="text-destructive text-sm">{error}</div>
             )}
             
             <div className="flex gap-2">
               <Button onClick={encryptText} className="flex-1">
                 <ShieldCheck className="h-4 w-4 mr-2" />
-                {t("encrypt")}
+                {t("tools.aes-encrypt-decrypt.encrypt")}
               </Button>
               <Button onClick={decryptText} variant="outline" className="flex-1">
                 <Shield className="h-4 w-4 mr-2" />
-                {t("decrypt")}
+                {t("tools.aes-encrypt-decrypt.decrypt")}
               </Button>
               <Button onClick={clearAll} variant="outline" size="icon">
                 <RotateCcw className="h-4 w-4" />
@@ -371,34 +284,27 @@ export default function AesEncryptDecryptPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>{t("output_title")}</CardTitle>
+            <CardTitle>{t("tools.aes-encrypt-decrypt.output_title")}</CardTitle>
             <CardDescription>
-              {t("output_desc")}
+              {t("tools.aes-encrypt-decrypt.output_desc")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <Textarea
               value={output}
               readOnly
-              placeholder={t("output_placeholder")}
+              placeholder={t("tools.aes-encrypt-decrypt.output_placeholder")}
               className={getTextareaClasses('output')}
             />
-
-            {generatedIv && (
-              <div className="space-y-2">
-                <Label htmlFor="aes-generated-iv">{t("generated_iv_label")}</Label>
-                <Input id="aes-generated-iv" value={generatedIv} readOnly className="font-mono text-sm" />
-              </div>
-            )}
-
+            
             <div className="flex gap-2">
               <Button onClick={copyToClipboard} variant="outline" className="flex-1">
                 <Copy className="h-4 w-4 mr-2" />
-                {common("copy")}
+                {t("common.copy")}
               </Button>
               <Button onClick={downloadText} variant="outline" className="flex-1">
                 <Download className="h-4 w-4 mr-2" />
-                {common("download")}
+                {t("common.download")}
               </Button>
             </div>
           </CardContent>
@@ -407,13 +313,13 @@ export default function AesEncryptDecryptPage() {
       
       <Card>
         <CardHeader>
-          <CardTitle>{t("tips_title")}</CardTitle>
+          <CardTitle>{t("tools.aes-encrypt-decrypt.tips_title")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground space-y-2">
-          <p>• <strong>{t("tip1_title")}</strong>：{t("tip1_desc")}</p>
-          <p>• <strong>{t("tip2_title")}</strong>：{t("tip2_desc")}</p>
-          <p>• <strong>{t("tip3_title")}</strong>：{t("tip3_desc")}</p>
-          <p>• <strong>{t("tip4_title")}</strong>：{t("tip4_desc")}</p>
+          <p>• <strong>{t("tools.aes-encrypt-decrypt.tip1_title")}</strong>：{t("tools.aes-encrypt-decrypt.tip1_desc")}</p>
+          <p>• <strong>{t("tools.aes-encrypt-decrypt.tip2_title")}</strong>：{t("tools.aes-encrypt-decrypt.tip2_desc")}</p>
+          <p>• <strong>{t("tools.aes-encrypt-decrypt.tip3_title")}</strong>：{t("tools.aes-encrypt-decrypt.tip3_desc")}</p>
+          <p>• <strong>{t("tools.aes-encrypt-decrypt.tip4_title")}</strong>：{t("tools.aes-encrypt-decrypt.tip4_desc")}</p>
         </CardContent>
       </Card>
 
