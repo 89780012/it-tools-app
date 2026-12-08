@@ -1196,29 +1196,27 @@
       }
     },
     "aes-encrypt-decrypt": {
-      "name": "AES-Verschlüsselung und -Entschlüsselung",
-      "description": "Texte mit dem symmetrischen AES-Verfahren verschlüsseln und entschlüsseln",
-      "input_title": "Eingabe",
-      "input_desc": "Geben Sie Klartext zum Verschlüsseln oder Chiffrat zum Entschlüsseln ein.",
-      "input_placeholder": "Text zum Verschlüsseln oder Entschlüsseln eingeben …",
+      "name": "AES-Verschlüsselung/Entschlüsselung",
+      "description": "AES-symmetrisches Verschlüsselungsalgorithmus-Werkzeug",
+      "input_title": "Input Data",
+      "input_desc": "Enter data to encrypt/decrypt",
+      "input_placeholder": "Enter text to encrypt or decrypt...",
       "key_label": "Schlüssel",
       "key_placeholder": "Schlüssel eingeben oder generieren",
-      "generate_key": "Schlüssel generieren",
+      "generate_key": "Generate Key",
       "iv_label": "Initialisierungsvektor (16 Byte)",
       "iv_placeholder": "IV eingeben oder generieren",
-      "generate_iv": "IV generieren",
-      "mode_label": "Verschlüsselungsmodus",
-      "select_mode": "Verschlüsselungsmodus auswählen",
-      "padding_label": "Auffüllverfahren",
-      "select_padding": "Auffüllverfahren auswählen",
-      "padding_zero": "Mit Nullen auffüllen",
-      "padding_none": "Keine Auffüllung",
-      "encrypt": "Verschlüsseln",
-      "decrypt": "Entschlüsseln",
-      "output_title": "Ergebnis",
-      "output_desc": "Chiffrat oder entschlüsselter Klartext",
-      "output_placeholder": "Hier erscheint das Ergebnis …",
-      "missing_input_key": "Geben Sie die Daten und den Schlüssel ein.",
+      "generate_iv": "Generate IV",
+      "mode_label": "Encryption Mode",
+      "select_mode": "Select encryption mode",
+      "padding_label": "Padding Mode",
+      "select_padding": "Select padding mode",
+      "encrypt": "Encrypt",
+      "decrypt": "Decrypt",
+      "output_title": "Output Result",
+      "output_desc": "Encrypted/decrypted data",
+      "output_placeholder": "Encryption/decryption result will appear here...",
+      "missing_input_key": "Please enter data and key",
       "format_label": "Format",
       "format_text": "Text",
       "iv_source_label": "Quelle",
@@ -1232,52 +1230,52 @@
       "format_base64": "Base64",
       "format_hex": "Hex",
       "decrypt_failed": "Entschlüsselung fehlgeschlagen: Schlüssel, IV oder Chiffrat stimmen nicht überein.",
-      "tips_title": "Hinweise zur Verwendung",
-      "tip1_title": "AES-Algorithmus",
-      "tip1_desc": "AES (Advanced Encryption Standard) ist ein verbreiteter Standard für symmetrische Verschlüsselung.",
-      "tip2_title": "Schlüsselsicherheit",
+      "tips_title": "Usage Instructions",
+      "tip1_title": "AES Algorithm",
+      "tip1_desc": "AES (Advanced Encryption Standard) is one of the most secure symmetric encryption algorithms",
+      "tip2_title": "Key Security",
       "tip2_desc": "Bewahren Sie den Schlüssel sicher auf. Unterstützte Schlüssellängen sind 16, 24 und 32 Byte.",
-      "tip3_title": "Initialisierungsvektor",
-      "tip3_desc": "Verwenden Sie für jede Verschlüsselung einen neuen zufälligen IV.",
-      "tip4_title": "Datenschutz",
-      "tip4_desc": "Die Ver- und Entschlüsselung erfolgt lokal im Browser. Ihre Daten bleiben auf Ihrem Gerät.",
-      "introduction": "Mit diesem Werkzeug können Sie Texte nach dem Advanced Encryption Standard (AES) ver- und entschlüsseln. AES ist ein vom US-amerikanischen National Institute of Standards and Technology (NIST) veröffentlichter Standard für symmetrische Verschlüsselung. Er wird in Behörden, im Finanzwesen und in Unternehmen eingesetzt. Das Werkzeug läuft im Browser und unterstützt AES-CBC mit Schlüsseln von 16, 24 und 32 Byte.",
+      "tip3_title": "Initialization Vector",
+      "tip3_desc": "IV increases encryption randomness, use different IV for each encryption",
+      "tip4_title": "Data Security",
+      "tip4_desc": "All encryption/decryption is performed locally, data is not uploaded to servers",
+      "introduction": "AES Encrypt/Decrypt Tool is a professional data security processing tool based on the Advanced Encryption Standard (AES). AES is a symmetric encryption algorithm standard published by the National Institute of Standards and Technology (NIST), widely used in government, financial, and enterprise critical information systems for data protection. Das Werkzeug läuft im Browser und unterstützt AES-CBC mit Schlüsseln von 16, 24 und 32 Byte.",
       "features": [
         "🔐 AES-CBC mit AES-128, AES-192 und AES-256",
-        "🛡️ Symmetrische Verschlüsselung nach dem AES-Standard des NIST",
-        "🔑 Erzeugung von Schlüsseln und Initialisierungsvektoren (IV)",
-        "⚡ Verschlüsselt und entschlüsselt auch längere Texte direkt im Browser",
-        "📋 Ergebnis mit einem Klick kopieren",
-        "🎯 Prüft Schlüssel- und IV-Format, Chiffratlänge, PKCS#7-Auffüllung und UTF-8-Klartext",
-        "🔒 Lokale Verarbeitung ohne Übertragung der eingegebenen Daten",
-        "📱 Bedienung auf Mobilgeräten und am Desktop"
+        "🛡️ NIST standard compliant, providing government and enterprise-level security assurance",
+        "🔑 Automatic generation of keys and initialization vectors (IV) to ensure encryption security",
+        "⚡ Real-time encryption/decryption processing, supporting large text data encryption",
+        "📋 One-click copy encryption results, convenient management of ciphertext and keys",
+        "🎯 Prüft Schlüssel- und IV-Format, Chiffratlänge, PKCS#7-Padding und UTF-8-Klartext",
+        "🔒 Local processing protects privacy, encryption process involves no network transmission",
+        "📱 Responsive design supporting mobile and desktop operations"
       ],
       "faq": [
         {
-          "question": "Wie sicher ist AES und wofür eignet sich das Verfahren?",
-          "answer": "AES ist ein etablierter Standard für symmetrische Verschlüsselung. Bei AES-256 gibt es 2^256 mögliche Schlüssel, sodass eine vollständige Schlüsselsuche praktisch nicht durchführbar ist. AES wird zum Schutz vertraulicher Dokumente, Datenbanken, Kommunikation und gespeicherter Dateien eingesetzt."
+          "question": "How secure is the AES encryption algorithm? What scenarios is it suitable for?",
+          "answer": "AES is one of the most secure symmetric encryption algorithms currently available, adopted by the US government as the encryption standard for classified information. AES-256 uses a 256-bit key, theoretically requiring 2^256 attempts to break, which would take billions of years even with supercomputers. It's suitable for sensitive document protection, database encryption, communication encryption, and secure file storage scenarios."
         },
         {
-          "question": "Wozu dient der Initialisierungsvektor (IV)?",
-          "answer": "Mit einem neuen zufälligen IV erzeugt AES-CBC auch bei gleichem Klartext und gleichem Schlüssel unterschiedliche Chiffrate. Der IV muss nicht geheim bleiben. Das Werkzeug kann zufällige IVs erzeugen."
+          "question": "Why is an Initialization Vector (IV) needed? What is its purpose?",
+          "answer": "The Initialization Vector (IV) is an important security mechanism for AES-CBC mode, ensuring that even when encrypting the same plaintext with the same key, the encryption result is different each time, preventing cryptanalytic attacks. The IV doesn't need to be secret, but each encryption should use a randomly generated IV. Our tool automatically generates secure random IVs."
         },
         {
-          "question": "Wie sollte ich AES-Schlüssel erzeugen und verwalten?",
-          "answer": "Verwenden Sie für AES-128, AES-192 und AES-256 jeweils 16, 24 oder 32 zufällige Bytes. Das Werkzeug erzeugt Schlüssel mit einem kryptografisch sicheren Zufallszahlengenerator des Browsers. Bewahren Sie Schlüssel geschützt auf, wechseln Sie sie regelmäßig und übertragen Sie sie nur über sichere Kanäle."
+          "question": "How should AES keys be generated and managed?",
+          "answer": "AES-256 keys should be 32 bytes (256 bits) of random data. Our tool provides secure random key generation using the browser's cryptographically secure random number generator. In practical applications, keys should be securely stored, regularly rotated, managed using professional key management systems, and never stored in plaintext or transmitted through insecure channels."
         },
         {
-          "question": "Was unterscheidet symmetrische Verschlüsselung mit AES von asymmetrischer Verschlüsselung mit RSA?",
-          "answer": "AES verwendet denselben Schlüssel zum Ver- und Entschlüsseln und eignet sich für große Datenmengen. RSA arbeitet mit einem öffentlichen und einem privaten Schlüssel. In der Praxis lassen sich beide Verfahren kombinieren. RSA schützt den ausgetauschten AES-Schlüssel, und AES verschlüsselt die Nutzdaten."
+          "question": "What's the difference between AES symmetric encryption and RSA asymmetric encryption?",
+          "answer": "AES is symmetric encryption using the same key for encryption and decryption, offering fast encryption suitable for large amounts of data, but key distribution is challenging. RSA is asymmetric encryption using public-private key pairs where public key encrypts and private key decrypts, providing secure key distribution but slower encryption. In practice, they're often combined: RSA transmits AES keys, AES encrypts actual data."
         },
         {
-          "question": "Kann ich Daten entschlüsseln, wenn ich den AES-Schlüssel vergessen habe?",
-          "answer": "Für die Entschlüsselung benötigen Sie den ursprünglichen Schlüssel. Bewahren Sie ihn und eine Sicherungskopie geschützt auf."
+          "question": "Can data be decrypted if the AES key is forgotten?",
+          "answer": "No. AES encryption security is based on key secrecy, and data cannot be decrypted without the correct key. This is a security feature of AES design - even the algorithm designers cannot decrypt data without knowing the key. Therefore, secure key storage and backup are crucial, and professional key management solutions are recommended."
         }
       ],
       "meta": {
-        "title": "AES-CBC online verschlüsseln und entschlüsseln",
-        "description": "Texte mit AES-CBC direkt im Browser ver- und entschlüsseln. Unterstützt Schlüssel mit 16, 24 und 32 Byte sowie Text, Base64 und Hex.",
-        "keywords": "AES-Verschlüsselung, AES-Entschlüsselung, AES-CBC, Datenverschlüsselung"
+        "title": "AES Encryption Tool - AES-CBC Encrypt/Decrypt Free",
+        "description": "Online AES encryption and decryption tool with AES-CBC support. Secure your data with symmetric encryption algorithm. Free to use.",
+        "keywords": "aes encryption, aes decrypt, data encryption"
       }
     },
     "rsa-encrypt-decrypt": {

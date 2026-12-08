@@ -330,7 +330,7 @@ export default function AesEncryptDecryptPage() {
             <div className="space-y-2">
               <Label htmlFor="padding">{t("padding_label")}</Label>
               <Select value={padding} onValueChange={setPadding}>
-                <SelectTrigger id="padding">
+                <SelectTrigger>
                   <SelectValue placeholder={t("select_padding")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -338,8 +338,8 @@ export default function AesEncryptDecryptPage() {
                   <SelectItem value="ISO10126">ISO 10126</SelectItem>
                   <SelectItem value="AnsiX923">ANSI X.923</SelectItem>
                   <SelectItem value="ISO97971">ISO/IEC 9797-1</SelectItem>
-                  <SelectItem value="ZeroPadding">{t("padding_zero")}</SelectItem>
-                  <SelectItem value="NoPadding">{t("padding_none")}</SelectItem>
+                  <SelectItem value="ZeroPadding">Zero Padding</SelectItem>
+                  <SelectItem value="NoPadding">No Padding</SelectItem>
                 </SelectContent>
               </Select>
             </div>
