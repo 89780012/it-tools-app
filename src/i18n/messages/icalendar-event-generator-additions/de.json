@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "icalendar-event-generator": {
+      "name": "iCalendar-Termin erstellen",
+      "description": "Erstelle eine .ics-Datei für einen Termin mit Uhrzeit oder einen ganztägigen Termin.",
+      "meta": {
+        "title": "iCalendar-Termine als ICS-Datei erstellen",
+        "description": "Erstelle im Browser einen iCalendar-Termin. Verwende UTC-Zeiten oder ganztägige Datumsangaben und kopiere oder lade die .ics-Datei für den Import herunter.",
+        "keywords": "iCalendar-Termin, ICS-Datei erstellen, Kalendereintrag, ganztägiger Termin, UTC-Zeit"
+      },
+      "introduction": "Teile einen Workshop, eine Frist oder ein Wartungsfenster als Kalenderdatei. Ein eingetragener Ort und deine Notizen bleiben beim Import am Termin erhalten.",
+      "usage": [
+        "Wähle Termin mit Uhrzeit oder Ganztägiger Termin und gib Beginn und Ende ein. Mit Beispiel laden füllst du das Formular mit Beispieldaten.",
+        "Gib einen Termintitel ein und ergänze bei Bedarf Ort und Beschreibung. Wähle anschließend .ics erstellen.",
+        "Wähle Herunterladen, um event.ics zu speichern und zu importieren, oder Kopieren, um den iCalendar-Text zu übernehmen. Mit Leeren setzt du die Eingaben zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welche Zeitzone muss ich verwenden?",
+          "answer": "Gib Uhrzeiten in UTC ein. Die Datei enthält Uhrzeiten mit dem Suffix Z. Der Kalender kann sie in seiner eingestellten Zeitzone anzeigen."
+        },
+        {
+          "question": "Wie lege ich einen eintägigen Termin an?",
+          "answer": "Wähle Ganztägiger Termin und trage in Startdatum und Letzter Tag dasselbe Datum ein. Da iCalendar das Datum in DTEND ausschließt, trägt das Werkzeug dort den Folgetag ein."
+        },
+        {
+          "question": "Verschickt die Datei Einladungen oder wiederholt sie den Termin?",
+          "answer": "Die Datei enthält einen einzelnen Termin zum manuellen Import. Einladungen, Erinnerungen und Serien legst du in deiner Kalender-App fest. Jeder erzeugte Termin erhält eine neue Kennung. Kopien und weitere Downloads desselben Ergebnisses behalten diese Kennung."
+        }
+      ]
+    }
+  },
+  "calendarEvent": {
+    "modeLabel": "Terminart",
+    "mode": {
+      "timed": "Termin mit Uhrzeit",
+      "allDay": "Ganztägiger Termin"
+    },
+    "hint": {
+      "timed": "Gib Beginn und Ende in UTC ein.",
+      "allDay": "Der letzte Tag zählt mit. Gib für einen eintägigen Termin in beiden Feldern dasselbe Datum ein."
+    },
+    "dateLabel": {
+      "timed": {
+        "start": "Beginn (UTC)",
+        "end": "Ende (UTC)"
+      },
+      "allDay": {
+        "start": "Startdatum",
+        "end": "Letzter Tag"
+      }
+    },
+    "textLabel": {
+      "title": "Termintitel",
+      "location": "Ort (optional)",
+      "description": "Beschreibung (optional)"
+    },
+    "generate": ".ics erstellen",
+    "empty": "Erstelle einen Termin, um seine iCalendar-Datei in der Vorschau zu sehen.",
+    "ready": "Der Kalendereintrag kann kopiert oder heruntergeladen werden.",
+    "output": "Inhalt der iCalendar-Datei",
+    "exampleTitle": "Projektbesprechung",
+    "exampleLocation": "Raum A, 2. Stock",
+    "exampleDescription": "Zeitplan prüfen und Vortragende festlegen.",
+    "errors": {
+      "titleRequired": "Gib einen Termintitel ein.",
+      "invalidText": "Das Feld enthält ein nicht unterstütztes Steuerzeichen oder ungültigen Unicode-Text.",
+      "length": "Verwende in diesem Feld höchstens {limit} UTF-16-Codeeinheiten.",
+      "date": "Gib ein gültiges Datum mit vierstelliger Jahreszahl ein.",
+      "dateTime": "Gib ein gültiges UTC-Datum und eine Uhrzeit auf die Minute genau ein. Die Jahreszahl muss vierstellig sein.",
+      "order": "Das Ende muss nach dem Beginn liegen.",
+      "dateOrder": "Der letzte Tag darf frühestens auf das Startdatum fallen.",
+      "lastDay": "Der letzte Tag eines ganztägigen Termins muss vor dem 9999-12-31 liegen."
+    }
+  }
+}

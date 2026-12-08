@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "icalendar-event-generator": {
+      "name": "Gerador de eventos iCalendar",
+      "description": "Crie um ficheiro .ics para um evento com horário ou um evento de dia inteiro.",
+      "meta": {
+        "title": "Gerador de eventos iCalendar em formato ICS",
+        "description": "Crie um evento iCalendar no navegador. Indique horas em UTC ou datas para um evento de dia inteiro e copie ou transfira o ficheiro .ics para o importar.",
+        "keywords": "gerador iCalendar, criar ficheiro ICS, evento de calendário, dia inteiro, hora UTC"
+      },
+      "introduction": "Partilhe uma sessão, um prazo ou um período de manutenção num ficheiro de calendário. O local e as notas que indicar acompanham o evento quando o importar.",
+      "usage": [
+        "Selecione Com horário ou Dia inteiro e indique o início e o fim. Use Carregar exemplo para preencher o formulário com dados de exemplo.",
+        "Preencha Título do evento e, se quiser, Local e Descrição. Selecione Gerar .ics.",
+        "Selecione Transferir para guardar event.ics e importá-lo no calendário, ou Copiar para obter o texto iCalendar. Selecione Limpar para apagar os dados do formulário."
+      ],
+      "faq": [
+        {
+          "question": "Que fuso horário devo usar?",
+          "answer": "Introduza as horas em UTC. O ficheiro indica este fuso através do sufixo Z e o calendário pode mostrar as horas no fuso que tiver configurado."
+        },
+        {
+          "question": "Como crio um evento de um só dia?",
+          "answer": "Selecione Dia inteiro e introduza a mesma data em Data de início e Último dia. O iCalendar exclui a data de DTEND, por isso a ferramenta escreve aí a data do dia seguinte."
+        },
+        {
+          "question": "O ficheiro envia convites ou repete o evento?",
+          "answer": "O ficheiro contém um único evento para importação manual. Configure os convites, os lembretes e a repetição na aplicação de calendário. Cada geração cria um novo identificador. As cópias e transferências do mesmo resultado mantêm esse identificador."
+        }
+      ]
+    }
+  },
+  "calendarEvent": {
+    "modeLabel": "Tipo de evento",
+    "mode": {
+      "timed": "Com horário",
+      "allDay": "Dia inteiro"
+    },
+    "hint": {
+      "timed": "Introduza as horas de início e de fim em UTC.",
+      "allDay": "O intervalo inclui o último dia. Para um evento de um dia, introduza a mesma data nos dois campos."
+    },
+    "dateLabel": {
+      "timed": {
+        "start": "Início (UTC)",
+        "end": "Fim (UTC)"
+      },
+      "allDay": {
+        "start": "Data de início",
+        "end": "Último dia"
+      }
+    },
+    "textLabel": {
+      "title": "Título do evento",
+      "location": "Local (opcional)",
+      "description": "Descrição (opcional)"
+    },
+    "generate": "Gerar .ics",
+    "empty": "Gere um evento para pré-visualizar o ficheiro iCalendar.",
+    "ready": "O evento está pronto para copiar ou transferir.",
+    "output": "Conteúdo do ficheiro iCalendar",
+    "exampleTitle": "Revisão do projeto",
+    "exampleLocation": "Sala A, segundo piso",
+    "exampleDescription": "Rever o calendário do projeto e confirmar quem vai apresentar.",
+    "errors": {
+      "titleRequired": "Introduza um título para o evento.",
+      "invalidText": "Este campo contém um caráter de controlo incompatível ou texto Unicode inválido.",
+      "length": "Use no máximo {limit} unidades de código UTF-16 neste campo.",
+      "date": "Introduza uma data válida com um ano de quatro algarismos.",
+      "dateTime": "Introduza uma data e hora UTC válidas, com precisão de minutos e um ano de quatro algarismos.",
+      "order": "A hora de fim tem de ser posterior à hora de início.",
+      "dateOrder": "O último dia tem de coincidir com a data de início ou ser posterior.",
+      "lastDay": "Para um evento de dia inteiro, escolha um último dia anterior a 9999-12-31."
+    }
+  }
+}

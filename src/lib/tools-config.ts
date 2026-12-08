@@ -205,6 +205,7 @@ export const toolsConfig: ToolCategory[] = [
     ['date-duration-calculator', 'clock-8'],
     ['iso-week-calculator', 'clock-8'],
     ['iso-duration-converter', 'clock-8'],
+    ['icalendar-event-generator', 'clock-8'],
   ]),
   category('api', 'api', 'terminal', [
     ['curl-converter', 'terminal'],

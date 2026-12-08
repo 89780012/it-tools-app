@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "icalendar-event-generator": {
+      "name": "Générateur d’événements iCalendar",
+      "description": "Créez un fichier .ics pour un événement à heure fixe ou sur une ou plusieurs journées entières.",
+      "meta": {
+        "title": "Générateur d’événements iCalendar au format ICS",
+        "description": "Créez un événement iCalendar dans le navigateur. Indiquez des heures UTC ou des journées entières, puis copiez ou téléchargez le fichier .ics pour l’importer.",
+        "keywords": "générateur iCalendar, créer fichier ICS, événement de calendrier, journée entière, heure UTC"
+      },
+      "introduction": "Partagez un atelier, une échéance ou un créneau de maintenance sous forme de fichier de calendrier. Le lieu et les notes que vous ajoutez accompagnent l’événement lors de l’importation.",
+      "usage": [
+        "Choisissez Avec horaires ou Journée entière, puis saisissez le début et la fin. Pour essayer l’outil, cliquez sur Charger un exemple.",
+        "Renseignez le Titre de l’événement et, si nécessaire, le Lieu et la Description. Cliquez sur Générer le .ics.",
+        "Cliquez sur Télécharger pour enregistrer event.ics et l’importer, ou sur Copier pour récupérer le texte iCalendar. Cliquez sur Vider pour effacer les champs."
+      ],
+      "faq": [
+        {
+          "question": "Quel fuseau horaire dois-je utiliser ?",
+          "answer": "Saisissez les heures en UTC. Le fichier indique ce fuseau par le suffixe Z, et le calendrier peut afficher les heures dans son fuseau configuré."
+        },
+        {
+          "question": "Comment créer un événement d’une seule journée ?",
+          "answer": "Choisissez Journée entière et saisissez la même date dans Date de début et Dernier jour. Puisque iCalendar exclut la date indiquée dans DTEND, l’outil y inscrit le jour suivant."
+        },
+        {
+          "question": "Le fichier envoie-t-il des invitations ou répète-t-il l’événement ?",
+          "answer": "Le fichier contient un seul événement à importer manuellement. Gérez les invitations, les rappels et la récurrence dans votre application de calendrier. Chaque génération crée un nouvel identifiant. Les copies et téléchargements du même résultat conservent cet identifiant."
+        }
+      ]
+    }
+  },
+  "calendarEvent": {
+    "modeLabel": "Type d’événement",
+    "mode": {
+      "timed": "Avec horaires",
+      "allDay": "Journée entière"
+    },
+    "hint": {
+      "timed": "Saisissez les heures de début et de fin en UTC.",
+      "allDay": "La période comprend le dernier jour. Pour une seule journée, indiquez la même date dans les deux champs."
+    },
+    "dateLabel": {
+      "timed": {
+        "start": "Début (UTC)",
+        "end": "Fin (UTC)"
+      },
+      "allDay": {
+        "start": "Date de début",
+        "end": "Dernier jour"
+      }
+    },
+    "textLabel": {
+      "title": "Titre de l’événement",
+      "location": "Lieu (facultatif)",
+      "description": "Description (facultative)"
+    },
+    "generate": "Générer le .ics",
+    "empty": "Générez un événement pour prévisualiser son fichier iCalendar.",
+    "ready": "L’événement est prêt à être copié ou téléchargé.",
+    "output": "Contenu du fichier iCalendar",
+    "exampleTitle": "Revue de projet",
+    "exampleLocation": "Salle A, deuxième étage",
+    "exampleDescription": "Relire le planning et confirmer les personnes qui présenteront.",
+    "errors": {
+      "titleRequired": "Saisissez le titre de l’événement.",
+      "invalidText": "Ce champ contient un caractère de contrôle non pris en charge ou du texte Unicode non valide.",
+      "length": "Utilisez au maximum {limit} unités de code UTF-16 dans ce champ.",
+      "date": "Saisissez une date valide avec une année sur quatre chiffres.",
+      "dateTime": "Saisissez une date et une heure UTC valides à la minute près, avec une année sur quatre chiffres.",
+      "order": "L’heure de fin doit être postérieure à l’heure de début.",
+      "dateOrder": "Le dernier jour doit être à la date de début ou après.",
+      "lastDay": "Pour une journée entière, choisissez un dernier jour antérieur au 9999-12-31."
+    }
+  }
+}

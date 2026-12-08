@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "icalendar-event-generator": {
+      "name": "iCalendar 事件生成器",
+      "description": "将定时或全天事件生成为可导入的 .ics 日历文件。",
+      "meta": {
+        "title": "iCalendar 事件生成器 · 创建 ICS 日历文件",
+        "description": "在浏览器中创建单个 iCalendar 事件，填写 UTC 时间或全天日期，复制或下载 .ics 文件供日历导入。",
+        "keywords": "iCalendar 事件生成器, ICS 文件生成, 日历事件, 全天事件, UTC 日历, 创建 ICS 文件"
+      },
+      "introduction": "把讲座、交付截止时间或维护窗口打包成便于分享的日历文件。导入后，参与者可以在事件中查看地点和备注。",
+      "usage": [
+        "选择「定时事件」或「全天事件」，填写开始和结束时间或日期。点击「载入示例」可填入一套示例数据。",
+        "填写「事件标题」，按需填写「地点」和「描述」，然后点击「生成 .ics」。",
+        "点击「下载」保存 event.ics 以导入日历，或点击「复制」获取 iCalendar 文本。点击「清空」重置填写的内容。"
+      ],
+      "faq": [
+        {
+          "question": "定时事件要填写哪个时区？",
+          "answer": "请按协调世界时（UTC）填写时间。文件用 Z 后缀标记时间，日历应用可以按其设置的时区显示。"
+        },
+        {
+          "question": "如何创建只有一天的全天事件？",
+          "answer": "选择「全天事件」，将「开始日期」和「最后一天」设为同一天。iCalendar 的 DTEND 不包含结束日期，因此工具会将最后一天的次日写入 DTEND。"
+        },
+        {
+          "question": "生成的文件会发送邀请或设置重复吗？",
+          "answer": "每个文件包含一个供手动导入的事件。邀请、提醒和重复规则由日历应用设置。每次生成会分配新的事件标识，同一结果的复制件和重复下载使用同一个标识。"
+        }
+      ]
+    }
+  },
+  "calendarEvent": {
+    "modeLabel": "事件类型",
+    "mode": {
+      "timed": "定时事件",
+      "allDay": "全天事件"
+    },
+    "hint": {
+      "timed": "请使用 UTC 填写开始和结束时间。",
+      "allDay": "日期范围包含最后一天。单日事件的两个日期相同。"
+    },
+    "dateLabel": {
+      "timed": {
+        "start": "开始时间（UTC）",
+        "end": "结束时间（UTC）"
+      },
+      "allDay": {
+        "start": "开始日期",
+        "end": "最后一天"
+      }
+    },
+    "textLabel": {
+      "title": "事件标题",
+      "location": "地点（选填）",
+      "description": "描述（选填）"
+    },
+    "generate": "生成 .ics",
+    "empty": "生成事件后即可预览 iCalendar 文件。",
+    "ready": "日历事件已生成，可以复制或下载。",
+    "output": "iCalendar 文件内容",
+    "exampleTitle": "项目评审",
+    "exampleLocation": "二楼，A 会议室",
+    "exampleDescription": "核对项目进度、交付计划，确认发言人。",
+    "errors": {
+      "titleRequired": "请输入事件标题。",
+      "invalidText": "此字段包含不支持的控制字符或无效的 Unicode。",
+      "length": "此字段最多可输入 {limit} 个 UTF-16 代码单元。",
+      "date": "请输入年份为四位数的有效日期。",
+      "dateTime": "请输入有效的 UTC 日期和时间。年份为四位数，时间精确到分钟。",
+      "order": "结束时间必须晚于开始时间。",
+      "dateOrder": "最后一天不得早于开始日期。",
+      "lastDay": "全天事件的最后一天必须早于 9999-12-31。"
+    }
+  }
+}

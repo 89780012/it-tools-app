@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "icalendar-event-generator": {
+      "name": "iCalendar Event Generator",
+      "description": "Create a calendar event as an .ics file for a specific time or an all-day date range.",
+      "meta": {
+        "title": "iCalendar Event Generator for .ics Files",
+        "description": "Create a single iCalendar event in your browser. Set UTC times or all-day dates, then copy or download an .ics file for calendar import.",
+        "keywords": "iCalendar event generator, ICS calendar event, create ICS file, calendar invite file, all-day event, UTC calendar event"
+      },
+      "introduction": "Share a workshop, a deadline or an outage window as a portable calendar file. The event can include a venue and notes that stay with it when imported.",
+      "usage": [
+        "Choose Timed event or All-day event. Enter the start and end, or select Load example to fill in a complete event.",
+        "Fill in Event title and, optionally, Location and Description. Select Generate .ics.",
+        "Select Download to save event.ics for import, or Copy to reuse the iCalendar text. Select Clear to reset the form fields."
+      ],
+      "faq": [
+        {
+          "question": "Which time zone should I use?",
+          "answer": "Enter timed events in UTC. The file stores those times with the Z suffix, so your calendar can display them in its configured time zone."
+        },
+        {
+          "question": "How do I enter a one-day event?",
+          "answer": "Choose All-day event and set Start date and Last day to the same date. The tool writes the date after Last day into DTEND because iCalendar uses an exclusive end date."
+        },
+        {
+          "question": "Does the file send invitations or repeat the event?",
+          "answer": "The file describes one event for manual calendar import. Invitations, reminders and recurrence are handled in your calendar app. Each generation creates a new event identifier. Copies and repeated downloads of the same result keep that identifier."
+        }
+      ]
+    }
+  },
+  "calendarEvent": {
+    "modeLabel": "Event type",
+    "mode": {
+      "timed": "Timed event",
+      "allDay": "All-day event"
+    },
+    "hint": {
+      "timed": "Enter the start and end in UTC.",
+      "allDay": "Last day is included. For a one-day event, use the same date in both fields."
+    },
+    "dateLabel": {
+      "timed": {
+        "start": "Start (UTC)",
+        "end": "End (UTC)"
+      },
+      "allDay": {
+        "start": "Start date",
+        "end": "Last day"
+      }
+    },
+    "textLabel": {
+      "title": "Event title",
+      "location": "Location (optional)",
+      "description": "Description (optional)"
+    },
+    "generate": "Generate .ics",
+    "empty": "Generate an event to preview its iCalendar file.",
+    "ready": "Calendar event ready to copy or download.",
+    "output": "iCalendar file contents",
+    "exampleTitle": "Project review",
+    "exampleLocation": "Room A, Level 2",
+    "exampleDescription": "Review the schedule; confirm who will present.",
+    "errors": {
+      "titleRequired": "Enter an event title.",
+      "invalidText": "This field contains an unsupported control character or invalid Unicode.",
+      "length": "Use at most {limit} UTF-16 code units in this field.",
+      "date": "Enter a valid calendar date with a four-digit year.",
+      "dateTime": "Enter a valid date and time in UTC, to the minute, with a four-digit year.",
+      "order": "End must be later than Start.",
+      "dateOrder": "Last day must be on or after Start date.",
+      "lastDay": "For an all-day event, choose a Last day before 9999-12-31."
+    }
+  }
+}
