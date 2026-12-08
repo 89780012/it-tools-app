@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "word-frequency-counter": {
+      "name": "Word Frequency Counter",
+      "description": "Count occurrences of each word in pasted text and export the complete ranking.",
+      "meta": {
+        "title": "Word Frequency Counter and JSON Export",
+        "description": "Find the most frequent words in your text. Check total and distinct word counts, choose whether to match case, and copy or download the full JSON report.",
+        "keywords": "word frequency counter, word occurrence count, word frequency analysis, text analysis, JSON word counts"
+      },
+      "introduction": "Find repeated terms in a draft, check how often a product name appears in feedback, or prepare word counts for a script. The table shows up to ten entries and the JSON report includes every counted word.",
+      "usage": [
+        "Paste into Text or choose Load example to try a sample.",
+        "Select Match case to count capitalized and lowercase forms separately, then choose Count words.",
+        "Review the table and JSON report. Use Copy or Download to keep the full report, or Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "What counts as a word?",
+          "answer": "The browser identifies word boundaries for the page language. A word must contain a letter, so numbers by themselves and emoji are skipped. How compounds are split and where words begin in languages without spaces can vary with the browser's language data."
+        },
+        {
+          "question": "How are spelling variants and ties handled?",
+          "answer": "Equivalent Unicode forms such as a precomposed é and e followed by a combining accent are merged. With Match case off, words are converted to lowercase for the page language. Accents remain, and words with the same count appear in first-occurrence order."
+        }
+      ]
+    }
+  },
+  "wordFrequency": {
+    "text": "Text",
+    "hint": "Paste up to {limit} UTF-16 code units. Word boundaries follow the page language.",
+    "matchCase": "Match case",
+    "count": "Count words",
+    "empty": "Count the words in your text to see a ranking.",
+    "summary": "Total words: {total} · Distinct words: {unique}",
+    "preview": "Most frequent words ({count})",
+    "word": "Word",
+    "occurrences": "Occurrences",
+    "output": "JSON report",
+    "example": "A short draft. A clear draft. Edit the draft.",
+    "errors": {
+      "empty": "Paste or enter text.",
+      "tooLong": "Shorten the text to {limit} UTF-16 code units or fewer.",
+      "noWords": "No words with letters were found.",
+      "unsupported": "This browser cannot identify word boundaries. Open this tool in a current browser."
+    }
+  }
+}

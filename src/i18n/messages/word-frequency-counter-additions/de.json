@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "word-frequency-counter": {
+      "name": "Worthäufigkeitszähler",
+      "description": "Zähle, wie oft einzelne Wörter im eingefügten Text vorkommen, und exportiere die vollständige Rangliste.",
+      "meta": {
+        "title": "Worthäufigkeiten zählen und als JSON exportieren",
+        "description": "Ermittle die häufigsten Wörter eines Textes sowie die Gesamtzahl und die Zahl verschiedener Wörter. Kopiere den vollständigen JSON-Bericht oder lade ihn herunter.",
+        "keywords": "Worthäufigkeit, Wörter zählen, Häufigkeitsanalyse, Wortvorkommen, Textanalyse, JSON-Export"
+      },
+      "introduction": "Entdecke Wortwiederholungen in einem Entwurf, zähle Produktnennungen im Feedback oder bereite Wortzahlen für ein Skript auf. Die Tabelle zeigt bis zu zehn Einträge. Der JSON-Bericht enthält alle gezählten Wörter.",
+      "usage": [
+        "Füge den Inhalt in „Text“ ein oder wähle „Beispiel laden“.",
+        "Aktiviere bei Bedarf „Groß- und Kleinschreibung beachten“ und klicke auf „Wörter zählen“.",
+        "Prüfe die Tabelle und den JSON-Bericht. Sichere den vollständigen Bericht mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Was gilt als Wort?",
+          "answer": "Der Browser erkennt die Wortgrenzen anhand der Seitensprache. Ein Wort muss mindestens einen Buchstaben enthalten. Einzelne Zahlen und Emojis werden übersprungen. Die Aufteilung von Komposita und Texten ohne Leerzeichen kann von den Sprachdaten des Browsers abhängen."
+        },
+        {
+          "question": "Wie werden Schreibvarianten und Gleichstände behandelt?",
+          "answer": "Unicode-äquivalente Schreibweisen werden zusammengefasst, etwa ein vorgefertigtes é und e mit kombinierendem Akzent. Ohne „Groß- und Kleinschreibung beachten“ werden Wörter nach den Regeln der Seitensprache kleingeschrieben. Akzente bleiben erhalten. Bei gleicher Häufigkeit zählt die Reihenfolge des ersten Auftretens."
+        }
+      ]
+    }
+  },
+  "wordFrequency": {
+    "text": "Text",
+    "hint": "Füge bis zu {limit} UTF-16-Codeeinheiten ein. Die Seitensprache bestimmt die Wortgrenzen.",
+    "matchCase": "Groß- und Kleinschreibung beachten",
+    "count": "Wörter zählen",
+    "empty": "Zähle die Wörter, um die Rangliste zu sehen.",
+    "summary": "Wörter insgesamt: {total} · Verschiedene Wörter: {unique}",
+    "preview": "Häufigste Wörter ({count})",
+    "word": "Wort",
+    "occurrences": "Anzahl",
+    "output": "JSON-Bericht",
+    "example": "Ein kurzer Entwurf. Ein klarer Entwurf. Überarbeite den Entwurf.",
+    "errors": {
+      "empty": "Gib einen Text ein oder füge ihn ein.",
+      "tooLong": "Kürze den Text auf höchstens {limit} UTF-16-Codeeinheiten.",
+      "noWords": "Es wurden keine Wörter mit Buchstaben gefunden.",
+      "unsupported": "Dieser Browser kann keine Wortgrenzen erkennen. Öffne das Werkzeug in einem aktuellen Browser."
+    }
+  }
+}

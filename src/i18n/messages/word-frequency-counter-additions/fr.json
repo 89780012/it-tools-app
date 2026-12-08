@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "word-frequency-counter": {
+      "name": "Compteur de fréquence des mots",
+      "description": "Compte les occurrences des mots d’un texte collé et exporte le classement complet.",
+      "meta": {
+        "title": "Compteur de fréquence des mots avec export JSON",
+        "description": "Repérez les mots les plus fréquents d’un texte, consultez le total et le nombre de mots distincts, puis copiez ou téléchargez le rapport JSON complet.",
+        "keywords": "fréquence des mots, compteur de mots, occurrences de mots, analyse de texte, export JSON"
+      },
+      "introduction": "Repérez les répétitions d’un brouillon, comptez les mentions d’un produit dans des commentaires ou préparez des données pour un script. Le tableau affiche jusqu’à dix entrées, et le rapport JSON contient tous les mots comptés.",
+      "usage": [
+        "Collez votre contenu dans « Texte » ou choisissez « Charger un exemple ».",
+        "Cochez « Respecter la casse » pour compter les formes majuscules et minuscules séparément, puis choisissez « Compter les mots ».",
+        "Consultez le tableau et le rapport JSON. Utilisez « Copier » ou « Télécharger » pour conserver le rapport complet, ou « Vider » pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Qu’est-ce qui est compté comme un mot ?",
+          "answer": "Le navigateur repère les limites des mots selon la langue de la page. Chaque mot doit contenir au moins une lettre. Les nombres seuls et les émojis sont ignorés. Le découpage des mots composés ou des langues sans espaces peut varier selon les données linguistiques du navigateur."
+        },
+        {
+          "question": "Comment sont gérées les variantes et les égalités ?",
+          "answer": "Les formes Unicode équivalentes sont regroupées, par exemple un é précomposé et un e suivi d’un accent combinant. Si « Respecter la casse » est décoché, les mots sont convertis en minuscules selon la langue de la page. Les accents restent présents. À fréquence égale, le premier mot rencontré passe en premier."
+        }
+      ]
+    }
+  },
+  "wordFrequency": {
+    "text": "Texte",
+    "hint": "Collez jusqu’à {limit} unités de code UTF-16. Le découpage suit la langue de la page.",
+    "matchCase": "Respecter la casse",
+    "count": "Compter les mots",
+    "empty": "Comptez les mots du texte pour afficher le classement.",
+    "summary": "Total des mots : {total} · Mots distincts : {unique}",
+    "preview": "Mots les plus fréquents ({count})",
+    "word": "Mot",
+    "occurrences": "Occurrences",
+    "output": "Rapport JSON",
+    "example": "Un brouillon court. Un brouillon clair. Relisez le brouillon.",
+    "errors": {
+      "empty": "Saisissez ou collez un texte.",
+      "tooLong": "Réduisez le texte à {limit} unités de code UTF-16 au maximum.",
+      "noWords": "Aucun mot contenant des lettres n’a été trouvé.",
+      "unsupported": "Ce navigateur ne sait pas repérer les limites des mots. Ouvrez l’outil dans un navigateur à jour."
+    }
+  }
+}

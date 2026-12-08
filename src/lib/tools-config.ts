@@ -167,6 +167,7 @@ export const toolsConfig: ToolCategory[] = [
     ['cobs-converter', 'binary'],
     ['html-entity-converter', 'code-xml'],
     ['srt-to-webvtt', 'file-text'],
+    ['word-frequency-counter', 'type'],
   ]),
   category('crypto', 'crypto', 'shield', [
     ['md5-hash', 'fingerprint'],

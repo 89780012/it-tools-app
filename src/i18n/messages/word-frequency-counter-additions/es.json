@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "word-frequency-counter": {
+      "name": "Contador de frecuencia de palabras",
+      "description": "Cuenta las apariciones de cada palabra en un texto y exporta la clasificación completa.",
+      "meta": {
+        "title": "Contador de frecuencia de palabras con exportación JSON",
+        "description": "Encuentra las palabras más frecuentes de un texto, consulta el total y las palabras distintas, y copia o descarga el informe completo en JSON.",
+        "keywords": "frecuencia de palabras, contador de palabras, recuento de términos, análisis de texto, exportar JSON"
+      },
+      "introduction": "Detecta términos repetidos en un borrador, comprueba cuántas veces aparece el nombre de un producto en los comentarios o prepara recuentos para un script. La tabla muestra hasta diez entradas y el informe JSON recoge todas las palabras contadas.",
+      "usage": [
+        "Pega el contenido en «Texto» o pulsa «Cargar ejemplo».",
+        "Marca «Distinguir mayúsculas y minúsculas» si quieres contar ambas formas por separado. Pulsa «Contar palabras».",
+        "Consulta la tabla y el informe JSON. Usa «Copiar» o «Descargar» para guardar el informe completo, o «Vaciar» para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué se considera una palabra?",
+          "answer": "El navegador reconoce los límites de las palabras según el idioma de la página. Solo se cuentan los segmentos con alguna letra. Los números aislados y los emojis se omiten. La división de compuestos y de textos sin espacios puede variar según los datos lingüísticos del navegador."
+        },
+        {
+          "question": "¿Cómo se tratan las variantes y los empates?",
+          "answer": "Se agrupan las formas Unicode equivalentes, como é y e con un acento combinado. Si desmarcas «Distinguir mayúsculas y minúsculas», las palabras pasan a minúsculas según el idioma de la página. Se conservan las tildes y los empates se ordenan por primera aparición."
+        }
+      ]
+    }
+  },
+  "wordFrequency": {
+    "text": "Texto",
+    "hint": "Pega hasta {limit} unidades de código UTF-16. La separación de palabras sigue el idioma de la página.",
+    "matchCase": "Distinguir mayúsculas y minúsculas",
+    "count": "Contar palabras",
+    "empty": "Cuenta las palabras del texto para ver la clasificación.",
+    "summary": "Palabras en total: {total} · Palabras distintas: {unique}",
+    "preview": "Palabras más frecuentes ({count})",
+    "word": "Palabra",
+    "occurrences": "Apariciones",
+    "output": "Informe JSON",
+    "example": "Un borrador breve. Un borrador claro. Revisa el borrador.",
+    "errors": {
+      "empty": "Escribe o pega un texto.",
+      "tooLong": "Reduce el texto a {limit} unidades de código UTF-16 como máximo.",
+      "noWords": "No se encontraron palabras con letras.",
+      "unsupported": "Este navegador no puede reconocer los límites de las palabras. Abre la herramienta en un navegador actualizado."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "tools": {
+    "word-frequency-counter": {
+      "name": "Contatore di frequenza delle parole",
+      "description": "Conta quante volte compare ogni parola nel testo incollato ed esporta la classifica completa.",
+      "meta": {
+        "title": "Contatore di frequenza delle parole con esportazione JSON",
+        "description": "Trova le parole più frequenti di un testo, consulta il totale e il numero di parole distinte, poi copia o scarica il rapporto JSON completo.",
+        "keywords": "frequenza delle parole, contatore parole, occorrenze delle parole, analisi del testo, esportazione JSON"
+      },
+      "introduction": "Individua le ripetizioni in una bozza, conta le citazioni di un prodotto nei commenti o prepara i conteggi per uno script. La tabella mostra fino a dieci voci e il rapporto JSON comprende tutte le parole conteggiate.",
+      "usage": [
+        "Incolla il contenuto in «Testo» oppure scegli «Carica esempio».",
+        "Seleziona «Distingui maiuscole e minuscole» per contare separatamente le diverse forme, quindi premi «Conta parole».",
+        "Esamina la tabella e il rapporto JSON. Usa «Copia» o «Scarica» per salvare il rapporto completo, oppure «Svuota» per azzerare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa viene considerato una parola?",
+          "answer": "Il browser individua i confini delle parole in base alla lingua della pagina. Vengono contati solo i segmenti che includono almeno una lettera. Numeri isolati ed emoji vengono saltati. La divisione delle parole composte o dei testi senza spazi può variare in base ai dati linguistici del browser."
+        },
+        {
+          "question": "Come vengono gestite le varianti e le parità?",
+          "answer": "Le forme Unicode equivalenti vengono raggruppate, per esempio una é precomposta e una e seguita da un accento combinante. Se «Distingui maiuscole e minuscole» è deselezionato, le parole passano al minuscolo secondo le regole della lingua della pagina. Gli accenti restano e, a parità di frequenza, vale l’ordine della prima comparsa."
+        }
+      ]
+    }
+  },
+  "wordFrequency": {
+    "text": "Testo",
+    "hint": "Incolla fino a {limit} unità di codice UTF-16. La suddivisione in parole segue la lingua della pagina.",
+    "matchCase": "Distingui maiuscole e minuscole",
+    "count": "Conta parole",
+    "empty": "Conta le parole nel testo per vedere la classifica.",
+    "summary": "Parole totali: {total} · Parole distinte: {unique}",
+    "preview": "Parole più frequenti ({count})",
+    "word": "Parola",
+    "occurrences": "Occorrenze",
+    "output": "Rapporto JSON",
+    "example": "Una bozza breve. Una bozza chiara. Rileggi la bozza.",
+    "errors": {
+      "empty": "Digita o incolla del testo.",
+      "tooLong": "Riduci il testo a un massimo di {limit} unità di codice UTF-16.",
+      "noWords": "Nessuna parola contenente lettere è stata trovata.",
+      "unsupported": "Questo browser non riconosce i confini delle parole. Apri lo strumento in un browser aggiornato."
+    }
+  }
+}
