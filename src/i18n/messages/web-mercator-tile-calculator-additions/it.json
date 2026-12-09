@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Calcolatore di tile Web Mercator",
+      "description": "Converti latitudine e longitudine in un tile XYZ o TMS, oppure risali ai limiti geografici di un tile.",
+      "meta": {
+        "title": "Calcolatore di tile Web Mercator per XYZ e TMS",
+        "description": "Trova il tile che contiene un punto al livello di zoom scelto. Converti le righe XYZ e TMS e salva i limiti geografici in JSON.",
+        "keywords": "calcolatore tile Web Mercator, limiti tile XYZ, conversione riga TMS, coordinate tile mappa, EPSG:3857"
+      },
+      "introduction": "Controlla gli identificativi dei tile quando analizzi i livelli di una mappa oppure ricava la copertura geografica di un tile nella cache. Il calcolatore usa la griglia quadrata Web Mercator delle comuni mappe web e mostra entrambi i numeri di riga dello stesso tile.",
+      "usage": [
+        "In Conversione scegli Da coordinate a tile o Da tile a limiti. Seleziona Carica esempio per compilare i campi e vedere il risultato.",
+        "Indica il Livello di zoom. Inserisci Longitudine e Latitudine in gradi decimali, oppure scegli uno Schema dei tile e inserisci Colonna (X) e Riga (Y). Premi Calcola.",
+        "Controlla i due identificativi e i quattro limiti. Usa Copia o Scarica per salvare il JSON, oppure Svuota per azzerare i campi."
+      ],
+      "faq": [
+        {
+          "question": "Che differenza c’è tra le righe XYZ e TMS?",
+          "answer": "XYZ conta le righe dall’alto verso sud. TMS le conta dal basso verso nord. Al livello z, la somma delle righe vale 2^z − 1. Colonna e livello di zoom coincidono nei due schemi."
+        },
+        {
+          "question": "Quali valori sono ammessi?",
+          "answer": "Lo zoom è un intero da 0 a 24. Al livello z, X e Y vanno da 0 a 2^z − 1. La longitudine va da −180° a 180°, mentre Web Mercator copre latitudini fino a circa ±85,05113°. Per le coordinate usa cifre ASCII e il punto decimale."
+        },
+        {
+          "question": "Quale tile viene scelto su un confine?",
+          "answer": "Su un confine condiviso si sceglie il tile a est o a sud. Ai bordi esterni, la longitudine di 180° e la latitudine minima ricadono nell’ultima colonna o riga. Il JSON conserva i limiti in gradi decimali senza arrotondamenti nei campi west, south, east e north."
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "Conversione",
+    "coordinatesMode": "Da coordinate a tile",
+    "tileMode": "Da tile a limiti",
+    "scheme": "Schema dei tile",
+    "xyzScheme": "XYZ (origine in alto)",
+    "tmsScheme": "TMS (origine in basso)",
+    "zoom": "Livello di zoom",
+    "zoomHint": "Inserisci un intero da 0 a {max}.",
+    "longitude": "Longitudine",
+    "latitude": "Latitudine",
+    "x": "Colonna (X)",
+    "y": "Riga (Y)",
+    "coordinateHint": "Usa gradi decimali con il punto, per esempio 139.6917.",
+    "calculate": "Calcola",
+    "empty": "Inserisci le coordinate o un identificativo per calcolare i limiti del tile.",
+    "ready": "Tile e limiti calcolati.",
+    "west": "Ovest",
+    "south": "Sud",
+    "east": "Est",
+    "north": "Nord",
+    "output": "Risultato JSON",
+    "errors": {
+      "required": "Inserisci un valore.",
+      "tooLong": "Usa al massimo {max} caratteri.",
+      "zoomRange": "Inserisci un intero da 0 a {max}.",
+      "decimal": "Inserisci un numero con il punto decimale.",
+      "longitudeRange": "La longitudine deve essere compresa tra −180° e 180°.",
+      "latitudeRange": "La latitudine deve essere compresa tra −{limit}° e {limit}°.",
+      "indexRange": "Inserisci un intero da 0 a {max} per questo livello di zoom."
+    }
+  }
+}

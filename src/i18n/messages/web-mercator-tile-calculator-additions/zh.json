@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Web Mercator 地图瓦片计算器",
+      "description": "将经纬度转换为 XYZ 或 TMS 瓦片编号，或根据瓦片编号反查地理范围。",
+      "meta": {
+        "title": "Web Mercator 地图瓦片计算器 · XYZ 与 TMS",
+        "description": "查找指定缩放级别下覆盖给定坐标的瓦片，转换 XYZ 和 TMS 行号，查看地理边界并导出 JSON。",
+        "keywords": "地图瓦片计算器, Web Mercator, 墨卡托瓦片, XYZ 瓦片范围, TMS 行号转换, EPSG:3857"
+      },
+      "introduction": "调试地图图层时可核对瓦片编号，也可以从地图缓存中的瓦片编号反查覆盖范围。工具使用常见网页地图的 Web Mercator 正方形网格，并同时显示同一瓦片的两种行号。",
+      "usage": [
+        "在「转换方式」中选择「经纬度转瓦片」或「瓦片转边界」。点击「载入示例」即可填充当前模式并查看结果。",
+        "填写「缩放级别」。输入十进制度的「经度」和「纬度」，或选择「瓦片编号规则」并填写「列号 (X)」和「行号 (Y)」，然后点击「计算」。",
+        "查看两种瓦片编号和四个边界值。点击「复制」或「下载」保存 JSON 结果，或点击「清空」重填。"
+      ],
+      "faq": [
+        {
+          "question": "XYZ 和 TMS 的行号有什么区别？",
+          "answer": "XYZ 从地图顶部向南计数，TMS 从底部向北计数。缩放级别为 z 时，两种行号之和是 2^z − 1。列号和缩放级别相同。"
+        },
+        {
+          "question": "可以输入哪些数值？",
+          "answer": "缩放级别为 0 至 24 的整数。在级别 z，X 和 Y 的取值为 0 至 2^z − 1。经度为 −180° 至 180°，Web Mercator 纬度限制约为 ±85.05113°。坐标使用半角数字和小数点。"
+        },
+        {
+          "question": "点落在瓦片边界上时如何处理？",
+          "answer": "点落在相邻瓦片的公共边界上时，选取东侧或南侧的瓦片。在网格最外缘，180° 经度和最南纬度分别归入最后一列或最后一行。导出中的 west、south、east、north 字段保存未四舍五入的十进制度边界。"
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "转换方式",
+    "coordinatesMode": "经纬度转瓦片",
+    "tileMode": "瓦片转边界",
+    "scheme": "瓦片编号规则",
+    "xyzScheme": "XYZ（从顶部计数）",
+    "tmsScheme": "TMS（从底部计数）",
+    "zoom": "缩放级别",
+    "zoomHint": "输入 0 至 {max} 的整数。",
+    "longitude": "经度",
+    "latitude": "纬度",
+    "x": "列号 (X)",
+    "y": "行号 (Y)",
+    "coordinateHint": "请输入十进制度，使用小数点，例如 139.6917。",
+    "calculate": "计算",
+    "empty": "输入经纬度或瓦片编号以计算边界。",
+    "ready": "已计算瓦片编号和边界。",
+    "west": "西界",
+    "south": "南界",
+    "east": "东界",
+    "north": "北界",
+    "output": "JSON 结果",
+    "errors": {
+      "required": "请输入数值。",
+      "tooLong": "最多输入 {max} 个字符。",
+      "zoomRange": "请输入 0 至 {max} 的整数。",
+      "decimal": "请输入十进制数并使用小数点。",
+      "longitudeRange": "经度必须在 −180° 至 180° 之间。",
+      "latitudeRange": "纬度必须在 −{limit}° 至 {limit}° 之间。",
+      "indexRange": "此缩放级别下请输入 0 至 {max} 的整数。"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Calculadora de teselas Web Mercator",
+      "description": "Convierte latitud y longitud en una tesela XYZ o TMS, o consulta los límites geográficos de una tesela.",
+      "meta": {
+        "title": "Calculadora de teselas Web Mercator para XYZ y TMS",
+        "description": "Encuentra la tesela que contiene un punto a un nivel de zoom dado. Convierte filas XYZ y TMS, consulta sus límites geográficos y exporta el resultado a JSON.",
+        "keywords": "calculadora de teselas Web Mercator, límites de tesela XYZ, convertir filas TMS, coordenadas de teselas, EPSG:3857"
+      },
+      "introduction": "Comprueba los identificadores de tesela al depurar capas de un mapa o recupera la extensión geográfica de una tesela en caché. La calculadora usa la cuadrícula cuadrada de Web Mercator, habitual en mapas web, y muestra las dos filas de la misma tesela.",
+      "usage": [
+        "En Conversión, elige De coordenadas a tesela o De tesela a límites. Usa Cargar ejemplo para rellenar el modo elegido y ver el resultado.",
+        "Indica el Nivel de zoom. Escribe la Longitud y la Latitud en grados decimales, o selecciona un Esquema de teselas e indica la Columna (X) y la Fila (Y). Pulsa Calcular.",
+        "Consulta los dos identificadores y los cuatro límites. Usa Copiar o Descargar para guardar el JSON, o Vaciar para limpiar los campos."
+      ],
+      "faq": [
+        {
+          "question": "¿En qué se diferencian las filas XYZ y TMS?",
+          "answer": "XYZ cuenta las filas hacia el sur desde el borde superior. TMS las cuenta hacia el norte desde el inferior. En el zoom z, las dos filas suman 2^z − 1. La columna y el zoom son iguales en ambos esquemas."
+        },
+        {
+          "question": "¿Qué valores se admiten?",
+          "answer": "El zoom es un entero entre 0 y 24. En el zoom z, X e Y van de 0 a 2^z − 1. La longitud va de −180° a 180° y la latitud de Web Mercator llega aproximadamente a ±85,05113°. Escribe las coordenadas con cifras ASCII y punto decimal."
+        },
+        {
+          "question": "¿Qué tesela se elige en un límite?",
+          "answer": "En un límite compartido se elige la tesela situada al este o al sur. En los bordes exteriores, la longitud de 180° y la latitud más meridional se asignan a la última columna o fila. El JSON guarda los límites sin redondear en grados decimales en west, south, east y north."
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "Conversión",
+    "coordinatesMode": "De coordenadas a tesela",
+    "tileMode": "De tesela a límites",
+    "scheme": "Esquema de teselas",
+    "xyzScheme": "XYZ (origen superior)",
+    "tmsScheme": "TMS (origen inferior)",
+    "zoom": "Nivel de zoom",
+    "zoomHint": "Introduce un entero de 0 a {max}.",
+    "longitude": "Longitud",
+    "latitude": "Latitud",
+    "x": "Columna (X)",
+    "y": "Fila (Y)",
+    "coordinateHint": "Usa grados decimales con punto, por ejemplo 139.6917.",
+    "calculate": "Calcular",
+    "empty": "Introduce coordenadas o un identificador de tesela para calcular sus límites.",
+    "ready": "Tesela y límites calculados.",
+    "west": "Oeste",
+    "south": "Sur",
+    "east": "Este",
+    "north": "Norte",
+    "output": "Resultado JSON",
+    "errors": {
+      "required": "Introduce un valor.",
+      "tooLong": "Usa como máximo {max} caracteres.",
+      "zoomRange": "Introduce un entero de 0 a {max}.",
+      "decimal": "Introduce un número con punto decimal.",
+      "longitudeRange": "La longitud debe estar entre −180° y 180°.",
+      "latitudeRange": "La latitud debe estar entre −{limit}° y {limit}°.",
+      "indexRange": "Introduce un entero de 0 a {max} para este nivel de zoom."
+    }
+  }
+}

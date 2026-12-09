@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Web Mercator Map Tile Calculator",
+      "description": "Convert latitude and longitude to an XYZ or TMS tile, or enter a tile to find its geographic bounds.",
+      "meta": {
+        "title": "Web Mercator Map Tile Calculator for XYZ and TMS",
+        "description": "Find the map tile that contains a point at a given zoom level. Convert XYZ and TMS row numbers, inspect geographic bounds and export the result as JSON.",
+        "keywords": "Web Mercator tile calculator, XYZ tile bounds, TMS Y conversion, slippy map coordinates, EPSG:3857"
+      },
+      "introduction": "Check tile addresses when debugging map layers or convert a tile from a cache into a geographic extent. The calculator uses the square Web Mercator grid shared by many web maps and gives both row numbers for the same tile.",
+      "usage": [
+        "Choose Coordinates to tile or Tile to bounds under Conversion. Use Load example to populate the selected mode and see the result.",
+        "Enter a Zoom level. Enter Longitude and Latitude in decimal degrees, or select a Tile scheme and enter Column (X) and Row (Y). Choose Calculate.",
+        "Review the two tile addresses and four bounds. Use Copy or Download to save the JSON result, or Clear to empty the fields."
+      ],
+      "faq": [
+        {
+          "question": "How do XYZ and TMS row numbers differ?",
+          "answer": "XYZ counts rows southward from the top of the map. TMS counts northward from the bottom. At zoom z the rows add up to 2^z − 1. Both schemes use the same column and zoom."
+        },
+        {
+          "question": "What values can I enter?",
+          "answer": "Zoom is a whole number from 0 to 24. At zoom z, X and Y run from 0 to 2^z − 1. Longitude runs from −180° to 180°, and Web Mercator latitude is limited to about ±85.05113°. Use ASCII digits and a decimal point for coordinates."
+        },
+        {
+          "question": "Which tile is selected on a boundary?",
+          "answer": "A point on a shared boundary goes to the tile to the east or south. At the outer edges of the grid, 180° longitude and the southern latitude limit use the last column or row. The export stores unrounded bounds in decimal degrees under west, south, east and north."
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "Conversion",
+    "coordinatesMode": "Coordinates to tile",
+    "tileMode": "Tile to bounds",
+    "scheme": "Tile scheme",
+    "xyzScheme": "XYZ (top origin)",
+    "tmsScheme": "TMS (bottom origin)",
+    "zoom": "Zoom level",
+    "zoomHint": "Enter a whole number from 0 to {max}.",
+    "longitude": "Longitude",
+    "latitude": "Latitude",
+    "x": "Column (X)",
+    "y": "Row (Y)",
+    "coordinateHint": "Use decimal degrees with a decimal point, for example 139.6917.",
+    "calculate": "Calculate",
+    "empty": "Enter coordinates or a tile address to calculate the bounds.",
+    "ready": "Tile and bounds calculated.",
+    "west": "West",
+    "south": "South",
+    "east": "East",
+    "north": "North",
+    "output": "JSON result",
+    "errors": {
+      "required": "Enter a value.",
+      "tooLong": "Use at most {max} characters.",
+      "zoomRange": "Enter a whole number from 0 to {max}.",
+      "decimal": "Enter a decimal number with a point as the decimal separator.",
+      "longitudeRange": "Longitude must be between −180° and 180°.",
+      "latitudeRange": "Latitude must be between −{limit}° and {limit}°.",
+      "indexRange": "Enter a whole number from 0 to {max} at this zoom level."
+    }
+  }
+}

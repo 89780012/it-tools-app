@@ -81,6 +81,7 @@ export const toolsConfig: ToolCategory[] = [
     ['linear-regression-calculator', 'git-compare'],
     ['coordinate-format-converter', 'map-pin'],
     ['geojson-bbox-calculator', 'map-pin'],
+    ['web-mercator-tile-calculator', 'map-pin'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Web-Mercator-Kachelrechner",
+      "description": "Wandle Längen- und Breitengrad in eine XYZ- oder TMS-Kachel um oder ermittle die Grenzen einer Kachel.",
+      "meta": {
+        "title": "Web-Mercator-Kachelrechner für XYZ und TMS",
+        "description": "Finde die Kartenkachel für einen Punkt auf einer Zoomstufe. Rechne XYZ- und TMS-Zeilen um und exportiere die geografischen Grenzen als JSON.",
+        "keywords": "Web-Mercator-Kachelrechner, XYZ-Kachelgrenzen, TMS-Zeilennummer umrechnen, Kartenkacheln, EPSG:3857"
+      },
+      "introduction": "Prüfe Kacheladressen bei der Fehlersuche in Kartenebenen oder ermittle aus einer zwischengespeicherten Kachel den abgedeckten Bereich. Der Rechner verwendet das quadratische Web-Mercator-Raster vieler Webkarten und zeigt beide Zeilennummern derselben Kachel.",
+      "usage": [
+        "Wähle unter Umrechnung Koordinaten in Kachel oder Kachel in Grenzen. Mit Beispiel laden kannst du den ausgewählten Modus ausprobieren.",
+        "Gib eine Zoomstufe an. Trage Längengrad und Breitengrad in Dezimalgrad ein oder wähle ein Kachelschema und gib Spalte (X) und Zeile (Y) an. Klicke auf Berechnen.",
+        "Prüfe beide Kacheladressen und die vier Grenzen. Speichere das JSON mit Kopieren oder Herunterladen. Mit Leeren setzt du die Felder zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie unterscheiden sich die Zeilennummern in XYZ und TMS?",
+          "answer": "XYZ zählt vom oberen Kartenrand nach Süden. TMS zählt von unten nach Norden. Auf Zoomstufe z ergibt die Summe der Zeilennummern 2^z − 1. Spalte und Zoomstufe sind in beiden Schemata gleich."
+        },
+        {
+          "question": "Welche Werte sind zulässig?",
+          "answer": "Die Zoomstufe ist eine ganze Zahl von 0 bis 24. Auf Stufe z reichen X und Y von 0 bis 2^z − 1. Der Längengrad liegt zwischen −180° und 180°, der Breitengrad in Web Mercator bei etwa ±85,05113°. Verwende ASCII-Ziffern und einen Dezimalpunkt für Koordinaten."
+        },
+        {
+          "question": "Welche Kachel wird auf einer Grenze gewählt?",
+          "answer": "Auf einer gemeinsamen Grenze wird die östliche oder südliche Kachel gewählt. Am äußeren Rasterrand gehören 180° Länge und die südlichste Breite zur letzten Spalte beziehungsweise Zeile. Die JSON-Felder west, south, east und north enthalten die ungerundeten Grenzen in Dezimalgrad."
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "Umrechnung",
+    "coordinatesMode": "Koordinaten in Kachel",
+    "tileMode": "Kachel in Grenzen",
+    "scheme": "Kachelschema",
+    "xyzScheme": "XYZ (Ursprung oben)",
+    "tmsScheme": "TMS (Ursprung unten)",
+    "zoom": "Zoomstufe",
+    "zoomHint": "Gib eine ganze Zahl von 0 bis {max} ein.",
+    "longitude": "Längengrad",
+    "latitude": "Breitengrad",
+    "x": "Spalte (X)",
+    "y": "Zeile (Y)",
+    "coordinateHint": "Verwende Dezimalgrad mit Punkt, zum Beispiel 139.6917.",
+    "calculate": "Berechnen",
+    "empty": "Gib Koordinaten oder eine Kacheladresse ein, um die Grenzen zu berechnen.",
+    "ready": "Kachel und Grenzen berechnet.",
+    "west": "West",
+    "south": "Süd",
+    "east": "Ost",
+    "north": "Nord",
+    "output": "JSON-Ergebnis",
+    "errors": {
+      "required": "Gib einen Wert ein.",
+      "tooLong": "Verwende höchstens {max} Zeichen.",
+      "zoomRange": "Gib eine ganze Zahl von 0 bis {max} ein.",
+      "decimal": "Gib eine Dezimalzahl mit Dezimalpunkt ein.",
+      "longitudeRange": "Der Längengrad muss zwischen −180° und 180° liegen.",
+      "latitudeRange": "Der Breitengrad muss zwischen −{limit}° und {limit}° liegen.",
+      "indexRange": "Gib für diese Zoomstufe eine ganze Zahl von 0 bis {max} ein."
+    }
+  }
+}

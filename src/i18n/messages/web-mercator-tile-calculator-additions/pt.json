@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Calculadora de mosaicos Web Mercator",
+      "description": "Converta latitude e longitude num mosaico XYZ ou TMS, ou descubra os limites geográficos de um mosaico.",
+      "meta": {
+        "title": "Calculadora de mosaicos Web Mercator para XYZ e TMS",
+        "description": "Encontre o mosaico que contém um ponto a um dado nível de zoom. Converta linhas XYZ e TMS e exporte os limites geográficos em JSON.",
+        "keywords": "calculadora de mosaicos Web Mercator, limites de mosaico XYZ, converter linha TMS, mosaicos de mapas, EPSG:3857"
+      },
+      "introduction": "Verifique os endereços dos mosaicos ao corrigir problemas em camadas do mapa ou obtenha a área abrangida por um mosaico em cache. A calculadora usa a grelha quadrada Web Mercator, comum nos mapas na Web, e mostra os dois números de linha do mesmo mosaico.",
+      "usage": [
+        "Em Conversão, escolha De coordenadas para mosaico ou De mosaico para limites. Use Carregar exemplo para preencher os campos e ver o resultado.",
+        "Indique o Nível de zoom. Introduza a Longitude e a Latitude em graus decimais, ou escolha um Esquema de mosaicos e preencha Coluna (X) e Linha (Y). Clique em Calcular.",
+        "Confira os dois endereços e os quatro limites. Use Copiar ou Transferir para guardar o JSON, ou Limpar para esvaziar os campos."
+      ],
+      "faq": [
+        {
+          "question": "Qual é a diferença entre as linhas XYZ e TMS?",
+          "answer": "O XYZ conta as linhas de cima para sul. O TMS conta de baixo para norte. No zoom z, os números das linhas somam 2^z − 1. A coluna e o nível de zoom são iguais."
+        },
+        {
+          "question": "Que valores posso introduzir?",
+          "answer": "O zoom é um número inteiro de 0 a 24. No zoom z, X e Y vão de 0 a 2^z − 1. A longitude vai de −180° a 180°, e a latitude na projeção Web Mercator chega aproximadamente a ±85,05113°. Use algarismos ASCII e um ponto decimal nas coordenadas."
+        },
+        {
+          "question": "Que mosaico é escolhido num limite?",
+          "answer": "Num limite partilhado, é escolhido o mosaico a leste ou a sul. Nos extremos da grelha, a longitude de 180° e a latitude mínima ficam na última coluna ou linha. O JSON guarda os limites sem arredondamento em graus decimais nos campos west, south, east e north."
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "Conversão",
+    "coordinatesMode": "De coordenadas para mosaico",
+    "tileMode": "De mosaico para limites",
+    "scheme": "Esquema de mosaicos",
+    "xyzScheme": "XYZ (origem no topo)",
+    "tmsScheme": "TMS (origem na base)",
+    "zoom": "Nível de zoom",
+    "zoomHint": "Introduza um número inteiro de 0 a {max}.",
+    "longitude": "Longitude",
+    "latitude": "Latitude",
+    "x": "Coluna (X)",
+    "y": "Linha (Y)",
+    "coordinateHint": "Use graus decimais com um ponto, por exemplo 139.6917.",
+    "calculate": "Calcular",
+    "empty": "Introduza coordenadas ou um endereço de mosaico para calcular os limites.",
+    "ready": "Mosaico e limites calculados.",
+    "west": "Oeste",
+    "south": "Sul",
+    "east": "Leste",
+    "north": "Norte",
+    "output": "Resultado em JSON",
+    "errors": {
+      "required": "Introduza um valor.",
+      "tooLong": "Use até {max} caracteres.",
+      "zoomRange": "Introduza um número inteiro de 0 a {max}.",
+      "decimal": "Introduza um número com ponto decimal.",
+      "longitudeRange": "A longitude tem de estar entre −180° e 180°.",
+      "latitudeRange": "A latitude tem de estar entre −{limit}° e {limit}°.",
+      "indexRange": "Introduza um número inteiro de 0 a {max} para este nível de zoom."
+    }
+  }
+}

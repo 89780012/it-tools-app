@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "web-mercator-tile-calculator": {
+      "name": "Calculatrice de tuiles Web Mercator",
+      "description": "Convertissez une latitude et une longitude en tuile XYZ ou TMS, ou retrouvez les limites géographiques d’une tuile.",
+      "meta": {
+        "title": "Calculatrice de tuiles Web Mercator pour XYZ et TMS",
+        "description": "Repérez la tuile qui contient un point à un niveau de zoom donné. Convertissez les lignes XYZ et TMS et exportez les limites géographiques en JSON.",
+        "keywords": "calculatrice de tuiles Web Mercator, limites de tuile XYZ, conversion ligne TMS, coordonnées de tuile, EPSG:3857"
+      },
+      "introduction": "Vérifiez les identifiants de tuiles lors du débogage de couches cartographiques ou retrouvez l’emprise d’une tuile du cache. La calculatrice utilise la grille carrée Web Mercator courante sur les cartes en ligne et donne les deux numéros de ligne de la même tuile.",
+      "usage": [
+        "Dans Conversion, sélectionnez Coordonnées vers tuile ou Tuile vers limites. Cliquez sur Charger un exemple pour remplir les champs et voir le résultat.",
+        "Indiquez le Niveau de zoom. Saisissez la Longitude et la Latitude en degrés décimaux, ou choisissez un Schéma de tuilage et indiquez la Colonne (X) et la Ligne (Y). Cliquez sur Calculer.",
+        "Vérifiez les deux identifiants et les quatre limites. Utilisez Copier ou Télécharger pour conserver le JSON, ou Vider pour effacer les champs."
+      ],
+      "faq": [
+        {
+          "question": "Quelle est la différence entre les lignes XYZ et TMS ?",
+          "answer": "XYZ compte les lignes depuis le haut de la carte vers le sud. TMS les compte depuis le bas vers le nord. Au niveau z, la somme des lignes vaut 2^z − 1. La colonne et le niveau de zoom sont identiques."
+        },
+        {
+          "question": "Quelles valeurs sont acceptées ?",
+          "answer": "Le zoom est un entier de 0 à 24. Au niveau z, X et Y vont de 0 à 2^z − 1. La longitude va de −180° à 180°, et la latitude Web Mercator est limitée à environ ±85,05113°. Utilisez des chiffres ASCII et un point décimal pour les coordonnées."
+        },
+        {
+          "question": "Quelle tuile est choisie sur une limite ?",
+          "answer": "Sur une limite commune, la tuile à l’est ou au sud est choisie. Aux bords extérieurs, la longitude 180° et la latitude minimale appartiennent à la dernière colonne ou ligne. Le JSON conserve les limites en degrés décimaux sans arrondi dans west, south, east et north."
+        }
+      ]
+    }
+  },
+  "mercatorTile": {
+    "mode": "Conversion",
+    "coordinatesMode": "Coordonnées vers tuile",
+    "tileMode": "Tuile vers limites",
+    "scheme": "Schéma de tuilage",
+    "xyzScheme": "XYZ (origine en haut)",
+    "tmsScheme": "TMS (origine en bas)",
+    "zoom": "Niveau de zoom",
+    "zoomHint": "Saisissez un entier de 0 à {max}.",
+    "longitude": "Longitude",
+    "latitude": "Latitude",
+    "x": "Colonne (X)",
+    "y": "Ligne (Y)",
+    "coordinateHint": "Utilisez des degrés décimaux avec un point, par exemple 139.6917.",
+    "calculate": "Calculer",
+    "empty": "Saisissez des coordonnées ou un identifiant de tuile pour calculer les limites.",
+    "ready": "Tuile et limites calculées.",
+    "west": "Ouest",
+    "south": "Sud",
+    "east": "Est",
+    "north": "Nord",
+    "output": "Résultat JSON",
+    "errors": {
+      "required": "Saisissez une valeur.",
+      "tooLong": "Utilisez au plus {max} caractères.",
+      "zoomRange": "Saisissez un entier de 0 à {max}.",
+      "decimal": "Saisissez un nombre avec un point décimal.",
+      "longitudeRange": "La longitude doit être comprise entre −180° et 180°.",
+      "latitudeRange": "La latitude doit être comprise entre −{limit}° et {limit}°.",
+      "indexRange": "Saisissez un entier de 0 à {max} pour ce niveau de zoom."
+    }
+  }
+}
