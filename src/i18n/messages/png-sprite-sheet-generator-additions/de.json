@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "PNG-Sprite-Sheet-Generator",
+      "description": "Ordne PNG-Sprites in einem Raster an und exportiere ein transparentes Sprite-Sheet mit Pixelkoordinaten.",
+      "meta": {
+        "title": "PNG-Sprite-Sheet-Generator mit JSON-Koordinaten",
+        "description": "Füge PNG-Sprites in Originalgröße zusammen. Lege Reihenfolge, Spalten und Abstand fest und lade das transparente PNG mit den passenden JSON-Koordinaten herunter.",
+        "keywords": "PNG-Sprite-Sheet-Generator, Sprite-Atlas, PNG zusammenfügen, Sprite-Raster, JSON-Koordinaten"
+      },
+      "introduction": "Fasse Spielgrafiken oder Oberflächensymbole in einer Bilddatei zusammen. Mit den JSON-Koordinaten kannst du einzelne Sprites auf einem Canvas zeichnen oder CSS-Hintergrundpositionen berechnen.",
+      "usage": [
+        "Wähle mit PNG-Dateien auswählen mehrere Dateien aus oder probiere mit Beispiel laden drei Sprites aus.",
+        "Ändere die Reihenfolge mit den Pfeiltasten in der Dateiliste. Lege Spalten und Abstand (px) fest und wähle Sprite-Sheet erstellen.",
+        "Wähle PNG herunterladen, um das Bild zu speichern. Unter JSON-Koordinaten speicherst du die Sprite-Rechtecke mit Kopieren oder Herunterladen. Mit Leeren setzt du die Eingaben zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden die Sprites angeordnet?",
+          "answer": "Die größte Breite und Höhe der ausgewählten Bilder bestimmen die Zellgröße. Jedes Sprite behält seine Größe und liegt links oben in seiner Zelle. Die Zellen werden von links nach rechts und von oben nach unten belegt. Der Abstand lässt zwischen den Zellen transparente Flächen."
+        },
+        {
+          "question": "Was steht in der JSON-Datei?",
+          "answer": "Jeder Eintrag enthält den ursprünglichen Dateinamen, x und y als Pixelabstände von der linken oberen Ecke des Sprite-Sheets sowie die Breite und Höhe des Sprites. Die Einträge folgen der Dateiliste. Bei animierten PNGs wird das Standardbild verwendet."
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "PNG-Dateien auswählen",
+    "limits": "Bis zu {files} PNG-Dateien, je höchstens {fileMiB} MiB und insgesamt höchstens {totalMiB} MiB. Jedes Bild darf bis zu {sourceSide} × {sourceSide} px groß sein.",
+    "order": "Sprite-Reihenfolge",
+    "moveUp": "{filename} nach oben verschieben",
+    "moveDown": "{filename} nach unten verschieben",
+    "columns": "Spalten",
+    "gap": "Abstand (px)",
+    "build": "Sprite-Sheet erstellen",
+    "building": "Sprite-Sheet wird erstellt …",
+    "empty": "Nach dem Erstellen erscheinen hier die Vorschau und die Koordinaten.",
+    "summary": "{count} Sprites · {dimensions} px",
+    "preview": "Vorschau des PNG-Sprite-Sheets",
+    "downloadPng": "PNG herunterladen",
+    "manifest": "JSON-Koordinaten",
+    "errors": {
+      "empty": "Wähle mindestens eine PNG-Datei aus.",
+      "count": "Wähle höchstens {files} PNG-Dateien aus.",
+      "fileSize": "{filename} ist größer als {fileMiB} MiB.",
+      "totalSize": "Wähle Dateien mit insgesamt höchstens {totalMiB} MiB aus.",
+      "png": "Der PNG-Dateikopf von {filename} ist ungültig oder nicht lesbar.",
+      "sourceSize": "{filename} überschreitet die Bildgrenze von {sourceSide} × {sourceSide} px.",
+      "columns": "Gib bei Spalten eine ganze Zahl von 1 bis {columns} ein.",
+      "gap": "Gib bei Abstand (px) eine ganze Zahl von 0 bis {gap} ein.",
+      "sheetSize": "Das Sprite-Sheet überschreitet {sheetSide} × {sheetSide} px. Ändere Spalten oder Abstand (px) oder wähle weniger oder kleinere Bilder aus.",
+      "decode": "Der Browser konnte {filename} nicht dekodieren. Exportiere die Datei erneut als PNG.",
+      "render": "Der Browser konnte das PNG nicht erstellen. Verwende weniger oder kleinere Sprites."
+    }
+  }
+}

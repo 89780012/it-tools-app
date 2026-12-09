@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "Gerador de folhas de sprites PNG",
+      "description": "Organize sprites PNG numa grelha e exporte uma imagem transparente com coordenadas em píxeis.",
+      "meta": {
+        "title": "Gerador de folhas de sprites PNG com coordenadas JSON",
+        "description": "Junte sprites PNG nas dimensões originais. Ajuste a ordem, as colunas e o espaçamento. Transfira o PNG transparente e as coordenadas em JSON.",
+        "keywords": "gerador de folhas de sprites, atlas de sprites, juntar PNG, grelha de sprites, coordenadas JSON"
+      },
+      "introduction": "Agrupe sprites de jogos ou ícones de interface numa só imagem. Use as coordenadas JSON para recortar cada sprite num canvas ou calcular a sua posição num fundo CSS.",
+      "usage": [
+        "Use Escolher ficheiros PNG para selecionar vários ficheiros ou Carregar exemplo para testar com três sprites.",
+        "Use as setas para alterar a ordem. Defina Colunas e Espaçamento (px) e selecione Gerar folha de sprites.",
+        "Use Transferir PNG para guardar a imagem. Em Coordenadas JSON, use Copiar ou Transferir para guardar os retângulos. Selecione Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Como são posicionados os sprites?",
+          "answer": "A maior largura e a maior altura do conjunto determinam o tamanho das células. Os sprites mantêm as dimensões originais, ficam no canto superior esquerdo da célula e preenchem a folha da esquerda para a direita e de cima para baixo. O espaçamento cria áreas transparentes entre células."
+        },
+        {
+          "question": "O que contém o ficheiro JSON?",
+          "answer": "Cada item inclui o nome original do ficheiro, as coordenadas x e y em píxeis a partir do canto superior esquerdo da folha e as dimensões do sprite. Os itens seguem a ordem da lista. Nos PNG animados, é usada a imagem predefinida."
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "Escolher ficheiros PNG",
+    "limits": "Até {files} PNG, com um máximo de {fileMiB} MiB por ficheiro e {totalMiB} MiB no total. Cada imagem pode ter até {sourceSide} × {sourceSide} px.",
+    "order": "Ordem dos sprites",
+    "moveUp": "Mover {filename} para cima",
+    "moveDown": "Mover {filename} para baixo",
+    "columns": "Colunas",
+    "gap": "Espaçamento (px)",
+    "build": "Gerar folha de sprites",
+    "building": "A gerar a folha de sprites…",
+    "empty": "A pré-visualização e as coordenadas aparecem depois de gerar a folha.",
+    "summary": "{count} sprites · {dimensions} px",
+    "preview": "Pré-visualização da folha de sprites PNG",
+    "downloadPng": "Transferir PNG",
+    "manifest": "Coordenadas JSON",
+    "errors": {
+      "empty": "Escolha pelo menos um ficheiro PNG.",
+      "count": "Escolha até {files} ficheiros PNG.",
+      "fileSize": "{filename} excede {fileMiB} MiB.",
+      "totalSize": "Escolha ficheiros com um tamanho total até {totalMiB} MiB.",
+      "png": "O cabeçalho PNG de {filename} está ilegível ou é inválido.",
+      "sourceSize": "{filename} excede o limite de {sourceSide} × {sourceSide} px por imagem.",
+      "columns": "Introduza um número inteiro entre 1 e {columns} em Colunas.",
+      "gap": "Introduza um número inteiro entre 0 e {gap} em Espaçamento (px).",
+      "sheetSize": "A folha excede {sheetSide} × {sheetSide} px. Ajuste Colunas ou Espaçamento (px), ou escolha menos imagens ou imagens mais pequenas.",
+      "decode": "O navegador não conseguiu descodificar {filename}. Experimente voltar a exportar o ficheiro como PNG.",
+      "render": "O navegador não conseguiu criar o PNG. Tente com menos sprites ou com sprites mais pequenos."
+    }
+  }
+}

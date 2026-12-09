@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "PNG 스프라이트 시트 생성기",
+      "description": "PNG 스프라이트를 격자로 배치하고 투명한 이미지와 픽셀 좌표를 내보냅니다.",
+      "meta": {
+        "title": "PNG 스프라이트 시트 생성기 및 JSON 좌표 내보내기",
+        "description": "PNG 스프라이트를 원본 크기로 합칩니다. 순서, 열 수, 간격을 조정하고 투명한 PNG와 JSON 좌표를 다운로드할 수 있습니다.",
+        "keywords": "PNG 스프라이트 시트 생성기, 스프라이트 아틀라스, PNG 합치기, 스프라이트 격자, JSON 좌표"
+      },
+      "introduction": "게임 스프라이트나 인터페이스 아이콘을 이미지 하나로 묶을 수 있습니다. JSON 좌표를 이용해 캔버스에서 개별 스프라이트를 잘라 내거나 CSS 배경 위치를 계산할 수 있습니다.",
+      "usage": [
+        "‘PNG 파일 선택’으로 여러 파일을 선택하거나 ‘예제 불러오기’로 스프라이트 세 개를 시험해 보세요.",
+        "화살표로 순서를 바꿉니다. ‘열 수’와 ‘간격(px)’을 설정한 뒤 ‘스프라이트 시트 생성’을 누르세요.",
+        "‘PNG 다운로드’로 이미지를 저장하세요. ‘JSON 좌표’ 아래의 ‘복사’ 또는 ‘다운로드’로 스프라이트의 사각형 정보를 보관할 수 있습니다. ‘비우기’를 누르면 초기화됩니다."
+      ],
+      "faq": [
+        {
+          "question": "스프라이트는 어떻게 배치되나요?",
+          "answer": "선택한 이미지 중 가장 큰 너비와 높이로 셀 크기를 정합니다. 스프라이트는 원본 크기 그대로 셀의 왼쪽 위에 놓이며 왼쪽에서 오른쪽으로, 위에서 아래로 채워집니다. 셀 사이 간격은 투명합니다."
+        },
+        {
+          "question": "JSON 파일에는 무엇이 들어 있나요?",
+          "answer": "각 항목에는 원래 파일 이름, 시트 왼쪽 위를 기준으로 한 픽셀 좌표 x와 y, 스프라이트의 너비와 높이가 들어 있습니다. 항목 순서는 파일 목록과 같습니다. 애니메이션 PNG는 기본 이미지를 사용합니다."
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "PNG 파일 선택",
+    "limits": "PNG는 최대 {files}개, 파일당 {fileMiB} MiB, 전체 {totalMiB} MiB까지 선택할 수 있습니다. 각 이미지는 최대 {sourceSide} × {sourceSide} px입니다.",
+    "order": "스프라이트 순서",
+    "moveUp": "{filename} 위로 이동",
+    "moveDown": "{filename} 아래로 이동",
+    "columns": "열 수",
+    "gap": "간격(px)",
+    "build": "스프라이트 시트 생성",
+    "building": "스프라이트 시트 생성 중…",
+    "empty": "시트를 생성하면 미리보기와 좌표가 표시됩니다.",
+    "summary": "스프라이트 {count}개 · {dimensions} px",
+    "preview": "PNG 스프라이트 시트 미리보기",
+    "downloadPng": "PNG 다운로드",
+    "manifest": "JSON 좌표",
+    "errors": {
+      "empty": "PNG 파일을 하나 이상 선택하세요.",
+      "count": "PNG 파일은 최대 {files}개까지 선택할 수 있습니다.",
+      "fileSize": "{filename}의 크기가 {fileMiB} MiB를 초과합니다.",
+      "totalSize": "합계가 {totalMiB} MiB 이하인 파일을 선택하세요.",
+      "png": "{filename}의 PNG 헤더가 잘못되었거나 읽을 수 없습니다.",
+      "sourceSize": "{filename}의 크기가 이미지당 한도인 {sourceSide} × {sourceSide} px를 초과합니다.",
+      "columns": "‘열 수’에 1부터 {columns}까지의 정수를 입력하세요.",
+      "gap": "‘간격(px)’에 0부터 {gap}까지의 정수를 입력하세요.",
+      "sheetSize": "시트가 {sheetSide} × {sheetSide} px를 초과합니다. ‘열 수’나 ‘간격(px)’을 조정하거나 이미지 개수 또는 크기를 줄이세요.",
+      "decode": "브라우저가 {filename}을 디코딩하지 못했습니다. PNG로 다시 내보내 보세요.",
+      "render": "브라우저가 PNG를 만들지 못했습니다. 이미지 개수나 크기를 줄여 다시 시도하세요."
+    }
+  }
+}

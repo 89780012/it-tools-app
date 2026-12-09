@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "Générateur de planches de sprites PNG",
+      "description": "Disposez des sprites PNG sur une grille et exportez une planche transparente avec les coordonnées en pixels.",
+      "meta": {
+        "title": "Générateur de planches de sprites PNG et coordonnées JSON",
+        "description": "Assemblez vos sprites PNG à leur taille d’origine. Réglez l’ordre, le nombre de colonnes et l’espacement, puis téléchargez le PNG transparent et ses coordonnées JSON.",
+        "keywords": "générateur de planches de sprites, atlas de sprites, assembler des PNG, grille de sprites, coordonnées JSON"
+      },
+      "introduction": "Regroupez des sprites de jeu ou des icônes d’interface dans une image. Les coordonnées JSON permettent d’extraire chaque sprite sur un canevas ou de calculer sa position en arrière-plan CSS.",
+      "usage": [
+        "Utilisez « Choisir des fichiers PNG » pour sélectionner un lot, ou « Charger un exemple » pour essayer avec trois sprites.",
+        "Modifiez l’ordre à l’aide des flèches. Réglez « Colonnes » et « Espacement (px) », puis cliquez sur « Créer la planche de sprites ».",
+        "Utilisez « Télécharger le PNG » pour enregistrer l’image. Sous « Coordonnées JSON », choisissez « Copier » ou « Télécharger » pour garder les rectangles. « Vider » réinitialise l’outil."
+      ],
+      "faq": [
+        {
+          "question": "Comment les sprites sont-ils placés ?",
+          "answer": "La largeur et la hauteur maximales du lot définissent la taille des cellules. Chaque sprite garde sa taille et se place dans le coin supérieur gauche de sa cellule. La grille se remplit de gauche à droite et de haut en bas. Les espaces entre les cellules sont transparents."
+        },
+        {
+          "question": "Que contient le fichier JSON ?",
+          "answer": "Chaque entrée contient le nom de fichier d’origine, les coordonnées x et y en pixels depuis le coin supérieur gauche de la planche et les dimensions du sprite. Les entrées suivent l’ordre de la liste. Pour un PNG animé, la planche utilise son image par défaut."
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "Choisir des fichiers PNG",
+    "limits": "Jusqu’à {files} PNG, avec {fileMiB} Mio par fichier et {totalMiB} Mio au total. Chaque image peut mesurer jusqu’à {sourceSide} × {sourceSide} px.",
+    "order": "Ordre des sprites",
+    "moveUp": "Monter {filename}",
+    "moveDown": "Descendre {filename}",
+    "columns": "Colonnes",
+    "gap": "Espacement (px)",
+    "build": "Créer la planche de sprites",
+    "building": "Création de la planche de sprites…",
+    "empty": "L’aperçu et les coordonnées s’affichent après la création de la planche.",
+    "summary": "{count} sprites · {dimensions} px",
+    "preview": "Aperçu de la planche de sprites PNG",
+    "downloadPng": "Télécharger le PNG",
+    "manifest": "Coordonnées JSON",
+    "errors": {
+      "empty": "Choisissez au moins un fichier PNG.",
+      "count": "Choisissez au maximum {files} fichiers PNG.",
+      "fileSize": "{filename} dépasse {fileMiB} Mio.",
+      "totalSize": "Choisissez des fichiers dont la taille totale ne dépasse pas {totalMiB} Mio.",
+      "png": "L’en-tête PNG de {filename} est illisible ou invalide.",
+      "sourceSize": "{filename} dépasse la limite de {sourceSide} × {sourceSide} px par image.",
+      "columns": "Saisissez un entier de 1 à {columns} dans « Colonnes ».",
+      "gap": "Saisissez un entier de 0 à {gap} dans « Espacement (px) ».",
+      "sheetSize": "La planche dépasse {sheetSide} × {sheetSide} px. Ajustez « Colonnes » ou « Espacement (px) », ou choisissez moins d’images ou des images plus petites.",
+      "decode": "Le navigateur n’a pas pu décoder {filename}. Essayez de réexporter le fichier au format PNG.",
+      "render": "Le navigateur n’a pas pu créer le PNG. Réessayez avec moins de sprites ou des sprites plus petits."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "PNG スプライトシート作成",
+      "description": "複数の PNG を格子状に並べ、背景が透明なスプライトシートとピクセル座標を出力します。",
+      "meta": {
+        "title": "PNG スプライトシート作成と JSON 座標出力",
+        "description": "PNG 素材を元の大きさで結合します。順序、列数、間隔を調整し、背景が透明な PNG と JSON 座標をダウンロードできます。",
+        "keywords": "PNG スプライトシート, スプライトアトラス, PNG 結合, スプライト配置, JSON 座標"
+      },
+      "introduction": "ゲーム用の素材や画面のアイコンを 1 枚の画像にまとめられます。JSON 座標を使って Canvas 上で各素材を切り出したり、CSS の背景位置を計算したりできます。",
+      "usage": [
+        "「PNG ファイルを選択」で素材をまとめて選びます。「サンプルを読み込む」を選ぶと、3 枚の素材で試せます。",
+        "矢印で順序を変更し、「列数」と「間隔（px）」を設定してから「スプライトシートを作成」を選びます。",
+        "「PNG をダウンロード」で画像を保存します。「JSON 座標」の下にある「コピー」または「ダウンロード」で各素材の矩形情報を保存できます。「クリア」で初期状態に戻ります。"
+      ],
+      "faq": [
+        {
+          "question": "スプライトはどのように配置されますか？",
+          "answer": "素材の最大の幅と高さからセルの大きさを決めます。各素材を原寸のままセルの左上に置き、左から右、上から下の順に並べます。セル間の余白は透明になります。"
+        },
+        {
+          "question": "JSON ファイルには何が含まれますか？",
+          "answer": "元のファイル名、シート左上からのピクセル座標 x と y、素材の幅と高さが、ファイル一覧と同じ順序で記録されます。アニメーション PNG では既定の画像を使用します。"
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "PNG ファイルを選択",
+    "limits": "PNG は最大 {files} 枚、1 ファイルあたり {fileMiB} MiB、合計 {totalMiB} MiB まで。各素材の大きさは最大 {sourceSide} × {sourceSide} px です。",
+    "order": "スプライトの順序",
+    "moveUp": "{filename} を上へ移動",
+    "moveDown": "{filename} を下へ移動",
+    "columns": "列数",
+    "gap": "間隔（px）",
+    "build": "スプライトシートを作成",
+    "building": "スプライトシートを作成中…",
+    "empty": "シートを作成すると、プレビューと座標が表示されます。",
+    "summary": "素材 {count} 枚 · {dimensions} px",
+    "preview": "PNG スプライトシートのプレビュー",
+    "downloadPng": "PNG をダウンロード",
+    "manifest": "JSON 座標",
+    "errors": {
+      "empty": "PNG ファイルを 1 つ以上選択してください。",
+      "count": "PNG ファイルは {files} 個まで選択できます。",
+      "fileSize": "{filename} は {fileMiB} MiB を超えています。",
+      "totalSize": "合計 {totalMiB} MiB 以下のファイルを選択してください。",
+      "png": "{filename} の PNG ヘッダーが無効か、読み取れません。",
+      "sourceSize": "{filename} は 1 枚あたりの上限 {sourceSide} × {sourceSide} px を超えています。",
+      "columns": "「列数」には 1 から {columns} までの整数を入力してください。",
+      "gap": "「間隔（px）」には 0 から {gap} までの整数を入力してください。",
+      "sheetSize": "シートが {sheetSide} × {sheetSide} px を超えます。「列数」や「間隔（px）」を調整するか、枚数や画像の大きさを減らしてください。",
+      "decode": "ブラウザーが {filename} をデコードできませんでした。PNG として書き出し直してください。",
+      "render": "ブラウザーが PNG を作成できませんでした。素材の枚数や大きさを減らして再試行してください。"
+    }
+  }
+}

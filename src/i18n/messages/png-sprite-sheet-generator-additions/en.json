@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "PNG Sprite Sheet Generator",
+      "description": "Arrange PNG sprites in a grid and export a transparent sheet with pixel coordinates.",
+      "meta": {
+        "title": "PNG Sprite Sheet Generator with JSON Coordinates",
+        "description": "Combine PNG sprites at their original size. Change the order, columns and spacing, then download the transparent PNG and its JSON coordinates.",
+        "keywords": "PNG sprite sheet generator, sprite atlas, combine PNG sprites, sprite grid, JSON coordinates"
+      },
+      "introduction": "Pack game sprites or UI icons into a single image. Use the JSON coordinates to extract individual sprites in a canvas renderer or to calculate CSS background positions.",
+      "usage": [
+        "Use Choose PNG files to select a batch, or use Load example to try three sprites.",
+        "Use the arrows to change the order. Set Columns and Gap (px), then select Build sprite sheet.",
+        "Use Download PNG to save the image. Use Copy or Download below JSON coordinates to keep the corresponding sprite rectangles. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How are sprites positioned?",
+          "answer": "The largest width and height in the batch define the cell size. Sprites stay at their original size, aligned to the top left of each cell, and fill the sheet from left to right and top to bottom. The gap adds transparent space between cells."
+        },
+        {
+          "question": "What is in the JSON file?",
+          "answer": "Each sprite entry has its original filename, x and y measured in pixels from the top left of the sheet, and its own width and height. Entries follow the order shown in the file list. For animated PNG files, the sheet uses the default image."
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "Choose PNG files",
+    "limits": "Up to {files} PNGs, {fileMiB} MiB per file and {totalMiB} MiB in total. Each source can be up to {sourceSide} × {sourceSide} px.",
+    "order": "Sprite order",
+    "moveUp": "Move {filename} up",
+    "moveDown": "Move {filename} down",
+    "columns": "Columns",
+    "gap": "Gap (px)",
+    "build": "Build sprite sheet",
+    "building": "Building sprite sheet…",
+    "empty": "The preview and coordinates appear after you build the sheet.",
+    "summary": "{count} sprites · {dimensions} px",
+    "preview": "PNG sprite sheet preview",
+    "downloadPng": "Download PNG",
+    "manifest": "JSON coordinates",
+    "errors": {
+      "empty": "Choose at least one PNG file.",
+      "count": "Choose up to {files} PNG files.",
+      "fileSize": "{filename} exceeds {fileMiB} MiB.",
+      "totalSize": "Choose files totaling {totalMiB} MiB or less.",
+      "png": "{filename} has an unreadable or invalid PNG header.",
+      "sourceSize": "{filename} exceeds the {sourceSide} × {sourceSide} px source limit.",
+      "columns": "Enter a whole number from 1 to {columns} for Columns.",
+      "gap": "Enter a whole number from 0 to {gap} for Gap (px).",
+      "sheetSize": "The sheet exceeds {sheetSide} × {sheetSide} px. Adjust Columns or Gap (px), or choose fewer or smaller images.",
+      "decode": "The browser could not decode {filename}. Try re-exporting it as a PNG.",
+      "render": "The browser could not create the PNG. Try a smaller set of sprites."
+    }
+  }
+}

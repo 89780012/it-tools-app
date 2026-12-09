@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "PNG 精灵图生成器",
+      "description": "将多张 PNG 素材排成网格，导出透明底精灵图和像素坐标。",
+      "meta": {
+        "title": "PNG 精灵图生成器与 JSON 坐标导出",
+        "description": "按原尺寸合并 PNG 素材，调整顺序、列数和间距，下载透明底 PNG 并导出对应的 JSON 坐标。",
+        "keywords": "PNG 精灵图生成器, 雪碧图, PNG 拼接, 游戏素材图集, JSON 坐标"
+      },
+      "introduction": "把游戏角色素材或界面图标打包到一张图片里。借助导出的坐标，可以在 Canvas 中截取单张素材，也可以计算 CSS 背景定位。",
+      "usage": [
+        "点击「选择 PNG 文件」批量选择素材，或点击「载入示例」试用三张素材。",
+        "用箭头调整素材顺序，设置「列数」和「间距（像素）」，再点击「生成精灵图」。",
+        "点击「下载 PNG」保存图片。在「JSON 坐标」下点击「复制」或「下载」，保存对应的素材矩形。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "素材如何排列？",
+          "answer": "单元格的宽和高分别取自这批素材中的最大宽度和最大高度。素材保持原尺寸，贴齐单元格左上角，按从左到右、从上到下的顺序排列。间距在单元格之间留出透明区域。"
+        },
+        {
+          "question": "JSON 文件包含什么？",
+          "answer": "每项记录原文件名、从精灵图左上角起算的像素坐标 x 和 y，以及素材自身的宽高。记录顺序和文件列表一致。对于动画 PNG，精灵图使用其默认图像。"
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "选择 PNG 文件",
+    "limits": "最多选择 {files} 张 PNG，单个文件不超过 {fileMiB} MiB，合计不超过 {totalMiB} MiB。单张素材最大为 {sourceSide} × {sourceSide} 像素。",
+    "order": "素材顺序",
+    "moveUp": "上移 {filename}",
+    "moveDown": "下移 {filename}",
+    "columns": "列数",
+    "gap": "间距（像素）",
+    "build": "生成精灵图",
+    "building": "正在生成精灵图…",
+    "empty": "生成精灵图后，这里会显示预览和坐标。",
+    "summary": "{count} 张素材 · {dimensions} 像素",
+    "preview": "PNG 精灵图预览",
+    "downloadPng": "下载 PNG",
+    "manifest": "JSON 坐标",
+    "errors": {
+      "empty": "请选择至少一个 PNG 文件。",
+      "count": "最多可选择 {files} 个 PNG 文件。",
+      "fileSize": "{filename} 超过 {fileMiB} MiB。",
+      "totalSize": "文件总大小需在 {totalMiB} MiB 以内。",
+      "png": "{filename} 的 PNG 文件头无效或无法读取。",
+      "sourceSize": "{filename} 超过单张素材 {sourceSide} × {sourceSide} 像素的限制。",
+      "columns": "请为「列数」输入 1 到 {columns} 之间的整数。",
+      "gap": "请为「间距（像素）」输入 0 到 {gap} 之间的整数。",
+      "sheetSize": "精灵图超过 {sheetSide} × {sheetSide} 像素。请调整「列数」或「间距（像素）」，或者减少素材数量或尺寸。",
+      "decode": "浏览器无法解码 {filename}。请尝试将它重新导出为 PNG。",
+      "render": "浏览器无法生成 PNG。请用更少或更小的素材重试。"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "png-sprite-sheet-generator": {
+      "name": "Generatore di sprite sheet PNG",
+      "description": "Disponi gli sprite PNG in una griglia ed esporta un’immagine trasparente con le coordinate in pixel.",
+      "meta": {
+        "title": "Generatore di sprite sheet PNG con coordinate JSON",
+        "description": "Unisci gli sprite PNG con le dimensioni originali. Modifica ordine, colonne e spaziatura, poi scarica il PNG trasparente e le coordinate JSON.",
+        "keywords": "generatore sprite sheet, atlante di sprite, unire PNG, griglia di sprite, coordinate JSON"
+      },
+      "introduction": "Raggruppa le immagini di un gioco o le icone di un’interfaccia in un solo file. Usa le coordinate JSON per ritagliare i singoli sprite su un canvas o calcolare le posizioni degli sfondi CSS.",
+      "usage": [
+        "Usa Scegli file PNG per selezionare un gruppo di file, oppure Carica esempio per provare tre sprite.",
+        "Usa le frecce per cambiare l’ordine. Imposta Colonne e Spaziatura (px), poi seleziona Crea sprite sheet.",
+        "Usa Scarica PNG per salvare l’immagine. Usa Copia o Scarica sotto Coordinate JSON per salvare i rettangoli degli sprite. Seleziona Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono posizionati gli sprite?",
+          "answer": "La larghezza e l’altezza massime del gruppo determinano le dimensioni delle celle. Ogni sprite mantiene le dimensioni originali e si allinea in alto a sinistra nella propria cella. La griglia si riempie da sinistra a destra e dall’alto in basso. Lo spazio tra le celle rimane trasparente."
+        },
+        {
+          "question": "Che cosa contiene il file JSON?",
+          "answer": "Ogni voce riporta il nome originale del file, le coordinate x e y in pixel dall’angolo superiore sinistro dello sprite sheet e le dimensioni dello sprite. Le voci seguono l’ordine dell’elenco. Per i PNG animati viene usata l’immagine predefinita."
+        }
+      ]
+    }
+  },
+  "pngSpriteSheet": {
+    "chooseFiles": "Scegli file PNG",
+    "limits": "Fino a {files} PNG, per un massimo di {fileMiB} MiB per file e {totalMiB} MiB complessivi. Ogni immagine può misurare fino a {sourceSide} × {sourceSide} px.",
+    "order": "Ordine degli sprite",
+    "moveUp": "Sposta {filename} in alto",
+    "moveDown": "Sposta {filename} in basso",
+    "columns": "Colonne",
+    "gap": "Spaziatura (px)",
+    "build": "Crea sprite sheet",
+    "building": "Creazione dello sprite sheet…",
+    "empty": "L’anteprima e le coordinate vengono mostrate dopo aver creato lo sprite sheet.",
+    "summary": "{count} sprite · {dimensions} px",
+    "preview": "Anteprima dello sprite sheet PNG",
+    "downloadPng": "Scarica PNG",
+    "manifest": "Coordinate JSON",
+    "errors": {
+      "empty": "Scegli almeno un file PNG.",
+      "count": "Scegli al massimo {files} file PNG.",
+      "fileSize": "{filename} supera {fileMiB} MiB.",
+      "totalSize": "Scegli file per un totale non superiore a {totalMiB} MiB.",
+      "png": "L’intestazione PNG di {filename} è illeggibile o non valida.",
+      "sourceSize": "{filename} supera il limite di {sourceSide} × {sourceSide} px per immagine.",
+      "columns": "Inserisci un numero intero da 1 a {columns} in Colonne.",
+      "gap": "Inserisci un numero intero da 0 a {gap} in Spaziatura (px).",
+      "sheetSize": "Lo sprite sheet supera {sheetSide} × {sheetSide} px. Modifica Colonne o Spaziatura (px), oppure scegli meno immagini o immagini più piccole.",
+      "decode": "Il browser non ha potuto decodificare {filename}. Prova a esportare di nuovo il file in PNG.",
+      "render": "Il browser non ha potuto creare il PNG. Riprova con meno sprite o con sprite più piccoli."
+    }
+  }
+}

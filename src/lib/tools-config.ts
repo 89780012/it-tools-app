@@ -133,6 +133,7 @@ export const toolsConfig: ToolCategory[] = [
     ['smpte-timecode-converter', 'clock-8'],
     ['png-chunk-inspector', 'file-input'],
     ['wav-file-inspector', 'file-input'],
+    ['png-sprite-sheet-generator', 'grid-3x3'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],
