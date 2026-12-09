@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "Calcolatore del riquadro di delimitazione GeoJSON",
+      "description": "Calcola il riquadro di delimitazione 2D dalle coordinate GeoJSON ed esportalo come array JSON.",
+      "meta": {
+        "title": "Calcolatore online del riquadro GeoJSON (bbox)",
+        "description": "Incolla una geometria, una Feature o una FeatureCollection GeoJSON per calcolarne il bbox. Confronta i limiti di longitudine all’antimeridiano e copia o scarica l’array JSON.",
+        "keywords": "riquadro di delimitazione GeoJSON, calcolo bbox GeoJSON, estensione mappa, limiti coordinate, antimeridiano"
+      },
+      "introduction": "Verifica l’estensione dei dati geografici prima di inquadrare una mappa o compilare il campo bbox di un GeoJSON. Il calcolatore esamina i vertici di tutte le geometrie, anche nelle raccolte annidate, e mostra i limiti a ovest, sud, est e nord.",
+      "usage": [
+        "Incolla una geometria, una Feature o una FeatureCollection in Dati GeoJSON, oppure usa Carica esempio per provare con punti vicini all’antimeridiano.",
+        "Seleziona Calcola limiti. Attiva Intervallo minimo di longitudine per confrontare un riquadro che può attraversare il meridiano di 180°.",
+        "Controlla i quattro limiti e usa Copia o Scarica per salvare l’Array bbox. Premi Svuota per azzerare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "In che ordine vanno le coordinate?",
+          "answer": "Ogni posizione inizia con longitudine e latitudine in gradi decimali. L’altitudine è un terzo valore facoltativo. Il risultato 2D segue sempre l’ordine [ovest, sud, est, nord], anche se i dati contengono l’altitudine."
+        },
+        {
+          "question": "Quando è utile l’intervallo minimo di longitudine?",
+          "answer": "Per punti vicini all’antimeridiano o geometrie già divise su quel meridiano, evita che il riquadro copra quasi tutto il globo. Se il limite ovest supera quello est, il riquadro attraversa i 180°. Il calcolo usa i vertici. Per forme volutamente molto estese, mantieni l’impostazione predefinita."
+        },
+        {
+          "question": "Come vengono gestiti le geometrie vuote e i bbox esistenti?",
+          "answer": "I limiti vengono ricalcolati dalle coordinate, saltando le geometrie vuote e le Feature con geometry null. Le proprietà e i campi bbox esistenti vengono ignorati. Per gli anelli dei poligoni vengono controllate lunghezza e chiusura."
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "Dati GeoJSON",
+    "hint": "Incolla fino a {limit} unità di codice UTF-16. Usa longitudine e latitudine in gradi decimali, in quest’ordine.",
+    "shortest": "Intervallo minimo di longitudine",
+    "modeHint": "Consente al riquadro di attraversare i 180° per coprire tutti i vertici con il minimo intervallo di longitudine.",
+    "calculate": "Calcola limiti",
+    "empty": "Calcola i limiti per vedere l’estensione geografica.",
+    "positions": "Posizioni lette: {count}",
+    "crosses": "Il riquadro attraversa l’antimeridiano.",
+    "west": "Ovest",
+    "south": "Sud",
+    "east": "Est",
+    "north": "Nord",
+    "output": "Array bbox",
+    "errors": {
+      "empty": "Incolla o digita i dati GeoJSON.",
+      "tooLong": "Riduci il testo a un massimo di {limit} unità di codice UTF-16.",
+      "json": "Verifica che i dati siano JSON valido.",
+      "object": "È richiesto un oggetto GeoJSON.",
+      "type": "Qui è richiesto un tipo GeoJSON supportato.",
+      "array": "È richiesto un array.",
+      "position": "Una posizione deve contenere due o tre numeri finiti.",
+      "longitude": "La longitudine deve essere compresa tra −180° e 180°.",
+      "latitude": "La latitudine deve essere compresa tra −90° e 90°.",
+      "line": "Una linea richiede almeno due posizioni.",
+      "ringLength": "Un poligono non vuoto richiede un anello di almeno quattro posizioni.",
+      "ringClosed": "La prima e l’ultima posizione dell’anello devono coincidere.",
+      "depth": "Usa al massimo {depth} livelli di GeometryCollection.",
+      "noPositions": "Il GeoJSON non contiene posizioni."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "Calculadora de limites GeoJSON",
+      "description": "Calcula a caixa envolvente 2D a partir de coordenadas GeoJSON e exporta-a como uma matriz JSON.",
+      "meta": {
+        "title": "Calculadora de caixa envolvente GeoJSON online",
+        "description": "Cola uma geometria, uma Feature ou uma FeatureCollection GeoJSON para calcular a bbox. Compara os limites de longitude junto ao antimeridiano e copia ou transfere a matriz JSON.",
+        "keywords": "caixa envolvente GeoJSON, cálculo bbox GeoJSON, extensão do mapa, limites de coordenadas, antimeridiano"
+      },
+      "introduction": "Verifica a extensão dos dados geográficos antes de ajustar o enquadramento de um mapa ou preencher o campo bbox de um GeoJSON. A calculadora percorre os vértices de todas as geometrias, incluindo as de coleções aninhadas, e mostra os limites a oeste, sul, este e norte.",
+      "usage": [
+        "Cola uma geometria, uma Feature ou uma FeatureCollection em Dados GeoJSON. Para experimentar pontos perto do antimeridiano, escolhe Carregar exemplo.",
+        "Seleciona Calcular limites. Ativa Menor amplitude de longitude para comparar com uma caixa que pode atravessar os 180°.",
+        "Confere os quatro limites. Usa Copiar ou Transferir para guardar a Matriz bbox e Limpar para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Em que ordem se escrevem as coordenadas?",
+          "answer": "Cada posição começa pela longitude e pela latitude em graus decimais. Um terceiro valor pode indicar a altitude. A ordem do resultado 2D é sempre [oeste, sul, este, norte], mesmo que os dados incluam altitude."
+        },
+        {
+          "question": "Quando devo usar a menor amplitude de longitude?",
+          "answer": "Para pontos perto do antimeridiano ou geometrias já divididas nesse meridiano, esta opção evita uma caixa que abranja quase todo o globo. Se o limite oeste for maior do que o limite este, a caixa atravessa os 180°. O cálculo usa os vértices. Para formas que abrangem propositadamente uma grande extensão, mantém a opção predefinida."
+        },
+        {
+          "question": "O que acontece às geometrias vazias e às bbox existentes?",
+          "answer": "A ferramenta recalcula os limites a partir das coordenadas e salta as geometrias vazias e as Feature com geometry null. Ignora as propriedades e os campos bbox existentes. Nos anéis dos polígonos, verifica o comprimento e se o anel está fechado."
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "Dados GeoJSON",
+    "hint": "Cola até {limit} unidades de código UTF-16. Indica a longitude e a latitude em graus decimais, por esta ordem.",
+    "shortest": "Menor amplitude de longitude",
+    "modeHint": "Permite que a caixa atravesse os 180° para abranger todos os vértices com a menor amplitude de longitude.",
+    "calculate": "Calcular limites",
+    "empty": "Calcula os limites para veres a extensão geográfica.",
+    "positions": "Posições lidas: {count}",
+    "crosses": "A caixa envolvente atravessa o antimeridiano.",
+    "west": "Oeste",
+    "south": "Sul",
+    "east": "Este",
+    "north": "Norte",
+    "output": "Matriz bbox",
+    "errors": {
+      "empty": "Cola ou escreve dados GeoJSON.",
+      "tooLong": "Reduz os dados de entrada para um máximo de {limit} unidades de código UTF-16.",
+      "json": "Confirma que os dados são JSON válido.",
+      "object": "É necessário um objeto GeoJSON.",
+      "type": "É necessário um tipo GeoJSON suportado.",
+      "array": "É necessária uma matriz.",
+      "position": "Uma posição tem de incluir dois ou três números finitos.",
+      "longitude": "A longitude tem de estar entre −180° e 180°.",
+      "latitude": "A latitude tem de estar entre −90° e 90°.",
+      "line": "Uma linha tem de ter pelo menos duas posições.",
+      "ringLength": "Um polígono não vazio tem de ter um anel com pelo menos quatro posições.",
+      "ringClosed": "A primeira e a última posição do anel têm de coincidir.",
+      "depth": "Usa no máximo {depth} níveis de GeometryCollection.",
+      "noPositions": "O GeoJSON não contém posições."
+    }
+  }
+}

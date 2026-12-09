@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "GeoJSON-Begrenzungsrahmen berechnen",
+      "description": "Berechne aus GeoJSON-Koordinaten einen zweidimensionalen Begrenzungsrahmen und exportiere ihn als JSON-Array.",
+      "meta": {
+        "title": "Online-Rechner für GeoJSON-Begrenzungsrahmen",
+        "description": "Berechne die bbox einer GeoJSON-Geometrie, eines Features oder einer FeatureCollection. Vergleiche Längengrenzen am Antimeridian und kopiere oder lade das JSON-Array herunter.",
+        "keywords": "GeoJSON-Begrenzungsrahmen, GeoJSON-bbox, Kartenausschnitt, Koordinatengrenzen, Antimeridian"
+      },
+      "introduction": "Ermittle die Ausdehnung geografischer Daten, bevor du den Kartenausschnitt einstellst oder das Feld bbox in GeoJSON ergänzt. Der Rechner erfasst die Stützpunkte aller Geometrien in verschachtelten Sammlungen und zeigt die Grenzen nach Westen, Süden, Osten und Norden.",
+      "usage": [
+        "Füge eine Geometrie, ein Feature oder eine FeatureCollection in GeoJSON-Eingabe ein. Mit Beispiel laden kannst du Punkte nahe dem Antimeridian ausprobieren.",
+        "Wähle Grenzen berechnen. Aktiviere Kürzeste Längenspanne, um einen Rahmen zu vergleichen, der über 180° reichen kann.",
+        "Prüfe die vier Grenzen. Speichere das Bbox-Array mit Kopieren oder Herunterladen. Mit Leeren setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "In welcher Reihenfolge stehen die Koordinaten?",
+          "answer": "Eine Position beginnt mit dem Längengrad und dem Breitengrad in Dezimalgrad. Optional folgt die Höhe. Das zweidimensionale Ergebnis hat stets die Reihenfolge [West, Süd, Ost, Nord], auch wenn die Eingabe Höhen enthält."
+        },
+        {
+          "question": "Wann ist die kürzeste Längenspanne sinnvoll?",
+          "answer": "Bei Punkten in der Nähe des Antimeridians und Geometrien, die dort geteilt wurden, vermeidet die kürzeste Spanne einen fast weltweiten Rahmen. Ist West größer als Ost, überschreitet der Rahmen 180°. Die Berechnung verwendet die Stützpunkte. Für Formen mit absichtlich großer Ausdehnung empfiehlt sich die Standardeinstellung."
+        },
+        {
+          "question": "Wie werden leere Geometrien und vorhandene bbox-Werte behandelt?",
+          "answer": "Die Grenzen werden aus den Koordinaten neu berechnet. Leere Geometrien sowie Features mit geometry null werden übersprungen. Vorhandene bbox-Werte und Eigenschaften werden ignoriert. Bei Polygonringen prüft der Rechner die Länge und den Ringschluss."
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "GeoJSON-Eingabe",
+    "hint": "Füge bis zu {limit} UTF-16-Codeeinheiten ein. Verwende zuerst den Längen-, dann den Breitengrad in Dezimalgrad.",
+    "shortest": "Kürzeste Längenspanne",
+    "modeHint": "Der Begrenzungsrahmen darf 180° überschreiten, um alle Stützpunkte mit der kleinsten Längenspanne abzudecken.",
+    "calculate": "Grenzen berechnen",
+    "empty": "Berechne die Grenzen, um die geografische Ausdehnung zu sehen.",
+    "positions": "Gelesene Positionen: {count}",
+    "crosses": "Der Begrenzungsrahmen überschreitet den Antimeridian.",
+    "west": "West",
+    "south": "Süd",
+    "east": "Ost",
+    "north": "Nord",
+    "output": "Bbox-Array",
+    "errors": {
+      "empty": "Füge GeoJSON ein oder gib es ein.",
+      "tooLong": "Kürze die Eingabe auf höchstens {limit} UTF-16-Codeeinheiten.",
+      "json": "Prüfe, ob die Eingabe gültiges JSON ist.",
+      "object": "Hier wird ein GeoJSON-Objekt erwartet.",
+      "type": "Hier wird ein unterstützter GeoJSON-Typ erwartet.",
+      "array": "Hier wird ein Array erwartet.",
+      "position": "Eine Position braucht zwei oder drei endliche Zahlen.",
+      "longitude": "Der Längengrad muss zwischen −180° und 180° liegen.",
+      "latitude": "Der Breitengrad muss zwischen −90° und 90° liegen.",
+      "line": "Eine Linie braucht mindestens zwei Positionen.",
+      "ringLength": "Ein nicht leeres Polygon braucht einen Ring mit mindestens vier Positionen.",
+      "ringClosed": "Die erste und die letzte Position eines Rings müssen übereinstimmen.",
+      "depth": "Verschachtele höchstens {depth} GeometryCollections.",
+      "noPositions": "Das GeoJSON enthält keine Positionen."
+    }
+  }
+}

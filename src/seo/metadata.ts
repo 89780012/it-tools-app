@@ -6,7 +6,11 @@ const openGraphLocales: Record<Locale, string> = {
   pt: 'pt_BR', ru: 'ru_RU', ja: 'ja_JP', ko: 'ko_KR', ar: 'ar_AR', hi: 'hi_IN',
 }
 const pageMetadataTools = new Set(['cron-expression-parser', 'firewall-cheatsheet', 'git-cheatsheet', 'ip-lookup', 'linux-log-helper', 'nginx-cheatsheet', 'time-converter'])
-const socialPreviewTools = new Set(['jsonl-schema-generator', 'png-chunk-inspector', 'coordinate-format-converter', 'wav-file-inspector', 'icalendar-event-generator', 'word-frequency-counter', 'png-sprite-sheet-generator'])
+const socialPreviewTools = new Set([
+  'jsonl-schema-generator', 'png-chunk-inspector', 'coordinate-format-converter',
+  'wav-file-inspector', 'icalendar-event-generator', 'word-frequency-counter',
+  'png-sprite-sheet-generator', 'geojson-bbox-calculator',
+])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
 

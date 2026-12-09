@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "Calculadora de límites de GeoJSON",
+      "description": "Calcula el rectángulo envolvente en dos dimensiones a partir de coordenadas GeoJSON y expórtalo como un array JSON.",
+      "meta": {
+        "title": "Calculadora de rectángulos envolventes de GeoJSON",
+        "description": "Pega una geometría, un Feature o una FeatureCollection de GeoJSON para calcular su bbox. Compara los límites al cruzar el antimeridiano y copia o descarga el array JSON.",
+        "keywords": "rectángulo envolvente GeoJSON, calcular bbox GeoJSON, extensión de mapa, límites de coordenadas, antimeridiano"
+      },
+      "introduction": "Averigua la extensión de tus datos geográficos antes de ajustar la vista de un mapa o rellenar el campo bbox de un GeoJSON. La calculadora recorre los vértices de todas las geometrías, incluidas las colecciones anidadas, y muestra los límites oeste, sur, este y norte.",
+      "usage": [
+        "Pega una geometría, un Feature o una FeatureCollection en Entrada GeoJSON, o pulsa Cargar ejemplo para probar con puntos cercanos al antimeridiano.",
+        "Pulsa Calcular límites. Marca Menor amplitud de longitud para comparar con un rectángulo que puede cruzar el meridiano de 180°.",
+        "Revisa los cuatro límites y usa Copiar o Descargar para guardar el Array bbox. Pulsa Vaciar para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿En qué orden se escriben las coordenadas?",
+          "answer": "Cada posición comienza por la longitud y la latitud, en grados decimales. Puede tener un tercer valor de altitud. El resultado en dos dimensiones sigue el orden [oeste, sur, este, norte], incluso si hay altitud en la entrada."
+        },
+        {
+          "question": "¿Cuándo conviene calcular la menor amplitud de longitud?",
+          "answer": "Para puntos cercanos al antimeridiano o geometrías divididas en ese meridiano, la amplitud mínima evita un rectángulo casi mundial. Si el oeste es mayor que el este, el rectángulo cruza los 180°. El cálculo usa los vértices. Para formas que cubren una gran amplitud a propósito, conserva el ajuste predeterminado."
+        },
+        {
+          "question": "¿Cómo se tratan las geometrías vacías y los bbox existentes?",
+          "answer": "El cálculo vuelve a obtener los límites a partir de las coordenadas y omite los Feature con geometry null y las geometrías vacías. Ignora los campos bbox y las propiedades existentes. Comprueba la longitud y el cierre de los anillos de los polígonos."
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "Entrada GeoJSON",
+    "hint": "Pega hasta {limit} unidades de código UTF-16. Usa longitud y latitud en grados decimales, en ese orden.",
+    "shortest": "Menor amplitud de longitud",
+    "modeHint": "Permite al rectángulo cruzar los 180° para cubrir todos los vértices con la menor amplitud de longitud.",
+    "calculate": "Calcular límites",
+    "empty": "Calcula los límites para ver la extensión geográfica.",
+    "positions": "Posiciones leídas: {count}",
+    "crosses": "El rectángulo envolvente cruza el antimeridiano.",
+    "west": "Oeste",
+    "south": "Sur",
+    "east": "Este",
+    "north": "Norte",
+    "output": "Array bbox",
+    "errors": {
+      "empty": "Pega o escribe datos GeoJSON.",
+      "tooLong": "Acorta la entrada a un máximo de {limit} unidades de código UTF-16.",
+      "json": "Comprueba que la entrada sea JSON válido.",
+      "object": "Se esperaba un objeto GeoJSON.",
+      "type": "Aquí se esperaba un tipo de GeoJSON compatible.",
+      "array": "Se esperaba un array.",
+      "position": "Una posición debe tener dos o tres números finitos.",
+      "longitude": "La longitud debe estar entre −180° y 180°.",
+      "latitude": "La latitud debe estar entre −90° y 90°.",
+      "line": "Una línea necesita al menos dos posiciones.",
+      "ringLength": "Un polígono no vacío necesita un anillo de al menos cuatro posiciones.",
+      "ringClosed": "La primera y la última posición del anillo deben coincidir.",
+      "depth": "Anida un máximo de {depth} GeometryCollection.",
+      "noPositions": "El GeoJSON no contiene posiciones."
+    }
+  }
+}

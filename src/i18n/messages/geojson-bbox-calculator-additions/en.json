@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "GeoJSON Bounding Box Calculator",
+      "description": "Calculate a 2D bounding box from GeoJSON coordinates and export it as a JSON array.",
+      "meta": {
+        "title": "GeoJSON Bounding Box Calculator Online",
+        "description": "Paste a GeoJSON geometry, Feature or FeatureCollection to calculate its bbox. Compare longitude bounds across the antimeridian and copy or download the JSON array.",
+        "keywords": "GeoJSON bounding box, GeoJSON bbox calculator, map extent, latitude longitude bounds, antimeridian"
+      },
+      "introduction": "Find the bounds of geographic data before fitting a map view or filling in a GeoJSON bbox member. The calculator walks all geometry vertices, including those in nested collections, and displays the west, south, east and north limits.",
+      "usage": [
+        "Paste a geometry, Feature or FeatureCollection into GeoJSON input, or choose Load example to try points near the antimeridian.",
+        "Choose Calculate bounds. Select Shortest longitude span to compare a box that can wrap around 180°.",
+        "Check the four limits and use Copy or Download to keep the Bbox array. Choose Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "What is the coordinate order?",
+          "answer": "Each position starts with longitude, then latitude in decimal degrees. An optional third value is altitude. The 2D result is always [west, south, east, north], even when the input contains altitude."
+        },
+        {
+          "question": "When should I use the shortest longitude span?",
+          "answer": "For points or geometries already split at the antimeridian, the shortest span can avoid a nearly global box. A west value greater than east means the box crosses 180°. The calculation uses vertices only. Keep the default for shapes that intentionally cover a wide longitude span."
+        },
+        {
+          "question": "How are empty geometries and existing bbox values handled?",
+          "answer": "The calculator recomputes bounds from coordinates and skips null Feature geometries and empty geometries. Existing bbox members and properties are ignored. Polygon rings are checked for length and closure. The calculator measures vertex bounds and leaves polygon topology unchecked."
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "GeoJSON input",
+    "hint": "Paste up to {limit} UTF-16 code units. Use longitude and latitude in decimal degrees, in that order.",
+    "shortest": "Shortest longitude span",
+    "modeHint": "Allow the bounding box to wrap around 180° to cover all vertices in the smallest longitude span.",
+    "calculate": "Calculate bounds",
+    "empty": "Calculate bounds to see the geographic extent.",
+    "positions": "Positions read: {count}",
+    "crosses": "The bounding box crosses the antimeridian.",
+    "west": "West",
+    "south": "South",
+    "east": "East",
+    "north": "North",
+    "output": "Bbox array",
+    "errors": {
+      "empty": "Paste or enter GeoJSON.",
+      "tooLong": "Shorten the input to {limit} UTF-16 code units or fewer.",
+      "json": "Check that the input is valid JSON.",
+      "object": "Expected a GeoJSON object.",
+      "type": "Expected a supported GeoJSON type at this location.",
+      "array": "Expected an array.",
+      "position": "A position needs two or three finite numbers.",
+      "longitude": "Longitude must be between −180° and 180°.",
+      "latitude": "Latitude must be between −90° and 90°.",
+      "line": "A line needs at least two positions.",
+      "ringLength": "A nonempty polygon needs a ring of at least four positions.",
+      "ringClosed": "The first and last positions of a ring must match.",
+      "depth": "Use at most {depth} nested GeometryCollections.",
+      "noPositions": "The GeoJSON contains no positions."
+    }
+  }
+}

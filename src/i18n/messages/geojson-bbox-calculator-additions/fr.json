@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "Calculateur d’emprise GeoJSON",
+      "description": "Calculez l’emprise 2D des coordonnées GeoJSON et exportez-la sous forme de tableau JSON.",
+      "meta": {
+        "title": "Calculateur d’emprise GeoJSON en ligne",
+        "description": "Collez une géométrie, un Feature ou une FeatureCollection GeoJSON pour calculer son emprise. Comparez les limites de longitude près de l’antiméridien et copiez ou téléchargez le tableau JSON.",
+        "keywords": "emprise GeoJSON, calcul bbox GeoJSON, étendue cartographique, limites de coordonnées, antiméridien"
+      },
+      "introduction": "Déterminez l’étendue de vos données géographiques avant de cadrer une carte ou de renseigner le champ bbox d’un GeoJSON. Le calculateur parcourt les sommets de toutes les géométries, y compris les collections imbriquées, puis affiche les limites ouest, sud, est et nord.",
+      "usage": [
+        "Collez une géométrie, un Feature ou une FeatureCollection dans Données GeoJSON, ou choisissez Charger un exemple pour essayer des points proches de l’antiméridien.",
+        "Cliquez sur Calculer l’emprise. Cochez Étendue minimale en longitude pour comparer avec un rectangle qui peut franchir le méridien de 180°.",
+        "Vérifiez les quatre limites. Utilisez Copier ou Télécharger pour enregistrer le Tableau bbox. Cliquez sur Vider pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Dans quel ordre faut-il écrire les coordonnées ?",
+          "answer": "Une position commence par la longitude, puis la latitude en degrés décimaux. Une troisième valeur peut indiquer l’altitude. Même dans ce cas, le résultat 2D reste dans l’ordre [ouest, sud, est, nord]."
+        },
+        {
+          "question": "Quand utiliser l’étendue minimale en longitude ?",
+          "answer": "Pour des points proches de l’antiméridien ou des géométries déjà coupées sur ce méridien, ce réglage évite un rectangle qui couvre presque tout le globe. Une limite ouest supérieure à la limite est indique un franchissement des 180°. Le calcul repose sur les sommets. Pour les formes volontairement très étendues, conservez le réglage par défaut."
+        },
+        {
+          "question": "Comment sont traités les géométries vides et les champs bbox existants ?",
+          "answer": "Les limites sont recalculées à partir des coordonnées. Les objets Feature dont geometry vaut null et les géométries vides sont ignorés, ainsi que les champs bbox et les propriétés existants. La longueur et la fermeture des anneaux des polygones sont vérifiées."
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "Données GeoJSON",
+    "hint": "Collez jusqu’à {limit} unités de code UTF-16. Indiquez la longitude, puis la latitude en degrés décimaux.",
+    "shortest": "Étendue minimale en longitude",
+    "modeHint": "Autorise le franchissement des 180° pour couvrir tous les sommets sur la plus petite étendue possible en longitude.",
+    "calculate": "Calculer l’emprise",
+    "empty": "Calculez l’emprise pour voir l’étendue géographique.",
+    "positions": "Positions lues : {count}",
+    "crosses": "Le rectangle franchit l’antiméridien.",
+    "west": "Ouest",
+    "south": "Sud",
+    "east": "Est",
+    "north": "Nord",
+    "output": "Tableau bbox",
+    "errors": {
+      "empty": "Collez ou saisissez des données GeoJSON.",
+      "tooLong": "Limitez la saisie à {limit} unités de code UTF-16.",
+      "json": "Vérifiez que la saisie est un JSON valide.",
+      "object": "Un objet GeoJSON est attendu.",
+      "type": "Un type GeoJSON pris en charge est attendu ici.",
+      "array": "Un tableau est attendu.",
+      "position": "Chaque position doit contenir deux ou trois nombres finis.",
+      "longitude": "La longitude doit être comprise entre −180° et 180°.",
+      "latitude": "La latitude doit être comprise entre −90° et 90°.",
+      "line": "Une ligne doit comporter au moins deux positions.",
+      "ringLength": "Un polygone non vide doit comporter un anneau d’au moins quatre positions.",
+      "ringClosed": "La première et la dernière position d’un anneau doivent coïncider.",
+      "depth": "Imbriquez au maximum {depth} objets GeometryCollection.",
+      "noPositions": "Le GeoJSON ne contient aucune position."
+    }
+  }
+}

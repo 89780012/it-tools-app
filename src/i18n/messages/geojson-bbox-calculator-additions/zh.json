@@ -1,0 +1,64 @@
+{
+  "tools": {
+    "geojson-bbox-calculator": {
+      "name": "GeoJSON 边界框计算器",
+      "description": "从 GeoJSON 坐标计算二维边界框，并导出为 JSON 数组。",
+      "meta": {
+        "title": "在线 GeoJSON 边界框计算器",
+        "description": "粘贴 GeoJSON 几何对象、Feature 或 FeatureCollection 计算 bbox，比较跨 180° 经线的经度范围，并复制或下载 JSON 数组。",
+        "keywords": "GeoJSON 边界框, bbox 计算, 地图范围, 经纬度边界, 反经线, 跨日界线"
+      },
+      "introduction": "调整地图视野或填写 GeoJSON 的 bbox 字段前，可以先查看数据范围。工具会遍历几何对象的顶点，包括嵌套集合中的顶点，并显示西、南、东、北四个边界。",
+      "usage": [
+        "将几何对象、Feature 或 FeatureCollection 粘贴到「GeoJSON 输入」，也可点击「载入示例」查看 180° 经线附近的点。",
+        "点击「计算边界」。勾选「最短经度跨度」可对比允许跨 180° 经线的结果。",
+        "检查四个边界，再用「复制」或「下载」保存 bbox 数组。点击「清空」重置表单。"
+      ],
+      "faq": [
+        {
+          "question": "坐标按什么顺序排列？",
+          "answer": "每个位置依次写十进制度的经度和纬度，可在第三项填写海拔。即使输入含海拔，二维结果仍按 [西, 南, 东, 北] 排列。"
+        },
+        {
+          "question": "何时使用最短经度跨度？",
+          "answer": "点集中在 180° 经线附近，或几何对象已沿该经线拆分时，最短跨度可避免边界框覆盖近乎全球。西界大于东界表示跨越 180° 经线。工具只按顶点计算，原本就覆盖较大经度范围的图形宜使用默认方式。"
+        },
+        {
+          "question": "如何处理空几何和已有的 bbox？",
+          "answer": "工具根据坐标重新计算范围，跳过 geometry 为 null 的 Feature 及空几何，忽略已有 bbox 和业务属性。多边形检查环的长度和闭合情况，计算范围时以顶点为准。"
+        }
+      ]
+    }
+  },
+  "geojsonBBox": {
+    "source": "GeoJSON 输入",
+    "hint": "最多粘贴 {limit} 个 UTF-16 代码单元。坐标依次填写十进制度的经度和纬度。",
+    "shortest": "最短经度跨度",
+    "modeHint": "允许边界框跨 180° 经线，以最小的经度跨度覆盖所有顶点。",
+    "calculate": "计算边界",
+    "empty": "计算后可查看数据的地理范围。",
+    "positions": "已读取位置数：{count}",
+    "crosses": "边界框跨越 180° 经线。",
+    "west": "西界",
+    "south": "南界",
+    "east": "东界",
+    "north": "北界",
+    "output": "bbox 数组",
+    "errors": {
+      "empty": "请粘贴或输入 GeoJSON。",
+      "tooLong": "请将输入缩短至 {limit} 个 UTF-16 代码单元以内。",
+      "json": "请检查输入是否为有效的 JSON。",
+      "object": "此处需要 GeoJSON 对象。",
+      "type": "此处需要受支持的 GeoJSON 类型。",
+      "array": "此处需要数组。",
+      "position": "每个位置必须包含两个或三个有限数值。",
+      "longitude": "经度必须介于 −180° 和 180° 之间。",
+      "latitude": "纬度必须介于 −90° 和 90° 之间。",
+      "line": "一条线至少需要两个位置。",
+      "ringLength": "非空多边形需要由至少四个位置组成的环。",
+      "ringClosed": "环的首尾位置必须相同。",
+      "depth": "GeometryCollection 最多嵌套 {depth} 层。",
+      "noPositions": "GeoJSON 中没有可计算的位置。"
+    }
+  }
+}
