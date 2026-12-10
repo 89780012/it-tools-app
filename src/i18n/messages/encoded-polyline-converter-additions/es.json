@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "Conversor de polilíneas codificadas",
+      "description": "Convierte rutas entre una polilínea codificada y una geometría GeoJSON LineString con cinco o seis decimales.",
+      "meta": {
+        "title": "Conversor de polilíneas codificadas para GeoJSON, Polyline5 y Polyline6",
+        "description": "Pasa una polilínea de una API de rutas a GeoJSON o codifica una LineString para enviarla a la API. Localiza puntos y caracteres incorrectos y guarda el resultado.",
+        "keywords": "conversor de polilíneas, decodificar polyline, polilínea a GeoJSON, GeoJSON a polyline, Polyline5, Polyline6, LineString"
+      },
+      "introduction": "Abre en un editor SIG la geometría devuelta por una API de rutas o prepara un trazado para una API que acepte polilíneas codificadas. Los puntos conservan su orden y, al codificarlos, se redondean con la precisión elegida.",
+      "usage": [
+        "En Conversión, elige Decodificar Polyline o Codificar GeoJSON. Ajusta la Precisión a la que usa la API. Pulsa Cargar ejemplo para ver una conversión completa.",
+        "Pega el valor de texto en Polilínea codificada o la geometría bidimensional en GeoJSON LineString. Pulsa Convertir.",
+        "Usa Copiar o Descargar para guardar el resultado. Pulsa Vaciar para borrar la entrada actual y su resultado."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué precisión debo elegir?",
+          "answer": "Consulta la documentación del proveedor. Polyline5 usa cinco decimales y Polyline6 usa seis. La cadena no indica la precisión. Un ajuste incorrecto puede dar coordenadas aparentemente válidas en otro lugar."
+        },
+        {
+          "question": "¿Qué GeoJSON puedo introducir?",
+          "answer": "Introduce una sola geometría LineString con dos o más pares [longitud, latitud] en grados decimales. La longitud va de −180° a 180° y la latitud de −90° a 90°. No se admiten objetos Feature, colecciones ni valores de altitud."
+        },
+        {
+          "question": "¿Cómo extraigo la polilínea de una respuesta JSON?",
+          "answer": "Pega el valor de la cadena ya interpretada, sin las comillas de JSON. La barra inversa es válida en una polilínea. Cuando veas una barra inversa escapada en el JSON, copia una sola barra en esa posición."
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "Conversión",
+    "decode": "Decodificar Polyline",
+    "encode": "Codificar GeoJSON",
+    "precision": "Precisión",
+    "precision5": "5 decimales (Polyline5)",
+    "precision6": "6 decimales (Polyline6)",
+    "polyline": "Polilínea codificada",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "Pega el valor de la cadena y selecciona la precisión con la que se codificó.",
+    "encodeHint": "Introduce al menos dos pares numéricos [longitud, latitud] en grados decimales.",
+    "convert": "Convertir",
+    "converted": "Puntos convertidos: {count}",
+    "empty": "La ruta convertida se mostrará aquí.",
+    "errors": {
+      "required": "Introduce una ruta para convertirla.",
+      "inputLimit": "Usa como máximo {limit} unidades de código UTF-16.",
+      "invalidJson": "La entrada no es un JSON válido.",
+      "lineString": "Introduce una geometría GeoJSON LineString con un array coordinates.",
+      "pointMinimum": "Una LineString requiere al menos dos puntos.",
+      "pointLimit": "Usa como máximo {points} puntos.",
+      "position": "El punto {index} debe contener dos números JSON finitos en el orden [longitud, latitud].",
+      "coordinateRange": "El punto {index} está fuera de rango. La longitud debe estar dentro de ±180° y la latitud dentro de ±90°.",
+      "character": "El carácter {offset} no pertenece al alfabeto de Polyline.",
+      "incomplete": "Falta una coordenada o está incompleta en el carácter {offset}.",
+      "invalidDelta": "El incremento de coordenada que empieza en el carácter {offset} es demasiado grande o está mal codificado."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "Convertisseur de polylignes encodées",
+      "description": "Convertissez un itinéraire entre une polyligne encodée et une géométrie GeoJSON LineString, avec cinq ou six décimales.",
+      "meta": {
+        "title": "Convertisseur de polylignes encodées pour GeoJSON, Polyline5 et Polyline6",
+        "description": "Transformez une polyligne issue d’une API d’itinéraires en GeoJSON, ou encodez un LineString pour l’API. Repérez les points et caractères invalides, puis enregistrez le résultat.",
+        "keywords": "convertisseur de polylignes, décoder polyline, polyline vers GeoJSON, GeoJSON vers polyline, Polyline5, Polyline6, tracé d’itinéraire"
+      },
+      "introduction": "Examinez dans un éditeur SIG le tracé renvoyé par une API d’itinéraires ou préparez un tracé pour une API qui accepte les polylignes encodées. L’ordre des points est conservé. À l’encodage, les coordonnées sont arrondies à la précision choisie.",
+      "usage": [
+        "Sous Conversion, sélectionnez Décoder Polyline ou Encoder GeoJSON. Réglez la Précision selon les paramètres de l’API. Charger un exemple remplit le champ et lance la conversion.",
+        "Collez la chaîne brute dans Polyligne encodée ou la géométrie à deux dimensions dans GeoJSON LineString, puis sélectionnez Convertir.",
+        "Utilisez Copier ou Télécharger pour conserver le résultat. Vider efface la saisie en cours et son résultat."
+      ],
+      "faq": [
+        {
+          "question": "Quelle précision faut-il choisir ?",
+          "answer": "Consultez la documentation de la source. Polyline5 utilise cinq décimales et Polyline6 en utilise six. La chaîne n’indique pas sa précision. Un mauvais réglage peut produire des coordonnées plausibles à un autre endroit."
+        },
+        {
+          "question": "Quelles données GeoJSON puis-je saisir ?",
+          "answer": "Saisissez une seule géométrie LineString avec au moins deux paires [longitude, latitude] en degrés décimaux. La longitude va de −180° à 180° et la latitude de −90° à 90°. Les objets Feature, les collections et l’altitude ne sont pas pris en charge."
+        },
+        {
+          "question": "Comment copier la polyligne d’une réponse JSON ?",
+          "answer": "Collez la valeur de la chaîne après interprétation du JSON, sans les guillemets. Une barre oblique inverse est valide dans une polyligne. Si elle est échappée dans le JSON, collez un seul caractère à cet endroit."
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "Conversion",
+    "decode": "Décoder Polyline",
+    "encode": "Encoder GeoJSON",
+    "precision": "Précision",
+    "precision5": "5 décimales (Polyline5)",
+    "precision6": "6 décimales (Polyline6)",
+    "polyline": "Polyligne encodée",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "Collez la valeur brute de la chaîne et choisissez la précision utilisée pour l’encodage.",
+    "encodeHint": "Saisissez au moins deux paires de nombres [longitude, latitude] en degrés décimaux.",
+    "convert": "Convertir",
+    "converted": "Points convertis : {count}",
+    "empty": "L’itinéraire converti apparaîtra ici.",
+    "errors": {
+      "required": "Saisissez un itinéraire à convertir.",
+      "inputLimit": "Utilisez au maximum {limit} unités de code UTF-16.",
+      "invalidJson": "La saisie n’est pas un JSON valide.",
+      "lineString": "Saisissez un GeoJSON LineString avec un tableau coordinates.",
+      "pointMinimum": "Une géométrie LineString requiert au moins deux points.",
+      "pointLimit": "Saisissez au maximum {points} points.",
+      "position": "Le point {index} doit contenir deux nombres JSON finis dans l’ordre [longitude, latitude].",
+      "coordinateRange": "Le point {index} est hors limites. La longitude doit être comprise dans ±180° et la latitude dans ±90°.",
+      "character": "Le caractère {offset} ne fait pas partie de l’alphabet Polyline.",
+      "incomplete": "Une coordonnée manque ou est incomplète à la position {offset}.",
+      "invalidDelta": "L’écart de coordonnées qui commence à la position {offset} est trop grand ou mal encodé."
+    }
+  }
+}

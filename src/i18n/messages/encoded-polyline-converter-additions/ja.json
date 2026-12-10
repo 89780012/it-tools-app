@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "ポリラインエンコード変換ツール",
+      "description": "エンコードされたポリラインと GeoJSON LineString の間で経路を変換します。小数点以下5桁と6桁に対応します。",
+      "meta": {
+        "title": "ポリラインエンコード変換ツール · GeoJSON、Polyline5、Polyline6",
+        "description": "経路検索 API のポリラインを GeoJSON に復号したり、LineString を API 向けに符号化したりできます。エラーの位置を確認し、結果をコピーまたはダウンロードできます。",
+        "keywords": "ポリライン変換, エンコードポリライン, ポリライン復号, GeoJSON 変換, Polyline5, Polyline6, 経路データ"
+      },
+      "introduction": "経路検索 API が返した形状を GIS エディターで確認したり、地図で描いた経路を API が受け付ける文字列に変換したりできます。点の並び順は維持され、符号化時は選択した桁数に合わせて座標が丸められます。",
+      "usage": [
+        "「変換方向」で「Polyline を復号」または「GeoJSON を符号化」を選び、「精度」を API の仕様に合わせます。「サンプルを読み込む」で変換結果をすぐ確認できます。",
+        "文字列を「エンコードされたポリライン」に貼り付けるか、2次元のジオメトリを「GeoJSON LineString」に貼り付け、「変換」を選びます。",
+        "「コピー」または「ダウンロード」で結果を保存します。「クリア」で現在の入力と結果を消去できます。"
+      ],
+      "faq": [
+        {
+          "question": "精度はどのように選びますか？",
+          "answer": "提供元のドキュメントを確認してください。Polyline5 は小数点以下5桁、Polyline6 は6桁です。文字列に精度の情報は含まれません。設定が異なると、座標値が有効な範囲に収まっていても別の場所を指す場合があります。"
+        },
+        {
+          "question": "どのような GeoJSON を入力できますか？",
+          "answer": "十進度の［経度, 緯度］を2組以上含む単一の LineString ジオメトリを入力します。経度は −180°〜180°、緯度は −90°〜90° です。Feature、コレクション、高度を含む座標には対応していません。"
+        },
+        {
+          "question": "JSON レスポンスからポリラインをコピーするには？",
+          "answer": "JSON を解析した後の文字列の値を、外側の引用符を含めずに貼り付けます。バックスラッシュは有効な文字です。JSON 上でエスケープのために2つ並んでいる場合、その位置に1つだけ貼り付けます。"
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "変換方向",
+    "decode": "Polyline を復号",
+    "encode": "GeoJSON を符号化",
+    "precision": "精度",
+    "precision5": "小数点以下5桁（Polyline5）",
+    "precision6": "小数点以下6桁（Polyline6）",
+    "polyline": "エンコードされたポリライン",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "文字列の値を貼り付け、符号化に使われた精度を選択します。",
+    "encodeHint": "［経度, 緯度］の順で、十進度の数値を2組以上入力します。",
+    "convert": "変換",
+    "converted": "変換した点の数：{count}",
+    "empty": "変換した経路がここに表示されます。",
+    "errors": {
+      "required": "変換する経路を入力してください。",
+      "inputLimit": "入力は UTF-16 コード単位で {limit} 以下にしてください。",
+      "invalidJson": "入力が有効な JSON ではありません。",
+      "lineString": "coordinates 配列を含む GeoJSON LineString を入力してください。",
+      "pointMinimum": "LineString には2点以上が必要です。",
+      "pointLimit": "点の数を {points} 以下にしてください。",
+      "position": "{index} 番目の点には［経度, 緯度］の順で有限の JSON 数値を2つ指定してください。",
+      "coordinateRange": "{index} 番目の点が範囲外です。経度は ±180°、緯度は ±90° 以内にしてください。",
+      "character": "{offset} 番目の文字は Polyline で使用できません。",
+      "incomplete": "{offset} 番目の文字から始まる座標がないか、途中で途切れています。",
+      "invalidDelta": "{offset} 番目の文字から始まる座標差分が大きすぎるか、符号化が正しくありません。"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "地图折线编码转换器",
+      "description": "在 Polyline 编码和 GeoJSON LineString 之间双向转换路线，支持五位或六位小数精度。",
+      "meta": {
+        "title": "地图折线编码转换器 · Polyline5、Polyline6 与 GeoJSON 互转",
+        "description": "将导航接口返回的 Polyline 解码成 GeoJSON，或把 LineString 编码后传给接口。错误会指出点或字符的位置，结果可在本地复制或下载。",
+        "keywords": "地图折线编码, Polyline 解码, Polyline 转 GeoJSON, GeoJSON 转 Polyline, Polyline5, Polyline6, 导航路线, LineString"
+      },
+      "introduction": "把导航接口返回的路线导入 GIS 编辑器，或将绘制好的路线转为接口接受的折线字符串。转换保留点的顺序，编码时按所选精度对坐标取整。",
+      "usage": [
+        "在「转换方向」中选择「解码 Polyline」或「编码 GeoJSON」，按接口要求设置「精度」。点击「载入示例」可立即查看转换结果。",
+        "在「Polyline 编码」中粘贴原始字符串，或在「GeoJSON LineString」中粘贴二维线几何对象，然后点击「转换」。",
+        "点击「复制」或「下载」保存结果。点击「清空」可移除当前输入及结果。"
+      ],
+      "faq": [
+        {
+          "question": "怎样选择小数精度？",
+          "answer": "以数据来源的文档为准。Polyline5 使用五位小数，Polyline6 使用六位小数。字符串本身没有精度标记，选错时也可能得到数值合法但位置错误的坐标。"
+        },
+        {
+          "question": "支持哪些 GeoJSON 数据？",
+          "answer": "输入一个独立的 LineString 几何对象，包含至少两组十进制度坐标，顺序为 [经度, 纬度]。经度范围为 −180° 至 180°，纬度范围为 −90° 至 90°。不支持 Feature、集合或包含高程的坐标。"
+        },
+        {
+          "question": "怎样从 JSON 响应复制 Polyline？",
+          "answer": "复制解析后的字符串值，不要带 JSON 外层的引号。反斜杠是合法字符。如果 JSON 源码将一个反斜杠写成两个，只粘贴该位置的一个反斜杠。"
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "转换方向",
+    "decode": "解码 Polyline",
+    "encode": "编码 GeoJSON",
+    "precision": "精度",
+    "precision5": "五位小数（Polyline5）",
+    "precision6": "六位小数（Polyline6）",
+    "polyline": "Polyline 编码",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "粘贴原始字符串，并选择编码时使用的精度。",
+    "encodeHint": "使用 [经度, 纬度] 顺序的十进制度数值，至少输入两个点。",
+    "convert": "转换",
+    "converted": "已转换 {count} 个点",
+    "empty": "转换后的路线会显示在这里。",
+    "errors": {
+      "required": "请输入要转换的路线。",
+      "inputLimit": "输入最多可含 {limit} 个 UTF-16 代码单元。",
+      "invalidJson": "输入不是有效的 JSON。",
+      "lineString": "请输入带有 coordinates 数组的 GeoJSON LineString。",
+      "pointMinimum": "LineString 至少需要两个点。",
+      "pointLimit": "最多支持 {points} 个点。",
+      "position": "第 {index} 个点必须按 [经度, 纬度] 顺序包含两个有限的 JSON 数值。",
+      "coordinateRange": "第 {index} 个点超出范围。经度必须在 ±180° 内，纬度必须在 ±90° 内。",
+      "character": "第 {offset} 个字符不属于 Polyline 字符集。",
+      "incomplete": "第 {offset} 个字符处缺少坐标，或坐标编码不完整。",
+      "invalidDelta": "从第 {offset} 个字符开始的坐标差值过大或编码不正确。"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "Conversor de polilinhas codificadas",
+      "description": "Converta percursos entre uma polilinha codificada e uma geometria GeoJSON LineString com cinco ou seis casas decimais.",
+      "meta": {
+        "title": "Conversor de polilinhas codificadas para GeoJSON, Polyline5 e Polyline6",
+        "description": "Descodifique em GeoJSON a polilinha de uma API de percursos ou codifique uma LineString para a API. Localize pontos e caracteres inválidos e guarde o resultado.",
+        "keywords": "conversor de polilinhas, descodificar polyline, polilinha para GeoJSON, GeoJSON para polyline, Polyline5, Polyline6, geometria de percursos"
+      },
+      "introduction": "Inspecione num editor SIG o traçado devolvido por uma API de percursos ou prepare um traçado para uma API que aceite polilinhas codificadas. A ordem dos pontos mantém-se. Ao codificar, as coordenadas são arredondadas à precisão escolhida.",
+      "usage": [
+        "Em Conversão, escolha Descodificar Polyline ou Codificar GeoJSON. Ajuste a Precisão de acordo com a API. Carregar exemplo preenche o campo e faz a conversão.",
+        "Cole a cadeia em Polilinha codificada ou a geometria de duas dimensões em GeoJSON LineString. Selecione Converter.",
+        "Use Copiar ou Transferir para guardar o resultado. Limpar apaga a entrada atual e o resultado correspondente."
+      ],
+      "faq": [
+        {
+          "question": "Que precisão devo escolher?",
+          "answer": "Consulte a documentação do fornecedor. Polyline5 usa cinco casas decimais e Polyline6 usa seis. A cadeia não indica a precisão. Uma seleção incorreta pode devolver coordenadas aparentemente válidas noutro local."
+        },
+        {
+          "question": "Que dados GeoJSON posso usar?",
+          "answer": "Introduza uma única geometria LineString com pelo menos dois pares [longitude, latitude] em graus decimais. A longitude vai de −180° a 180° e a latitude de −90° a 90°. Não são aceites objetos Feature, coleções ou valores de altitude."
+        },
+        {
+          "question": "Como copio a polilinha de uma resposta JSON?",
+          "answer": "Cole o valor da cadeia já interpretada, sem as aspas do JSON. A barra invertida é válida numa polilinha. Se a barra estiver escapada no JSON, cole uma única barra nessa posição."
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "Conversão",
+    "decode": "Descodificar Polyline",
+    "encode": "Codificar GeoJSON",
+    "precision": "Precisão",
+    "precision5": "5 casas (Polyline5)",
+    "precision6": "6 casas (Polyline6)",
+    "polyline": "Polilinha codificada",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "Cole o valor da cadeia e selecione a precisão usada na codificação.",
+    "encodeHint": "Introduza pelo menos dois pares numéricos [longitude, latitude] em graus decimais.",
+    "convert": "Converter",
+    "converted": "Pontos convertidos: {count}",
+    "empty": "O percurso convertido será apresentado aqui.",
+    "errors": {
+      "required": "Introduza um percurso para converter.",
+      "inputLimit": "Use no máximo {limit} unidades de código UTF-16.",
+      "invalidJson": "A entrada não é JSON válido.",
+      "lineString": "Introduza uma GeoJSON LineString com um array coordinates.",
+      "pointMinimum": "Uma LineString precisa de pelo menos dois pontos.",
+      "pointLimit": "Use no máximo {points} pontos.",
+      "position": "O ponto {index} deve conter dois números JSON finitos pela ordem [longitude, latitude].",
+      "coordinateRange": "O ponto {index} está fora dos limites. A longitude deve estar dentro de ±180° e a latitude dentro de ±90°.",
+      "character": "O carácter {offset} não pertence ao alfabeto Polyline.",
+      "incomplete": "Falta uma coordenada ou está incompleta na posição {offset}.",
+      "invalidDelta": "A diferença de coordenadas que começa na posição {offset} é demasiado grande ou está mal codificada."
+    }
+  }
+}

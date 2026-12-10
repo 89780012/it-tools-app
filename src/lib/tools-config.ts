@@ -82,6 +82,7 @@ export const toolsConfig: ToolCategory[] = [
     ['coordinate-format-converter', 'map-pin'],
     ['geojson-bbox-calculator', 'map-pin'],
     ['web-mercator-tile-calculator', 'map-pin'],
+    ['encoded-polyline-converter', 'map-pin'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

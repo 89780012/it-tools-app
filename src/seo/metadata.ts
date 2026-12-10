@@ -10,6 +10,7 @@ const socialPreviewTools = new Set([
   'jsonl-schema-generator', 'png-chunk-inspector', 'coordinate-format-converter',
   'wav-file-inspector', 'icalendar-event-generator', 'word-frequency-counter',
   'png-sprite-sheet-generator', 'geojson-bbox-calculator', 'web-mercator-tile-calculator',
+  'encoded-polyline-converter',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

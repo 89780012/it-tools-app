@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "Convertitore di polilinee codificate",
+      "description": "Converti percorsi tra una polilinea codificata e una geometria GeoJSON LineString con cinque o sei cifre decimali.",
+      "meta": {
+        "title": "Convertitore di polilinee codificate per GeoJSON, Polyline5 e Polyline6",
+        "description": "Decodifica in GeoJSON la polilinea di un’API di routing o codifica una LineString per inviarla all’API. Individua punti e caratteri non validi e salva il risultato in locale.",
+        "keywords": "convertitore di polilinee, decodifica polyline, polilinea in GeoJSON, GeoJSON in polyline, Polyline5, Polyline6, tracciato"
+      },
+      "introduction": "Esamina in un editor GIS la geometria restituita da un’API di routing o prepara un tracciato per un’API che accetta polilinee codificate. I punti conservano il loro ordine. La codifica arrotonda le coordinate alla precisione scelta.",
+      "usage": [
+        "In Conversione, seleziona Decodifica Polyline o Codifica GeoJSON. Imposta la Precisione richiesta dall’API. Carica esempio compila il campo e converte subito il contenuto.",
+        "Incolla la stringa in Polilinea codificata o la geometria bidimensionale in GeoJSON LineString, quindi seleziona Converti.",
+        "Usa Copia o Scarica per salvare il risultato. Svuota rimuove i dati inseriti nella modalità corrente e il relativo risultato."
+      ],
+      "faq": [
+        {
+          "question": "Quale precisione devo scegliere?",
+          "answer": "Controlla la documentazione del fornitore. Polyline5 usa cinque cifre decimali e Polyline6 ne usa sei. La stringa non contiene un indicatore di precisione. Un’impostazione sbagliata può produrre coordinate plausibili in un luogo diverso."
+        },
+        {
+          "question": "Quali dati GeoJSON posso usare?",
+          "answer": "Inserisci una singola geometria LineString con almeno due coppie [longitudine, latitudine] in gradi decimali. La longitudine va da −180° a 180° e la latitudine da −90° a 90°. Non sono supportati oggetti Feature, raccolte o valori di altitudine."
+        },
+        {
+          "question": "Come copio la polilinea da una risposta JSON?",
+          "answer": "Incolla il valore della stringa dopo la lettura del JSON, senza le virgolette. La barra inversa è un carattere valido. Se nel JSON la barra è raddoppiata per l’escape, incollane una sola in quel punto."
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "Conversione",
+    "decode": "Decodifica Polyline",
+    "encode": "Codifica GeoJSON",
+    "precision": "Precisione",
+    "precision5": "5 decimali (Polyline5)",
+    "precision6": "6 decimali (Polyline6)",
+    "polyline": "Polilinea codificata",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "Incolla il valore della stringa e seleziona la precisione usata per codificarla.",
+    "encodeHint": "Inserisci almeno due coppie numeriche [longitudine, latitudine] in gradi decimali.",
+    "convert": "Converti",
+    "converted": "Punti convertiti: {count}",
+    "empty": "Qui apparirà il percorso convertito.",
+    "errors": {
+      "required": "Inserisci un percorso da convertire.",
+      "inputLimit": "Usa al massimo {limit} unità di codice UTF-16.",
+      "invalidJson": "Il testo inserito non è un JSON valido.",
+      "lineString": "Inserisci una GeoJSON LineString con un array coordinates.",
+      "pointMinimum": "Una LineString richiede almeno due punti.",
+      "pointLimit": "Usa al massimo {points} punti.",
+      "position": "Il punto {index} deve contenere due numeri JSON finiti nell’ordine [longitudine, latitudine].",
+      "coordinateRange": "Il punto {index} non rientra nei limiti. La longitudine deve essere entro ±180° e la latitudine entro ±90°.",
+      "character": "Il carattere {offset} non appartiene all’alfabeto Polyline.",
+      "incomplete": "Una coordinata è mancante o incompleta alla posizione {offset}.",
+      "invalidDelta": "La differenza di coordinate che inizia alla posizione {offset} è troppo grande o non è codificata correttamente."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "Encoded Polyline Converter",
+      "description": "Convert routes between encoded Polyline and GeoJSON LineString using five or six decimal places.",
+      "meta": {
+        "title": "Encoded Polyline Converter for GeoJSON, Polyline5 and Polyline6",
+        "description": "Decode a routing API’s Polyline into GeoJSON, or encode a LineString for an API request. Check invalid points and characters, then copy or download the result locally.",
+        "keywords": "encoded polyline converter, polyline to GeoJSON, GeoJSON to polyline, polyline5, polyline6, LineString, route geometry"
+      },
+      "introduction": "Inspect the geometry returned by a routing API in a GIS editor, or prepare a drawn route for an API that accepts encoded polylines. Conversion preserves point order and rounds coordinates to the chosen precision when encoding.",
+      "usage": [
+        "Under Conversion, choose Decode Polyline or Encode GeoJSON. Set Precision to match your routing API. Load example fills the selected input and converts it immediately.",
+        "Paste the raw string into Encoded Polyline or paste a two-dimensional geometry into GeoJSON LineString. Select Convert.",
+        "Use Copy or Download to save the result. Select Clear to remove the current input and result."
+      ],
+      "faq": [
+        {
+          "question": "How do I choose the precision?",
+          "answer": "Check your provider’s documentation. Polyline5 uses five decimal places and Polyline6 uses six. The string carries no precision marker. An incorrect setting can produce coordinates that look valid in a different location."
+        },
+        {
+          "question": "What GeoJSON can I use?",
+          "answer": "Enter a single LineString geometry with at least two [longitude, latitude] pairs in decimal degrees. Longitude is −180° to 180° and latitude is −90° to 90°. Features, collections and altitude values are outside the supported input."
+        },
+        {
+          "question": "How do I copy the Polyline out of a JSON response?",
+          "answer": "Paste the decoded string value, without its surrounding JSON quotes. A backslash is a valid Polyline character. If the JSON source shows an escaped backslash, copy the actual value with one backslash."
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "Conversion",
+    "decode": "Decode Polyline",
+    "encode": "Encode GeoJSON",
+    "precision": "Precision",
+    "precision5": "5 decimals (Polyline5)",
+    "precision6": "6 decimals (Polyline6)",
+    "polyline": "Encoded Polyline",
+    "geojson": "GeoJSON LineString",
+    "decodeHint": "Paste the raw string value. Match the precision used to encode it.",
+    "encodeHint": "Use numeric [longitude, latitude] pairs in decimal degrees, with at least two points.",
+    "convert": "Convert",
+    "converted": "Points converted: {count}",
+    "empty": "The converted route will appear here.",
+    "errors": {
+      "required": "Enter a route to convert.",
+      "inputLimit": "Use at most {limit} UTF-16 code units.",
+      "invalidJson": "The input is not valid JSON.",
+      "lineString": "Enter a GeoJSON LineString with a coordinates array.",
+      "pointMinimum": "A LineString needs at least two points.",
+      "pointLimit": "Use at most {points} points.",
+      "position": "Point {index} must contain two finite JSON numbers in [longitude, latitude] order.",
+      "coordinateRange": "Point {index} is out of range. Longitude must be within ±180° and latitude within ±90°.",
+      "character": "Character {offset} is outside the Polyline alphabet.",
+      "incomplete": "A coordinate is missing or incomplete at character {offset}.",
+      "invalidDelta": "The coordinate delta starting at character {offset} is oversized or incorrectly encoded."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "encoded-polyline-converter": {
+      "name": "Konverter für kodierte Polylinien",
+      "description": "Wandle Routen zwischen kodierter Polyline und GeoJSON-LineString mit fünf oder sechs Nachkommastellen um.",
+      "meta": {
+        "title": "Konverter für kodierte Polylinien · GeoJSON, Polyline5 und Polyline6",
+        "description": "Wandle die Polyline einer Routing-API in GeoJSON um oder kodiere einen LineString für die API. Finde fehlerhafte Punkte und Zeichen und speichere das Ergebnis lokal.",
+        "keywords": "Polyline-Konverter, kodierte Polylinie, Polyline dekodieren, GeoJSON zu Polyline, Polyline5, Polyline6, Routengeometrie"
+      },
+      "introduction": "Prüfe die Geometrie aus einer Routing-API im GIS-Editor oder bereite eine gezeichnete Route für eine API vor, die kodierte Polylinien annimmt. Die Punktreihenfolge bleibt erhalten. Beim Kodieren werden die Koordinaten auf die gewählte Genauigkeit gerundet.",
+      "usage": [
+        "Wähle unter Umwandlung entweder Polyline dekodieren oder GeoJSON kodieren. Stelle die Genauigkeit passend zur API ein. Mit Beispiel laden siehst du sofort ein Ergebnis.",
+        "Füge die Zeichenfolge unter Kodierte Polyline oder die zweidimensionale Geometrie unter GeoJSON-LineString ein. Wähle Umwandeln.",
+        "Speichere das Ergebnis mit Kopieren oder Herunterladen. Leeren entfernt die aktuelle Eingabe und das Ergebnis."
+      ],
+      "faq": [
+        {
+          "question": "Welche Genauigkeit soll ich wählen?",
+          "answer": "Sieh in der Dokumentation des Anbieters nach. Polyline5 verwendet fünf Nachkommastellen, Polyline6 sechs. Die Zeichenfolge enthält keine Genauigkeitsangabe. Eine falsche Einstellung kann plausible Koordinaten an einem anderen Ort ergeben."
+        },
+        {
+          "question": "Welche GeoJSON-Daten kann ich verwenden?",
+          "answer": "Gib eine einzelne LineString-Geometrie mit mindestens zwei Paaren [Längengrad, Breitengrad] in Dezimalgrad an. Der Längengrad darf zwischen −180° und 180° liegen, der Breitengrad zwischen −90° und 90°. Features, Sammlungen und Höhenwerte werden nicht unterstützt."
+        },
+        {
+          "question": "Wie kopiere ich die Polyline aus einer JSON-Antwort?",
+          "answer": "Füge den ausgelesenen Zeichenfolgenwert ohne umschließende JSON-Anführungszeichen ein. Ein Rückwärtsschrägstrich ist in einer Polyline gültig. Ist er im JSON maskiert, übernimm an dieser Stelle nur einen Rückwärtsschrägstrich."
+        }
+      ]
+    }
+  },
+  "encodedPolyline": {
+    "mode": "Umwandlung",
+    "decode": "Polyline dekodieren",
+    "encode": "GeoJSON kodieren",
+    "precision": "Genauigkeit",
+    "precision5": "5 Stellen (Polyline5)",
+    "precision6": "6 Stellen (Polyline6)",
+    "polyline": "Kodierte Polyline",
+    "geojson": "GeoJSON-LineString",
+    "decodeHint": "Füge die reine Zeichenfolge ein und wähle die beim Kodieren verwendete Genauigkeit.",
+    "encodeHint": "Gib mindestens zwei Zahlenpaare [Längengrad, Breitengrad] in Dezimalgrad an.",
+    "convert": "Umwandeln",
+    "converted": "Umgewandelte Punkte: {count}",
+    "empty": "Hier erscheint die umgewandelte Route.",
+    "errors": {
+      "required": "Gib eine Route zum Umwandeln ein.",
+      "inputLimit": "Verwende höchstens {limit} UTF-16-Codeeinheiten.",
+      "invalidJson": "Die Eingabe ist kein gültiges JSON.",
+      "lineString": "Gib einen GeoJSON-LineString mit einem coordinates-Array ein.",
+      "pointMinimum": "Ein LineString benötigt mindestens zwei Punkte.",
+      "pointLimit": "Verwende höchstens {points} Punkte.",
+      "position": "Punkt {index} muss zwei endliche JSON-Zahlen in der Reihenfolge [Längengrad, Breitengrad] enthalten.",
+      "coordinateRange": "Punkt {index} liegt außerhalb des zulässigen Bereichs. Der Längengrad muss innerhalb von ±180° liegen, der Breitengrad innerhalb von ±90°.",
+      "character": "Zeichen {offset} gehört nicht zum Polyline-Zeichensatz.",
+      "incomplete": "An Zeichenposition {offset} fehlt eine Koordinate oder sie ist unvollständig.",
+      "invalidDelta": "Die an Zeichenposition {offset} beginnende Koordinatendifferenz ist zu groß oder fehlerhaft kodiert."
+    }
+  }
+}
