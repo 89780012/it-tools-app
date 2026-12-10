@@ -1,0 +1,80 @@
+{
+  "tools": {
+    "webp-animation-inspector": {
+      "name": "WebP 动画检查器",
+      "description": "检查 WebP 的画布、循环次数、帧时序和合成方式。",
+      "meta": {
+        "title": "WebP 动画检查器 · 帧时长与循环次数",
+        "description": "打开 WebP 文件，查看画布尺寸、帧的位置与时长、混合和清除方式，并复制或下载 JSON 报告。",
+        "keywords": "WebP 动画检查, WebP 帧延迟, 帧时间轴, 循环次数, 帧清除, VP8L, ANMF"
+      },
+      "introduction": "导出的动图出现闪烁或循环异常时，可以直接检查每帧的位置和时长。把两次导出的 JSON 报告放在一起，便于核对动画设置的变化。",
+      "usage": [
+        "选择「打开 WebP 文件」检查本地文件，或选择「载入示例」查看三帧动画。",
+        "先看画布尺寸和循环次数，再在「帧时间轴」中对照每帧的起始时间、时长和矩形区域的处理方式。",
+        "选择「复制」或「下载」保存完整的 JSON 报告。选择「清空」移除结果。"
+      ],
+      "faq": [
+        {
+          "question": "为什么浏览器播放的时长与报告不同？",
+          "answer": "时间轴显示文件中记录的时长，包括 0。部分浏览器会延长显示时间很短的帧。单轮时长是各帧记录时长之和。循环次数为 0 表示无限播放。"
+        },
+        {
+          "question": "如何解读帧矩形和清除方式？",
+          "answer": "第一对数值是相对画布左上角的 x、y 像素偏移，第二对是宽度和高度。「替换」会在显示该帧时覆盖对应区域。「恢复背景」会在显示结束后用动画背景色填充该区域。"
+        },
+        {
+          "question": "能检查静态 WebP 吗？",
+          "answer": "可以。静态图像会显示尺寸、VP8 或 VP8L 编码格式，以及是否有透明通道标记。工具读取容器和图像头部，不解码像素，也不验证完整的压缩数据。文件上限为 16 MiB、500 帧、2,000 个数据块。"
+        }
+      ]
+    }
+  },
+  "webpAnimation": {
+    "choose": "打开 WebP 文件",
+    "exampleFile": "动画示例.webp",
+    "hint": "选择静态或动态 WebP，最多 {size} MiB、{frames} 帧、{chunks} 个数据块。",
+    "reading": "正在读取 WebP 文件…",
+    "empty": "请打开 WebP 文件或载入示例。",
+    "animated": "动态 WebP",
+    "still": "静态 WebP",
+    "canvas": "画布（像素）",
+    "frameCount": "帧数",
+    "cycleDuration": "单轮时长（毫秒）",
+    "loopCount": "循环次数",
+    "infinite": "无限",
+    "backgroundRgba": "背景色（RGBA）",
+    "codec": "编码格式",
+    "alpha": "透明通道",
+    "alphaPresent": "有标记",
+    "alphaUnmarked": "未标记",
+    "trailing": "已忽略 RIFF 容器之后的 {bytes} 个字节。",
+    "tableHint": "帧矩形格式为「x, y · 宽 × 高」，单位为像素。窄屏上可横向滚动表格。",
+    "timeline": "帧时间轴",
+    "frame": "帧",
+    "start": "起始时间（毫秒）",
+    "duration": "时长（毫秒）",
+    "rectangle": "矩形（像素）",
+    "blend": "混合方式",
+    "disposal": "清除方式",
+    "replace": "替换",
+    "keep": "保留",
+    "background": "恢复背景",
+    "report": "JSON 报告",
+    "alphaBlend": "透明度混合",
+    "errors": {
+      "size": "请选择不超过 {size} MiB 的文件。",
+      "signature": "文件缺少 RIFF/WebP 头部，请选择 WebP 文件。",
+      "riffLength": "RIFF 长度无效或超出文件末尾。",
+      "chunkBounds": "字节 {offset} 处的数据块超出容器范围或缺少完整头部。",
+      "chunkLimit": "文件包含的数据块超过 {chunks} 个。",
+      "padding": "字节 {offset} 处的填充必须为零。",
+      "canvas": "字节 {offset} 处的画布头部无效。",
+      "animation": "字节 {offset} 附近的动画头部或帧序列不完整或不一致。",
+      "frameLimit": "动画帧数超过 {frames} 帧。",
+      "frameBounds": "字节 {offset} 处的帧头部不完整，或帧超出画布。",
+      "image": "字节 {offset} 附近的图像头部或数据块结构无效。",
+      "read": "无法读取文件，请重新打开。"
+    }
+  }
+}

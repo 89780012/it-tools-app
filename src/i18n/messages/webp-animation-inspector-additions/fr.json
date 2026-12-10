@@ -1,0 +1,80 @@
+{
+  "tools": {
+    "webp-animation-inspector": {
+      "name": "Inspecteur d’animations WebP",
+      "description": "Examinez la zone de dessin, le nombre de boucles, la durée des images et leur composition dans un fichier WebP.",
+      "meta": {
+        "title": "Inspecteur d’animations WebP — Durée des images et nombre de boucles",
+        "description": "Ouvrez un fichier WebP pour examiner la zone de dessin et la chronologie des images, avec leur position, leur durée et leur composition. Exportez le rapport en JSON.",
+        "keywords": "inspecteur animation WebP, durée des images, chronologie WebP, nombre de boucles, composition, VP8L"
+      },
+      "introduction": "Si une animation exportée scintille ou tourne en boucle de façon inattendue, examinez la position et la durée des images sans lancer la lecture. Comparez les rapports JSON de deux exports pour repérer les changements de réglage.",
+      "usage": [
+        "Sélectionnez Ouvrir un fichier WebP pour examiner un fichier local ou Charger un exemple pour afficher une animation de trois images.",
+        "Contrôlez la zone de dessin et le nombre de boucles. Dans la Chronologie des images, comparez le début, la durée et le traitement du rectangle de chaque image.",
+        "Sélectionnez Copier ou Télécharger pour enregistrer le rapport JSON complet. Sélectionnez Vider pour retirer le résultat."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi les durées diffèrent-elles de la lecture dans mon navigateur ?",
+          "answer": "Le tableau affiche les durées enregistrées dans le fichier, y compris les zéros. Certains navigateurs prolongent les images très brèves. La durée d’un cycle est la somme des durées enregistrées pour une lecture. Un nombre de boucles de 0 indique une lecture infinie."
+        },
+        {
+          "question": "Comment lire le rectangle d’une image et son traitement après affichage ?",
+          "answer": "La première paire indique la position x, y en pixels à partir du coin supérieur gauche de la zone de dessin. La seconde indique la largeur et la hauteur. Remplacer écrase ce rectangle lors de l’affichage. Rétablir le fond remplit le rectangle avec la couleur de fond après l’affichage."
+        },
+        {
+          "question": "Puis-je examiner une image fixe ?",
+          "answer": "Oui. Pour une image WebP fixe, l’outil affiche ses dimensions, le codec VP8 ou VP8L et l’indication de transparence alpha. Il lit les en-têtes, sans décoder les pixels ni vérifier toutes les données compressées. Les limites sont de 16 Mio, 500 images et 2 000 blocs."
+        }
+      ]
+    }
+  },
+  "webpAnimation": {
+    "choose": "Ouvrir un fichier WebP",
+    "exampleFile": "exemple-animation.webp",
+    "hint": "Choisissez un WebP fixe ou animé de {size} Mio, {frames} images et {chunks} blocs au maximum.",
+    "reading": "Lecture du fichier WebP…",
+    "empty": "Ouvrez un fichier WebP ou chargez l’exemple.",
+    "animated": "WebP animé",
+    "still": "WebP fixe",
+    "canvas": "Zone de dessin (px)",
+    "frameCount": "Images",
+    "cycleDuration": "Durée du cycle (ms)",
+    "loopCount": "Nombre de boucles",
+    "infinite": "Infini",
+    "backgroundRgba": "Fond (RGBA)",
+    "codec": "Codec",
+    "alpha": "Alpha",
+    "alphaPresent": "Signalé",
+    "alphaUnmarked": "Non signalé",
+    "trailing": "Octets ignorés après le conteneur RIFF : {bytes}",
+    "tableHint": "Rectangle de l’image : x, y · largeur × hauteur (px). Sur un écran étroit, faites défiler le tableau horizontalement.",
+    "timeline": "Chronologie des images",
+    "frame": "Image",
+    "start": "Début (ms)",
+    "duration": "Durée (ms)",
+    "rectangle": "Rectangle (px)",
+    "blend": "Fusion",
+    "disposal": "Après affichage",
+    "replace": "Remplacer",
+    "keep": "Conserver",
+    "background": "Rétablir le fond",
+    "report": "Rapport JSON",
+    "alphaBlend": "Fusion alpha",
+    "errors": {
+      "size": "Choisissez un fichier de {size} Mio au maximum.",
+      "signature": "Le fichier ne contient pas d’en-tête RIFF/WebP. Choisissez un fichier WebP.",
+      "riffLength": "La longueur RIFF est invalide ou dépasse la fin du fichier.",
+      "chunkBounds": "Le bloc à l’octet {offset} dépasse son conteneur ou son en-tête est incomplet.",
+      "chunkLimit": "Le fichier contient plus de {chunks} blocs.",
+      "padding": "L’octet de remplissage à la position {offset} doit valoir zéro.",
+      "canvas": "L’en-tête de la zone de dessin à l’octet {offset} est invalide.",
+      "animation": "L’en-tête d’animation ou la suite d’images près de l’octet {offset} est incomplet ou incohérent.",
+      "frameLimit": "L’animation dépasse {frames} images.",
+      "frameBounds": "L’image à l’octet {offset} dépasse la zone de dessin ou son en-tête est incomplet.",
+      "image": "L’en-tête d’image ou l’agencement des blocs près de l’octet {offset} est invalide.",
+      "read": "Le fichier n’a pas pu être lu. Essayez de l’ouvrir à nouveau."
+    }
+  }
+}

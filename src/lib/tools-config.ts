@@ -138,6 +138,7 @@ export const toolsConfig: ToolCategory[] = [
     ['png-chunk-inspector', 'file-input'],
     ['wav-file-inspector', 'file-input'],
     ['png-sprite-sheet-generator', 'grid-3x3'],
+    ['webp-animation-inspector', 'file-input'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],

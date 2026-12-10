@@ -1,0 +1,80 @@
+{
+  "tools": {
+    "webp-animation-inspector": {
+      "name": "Inspetor de animações WebP",
+      "description": "Examine a área da imagem, as repetições, a duração dos fotogramas e a composição de um ficheiro WebP.",
+      "meta": {
+        "title": "Inspetor de animações WebP — Duração e repetições",
+        "description": "Abra um ficheiro WebP para ver a área da imagem e a sequência de fotogramas, com a posição, a duração e a composição de cada um. Guarde um relatório JSON.",
+        "keywords": "inspetor de animações WebP, duração dos fotogramas, cronologia, repetições, composição, VP8L"
+      },
+      "introduction": "Se uma animação exportada cintilar ou se repetir de forma inesperada, verifique a posição e o tempo de cada fotograma sem a reproduzir. Compare os relatórios JSON de duas exportações para encontrar diferenças nas definições.",
+      "usage": [
+        "Selecione Abrir ficheiro WebP para inspecionar um ficheiro local ou Carregar exemplo para ver uma animação de três fotogramas.",
+        "Verifique a área da imagem e as repetições. Na Cronologia dos fotogramas, compare o início, a duração e o tratamento do retângulo de cada fotograma.",
+        "Selecione Copiar ou Transferir para guardar o relatório JSON completo. Selecione Limpar para remover o resultado."
+      ],
+      "faq": [
+        {
+          "question": "Porque é que os tempos diferem da reprodução no navegador?",
+          "answer": "A tabela mostra as durações guardadas no ficheiro, incluindo zeros. Alguns navegadores prolongam os fotogramas muito curtos. A duração do ciclo é a soma das durações guardadas para uma reprodução. Um valor de 0 indica repetições infinitas."
+        },
+        {
+          "question": "Como se interpreta o retângulo e o tratamento após a exibição?",
+          "answer": "O primeiro par indica a posição x, y em píxeis a partir do canto superior esquerdo da área da imagem. O segundo indica a largura e a altura. Substituir sobrescreve essa área ao apresentar o fotograma. Repor o fundo preenche a área com a cor de fundo no fim do fotograma."
+        },
+        {
+          "question": "Posso inspecionar uma imagem estática?",
+          "answer": "Sim. Para um WebP estático são apresentadas as dimensões, o codec VP8 ou VP8L e a indicação de transparência alfa. A ferramenta lê os cabeçalhos, sem descodificar píxeis ou validar toda a imagem comprimida. Os limites são 16 MiB, 500 fotogramas e 2 000 blocos."
+        }
+      ]
+    }
+  },
+  "webpAnimation": {
+    "choose": "Abrir ficheiro WebP",
+    "exampleFile": "animacao-de-exemplo.webp",
+    "hint": "Escolha um WebP estático ou animado de até {size} MiB, {frames} fotogramas e {chunks} blocos.",
+    "reading": "A ler o ficheiro WebP…",
+    "empty": "Abra um ficheiro WebP ou carregue o exemplo.",
+    "animated": "WebP animado",
+    "still": "WebP estático",
+    "canvas": "Área da imagem (px)",
+    "frameCount": "Fotogramas",
+    "cycleDuration": "Duração do ciclo (ms)",
+    "loopCount": "Repetições",
+    "infinite": "Infinitas",
+    "backgroundRgba": "Fundo (RGBA)",
+    "codec": "Codec",
+    "alpha": "Alfa",
+    "alphaPresent": "Assinalada",
+    "alphaUnmarked": "Sem indicação",
+    "trailing": "Bytes ignorados após o contentor RIFF: {bytes}",
+    "tableHint": "Retângulo do fotograma: x, y · largura × altura (px). Em ecrãs estreitos, desloque a tabela na horizontal.",
+    "timeline": "Cronologia dos fotogramas",
+    "frame": "Fotograma",
+    "start": "Início (ms)",
+    "duration": "Duração (ms)",
+    "rectangle": "Retângulo (px)",
+    "blend": "Mistura",
+    "disposal": "Após a exibição",
+    "replace": "Substituir",
+    "keep": "Manter",
+    "background": "Repor o fundo",
+    "report": "Relatório JSON",
+    "alphaBlend": "Mistura alfa",
+    "errors": {
+      "size": "Escolha um ficheiro com um máximo de {size} MiB.",
+      "signature": "O ficheiro não tem um cabeçalho RIFF/WebP. Escolha um ficheiro WebP.",
+      "riffLength": "O comprimento RIFF é inválido ou ultrapassa o fim do ficheiro.",
+      "chunkBounds": "O bloco no byte {offset} ultrapassa o contentor ou tem um cabeçalho incompleto.",
+      "chunkLimit": "O ficheiro tem mais de {chunks} blocos.",
+      "padding": "O byte de preenchimento na posição {offset} tem de ser zero.",
+      "canvas": "O cabeçalho da área da imagem no byte {offset} é inválido.",
+      "animation": "O cabeçalho da animação ou a sequência de fotogramas perto do byte {offset} está incompleto ou incoerente.",
+      "frameLimit": "A animação tem mais de {frames} fotogramas.",
+      "frameBounds": "O fotograma no byte {offset} tem um cabeçalho incompleto ou ultrapassa a área da imagem.",
+      "image": "O cabeçalho ou a estrutura dos blocos de imagem perto do byte {offset} é inválido.",
+      "read": "Não foi possível ler o ficheiro. Tente abri-lo novamente."
+    }
+  }
+}

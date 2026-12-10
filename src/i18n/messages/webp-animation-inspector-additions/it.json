@@ -1,0 +1,80 @@
+{
+  "tools": {
+    "webp-animation-inspector": {
+      "name": "Ispettore delle animazioni WebP",
+      "description": "Esamina l’area di disegno, le ripetizioni, la durata dei fotogrammi e la composizione di un file WebP.",
+      "meta": {
+        "title": "Ispettore WebP animati: durata dei fotogrammi e ripetizioni",
+        "description": "Apri un file WebP per esaminare l’area di disegno e la sequenza dei fotogrammi, con posizione, durata e composizione. Salva il rapporto in JSON.",
+        "keywords": "ispettore animazioni WebP, durata fotogrammi, sequenza temporale, ripetizioni, composizione fotogrammi, VP8L"
+      },
+      "introduction": "Se un’animazione esportata sfarfalla o si ripete in modo inatteso, controlla posizione e durata dei fotogrammi senza riprodurla. Confronta i rapporti JSON di due esportazioni per individuare le impostazioni cambiate.",
+      "usage": [
+        "Seleziona Apri file WebP per esaminare un file locale oppure Carica esempio per vedere un’animazione di tre fotogrammi.",
+        "Controlla l’area di disegno e le ripetizioni. Nella Sequenza dei fotogrammi confronta inizio, durata e trattamento del rettangolo di ogni fotogramma.",
+        "Seleziona Copia o Scarica per salvare il rapporto JSON completo. Seleziona Svuota per rimuovere il risultato."
+      ],
+      "faq": [
+        {
+          "question": "Perché i tempi differiscono dalla riproduzione nel browser?",
+          "answer": "La tabella mostra la durata memorizzata nel file, inclusi gli zeri. Alcuni browser prolungano i fotogrammi molto brevi. La durata del ciclo è la somma delle durate memorizzate per una riproduzione. Un valore di 0 indica ripetizioni infinite."
+        },
+        {
+          "question": "Come si leggono il rettangolo e l’azione successiva?",
+          "answer": "La prima coppia indica lo spostamento x, y in pixel dall’angolo in alto a sinistra dell’area di disegno. La seconda indica larghezza e altezza. Sostituisci sovrascrive l’area quando appare il fotogramma. Ripristina sfondo riempie l’area con il colore di sfondo al termine del fotogramma."
+        },
+        {
+          "question": "Posso esaminare un’immagine statica?",
+          "answer": "Sì. Per un WebP statico vengono mostrate le dimensioni, il codec VP8 o VP8L e l’indicazione della trasparenza alfa. Lo strumento legge le intestazioni, senza decodificare i pixel o convalidare tutti i dati compressi. I limiti sono 16 MiB, 500 fotogrammi e 2.000 blocchi."
+        }
+      ]
+    }
+  },
+  "webpAnimation": {
+    "choose": "Apri file WebP",
+    "exampleFile": "animazione-di-esempio.webp",
+    "hint": "Scegli un WebP statico o animato con al massimo {size} MiB, {frames} fotogrammi e {chunks} blocchi.",
+    "reading": "Lettura del file WebP…",
+    "empty": "Apri un file WebP o carica l’esempio.",
+    "animated": "WebP animato",
+    "still": "WebP statico",
+    "canvas": "Area di disegno (px)",
+    "frameCount": "Fotogrammi",
+    "cycleDuration": "Durata del ciclo (ms)",
+    "loopCount": "Ripetizioni",
+    "infinite": "Infinite",
+    "backgroundRgba": "Sfondo (RGBA)",
+    "codec": "Codec",
+    "alpha": "Alfa",
+    "alphaPresent": "Segnalata",
+    "alphaUnmarked": "Non segnalata",
+    "trailing": "Byte ignorati dopo il contenitore RIFF: {bytes}",
+    "tableHint": "Rettangolo del fotogramma: x, y · larghezza × altezza (px). Sugli schermi stretti scorri la tabella in orizzontale.",
+    "timeline": "Sequenza dei fotogrammi",
+    "frame": "Fotogramma",
+    "start": "Inizio (ms)",
+    "duration": "Durata (ms)",
+    "rectangle": "Rettangolo (px)",
+    "blend": "Fusione",
+    "disposal": "Dopo il fotogramma",
+    "replace": "Sostituisci",
+    "keep": "Mantieni",
+    "background": "Ripristina sfondo",
+    "report": "Rapporto JSON",
+    "alphaBlend": "Fusione alfa",
+    "errors": {
+      "size": "Scegli un file di al massimo {size} MiB.",
+      "signature": "Il file non contiene un’intestazione RIFF/WebP. Scegli un file WebP.",
+      "riffLength": "La lunghezza RIFF non è valida oppure supera la fine del file.",
+      "chunkBounds": "Il blocco al byte {offset} supera i limiti del contenitore oppure ha un’intestazione incompleta.",
+      "chunkLimit": "Il file contiene più di {chunks} blocchi.",
+      "padding": "Il byte di riempimento alla posizione {offset} deve essere zero.",
+      "canvas": "L’intestazione dell’area di disegno al byte {offset} non è valida.",
+      "animation": "L’intestazione dell’animazione o la sequenza dei fotogrammi vicino al byte {offset} è incompleta o incoerente.",
+      "frameLimit": "L’animazione supera {frames} fotogrammi.",
+      "frameBounds": "Il fotogramma al byte {offset} ha un’intestazione incompleta o supera i limiti dell’area di disegno.",
+      "image": "L’intestazione dell’immagine o la struttura dei blocchi vicino al byte {offset} non è valida.",
+      "read": "Impossibile leggere il file. Prova ad aprirlo di nuovo."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "tools": {
+    "webp-animation-inspector": {
+      "name": "WebP Animation Inspector",
+      "description": "Inspect a WebP file’s canvas, loop count, frame timing and compositing.",
+      "meta": {
+        "title": "WebP Animation Inspector — Frame Durations and Loop Count",
+        "description": "Open a WebP file to inspect its canvas and frame timeline, including offsets, duration, blending and disposal. Copy or download a JSON report.",
+        "keywords": "WebP animation inspector, WebP frame delay, frame timeline, loop count, frame disposal, VP8L, ANMF"
+      },
+      "introduction": "When an exported animation flickers or loops unexpectedly, inspect its frame rectangles and timing without playing it. Use the JSON report to compare settings between two exports.",
+      "usage": [
+        "Select Open WebP file to inspect a local file, or select Load example to see a three-frame animation.",
+        "Check the canvas and loop count. In the Frame timeline, compare when each frame starts, how long it lasts, and what happens to its rectangle.",
+        "Select Copy or Download to save the complete JSON report. Select Clear to remove the result."
+      ],
+      "faq": [
+        {
+          "question": "Why does the timing differ from playback in my browser?",
+          "answer": "The table shows the delays stored in the file, including zeros. Some browsers show very short frames for longer. The cycle duration is the sum of the stored delays for one play. A loop count of 0 means the file requests infinite playback."
+        },
+        {
+          "question": "How do I read the frame rectangle and disposal?",
+          "answer": "The first pair is the x, y offset in pixels from the top-left of the canvas. The second pair is the width and height. Replace overwrites that rectangle when the frame appears. Restore background fills that rectangle with the animation’s background color after the frame."
+        },
+        {
+          "question": "Can I inspect a still image?",
+          "answer": "Yes. A still WebP shows dimensions, the VP8 or VP8L codec and whether the image signals alpha. The tool reads container and image headers. It does not decode pixels or validate the entire compressed image. Files may contain up to 16 MiB, 500 frames and 2,000 chunks."
+        }
+      ]
+    }
+  },
+  "webpAnimation": {
+    "choose": "Open WebP file",
+    "exampleFile": "sample-animation.webp",
+    "hint": "Choose a still or animated WebP up to {size} MiB, {frames} frames and {chunks} chunks.",
+    "reading": "Reading WebP file…",
+    "empty": "Open a WebP file or load the example.",
+    "animated": "Animated WebP",
+    "still": "Still WebP",
+    "canvas": "Canvas (px)",
+    "frameCount": "Frames",
+    "cycleDuration": "Cycle duration (ms)",
+    "loopCount": "Loop count",
+    "infinite": "Infinite",
+    "backgroundRgba": "Background (RGBA)",
+    "codec": "Codec",
+    "alpha": "Alpha",
+    "alphaPresent": "Signaled",
+    "alphaUnmarked": "Unmarked",
+    "trailing": "Bytes after the RIFF container (ignored): {bytes}",
+    "tableHint": "Frame rectangle format: x, y · width × height (px). Scroll the table horizontally on narrow screens.",
+    "timeline": "Frame timeline",
+    "frame": "Frame",
+    "start": "Start (ms)",
+    "duration": "Duration (ms)",
+    "rectangle": "Rectangle (px)",
+    "blend": "Blend",
+    "disposal": "Disposal",
+    "replace": "Replace",
+    "keep": "Keep",
+    "background": "Restore background",
+    "report": "JSON report",
+    "alphaBlend": "Alpha blend",
+    "errors": {
+      "size": "Choose a file of at most {size} MiB.",
+      "signature": "The file does not have a RIFF/WebP header. Choose a WebP file.",
+      "riffLength": "The RIFF length is invalid or extends beyond the end of the file.",
+      "chunkBounds": "The chunk at byte {offset} extends outside its container or has an incomplete header.",
+      "chunkLimit": "The file contains more than {chunks} chunks.",
+      "padding": "The padding at byte {offset} must be zero.",
+      "canvas": "The canvas header at byte {offset} is invalid.",
+      "animation": "The animation header or frame sequence is incomplete or inconsistent near byte {offset}.",
+      "frameLimit": "The animation contains more than {frames} frames.",
+      "frameBounds": "The frame at byte {offset} has an incomplete header or lies outside the canvas.",
+      "image": "The image header or image chunk layout is invalid near byte {offset}.",
+      "read": "The file could not be read. Try opening it again."
+    }
+  }
+}

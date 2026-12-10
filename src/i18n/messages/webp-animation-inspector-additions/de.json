@@ -1,0 +1,80 @@
+{
+  "tools": {
+    "webp-animation-inspector": {
+      "name": "WebP-Animationsinspektor",
+      "description": "Untersuche die Leinwand, Schleifenanzahl, Bildzeiten und Überblendung einer WebP-Datei.",
+      "meta": {
+        "title": "WebP-Animationsinspektor für Frame-Zeiten und Schleifenanzahl",
+        "description": "Öffne eine WebP-Datei und prüfe Leinwand, Frame-Positionen, Dauer, Überblendung und Wiederherstellung. Exportiere den Befund als JSON.",
+        "keywords": "WebP-Animation prüfen, Frame-Dauer, Zeitleiste, Schleifenanzahl, Überblendung, VP8L, ANMF"
+      },
+      "introduction": "Wenn eine exportierte Animation flackert oder in einer unerwarteten Schleife läuft, kannst du Positionen und Frame-Zeiten ohne Wiedergabe prüfen. Vergleiche die JSON-Berichte zweier Exporte, um Unterschiede in den Einstellungen zu finden.",
+      "usage": [
+        "Wähle WebP-Datei öffnen, um eine lokale Datei zu prüfen, oder Beispiel laden, um eine Animation mit drei Frames anzusehen.",
+        "Prüfe Leinwand und Schleifenanzahl. Vergleiche in der Frame-Zeitleiste die Startzeiten, die Dauer und die Behandlung des jeweiligen Rechtecks.",
+        "Wähle Kopieren oder Herunterladen, um den vollständigen JSON-Bericht zu speichern. Mit Leeren entfernst du das Ergebnis."
+      ],
+      "faq": [
+        {
+          "question": "Warum stimmen die Zeiten nicht mit der Wiedergabe im Browser überein?",
+          "answer": "Die Tabelle enthält die gespeicherte Dauer inklusive Nullwerten. Einige Browser zeigen sehr kurze Frames länger an. Die Dauer eines Durchlaufs ist die Summe der gespeicherten Frame-Zeiten. Eine Schleifenanzahl von 0 steht für endlose Wiedergabe."
+        },
+        {
+          "question": "Wie lese ich das Frame-Rechteck und die Behandlung danach?",
+          "answer": "Das erste Zahlenpaar gibt den x- und y-Versatz in Pixeln ab der oberen linken Ecke der Leinwand an. Das zweite Paar gibt Breite und Höhe an. Ersetzen überschreibt diesen Bereich beim Anzeigen des Frames. Hintergrund wiederherstellen füllt ihn danach mit der Hintergrundfarbe."
+        },
+        {
+          "question": "Kann ich auch ein Standbild untersuchen?",
+          "answer": "Ja. Bei einem statischen WebP siehst du die Abmessungen, den Codec VP8 oder VP8L und die Alpha-Kennzeichnung. Das Werkzeug liest Container- und Bildheader ohne Pixeldaten zu dekodieren oder den ganzen komprimierten Bildinhalt zu prüfen. Erlaubt sind bis zu 16 MiB, 500 Frames und 2.000 Chunks."
+        }
+      ]
+    }
+  },
+  "webpAnimation": {
+    "choose": "WebP-Datei öffnen",
+    "exampleFile": "beispielanimation.webp",
+    "hint": "Wähle ein statisches oder animiertes WebP mit höchstens {size} MiB, {frames} Frames und {chunks} Chunks.",
+    "reading": "WebP-Datei wird gelesen …",
+    "empty": "Öffne eine WebP-Datei oder lade das Beispiel.",
+    "animated": "Animiertes WebP",
+    "still": "Statisches WebP",
+    "canvas": "Leinwand (px)",
+    "frameCount": "Frames",
+    "cycleDuration": "Dauer eines Durchlaufs (ms)",
+    "loopCount": "Schleifenanzahl",
+    "infinite": "Endlos",
+    "backgroundRgba": "Hintergrund (RGBA)",
+    "codec": "Codec",
+    "alpha": "Alpha",
+    "alphaPresent": "Gekennzeichnet",
+    "alphaUnmarked": "Nicht gekennzeichnet",
+    "trailing": "Ignorierte Bytes hinter dem RIFF-Container: {bytes}",
+    "tableHint": "Format des Frame-Rechtecks: x, y · Breite × Höhe (px). Auf schmalen Bildschirmen lässt sich die Tabelle horizontal scrollen.",
+    "timeline": "Frame-Zeitleiste",
+    "frame": "Frame",
+    "start": "Start (ms)",
+    "duration": "Dauer (ms)",
+    "rectangle": "Rechteck (px)",
+    "blend": "Überblendung",
+    "disposal": "Nach dem Frame",
+    "replace": "Ersetzen",
+    "keep": "Beibehalten",
+    "background": "Hintergrund wiederherstellen",
+    "report": "JSON-Bericht",
+    "alphaBlend": "Alpha-Überblendung",
+    "errors": {
+      "size": "Wähle eine Datei mit höchstens {size} MiB.",
+      "signature": "Die Datei hat keinen RIFF/WebP-Header. Wähle eine WebP-Datei.",
+      "riffLength": "Die RIFF-Länge ist ungültig oder reicht über das Dateiende hinaus.",
+      "chunkBounds": "Der Chunk bei Byte {offset} liegt außerhalb seines Containers oder hat einen unvollständigen Header.",
+      "chunkLimit": "Die Datei enthält mehr als {chunks} Chunks.",
+      "padding": "Das Füllbyte bei Position {offset} muss null sein.",
+      "canvas": "Der Leinwand-Header bei Byte {offset} ist ungültig.",
+      "animation": "Der Animationsheader oder die Frame-Folge nahe Byte {offset} ist unvollständig oder widersprüchlich.",
+      "frameLimit": "Die Animation enthält mehr als {frames} Frames.",
+      "frameBounds": "Der Frame bei Byte {offset} hat einen unvollständigen Header oder reicht über die Leinwand hinaus.",
+      "image": "Der Bildheader oder die Anordnung der Bild-Chunks nahe Byte {offset} ist ungültig.",
+      "read": "Die Datei konnte nicht gelesen werden. Öffne sie erneut."
+    }
+  }
+}
