@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "gpx-to-geojson": {
+      "name": "Conversor de GPX a GeoJSON",
+      "description": "Convierte puntos de paso, rutas y segmentos de trazas GPX en una colección de elementos GeoJSON.",
+      "meta": {
+        "title": "Conversor de GPX a GeoJSON para trazas GPS y puntos de paso",
+        "description": "Abre un archivo GPX o pega XML. Exporta trazas GPS, rutas y puntos de paso a GeoJSON conservando los segmentos, las altitudes y las marcas de tiempo.",
+        "keywords": "convertir GPX a GeoJSON, trazas GPS, puntos de paso, rutas, segmentos, XML GPX, SIG"
+      },
+      "introduction": "Importa una grabación GPS o una ruta planificada en un editor SIG. Cada tramo grabado se exporta por separado para que el mapa no dibuje líneas rectas sobre las interrupciones de la grabación.",
+      "usage": [
+        "Pulsa Abrir archivo GPX para cargar un archivo UTF-8, pega el contenido en XML GPX o pulsa Cargar ejemplo.",
+        "Pulsa Convertir y revisa el número de elementos y puntos encima de GeoJSON.",
+        "Pulsa Copiar o Descargar para guardar la colección. Usa Vaciar para vaciar el área de trabajo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se representan las rutas y los segmentos?",
+          "answer": "Los puntos de paso, las rutas de un solo punto y los segmentos de un solo punto se exportan como Point. Cada ruta o segmento con al menos dos puntos se exporta como un LineString independiente. Las coordenadas se ordenan por longitud y latitud."
+        },
+        {
+          "question": "¿Dónde se guardan la altitud y la hora?",
+          "answer": "La altitud en metros y el texto de la fecha y hora se guardan en properties. Las listas de una línea siguen el orden de las coordenadas y usan null cuando falta un dato. Se omiten las extensiones del fabricante."
+        },
+        {
+          "question": "¿Qué puedo introducir?",
+          "answer": "Usa XML GPX 1.0 o 1.1. También se admite GPX sin espacio de nombres. Los archivos deben estar en UTF-8 y ocupar como máximo 1 MiB. Puedes pegar hasta 1 000 000 de unidades UTF-16 y convertir hasta 20 000 puntos."
+        }
+      ]
+    }
+  },
+  "gpxToGeoJson": {
+    "openFile": "Abrir archivo GPX",
+    "reading": "Leyendo el archivo…",
+    "source": "XML GPX",
+    "hint": "Pega XML GPX o abre un archivo UTF-8 (hasta 1 MiB).",
+    "convert": "Convertir",
+    "output": "GeoJSON",
+    "empty": "La colección de elementos se mostrará aquí.",
+    "converted": "Elementos: {features} · Puntos: {points}",
+    "errors": {
+      "required": "Introduce XML GPX o abre un archivo.",
+      "textLimit": "Usa como máximo {limit} unidades UTF-16.",
+      "doctype": "Elimina la declaración de tipo de documento XML (DOCTYPE).",
+      "xml": "El XML contiene errores de sintaxis.",
+      "root": "Usa un documento GPX con el elemento raíz gpx.",
+      "empty": "No se encontraron puntos de paso, de ruta ni de traza.",
+      "pointLimit": "Usa como máximo {points} puntos.",
+      "coordinates": "El punto {index} necesita una latitud decimal entre ±90° y una longitud entre ±180°.",
+      "elevation": "La altitud del punto {index} debe ser un número decimal finito.",
+      "fileLimit": "Elige un archivo de hasta 1 MiB.",
+      "fileRead": "No se pudo leer el archivo. Vuelve a abrirlo.",
+      "fileEncoding": "Guarda el archivo en UTF-8 y vuelve a abrirlo."
+    }
+  }
+}

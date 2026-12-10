@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "gpx-to-geojson": {
+      "name": "GPX 转 GeoJSON",
+      "description": "将 GPX 航点、路线和轨迹分段转换为 GeoJSON 要素集合。",
+      "meta": {
+        "title": "GPX 转 GeoJSON 在线工具：转换 GPS 轨迹和航点",
+        "description": "打开 GPX 文件或粘贴 XML，将 GPS 航点、路线和轨迹导出为 GeoJSON，并保留分段、海拔和时间。",
+        "keywords": "GPX 转 GeoJSON, GPS 轨迹转换, 航点, 路线, 轨迹分段, GPX XML, GIS"
+      },
+      "introduction": "将 GPS 设备记录的行程或事先规划的路线导入 GIS 编辑器。导出时保留每个记录分段，地图上就不会用直线跨过记录中断的位置。",
+      "usage": [
+        "点击「打开 GPX 文件」读取 UTF-8 文件，也可以将内容粘贴到「GPX XML」中，或点击「载入示例」。",
+        "点击「转换」，在「GeoJSON」上方查看要素和坐标点数量。",
+        "点击「复制」或「下载」保存要素集合。点击「清空」可清除输入和结果。"
+      ],
+      "faq": [
+        {
+          "question": "路线和轨迹分段如何表示？",
+          "answer": "航点以及只有一个点的路线或分段会导出为点（Point）。含两个及以上点的每条路线或分段各自导出为线（LineString）。坐标顺序为经度、纬度。"
+        },
+        {
+          "question": "海拔和时间保存在哪里？",
+          "answer": "海拔以米为单位，时间保留原文本，两者都在 properties 中。线要素的数组与坐标逐项对应，缺失项填 null。工具会忽略厂商扩展。"
+        },
+        {
+          "question": "支持哪些输入？",
+          "answer": "支持 GPX 1.0、1.1 和无命名空间的 GPX XML。文件须为 UTF-8，最大 1 MiB。粘贴文本最多 1,000,000 个 UTF-16 代码单元。每次最多转换 20,000 个点。"
+        }
+      ]
+    }
+  },
+  "gpxToGeoJson": {
+    "openFile": "打开 GPX 文件",
+    "reading": "正在读取文件…",
+    "source": "GPX XML",
+    "hint": "粘贴 GPX XML，或打开本地 UTF-8 文件（最大 1 MiB）。",
+    "convert": "转换",
+    "output": "GeoJSON",
+    "empty": "转换后的要素集合将在这里显示。",
+    "converted": "要素数：{features} · 坐标点数：{points}",
+    "errors": {
+      "required": "请输入 GPX XML 或打开文件。",
+      "textLimit": "输入最多可包含 {limit} 个 UTF-16 代码单元。",
+      "doctype": "请移除 XML 文档类型声明（DOCTYPE）。",
+      "xml": "输入的 XML 格式有误。",
+      "root": "请输入根元素为 gpx 的 GPX 文档。",
+      "empty": "没有找到航点、路线点或轨迹点。",
+      "pointLimit": "输入最多可包含 {points} 个点。",
+      "coordinates": "第 {index} 个点需要十进制度坐标，纬度在 ±90° 内，经度在 ±180° 内。",
+      "elevation": "第 {index} 个点的海拔必须为有限的十进制数。",
+      "fileLimit": "请选择不超过 1 MiB 的文件。",
+      "fileRead": "无法读取文件，请重新打开。",
+      "fileEncoding": "请将文件保存为 UTF-8 后重新打开。"
+    }
+  }
+}

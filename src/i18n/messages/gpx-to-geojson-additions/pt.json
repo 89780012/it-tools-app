@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "gpx-to-geojson": {
+      "name": "Conversor de GPX para GeoJSON",
+      "description": "Converta pontos de passagem, rotas e segmentos de trilha GPX em uma coleção de feições GeoJSON.",
+      "meta": {
+        "title": "Conversor de GPX para GeoJSON para trilhas GPS e pontos de passagem",
+        "description": "Abra um arquivo GPX ou cole XML. Exporte trilhas de GPS, rotas e pontos de passagem em GeoJSON, com os segmentos, altitudes e horários.",
+        "keywords": "conversão de GPX para GeoJSON, trilha GPS, pontos de passagem, rota, segmentos, XML GPX, SIG"
+      },
+      "introduction": "Importe uma gravação de GPS ou uma rota planejada em um editor SIG. Os segmentos gravados ficam separados, evitando que o mapa ligue interrupções da gravação com linhas retas.",
+      "usage": [
+        "Selecione Abrir arquivo GPX para carregar um arquivo UTF-8, cole o texto em XML GPX ou selecione Carregar exemplo.",
+        "Selecione Converter e confira a contagem de feições e pontos acima de GeoJSON.",
+        "Use Copiar ou Transferir para salvar a coleção. Selecione Limpar para esvaziar a área de trabalho."
+      ],
+      "faq": [
+        {
+          "question": "Como as rotas e os segmentos de trilha são representados?",
+          "answer": "Os pontos de passagem, as rotas e os segmentos com um único ponto viram geometrias Point. Cada rota ou segmento com pelo menos dois pontos vira um LineString separado. A ordem das coordenadas é longitude, latitude."
+        },
+        {
+          "question": "Onde ficam a altitude e o horário?",
+          "answer": "A altitude em metros e o texto do horário ficam em properties. Nas linhas, as listas seguem a ordem das coordenadas e usam null quando falta um valor. Extensões dos fabricantes são ignoradas."
+        },
+        {
+          "question": "Quais entradas são aceitas?",
+          "answer": "Use XML GPX 1.0 ou 1.1, inclusive GPX sem espaço de nomes. Os arquivos devem estar em UTF-8 e ter até 1 MiB. É possível colar até 1.000.000 de unidades UTF-16 e converter até 20.000 pontos de uma vez."
+        }
+      ]
+    }
+  },
+  "gpxToGeoJson": {
+    "openFile": "Abrir arquivo GPX",
+    "reading": "Lendo arquivo…",
+    "source": "XML GPX",
+    "hint": "Cole XML GPX ou abra um arquivo local em UTF-8 (até 1 MiB).",
+    "convert": "Converter",
+    "output": "GeoJSON",
+    "empty": "A coleção de feições aparecerá aqui.",
+    "converted": "Feições: {features} · Pontos: {points}",
+    "errors": {
+      "required": "Insira XML GPX ou abra um arquivo.",
+      "textLimit": "Use no máximo {limit} unidades UTF-16.",
+      "doctype": "Remova a declaração de tipo de documento XML (DOCTYPE).",
+      "xml": "O XML contém erros de sintaxe.",
+      "root": "Use um documento GPX com o elemento raiz gpx.",
+      "empty": "Nenhum ponto de passagem, rota ou trilha foi encontrado.",
+      "pointLimit": "Use no máximo {points} pontos.",
+      "coordinates": "O ponto {index} precisa de latitude decimal dentro de ±90° e longitude dentro de ±180°.",
+      "elevation": "A altitude do ponto {index} deve ser um número decimal finito.",
+      "fileLimit": "Escolha um arquivo de até 1 MiB.",
+      "fileRead": "Não foi possível ler o arquivo. Tente abri-lo novamente.",
+      "fileEncoding": "Salve o arquivo em UTF-8 e abra-o novamente."
+    }
+  }
+}

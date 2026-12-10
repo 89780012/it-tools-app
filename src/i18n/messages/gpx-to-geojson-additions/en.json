@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "gpx-to-geojson": {
+      "name": "GPX to GeoJSON Converter",
+      "description": "Convert GPX waypoints, routes and track segments into a GeoJSON FeatureCollection.",
+      "meta": {
+        "title": "GPX to GeoJSON Converter for GPS Tracks and Waypoints",
+        "description": "Open a GPX file or paste XML. Export GPS tracks, routes and waypoints as GeoJSON with segment boundaries, elevations and timestamps.",
+        "keywords": "GPX to GeoJSON, GPS track converter, waypoint, route, track segment, GPX XML, GIS"
+      },
+      "introduction": "Bring a GPS recording or a planned route into a GIS editor. The export keeps each recorded segment separate so gaps in the recording do not become straight lines on the map.",
+      "usage": [
+        "Select Open GPX file to load a UTF-8 file, paste XML into GPX XML, or select Load example.",
+        "Select Convert and review the feature and point counts above GeoJSON.",
+        "Select Copy or Download to save the FeatureCollection. Select Clear to empty the workspace."
+      ],
+      "faq": [
+        {
+          "question": "How are routes and track segments represented?",
+          "answer": "Waypoints and one-point routes or segments become Points. Each route or segment with two or more points becomes its own LineString. Coordinates are in longitude, latitude order."
+        },
+        {
+          "question": "Where are elevation and time stored?",
+          "answer": "Elevation in metres and timestamp text are stored in properties. For lines, the arrays follow coordinate order and use null for missing values. Vendor extensions are ignored."
+        },
+        {
+          "question": "What input can I use?",
+          "answer": "Use GPX 1.0 or 1.1 XML. GPX without a namespace is also accepted. Files must be UTF-8 and at most 1 MiB. Pasted text can contain up to 1,000,000 UTF-16 code units. Each conversion supports up to 20,000 points."
+        }
+      ]
+    }
+  },
+  "gpxToGeoJson": {
+    "openFile": "Open GPX file",
+    "reading": "Reading file…",
+    "source": "GPX XML",
+    "hint": "Paste GPX XML or open a local UTF-8 file (up to 1 MiB).",
+    "convert": "Convert",
+    "output": "GeoJSON",
+    "empty": "The FeatureCollection will appear here.",
+    "converted": "Features: {features} · Points: {points}",
+    "errors": {
+      "required": "Enter GPX XML or open a file.",
+      "textLimit": "Use at most {limit} UTF-16 code units.",
+      "doctype": "Remove the XML document type declaration (DOCTYPE).",
+      "xml": "The input is not well-formed XML.",
+      "root": "Use a GPX document with a gpx root element.",
+      "empty": "No waypoints, route points or track points were found.",
+      "pointLimit": "Use at most {points} points.",
+      "coordinates": "Point {index} needs decimal latitude within ±90° and longitude within ±180°.",
+      "elevation": "The elevation at point {index} must be a finite decimal number.",
+      "fileLimit": "Choose a file of at most 1 MiB.",
+      "fileRead": "The file could not be read. Try opening it again.",
+      "fileEncoding": "Save the file as UTF-8 and open it again."
+    }
+  }
+}

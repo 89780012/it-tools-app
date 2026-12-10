@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "gpx-to-geojson": {
+      "name": "GPX-zu-GeoJSON-Konverter",
+      "description": "Wandelt GPX-Wegpunkte, Routen und Tracksegmente in eine GeoJSON-FeatureCollection um.",
+      "meta": {
+        "title": "GPX zu GeoJSON konvertieren – GPS-Tracks und Wegpunkte",
+        "description": "Öffne eine GPX-Datei oder füge XML ein. Exportiere GPS-Tracks, Routen und Wegpunkte mit Segmenten, Höhen und Zeitstempeln als GeoJSON.",
+        "keywords": "GPX zu GeoJSON, GPS-Track konvertieren, Wegpunkte, Route, Tracksegmente, GPX-XML, GIS"
+      },
+      "introduction": "Übernimm eine GPS-Aufzeichnung oder eine geplante Route in einen GIS-Editor. Jedes aufgezeichnete Segment bleibt separat, damit zwischen Aufzeichnungslücken keine geraden Verbindungslinien entstehen.",
+      "usage": [
+        "Wähle GPX-Datei öffnen für eine UTF-8-Datei. Alternativ kannst du XML in GPX-XML einfügen oder Beispiel laden wählen.",
+        "Wähle Konvertieren und prüfe über GeoJSON die Anzahl der Features und Punkte.",
+        "Speichere die FeatureCollection mit Kopieren oder Herunterladen. Leere den Arbeitsbereich mit Leeren."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Routen und Tracksegmente dargestellt?",
+          "answer": "Wegpunkte sowie Routen und Segmente mit nur einem Punkt werden zu Point-Features. Ab zwei Punkten erhält jede Route oder jedes Segment einen eigenen LineString. Die Koordinaten stehen in der Reihenfolge Längengrad, Breitengrad."
+        },
+        {
+          "question": "Wo werden Höhe und Zeit gespeichert?",
+          "answer": "Die Höhe in Metern und der Zeitstempel als Text stehen in properties. Bei Linien folgen die Arrays der Koordinatenreihenfolge. Fehlende Werte werden als null gespeichert. Herstellerspezifische Erweiterungen werden übersprungen."
+        },
+        {
+          "question": "Welche Eingaben sind möglich?",
+          "answer": "Verwende GPX 1.0 oder 1.1 als XML. GPX ohne Namensraum ist ebenfalls möglich. Dateien müssen in UTF-8 vorliegen und dürfen höchstens 1 MiB groß sein. Eingefügter Text darf bis zu 1.000.000 UTF-16-Codeeinheiten enthalten. Pro Konvertierung sind bis zu 20.000 Punkte möglich."
+        }
+      ]
+    }
+  },
+  "gpxToGeoJson": {
+    "openFile": "GPX-Datei öffnen",
+    "reading": "Datei wird gelesen …",
+    "source": "GPX-XML",
+    "hint": "Füge GPX-XML ein oder öffne eine lokale UTF-8-Datei (bis zu 1 MiB).",
+    "convert": "Konvertieren",
+    "output": "GeoJSON",
+    "empty": "Hier erscheint die FeatureCollection.",
+    "converted": "Features: {features} · Punkte: {points}",
+    "errors": {
+      "required": "Füge GPX-XML ein oder öffne eine Datei.",
+      "textLimit": "Verwende höchstens {limit} UTF-16-Codeeinheiten.",
+      "doctype": "Entferne die XML-Dokumenttypdeklaration (DOCTYPE).",
+      "xml": "Das XML ist nicht wohlgeformt.",
+      "root": "Verwende ein GPX-Dokument mit dem Wurzelelement gpx.",
+      "empty": "Es wurden keine Weg-, Routen- oder Trackpunkte gefunden.",
+      "pointLimit": "Verwende höchstens {points} Punkte.",
+      "coordinates": "Punkt {index} benötigt einen dezimalen Breitengrad innerhalb von ±90° und einen Längengrad innerhalb von ±180°.",
+      "elevation": "Die Höhe an Punkt {index} muss eine endliche Dezimalzahl sein.",
+      "fileLimit": "Wähle eine bis zu 1 MiB große Datei.",
+      "fileRead": "Die Datei konnte nicht gelesen werden. Öffne sie erneut.",
+      "fileEncoding": "Speichere die Datei als UTF-8 und öffne sie erneut."
+    }
+  }
+}

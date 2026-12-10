@@ -10,7 +10,7 @@ import (
 
 func TestStaticCachePolicy(t *testing.T) {
 	root := t.TempDir()
-	for _, name := range []string{"index.html", "zh/tools/json-formatter/index.html", "assets/index-AbCd1234.js", "assets/index-AbCd1234.css", "robots.txt", "sitemap.xml"} {
+	for _, name := range []string{"index.html", "zh/index.html", "zh/tools/json-formatter/index.html", "assets/index-AbCd1234.js", "assets/index-AbCd1234.css", "robots.txt", "sitemap.xml"} {
 		filename := filepath.Join(root, filepath.FromSlash(name))
 		if err := os.MkdirAll(filepath.Dir(filename), 0o755); err != nil {
 			t.Fatal(err)
@@ -32,6 +32,7 @@ func TestStaticCachePolicy(t *testing.T) {
 		cache string
 	}{
 		{path: "/", html: true, cache: "no-cache, max-age=0, must-revalidate"},
+		{path: "/zh", html: true, cache: "no-cache, max-age=0, must-revalidate"},
 		{path: "/index.html", html: true, cache: "no-cache, max-age=0, must-revalidate"},
 		{path: "/zh/tools/json-formatter", html: true, cache: "no-cache, max-age=0, must-revalidate"},
 		{path: "/zh/tools/json-formatter?version=new", html: true, cache: "no-cache, max-age=0, must-revalidate"},
