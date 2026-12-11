@@ -140,6 +140,7 @@ export const toolsConfig: ToolCategory[] = [
     ['png-sprite-sheet-generator', 'grid-3x3'],
     ['webp-animation-inspector', 'file-input'],
     ['png-to-ico', 'file-input'],
+    ['image-palette-extractor', 'palette'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],

@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "image-palette-extractor": {
+      "name": "Extracteur de palette d’image",
+      "description": "Extrayez les couleurs dominantes d’une image PNG, JPEG ou WebP et exportez-les sous forme de variables CSS.",
+      "meta": {
+        "title": "Extraction de palette pour les images PNG, JPEG et WebP",
+        "description": "Repérez les couleurs dominantes d’une image locale et consultez la proportion estimée de chaque teinte. Copiez ou téléchargez la palette sous forme de variables CSS.",
+        "keywords": "palette à partir d’une image, couleurs dominantes, couleurs hexadécimales, nuancier, variables CSS"
+      },
+      "introduction": "Utilisez une capture d’écran, une photo ou un visuel de marque pour créer une première palette destinée à un site web, à une présentation ou à une illustration. L’outil regroupe les teintes proches et classe les couleurs selon leur proportion dans l’image analysée.",
+      "usage": [
+        "Sélectionnez « Choisir une image » pour ouvrir un fichier PNG, JPEG ou WebP local, ou « Charger un exemple » pour essayer l’outil.",
+        "Réglez « Nombre maximal de couleurs », puis choisissez « Extraire la palette ». Examinez les codes hexadécimaux et les proportions estimées, puis comparez les teintes à la miniature.",
+        "Dans « Variables CSS », sélectionnez « Copier » ou « Télécharger » pour réutiliser la palette dans une feuille de style. Sélectionnez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi la palette contient-elle parfois moins de couleurs que prévu ?",
+          "answer": "Le nombre choisi fixe un maximum. Les valeurs RVB proches sont regroupées et chaque teinte représente la moyenne de son groupe. Une image unie donne une seule couleur."
+        },
+        {
+          "question": "Comment les proportions sont-elles calculées pour les grandes images ou les images transparentes ?",
+          "answer": "L’outil analyse une miniature qui ne dépasse pas 256 pixels par côté. Il écarte les pixels dont l’opacité est inférieure à 50 % et calcule les proportions avec les pixels restants. Le résultat peut varier selon le décodage et la mise à l’échelle du navigateur."
+        }
+      ]
+    }
+  },
+  "imagePaletteExtractor": {
+    "choose": "Choisir une image",
+    "exampleName": "Image d’exemple",
+    "limits": "PNG, JPEG ou WebP de {fileMiB} Mio maximum et de {imageSide} pixels maximum par côté.",
+    "colors": "Nombre maximal de couleurs",
+    "extract": "Extraire la palette",
+    "empty": "Choisissez une image et extrayez sa palette pour voir les couleurs.",
+    "working": "Extraction des couleurs…",
+    "ready": "Nombre de couleurs extraites : {count}. Les pourcentages sont approximatifs.",
+    "palette": "Couleurs extraites",
+    "css": "Variables CSS",
+    "preview": "Miniature utilisée pour extraire les couleurs",
+    "errors": {
+      "missing": "Choisissez d’abord une image.",
+      "fileSize": "L’image dépasse {fileMiB} Mio.",
+      "format": "Choisissez un fichier PNG, JPEG ou WebP.",
+      "decode": "Le navigateur n’a pas pu décoder l’image. Essayez de l’exporter à nouveau.",
+      "dimensions": "Utilisez une image de {imageSide} pixels maximum par côté.",
+      "transparent": "Aucun pixel de la miniature n’atteint 50 % d’opacité.",
+      "render": "Le navigateur n’a pas pu analyser cette image. Essayez avec un fichier plus petit."
+    }
+  }
+}

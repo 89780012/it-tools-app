@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "image-palette-extractor": {
+      "name": "Extrator de paletas de imagens",
+      "description": "Extraia as cores dominantes de uma imagem PNG, JPEG ou WebP e exporte a paleta como variáveis CSS.",
+      "meta": {
+        "title": "Extrator de paletas para imagens PNG, JPEG e WebP",
+        "description": "Descubra as cores dominantes de uma imagem local e veja a proporção estimada de cada amostra. Copie ou transfira a paleta em variáveis CSS.",
+        "keywords": "extrair paleta de imagem, cores dominantes, cores hexadecimais, amostras de cor, variáveis CSS"
+      },
+      "introduction": "Use uma captura de ecrã, fotografia ou imagem de marca como ponto de partida para a paleta de um sítio, apresentação ou ilustração. A ferramenta agrupa tons semelhantes e ordena as amostras pela sua proporção na imagem analisada.",
+      "usage": [
+        "Selecione «Escolher imagem» para abrir um ficheiro PNG, JPEG ou WebP local ou use «Carregar exemplo» para experimentar.",
+        "Defina o «Número máximo de cores» e selecione «Extrair paleta». Veja os valores hexadecimais e as proporções estimadas e compare as amostras com a miniatura.",
+        "Em «Variáveis CSS», selecione «Copiar» ou «Transferir» para usar a paleta numa folha de estilos. Selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Porque aparecem por vezes menos cores do que as que selecionei?",
+          "answer": "O número selecionado é um limite máximo. Os valores RGB semelhantes são agrupados e cada amostra corresponde à média do seu grupo. Uma imagem de cor uniforme gera uma só amostra."
+        },
+        {
+          "question": "Como são calculadas as proporções em imagens grandes ou transparentes?",
+          "answer": "A ferramenta analisa uma miniatura com até 256 píxeis por lado. Exclui os píxeis com menos de 50% de opacidade e calcula as proporções com os restantes. A descodificação e o redimensionamento no navegador podem afetar o resultado."
+        }
+      ]
+    }
+  },
+  "imagePaletteExtractor": {
+    "choose": "Escolher imagem",
+    "exampleName": "Imagem de exemplo",
+    "limits": "PNG, JPEG ou WebP até {fileMiB} MiB e {imageSide} píxeis por lado.",
+    "colors": "Número máximo de cores",
+    "extract": "Extrair paleta",
+    "empty": "Escolha uma imagem e extraia a paleta para ver as amostras.",
+    "working": "A extrair cores…",
+    "ready": "Amostras extraídas: {count}. As percentagens são estimativas.",
+    "palette": "Amostras de cor extraídas",
+    "css": "Variáveis CSS",
+    "preview": "Miniatura usada para extrair as cores",
+    "errors": {
+      "missing": "Escolha primeiro uma imagem.",
+      "fileSize": "A imagem excede {fileMiB} MiB.",
+      "format": "Escolha um ficheiro PNG, JPEG ou WebP.",
+      "decode": "O navegador não conseguiu descodificar a imagem. Tente exportá-la novamente.",
+      "dimensions": "Use uma imagem que não exceda {imageSide} píxeis por lado.",
+      "transparent": "A miniatura não tem píxeis com pelo menos 50% de opacidade.",
+      "render": "O navegador não conseguiu analisar a imagem. Tente um ficheiro mais pequeno."
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LocaleProvider } from '@/i18n/compat'
@@ -80,7 +80,7 @@ describe('JSON key sorter page', () => {
     click('Sort keys')
     click('Copy')
     expect(writeText).toHaveBeenCalledWith('{"a":2,"b":1}')
-    expect(await screen.findByRole('status')).toHaveTextContent('Copied')
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Copied'))
     writeText.mockRejectedValueOnce(new Error('denied'))
     click('Copy')
     expect(await screen.findByText(/Copy failed/)).toBeVisible()

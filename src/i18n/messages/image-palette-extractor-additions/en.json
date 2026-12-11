@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "image-palette-extractor": {
+      "name": "Image Palette Extractor",
+      "description": "Extract dominant colors from a PNG, JPEG or WebP and export the palette as CSS variables.",
+      "meta": {
+        "title": "Image Palette Extractor for PNG, JPEG and WebP",
+        "description": "Find the dominant colors in a local image, see each swatch’s estimated share, and copy or download the palette as CSS variables.",
+        "keywords": "image palette extractor, dominant colors, image to hex colors, swatches, CSS custom properties"
+      },
+      "introduction": "Build a starting palette for a website, presentation or illustration using a screenshot, photograph or brand asset. The tool groups similar shades and sorts the swatches by their share of the sampled image.",
+      "usage": [
+        "Select Choose image to open a local PNG, JPEG or WebP, or use Load example to try a sample palette.",
+        "Set Maximum colors and select Extract palette. Review the hex values next to the estimated shares and compare the swatches with the thumbnail.",
+        "Select Copy or Download under CSS variables to reuse the palette in a stylesheet. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Why do I sometimes get fewer colors than I selected?",
+          "answer": "The selected count is an upper limit. Similar RGB values are grouped and each swatch is an average for that group. A solid color image yields one swatch."
+        },
+        {
+          "question": "How are the shares calculated for large or transparent images?",
+          "answer": "The tool samples a thumbnail up to 256 pixels per side. It skips pixels with less than 50% opacity and calculates each share from the remaining pixels. Shares may vary with browser image decoding and thumbnail scaling."
+        }
+      ]
+    }
+  },
+  "imagePaletteExtractor": {
+    "choose": "Choose image",
+    "exampleName": "Sample image",
+    "limits": "PNG, JPEG or WebP up to {fileMiB} MiB. Each side must be at most {imageSide} pixels.",
+    "colors": "Maximum colors",
+    "extract": "Extract palette",
+    "empty": "Choose an image and extract its palette to see the swatches.",
+    "working": "Extracting colors…",
+    "ready": "Swatches found: {count}. Percentages are estimates.",
+    "palette": "Extracted swatches",
+    "css": "CSS variables",
+    "preview": "Thumbnail used to extract colors",
+    "errors": {
+      "missing": "Choose an image first.",
+      "fileSize": "The image exceeds {fileMiB} MiB.",
+      "format": "Choose a PNG, JPEG or WebP file.",
+      "decode": "The browser could not decode this image. Try exporting it again.",
+      "dimensions": "Use an image with at most {imageSide} pixels on each side.",
+      "transparent": "The thumbnail has no pixels with at least 50% opacity.",
+      "render": "The browser could not sample this image. Try a smaller file."
+    }
+  }
+}

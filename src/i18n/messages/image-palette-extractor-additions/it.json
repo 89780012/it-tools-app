@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "image-palette-extractor": {
+      "name": "Estrattore di palette da immagini",
+      "description": "Estrai i colori dominanti da un’immagine PNG, JPEG o WebP ed esportali come variabili CSS.",
+      "meta": {
+        "title": "Estrazione di palette da immagini PNG, JPEG e WebP",
+        "description": "Individua i colori dominanti di un’immagine locale e visualizza le relative percentuali stimate. Copia o scarica la palette come variabili CSS.",
+        "keywords": "estrazione palette, colori dominanti da immagine, colori esadecimali, campioni di colore, variabili CSS"
+      },
+      "introduction": "Parti da una foto, da uno screenshot o da un elemento grafico del marchio per creare una palette per un sito, una presentazione o un’illustrazione. Lo strumento raggruppa i colori simili e ordina i campioni in base alla loro presenza nell’immagine analizzata.",
+      "usage": [
+        "Seleziona «Scegli immagine» per aprire un file PNG, JPEG o WebP locale, oppure usa «Carica esempio» per provare lo strumento.",
+        "Imposta «Numero massimo di colori» e seleziona «Estrai palette». Controlla i valori esadecimali e le percentuali stimate, poi confronta i campioni con la miniatura.",
+        "In «Variabili CSS» seleziona «Copia» o «Scarica» per usare la palette in un foglio di stile. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Perché a volte ottengo meno colori di quelli impostati?",
+          "answer": "Il numero scelto è un limite massimo. I valori RGB simili vengono raggruppati e ogni campione è la media del suo gruppo. Un’immagine a tinta unita produce un solo campione."
+        },
+        {
+          "question": "Come si calcolano le percentuali per le immagini grandi o con trasparenza?",
+          "answer": "Lo strumento analizza una miniatura di massimo 256 pixel per lato. Esclude i pixel con opacità inferiore al 50% e calcola le percentuali sui pixel rimanenti. I risultati possono variare in base alla decodifica e al ridimensionamento del browser."
+        }
+      ]
+    }
+  },
+  "imagePaletteExtractor": {
+    "choose": "Scegli immagine",
+    "exampleName": "Immagine di esempio",
+    "limits": "PNG, JPEG o WebP fino a {fileMiB} MiB e con un massimo di {imageSide} pixel per lato.",
+    "colors": "Numero massimo di colori",
+    "extract": "Estrai palette",
+    "empty": "Scegli un’immagine ed estrai la palette per visualizzare i campioni.",
+    "working": "Estrazione dei colori in corso…",
+    "ready": "Campioni estratti: {count}. Le percentuali sono stime.",
+    "palette": "Campioni di colore estratti",
+    "css": "Variabili CSS",
+    "preview": "Miniatura utilizzata per estrarre i colori",
+    "errors": {
+      "missing": "Scegli prima un’immagine.",
+      "fileSize": "L’immagine supera {fileMiB} MiB.",
+      "format": "Scegli un file PNG, JPEG o WebP.",
+      "decode": "Il browser non ha potuto decodificare l’immagine. Prova a esportarla di nuovo.",
+      "dimensions": "Usa un’immagine di massimo {imageSide} pixel per lato.",
+      "transparent": "Nessun pixel della miniatura raggiunge il 50% di opacità.",
+      "render": "Il browser non ha potuto analizzare l’immagine. Prova con un file più piccolo."
+    }
+  }
+}

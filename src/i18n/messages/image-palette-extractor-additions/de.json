@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "image-palette-extractor": {
+      "name": "Farbpalette aus Bildern extrahieren",
+      "description": "Ermittle die dominanten Farben in PNG-, JPEG- oder WebP-Bildern und exportiere sie als CSS-Variablen.",
+      "meta": {
+        "title": "Farbpalette aus PNG, JPEG und WebP extrahieren",
+        "description": "Ermittle die dominanten Farben eines lokalen Bildes samt geschätzten Anteilen. Kopiere die Palette als CSS-Variablen oder lade sie herunter.",
+        "keywords": "Farbpalette aus Bild, dominante Farben, Hex-Farbwerte, Farbfelder, CSS-Variablen"
+      },
+      "introduction": "Erstelle aus einem Foto, Screenshot oder Markenmotiv eine erste Palette für eine Website, Präsentation oder Illustration. Das Werkzeug fasst ähnliche Farbtöne zusammen und sortiert die Farbfelder nach ihrem Anteil im Vorschaubild.",
+      "usage": [
+        "Wähle „Bild auswählen“, um eine lokale PNG-, JPEG- oder WebP-Datei zu öffnen, oder probiere „Beispiel laden“ aus.",
+        "Lege unter „Maximale Farbanzahl“ die Obergrenze fest und wähle „Palette extrahieren“. Vergleiche die Farbfelder mit der Vorschau und prüfe Hex-Werte und geschätzte Anteile.",
+        "Wähle unter „CSS-Variablen“ die Option „Kopieren“ oder „Herunterladen“, um die Palette in einem Stylesheet zu verwenden. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Warum erhalte ich manchmal weniger Farben als eingestellt?",
+          "answer": "Die eingestellte Anzahl ist eine Obergrenze. Ähnliche RGB-Werte bilden eine Gruppe. Jedes Farbfeld zeigt den Mittelwert seiner Gruppe. Ein einfarbiges Bild ergibt ein Farbfeld."
+        },
+        {
+          "question": "Wie werden die Anteile bei großen oder transparenten Bildern berechnet?",
+          "answer": "Das Werkzeug wertet eine Vorschau mit bis zu 256 Pixeln pro Seite aus. Pixel mit weniger als 50 % Deckkraft bleiben bei der Berechnung unberücksichtigt. Die Anteile können je nach Bilddekodierung und Skalierung im Browser variieren."
+        }
+      ]
+    }
+  },
+  "imagePaletteExtractor": {
+    "choose": "Bild auswählen",
+    "exampleName": "Beispielbild",
+    "limits": "PNG, JPEG oder WebP bis {fileMiB} MiB und {imageSide} Pixel pro Seite.",
+    "colors": "Maximale Farbanzahl",
+    "extract": "Palette extrahieren",
+    "empty": "Wähle ein Bild und extrahiere die Palette, um die Farbfelder anzuzeigen.",
+    "working": "Farben werden ermittelt …",
+    "ready": "{count} Farbfelder ermittelt. Die Prozentangaben sind Schätzwerte.",
+    "palette": "Ermittelte Farbfelder",
+    "css": "CSS-Variablen",
+    "preview": "Vorschaubild für die Farbanalyse",
+    "errors": {
+      "missing": "Wähle zuerst ein Bild aus.",
+      "fileSize": "Das Bild ist größer als {fileMiB} MiB.",
+      "format": "Wähle eine PNG-, JPEG- oder WebP-Datei aus.",
+      "decode": "Der Browser konnte das Bild nicht dekodieren. Exportiere es erneut.",
+      "dimensions": "Das Bild darf pro Seite höchstens {imageSide} Pixel haben.",
+      "transparent": "Kein Pixel im Vorschaubild erreicht 50 % Deckkraft.",
+      "render": "Der Browser konnte die Bildfarben nicht erfassen. Wähle eine kleinere Datei."
+    }
+  }
+}
