@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-zone-meeting-planner": {
+      "name": "Meetingplaner für Zeitzonen",
+      "description": "Finden Sie gemeinsame Zeitfenster für zwei bis fünf Personen anhand ihrer lokalen Verfügbarkeit.",
+      "meta": {
+        "title": "Meetingplaner für Zeitzonen und gemeinsame Arbeitszeiten",
+        "description": "Vergleichen Sie lokale Arbeitszeiten in IANA-Zeitzonen. Der Planer berücksichtigt Nachtschichten und Zeitumstellungen und exportiert passende Zeitfenster in UTC und Ortszeit.",
+        "keywords": "Meetingplaner Zeitzonen, gemeinsame Arbeitszeiten, internationale Termine, gemeinsame Verfügbarkeit, IANA-Zeitzonen, Sommerzeit"
+      },
+      "introduction": "Planen Sie eine Übergabe, ein Bewerbungsgespräch oder eine Teambesprechung über mehrere Regionen hinweg. Der Planer zeigt ausreichend lange zusammenhängende Zeitfenster mit ihrem Anfang und Ende in UTC und in der jeweiligen Ortszeit.",
+      "usage": [
+        "Geben Sie Bezugsdatum und Mindestdauer (Minuten) ein. Das Datum gilt in der Zeitzone der ersten Person. Beispiel laden füllt das Formular aus und berechnet das Ergebnis sofort.",
+        "Geben Sie für jede Person Zeitzone, Verfügbar ab und Verfügbar bis ein. Mit Person hinzufügen können Sie bis zu fünf Personen erfassen. Wählen Sie Gemeinsame Zeiten suchen.",
+        "Prüfen Sie für jedes Zeitfenster die UTC- und Ortszeiten. Mit Kopieren oder Herunterladen übernehmen Sie den JSON-Bericht. Leeren setzt das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welche Zeitzonen kann ich eingeben?",
+          "answer": "Verwenden Sie einen IANA-Namen wie America/New_York, Asia/Kolkata oder Europe/Paris oder geben Sie UTC ein. Bei Ortsnamen verwendet der Browser die für das gewählte Datum verfügbaren Zeitzonenregeln."
+        },
+        {
+          "question": "Wie gebe ich Nachtarbeit oder ganztägige Verfügbarkeit ein?",
+          "answer": "Eine frühere Endzeit liegt am Folgetag. Verwenden Sie für eine Nachtschicht 22:00 bis 02:00 und für den ganzen Tag 00:00 bis 24:00. Die Suche bleibt auf das Bezugsdatum in der Zeitzone der ersten Person beschränkt."
+        },
+        {
+          "question": "Was geschieht bei der Zeitumstellung?",
+          "answer": "Die Dauer entspricht den tatsächlich verstrichenen Minuten. Übersprungene Uhrzeiten zählen nicht mit. Wiederholte Uhrzeiten können mit zwei unterschiedlichen UTC-Offsets auftreten. Das Ende markiert den ersten Zeitpunkt nach dem Zeitfenster. Der JSON-Bericht enthält Datum und Offset zur Unterscheidung."
+        }
+      ]
+    }
+  },
+  "meetingPlanner": {
+    "date": "Bezugsdatum",
+    "dateHint": "Wählen Sie ein Datum von 2000 bis 2099 in der Zeitzone der ersten Person.",
+    "duration": "Mindestdauer (Minuten)",
+    "zone": "Zeitzone",
+    "zoneHint": "Verwenden Sie UTC oder eine IANA-Zeitzone wie Europe/Paris.",
+    "hoursHint": "Ortszeiten im Format HH:MM eingeben. 24:00 steht für das Tagesende. Eine frühere Endzeit liegt am Folgetag. Die eingetragenen Zeiten gelten täglich.",
+    "referenceParticipant": "Person {number} · Bezugszeitzone",
+    "participant": "Person {number}",
+    "start": "Verfügbar ab",
+    "end": "Verfügbar bis",
+    "addParticipant": "Person hinzufügen",
+    "remove": "Entfernen",
+    "removeParticipant": "Person {number} entfernen",
+    "find": "Gemeinsame Zeiten suchen",
+    "empty": "Geben Sie die Verfügbarkeiten ein, um passende Zeiten zu sehen.",
+    "found": "Passende Zeitfenster: {count}",
+    "noMatch": "An diesem Datum gibt es kein gemeinsames Zeitfenster mit der gewünschten Mindestdauer.",
+    "windowMinutes": "{minutes} Min.",
+    "until": "bis",
+    "report": "Zeitfenster (JSON)",
+    "errors": {
+      "date": "Geben Sie ein gültiges Datum von 2000 bis 2099 ein.",
+      "duration": "Geben Sie eine ganze Zahl von 1 bis 1440 ein.",
+      "count": "Geben Sie die Verfügbarkeit von zwei bis fünf Personen an.",
+      "skippedDate": "Dieses Datum wurde in der Zeitzone der ersten Person übersprungen.",
+      "zone": "Geben Sie UTC oder eine gültige IANA-Zeitzone wie Europe/Paris ein.",
+      "start": "Geben Sie eine Anfangszeit von 00:00 bis 23:59 im Format HH:MM ein.",
+      "end": "Geben Sie eine Endzeit von 00:00 bis 24:00 im Format HH:MM ein.",
+      "equal": "Geben Sie eine andere Endzeit ein. Für den ganzen Tag verwenden Sie 00:00 bis 24:00."
+    }
+  }
+}

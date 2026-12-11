@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-zone-meeting-planner": {
+      "name": "Time Zone Meeting Planner",
+      "description": "Find meeting windows that fit the local availability of two to five participants.",
+      "meta": {
+        "title": "Time Zone Meeting Planner for Shared Working Hours",
+        "description": "Compare local working hours across IANA time zones, account for daylight saving and overnight shifts, and export shared meeting windows in UTC and local time.",
+        "keywords": "time zone meeting planner, working hours overlap, international meeting scheduler, shared availability, IANA time zones, daylight saving time"
+      },
+      "introduction": "Plan a handoff, interview or team call across several regions. The planner finds continuous windows long enough for the meeting and shows both endpoints in UTC and in each participant’s local time.",
+      "usage": [
+        "Set Reference date and Minimum duration (minutes). The date is interpreted in the first participant’s time zone. Load example fills a sample and calculates it immediately.",
+        "Enter a Time zone, Available from and Available until for each participant. Use Add participant for more rows, up to five participants. Select Find overlap.",
+        "Check the UTC and local times for each window. Use Copy or Download for the JSON report. Select Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "Which time zones can I enter?",
+          "answer": "Enter an IANA name such as America/New_York, Asia/Kolkata or Europe/Paris, or enter UTC. City-based identifiers use the rules available in your browser for the chosen date."
+        },
+        {
+          "question": "How do I enter an overnight or all-day schedule?",
+          "answer": "An earlier end time continues into the next day. Enter 22:00 to 02:00 for a night shift, or 00:00 to 24:00 for all-day availability. The planner considers only instants on the reference date in the first participant’s time zone."
+        },
+        {
+          "question": "What happens when clocks change?",
+          "answer": "The duration is measured in elapsed minutes. Skipped clock times contribute zero minutes, and repeated clock times can occur at two different UTC offsets. The end of a window is the first instant after that window. The JSON report includes dates and offsets so repeated times remain distinguishable."
+        }
+      ]
+    }
+  },
+  "meetingPlanner": {
+    "date": "Reference date",
+    "dateHint": "Use a date from 2000 to 2099 in the first participant’s time zone.",
+    "duration": "Minimum duration (minutes)",
+    "zone": "Time zone",
+    "zoneHint": "Use UTC or an IANA time zone such as Europe/Paris.",
+    "hoursHint": "Enter local hours as HH:MM. Use 24:00 for the end of the day, or an earlier end for overnight hours. The same hours apply each day.",
+    "referenceParticipant": "Participant {number} · reference time zone",
+    "participant": "Participant {number}",
+    "start": "Available from",
+    "end": "Available until",
+    "addParticipant": "Add participant",
+    "remove": "Remove",
+    "removeParticipant": "Remove participant {number}",
+    "find": "Find overlap",
+    "empty": "Enter local availability to see matching windows.",
+    "found": "Matching windows: {count}",
+    "noMatch": "No shared window is long enough on this date.",
+    "windowMinutes": "{minutes} minutes",
+    "until": "to",
+    "report": "Meeting windows (JSON)",
+    "errors": {
+      "date": "Enter a valid date from 2000 to 2099.",
+      "duration": "Enter a whole number from 1 to 1440.",
+      "count": "Enter availability for two to five participants.",
+      "skippedDate": "This date was skipped in the first participant’s time zone.",
+      "zone": "Enter UTC or a valid IANA time zone such as Europe/Paris.",
+      "start": "Enter a starting time from 00:00 to 23:59 in HH:MM format.",
+      "end": "Enter an ending time from 00:00 to 24:00 in HH:MM format.",
+      "equal": "Enter a different end time. For all-day availability, use 00:00 to 24:00."
+    }
+  }
+}

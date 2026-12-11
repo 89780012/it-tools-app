@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-zone-meeting-planner": {
+      "name": "Planeador de reuniões por fuso horário",
+      "description": "Encontre horários de reunião compatíveis com a disponibilidade local de dois a cinco participantes.",
+      "meta": {
+        "title": "Planeador de reuniões entre fusos horários e horários de trabalho",
+        "description": "Compare horários locais em fusos IANA, tenha em conta os turnos noturnos e as mudanças de hora e exporte os horários comuns em UTC e na hora local.",
+        "keywords": "planeador de reuniões, fusos horários, horários em comum, disponibilidade, horários de trabalho, fusos IANA, horário de verão"
+      },
+      "introduction": "Organize uma passagem de turno, uma entrevista ou uma chamada de equipa entre regiões. O planeador apresenta horários contínuos com a duração necessária e mostra o início e o fim em UTC e na hora local de cada pessoa.",
+      "usage": [
+        "Indique a Data de referência e a Duração mínima (minutos). A data é interpretada no fuso da primeira pessoa. Carregar exemplo preenche o formulário e calcula os horários.",
+        "Para cada pessoa, indique Fuso horário, Disponível a partir das e Disponível até às. Use Adicionar participante para incluir até cinco pessoas. Selecione Procurar horários em comum.",
+        "Confirme as horas UTC e locais de cada intervalo. Utilize Copiar ou Transferir para guardar o relatório JSON. Selecione Limpar para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Que fusos horários posso indicar?",
+          "answer": "Indique um nome IANA, como America/New_York, Asia/Kolkata ou Europe/Paris, ou escreva UTC. Para os nomes de cidades, o navegador aplica as regras disponíveis para a data escolhida."
+        },
+        {
+          "question": "Como indico um turno noturno ou disponibilidade para todo o dia?",
+          "answer": "Se a hora de fim for anterior à de início, a disponibilidade prolonga-se até ao dia seguinte. Use 22:00 a 02:00 para um turno noturno e 00:00 a 24:00 para todo o dia. A pesquisa limita-se à data de referência no fuso da primeira pessoa."
+        },
+        {
+          "question": "O que acontece quando muda a hora?",
+          "answer": "A duração é medida em minutos decorridos. As horas saltadas não acrescentam minutos e as horas repetidas podem ter dois desfasamentos UTC diferentes. O fim indica o primeiro instante após o intervalo. O relatório JSON inclui datas e desfasamentos para distinguir as horas repetidas."
+        }
+      ]
+    }
+  },
+  "meetingPlanner": {
+    "date": "Data de referência",
+    "dateHint": "Use uma data de 2000 a 2099 no fuso horário da primeira pessoa.",
+    "duration": "Duração mínima (minutos)",
+    "zone": "Fuso horário",
+    "zoneHint": "Use UTC ou um fuso IANA como Europe/Paris.",
+    "hoursHint": "Indique as horas locais no formato HH:MM. Use 24:00 para o fim do dia ou uma hora de fim anterior para um intervalo noturno. Os horários indicados repetem-se todos os dias.",
+    "referenceParticipant": "Participante {number} · fuso de referência",
+    "participant": "Participante {number}",
+    "start": "Disponível a partir das",
+    "end": "Disponível até às",
+    "addParticipant": "Adicionar participante",
+    "remove": "Remover",
+    "removeParticipant": "Remover participante {number}",
+    "find": "Procurar horários em comum",
+    "empty": "Indique a disponibilidade local para ver os horários em comum.",
+    "found": "Intervalos encontrados: {count}",
+    "noMatch": "Não há um intervalo em comum com a duração necessária nesta data.",
+    "windowMinutes": "{minutes} min",
+    "until": "a",
+    "report": "Horários de reunião (JSON)",
+    "errors": {
+      "date": "Indique uma data válida entre 2000 e 2099.",
+      "duration": "Indique um número inteiro entre 1 e 1440.",
+      "count": "Indique a disponibilidade de dois a cinco participantes.",
+      "skippedDate": "Esta data foi saltada no fuso horário da primeira pessoa.",
+      "zone": "Indique UTC ou um fuso IANA válido, como Europe/Paris.",
+      "start": "Indique uma hora de início entre 00:00 e 23:59 no formato HH:MM.",
+      "end": "Indique uma hora de fim entre 00:00 e 24:00 no formato HH:MM.",
+      "equal": "Indique uma hora de fim diferente. Para todo o dia, use 00:00 a 24:00."
+    }
+  }
+}

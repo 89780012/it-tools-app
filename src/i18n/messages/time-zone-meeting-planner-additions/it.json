@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-zone-meeting-planner": {
+      "name": "Pianificatore di riunioni tra fusi orari",
+      "description": "Trova fasce per riunioni compatibili con la disponibilità locale di un gruppo da due a cinque persone.",
+      "meta": {
+        "title": "Pianificatore di riunioni tra fusi orari | Fasce comuni",
+        "description": "Confronta gli orari locali nei fusi IANA, considera i turni notturni e i cambi d’ora, ed esporta le fasce comuni in UTC e nell’ora locale.",
+        "keywords": "pianificatore riunioni, fusi orari, orari sovrapposti, disponibilità comune, fusi IANA, ora legale"
+      },
+      "introduction": "Organizza un passaggio di consegne, un colloquio o una chiamata di gruppo tra più regioni. Il pianificatore trova fasce continue abbastanza lunghe e ne mostra l’inizio e la fine in UTC e nell’ora locale di ogni partecipante.",
+      "usage": [
+        "Imposta Data di riferimento e Durata minima (minuti). La data vale nel fuso della prima persona. Carica esempio compila il modulo e avvia il calcolo.",
+        "Per ogni persona inserisci Fuso orario, Disponibile dalle e Disponibile fino alle. Con Aggiungi partecipante puoi includere fino a cinque persone. Seleziona Trova fasce comuni.",
+        "Controlla le ore UTC e locali di ogni fascia. Usa Copia o Scarica per salvare il report JSON. Seleziona Svuota per azzerare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Quali fusi orari posso inserire?",
+          "answer": "Usa un nome IANA come America/New_York, Asia/Kolkata o Europe/Paris, oppure scrivi UTC. Per i nomi basati sulle città, il browser applica le regole disponibili per la data scelta."
+        },
+        {
+          "question": "Come inserisco un turno notturno o un’intera giornata?",
+          "answer": "Un orario di fine precedente a quello iniziale ricade nel giorno seguente. Usa dalle 22:00 alle 02:00 per un turno notturno e dalle 00:00 alle 24:00 per l’intera giornata. La ricerca è limitata alla data di riferimento nel fuso della prima persona."
+        },
+        {
+          "question": "Cosa succede quando cambia l’ora?",
+          "answer": "La durata si misura in minuti effettivi. Le ore saltate non aggiungono minuti. Le ore ripetute possono avere due scarti UTC diversi. La fine indica il primo istante dopo la fascia. Il report JSON include date e scarti per distinguere le ore ripetute."
+        }
+      ]
+    }
+  },
+  "meetingPlanner": {
+    "date": "Data di riferimento",
+    "dateHint": "Usa una data dal 2000 al 2099 nel fuso orario della prima persona.",
+    "duration": "Durata minima (minuti)",
+    "zone": "Fuso orario",
+    "zoneHint": "Inserisci UTC o un fuso IANA come Europe/Paris.",
+    "hoursHint": "Usa il formato HH:MM per gli orari locali. Indica 24:00 per la fine della giornata o un orario finale più basso per il giorno seguente. Gli orari inseriti valgono ogni giorno.",
+    "referenceParticipant": "Persona {number} · fuso di riferimento",
+    "participant": "Persona {number}",
+    "start": "Disponibile dalle",
+    "end": "Disponibile fino alle",
+    "addParticipant": "Aggiungi partecipante",
+    "remove": "Rimuovi",
+    "removeParticipant": "Rimuovi partecipante {number}",
+    "find": "Trova fasce comuni",
+    "empty": "Inserisci le disponibilità locali per vedere le fasce comuni.",
+    "found": "Fasce disponibili: {count}",
+    "noMatch": "Nessuna fascia comune ha la durata richiesta in questa data.",
+    "windowMinutes": "{minutes} min",
+    "until": "fino a",
+    "report": "Fasce per riunioni (JSON)",
+    "errors": {
+      "date": "Inserisci una data valida dal 2000 al 2099.",
+      "duration": "Inserisci un numero intero da 1 a 1440.",
+      "count": "Inserisci le disponibilità di un gruppo da due a cinque persone.",
+      "skippedDate": "Questa data è stata saltata nel fuso orario della prima persona.",
+      "zone": "Inserisci UTC o un fuso IANA valido come Europe/Paris.",
+      "start": "Inserisci un orario di inizio tra 00:00 e 23:59 nel formato HH:MM.",
+      "end": "Inserisci un orario di fine tra 00:00 e 24:00 nel formato HH:MM.",
+      "equal": "Indica un orario di fine diverso. Per tutto il giorno usa da 00:00 a 24:00."
+    }
+  }
+}

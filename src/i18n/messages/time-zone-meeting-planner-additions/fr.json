@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-zone-meeting-planner": {
+      "name": "Planificateur de réunions par fuseau horaire",
+      "description": "Trouvez des créneaux de réunion communs à deux à cinq personnes selon leurs disponibilités locales.",
+      "meta": {
+        "title": "Planificateur de réunions entre fuseaux horaires",
+        "description": "Comparez les horaires locaux de plusieurs fuseaux IANA, tenez compte des plages de nuit et des changements d’heure, puis exportez les créneaux communs en UTC et en heure locale.",
+        "keywords": "planificateur de réunions, fuseaux horaires, créneaux communs, disponibilités, horaires de travail, fuseaux IANA, changement d’heure"
+      },
+      "introduction": "Organisez une passation, un entretien ou un appel d’équipe entre plusieurs régions. Le planificateur trouve les créneaux continus assez longs et affiche leur début et leur fin en UTC et dans l’heure locale de chaque personne.",
+      "usage": [
+        "Indiquez la Date de référence et la Durée minimale (minutes). La date s’applique au fuseau de la première personne. Charger un exemple remplit le formulaire et lance le calcul.",
+        "Pour chaque personne, renseignez Fuseau horaire, Disponible à partir de et Disponible jusqu’à. Utilisez Ajouter une personne pour aller jusqu’à cinq. Sélectionnez Chercher des créneaux communs.",
+        "Vérifiez les heures UTC et locales de chaque créneau. Utilisez Copier ou Télécharger pour enregistrer le rapport JSON. Sélectionnez Vider pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Quels fuseaux horaires puis-je saisir ?",
+          "answer": "Indiquez un identifiant IANA comme America/New_York, Asia/Kolkata ou Europe/Paris ou saisissez UTC. Pour les identifiants de villes, le navigateur applique les règles du fuseau disponibles pour la date choisie."
+        },
+        {
+          "question": "Comment indiquer des horaires de nuit ou une journée entière ?",
+          "answer": "Une heure de fin antérieure à l’heure de début se situe le lendemain. Saisissez de 22:00 à 02:00 pour une plage de nuit et de 00:00 à 24:00 pour une journée entière. La recherche se limite à la date de référence dans le fuseau de la première personne."
+        },
+        {
+          "question": "Que se passe-t-il lors d’un changement d’heure ?",
+          "answer": "La durée correspond aux minutes écoulées. Les heures sautées ne comptent pas, et une heure répétée peut correspondre à deux décalages UTC. L’heure de fin marque le premier instant après le créneau. Le JSON indique les dates et les décalages pour distinguer les heures répétées."
+        }
+      ]
+    }
+  },
+  "meetingPlanner": {
+    "date": "Date de référence",
+    "dateHint": "Choisissez une date de 2000 à 2099 dans le fuseau de la première personne.",
+    "duration": "Durée minimale (minutes)",
+    "zone": "Fuseau horaire",
+    "zoneHint": "Saisissez UTC ou un fuseau IANA comme Europe/Paris.",
+    "hoursHint": "Saisissez les heures locales au format HH:MM. Utilisez 24:00 pour la fin de journée, ou une heure de fin plus tôt pour une plage de nuit. Les horaires saisis se répètent chaque jour.",
+    "referenceParticipant": "Personne {number} · fuseau de référence",
+    "participant": "Personne {number}",
+    "start": "Disponible à partir de",
+    "end": "Disponible jusqu’à",
+    "addParticipant": "Ajouter une personne",
+    "remove": "Retirer",
+    "removeParticipant": "Retirer la personne {number}",
+    "find": "Chercher des créneaux communs",
+    "empty": "Saisissez les disponibilités pour afficher les créneaux communs.",
+    "found": "Créneaux trouvés : {count}",
+    "noMatch": "Aucun créneau commun n’est assez long à cette date.",
+    "windowMinutes": "{minutes} min",
+    "until": "à",
+    "report": "Créneaux de réunion (JSON)",
+    "errors": {
+      "date": "Saisissez une date valide de 2000 à 2099.",
+      "duration": "Saisissez un entier de 1 à 1440.",
+      "count": "Saisissez les disponibilités de deux à cinq personnes.",
+      "skippedDate": "Cette date a été sautée dans le fuseau de la première personne.",
+      "zone": "Saisissez UTC ou un fuseau IANA valide, comme Europe/Paris.",
+      "start": "Saisissez une heure de début de 00:00 à 23:59 au format HH:MM.",
+      "end": "Saisissez une heure de fin de 00:00 à 24:00 au format HH:MM.",
+      "equal": "Saisissez une heure de fin différente. Pour une journée entière, utilisez de 00:00 à 24:00."
+    }
+  }
+}
