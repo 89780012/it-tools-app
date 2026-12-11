@@ -280,3 +280,34 @@ test('Chinese catalog supports favorites and ranked keyboard search', async ({ p
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/zh\/tools\/json-formatter$/)
 })
+
+test('narrow tool headers keep the catalog and favorite controls separate', async ({ page }, info) => {
+  const names = { es: 'Todas las herramientas', pt: 'Todas as ferramentas', ar: 'جميع الأدوات' }
+  const catalog = page.getByTestId('header-catalog')
+  const favorite = page.getByTestId('tool-page-favorite')
+
+  for (const [locale, name] of Object.entries(names)) {
+    const path = `/${locale}`
+    await page.setViewportSize({ width: 320, height: 844 })
+    await page.goto(`${path}/tools/json-formatter`)
+    await expect(catalog).toHaveAccessibleName(name)
+    await expect(favorite).toHaveAttribute('aria-pressed', 'false')
+
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      const catalogBox = (await catalog.boundingBox())!
+      const favoriteBox = (await favorite.boundingBox())!
+      if (locale === 'ar') expect(favoriteBox.x + favoriteBox.width).toBeLessThanOrEqual(catalogBox.x)
+      else expect(catalogBox.x + catalogBox.width).toBeLessThanOrEqual(favoriteBox.x)
+    }
+
+    await page.setViewportSize({ width: 320, height: 844 })
+    await favorite.click()
+    await expect(favorite).toHaveAttribute('aria-pressed', 'true')
+    await page.getByRole('banner').screenshot({ path: info.outputPath(`${locale}-320px-header.png`) })
+    await favorite.click()
+    await expect(favorite).toHaveAttribute('aria-pressed', 'false')
+    await catalog.click()
+    await expect(page).toHaveURL(url => url.pathname === path)
+  }
+})

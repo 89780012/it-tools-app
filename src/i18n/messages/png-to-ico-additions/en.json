@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "png-to-ico": {
+      "name": "PNG to ICO Converter",
+      "description": "Turn a transparent PNG into a single ICO file with multiple icon sizes.",
+      "meta": {
+        "title": "PNG to ICO Converter for Multi-size Favicons",
+        "description": "Convert a PNG to favicon.ico locally. Choose sizes from 16 to 256 pixels, preview transparency, and download one ICO file.",
+        "keywords": "PNG to ICO, favicon converter, Windows icon, multi-size ICO, transparent icon"
+      },
+      "introduction": "Build a favicon for a website or an icon for a desktop shortcut from one PNG. The ICO file contains a separate image at each selected size, so software can pick a suitable resolution.",
+      "usage": [
+        "Select Choose PNG to open a local image, or select Load example to see a sample conversion.",
+        "In Icon sizes (px), select the resolutions to include, then select Convert to ICO.",
+        "Check the icon previews and select Download ICO to save favicon.ico. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How does a rectangular PNG fit in a square icon?",
+          "answer": "The converter scales the image proportionally and centers it on a transparent square. The longer side fills the square, and the other side is rounded to whole pixels. Small sources can be enlarged."
+        },
+        {
+          "question": "What does the ICO contain if I select several sizes or use an APNG?",
+          "answer": "The ICO embeds one PNG per selected size, from smallest to largest. An animated PNG contributes its default still image. Use the ICO with software that supports PNG images inside ICO files."
+        }
+      ]
+    }
+  },
+  "pngToIco": {
+    "choose": "Choose PNG",
+    "limits": "Choose a PNG up to {fileMiB} MiB and {sourceSide} pixels on either side.",
+    "sizes": "Icon sizes (px)",
+    "convert": "Convert to ICO",
+    "working": "Converting to ICO…",
+    "empty": "Choose an image and convert it to see the icon sizes.",
+    "ready": "Source image: {dimensions} px. Your ICO is ready to download.",
+    "previews": "Icon previews",
+    "download": "Download ICO",
+    "errors": {
+      "missing": "Choose a PNG file first.",
+      "fileSize": "The file exceeds {fileMiB} MiB.",
+      "png": "The file does not have a valid PNG header.",
+      "dimensions": "Keep both image dimensions at or below {sourceSide} pixels.",
+      "sizes": "Select at least one icon size.",
+      "decode": "The browser could not decode the PNG. Try exporting it again.",
+      "render": "The browser could not create the ICO. Try again with a smaller PNG."
+    }
+  }
+}

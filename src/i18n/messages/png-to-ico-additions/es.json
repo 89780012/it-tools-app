@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "png-to-ico": {
+      "name": "Conversor de PNG a ICO",
+      "description": "Crea un archivo ICO con iconos de varios tamaños a partir de un PNG transparente.",
+      "meta": {
+        "title": "Conversor de PNG a ICO para favicons de varios tamaños",
+        "description": "Convierte un PNG en favicon.ico en el navegador. Elige tamaños de 16 a 256 píxeles, comprueba la transparencia y descarga un solo archivo ICO.",
+        "keywords": "convertir PNG a ICO, conversor de favicon, icono de Windows, ICO multirresolución, icono transparente"
+      },
+      "introduction": "Crea un favicon para tu sitio o un icono para un acceso directo del escritorio. El archivo ICO contiene una imagen para cada tamaño elegido, de modo que cada aplicación pueda usar la resolución más adecuada.",
+      "usage": [
+        "Pulsa «Elegir PNG» para abrir una imagen local o «Cargar ejemplo» para probar la conversión.",
+        "En «Tamaños del icono (px)», marca las resoluciones que quieras incluir y pulsa «Convertir a ICO».",
+        "Revisa las vistas previas y pulsa «Descargar ICO» para guardar favicon.ico. Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se adapta un PNG rectangular a un icono cuadrado?",
+          "answer": "La imagen se escala proporcionalmente y se centra sobre un cuadrado transparente. El lado más largo ocupa todo el espacio y el otro se redondea a píxeles enteros. Las imágenes pequeñas se pueden ampliar."
+        },
+        {
+          "question": "¿Qué contiene el ICO si elijo varios tamaños o un APNG?",
+          "answer": "El ICO incorpora un PNG por tamaño elegido, de menor a mayor. Si el PNG es animado, se usa su imagen estática predeterminada. Utiliza el ICO con aplicaciones que admitan imágenes PNG dentro de archivos ICO."
+        }
+      ]
+    }
+  },
+  "pngToIco": {
+    "choose": "Elegir PNG",
+    "limits": "Elige un PNG de hasta {fileMiB} MiB y {sourceSide} píxeles por lado.",
+    "sizes": "Tamaños del icono (px)",
+    "convert": "Convertir a ICO",
+    "working": "Convirtiendo a ICO…",
+    "empty": "Elige una imagen y conviértela para ver los distintos tamaños.",
+    "ready": "Imagen original de {dimensions} px. El ICO se puede descargar.",
+    "previews": "Vistas previas de los iconos",
+    "download": "Descargar ICO",
+    "errors": {
+      "missing": "Elige primero un archivo PNG.",
+      "fileSize": "El archivo supera los {fileMiB} MiB.",
+      "png": "El archivo no tiene una cabecera PNG válida.",
+      "dimensions": "La anchura y la altura deben ser de {sourceSide} píxeles como máximo.",
+      "sizes": "Selecciona al menos un tamaño de icono.",
+      "decode": "El navegador no pudo decodificar el PNG. Prueba a exportarlo de nuevo.",
+      "render": "El navegador no pudo crear el ICO. Prueba con un PNG más pequeño."
+    }
+  }
+}

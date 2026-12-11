@@ -2,7 +2,9 @@
 
 A multilingual online toolbox for developers. The application uses **React 19 + Vite + TypeScript + Tailwind CSS 4 + shadcn/ui** on the frontend and a standalone **Go 1.25+** API server.
 
-The catalog contains **185 registered tools in 12 categories** (184 visible, with the unconfigured translation entry hidden), with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+The catalog contains **186 registered tools in 12 categories** (185 visible, with the unconfigured translation entry hidden), with 12 languages throughout. The catalog covers regex testing, JWT inspection, text diff/batch processing, JSON-to-TypeScript/Go, SQL formatting, JSONPath/Schema, URL editing, YAML/XML formatting, IPv4 subnets, integer/byte conversions, PEM certificates, free Nginx certificate setup, Markdown tables, CSS formatting, WCAG contrast and local image compression. Time conversion, HTTP debugging and seeded mock data have expanded controls. Favorites and recent tool history persist locally without retaining tool input.
+
+The PNG to ICO Converter at `/tools/png-to-ico` (Chinese `/zh/tools/png-to-ico`) combines selected icon sizes from 16 to 256 pixels into one `favicon.ico`. It preserves aspect ratio and transparency, previews each embedded image, and processes PNG files up to 8 MiB and 2048 × 2048 pixels in the browser.
 
 The Time Zone Meeting Planner at `/tools/time-zone-meeting-planner` (Chinese `/zh/tools/time-zone-meeting-planner`) finds overlapping availability for two to five participants on a date in the first participant's time zone. It handles overnight hours and daylight-saving transitions, displays UTC and local times with offsets, and exports JSON locally.
 

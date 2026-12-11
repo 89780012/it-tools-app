@@ -32,7 +32,7 @@ export function Header({ toolId }: { toolId?: string }) {
       <div className="mx-auto flex h-full max-w-screen-2xl items-center gap-1 px-2 sm:gap-2 sm:px-6">
         <SidebarTrigger className="shrink-0" aria-expanded={isMobile ? openMobile : open} />
         <nav aria-label={t('homeExtras.all')} className="flex min-w-0 items-center">
-          <Button variant="ghost" asChild size="sm" className="min-w-0 px-1.5 sm:px-3">
+          <Button variant="ghost" asChild size="sm" className="min-w-0 shrink px-1.5 sm:px-3">
             <Link href="/" aria-label={t('homeExtras.all')} data-testid="header-catalog">
               <Grid2X2 aria-hidden="true" className="hidden sm:block" />
               <span className="truncate">{t('homeExtras.all')}</span>

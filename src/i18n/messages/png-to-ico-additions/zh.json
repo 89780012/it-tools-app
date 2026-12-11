@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "png-to-ico": {
+      "name": "PNG 转 ICO 转换器",
+      "description": "将一张透明 PNG 转换成包含多个尺寸的 ICO 图标。",
+      "meta": {
+        "title": "PNG 转 ICO 转换器 | 生成多尺寸网站图标",
+        "description": "在浏览器内将 PNG 转换为 favicon.ico。选择 16 到 256 像素的尺寸，预览透明效果并下载一个 ICO 文件。",
+        "keywords": "PNG 转 ICO, favicon 转换器, Windows 图标, 多尺寸 ICO, 透明图标"
+      },
+      "introduction": "用一张 PNG 为网站或桌面快捷方式生成图标。ICO 文件会为每个选定尺寸保存一张图，供浏览器或其他软件按需选择分辨率。",
+      "usage": [
+        "点击「选择 PNG」打开本地图片，或点击「载入示例」查看转换效果。",
+        "在「图标尺寸（像素）」中勾选所需的分辨率，再点击「转换为 ICO」。",
+        "检查图标预览，然后点击「下载 ICO」保存 favicon.ico。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "长方形的 PNG 怎么放进正方形图标？",
+          "answer": "工具按原比例缩放图片，并将它居中放在透明的正方形画布上。长边填满画布，短边取整到像素。较小的原图可以放大。"
+        },
+        {
+          "question": "选多个尺寸或使用 APNG 时，ICO 里有什么？",
+          "answer": "ICO 按尺寸从小到大嵌入 PNG，每个尺寸一张。对于动画 PNG，工具使用其默认静态图像。请在支持 ICO 内嵌 PNG 的软件中使用。"
+        }
+      ]
+    }
+  },
+  "pngToIco": {
+    "choose": "选择 PNG",
+    "limits": "请选择不大于 {fileMiB} MiB、宽高均不超过 {sourceSide} 像素的 PNG。",
+    "sizes": "图标尺寸（像素）",
+    "convert": "转换为 ICO",
+    "working": "正在转换为 ICO…",
+    "empty": "选择图片并转换后，即可查看各尺寸图标。",
+    "ready": "原图尺寸为 {dimensions} 像素，可以下载 ICO。",
+    "previews": "图标预览",
+    "download": "下载 ICO",
+    "errors": {
+      "missing": "请先选择一个 PNG 文件。",
+      "fileSize": "文件超过 {fileMiB} MiB。",
+      "png": "文件的 PNG 文件头无效。",
+      "dimensions": "请使用宽高均不超过 {sourceSide} 像素的图片。",
+      "sizes": "请至少选择一个图标尺寸。",
+      "decode": "浏览器无法解码 PNG，请尝试重新导出原图。",
+      "render": "浏览器无法生成 ICO，请尝试使用较小的 PNG。"
+    }
+  }
+}

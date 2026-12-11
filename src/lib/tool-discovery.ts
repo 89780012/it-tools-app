@@ -55,6 +55,7 @@ const aliases: Record<string, string> = {
   'encoded-polyline-converter': 'Google encoded polyline algorithm polyline5 polyline6 route geometry GIS GPS path GeoJSON LineString OSRM 地图路线 轨迹 折线编解码',
   'gpx-to-geojson': 'GPS Exchange Format Garmin GPX XML to GeoJSON QGIS waypoint track segment route altitude GPS 交换格式 轨迹分段 航点 海拔 地图格式转换',
   'webp-animation-inspector': 'RIFF VP8 VP8L VP8X ANIM ANMF frame timing delay duration loop blend disposal 动画检查 帧时长 帧间隔 循环次数 画布 混合 清除',
+  'png-to-ico': 'favicon.ico convert PNG Windows desktop icon multiple resolutions alpha transparent 图标转换 网站图标 多尺寸 透明',
   'time-zone-meeting-planner': 'meeting scheduler working hours overlap availability time zone timezone DST IANA 跨时区 会议 时间 重叠 空闲 夏令时 工作时段',
   'mac-address-converter': 'MAC address hardware physical Ethernet EUI48 EUI-48 modified EUI-64 Cisco dotted multicast unicast locally administered 地址 格式 硬件 物理 网卡 组播 单播',
   'roman-numeral-converter': 'Roman numeral decimal integer subtractive notation IV IX XL XC CD CM chapter clock year 罗马数字 阿拉伯数字 十进制 章节 年份 转换',

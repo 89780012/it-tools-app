@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "png-to-ico": {
+      "name": "PNG-zu-ICO-Konverter",
+      "description": "Erstelle aus einem transparenten PNG eine ICO-Datei mit mehreren Symbolgrößen.",
+      "meta": {
+        "title": "PNG-zu-ICO-Konverter für Favicons in mehreren Größen",
+        "description": "Wandle ein PNG direkt im Browser in favicon.ico um. Wähle Größen von 16 bis 256 Pixeln, prüfe die Transparenz und lade die ICO-Datei herunter.",
+        "keywords": "PNG zu ICO, Favicon-Konverter, Windows-Symbol, ICO mit mehreren Auflösungen, transparentes Symbol"
+      },
+      "introduction": "Erstelle ein Favicon für eine Website oder ein Symbol für eine Desktop-Verknüpfung. Die ICO-Datei enthält für jede gewählte Größe ein eigenes Bild, damit Programme eine passende Auflösung auswählen können.",
+      "usage": [
+        "Wähle „PNG auswählen“, um ein lokales Bild zu öffnen, oder „Beispiel laden“, um die Umwandlung auszuprobieren.",
+        "Markiere unter „Symbolgrößen (px)“ die gewünschten Auflösungen und wähle „In ICO umwandeln“.",
+        "Prüfe die Vorschau und speichere favicon.ico über „ICO herunterladen“. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wie passt ein rechteckiges PNG in ein quadratisches Symbol?",
+          "answer": "Das Bild wird proportional skaliert und in einem transparenten Quadrat zentriert. Die längere Seite füllt das Quadrat aus, die kürzere wird auf ganze Pixel gerundet. Kleine Bilder können vergrößert werden."
+        },
+        {
+          "question": "Was enthält die ICO-Datei bei mehreren Größen oder einem APNG?",
+          "answer": "Für jede gewählte Größe enthält die ICO-Datei ein PNG, vom kleinsten bis zum größten. Bei einem animierten PNG wird das standardmäßige Standbild verwendet. Das Programm muss PNG-Bilder in ICO-Dateien unterstützen."
+        }
+      ]
+    }
+  },
+  "pngToIco": {
+    "choose": "PNG auswählen",
+    "limits": "Wähle ein PNG mit höchstens {fileMiB} MiB und maximal {sourceSide} Pixeln pro Seite.",
+    "sizes": "Symbolgrößen (px)",
+    "convert": "In ICO umwandeln",
+    "working": "ICO wird erstellt…",
+    "empty": "Wähle ein Bild und wandle es um, um die Symbolgrößen zu sehen.",
+    "ready": "Ausgangsbild mit {dimensions} px. Die ICO-Datei ist zum Download bereit.",
+    "previews": "Symbolvorschau",
+    "download": "ICO herunterladen",
+    "errors": {
+      "missing": "Wähle zuerst eine PNG-Datei aus.",
+      "fileSize": "Die Datei ist größer als {fileMiB} MiB.",
+      "png": "Die Datei hat keinen gültigen PNG-Header.",
+      "dimensions": "Breite und Höhe dürfen jeweils höchstens {sourceSide} Pixel betragen.",
+      "sizes": "Wähle mindestens eine Symbolgröße aus.",
+      "decode": "Der Browser konnte das PNG nicht dekodieren. Exportiere es erneut.",
+      "render": "Der Browser konnte die ICO-Datei nicht erstellen. Versuche es mit einem kleineren PNG."
+    }
+  }
+}
