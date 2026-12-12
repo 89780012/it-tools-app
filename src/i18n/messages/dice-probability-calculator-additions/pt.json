@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "dice-probability-calculator": {
+      "name": "Calculadora de probabilidades de dados",
+      "description": "Calcule o número exato de resultados e a probabilidade de alcançar uma soma-alvo com dados equilibrados iguais.",
+      "meta": {
+        "title": "Calculadora de probabilidades e distribuição de dados",
+        "description": "Calcule a probabilidade de alcançar uma meta com até 20 dados equilibrados e um modificador fixo. Copie ou transfira a distribuição em CSV.",
+        "keywords": "probabilidade de dados, soma de dados, distribuição de lançamentos, 2d6, jogos de tabuleiro"
+      },
+      "introduction": "Compare metas nas regras de um jogo de tabuleiro, ajuste a dificuldade de um teste ou verifique uma simulação de lançamentos.",
+      "usage": [
+        "Indique o Número de dados e as Faces por dado ou selecione Carregar exemplo para testar com dois dados de seis faces.",
+        "Se precisar, indique um Modificador positivo ou negativo e defina o Total-alvo. Selecione Calcular para ver a probabilidade de igualar ou superar a meta.",
+        "Em Distribuição (CSV), escolha Copiar ou Transferir para guardar as contagens exatas e percentagens arredondadas de cada total. Selecione Limpar para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "O que acontece quando a meta está fora do intervalo possível?",
+          "answer": "A probabilidade é de 100% se a meta for igual ou inferior ao mínimo e de 0% se for superior ao máximo."
+        },
+        {
+          "question": "Como leio o ficheiro CSV?",
+          "answer": "Cada linha mostra uma soma, a contagem exata e a percentagem dessa soma, bem como a contagem e a percentagem de obter essa soma ou mais. Divida uma contagem pelo número total de resultados para obter a probabilidade exata. As percentagens são arredondadas a seis casas decimais."
+        },
+        {
+          "question": "Que dados posso utilizar?",
+          "answer": "Use de 1 a 20 dados equilibrados e independentes com o mesmo número de faces, entre 2 e 100, numeradas a partir de 1. O modificador é somado uma só vez. Se ficar em branco, vale zero."
+        }
+      ]
+    }
+  },
+  "diceProbability": {
+    "count": "Número de dados",
+    "sides": "Faces por dado",
+    "modifier": "Modificador",
+    "target": "Total-alvo",
+    "calculate": "Calcular",
+    "empty": "Indique os dados e a meta para ver a probabilidade.",
+    "successes": "Igualam ou superam a meta: {successes} de {outcomes} resultados.",
+    "summary": "Mínimo {minimum} · Máximo {maximum} · Média {mean}",
+    "distribution": "Distribuição (CSV)",
+    "errors": {
+      "count": "Introduza um número inteiro entre 1 e 20.",
+      "sides": "Introduza um número inteiro entre 2 e 100.",
+      "modifier": "Deixe em branco ou introduza um número inteiro entre −10 000 e 10 000.",
+      "target": "Introduza um número inteiro entre −10 000 e 12 000."
+    }
+  }
+}

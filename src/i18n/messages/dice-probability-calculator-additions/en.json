@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "dice-probability-calculator": {
+      "name": "Dice Probability Calculator",
+      "description": "Calculate exact outcome counts and the chance of reaching a target with identical fair dice.",
+      "meta": {
+        "title": "Dice Probability Calculator for Fair Dice",
+        "description": "Find the odds of reaching a target with up to 20 fair dice and a fixed modifier. Copy or download the full probability distribution as CSV.",
+        "keywords": "dice probability calculator, dice odds, dice sum distribution, 2d6, target roll, tabletop game"
+      },
+      "introduction": "Use the distribution to compare target numbers for tabletop rules, design a balanced check, or verify the output of a dice simulation.",
+      "usage": [
+        "Enter the Dice count and Sides per die, or select Load example to try rolling two six-sided dice.",
+        "Enter a signed Modifier if needed and set the Target total. Select Calculate to see the chance of meeting or exceeding that target.",
+        "Use Copy or Download under Distribution (CSV) to save the exact counts and rounded percentages for every total. Select Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "What happens if the target is outside the possible range?",
+          "answer": "The chance is 100% if the target is at or below the minimum and 0% if it is above the maximum."
+        },
+        {
+          "question": "How should I read the CSV?",
+          "answer": "Each row gives a total, its exact outcome count and percentage, and the count and percentage for that total or higher. Divide a count by the total number of outcomes to get its exact probability. Percentages are rounded to six decimal places."
+        },
+        {
+          "question": "Which dice are supported?",
+          "answer": "Use 1–20 independent fair dice with the same 2–100 faces, numbered from 1. The modifier is added once to the sum. A blank modifier means zero."
+        }
+      ]
+    }
+  },
+  "diceProbability": {
+    "count": "Dice count",
+    "sides": "Sides per die",
+    "modifier": "Modifier",
+    "target": "Target total",
+    "calculate": "Calculate",
+    "empty": "Enter dice and a target to see the probability.",
+    "successes": "At or above the target: {successes} of {outcomes} outcomes.",
+    "summary": "Minimum {minimum} · Maximum {maximum} · Mean {mean}",
+    "distribution": "Distribution (CSV)",
+    "errors": {
+      "count": "Enter a whole number from 1 to 20.",
+      "sides": "Enter a whole number from 2 to 100.",
+      "modifier": "Leave the modifier blank or enter a whole number from −10,000 to 10,000.",
+      "target": "Enter a whole number from −10,000 to 12,000."
+    }
+  }
+}

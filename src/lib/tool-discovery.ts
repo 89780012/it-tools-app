@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'dice-probability-calculator': 'dice odds tabletop RPG dice roll distribution 2d6 probability 骰子 掷骰 骰点 概率分布',
   'wav-file-inspector': 'WAV RIFF WAVE audio metadata sample rate bit depth channels duration PCM audio header inspector 音频 文件 采样率 位深 声道 时长',
   'wav-audio-trimmer': 'WAV audio cutter crop clip extract segment lossless sample accurate PCM WAVE WAV音频 裁剪 截取 剪切 无损',
   'coordinate-format-converter': 'GPS GIS DMS DD decimal degrees sexagesimal degrees minutes seconds latitude longitude coordinate notation 经纬度 坐标格式 度分秒 十进制度',
@@ -246,6 +247,7 @@ const workflows = [
   ['isbn-converter', 'luhn-checker', 'csv-table-editor', 'text-set-operations'],
   ['content-disposition-parser', 'http-header-parser', 'curl-converter', 'url-encoder-decoder', 'quoted-printable'],
   ['iso-duration-converter', 'time-converter', 'date-duration-calculator', 'iso-week-calculator', 'cron-expression-parser'],
+  ['dice-probability-calculator', 'combinations-permutations', 'fraction-calculator', 'descriptive-statistics', 'weighted-average-calculator', 'csv-table-editor', 'number-sequence-generator'],
   ['cache-control-analyzer', 'http-header-parser', 'curl-converter', 'nginx-cheatsheet'],
   ['descriptive-statistics', 'csv-table-editor', 'text-batch-processor', 'number-base-converter'],
   ['linear-regression-calculator', 'descriptive-statistics', 'weighted-average-calculator', 'csv-table-editor'],

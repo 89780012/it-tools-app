@@ -12,6 +12,12 @@
 
 ## 仍需管理员配置
 
+### Cloudflare 首页 HTML 缓存
+
+2026-12-12 09:24（北京时间）复查 WAV 音频裁剪器的发布告示牌。源站的 12 种语言首页均把它列为首项。公网 `/zh` 返回 `CF-Cache-Status: HIT` 和 `Cache-Control: max-age=86400, must-revalidate`，HTML 引用上一版入口脚本，首项仍为图片配色提取器。源站对同一路径返回 `Cache-Control: no-cache, max-age=0, must-revalidate` 和 `CDN-Cache-Control: no-store`。公网 `/zh?view=all` 已引用新版入口脚本，说明查询参数命中了另一个缓存条目。
+
+由 Cloudflare 站点管理员检查覆盖 HTML 的 Edge TTL 和 Browser TTL 规则，使首页及各语言 HTML 遵守源站缓存头或绕过缓存，然后清除已缓存的首页 HTML。带哈希的 `/assets/*` 继续使用长期缓存。处理后用无查询参数的 12 种语言首页复查告示牌顺序及链接。验证记录见 [continuous-000189](tool-reviews/continuous-000189.json)。
+
 ### AI 翻译和语言检测
 
 在项目 `.env` 中填写以下三个值，再运行 `bash deploy.sh`：

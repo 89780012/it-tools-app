@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "dice-probability-calculator": {
+      "name": "Calcolatore di probabilità dei dadi",
+      "description": "Calcola il numero esatto di esiti e la probabilità di raggiungere un totale obiettivo con dadi identici ed equilibrati.",
+      "meta": {
+        "title": "Calcolo della probabilità e della distribuzione dei lanci di dadi",
+        "description": "Calcola la probabilità di raggiungere un obiettivo con un massimo di 20 dadi equilibrati e un modificatore fisso. Copia o scarica la distribuzione in CSV.",
+        "keywords": "probabilità dei dadi, somma dei dadi, distribuzione dei lanci, 2d6, giochi da tavolo"
+      },
+      "introduction": "Confronta le soglie nelle regole di un gioco da tavolo, regola la difficoltà di una prova o verifica i risultati di una simulazione di lanci.",
+      "usage": [
+        "Indica il Numero di dadi e le Facce per dado, oppure seleziona Carica esempio per provare due dadi a sei facce.",
+        "Inserisci un Modificatore positivo o negativo se serve e imposta il Totale obiettivo. Seleziona Calcola per conoscere la probabilità di raggiungerlo o superarlo.",
+        "Sotto Distribuzione (CSV), usa Copia o Scarica per salvare i conteggi esatti e le percentuali arrotondate per ogni totale. Seleziona Svuota per azzerare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Cosa succede se l’obiettivo è fuori dall’intervallo possibile?",
+          "answer": "La probabilità è del 100% se l’obiettivo è pari o inferiore al minimo e dello 0% se è superiore al massimo."
+        },
+        {
+          "question": "Come si legge il CSV?",
+          "answer": "Ogni riga riporta un totale, il conteggio esatto e la percentuale per quel valore, oltre al conteggio e alla percentuale per quel totale o un valore superiore. Dividi un conteggio per il numero complessivo di esiti per ottenere la probabilità esatta. Le percentuali sono arrotondate a sei decimali."
+        },
+        {
+          "question": "Quali dadi sono supportati?",
+          "answer": "Puoi usare da 1 a 20 dadi indipendenti ed equilibrati con lo stesso numero di facce, da 2 a 100, numerate a partire da 1. Il modificatore viene sommato una sola volta. Se il campo è vuoto, vale zero."
+        }
+      ]
+    }
+  },
+  "diceProbability": {
+    "count": "Numero di dadi",
+    "sides": "Facce per dado",
+    "modifier": "Modificatore",
+    "target": "Totale obiettivo",
+    "calculate": "Calcola",
+    "empty": "Inserisci i dadi e l’obiettivo per vedere la probabilità.",
+    "successes": "Obiettivo raggiunto o superato: {successes} esiti su {outcomes}.",
+    "summary": "Minimo {minimum} · Massimo {maximum} · Media {mean}",
+    "distribution": "Distribuzione (CSV)",
+    "errors": {
+      "count": "Inserisci un intero da 1 a 20.",
+      "sides": "Inserisci un intero da 2 a 100.",
+      "modifier": "Lascia il campo vuoto o inserisci un intero da −10.000 a 10.000.",
+      "target": "Inserisci un intero da −10.000 a 12.000."
+    }
+  }
+}

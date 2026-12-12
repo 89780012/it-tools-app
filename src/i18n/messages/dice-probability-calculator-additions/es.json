@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "dice-probability-calculator": {
+      "name": "Calculadora de probabilidades de dados",
+      "description": "Calcula el número exacto de resultados y la probabilidad de alcanzar una suma objetivo con dados idénticos y equilibrados.",
+      "meta": {
+        "title": "Calculadora de probabilidades de tiradas de dados",
+        "description": "Calcula la probabilidad de alcanzar un objetivo con hasta 20 dados equilibrados y un modificador fijo. Copia o descarga la distribución en CSV.",
+        "keywords": "probabilidad de dados, distribución de tiradas, suma de dados, 2d6, juegos de mesa"
+      },
+      "introduction": "Compara objetivos de un juego de mesa, ajusta la dificultad de una prueba o comprueba los resultados de una simulación de tiradas.",
+      "usage": [
+        "Indica el Número de dados y las Caras por dado, o pulsa Cargar ejemplo para probar con dos dados de seis caras.",
+        "Indica un Modificador positivo o negativo si lo necesitas y fija el Total objetivo. Pulsa Calcular para ver la probabilidad de igualar o superar el objetivo.",
+        "Pulsa Copiar o Descargar bajo Distribución (CSV) para guardar los recuentos exactos y los porcentajes redondeados de todos los totales. Pulsa Vaciar para reiniciar el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué pasa si el objetivo queda fuera del intervalo posible?",
+          "answer": "Si el objetivo es igual o inferior al mínimo, la probabilidad es del 100 %. Si supera el máximo, es del 0 %."
+        },
+        {
+          "question": "¿Cómo se interpreta el CSV?",
+          "answer": "Cada fila contiene un total, el recuento exacto y el porcentaje de obtenerlo, y el recuento y porcentaje de igualarlo o superarlo. Divide un recuento entre el número total de resultados para hallar la probabilidad exacta. Los porcentajes se redondean a seis decimales."
+        },
+        {
+          "question": "¿Qué dados se admiten?",
+          "answer": "Usa de 1 a 20 dados independientes y equilibrados, todos con entre 2 y 100 caras numeradas a partir de 1. El modificador se suma una sola vez al total. Si lo dejas vacío, vale cero."
+        }
+      ]
+    }
+  },
+  "diceProbability": {
+    "count": "Número de dados",
+    "sides": "Caras por dado",
+    "modifier": "Modificador",
+    "target": "Total objetivo",
+    "calculate": "Calcular",
+    "empty": "Indica los dados y el objetivo para ver la probabilidad.",
+    "successes": "Igualan o superan el objetivo: {successes} de {outcomes} resultados.",
+    "summary": "Mínimo {minimum} · Máximo {maximum} · Media {mean}",
+    "distribution": "Distribución (CSV)",
+    "errors": {
+      "count": "Introduce un entero del 1 al 20.",
+      "sides": "Introduce un entero del 2 al 100.",
+      "modifier": "Deja el campo vacío o introduce un entero entre −10 000 y 10 000.",
+      "target": "Introduce un entero entre −10 000 y 12 000."
+    }
+  }
+}

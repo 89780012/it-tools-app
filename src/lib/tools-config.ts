@@ -84,6 +84,7 @@ export const toolsConfig: ToolCategory[] = [
     ['web-mercator-tile-calculator', 'map-pin'],
     ['encoded-polyline-converter', 'map-pin'],
     ['gpx-to-geojson', 'map-pin'],
+    ['dice-probability-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

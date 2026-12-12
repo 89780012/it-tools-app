@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "dice-probability-calculator": {
+      "name": "Würfelwahrscheinlichkeitsrechner",
+      "description": "Berechne die exakte Anzahl der Ergebnisse und die Chance auf eine Zielsumme mit identischen fairen Würfeln.",
+      "meta": {
+        "title": "Würfelwahrscheinlichkeit und Verteilung berechnen",
+        "description": "Berechne mit bis zu 20 fairen Würfeln und einem festen Modifikator die Chance auf die Zielsumme. Kopiere oder lade die Verteilung als CSV herunter.",
+        "keywords": "Würfelwahrscheinlichkeit, Würfelsumme, Wahrscheinlichkeitsverteilung, 2W6, 2d6, Zielwert, Brettspiel"
+      },
+      "introduction": "Vergleiche Zielwerte für Spielregeln, passe den Schwierigkeitsgrad einer Probe an oder überprüfe das Ergebnis einer Würfelsimulation.",
+      "usage": [
+        "Gib Würfelanzahl und Seiten je Würfel ein oder wähle Beispiel laden, um zwei sechsseitige Würfel auszuprobieren.",
+        "Gib bei Bedarf einen positiven oder negativen Modifikator ein und setze die Zielsumme. Wähle Berechnen, um die Chance auf mindestens diese Summe zu sehen.",
+        "Unter Verteilung (CSV) kannst du die exakten Anzahlen und gerundeten Prozentsätze für alle Summen über Kopieren oder Herunterladen speichern. Leeren setzt das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Was passiert bei einer Zielsumme außerhalb des möglichen Bereichs?",
+          "answer": "Bis einschließlich der kleinsten Summe beträgt die Wahrscheinlichkeit 100 %. Oberhalb der größten Summe beträgt sie 0 %."
+        },
+        {
+          "question": "Wie lese ich die CSV-Datei?",
+          "answer": "Jede Zeile enthält eine Summe, die exakte Anzahl und den Prozentwert für genau diese Summe sowie für mindestens diese Summe. Teile eine Anzahl durch die Gesamtzahl der Ergebnisse, um die exakte Wahrscheinlichkeit zu erhalten. Prozentwerte sind auf sechs Nachkommastellen gerundet."
+        },
+        {
+          "question": "Welche Würfel werden unterstützt?",
+          "answer": "Verwende 1 bis 20 unabhängige faire Würfel mit jeweils gleich vielen Seiten von 2 bis 100, nummeriert ab 1. Der Modifikator wird einmal zur Summe addiert. Ein leeres Feld bedeutet null."
+        }
+      ]
+    }
+  },
+  "diceProbability": {
+    "count": "Würfelanzahl",
+    "sides": "Seiten je Würfel",
+    "modifier": "Modifikator",
+    "target": "Zielsumme",
+    "calculate": "Berechnen",
+    "empty": "Gib Würfel und Zielsumme ein, um die Wahrscheinlichkeit zu sehen.",
+    "successes": "Ziel erreicht oder übertroffen: {successes} von {outcomes} Ergebnissen.",
+    "summary": "Minimum {minimum} · Maximum {maximum} · Mittelwert {mean}",
+    "distribution": "Verteilung (CSV)",
+    "errors": {
+      "count": "Gib eine ganze Zahl von 1 bis 20 ein.",
+      "sides": "Gib eine ganze Zahl von 2 bis 100 ein.",
+      "modifier": "Lass das Feld leer oder gib eine ganze Zahl von −10.000 bis 10.000 ein.",
+      "target": "Gib eine ganze Zahl von −10.000 bis 12.000 ein."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "dice-probability-calculator": {
+      "name": "Calculateur de probabilités aux dés",
+      "description": "Calculez le nombre exact de résultats et la probabilité d’atteindre un total cible avec des dés équilibrés identiques.",
+      "meta": {
+        "title": "Calcul des probabilités et de la distribution des lancers de dés",
+        "description": "Calculez la probabilité d’atteindre une cible avec jusqu’à 20 dés équilibrés et un modificateur fixe. Copiez ou téléchargez la distribution en CSV.",
+        "keywords": "probabilités aux dés, somme de dés, distribution des lancers, 2d6, jeu de plateau"
+      },
+      "introduction": "Comparez différents seuils pour une règle de jeu, ajustez la difficulté d’un test ou vérifiez les résultats d’une simulation de lancers.",
+      "usage": [
+        "Renseignez le Nombre de dés et les Faces par dé, ou cliquez sur Charger un exemple pour essayer deux dés à six faces.",
+        "Indiquez un Modificateur positif ou négatif si nécessaire, puis le Total cible. Cliquez sur Calculer pour connaître la probabilité d’atteindre ou de dépasser la cible.",
+        "Sous Distribution (CSV), cliquez sur Copier ou Télécharger pour conserver les effectifs exacts et les pourcentages arrondis de chaque total. Cliquez sur Vider pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Que se passe-t-il lorsque la cible est hors de la plage possible ?",
+          "answer": "La probabilité vaut 100 % si la cible est inférieure ou égale au minimum, et 0 % si elle dépasse le maximum."
+        },
+        {
+          "question": "Comment lire le fichier CSV ?",
+          "answer": "Chaque ligne indique un total, son effectif exact et son pourcentage, ainsi que l’effectif et le pourcentage pour ce total ou plus. Divisez un effectif par le nombre total de résultats pour obtenir la probabilité exacte. Les pourcentages sont arrondis à six décimales."
+        },
+        {
+          "question": "Quels dés peut-on utiliser ?",
+          "answer": "Utilisez de 1 à 20 dés indépendants et équilibrés, possédant tous le même nombre de faces, de 2 à 100, numérotées à partir de 1. Le modificateur s’ajoute une fois à la somme. Un champ vide vaut zéro."
+        }
+      ]
+    }
+  },
+  "diceProbability": {
+    "count": "Nombre de dés",
+    "sides": "Faces par dé",
+    "modifier": "Modificateur",
+    "target": "Total cible",
+    "calculate": "Calculer",
+    "empty": "Renseignez les dés et la cible pour afficher la probabilité.",
+    "successes": "Au moins le total cible : {successes} résultats sur {outcomes}.",
+    "summary": "Minimum {minimum} · Maximum {maximum} · Moyenne {mean}",
+    "distribution": "Distribution (CSV)",
+    "errors": {
+      "count": "Saisissez un entier de 1 à 20.",
+      "sides": "Saisissez un entier de 2 à 100.",
+      "modifier": "Laissez le champ vide ou saisissez un entier de −10 000 à 10 000.",
+      "target": "Saisissez un entier de −10 000 à 12 000."
+    }
+  }
+}

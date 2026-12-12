@@ -22,7 +22,7 @@ export function Workbench({
     <div className="container mx-auto max-w-7xl space-y-6 p-2 md:p-6">
       <section data-tool={toolId} aria-labelledby={`${toolId}-title`} className="space-y-6">
         <header className="space-y-2 border-b pb-5">
-          <h1 id={`${toolId}-title`} className="text-2xl font-semibold tracking-tight md:text-3xl">
+          <h1 id={`${toolId}-title`} className="hyphens-auto wrap-anywhere text-2xl font-semibold tracking-tight md:text-3xl">
             {t(`tools.${toolId}.name`)}
           </h1>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
