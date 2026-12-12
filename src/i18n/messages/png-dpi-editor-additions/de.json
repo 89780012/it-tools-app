@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "png-dpi-editor": {
+      "name": "PNG-Druckauflösung ändern",
+      "description": "Ändern Sie die Druckauflösung einer lokalen PNG- oder APNG-Datei. Die Pixeldaten bleiben erhalten.",
+      "meta": {
+        "title": "PNG-DPI ändern und Druckauflösung einstellen",
+        "description": "Stellen Sie PNG- oder APNG-Dateien auf 300 DPI, 600 DPI oder einen anderen ganzzahligen Wert ein. Prüfen Sie Originalauflösung und Druckgröße und laden Sie die Datei herunter.",
+        "keywords": "PNG-DPI ändern, PNG-Druckauflösung, PNG-Pixeldichte, pHYs, PNG 300 DPI"
+      },
+      "introduction": "Wenn eine Druckerei oder ein Verlag eine bestimmte Auflösung für PNG-Dateien vorgibt, können Sie den eingetragenen Wert prüfen und anpassen. Die geschätzte Druckgröße hilft bei der Vorbereitung des Layouts.",
+      "usage": [
+        "Wählen Sie „PNG-Datei auswählen“ für eine PNG- oder APNG-Datei oder „Beispiel laden“, um 300 DPI auszuprobieren.",
+        "Geben Sie die „Zielauflösung in DPI“ ein und wählen Sie „DPI aktualisieren“. Prüfen Sie die gespeicherte Dichte und die geschätzte Druckgröße.",
+        "Wählen Sie „PNG herunterladen“, um eine Kopie zu speichern, oder „Leeren“, um neu zu beginnen."
+      ],
+      "faq": [
+        {
+          "question": "Ändert ein anderer DPI-Wert die Pixelanzahl?",
+          "answer": "Die Pixelmaße und die komprimierten Bilddaten bleiben erhalten. Der Editor ändert nur den pHYs-Block für die physische Pixeldichte. Animationen und weitere Blöcke bleiben erhalten."
+        },
+        {
+          "question": "Warum zeigt mein Druckprogramm einen anderen DPI-Wert oder eine andere Größe?",
+          "answer": "PNG speichert ganze Pixel pro Meter. Bei der Umrechnung wird daher gerundet. Manche Programme ignorieren pHYs, nutzen andere Auflösungsangaben wie EXIF oder skalieren das Bild beim Drucken."
+        },
+        {
+          "question": "Was passiert, wenn die Datei keine DPI-Angabe hat?",
+          "answer": "Ohne pHYs ist keine Pixeldichte gespeichert. Ein pHYs-Block mit unbekannter Einheit beschreibt nur das Pixel-Seitenverhältnis. In beiden Fällen schreibt die Änderung dieselbe physische Dichte für beide Achsen."
+        }
+      ]
+    }
+  },
+  "pngDpiEditor": {
+    "choose": "PNG-Datei auswählen",
+    "exampleFile": "Integriertes PNG-Beispiel",
+    "fileHint": "PNG oder APNG bis {size} MiB und {chunks} Blöcke.",
+    "reading": "Datei wird gelesen…",
+    "dimensions": "Pixelmaße: {dimensions}",
+    "knownDensity": "Ursprüngliche Dichte (horizontal × vertikal): {density} px/m (≈ {dpi} DPI).",
+    "relativeDensity": "Ursprüngliches Pixel-Seitenverhältnis (horizontal : vertikal): {ratio}, ohne physische Einheit.",
+    "noDensity": "In pHYs ist keine Pixeldichte gespeichert.",
+    "target": "Zielauflösung in DPI",
+    "dpiHint": "Geben Sie eine ganze Zahl von {min} bis {max} ein. Die Dichte gilt für beide Achsen.",
+    "update": "DPI aktualisieren",
+    "updated": "Auf {dpi} DPI aktualisiert",
+    "stored": "Gespeicherte Dichte je Achse: {ppm} px/m.",
+    "printSize": "Geschätzte Druckgröße: {dimensions} cm.",
+    "empty": "Wählen Sie eine Datei und aktualisieren Sie den DPI-Wert, um das Ergebnis zu sehen.",
+    "download": "PNG herunterladen",
+    "errors": {
+      "missing": "Wählen Sie zuerst eine PNG- oder APNG-Datei.",
+      "dpi": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
+      "crc": "Die Prüfsumme des Blocks bei Byte {offset} stimmt nicht überein.",
+      "trailing": "Nach IEND folgen ab Byte {offset} zusätzliche Daten.",
+      "duplicate": "Unerwarteter zweiter pHYs-Block bei Byte {offset}.",
+      "order": "Der pHYs-Block bei Byte {offset} muss vor dem ersten IDAT-Block stehen.",
+      "density": "Der pHYs-Block bei Byte {offset} hat eine ungültige Länge oder Einheit."
+    }
+  }
+}

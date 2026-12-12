@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "png-dpi-editor": {
+      "name": "PNG 打印分辨率编辑器",
+      "description": "调整本地 PNG 或 APNG 的打印分辨率，保留原始像素数据。",
+      "meta": {
+        "title": "PNG DPI 编辑器｜设置 PNG 打印分辨率",
+        "description": "将 PNG 或 APNG 设为 300 DPI、600 DPI 或其他整数值。查看原始密度、估算打印尺寸，并下载修改后的 PNG。",
+        "keywords": "PNG DPI 编辑器, PNG 打印分辨率, 修改 PNG DPI, PNG 印刷分辨率, pHYs, 300 DPI"
+      },
+      "introduction": "当印刷或出版流程要求 PNG 文件带有指定分辨率时，可以先核对原图的密度，再设置目标值并确认预期的成品尺寸。",
+      "usage": [
+        "点击「选择 PNG 文件」打开 PNG 或 APNG，或点击「载入示例」试用 300 DPI。",
+        "填写「目标 DPI」，点击「更新 DPI」，在结果中查看写入的像素密度和估算的打印尺寸。",
+        "点击「下载 PNG」保存修改后的副本，或点击「清空」重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "修改 DPI 会改变像素数量吗？",
+          "answer": "图像的像素尺寸和压缩图像数据保持原样。编辑器只修改记录物理像素密度的 pHYs 块，保留动画及其他文件块。"
+        },
+        {
+          "question": "为什么打印软件显示的 DPI 或尺寸略有差异？",
+          "answer": "PNG 以整数记录每米像素数，写入时会对换算值取整。部分软件会忽略 pHYs，采用 EXIF 等其他分辨率信息，或应用自己的打印缩放设置。"
+        },
+        {
+          "question": "原文件没有 DPI 怎么办？",
+          "answer": "缺少 pHYs 块表示文件没记录像素密度。单位未指定的 pHYs 只记录像素宽高比。这两种情况下，更新 DPI 都会为横向和纵向写入相同的物理密度。"
+        }
+      ]
+    }
+  },
+  "pngDpiEditor": {
+    "choose": "选择 PNG 文件",
+    "exampleFile": "内置 PNG 示例",
+    "fileHint": "支持不超过 {size} MiB、{chunks} 个块的 PNG 或 APNG。",
+    "reading": "正在读取文件…",
+    "dimensions": "像素尺寸：{dimensions}",
+    "knownDensity": "原始密度（横向 × 纵向）：{density} 像素/米（约 {dpi} DPI）。",
+    "relativeDensity": "原始像素宽高比（横向 : 纵向）：{ratio}，无物理单位。",
+    "noDensity": "pHYs 中未记录密度。",
+    "target": "目标 DPI",
+    "dpiHint": "输入 {min} 至 {max} 之间的整数，横向和纵向使用相同的密度。",
+    "update": "更新 DPI",
+    "updated": "已更新为 {dpi} DPI",
+    "stored": "横向和纵向均写入 {ppm} 像素/米。",
+    "printSize": "估算打印尺寸：{dimensions} 厘米。",
+    "empty": "选择文件并更新 DPI 后即可查看结果。",
+    "download": "下载 PNG",
+    "errors": {
+      "missing": "请先选择 PNG 或 APNG 文件。",
+      "dpi": "请输入 {min} 至 {max} 之间的整数。",
+      "crc": "字节 {offset} 处数据块的校验和不匹配。",
+      "trailing": "从字节 {offset} 开始，IEND 之后还有多余数据。",
+      "duplicate": "字节 {offset} 处出现重复的 pHYs 块。",
+      "order": "字节 {offset} 处的 pHYs 块必须位于第一个 IDAT 块之前。",
+      "density": "字节 {offset} 处的 pHYs 块长度或单位无效。"
+    }
+  }
+}

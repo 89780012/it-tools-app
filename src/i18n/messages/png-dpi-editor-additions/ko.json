@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "png-dpi-editor": {
+      "name": "PNG 인쇄 해상도 편집기",
+      "description": "로컬 PNG 또는 APNG의 인쇄 해상도를 변경하고 픽셀 데이터를 보존합니다.",
+      "meta": {
+        "title": "PNG DPI 및 인쇄 해상도 변경",
+        "description": "PNG 또는 APNG에 300 DPI, 600 DPI 등 정수 값을 설정합니다. 원래 밀도와 예상 인쇄 크기를 확인하고 편집한 PNG를 다운로드하세요.",
+        "keywords": "PNG DPI 변경, PNG 인쇄 해상도, 인치당 픽셀, pHYs, PNG 300 DPI"
+      },
+      "introduction": "인쇄소나 출판 프로그램에서 PNG에 특정 해상도를 요구할 때 파일에 저장된 값을 확인하고 조정할 수 있습니다. 변경 후 예상 인쇄 크기를 확인해 지면을 배치하세요.",
+      "usage": [
+        "‘PNG 파일 선택’으로 PNG 또는 APNG를 열거나 ‘예제 불러오기’로 300 DPI를 시험해 보세요.",
+        "‘목표 DPI’를 입력하고 ‘DPI 업데이트’를 선택하세요. 저장할 밀도와 예상 인쇄 크기를 확인합니다.",
+        "‘PNG 다운로드’로 수정본을 저장하거나 ‘비우기’로 처음부터 시작하세요."
+      ],
+      "faq": [
+        {
+          "question": "DPI를 바꾸면 픽셀 수도 바뀌나요?",
+          "answer": "픽셀 크기와 압축 이미지 데이터는 그대로 유지됩니다. 실제 길이당 픽셀 밀도를 기록하는 pHYs 청크만 변경합니다. 애니메이션과 다른 청크도 보존됩니다."
+        },
+        {
+          "question": "인쇄 프로그램에서 DPI나 크기가 다르게 표시되는 이유는 무엇인가요?",
+          "answer": "PNG는 미터당 픽셀 수를 정수로 저장하므로 기록할 때 값을 반올림합니다. 일부 프로그램은 pHYs를 무시하거나 EXIF 같은 다른 메타데이터를 사용하거나 인쇄 배율을 별도로 적용합니다."
+        },
+        {
+          "question": "파일에 DPI 정보가 없으면 어떻게 되나요?",
+          "answer": "pHYs 청크가 없으면 픽셀 밀도가 기록되지 않은 것입니다. 단위가 지정되지 않은 pHYs는 픽셀 가로세로 비율만 나타냅니다. 두 경우 모두 DPI를 업데이트하면 가로와 세로에 같은 물리적 밀도가 기록됩니다."
+        }
+      ]
+    }
+  },
+  "pngDpiEditor": {
+    "choose": "PNG 파일 선택",
+    "exampleFile": "내장 PNG 예제",
+    "fileHint": "최대 {size} MiB, 청크 {chunks}개의 PNG 또는 APNG를 지원합니다.",
+    "reading": "파일을 읽는 중…",
+    "dimensions": "픽셀 크기: {dimensions}",
+    "knownDensity": "원래 밀도(가로 × 세로): {density} px/m(약 {dpi} DPI).",
+    "relativeDensity": "원래 픽셀 비율(가로 : 세로): {ratio}, 물리 단위 없음.",
+    "noDensity": "pHYs에 기록된 밀도가 없습니다.",
+    "target": "목표 DPI",
+    "dpiHint": "{min}~{max} 사이의 정수를 입력하세요. 두 축에 같은 밀도를 적용합니다.",
+    "update": "DPI 업데이트",
+    "updated": "{dpi} DPI로 업데이트됨",
+    "stored": "두 축에 저장된 밀도: {ppm} px/m.",
+    "printSize": "예상 인쇄 크기: {dimensions} cm.",
+    "empty": "파일을 선택하고 DPI를 업데이트하면 결과가 표시됩니다.",
+    "download": "PNG 다운로드",
+    "errors": {
+      "missing": "먼저 PNG 또는 APNG를 선택하세요.",
+      "dpi": "{min}~{max} 사이의 정수를 입력하세요.",
+      "crc": "바이트 위치 {offset}의 청크 체크섬이 일치하지 않습니다.",
+      "trailing": "IEND 뒤의 바이트 위치 {offset}부터 불필요한 데이터가 있습니다.",
+      "duplicate": "바이트 위치 {offset}에 중복된 pHYs 청크가 있습니다.",
+      "order": "바이트 위치 {offset}의 pHYs 청크는 첫 번째 IDAT 앞에 있어야 합니다.",
+      "density": "바이트 위치 {offset}의 pHYs 청크 길이 또는 단위가 올바르지 않습니다."
+    }
+  }
+}

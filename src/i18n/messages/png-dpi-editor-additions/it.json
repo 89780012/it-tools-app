@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "png-dpi-editor": {
+      "name": "Editor della risoluzione di stampa PNG",
+      "description": "Modifica la risoluzione di stampa di un PNG o APNG locale mantenendo intatti i dati dei pixel.",
+      "meta": {
+        "title": "Modificare i DPI e la risoluzione di stampa di un PNG",
+        "description": "Imposta un PNG o APNG a 300 DPI, 600 DPI o a un altro valore intero. Controlla la densità originale e le dimensioni di stampa stimate, poi scarica il PNG.",
+        "keywords": "modificare DPI PNG, risoluzione di stampa PNG, pixel per pollice, pHYs, PNG 300 DPI"
+      },
+      "introduction": "Se la tipografia o il programma di impaginazione richiede una risoluzione specifica, controlla il valore salvato nel PNG. Dopo la modifica, usa le dimensioni di stampa stimate per preparare l’impaginato.",
+      "usage": [
+        "Seleziona «Scegli file PNG» per aprire un PNG o APNG, oppure «Carica esempio» per provare 300 DPI.",
+        "Inserisci i «DPI di destinazione» e seleziona «Aggiorna DPI». Controlla la densità salvata e le dimensioni di stampa stimate.",
+        "Seleziona «Scarica PNG» per salvare una copia oppure «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Modificare i DPI cambia il numero di pixel?",
+          "answer": "Le dimensioni in pixel e i dati compressi dell’immagine rimangono intatti. L’editor modifica solo il blocco pHYs, che indica la densità fisica dei pixel. L’animazione e gli altri blocchi vengono conservati."
+        },
+        {
+          "question": "Perché il programma di stampa mostra altri DPI o un altro formato?",
+          "answer": "Il PNG memorizza un numero intero di pixel per metro, quindi il valore viene arrotondato. Alcuni programmi ignorano pHYs, leggono altri metadati di risoluzione come EXIF oppure applicano una propria scala di stampa."
+        },
+        {
+          "question": "Cosa succede se il file non indica i DPI?",
+          "answer": "Senza pHYs il file non ha una densità registrata. Un blocco pHYs con unità non specificata indica solo le proporzioni dei pixel. Aggiornando i DPI si imposta la stessa densità fisica su entrambi gli assi."
+        }
+      ]
+    }
+  },
+  "pngDpiEditor": {
+    "choose": "Scegli file PNG",
+    "exampleFile": "PNG di esempio integrato",
+    "fileHint": "PNG o APNG fino a {size} MiB e {chunks} blocchi.",
+    "reading": "Lettura del file…",
+    "dimensions": "Dimensioni in pixel: {dimensions}",
+    "knownDensity": "Densità originale (orizzontale × verticale): {density} px/m (≈ {dpi} DPI).",
+    "relativeDensity": "Proporzioni originali dei pixel (orizzontale : verticale): {ratio}, senza unità fisica.",
+    "noDensity": "Nessuna densità registrata in pHYs.",
+    "target": "DPI di destinazione",
+    "dpiHint": "Inserisci un numero intero da {min} a {max}. La densità sarà uguale su entrambi gli assi.",
+    "update": "Aggiorna DPI",
+    "updated": "Risoluzione aggiornata a {dpi} DPI",
+    "stored": "Densità salvata su entrambi gli assi: {ppm} px/m.",
+    "printSize": "Dimensioni di stampa stimate: {dimensions} cm.",
+    "empty": "Scegli un file e aggiornane i DPI per vedere il risultato.",
+    "download": "Scarica PNG",
+    "errors": {
+      "missing": "Scegli prima un file PNG o APNG.",
+      "dpi": "Inserisci un numero intero da {min} a {max}.",
+      "crc": "Il checksum del blocco al byte {offset} non corrisponde.",
+      "trailing": "Dati imprevisti dopo IEND a partire dal byte {offset}.",
+      "duplicate": "Secondo blocco pHYs al byte {offset}.",
+      "order": "Il blocco pHYs al byte {offset} deve precedere il primo blocco IDAT.",
+      "density": "Il blocco pHYs al byte {offset} ha una lunghezza o un’unità non valida."
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "png-dpi-editor": {
+      "name": "PNG DPI Editor",
+      "description": "Change the print resolution of a local PNG or APNG while keeping the pixel data intact.",
+      "meta": {
+        "title": "PNG DPI Editor for Print Resolution",
+        "description": "Set a PNG or APNG to 300 DPI, 600 DPI or another whole value. Compare the original density, estimate the print size and download the edited PNG.",
+        "keywords": "PNG DPI editor, change PNG DPI, PNG print resolution, pHYs, PNG pixels per inch, 300 DPI PNG"
+      },
+      "introduction": "Use this editor when a printer or publishing workflow expects a specific resolution in a PNG file. Compare the file’s density with the required value and see the expected physical size at the new density.",
+      "usage": [
+        "Select Choose PNG file to open a PNG or APNG, or select Load example to try 300 DPI.",
+        "Enter the Target DPI and select Update DPI. Check the stored density and estimated print size in the result.",
+        "Select Download PNG to save an edited copy, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Will changing DPI change the number of pixels?",
+          "answer": "The pixel dimensions and compressed image data stay the same. The editor changes only the pHYs chunk, which stores the intended physical pixel density. Animation and other chunks are preserved."
+        },
+        {
+          "question": "Why does a print app show a slightly different DPI or size?",
+          "answer": "PNG stores whole pixels per meter, so the requested DPI is rounded when written. Some apps ignore pHYs, use other resolution metadata such as EXIF, or apply their own print scaling."
+        },
+        {
+          "question": "What if the file has no DPI?",
+          "answer": "An absent pHYs chunk means there is no stored pixel density. A pHYs chunk with an unspecified unit gives only the pixel aspect ratio. In either case, updating DPI writes the same physical density for both axes."
+        }
+      ]
+    }
+  },
+  "pngDpiEditor": {
+    "choose": "Choose PNG file",
+    "exampleFile": "Built-in PNG example",
+    "fileHint": "PNG or APNG up to {size} MiB and {chunks} chunks.",
+    "reading": "Reading the file…",
+    "dimensions": "Pixel dimensions: {dimensions}",
+    "knownDensity": "Original density (horizontal × vertical): {density} px/m (≈ {dpi} DPI).",
+    "relativeDensity": "Original pixel aspect (horizontal : vertical): {ratio}, with no physical unit.",
+    "noDensity": "No density is stored in pHYs.",
+    "target": "Target DPI",
+    "dpiHint": "Enter a whole number from {min} to {max}. The same density is applied to both axes.",
+    "update": "Update DPI",
+    "updated": "Updated to {dpi} DPI",
+    "stored": "Stored density on both axes: {ppm} px/m.",
+    "printSize": "Estimated print size: {dimensions} cm.",
+    "empty": "Choose a file and update its DPI to see the result.",
+    "download": "Download PNG",
+    "errors": {
+      "missing": "Choose a PNG or APNG first.",
+      "dpi": "Enter a whole number from {min} to {max}.",
+      "crc": "The checksum of the chunk at byte {offset} does not match.",
+      "trailing": "Unexpected data after IEND, starting at byte {offset}.",
+      "duplicate": "Unexpected second pHYs chunk at byte {offset}.",
+      "order": "The pHYs chunk at byte {offset} must precede the first IDAT chunk.",
+      "density": "The pHYs chunk at byte {offset} has an invalid length or unit."
+    }
+  }
+}

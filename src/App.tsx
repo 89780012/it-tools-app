@@ -45,6 +45,8 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
   const route = useMemo(() => routeContext(location.pathname), [location.pathname])
   const ToolPage = toolComponent ?? (route.toolId ? toolPages[route.toolId] : undefined)
   const validTool = !!route.toolId && toolIds.has(route.toolId) && !!ToolPage
+  const showArrivalsOnEntry = route.page === 'changelog' ||
+    (route.page === 'home' && new URLSearchParams(location.search).get('view') === 'all')
   useEffect(() => {
     if (validTool && route.toolId) recordRecentTool(route.toolId)
   }, [validTool, route.toolId])
@@ -77,7 +79,7 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
           <Toaster />
         </SidebarProvider>
       </TooltipProvider>
-      <NewArrivals showOnEntry={route.page !== 'home' || new URLSearchParams(location.search).get('view') === 'all'} />
+      <NewArrivals showOnEntry={showArrivalsOnEntry} />
     </LocaleProvider>
   )
 }

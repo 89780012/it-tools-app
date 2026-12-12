@@ -181,20 +181,28 @@ test('mobile noticeboard keeps its choreography with reduced motion enabled', as
   await expect(cat.locator('.notice-cat-tail')).toHaveCSS('animation-name', 'none')
 })
 
-test('a direct tool visit shows the announcement before the cat rests in the corner', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 400 })
-  await page.goto(`/tools/${latestReleases[0].id}`)
+test('a direct tool visit keeps the noticeboard closed until the cat is activated', async ({ page }) => {
   const pet = page.getByTestId('new-arrivals')
-  await expect(pet).toHaveAttribute('data-phase', 'showing')
-  await pet.getByRole('button', { name: 'Got it' }).click()
-  await expect(pet).toHaveAttribute('data-phase', 'resting')
-  const cat = pet.getByRole('button', { name: 'Show new tools' })
-  await expect(cat).toHaveCSS('width', '48px')
-  await expect(cat).toHaveCSS('height', '48px')
-  await cat.click()
-  await expect(pet).toHaveAttribute('data-phase', 'opened')
-  await expect(pet.getByRole('link')).toHaveCount(3)
-  const panel = (await pet.locator('#new-arrivals-board').boundingBox())!
-  expect(panel.x + panel.width).toBeCloseTo(382, 0)
-  expect(panel.y).toBeGreaterThanOrEqual(8)
+  const cat = pet.locator('button[aria-controls="new-arrivals-board"]')
+  for (const height of [400, 844]) {
+    await page.setViewportSize({ width: 390, height })
+    await page.goto(`/tools/${latestReleases[0].id}`)
+    await expect(pet).toHaveAttribute('data-phase', 'resting')
+    await expect(cat).toHaveAccessibleName('Show new tools')
+    await expect(cat).toHaveAttribute('aria-expanded', 'false')
+    await expect(pet.getByRole('link')).toHaveCount(0)
+    await expect(cat).toHaveCSS('width', '48px')
+    await expect(cat).toHaveCSS('height', '48px')
+    await cat.press('Enter')
+    await expect(pet).toHaveAttribute('data-phase', 'opened')
+    await expect(cat).toHaveAttribute('aria-expanded', 'true')
+    await expect(pet.getByRole('link')).toHaveCount(3)
+    const panel = (await pet.locator('#new-arrivals-board').boundingBox())!
+    expect(panel.x + panel.width).toBeCloseTo(382, 0)
+    expect(panel.y).toBeGreaterThanOrEqual(8)
+    expect(panel.y + panel.height).toBeLessThan((await cat.boundingBox())!.y)
+    await pet.getByRole('button', { name: 'Got it' }).press('Enter')
+    await expect(pet).toHaveAttribute('data-phase', 'resting')
+    await expect(cat).toBeFocused()
+  }
 })

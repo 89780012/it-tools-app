@@ -143,6 +143,7 @@ export const toolsConfig: ToolCategory[] = [
     ['png-to-ico', 'file-input'],
     ['image-palette-extractor', 'palette'],
     ['wav-audio-trimmer', 'scissors'],
+    ['png-dpi-editor', 'file-input'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],
