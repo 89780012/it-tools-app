@@ -17,6 +17,7 @@ const bundled = import.meta.env.SSR
     }) as Record<string, Messages>)
 const cache = new Map<string, Messages>()
 const pending = new Map<string, Promise<void>>()
+const prerenderMessages = import.meta.env.SSR ? new WeakMap<Messages, Map<string, Messages>>() : undefined
 
 export function mergeMessages(base: Messages, extra: Messages): Messages {
   const result = { ...base }
@@ -84,7 +85,19 @@ export function extendMessages(
   locale: string | Locale,
   base: Messages,
 ): Messages {
-  return mergeMessages(base, bundledFor(locale))
+  if (!prerenderMessages) return mergeMessages(base, bundledFor(locale))
+
+  // Pre-rendered routes share the same imported base dictionaries.
+  let translations = prerenderMessages.get(base)
+  if (!translations) {
+    translations = new Map()
+    prerenderMessages.set(base, translations)
+  }
+  const saved = translations.get(locale)
+  if (saved) return saved
+  const messages = mergeMessages(base, bundledFor(locale))
+  translations.set(locale, messages)
+  return messages
 }
 
 export function messageAtPath(messages: unknown, path: string): unknown {

@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "Découpe audio WAV",
+      "description": "Découpez un passage dans un fichier WAV local et téléchargez-le sous forme de nouveau WAV.",
+      "meta": {
+        "title": "Découpe audio WAV | Extraire et écouter un extrait",
+        "description": "Découpez un fichier WAV PCM ou à virgule flottante IEEE dans le navigateur. Écoutez l’extrait et téléchargez-le avec ses échantillons d’origine.",
+        "keywords": "découper WAV, couper audio WAV, extraire un passage audio, extrait WAV, PCM, découpe WAV sans perte"
+      },
+      "introduction": "Isolez une phrase dans un enregistrement, retirez le début ou la fin, ou préparez un court extrait pour un test. L’export conserve les échantillons sélectionnés, l’agencement des canaux et la fréquence d’échantillonnage.",
+      "usage": [
+        "Sélectionnez Choisir un fichier WAV pour ouvrir un enregistrement, ou Charger un exemple pour essayer deux sons courts.",
+        "Écoutez l’Audio original. Renseignez Début (secondes) et Fin (secondes), puis sélectionnez Découper l’audio. Laissez Fin (secondes) vide pour aller jusqu’à la fin de l’enregistrement.",
+        "Écoutez l’extrait avec Écouter l’extrait, puis choisissez Télécharger le WAV pour l’enregistrer. Sélectionnez Vider pour retirer l’enregistrement et l’extrait."
+      ],
+      "faq": [
+        {
+          "question": "Quels fichiers WAV puis-je découper ?",
+          "answer": "L’outil accepte le RIFF/WAVE petit-boutiste avec des échantillons PCM entiers ou à virgule flottante IEEE, y compris WAVE_FORMAT_EXTENSIBLE. Limites : 64 Mio et 256 blocs de premier niveau. Les WAV compressés, le RF64 et les autres formats audio ne sont pas pris en charge."
+        },
+        {
+          "question": "Où se fait la découpe ?",
+          "answer": "Chaque temps est arrondi à la limite de trame audio la plus proche, et vers le haut à mi-chemin. L’extrait comprend la trame de début et s’arrête avant celle de fin. Un intervalle sans trame est refusé."
+        },
+        {
+          "question": "Les marqueurs et autres métadonnées sont-ils conservés ?",
+          "answer": "Le fichier WAV est reconstruit autour des échantillons sélectionnés. Le format et l’agencement des canaux sont conservés. Les blocs de marqueurs, de boucles et de métadonnées intégrées sont omis. La lecture dépend des formats pris en charge par le navigateur."
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "Choisir un fichier WAV",
+    "fileHint": "Jusqu’à {size} Mio et {chunks} blocs de premier niveau.",
+    "reading": "Lecture du fichier WAV…",
+    "exampleName": "Exemple sonore d’une seconde",
+    "sourceInfo": "{duration} · {rate} Hz · Canaux : {channels}",
+    "sourcePreview": "Audio original",
+    "start": "Début (secondes)",
+    "end": "Fin (secondes)",
+    "timeHint": "Saisissez des secondes décimales. Laissez la fin vide pour aller jusqu’au bout de l’enregistrement.",
+    "trim": "Découper l’audio",
+    "clipInfo": "{duration} · Trames audio : {frames}",
+    "clipPreview": "Écouter l’extrait",
+    "download": "Télécharger le WAV",
+    "empty": "Découpez un passage pour écouter et télécharger l’extrait.",
+    "previewUnavailable": "Le navigateur n’a pas pu lire ce WAV.",
+    "errors": {
+      "read": "Impossible de lire le fichier.",
+      "missing": "Choisissez d’abord un fichier WAV.",
+      "emptyFile": "Ce WAV ne contient aucune trame audio.",
+      "time": "Saisissez un temps positif ou nul en secondes, avec neuf décimales au maximum.",
+      "bounds": "Choisissez un temps compris dans l’enregistrement.",
+      "order": "La fin doit se trouver au moins une trame audio après le début."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "WAV Audio Trimmer",
+      "description": "Cut a time range from a local WAV file and download it as a new WAV.",
+      "meta": {
+        "title": "WAV Audio Trimmer | Cut and Preview WAV Clips",
+        "description": "Trim PCM or IEEE float WAV audio in your browser. Listen to the selected clip and download the original sample data with fresh WAV headers.",
+        "keywords": "WAV audio trimmer, WAV cutter, trim audio, extract WAV clip, PCM sample frames, lossless WAV"
+      },
+      "introduction": "Isolate a line from a recording, remove unwanted time at either end, or extract a short audio fixture. The export keeps the selected samples, channel layout and sample rate.",
+      "usage": [
+        "Select Choose WAV file to open a recording or Load example to try two short tones.",
+        "Listen to Original audio. Enter Start (seconds) and End (seconds), then select Trim audio. Leave End (seconds) blank to keep everything through the last sample.",
+        "Listen to Clip preview, then select Download WAV to save the clip. Select Clear to remove both the recording and clip."
+      ],
+      "faq": [
+        {
+          "question": "Which WAV files can I trim?",
+          "answer": "The tool accepts little-endian RIFF/WAVE with integer PCM or IEEE float samples, including WAVE_FORMAT_EXTENSIBLE. Files can contain up to 64 MiB and 256 top-level chunks. Compressed WAV, RF64 and other audio formats are unsupported."
+        },
+        {
+          "question": "Where is each cut made?",
+          "answer": "Each time is rounded to the nearest sample-frame boundary, with half ties rounded up. The clip includes the start frame and stops before the end frame. A range that rounds to zero frames is rejected."
+        },
+        {
+          "question": "What happens to markers and other metadata?",
+          "answer": "The WAV file is rebuilt around the selected samples. It keeps the format and channel layout, and omits additional chunks such as marker, loop, and embedded metadata chunks. Playback depends on browser support for the sample format."
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "Choose WAV file",
+    "fileHint": "Up to {size} MiB and {chunks} top-level chunks.",
+    "reading": "Reading WAV file…",
+    "exampleName": "One-second tone example",
+    "sourceInfo": "{duration} · {rate} Hz · Channels: {channels}",
+    "sourcePreview": "Original audio",
+    "start": "Start (seconds)",
+    "end": "End (seconds)",
+    "timeHint": "Use decimal seconds. Leave the end blank to use the end of the recording.",
+    "trim": "Trim audio",
+    "clipInfo": "{duration} · Sample frames: {frames}",
+    "clipPreview": "Clip preview",
+    "download": "Download WAV",
+    "empty": "Trim a time range to preview and download the clip.",
+    "previewUnavailable": "This browser could not play this WAV.",
+    "errors": {
+      "read": "The file could not be read.",
+      "missing": "Choose a WAV file first.",
+      "emptyFile": "This WAV file contains no sample frames.",
+      "time": "Enter a nonnegative number of seconds with up to nine decimal places.",
+      "bounds": "Choose a time within the recording.",
+      "order": "Choose an end at least one sample frame after the start."
+    }
+  }
+}

@@ -141,6 +141,7 @@ export const toolsConfig: ToolCategory[] = [
     ['webp-animation-inspector', 'file-input'],
     ['png-to-ico', 'file-input'],
     ['image-palette-extractor', 'palette'],
+    ['wav-audio-trimmer', 'scissors'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],

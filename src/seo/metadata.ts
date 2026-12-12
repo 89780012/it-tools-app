@@ -11,7 +11,7 @@ const socialPreviewTools = new Set([
   'wav-file-inspector', 'icalendar-event-generator', 'word-frequency-counter',
   'png-sprite-sheet-generator', 'geojson-bbox-calculator', 'web-mercator-tile-calculator',
   'encoded-polyline-converter', 'gpx-to-geojson', 'webp-animation-inspector',
-  'time-zone-meeting-planner', 'png-to-ico', 'image-palette-extractor',
+  'time-zone-meeting-planner', 'png-to-ico', 'image-palette-extractor', 'wav-audio-trimmer',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

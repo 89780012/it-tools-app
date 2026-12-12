@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "WAV-Audio zuschneiden",
+      "description": "Schneide einen Zeitabschnitt aus einer lokalen WAV-Datei und lade ihn als neue WAV-Datei herunter.",
+      "meta": {
+        "title": "WAV-Audio zuschneiden | Ausschnitte schneiden und anhören",
+        "description": "Schneide PCM- oder IEEE-Float-WAV im Browser zu. Höre den Ausschnitt an und lade ihn mit unveränderten Abtastwerten und neuem WAV-Header herunter.",
+        "keywords": "WAV zuschneiden, WAV schneiden, Audio kürzen, WAV-Ausschnitt, PCM, verlustfrei schneiden"
+      },
+      "introduction": "Schneide einen gesprochenen Satz frei, entferne überflüssige Teile am Anfang oder Ende oder erstelle einen kurzen Audioausschnitt zum Testen. Beim Export bleiben die ausgewählten Abtastwerte, die Kanalbelegung und die Abtastrate erhalten.",
+      "usage": [
+        "Öffne mit WAV-Datei auswählen eine Aufnahme oder probiere mit Beispiel laden zwei kurze Töne aus.",
+        "Höre das Originalaudio an. Gib Start (Sekunden) und Ende (Sekunden) ein und wähle Audio zuschneiden. Wenn Ende (Sekunden) leer bleibt, reicht der Ausschnitt bis zum Ende der Aufnahme.",
+        "Höre dir den Ausschnitt unter Ausschnitt anhören an und speichere ihn mit WAV herunterladen. Mit Leeren entfernst du Aufnahme und Ausschnitt."
+      ],
+      "faq": [
+        {
+          "question": "Welche WAV-Dateien werden unterstützt?",
+          "answer": "Unterstützt werden Little-Endian-RIFF/WAVE mit ganzzahligen PCM- oder IEEE-Gleitkommawerten, auch WAVE_FORMAT_EXTENSIBLE. Die Grenze liegt bei 64 MiB und 256 Chunks auf oberster Ebene. Komprimiertes WAV, RF64 und andere Audioformate werden nicht unterstützt."
+        },
+        {
+          "question": "Wo wird genau geschnitten?",
+          "answer": "Jede Zeitangabe wird auf die nächstgelegene Grenze eines Sample-Frames gerundet, bei genau halbem Abstand nach oben. Der Ausschnitt enthält den Startframe und endet vor dem Endframe. Ein Ausschnitt ohne Frames wird abgelehnt."
+        },
+        {
+          "question": "Bleiben Marker und andere Metadaten erhalten?",
+          "answer": "Die WAV-Datei wird mit den ausgewählten Samples neu aufgebaut. Format und Kanalbelegung bleiben erhalten. Zusätzliche Chunks wie Marker, Schleifen und eingebettete Metadaten entfallen. Die Wiedergabe hängt vom Browser ab."
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "WAV-Datei auswählen",
+    "fileHint": "Bis zu {size} MiB und {chunks} Chunks auf oberster Ebene.",
+    "reading": "WAV-Datei wird gelesen…",
+    "exampleName": "Einsekündiges Tonbeispiel",
+    "sourceInfo": "{duration} · {rate} Hz · Kanäle: {channels}",
+    "sourcePreview": "Originalaudio",
+    "start": "Start (Sekunden)",
+    "end": "Ende (Sekunden)",
+    "timeHint": "Gib Sekunden mit Dezimalstellen ein. Lass das Ende leer, um bis zum Ende der Aufnahme zu schneiden.",
+    "trim": "Audio zuschneiden",
+    "clipInfo": "{duration} · Sample-Frames: {frames}",
+    "clipPreview": "Ausschnitt anhören",
+    "download": "WAV herunterladen",
+    "empty": "Schneide einen Zeitabschnitt zu, um ihn anzuhören und herunterzuladen.",
+    "previewUnavailable": "Der Browser konnte diese WAV-Datei nicht wiedergeben.",
+    "errors": {
+      "read": "Die Datei konnte nicht gelesen werden.",
+      "missing": "Wähle zuerst eine WAV-Datei aus.",
+      "emptyFile": "Diese WAV-Datei enthält keine Sample-Frames.",
+      "time": "Gib eine nichtnegative Sekundenangabe mit bis zu neun Nachkommastellen ein.",
+      "bounds": "Wähle einen Zeitpunkt innerhalb der Aufnahme.",
+      "order": "Das Ende muss mindestens einen Sample-Frame nach dem Start liegen."
+    }
+  }
+}

@@ -19,6 +19,7 @@ import {
   QrCode,
   Fingerprint,
   ScanLine,
+  Scissors,
   Hexagon,
   Key,
   Lock,
@@ -60,6 +61,7 @@ export const toolIconMap = {
   // 新添加的唯一图标
   fingerprint: Fingerprint,      // MD5 hash
   "scan-line": ScanLine,         // SHA1 hash
+  scissors: Scissors,
   hexagon: Hexagon,              // Hex encoder
   key: Key,                      // Password generator
   lock: Lock,                    // AES encrypt

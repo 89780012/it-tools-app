@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "Ritaglio audio WAV",
+      "description": "Ritaglia un intervallo da un file WAV locale e scaricalo come nuovo WAV.",
+      "meta": {
+        "title": "Ritaglio audio WAV | Taglia e ascolta un estratto",
+        "description": "Ritaglia file WAV PCM o IEEE in virgola mobile nel browser. Ascolta l’estratto e scaricalo con i campioni originali e una nuova intestazione.",
+        "keywords": "ritagliare WAV, tagliare audio WAV, estrarre audio, estratto WAV, campioni PCM, taglio senza perdita"
+      },
+      "introduction": "Isola una frase da una registrazione, elimina le parti superflue alle estremità o crea un breve estratto per una prova. L’esportazione conserva i campioni selezionati, la disposizione dei canali e la frequenza di campionamento.",
+      "usage": [
+        "Seleziona Scegli file WAV per aprire una registrazione oppure Carica esempio per provare con due toni brevi.",
+        "Ascolta l’Audio originale. Compila Inizio (secondi) e Fine (secondi), quindi seleziona Ritaglia audio. Lascia Fine (secondi) vuoto per mantenere l’audio fino all’ultimo campione.",
+        "Usa Anteprima estratto per ascoltare il risultato, quindi seleziona Scarica WAV per salvarlo. Seleziona Svuota per rimuovere la registrazione e l’estratto."
+      ],
+      "faq": [
+        {
+          "question": "Quali file WAV posso ritagliare?",
+          "answer": "Lo strumento accetta RIFF/WAVE little-endian con campioni PCM interi o IEEE in virgola mobile, compreso WAVE_FORMAT_EXTENSIBLE. I limiti sono 64 MiB e 256 blocchi di primo livello. WAV compressi, RF64 e altri formati audio non sono supportati."
+        },
+        {
+          "question": "Dove viene eseguito il taglio?",
+          "answer": "Ogni tempo viene arrotondato al confine di frame audio più vicino. A metà si arrotonda per eccesso. L’estratto include il frame iniziale e si ferma prima di quello finale. Un intervallo senza frame viene rifiutato."
+        },
+        {
+          "question": "Che cosa succede ai marcatori e ai metadati?",
+          "answer": "Il WAV viene ricostruito a partire dai campioni selezionati. Il formato e la disposizione dei canali vengono conservati. I blocchi aggiuntivi di marcatori, loop e metadati incorporati vengono omessi. La riproduzione dipende dal browser."
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "Scegli file WAV",
+    "fileHint": "Fino a {size} MiB e {chunks} blocchi di primo livello.",
+    "reading": "Lettura del file WAV…",
+    "exampleName": "Esempio sonoro di un secondo",
+    "sourceInfo": "{duration} · {rate} Hz · Canali: {channels}",
+    "sourcePreview": "Audio originale",
+    "start": "Inizio (secondi)",
+    "end": "Fine (secondi)",
+    "timeHint": "Inserisci i secondi in formato decimale. Lascia vuota la fine per arrivare al termine della registrazione.",
+    "trim": "Ritaglia audio",
+    "clipInfo": "{duration} · Frame audio: {frames}",
+    "clipPreview": "Anteprima estratto",
+    "download": "Scarica WAV",
+    "empty": "Ritaglia un intervallo per ascoltare e scaricare l’estratto.",
+    "previewUnavailable": "Il browser non è riuscito a riprodurre questo WAV.",
+    "errors": {
+      "read": "Impossibile leggere il file.",
+      "missing": "Scegli prima un file WAV.",
+      "emptyFile": "Questo file WAV non contiene frame audio.",
+      "time": "Inserisci un numero di secondi non negativo con un massimo di nove decimali.",
+      "bounds": "Scegli un tempo compreso nella registrazione.",
+      "order": "La fine deve trovarsi almeno un frame dopo l’inizio."
+    }
+  }
+}

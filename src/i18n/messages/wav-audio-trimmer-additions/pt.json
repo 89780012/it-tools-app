@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "Recortador de áudio WAV",
+      "description": "Recorte um trecho de um arquivo WAV local e baixe-o como um novo WAV.",
+      "meta": {
+        "title": "Recortador de áudio WAV | Corte e ouça trechos",
+        "description": "Recorte arquivos WAV PCM ou IEEE de ponto flutuante no navegador. Ouça o trecho e baixe-o com as amostras originais e um novo cabeçalho.",
+        "keywords": "recortar WAV, cortar áudio WAV, extrair trecho de áudio, amostras PCM, corte sem perdas"
+      },
+      "introduction": "Isole uma frase em uma gravação, elimine sobras no começo ou no fim ou crie um trecho curto para testes. O arquivo exportado mantém as amostras selecionadas, a disposição dos canais e a taxa de amostragem.",
+      "usage": [
+        "Selecione Escolher arquivo WAV para abrir uma gravação ou Carregar exemplo para experimentar dois tons curtos.",
+        "Ouça o Áudio original. Preencha Início (segundos) e Fim (segundos) e selecione Recortar áudio. Deixe Fim (segundos) em branco para manter o áudio até o fim da gravação.",
+        "Ouça a Prévia do trecho e selecione Baixar WAV para salvá-lo. Selecione Limpar para remover tanto a gravação quanto o trecho."
+      ],
+      "faq": [
+        {
+          "question": "Quais arquivos WAV podem ser recortados?",
+          "answer": "O formato aceito é RIFF/WAVE little-endian com amostras PCM inteiras ou IEEE de ponto flutuante, incluindo WAVE_FORMAT_EXTENSIBLE. O limite é de 64 MiB e 256 blocos de nível superior. WAV comprimido, RF64 e outros formatos de áudio não são aceitos."
+        },
+        {
+          "question": "Em que ponto é feito o corte?",
+          "answer": "Cada tempo é arredondado para a borda do quadro de amostras mais próximo, com empates para cima. O trecho inclui o quadro inicial e termina antes do quadro final. Um intervalo sem quadros é rejeitado."
+        },
+        {
+          "question": "O que acontece com os marcadores e outros metadados?",
+          "answer": "O WAV é reconstruído com as amostras selecionadas. O formato e a disposição dos canais são preservados. Blocos extras, como marcadores, loops e metadados incorporados, são omitidos. A reprodução depende do navegador."
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "Escolher arquivo WAV",
+    "fileHint": "Até {size} MiB e {chunks} blocos de nível superior.",
+    "reading": "Lendo o arquivo WAV…",
+    "exampleName": "Exemplo de áudio de um segundo",
+    "sourceInfo": "{duration} · {rate} Hz · Canais: {channels}",
+    "sourcePreview": "Áudio original",
+    "start": "Início (segundos)",
+    "end": "Fim (segundos)",
+    "timeHint": "Informe segundos decimais. Deixe o fim em branco para chegar ao final da gravação.",
+    "trim": "Recortar áudio",
+    "clipInfo": "{duration} · Quadros de amostras: {frames}",
+    "clipPreview": "Prévia do trecho",
+    "download": "Baixar WAV",
+    "empty": "Recorte um intervalo para ouvir e baixar o trecho.",
+    "previewUnavailable": "O navegador não conseguiu reproduzir este WAV.",
+    "errors": {
+      "read": "Não foi possível ler o arquivo.",
+      "missing": "Primeiro, escolha um arquivo WAV.",
+      "emptyFile": "Este WAV não contém quadros de amostras.",
+      "time": "Informe um tempo em segundos maior ou igual a zero, com até nove casas decimais.",
+      "bounds": "Escolha um tempo dentro da gravação.",
+      "order": "O fim deve estar pelo menos um quadro de amostras após o início."
+    }
+  }
+}

@@ -12,20 +12,23 @@ const pages = import.meta.glob('./app/[locale]/tools/*/page.tsx', { eager: true 
 const dictionaries = import.meta.glob('./i18n/messages/*.json', { eager: true, import: 'default' }) as Record<string, Record<string, unknown>>
 export { locales, toolsConfig, getSeoHead }
 
-export function getMessages(locale: string) {
+function getBaseMessages(locale: string) {
   const base = dictionaries[`./i18n/messages/${locale}.json`]
   if (!base) throw new Error(`Missing locale: ${locale}`)
-  return extendMessages(locale, base)
+  return base
+}
+
+export function getMessages(locale: string) {
+  return extendMessages(locale, getBaseMessages(locale))
 }
 
 export function render(url: string, locale: string, toolId?: string) {
-  const messages = getMessages(locale)
   const toolComponent = toolId ? pages[`./app/[locale]/tools/${toolId}/page.tsx`]?.default : undefined
   if (toolId && !toolComponent) throw new Error(`Missing tool page: ${toolId}`)
   return renderToString(
     <MemoryRouter initialEntries={[url]}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-        <LocalizedApp initialMessages={messages} toolComponent={toolComponent} />
+        <LocalizedApp initialMessages={getBaseMessages(locale)} toolComponent={toolComponent} />
       </ThemeProvider>
     </MemoryRouter>,
   )

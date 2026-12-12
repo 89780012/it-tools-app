@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "Recortador de audio WAV",
+      "description": "Recorta un intervalo de un archivo WAV local y descárgalo como un nuevo WAV.",
+      "meta": {
+        "title": "Recortador de audio WAV | Corta y escucha fragmentos",
+        "description": "Recorta audio WAV PCM o IEEE de coma flotante en el navegador. Escucha el fragmento y descárgalo con las muestras originales y una cabecera nueva.",
+        "keywords": "recortador WAV, cortar audio WAV, extraer fragmento WAV, muestras PCM, cortar audio sin pérdida"
+      },
+      "introduction": "Aísla una frase de una grabación, elimina los extremos que sobran o prepara un fragmento breve para una prueba. La exportación conserva las muestras seleccionadas, la disposición de los canales y la frecuencia de muestreo.",
+      "usage": [
+        "Pulsa Elegir archivo WAV para abrir una grabación o Cargar ejemplo para probar con dos tonos breves.",
+        "Escucha el Audio original. Introduce Inicio (segundos) y Fin (segundos), y pulsa Recortar audio. Deja Fin (segundos) vacío para conservar el audio hasta la última muestra.",
+        "Escucha la Vista previa del fragmento y pulsa Descargar WAV para guardarlo. Pulsa Vaciar para quitar la grabación y el fragmento."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué archivos WAV puedo recortar?",
+          "answer": "Se admiten archivos RIFF/WAVE little-endian con muestras PCM enteras o IEEE de coma flotante, incluido WAVE_FORMAT_EXTENSIBLE. El límite es de 64 MiB y 256 bloques de nivel superior. No se admiten WAV comprimido, RF64 ni otros formatos de audio."
+        },
+        {
+          "question": "¿En qué punto se realiza el corte?",
+          "answer": "Cada tiempo se redondea al límite de trama de muestras más próximo. Los empates se redondean hacia arriba. Se incluye la trama inicial y se excluye la final. Si el intervalo queda en cero tramas, se rechaza."
+        },
+        {
+          "question": "¿Se conservan los marcadores y los metadatos?",
+          "answer": "El WAV se reconstruye con las muestras seleccionadas. Conserva el formato y la disposición de los canales, y omite bloques adicionales como marcadores, bucles y metadatos incrustados. La reproducción depende del navegador."
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "Elegir archivo WAV",
+    "fileHint": "Hasta {size} MiB y {chunks} bloques de nivel superior.",
+    "reading": "Leyendo archivo WAV…",
+    "exampleName": "Ejemplo de tonos de un segundo",
+    "sourceInfo": "{duration} · {rate} Hz · Canales: {channels}",
+    "sourcePreview": "Audio original",
+    "start": "Inicio (segundos)",
+    "end": "Fin (segundos)",
+    "timeHint": "Usa segundos decimales. Deja el fin vacío para llegar al final de la grabación.",
+    "trim": "Recortar audio",
+    "clipInfo": "{duration} · Tramas de muestras: {frames}",
+    "clipPreview": "Vista previa del fragmento",
+    "download": "Descargar WAV",
+    "empty": "Recorta un intervalo para escuchar y descargar el fragmento.",
+    "previewUnavailable": "Este navegador no ha podido reproducir el WAV.",
+    "errors": {
+      "read": "No se ha podido leer el archivo.",
+      "missing": "Elige primero un archivo WAV.",
+      "emptyFile": "Este WAV no contiene tramas de muestras.",
+      "time": "Introduce un tiempo en segundos no negativo, con hasta nueve decimales.",
+      "bounds": "Elige un tiempo dentro de la grabación.",
+      "order": "El fin debe estar al menos una trama de muestras después del inicio."
+    }
+  }
+}

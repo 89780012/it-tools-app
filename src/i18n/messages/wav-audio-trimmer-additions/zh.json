@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "wav-audio-trimmer": {
+      "name": "WAV 音频裁剪器",
+      "description": "从本地 WAV 文件中截取指定时间段，下载为新的 WAV 文件。",
+      "meta": {
+        "title": "WAV 音频裁剪器｜截取并试听 WAV 片段",
+        "description": "在浏览器中裁剪 PCM 或 IEEE 浮点编码的 WAV 音频。试听选中的片段，并下载保留原始采样数据的新 WAV 文件。",
+        "keywords": "WAV 音频裁剪, WAV 剪切, 音频截取, WAV 片段, PCM 采样帧, 无损裁剪"
+      },
+      "introduction": "可用于截取录音中的一句话、去掉录音首尾的空白，或制作短音频测试样本。导出时保留所选采样数据、声道布局和采样率。",
+      "usage": [
+        "点击「选择 WAV 文件」打开录音，或点击「载入示例」试听两段短音。",
+        "试听「原始音频」，填写「开始时间（秒）」和「结束时间（秒）」，再点击「裁剪音频」。结束时间留空时，保留到录音末尾。",
+        "在「片段试听」中检查结果，然后点击「下载 WAV」保存片段。点击「清空」可移除原始音频和片段。"
+      ],
+      "faq": [
+        {
+          "question": "可以裁剪哪些 WAV 文件？",
+          "answer": "支持采用整数 PCM 或 IEEE 浮点编码的小端 RIFF/WAVE，也支持 WAVE_FORMAT_EXTENSIBLE。文件最多 64 MiB、256 个顶层数据块。压缩 WAV、RF64 及其他音频格式暂不支持。"
+        },
+        {
+          "question": "裁剪位置如何确定？",
+          "answer": "每个时间点按四舍五入取到最近的采样帧边界。输出包含开始帧，截止于结束帧之前。如果两个时间点取整后落在同一位置，就没有可导出的帧。"
+        },
+        {
+          "question": "标记和其他元数据会保留吗？",
+          "answer": "输出用所选样本重新生成 WAV 文件，保留采样格式和声道布局，省略标记、循环点和内嵌元数据等附加数据块。能否试听取决于浏览器对采样格式的支持。"
+        }
+      ]
+    }
+  },
+  "wavTrimmer": {
+    "choose": "选择 WAV 文件",
+    "fileHint": "文件最多 {size} MiB，最多 {chunks} 个顶层数据块。",
+    "reading": "正在读取 WAV 文件…",
+    "exampleName": "一秒钟双音示例",
+    "sourceInfo": "{duration} · {rate} Hz · {channels} 个声道",
+    "sourcePreview": "原始音频",
+    "start": "开始时间（秒）",
+    "end": "结束时间（秒）",
+    "timeHint": "时间可使用小数。结束时间留空时，裁剪到录音末尾。",
+    "trim": "裁剪音频",
+    "clipInfo": "{duration} · {frames} 个采样帧",
+    "clipPreview": "片段试听",
+    "download": "下载 WAV",
+    "empty": "裁剪指定时间段后，即可试听和下载。",
+    "previewUnavailable": "当前浏览器无法播放此 WAV。",
+    "errors": {
+      "read": "无法读取此文件。",
+      "missing": "请先选择一个 WAV 文件。",
+      "emptyFile": "此 WAV 文件未包含采样帧。",
+      "time": "请输入非负秒数，最多保留九位小数。",
+      "bounds": "请输入录音范围内的时间。",
+      "order": "结束位置至少要比开始位置晚一个采样帧。"
+    }
+  }
+}
