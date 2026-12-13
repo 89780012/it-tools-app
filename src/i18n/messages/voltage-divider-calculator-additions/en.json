@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "voltage-divider-calculator": {
+      "name": "Voltage Divider Calculator",
+      "description": "Calculate the output voltage, load-induced drop, current and power of a two-resistor DC voltage divider.",
+      "meta": {
+        "title": "Voltage Divider Calculator",
+        "description": "Calculate a resistive divider with or without a load. Compare both output voltages and export currents and power for each resistor as JSON.",
+        "keywords": "voltage divider calculator, resistor divider, loaded voltage divider, resistor power, DC circuit"
+      },
+      "introduction": "Use this calculator to select a resistor pair for a voltage-sensing circuit or see how much a device’s input resistance pulls down the output. The results show both voltages and how much power each resistor dissipates under the chosen conditions.",
+      "usage": [
+        "Enter the Supply voltage in volts. Enter the Upper resistor (R1) and Lower resistor (R2), and choose the unit next to each value.",
+        "Enter the Load resistance if an external device is attached, or leave it blank for an open output. Select Calculate.",
+        "Compare Output voltage, Unloaded voltage and Drop due to load. Use Copy or Download for the JSON report. Load example fills in sample values, and Clear resets the form."
+      ],
+      "faq": [
+        {
+          "question": "Where do R1, R2 and the load go?",
+          "answer": "R1 connects the supply to the output. R2 connects the output to ground. The load is an additional resistance connected from the output to ground, in parallel with R2."
+        },
+        {
+          "question": "How does a load change the output?",
+          "answer": "The parallel combination of R2 and the load is smaller than R2 on its own. With a 12 V supply and two 10 kΩ resistors, the open output is 6 V. Adding a 10 kΩ load reduces it to 4 V."
+        },
+        {
+          "question": "What does the report assume?",
+          "answer": "The calculation assumes a steady DC supply and ideal resistors. The report uses volts, ohms, amperes and watts, with null for an absent load and its current and power. It does not account for component tolerances or loads whose input resistance varies."
+        }
+      ]
+    }
+  },
+  "voltageDivider": {
+    "supply": "Supply voltage",
+    "upper": "Upper resistor (R1)",
+    "lower": "Lower resistor (R2)",
+    "load": "Load resistance",
+    "unit": "Unit for {label}",
+    "circuit": "R1 connects the supply to the output. R2 and the optional load connect the output to ground.",
+    "hint": "Leave the load blank for an open output. Use a decimal point or comma without thousands separators.",
+    "calculate": "Calculate",
+    "empty": "Enter values and select Calculate to see the divider’s output.",
+    "ready": "Calculation complete.",
+    "outputVolts": "Output voltage",
+    "unloadedVolts": "Unloaded voltage",
+    "voltageDrop": "Drop due to load",
+    "supplyAmps": "Supply current",
+    "loadAmps": "Load current",
+    "upperWatts": "Power in R1",
+    "lowerWatts": "Power in R2",
+    "loadWatts": "Load power",
+    "noLoad": "No load",
+    "report": "JSON report",
+    "errors": {
+      "supply": "Enter a voltage from 0 to 1,000,000 V.",
+      "upper": "Enter an R1 resistance from 0.001 to 10¹² Ω after unit conversion.",
+      "lower": "Enter an R2 resistance from 0.001 to 10¹² Ω after unit conversion.",
+      "load": "Leave the load blank or enter a resistance from 0.001 to 10¹² Ω after unit conversion."
+    }
+  }
+}

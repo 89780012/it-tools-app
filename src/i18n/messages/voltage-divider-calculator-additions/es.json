@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "voltage-divider-calculator": {
+      "name": "Calculadora de divisor de tensión",
+      "description": "Calcula la tensión de salida, la caída por carga, la corriente y la potencia de un divisor resistivo de corriente continua.",
+      "meta": {
+        "title": "Calculadora de divisor de tensión",
+        "description": "Calcula un divisor de tensión con o sin carga. Compara las tensiones de salida y exporta las corrientes y la potencia disipada en JSON.",
+        "keywords": "calculadora de divisor de tensión, divisor resistivo, divisor con carga, potencia en resistencias, corriente continua"
+      },
+      "introduction": "Elige dos resistencias para un circuito de medida de tensión o comprueba cuánto baja la salida por la resistencia de entrada de otro dispositivo. El resultado muestra las tensiones con y sin carga y la potencia que disipa cada resistencia.",
+      "usage": [
+        "Introduce la Tensión de alimentación en voltios. Rellena Resistencia superior (R1) y Resistencia inferior (R2), y elige la unidad junto a cada valor.",
+        "Introduce la Resistencia de carga si hay un dispositivo conectado, o déjala en blanco para una salida en vacío. Pulsa Calcular.",
+        "Compara Tensión de salida, Tensión en vacío y Caída por la carga. Usa Copiar o Descargar para exportar el informe JSON. Cargar ejemplo rellena los valores de muestra y Vaciar restablece el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Dónde se conectan R1, R2 y la carga?",
+          "answer": "R1 conecta la alimentación con la salida. R2 conecta la salida con masa. La carga va entre la salida y masa, en paralelo con R2."
+        },
+        {
+          "question": "¿Cómo cambia la salida al conectar una carga?",
+          "answer": "La resistencia equivalente de R2 y la carga en paralelo es menor que R2 por sí sola. Con una alimentación de 12 V y dos resistencias de 10 kΩ, la salida en vacío es de 6 V. Al conectar una carga de 10 kΩ, baja a 4 V."
+        },
+        {
+          "question": "¿Qué supuestos y unidades usa el informe?",
+          "answer": "El cálculo supone una alimentación continua estable y resistencias ideales. El informe usa voltios, ohmios, amperios y vatios. Con la salida en vacío, la resistencia, la corriente y la potencia de carga aparecen como null. No se tienen en cuenta las tolerancias ni las cargas de resistencia variable."
+        }
+      ]
+    }
+  },
+  "voltageDivider": {
+    "supply": "Tensión de alimentación",
+    "upper": "Resistencia superior (R1)",
+    "lower": "Resistencia inferior (R2)",
+    "load": "Resistencia de carga",
+    "unit": "Unidad para {label}",
+    "circuit": "R1 une la alimentación con la salida. R2 y la carga opcional unen la salida con masa.",
+    "hint": "Deja la carga en blanco para una salida en vacío. Usa un punto o una coma decimal sin separadores de millares.",
+    "calculate": "Calcular",
+    "empty": "Introduce los valores y pulsa Calcular para ver el resultado.",
+    "ready": "Cálculo completado.",
+    "outputVolts": "Tensión de salida",
+    "unloadedVolts": "Tensión en vacío",
+    "voltageDrop": "Caída por la carga",
+    "supplyAmps": "Corriente de alimentación",
+    "loadAmps": "Corriente de carga",
+    "upperWatts": "Potencia en R1",
+    "lowerWatts": "Potencia en R2",
+    "loadWatts": "Potencia en la carga",
+    "noLoad": "Sin carga",
+    "report": "Informe JSON",
+    "errors": {
+      "supply": "Introduce una tensión de 0 a 1 000 000 V.",
+      "upper": "Introduce un valor para R1 que, una vez convertido, esté entre 0,001 y 10¹² Ω.",
+      "lower": "Introduce un valor para R2 que, una vez convertido, esté entre 0,001 y 10¹² Ω.",
+      "load": "Deja la carga en blanco o introduce un valor que, una vez convertido, esté entre 0,001 y 10¹² Ω."
+    }
+  }
+}

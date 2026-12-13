@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "voltage-divider-calculator": {
+      "name": "Calculateur de pont diviseur de tension",
+      "description": "Calculez la tension de sortie, la chute due à la charge, le courant et la puissance d’un pont diviseur résistif en courant continu.",
+      "meta": {
+        "title": "Calculateur de pont diviseur de tension",
+        "description": "Calculez un pont diviseur de tension avec ou sans charge. Comparez les tensions de sortie et exportez les courants et les puissances dissipées en JSON.",
+        "keywords": "calculateur de pont diviseur de tension, pont diviseur résistif, diviseur en charge, puissance dissipée, courant continu"
+      },
+      "introduction": "Choisissez deux résistances pour un circuit de mesure ou estimez de combien la résistance d’entrée d’un appareil fait chuter la tension de sortie. Le résultat indique les deux tensions et la puissance dissipée par chaque résistance.",
+      "usage": [
+        "Saisissez la Tension d’alimentation en volts. Renseignez Résistance supérieure (R1) et Résistance inférieure (R2), puis choisissez l’unité à côté de chaque valeur.",
+        "Renseignez Résistance de charge si un appareil est raccordé, ou laissez ce champ vide pour une sortie à vide. Cliquez sur Calculer.",
+        "Comparez Tension de sortie, Tension à vide et Chute due à la charge. Utilisez Copier ou Télécharger pour exporter le rapport JSON. Charger un exemple remplit le formulaire et Vider le réinitialise."
+      ],
+      "faq": [
+        {
+          "question": "Où brancher R1, R2 et la charge ?",
+          "answer": "R1 relie l’alimentation à la sortie. R2 relie la sortie à la masse. La charge se raccorde aussi entre la sortie et la masse, en parallèle avec R2."
+        },
+        {
+          "question": "Comment la charge modifie-t-elle la tension de sortie ?",
+          "answer": "La résistance équivalente de R2 et de la charge en parallèle est inférieure à celle de R2 seule. Avec une alimentation de 12 V et deux résistances de 10 kΩ, la sortie à vide est de 6 V. Une charge de 10 kΩ la ramène à 4 V."
+        },
+        {
+          "question": "Quelles hypothèses et unités le rapport utilise-t-il ?",
+          "answer": "Le calcul suppose une alimentation continue stable et des résistances idéales. Le rapport utilise les volts, ohms, ampères et watts. Sans charge, sa résistance, son courant et sa puissance valent null dans le rapport. Les tolérances des composants et les charges à résistance d’entrée variable sont ignorées."
+        }
+      ]
+    }
+  },
+  "voltageDivider": {
+    "supply": "Tension d’alimentation",
+    "upper": "Résistance supérieure (R1)",
+    "lower": "Résistance inférieure (R2)",
+    "load": "Résistance de charge",
+    "unit": "Unité pour {label}",
+    "circuit": "R1 relie l’alimentation à la sortie. R2 et la charge éventuelle relient la sortie à la masse.",
+    "hint": "Laissez la charge vide pour une sortie à vide. Utilisez un point ou une virgule décimale sans séparateur de milliers.",
+    "calculate": "Calculer",
+    "empty": "Saisissez les valeurs et cliquez sur Calculer pour afficher le résultat.",
+    "ready": "Calcul terminé.",
+    "outputVolts": "Tension de sortie",
+    "unloadedVolts": "Tension à vide",
+    "voltageDrop": "Chute due à la charge",
+    "supplyAmps": "Courant d’alimentation",
+    "loadAmps": "Courant de charge",
+    "upperWatts": "Puissance dans R1",
+    "lowerWatts": "Puissance dans R2",
+    "loadWatts": "Puissance dans la charge",
+    "noLoad": "Sans charge",
+    "report": "Rapport JSON",
+    "errors": {
+      "supply": "Saisissez une tension comprise entre 0 et 1 000 000 V.",
+      "upper": "Saisissez pour R1 une résistance comprise entre 0,001 et 10¹² Ω après conversion.",
+      "lower": "Saisissez pour R2 une résistance comprise entre 0,001 et 10¹² Ω après conversion.",
+      "load": "Laissez la charge vide ou saisissez une résistance comprise entre 0,001 et 10¹² Ω après conversion."
+    }
+  }
+}

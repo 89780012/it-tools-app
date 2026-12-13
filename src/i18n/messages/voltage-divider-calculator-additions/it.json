@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "voltage-divider-calculator": {
+      "name": "Calcolatore per partitore di tensione",
+      "description": "Calcola tensione di uscita, caduta dovuta al carico, corrente e potenza di un partitore resistivo in corrente continua.",
+      "meta": {
+        "title": "Calcolatore per partitore di tensione",
+        "description": "Calcola un partitore con o senza carico. Confronta le tensioni di uscita ed esporta correnti e potenze dissipate in JSON.",
+        "keywords": "calcolatore per partitore di tensione, partitore resistivo, partitore sotto carico, potenza dissipata, corrente continua"
+      },
+      "introduction": "Scegli due resistenze per un circuito di misura o verifica quanto la resistenza d’ingresso di un dispositivo riduce la tensione di uscita. Il risultato mostra entrambe le tensioni e la potenza dissipata da ogni resistenza.",
+      "usage": [
+        "Inserisci la Tensione di alimentazione in volt. Compila Resistenza superiore (R1) e Resistenza inferiore (R2), quindi scegli l’unità accanto a ogni valore.",
+        "Inserisci la Resistenza di carico se è collegato un dispositivo, oppure lascia vuoto il campo per l’uscita a vuoto. Seleziona Calcola.",
+        "Confronta Tensione di uscita, Tensione a vuoto e Caduta dovuta al carico. Usa Copia o Scarica per esportare il report JSON. Carica esempio compila il modulo e Svuota lo ripristina."
+      ],
+      "faq": [
+        {
+          "question": "Dove si collegano R1, R2 e il carico?",
+          "answer": "R1 collega l’alimentazione all’uscita. R2 collega l’uscita alla massa. Il carico va fra uscita e massa, in parallelo a R2."
+        },
+        {
+          "question": "Come cambia l’uscita quando si collega un carico?",
+          "answer": "La resistenza equivalente di R2 in parallelo al carico è minore di quella di R2 da sola. Con una sorgente da 12 V e due resistenze da 10 kΩ, l’uscita a vuoto è di 6 V. Collegando un carico da 10 kΩ, scende a 4 V."
+        },
+        {
+          "question": "Su quali ipotesi si basa il report?",
+          "answer": "Il calcolo presuppone un’alimentazione continua stabile e resistenze ideali. Il report usa volt, ohm, ampere e watt. In assenza di carico, la sua resistenza, corrente e potenza sono indicate come null. Il calcolo trascura le tolleranze e i carichi con resistenza d’ingresso variabile."
+        }
+      ]
+    }
+  },
+  "voltageDivider": {
+    "supply": "Tensione di alimentazione",
+    "upper": "Resistenza superiore (R1)",
+    "lower": "Resistenza inferiore (R2)",
+    "load": "Resistenza di carico",
+    "unit": "Unità per {label}",
+    "circuit": "R1 collega l’alimentazione all’uscita. R2 e il carico opzionale collegano l’uscita alla massa.",
+    "hint": "Lascia vuoto il carico per un’uscita a vuoto. Usa una virgola o un punto decimale senza separatori delle migliaia.",
+    "calculate": "Calcola",
+    "empty": "Inserisci i valori e seleziona Calcola per vedere il risultato.",
+    "ready": "Calcolo completato.",
+    "outputVolts": "Tensione di uscita",
+    "unloadedVolts": "Tensione a vuoto",
+    "voltageDrop": "Caduta dovuta al carico",
+    "supplyAmps": "Corrente di alimentazione",
+    "loadAmps": "Corrente di carico",
+    "upperWatts": "Potenza in R1",
+    "lowerWatts": "Potenza in R2",
+    "loadWatts": "Potenza nel carico",
+    "noLoad": "Senza carico",
+    "report": "Report JSON",
+    "errors": {
+      "supply": "Inserisci una tensione da 0 a 1 000 000 V.",
+      "upper": "Inserisci per R1 una resistenza tra 0,001 e 10¹² Ω dopo la conversione.",
+      "lower": "Inserisci per R2 una resistenza tra 0,001 e 10¹² Ω dopo la conversione.",
+      "load": "Lascia vuoto il carico o inserisci una resistenza tra 0,001 e 10¹² Ω dopo la conversione."
+    }
+  }
+}

@@ -85,6 +85,7 @@ export const toolsConfig: ToolCategory[] = [
     ['encoded-polyline-converter', 'map-pin'],
     ['gpx-to-geojson', 'map-pin'],
     ['dice-probability-calculator', 'hash'],
+    ['voltage-divider-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

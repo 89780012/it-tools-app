@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "voltage-divider-calculator": {
+      "name": "Spannungsteiler-Rechner",
+      "description": "Berechne Ausgangsspannung, lastbedingten Spannungsabfall, Strom und Verlustleistung eines Gleichspannungs-Teilers mit zwei Widerständen.",
+      "meta": {
+        "title": "Spannungsteiler-Rechner",
+        "description": "Berechne einen Spannungsteiler mit und ohne Last. Vergleiche die Ausgangsspannungen und exportiere Ströme und Verlustleistungen als JSON.",
+        "keywords": "Spannungsteiler Rechner, belasteter Spannungsteiler, Widerstandsteiler, Verlustleistung, Gleichspannung"
+      },
+      "introduction": "Wähle zwei Widerstände für eine Spannungsmessschaltung oder prüfe, wie stark der Eingangswiderstand eines angeschlossenen Geräts die Spannung senkt. Das Ergebnis zeigt beide Ausgangsspannungen und die Verlustleistung der einzelnen Widerstände.",
+      "usage": [
+        "Gib die Versorgungsspannung in Volt sowie Oberer Widerstand (R1) und Unterer Widerstand (R2) ein. Wähle neben jedem Widerstandswert die Einheit.",
+        "Gib den Lastwiderstand eines angeschlossenen Geräts ein oder lass das Feld für einen offenen Ausgang leer. Wähle Berechnen.",
+        "Vergleiche Ausgangsspannung, Leerlaufspannung und Spannungsabfall durch Last. Exportiere den JSON-Bericht mit Kopieren oder Herunterladen. Beispiel laden füllt das Formular aus und Leeren setzt es zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden R1, R2 und die Last angeschlossen?",
+          "answer": "R1 liegt zwischen Versorgung und Ausgang. R2 liegt zwischen Ausgang und Masse. Die Last wird ebenfalls zwischen Ausgang und Masse angeschlossen und liegt parallel zu R2."
+        },
+        {
+          "question": "Wie ändert sich die Spannung unter Last?",
+          "answer": "Der Ersatzwiderstand aus R2 und der parallelen Last ist kleiner als R2 allein. Bei 12 V Versorgung und zwei Widerständen zu 10 kΩ beträgt die Leerlaufspannung 6 V. Mit einer Last von 10 kΩ sinkt sie auf 4 V."
+        },
+        {
+          "question": "Welche Annahmen und Einheiten gelten für den Bericht?",
+          "answer": "Die Rechnung geht von einer stabilen Gleichspannungsquelle und idealen Widerständen aus. Der Bericht verwendet Volt, Ohm, Ampere und Watt. Ohne Last steht bei ihrem Widerstand, Strom und ihrer Leistung jeweils null. Bauteiltoleranzen und Lasten mit wechselndem Eingangswiderstand werden nicht berücksichtigt."
+        }
+      ]
+    }
+  },
+  "voltageDivider": {
+    "supply": "Versorgungsspannung",
+    "upper": "Oberer Widerstand (R1)",
+    "lower": "Unterer Widerstand (R2)",
+    "load": "Lastwiderstand",
+    "unit": "Einheit für {label}",
+    "circuit": "R1 verbindet die Versorgung mit dem Ausgang. R2 und die optionale Last verbinden den Ausgang mit Masse.",
+    "hint": "Lass den Lastwiderstand für den Leerlauf frei. Verwende ein Dezimalkomma oder einen Dezimalpunkt ohne Tausendertrennzeichen.",
+    "calculate": "Berechnen",
+    "empty": "Gib Werte ein und wähle Berechnen, um das Ergebnis zu sehen.",
+    "ready": "Berechnung abgeschlossen.",
+    "outputVolts": "Ausgangsspannung",
+    "unloadedVolts": "Leerlaufspannung",
+    "voltageDrop": "Spannungsabfall durch Last",
+    "supplyAmps": "Versorgungsstrom",
+    "loadAmps": "Laststrom",
+    "upperWatts": "Verlustleistung an R1",
+    "lowerWatts": "Verlustleistung an R2",
+    "loadWatts": "Leistung an der Last",
+    "noLoad": "Keine Last",
+    "report": "JSON-Bericht",
+    "errors": {
+      "supply": "Gib eine Spannung von 0 bis 1 000 000 V ein.",
+      "upper": "Gib für R1 einen Widerstand an, der umgerechnet zwischen 0,001 und 10¹² Ω liegt.",
+      "lower": "Gib für R2 einen Widerstand an, der umgerechnet zwischen 0,001 und 10¹² Ω liegt.",
+      "load": "Lass den Lastwiderstand frei oder gib einen Wert ein, der umgerechnet zwischen 0,001 und 10¹² Ω liegt."
+    }
+  }
+}
