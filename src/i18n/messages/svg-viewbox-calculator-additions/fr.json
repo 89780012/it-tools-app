@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "svg-viewbox-calculator": {
+      "name": "Calculateur de viewBox SVG",
+      "description": "Vérifiez la mise à l’échelle, l’alignement et le rognage d’une viewBox SVG dans la fenêtre d’affichage.",
+      "meta": {
+        "title": "Calculateur d’ajustement de la viewBox SVG",
+        "description": "Comparez meet, slice et none dans un SVG. Prévisualisez l’ajustement et exportez la matrice de transformation et les coordonnées visibles de la viewBox en JSON.",
+        "keywords": "calculateur viewBox, fenêtre d’affichage SVG, preserveAspectRatio, mise à l’échelle SVG, rognage SVG, matrice de transformation"
+      },
+      "introduction": "Repérez l’origine de marges inattendues autour d’une icône ou du rognage d’un logo dans un conteneur adaptatif. L’aperçu montre où se place la viewBox et la matrice traduit ses coordonnées en pixels de la fenêtre d’affichage.",
+      "usage": [
+        "Saisissez quatre valeurs dans viewBox, puis renseignez Largeur de la fenêtre (px) et Hauteur de la fenêtre (px). Cliquez sur Charger un exemple pour essayer une origine négative.",
+        "Choisissez le Mode d’ajustement et, avec meet ou slice, l’Alignement. Cliquez sur Calculer pour voir l’échelle, la zone visible et les attributs SVG.",
+        "Utilisez Copier ou Télécharger sous Rapport JSON pour enregistrer le résultat. Cliquez sur Vider pour réinitialiser les champs."
+      ],
+      "faq": [
+        {
+          "question": "Quelle différence y a-t-il entre meet, slice et none ?",
+          "answer": "Meet garde toute la viewBox visible et peut laisser des marges. Slice remplit la fenêtre et peut rogner la viewBox. None redimensionne les axes séparément, ce qui peut déformer le dessin."
+        },
+        {
+          "question": "Que signifie xMaxYMin ?",
+          "answer": "Cela aligne le bord droit horizontalement et le bord supérieur verticalement. Min, Mid et Max indiquent le début, le milieu et la fin de chaque axe du SVG. L’axe Y est orienté vers le bas."
+        },
+        {
+          "question": "Comment lire la zone visible et la matrice ?",
+          "answer": "La zone visible indique x, y, la largeur et la hauteur dans les coordonnées d’origine du SVG. La matrice JSON [a, b, c, d, e, f] respecte l’ordre SVG, avec x′ = ax + cy + e et y′ = bx + dy + f. L’aperçu représente le rectangle de la viewBox sans son dessin."
+        }
+      ]
+    }
+  },
+  "svgViewBox": {
+    "viewBox": "viewBox",
+    "hint": "Saisissez x, y, la largeur et la hauteur en les séparant par des espaces ou des virgules. Utilisez le point décimal et omettez les unités.",
+    "width": "Largeur de la fenêtre (px)",
+    "height": "Hauteur de la fenêtre (px)",
+    "fit": "Mode d’ajustement",
+    "alignment": "Alignement",
+    "calculate": "Calculer",
+    "empty": "Saisissez une viewBox et les dimensions de la fenêtre pour voir l’ajustement.",
+    "scale": "Échelle (X × Y)",
+    "visible": "Zone visible (x / y / largeur / hauteur)",
+    "preview": "Le contour délimite la fenêtre d’affichage. La zone colorée à l’extérieur correspond à la partie rognée de la viewBox.",
+    "report": "Rapport JSON",
+    "modes": {
+      "meet": "meet · Faire tenir",
+      "slice": "slice · Remplir et rogner",
+      "none": "none · Étirer"
+    },
+    "errors": {
+      "syntax": "Saisissez quatre nombres séparés par des espaces ou des virgules, sur 120 caractères au maximum.",
+      "bounds": "Saisissez x et y de −1000000 à 1000000 et une largeur et une hauteur de 0.01 à 1000000.",
+      "size": "Saisissez un nombre de 0.01 à 1000000 sans unité."
+    }
+  }
+}

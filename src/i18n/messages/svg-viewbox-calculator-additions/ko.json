@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "svg-viewbox-calculator": {
+      "name": "SVG viewBox 계산기",
+      "description": "SVG의 viewBox가 뷰포트에서 어떻게 확대·축소되고 정렬되거나 잘리는지 확인하세요.",
+      "meta": {
+        "title": "SVG viewBox와 뷰포트 맞춤 계산기",
+        "description": "SVG의 meet, slice, none을 비교하세요. 맞춤 미리보기를 확인하고 변환 행렬과 표시 영역 좌표를 JSON으로 내보낼 수 있습니다.",
+        "keywords": "SVG viewBox 계산기, SVG 뷰포트, preserveAspectRatio, SVG 크기 조정, SVG 자르기, 변환 행렬"
+      },
+      "introduction": "아이콘에 뜻밖의 여백이 생기거나 반응형 컨테이너에서 로고가 잘리는 이유를 알아볼 수 있습니다. 미리보기에서 viewBox의 위치를 확인하고 변환 행렬로 SVG 좌표를 뷰포트 픽셀로 변환할 수 있습니다.",
+      "usage": [
+        "viewBox에 값 네 개를 입력하고 뷰포트 너비 (px)와 뷰포트 높이 (px)를 지정합니다. 예제 불러오기를 선택하면 원점 좌표가 음수인 예를 확인할 수 있습니다.",
+        "맞춤 방식을 선택합니다. meet 또는 slice를 고른 경우 정렬도 선택합니다. 계산을 누르면 배율, 표시 영역과 SVG 속성이 나타납니다.",
+        "JSON 보고서 아래의 복사 또는 다운로드를 눌러 결과를 저장합니다. 비우기를 누르면 입력란이 초기화됩니다."
+      ],
+      "faq": [
+        {
+          "question": "meet, slice, none은 어떻게 다른가요?",
+          "answer": "meet는 viewBox 전체를 표시하며 여백이 남을 수 있습니다. slice는 뷰포트를 채우고 넘치는 부분을 자릅니다. none은 각 축을 따로 조정하므로 그림이 늘어날 수 있습니다."
+        },
+        {
+          "question": "xMaxYMin은 무슨 뜻인가요?",
+          "answer": "가로 방향은 오른쪽, 세로 방향은 위쪽 가장자리에 맞춥니다. Min, Mid, Max는 각 SVG 축의 시작, 가운데, 끝을 뜻하며 Y축은 아래로 증가합니다."
+        },
+        {
+          "question": "표시 영역과 행렬은 어떻게 읽나요?",
+          "answer": "표시 영역은 원본 SVG 좌표의 x, y, 너비, 높이입니다. JSON 행렬 [a, b, c, d, e, f]는 SVG 순서를 따르며 x′ = ax + cy + e, y′ = bx + dy + f로 계산합니다. 미리보기는 viewBox의 사각형 범위를 표시합니다."
+        }
+      ]
+    }
+  },
+  "svgViewBox": {
+    "viewBox": "viewBox",
+    "hint": "x, y, 너비, 높이를 공백이나 쉼표로 구분해 입력하세요. 소수점은 마침표를 쓰고 단위는 생략합니다.",
+    "width": "뷰포트 너비 (px)",
+    "height": "뷰포트 높이 (px)",
+    "fit": "맞춤 방식",
+    "alignment": "정렬",
+    "calculate": "계산",
+    "empty": "viewBox와 뷰포트 크기를 입력하면 맞춤 미리보기가 표시됩니다.",
+    "scale": "배율 (X × Y)",
+    "visible": "표시 영역 (x / y / 너비 / 높이)",
+    "preview": "테두리는 뷰포트입니다. 테두리 밖의 색칠된 부분은 잘려 나가는 viewBox 영역입니다.",
+    "report": "JSON 보고서",
+    "modes": {
+      "meet": "meet · 전체 맞추기",
+      "slice": "slice · 채우고 자르기",
+      "none": "none · 늘이기"
+    },
+    "errors": {
+      "syntax": "숫자 네 개를 공백이나 쉼표로 구분해 입력하세요. 최대 120자까지 입력할 수 있습니다.",
+      "bounds": "x와 y는 −1,000,000~1,000,000, 너비와 높이는 0.01~1,000,000 사이의 값을 입력하세요.",
+      "size": "단위를 빼고 0.01~1,000,000 사이의 숫자를 입력하세요."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "svg-viewbox-calculator": {
+      "name": "SVG viewBox Calculator",
+      "description": "See how an SVG viewBox scales, aligns and clips inside a viewport.",
+      "meta": {
+        "title": "SVG ViewBox and Viewport Fit Calculator",
+        "description": "Compare meet, slice and none for SVG. Preview the fit and export the transform matrix and visible viewBox coordinates as JSON.",
+        "keywords": "SVG viewBox calculator, SVG viewport, preserveAspectRatio, SVG scaling, SVG clipping, transform matrix"
+      },
+      "introduction": "Use this calculator when an icon has unexpected margins or a logo gets cropped in a responsive container. The geometry preview shows where the viewBox lands, and the transform matrix maps its units to viewport pixels.",
+      "usage": [
+        "Enter the four values in viewBox and set Viewport width (px) and Viewport height (px). Select Load example to try a viewBox with a negative origin.",
+        "Choose a Fit mode and, for meet or slice, an Alignment. Select Calculate to see the scale, visible area and SVG attributes.",
+        "Use Copy or Download below JSON report to save the result. Select Clear to reset the fields."
+      ],
+      "faq": [
+        {
+          "question": "How do meet, slice and none differ?",
+          "answer": "Meet keeps the entire viewBox visible and can leave space around it. Slice fills the viewport and can clip the viewBox. None scales each axis independently and can stretch the artwork."
+        },
+        {
+          "question": "What does xMaxYMin mean?",
+          "answer": "It aligns the right edge horizontally and the top edge vertically. Min, Mid and Max refer to the start, center and end of each physical SVG axis. The Y axis grows downward."
+        },
+        {
+          "question": "How do I read the visible area and matrix?",
+          "answer": "The visible area is given as x, y, width and height in the original SVG coordinates. The JSON matrix [a, b, c, d, e, f] follows SVG order, so x′ = ax + cy + e and y′ = bx + dy + f. The preview uses the viewBox rectangle with no artwork."
+        }
+      ]
+    }
+  },
+  "svgViewBox": {
+    "viewBox": "viewBox",
+    "hint": "Enter x, y, width and height separated by spaces or commas. Use a decimal point and no unit suffix.",
+    "width": "Viewport width (px)",
+    "height": "Viewport height (px)",
+    "fit": "Fit mode",
+    "alignment": "Alignment",
+    "calculate": "Calculate",
+    "empty": "Enter a viewBox and viewport dimensions to preview the fit.",
+    "scale": "Scale (X × Y)",
+    "visible": "Visible area (x / y / width / height)",
+    "preview": "The outline is the viewport. Shading outside it shows the cropped part of the viewBox.",
+    "report": "JSON report",
+    "modes": {
+      "meet": "meet · Fit inside",
+      "slice": "slice · Fill and crop",
+      "none": "none · Stretch"
+    },
+    "errors": {
+      "syntax": "Enter four numbers separated by spaces or commas, using up to 120 characters.",
+      "bounds": "Use x and y from −1,000,000 to 1,000,000 and a width and height from 0.01 to 1,000,000.",
+      "size": "Enter a number from 0.01 to 1,000,000 without a unit suffix."
+    }
+  }
+}

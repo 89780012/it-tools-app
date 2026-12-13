@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "svg-viewbox-calculator": {
+      "name": "Calculadora de viewBox para SVG",
+      "description": "Comprueba cómo se escala, alinea y recorta el viewBox de un SVG dentro del área de visualización.",
+      "meta": {
+        "title": "Calculadora de ajuste del viewBox y el área de visualización SVG",
+        "description": "Compara meet, slice y none en SVG. Previsualiza el ajuste y exporta la matriz de transformación y las coordenadas visibles del viewBox en JSON.",
+        "keywords": "calculadora viewBox, área de visualización SVG, preserveAspectRatio, escala SVG, recorte SVG, matriz de transformación"
+      },
+      "introduction": "Si un icono queda rodeado de márgenes inesperados o se recorta un logotipo en un contenedor adaptable, puedes comprobar dónde cae el viewBox. La matriz permite convertir las coordenadas originales en píxeles del área de visualización.",
+      "usage": [
+        "Introduce los cuatro valores en viewBox y rellena Ancho del área de visualización (px) y Alto del área de visualización (px). Pulsa Cargar ejemplo para probar con un origen negativo.",
+        "Elige el Modo de ajuste y, con meet o slice, la Alineación. Pulsa Calcular para ver la escala, la zona visible y los atributos SVG.",
+        "Selecciona Copiar o Descargar debajo de Informe JSON para guardar el resultado. Pulsa Vaciar para restablecer los campos."
+      ],
+      "faq": [
+        {
+          "question": "¿En qué se diferencian meet, slice y none?",
+          "answer": "Meet muestra el viewBox entero y puede dejar márgenes. Slice llena toda el área de visualización y puede recortar parte del viewBox. None ajusta cada eje por separado y puede deformar el dibujo."
+        },
+        {
+          "question": "¿Qué significa xMaxYMin?",
+          "answer": "Alinea el borde derecho en horizontal y el superior en vertical. Min, Mid y Max indican el inicio, el centro y el final de cada eje SVG. El eje Y crece hacia abajo."
+        },
+        {
+          "question": "¿Cómo se interpretan la zona visible y la matriz?",
+          "answer": "La zona visible se expresa con x, y, ancho y alto en las coordenadas originales del SVG. La matriz JSON [a, b, c, d, e, f] sigue el orden de SVG, con x′ = ax + cy + e e y′ = bx + dy + f. La vista previa dibuja el rectángulo del viewBox sin su contenido."
+        }
+      ]
+    }
+  },
+  "svgViewBox": {
+    "viewBox": "viewBox",
+    "hint": "Introduce x, y, ancho y alto separados por espacios o comas. Usa el punto decimal y omite las unidades.",
+    "width": "Ancho del área de visualización (px)",
+    "height": "Alto del área de visualización (px)",
+    "fit": "Modo de ajuste",
+    "alignment": "Alineación",
+    "calculate": "Calcular",
+    "empty": "Introduce un viewBox y las dimensiones del área de visualización para ver el ajuste.",
+    "scale": "Escala (X × Y)",
+    "visible": "Zona visible (x / y / ancho / alto)",
+    "preview": "El contorno marca el área de visualización. El sombreado fuera del contorno indica la parte recortada del viewBox.",
+    "report": "Informe JSON",
+    "modes": {
+      "meet": "meet · Encajar",
+      "slice": "slice · Rellenar y recortar",
+      "none": "none · Estirar"
+    },
+    "errors": {
+      "syntax": "Introduce cuatro números separados por espacios o comas, con un máximo de 120 caracteres.",
+      "bounds": "Usa un valor entre −1000000 y 1000000 para x e y, y entre 0.01 y 1000000 para el ancho y el alto.",
+      "size": "Introduce un número entre 0.01 y 1000000 sin unidades."
+    }
+  }
+}

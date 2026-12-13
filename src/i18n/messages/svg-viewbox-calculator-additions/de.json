@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "svg-viewbox-calculator": {
+      "name": "SVG-viewBox-Rechner",
+      "description": "Prüfe, wie eine SVG-viewBox im Ansichtsbereich skaliert, ausgerichtet und beschnitten wird.",
+      "meta": {
+        "title": "Rechner für SVG-viewBox und Ansichtsbereich",
+        "description": "Vergleiche meet, slice und none für SVG. Prüfe die Vorschau und exportiere die Transformationsmatrix und die sichtbaren viewBox-Koordinaten als JSON.",
+        "keywords": "SVG-viewBox-Rechner, SVG-Ansichtsbereich, preserveAspectRatio, SVG-Skalierung, SVG-Beschnitt, Transformationsmatrix"
+      },
+      "introduction": "Finde heraus, warum ein Symbol unerwartete Ränder hat oder ein Logo in einem responsiven Container abgeschnitten wird. Die Vorschau zeigt die Lage der viewBox. Mit der Transformationsmatrix lassen sich ihre Koordinaten in Pixel des Ansichtsbereichs umrechnen.",
+      "usage": [
+        "Gib die vier Werte in viewBox sowie Breite des Ansichtsbereichs (px) und Höhe des Ansichtsbereichs (px) ein. Mit Beispiel laden kannst du einen negativen Ursprung ausprobieren.",
+        "Wähle den Anpassungsmodus und bei meet oder slice die Ausrichtung. Klicke auf Berechnen, um die Skalierung, den sichtbaren Bereich und die SVG-Attribute anzuzeigen.",
+        "Sichere das Ergebnis unter JSON-Bericht mit Kopieren oder Herunterladen. Mit Leeren setzt du die Felder zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie unterscheiden sich meet, slice und none?",
+          "answer": "Bei meet bleibt die gesamte viewBox sichtbar, wobei freie Ränder entstehen können. Slice füllt den Ansichtsbereich und kann überstehende Teile abschneiden. None skaliert beide Achsen einzeln und kann die Grafik verzerren."
+        },
+        {
+          "question": "Was bedeutet xMaxYMin?",
+          "answer": "Der rechte Rand wird horizontal und der obere Rand vertikal ausgerichtet. Min, Mid und Max stehen für Anfang, Mitte und Ende der jeweiligen SVG-Achse. Die Y-Achse zeigt nach unten."
+        },
+        {
+          "question": "Wie lese ich den sichtbaren Bereich und die Matrix?",
+          "answer": "Der sichtbare Bereich enthält x, y, Breite und Höhe in SVG-Originalkoordinaten. Die JSON-Matrix [a, b, c, d, e, f] folgt der SVG-Reihenfolge mit x′ = ax + cy + e und y′ = bx + dy + f. In der Vorschau erscheint das viewBox-Rechteck ohne Grafikinhalt."
+        }
+      ]
+    }
+  },
+  "svgViewBox": {
+    "viewBox": "viewBox",
+    "hint": "Gib x, y, Breite und Höhe mit Leerzeichen oder Kommas als Trennzeichen ein. Verwende einen Dezimalpunkt und lass Einheiten weg.",
+    "width": "Breite des Ansichtsbereichs (px)",
+    "height": "Höhe des Ansichtsbereichs (px)",
+    "fit": "Anpassungsmodus",
+    "alignment": "Ausrichtung",
+    "calculate": "Berechnen",
+    "empty": "Gib eine viewBox und die Maße des Ansichtsbereichs ein, um die Vorschau zu sehen.",
+    "scale": "Skalierung (X × Y)",
+    "visible": "Sichtbarer Bereich (x / y / Breite / Höhe)",
+    "preview": "Die Umrandung markiert den Ansichtsbereich. Die Schattierung außerhalb zeigt den abgeschnittenen Teil der viewBox.",
+    "report": "JSON-Bericht",
+    "modes": {
+      "meet": "meet · Einpassen",
+      "slice": "slice · Mit Beschnitt füllen",
+      "none": "none · Strecken"
+    },
+    "errors": {
+      "syntax": "Gib vier durch Leerzeichen oder Kommas getrennte Zahlen mit insgesamt höchstens 120 Zeichen ein.",
+      "bounds": "Für x und y sind Werte von −1000000 bis 1000000 zulässig, für Breite und Höhe von 0.01 bis 1000000.",
+      "size": "Gib eine Zahl zwischen 0.01 und 1000000 ohne Einheit ein."
+    }
+  }
+}

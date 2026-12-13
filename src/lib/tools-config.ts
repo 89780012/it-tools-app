@@ -254,6 +254,7 @@ export const toolsConfig: ToolCategory[] = [
     ['css-grid-areas-generator', 'grid-3x3'],
     ['css-unicode-range-generator', 'type'],
     ['css-flexbox-generator', 'grid-3x3'],
+    ['svg-viewbox-calculator', 'square-dashed'],
   ]),
 ]
 

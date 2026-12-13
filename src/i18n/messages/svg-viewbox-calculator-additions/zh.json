@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "svg-viewbox-calculator": {
+      "name": "SVG viewBox 适配计算器",
+      "description": "查看 SVG 的 viewBox 在视口中如何缩放、对齐和裁切。",
+      "meta": {
+        "title": "SVG viewBox 与视口适配计算器",
+        "description": "比较 SVG 的 meet、slice 和 none 模式，预览适配效果，导出包含变换矩阵和可见区域坐标的 JSON。",
+        "keywords": "SVG viewBox 计算器, SVG 视口, preserveAspectRatio, SVG 缩放, SVG 裁切, 变换矩阵"
+      },
+      "introduction": "图标四周出现意外留白，或标志在响应式容器中被裁切时，可以用这个工具定位原因。预览会标出 viewBox 在视口中的位置，变换矩阵可用于把原始坐标换算成视口像素。",
+      "usage": [
+        "在 viewBox 中输入四个数值，并填写视口宽度 (px) 和视口高度 (px)。点击载入示例可试算原点为负数的 viewBox。",
+        "选择适配方式。使用 meet 或 slice 时，再选择对齐方式。点击计算查看缩放比例、可见区域和 SVG 属性。",
+        "在 JSON 报告下点击复制或下载以保存结果。点击清空可重置表单。"
+      ],
+      "faq": [
+        {
+          "question": "meet、slice 和 none 有什么区别？",
+          "answer": "meet 让整个 viewBox 保持可见，周围可能有留白。slice 填满视口，超出的部分会被裁切。none 分别缩放两个轴，图形可能被拉伸。"
+        },
+        {
+          "question": "xMaxYMin 表示什么？",
+          "answer": "水平方向与右边缘对齐，垂直方向与上边缘对齐。Min、Mid 和 Max 分别表示 SVG 坐标轴上的起点、中点和终点，Y 轴朝下增长。"
+        },
+        {
+          "question": "如何解读可见区域和矩阵？",
+          "answer": "可见区域按原始 SVG 坐标给出 x、y、宽和高。JSON 矩阵 [a, b, c, d, e, f] 使用 SVG 的参数顺序，即 x′ = ax + cy + e、y′ = bx + dy + f。预览绘制 viewBox 的矩形范围。"
+        }
+      ]
+    }
+  },
+  "svgViewBox": {
+    "viewBox": "viewBox",
+    "hint": "依次输入 x、y、宽和高，用空格或逗号分隔。小数使用点号，数值省略单位。",
+    "width": "视口宽度 (px)",
+    "height": "视口高度 (px)",
+    "fit": "适配方式",
+    "alignment": "对齐方式",
+    "calculate": "计算",
+    "empty": "输入 viewBox 和视口尺寸即可预览适配效果。",
+    "scale": "缩放比例（X × Y）",
+    "visible": "可见区域（x / y / 宽 / 高）",
+    "preview": "描边框表示视口，框外的着色区域表示被裁切的 viewBox 部分。",
+    "report": "JSON 报告",
+    "modes": {
+      "meet": "meet · 完整显示",
+      "slice": "slice · 填满并裁切",
+      "none": "none · 拉伸"
+    },
+    "errors": {
+      "syntax": "输入四个数值，用空格或逗号分隔，总长度最多 120 个字符。",
+      "bounds": "x 和 y 的范围为 −1,000,000 至 1,000,000，宽和高的范围为 0.01 至 1,000,000。",
+      "size": "请输入 0.01 至 1,000,000 之间的数值，省略单位。"
+    }
+  }
+}
