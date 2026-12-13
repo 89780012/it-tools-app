@@ -210,6 +210,7 @@ export const toolsConfig: ToolCategory[] = [
     ['transfer-time-calculator', 'clock-8'],
     ['ipv4-cidr-subtractor', 'server'],
     ['reverse-dns-converter', 'server'],
+    ['spf-record-analyzer', 'shield-check'],
   ]),
   category('time', 'time', 'clock-8', [
     ['time-converter', 'history'],

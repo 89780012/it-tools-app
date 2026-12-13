@@ -13,6 +13,7 @@ const socialPreviewTools = new Set([
   'encoded-polyline-converter', 'gpx-to-geojson', 'webp-animation-inspector',
   'time-zone-meeting-planner', 'png-to-ico', 'image-palette-extractor', 'wav-audio-trimmer',
   'dice-probability-calculator', 'png-dpi-editor', 'svg-viewbox-calculator',
+  'spf-record-analyzer',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

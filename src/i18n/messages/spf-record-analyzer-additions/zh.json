@@ -1,0 +1,20 @@
+{
+  "tools": {"spf-record-analyzer": {
+    "name": "SPF 记录分析器",
+    "description": "检查 SPF TXT 记录的语法、机制、限定符和直接 DNS 查询项，查看常见策略提示，并在本地导出结构化报告。",
+    "meta": {"title": "SPF 记录分析器", "description": "在浏览器中分析 SPF TXT 值，检查机制、修饰符、限定符、直接 DNS 查询项和常见策略问题，不会发起 DNS 请求。", "keywords": "SPF记录分析, SPF检查, 发件人策略框架, SPF TXT, DNS查询限制, 邮件认证"},
+    "introduction": "修改域名邮件发送策略或准备更新 DNS TXT 记录时，可用此工具检查 SPF 文本。它会解析机制与修饰符，统计记录中直接写出的 DNS 查询项，并提示常见语法和策略问题。分析完全在浏览器本地完成。",
+    "usage": ["将一条以 v=spf1 开头的 SPF TXT 值粘贴到“SPF 记录”框。", "点击“分析 SPF 记录”，查看解析出的机制、修饰符、直接查询数和提示。", "点击“复制”或“下载”导出 JSON 报告；点击“载入示例”试用，或点击“清空”重新输入。"],
+    "faq": [
+      {"question": "DNS 查询数是如何统计的？", "answer": "工具会统计此记录中出现的 a、mx、ptr、include 和 exists 机制，以及 redirect 修饰符，每项计一次；exp 不计入。SPF 限额是在实际评估过程中应用的，嵌套记录、提前匹配和 DNS 结果也会影响查询数，因此这里统计的是当前文本中的直接项目，并非完整 DNS 评估。"},
+      {"question": "工具会查询 DNS 或验证发件服务器是否获准吗？", "answer": "不会。工具只检查文本语法并展示可见机制，不会获取 TXT 记录、展开 include 或 redirect、解析 IP 地址，也不会测试发件主机。请另外核对已发布的记录及其引用记录。"},
+      {"question": "应该粘贴什么内容？", "answer": "粘贴单条以 v=spf1 开头的 SPF TXT 值，不要包含 DNS 记录名、TXT 外层引号，也不要在独立字段之外额外添加前缀。若 DNS 将文本拆成相邻引号字符串，请先拼接成一个值。输入上限为 4,096 个字符，版本标记后最多 100 项。"}
+    ]
+  }},
+  "spfAnalyzer": {
+    "input": "SPF 记录", "hint": "粘贴一条以 v=spf1 开头的 TXT 值。最多 4,096 个字符，版本标记后最多 100 项。不要包含 DNS 名称或外层引号。", "run": "分析 SPF 记录", "empty": "粘贴 SPF 记录或载入示例，即可查看解析结果。", "lookupSummary": "此记录中的直接 DNS 查询项：{count}（评估上限：10）。", "lookupCost": "计 1 次 DNS 查询", "noLookupCost": "不计 DNS 查询", "mechanismsTitle": "机制", "modifiersTitle": "修饰符", "warningsTitle": "检查提示", "report": "分析 JSON", "noMechanisms": "版本标记后没有机制。", "noWarnings": "未发现常见策略问题。", "helpTitle": "语法和分析范围", "syntaxHelp": "可识别的机制包括 all、include、a、mx、ptr、ip4、ip6 和 exists；也可识别 redirect 与 exp 修饰符。未知修饰符会保留在报告中。限定符 + 表示通过，- 表示失败，~ 表示软失败，? 表示中性。", "scopeHelp": "这是纯文本检查，不会评估 DNS 结果、引用的 SPF 记录、宏展开结果或运行时匹配。直接查询项的计数不能证明已发布策略符合 SPF 评估限额。",
+    "mechanisms": {"all": "匹配其后的所有发件方", "include": "检查另一条 SPF 策略", "a": "检查地址记录", "mx": "检查邮件交换服务器地址", "ptr": "检查反向 DNS 名称", "ip4": "匹配 IPv4 网段", "ip6": "匹配 IPv6 网段", "exists": "检查域名是否解析"},
+    "warnings": {"allNotLast": "all 后仍有其他项；匹配 all 后这些项不会再执行。", "multipleAll": "记录中出现了多个 all 机制。", "deprecatedPtr": "不建议使用 ptr，因为它可能触发大量 DNS 查询。", "lookupLimit": "记录列出超过 10 个直接 DNS 查询项；是否超限还取决于匹配情况和引用记录。", "missingFallback": "没有 all 机制或 redirect 修饰符来定义默认结果。", "permissiveAll": "+all 或 ?all 会让所有未匹配的发件方通过或返回中性结果，请确认这是预期策略。"},
+    "errors": {"required": "请输入一条 SPF TXT 值。", "inputLimit": "输入不能超过 4,096 个字符。", "termLimit": "v=spf1 后最多可有 100 项。", "lineBreak": "请粘贴单行记录值，不要包含控制字符。", "version": "第一项必须是 v=spf1。", "syntax": "第 {term} 项的机制或修饰符格式无效或不受支持。", "domain": "第 {term} 项需要有效的域名或 domain-spec。", "ip4": "第 {term} 项必须包含有效 IPv4 地址，可选前缀范围为 0–32。", "ip6": "第 {term} 项必须包含有效 IPv6 地址，可选前缀范围为 0–128。", "cidr": "第 {term} 项的 CIDR 前缀超出有效范围。", "duplicateModifier": "第 {term} 项重复使用了修饰符名称。"}
+  }
+}

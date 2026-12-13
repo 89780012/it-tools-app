@@ -1,0 +1,82 @@
+{
+  "tools": {
+    "spf-record-analyzer": {
+      "name": "SPF Record Analyzer",
+      "description": "Check an SPF TXT record's syntax, mechanisms, qualifiers and direct DNS-lookup terms. Review common policy warnings and export a structured report locally.",
+      "meta": {
+        "title": "SPF Record Analyzer",
+        "description": "Analyze an SPF TXT value in your browser. Inspect mechanisms, modifiers, qualifiers, direct DNS-lookup terms and common policy warnings without a DNS request.",
+        "keywords": "SPF record analyzer, SPF checker, Sender Policy Framework, SPF TXT, DNS lookup limit, email authentication"
+      },
+      "introduction": "Use this SPF record analyzer while reviewing a domain's email-sending policy or preparing a change to its DNS TXT record. It parses mechanisms and modifiers, counts DNS-lookup terms written directly in the supplied record, and flags common syntax or policy concerns. The analysis stays in your browser.",
+      "usage": [
+        "Paste one SPF TXT value beginning with v=spf1 into SPF record.",
+        "Select Analyze SPF record, then review the parsed mechanisms, modifiers, direct lookup count and warnings.",
+        "Use Copy or Download to export the JSON report. Select Load example to try the sample or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How does the DNS-lookup count work?",
+          "answer": "The report counts a, mx, ptr, include and exists mechanisms, plus a redirect modifier, when they appear in this record. exp does not count. SPF's limit applies during evaluation and can also be affected by nested records, short-circuit matches and DNS results, so this direct count is an estimate of terms in the supplied text rather than a full DNS evaluation."
+        },
+        {
+          "question": "Does the analyzer look up DNS or verify that a sender is authorized?",
+          "answer": "No. It checks the text's syntax and reports visible mechanisms, but it does not fetch TXT records, expand include or redirect targets, resolve IP addresses, or test a sending host. Confirm the published record and its referenced records separately."
+        },
+        {
+          "question": "Which input should I paste?",
+          "answer": "Paste the single SPF TXT value, starting with v=spf1, without the DNS record name, TXT wrapper quotes or a 'v=spf1' prefix added by a separate field. Adjacent quoted DNS character strings should first be joined into one value. The input limit is 4,096 characters and 100 terms after the version."
+        }
+      ]
+    }
+  },
+  "spfAnalyzer": {
+    "input": "SPF record",
+    "hint": "Paste one TXT value beginning with v=spf1. Up to 4,096 characters and 100 terms after the version. Do not include the DNS name or wrapping quotes.",
+    "run": "Analyze SPF record",
+    "empty": "Paste an SPF record or load the example to see its parsed terms.",
+    "lookupSummary": "Direct DNS-lookup terms in this record: {count} (evaluation limit: 10).",
+    "lookupCost": "1 DNS lookup term",
+    "noLookupCost": "No DNS lookup counted",
+    "mechanismsTitle": "Mechanisms",
+    "modifiersTitle": "Modifiers",
+    "warningsTitle": "Review notes",
+    "report": "Analysis JSON",
+    "noMechanisms": "No mechanisms are present after the version tag.",
+    "noWarnings": "No common policy warnings were found.",
+    "helpTitle": "Syntax and analysis scope",
+    "syntaxHelp": "Recognized mechanisms include all, include, a, mx, ptr, ip4, ip6 and exists. The redirect and exp modifiers are recognized. Unknown modifiers are retained in the report. Qualifiers are + (pass), - (fail), ~ (softfail) and ? (neutral).",
+    "scopeHelp": "This is a text-only check. DNS results, referenced SPF records, macros after expansion and runtime matching are not evaluated. The direct lookup count does not prove that a published policy stays within SPF's evaluation limit.",
+    "mechanisms": {
+      "all": "Matches every remaining sender",
+      "include": "Checks another SPF policy",
+      "a": "Checks an address record",
+      "mx": "Checks mail exchanger addresses",
+      "ptr": "Checks a reverse-DNS name",
+      "ip4": "Matches an IPv4 network",
+      "ip6": "Matches an IPv6 network",
+      "exists": "Checks whether a domain resolves"
+    },
+    "warnings": {
+      "allNotLast": "Terms follow all. They cannot be reached after all matches.",
+      "multipleAll": "More than one all mechanism appears in the record.",
+      "deprecatedPtr": "ptr is discouraged because it can require many DNS queries.",
+      "lookupLimit": "The record lists more than ten direct DNS-lookup terms. Evaluation may exceed the limit depending on matches and referenced records.",
+      "missingFallback": "There is no all mechanism or redirect modifier to define the fallback result.",
+      "permissiveAll": "+all or ?all gives every unmatched sender a pass or neutral result. Check that this policy is intentional."
+    },
+    "errors": {
+      "required": "Enter one SPF TXT value.",
+      "inputLimit": "Input must be no longer than 4,096 characters.",
+      "termLimit": "Use at most 100 terms after v=spf1.",
+      "lineBreak": "Paste one record value on a single line without control characters.",
+      "version": "The first term must be v=spf1.",
+      "syntax": "Term {term} has an unsupported or malformed mechanism or modifier.",
+      "domain": "Term {term} needs a valid domain name or domain-spec.",
+      "ip4": "Term {term} must contain a valid IPv4 address and optional prefix from 0 to 32.",
+      "ip6": "Term {term} must contain a valid IPv6 address and optional prefix from 0 to 128.",
+      "cidr": "Term {term} has a CIDR prefix outside its valid range.",
+      "duplicateModifier": "Term {term} repeats a modifier name, which is not allowed."
+    }
+  }
+}
