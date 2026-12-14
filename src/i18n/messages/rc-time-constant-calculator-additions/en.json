@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "rc-time-constant-calculator": {
+      "name": "RC Time Constant Calculator",
+      "description": "Calculate RC charging and discharging voltage, current and stored energy at a chosen time.",
+      "introduction": "Estimate timing delays and capacitor discharge in a first-order resistor-capacitor circuit. Enter the initial capacitor voltage and the constant source voltage to model either charging or discharging through a single resistor.",
+      "usage": [
+        "Enter Resistance and Capacitance, then select their units. Set Initial voltage and Source voltage in volts.",
+        "Enter Elapsed time and choose its unit. Select Calculate to see the reading and the table from 0 to 5τ.",
+        "Use Copy or Download to export the JSON report. Load example fills a 5 V charging case, and Clear resets all inputs."
+      ],
+      "meta": {
+        "title": "RC Time Constant Calculator",
+        "description": "Calculate the RC time constant, capacitor voltage, signed current and energy. Compare readings from zero to five time constants and export JSON locally.",
+        "keywords": "RC calculator, time constant, capacitor charging, capacitor discharge, RC transient"
+      },
+      "faq": [
+        {
+          "question": "How do I calculate a discharge?",
+          "answer": "Set Initial voltage to the charged voltage and Source voltage to 0. Current is positive toward the capacitor, so a discharge produces negative current. Equal initial and source voltages produce zero current."
+        },
+        {
+          "question": "What happens after one or five time constants?",
+          "answer": "The time constant τ equals R × C. After one τ, 63.212% of the change is complete. After five τ, 99.326% is complete. The final voltage is approached exponentially."
+        },
+        {
+          "question": "What inputs and circuit assumptions apply?",
+          "answer": "Use a decimal point or comma with no thousands separators. After unit conversion, R must be 0.001–10¹² Ω, C must be 1 pF–1000 F, voltages must be 0–1,000,000 V and elapsed time must be 0–10⁹ s. Results assume ideal components, a constant source and no extra load. JSON uses SI units."
+        }
+      ]
+    }
+  },
+  "rcTimeConstant": {
+    "resistance": "Resistance",
+    "capacitance": "Capacitance",
+    "initial": "Initial voltage",
+    "final": "Source voltage",
+    "elapsed": "Elapsed time",
+    "unit": "Unit for {label}",
+    "calculate": "Calculate",
+    "tauSeconds": "Time constant τ",
+    "voltageVolts": "Capacitor voltage",
+    "currentAmps": "Current toward capacitor",
+    "energyJoules": "Stored energy",
+    "timeSeconds": "Time",
+    "samples": "Readings from 0 to 5τ",
+    "settling": "Five time constants (99.326% of the change)",
+    "sign": "Positive current flows from the source toward the capacitor. Negative current flows out of the capacitor.",
+    "report": "JSON report",
+    "circuit": "A constant source connects through R to the capacitor. Set the initial capacitor voltage before the source is connected.",
+    "hint": "Use decimal values with a point or comma and no thousands separators. The table uses multiples of τ, independently of Elapsed time.",
+    "empty": "Enter values and select Calculate to see the transient.",
+    "ready": "Calculation complete.",
+    "errors": {
+      "resistance": "Enter a resistance from 0.001 to 10¹² Ω after unit conversion.",
+      "capacitance": "Enter a capacitance from 1 pF to 1000 F after unit conversion.",
+      "initial": "Enter an initial voltage from 0 to 1,000,000 V.",
+      "final": "Enter a source voltage from 0 to 1,000,000 V.",
+      "elapsed": "Enter an elapsed time from 0 to 10⁹ s after unit conversion."
+    }
+  }
+}

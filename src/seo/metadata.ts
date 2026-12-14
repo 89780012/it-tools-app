@@ -15,6 +15,7 @@ const socialPreviewTools = new Set([
   'dice-probability-calculator', 'png-dpi-editor', 'svg-viewbox-calculator',
   'spf-record-analyzer', 'voltage-divider-calculator',
   'resistor-color-code-calculator',
+  'rc-time-constant-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

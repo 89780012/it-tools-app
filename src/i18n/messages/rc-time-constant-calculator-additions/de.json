@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "rc-time-constant-calculator": {
+      "name": "RC-Zeitkonstanten-Rechner",
+      "description": "Berechne Spannung, Strom und Energie beim Laden und Entladen eines RC-Glieds.",
+      "introduction": "Schätze Verzögerungen und Entladevorgänge in einer RC-Schaltung erster Ordnung. Mit der Anfangsspannung des Kondensators und einer konstanten Quellenspannung lässt sich das Laden oder Entladen über einen einzelnen Widerstand berechnen.",
+      "usage": [
+        "Trage Widerstand und Kapazität ein und wähle die Einheiten. Gib Anfangsspannung und Quellenspannung in Volt an.",
+        "Gib Vergangene Zeit mit Einheit ein. Wähle Berechnen, um den Messwert und die Tabelle von 0 bis 5τ anzuzeigen.",
+        "Mit Kopieren oder Herunterladen exportierst du den JSON-Bericht. Beispiel laden füllt einen Ladevorgang mit 5 V aus. Leeren setzt alle Eingaben zurück."
+      ],
+      "meta": {
+        "title": "RC-Zeitkonstanten-Rechner",
+        "description": "Berechne RC-Zeitkonstante, Kondensatorspannung, vorzeichenbehafteten Strom und Energie. Vergleiche Werte von 0 bis 5τ und exportiere JSON lokal.",
+        "keywords": "RC Zeitkonstante, Kondensator laden, Kondensator entladen, RC Einschwingvorgang"
+      },
+      "faq": [
+        {
+          "question": "Wie berechne ich eine Entladung?",
+          "answer": "Setze die Anfangsspannung auf die vorhandene Kondensatorspannung und die Quellenspannung auf 0. Strom zum Kondensator ist positiv, daher ist der Entladestrom negativ. Gleiche Spannungen ergeben einen Strom von null."
+        },
+        {
+          "question": "Was geschieht nach einer oder fünf Zeitkonstanten?",
+          "answer": "Die Zeitkonstante τ ist R × C. Nach einer τ sind 63,212% der Änderung erreicht, nach fünf τ sind es 99,326%. Die Spannung nähert sich dem Endwert exponentiell."
+        },
+        {
+          "question": "Welche Grenzen und Annahmen gelten?",
+          "answer": "Dezimalpunkt oder Dezimalkomma sind erlaubt, Tausendertrennzeichen bitte weglassen. Nach der Umrechnung muss R zwischen 0,001 und 10¹² Ω und C zwischen 1 pF und 1000 F liegen. Spannungen dürfen 0 bis 1.000.000 V und Zeiten 0 bis 10⁹ s betragen. Es gelten ideale Bauteile, eine konstante Quelle und keine zusätzliche Last. JSON verwendet SI-Einheiten."
+        }
+      ]
+    }
+  },
+  "rcTimeConstant": {
+    "resistance": "Widerstand",
+    "capacitance": "Kapazität",
+    "initial": "Anfangsspannung",
+    "final": "Quellenspannung",
+    "elapsed": "Vergangene Zeit",
+    "unit": "Einheit für {label}",
+    "calculate": "Berechnen",
+    "tauSeconds": "Zeitkonstante τ",
+    "voltageVolts": "Kondensatorspannung",
+    "currentAmps": "Strom zum Kondensator",
+    "energyJoules": "Gespeicherte Energie",
+    "timeSeconds": "Zeit",
+    "samples": "Werte von 0 bis 5τ",
+    "settling": "Fünf Zeitkonstanten (99,326% der Änderung)",
+    "sign": "Positiver Strom fließt von der Quelle zum Kondensator. Negativer Strom fließt aus dem Kondensator.",
+    "report": "JSON-Bericht",
+    "circuit": "Eine konstante Quelle ist über R mit dem Kondensator verbunden. Die Anfangsspannung gilt vor dem Anschließen der Quelle.",
+    "hint": "Nutze Dezimalpunkt oder Dezimalkomma ohne Tausendertrennzeichen. Die Tabelle zeigt Vielfache von τ, unabhängig von Vergangene Zeit.",
+    "empty": "Gib Werte ein und wähle Berechnen, um den Verlauf zu sehen.",
+    "ready": "Berechnung abgeschlossen.",
+    "errors": {
+      "resistance": "Gib einen Widerstand von 0,001 bis 10¹² Ω nach der Umrechnung ein.",
+      "capacitance": "Gib eine Kapazität von 1 pF bis 1000 F nach der Umrechnung ein.",
+      "initial": "Gib eine Anfangsspannung von 0 bis 1.000.000 V ein.",
+      "final": "Gib eine Quellenspannung von 0 bis 1.000.000 V ein.",
+      "elapsed": "Gib eine Zeit von 0 bis 10⁹ s nach der Umrechnung ein."
+    }
+  }
+}

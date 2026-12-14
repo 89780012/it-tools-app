@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "rc-time-constant-calculator": {
+      "name": "Calculateur de constante de temps RC",
+      "description": "Calculez la tension, le courant et l’énergie lors de la charge ou de la décharge d’un circuit RC.",
+      "introduction": "Estimez les délais et la décharge d’un circuit résistance-condensateur du premier ordre. La tension initiale du condensateur et la tension constante de la source permettent de modéliser une charge ou une décharge à travers une seule résistance.",
+      "usage": [
+        "Renseignez Résistance et Capacité puis leurs unités. Indiquez Tension initiale et Tension de la source en volts.",
+        "Renseignez Temps écoulé et son unité. Cliquez sur Calculer pour afficher le résultat et le tableau de 0 à 5τ.",
+        "Utilisez Copier ou Télécharger pour exporter le rapport JSON. Charger un exemple remplit un cas de charge à 5 V et Vider réinitialise les champs."
+      ],
+      "meta": {
+        "title": "Calculateur de constante de temps RC",
+        "description": "Calculez la constante RC, la tension du condensateur, le courant signé et l’énergie. Comparez les valeurs de 0 à 5τ et exportez un rapport JSON localement.",
+        "keywords": "constante de temps RC, charge condensateur, décharge condensateur, régime transitoire RC"
+      },
+      "faq": [
+        {
+          "question": "Comment calculer une décharge ?",
+          "answer": "Réglez Tension initiale sur la tension du condensateur chargé et Tension de la source sur 0. Le courant vers le condensateur est positif, celui de décharge est donc négatif. Des tensions égales donnent un courant nul."
+        },
+        {
+          "question": "Que se passe-t-il après une ou cinq constantes de temps ?",
+          "answer": "La constante τ vaut R × C. Après une τ, 63,212% de la variation est accomplie. Après cinq τ, cette proportion atteint 99,326%. La tension tend exponentiellement vers la valeur finale."
+        },
+        {
+          "question": "Quelles limites et hypothèses s’appliquent ?",
+          "answer": "Utilisez un point ou une virgule décimale sans séparateur de milliers. Après conversion, R doit être compris entre 0,001 et 10¹² Ω, C entre 1 pF et 1000 F, les tensions entre 0 et 1 000 000 V et le temps entre 0 et 10⁹ s. Les composants sont supposés idéaux, la source constante et la charge supplémentaire absente. Le JSON utilise les unités SI."
+        }
+      ]
+    }
+  },
+  "rcTimeConstant": {
+    "resistance": "Résistance",
+    "capacitance": "Capacité",
+    "initial": "Tension initiale",
+    "final": "Tension de la source",
+    "elapsed": "Temps écoulé",
+    "unit": "Unité de {label}",
+    "calculate": "Calculer",
+    "tauSeconds": "Constante de temps τ",
+    "voltageVolts": "Tension du condensateur",
+    "currentAmps": "Courant vers le condensateur",
+    "energyJoules": "Énergie stockée",
+    "timeSeconds": "Temps",
+    "samples": "Valeurs de 0 à 5τ",
+    "settling": "Cinq constantes de temps (99,326% de la variation)",
+    "sign": "Le courant positif va de la source vers le condensateur. Le courant négatif sort du condensateur.",
+    "report": "Rapport JSON",
+    "circuit": "Une source constante est reliée au condensateur à travers R. La tension initiale est celle qui précède la connexion.",
+    "hint": "Utilisez un point ou une virgule décimale sans séparateur de milliers. Le tableau utilise des multiples de τ, indépendamment de Temps écoulé.",
+    "empty": "Saisissez les valeurs puis cliquez sur Calculer pour voir le transitoire.",
+    "ready": "Calcul terminé.",
+    "errors": {
+      "resistance": "Saisissez une résistance de 0,001 à 10¹² Ω après conversion.",
+      "capacitance": "Saisissez une capacité de 1 pF à 1000 F après conversion.",
+      "initial": "Saisissez une tension initiale de 0 à 1 000 000 V.",
+      "final": "Saisissez une tension de source de 0 à 1 000 000 V.",
+      "elapsed": "Saisissez un temps de 0 à 10⁹ s après conversion."
+    }
+  }
+}

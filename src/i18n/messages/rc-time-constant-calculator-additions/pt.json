@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "rc-time-constant-calculator": {
+      "name": "Calculadora de constante de tempo RC",
+      "description": "Calcule tensão, corrente e energia durante a carga ou descarga de um circuito RC.",
+      "introduction": "Estime atrasos e descargas em um circuito resistor-capacitor de primeira ordem. Informe a tensão inicial do capacitor e a tensão constante da fonte para modelar a carga ou descarga por um único resistor.",
+      "usage": [
+        "Preencha Resistência e Capacitância e escolha as unidades. Informe Tensão inicial e Tensão da fonte em volts.",
+        "Informe Tempo decorrido e sua unidade. Selecione Calcular para ver o resultado e a tabela de 0 a 5τ.",
+        "Use Copiar ou Transferir para exportar o relatório JSON. Carregar exemplo preenche um caso de carga a 5 V e Limpar redefine os campos."
+      ],
+      "meta": {
+        "title": "Calculadora de constante de tempo RC",
+        "description": "Calcule a constante RC, a tensão do capacitor, a corrente com sinal e a energia. Compare valores de 0 a 5τ e exporte JSON no navegador.",
+        "keywords": "constante de tempo RC, carga de capacitor, descarga de capacitor, transitório RC"
+      },
+      "faq": [
+        {
+          "question": "Como calcular uma descarga?",
+          "answer": "Defina Tensão inicial como a tensão do capacitor carregado e Tensão da fonte como 0. A corrente é positiva em direção ao capacitor e negativa na descarga. Tensões iguais produzem corrente zero."
+        },
+        {
+          "question": "O que acontece após uma ou cinco constantes de tempo?",
+          "answer": "A constante τ é R × C. Após uma τ, 63,212% da variação está concluída. Após cinco τ, são 99,326%. A tensão se aproxima exponencialmente do valor final."
+        },
+        {
+          "question": "Quais limites e hipóteses se aplicam?",
+          "answer": "Use ponto ou vírgula decimal sem separadores de milhar. Após a conversão, R deve ficar entre 0,001 e 10¹² Ω, C entre 1 pF e 1000 F, as tensões entre 0 e 1.000.000 V e o tempo entre 0 e 10⁹ s. Os componentes são ideais, a fonte é constante e não há carga adicional. O JSON usa unidades SI."
+        }
+      ]
+    }
+  },
+  "rcTimeConstant": {
+    "resistance": "Resistência",
+    "capacitance": "Capacitância",
+    "initial": "Tensão inicial",
+    "final": "Tensão da fonte",
+    "elapsed": "Tempo decorrido",
+    "unit": "Unidade de {label}",
+    "calculate": "Calcular",
+    "tauSeconds": "Constante de tempo τ",
+    "voltageVolts": "Tensão do capacitor",
+    "currentAmps": "Corrente para o capacitor",
+    "energyJoules": "Energia armazenada",
+    "timeSeconds": "Tempo",
+    "samples": "Valores de 0 a 5τ",
+    "settling": "Cinco constantes de tempo (99,326% da variação)",
+    "sign": "A corrente positiva vai da fonte ao capacitor. A corrente negativa sai do capacitor.",
+    "report": "Relatório JSON",
+    "circuit": "Uma fonte constante se conecta ao capacitor por R. A tensão inicial corresponde ao instante anterior à conexão.",
+    "hint": "Use ponto ou vírgula decimal sem separadores de milhar. A tabela usa múltiplos de τ, independentemente de Tempo decorrido.",
+    "empty": "Informe os valores e selecione Calcular para ver o transitório.",
+    "ready": "Cálculo concluído.",
+    "errors": {
+      "resistance": "Informe uma resistência entre 0,001 e 10¹² Ω após a conversão.",
+      "capacitance": "Informe uma capacitância entre 1 pF e 1000 F após a conversão.",
+      "initial": "Informe uma tensão inicial entre 0 e 1.000.000 V.",
+      "final": "Informe uma tensão da fonte entre 0 e 1.000.000 V.",
+      "elapsed": "Informe um tempo entre 0 e 10⁹ s após a conversão."
+    }
+  }
+}

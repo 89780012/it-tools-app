@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'rc-time-constant-calculator': 'RC time constant capacitor charging discharge transient resistor capacitance tau 电容充电 电容放电 时间常数 电阻 电容 储能',
   'dice-probability-calculator': 'dice odds tabletop RPG dice roll distribution 2d6 probability 骰子 掷骰 骰点 概率分布',
   'wav-file-inspector': 'WAV RIFF WAVE audio metadata sample rate bit depth channels duration PCM audio header inspector 音频 文件 采样率 位深 声道 时长',
   'wav-audio-trimmer': 'WAV audio cutter crop clip extract segment lossless sample accurate PCM WAVE WAV音频 裁剪 截取 剪切 无损',
@@ -202,6 +203,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['rc-time-constant-calculator', 'voltage-divider-calculator', 'resistor-color-code-calculator'],
   ['jsonl-schema-generator', 'json-schema-validator', 'json-formatter', 'json-to-types'],
   ['css-unicode-range-generator', 'unicode-inspector', 'unicode-normalizer', 'css-formatter'],
   ['srt-to-webvtt', 'srt-time-shifter', 'video-bitrate-calculator'],

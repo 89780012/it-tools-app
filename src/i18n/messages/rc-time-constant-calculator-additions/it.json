@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "rc-time-constant-calculator": {
+      "name": "Calcolatore della costante di tempo RC",
+      "description": "Calcola tensione, corrente ed energia durante la carica o scarica di un circuito RC.",
+      "introduction": "Stima ritardi e scariche in un circuito resistore-condensatore del primo ordine. Imposta la tensione iniziale del condensatore e la tensione costante della sorgente per modellare la carica o scarica attraverso un singolo resistore.",
+      "usage": [
+        "Inserisci Resistenza e Capacità e seleziona le unità. Imposta Tensione iniziale e Tensione della sorgente in volt.",
+        "Inserisci Tempo trascorso e la relativa unità. Premi Calcola per vedere il risultato e la tabella da 0 a 5τ.",
+        "Usa Copia o Scarica per esportare il rapporto JSON. Carica esempio compila un caso di carica a 5 V e Svuota azzera tutti i campi."
+      ],
+      "meta": {
+        "title": "Calcolatore della costante di tempo RC",
+        "description": "Calcola costante RC, tensione del condensatore, corrente con segno ed energia. Confronta i valori da 0 a 5τ ed esporta JSON nel browser.",
+        "keywords": "costante di tempo RC, carica condensatore, scarica condensatore, transitorio RC"
+      },
+      "faq": [
+        {
+          "question": "Come si calcola una scarica?",
+          "answer": "Imposta Tensione iniziale sulla tensione del condensatore carico e Tensione della sorgente su 0. La corrente verso il condensatore è positiva, quindi durante la scarica è negativa. Tensioni uguali producono corrente nulla."
+        },
+        {
+          "question": "Che cosa accade dopo una o cinque costanti di tempo?",
+          "answer": "La costante τ è R × C. Dopo una τ si completa il 63,212% della variazione e dopo cinque τ il 99,326%. La tensione si avvicina esponenzialmente al valore finale."
+        },
+        {
+          "question": "Quali limiti e ipotesi si applicano?",
+          "answer": "Usa punto o virgola decimale senza separatori delle migliaia. Dopo la conversione, R deve essere tra 0,001 e 10¹² Ω, C tra 1 pF e 1000 F, le tensioni tra 0 e 1.000.000 V e il tempo tra 0 e 10⁹ s. Si assumono componenti ideali, sorgente costante e assenza di carichi aggiuntivi. Il JSON usa unità SI."
+        }
+      ]
+    }
+  },
+  "rcTimeConstant": {
+    "resistance": "Resistenza",
+    "capacitance": "Capacità",
+    "initial": "Tensione iniziale",
+    "final": "Tensione della sorgente",
+    "elapsed": "Tempo trascorso",
+    "unit": "Unità per {label}",
+    "calculate": "Calcola",
+    "tauSeconds": "Costante di tempo τ",
+    "voltageVolts": "Tensione del condensatore",
+    "currentAmps": "Corrente verso il condensatore",
+    "energyJoules": "Energia immagazzinata",
+    "timeSeconds": "Tempo",
+    "samples": "Valori da 0 a 5τ",
+    "settling": "Cinque costanti di tempo (99,326% della variazione)",
+    "sign": "La corrente positiva va dalla sorgente al condensatore. Quella negativa esce dal condensatore.",
+    "report": "Rapporto JSON",
+    "circuit": "Una sorgente costante si collega al condensatore attraverso R. La tensione iniziale precede il collegamento.",
+    "hint": "Usa punto o virgola decimale senza separatori delle migliaia. La tabella usa multipli di τ indipendentemente da Tempo trascorso.",
+    "empty": "Inserisci i valori e premi Calcola per vedere il transitorio.",
+    "ready": "Calcolo completato.",
+    "errors": {
+      "resistance": "Inserisci una resistenza tra 0,001 e 10¹² Ω dopo la conversione.",
+      "capacitance": "Inserisci una capacità tra 1 pF e 1000 F dopo la conversione.",
+      "initial": "Inserisci una tensione iniziale tra 0 e 1.000.000 V.",
+      "final": "Inserisci una tensione della sorgente tra 0 e 1.000.000 V.",
+      "elapsed": "Inserisci un tempo tra 0 e 10⁹ s dopo la conversione."
+    }
+  }
+}
