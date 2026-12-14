@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "resistor-color-code-calculator": {
+      "name": "Calculadora de código de cores de resistores",
+      "description": "Leia resistores de 4, 5 ou 6 faixas e obtenha resistência, tolerância e coeficiente de temperatura.",
+      "meta": {
+        "title": "Calculadora de código de cores de resistores",
+        "description": "Identifique as faixas de um resistor axial, calcule o valor nominal e a faixa de tolerância e exporte um relatório JSON.",
+        "keywords": "código de cores de resistores, faixas de resistor, cálculo em ohms, tolerância, coeficiente de temperatura"
+      },
+      "introduction": "Identifique um resistor com terminais para montagem em furos ao procurar uma peça de reposição ou separar componentes. Compare a faixa calculada com uma medição feita fora do circuito.",
+      "usage": [
+        "Escolha o Número de faixas e selecione as cores dos dígitos significativos até a tolerância. Para seis faixas, preencha também Faixa de temperatura.",
+        "Clique em Decodificar e confira a Resistência nominal e os limites. Use «Copiar» ou «Transferir» para exportar o relatório.",
+        "Use «Carregar exemplo» para preencher as cores do formato selecionado ou «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Por qual lado devo começar?",
+          "answer": "Comece pelo lado dos dígitos significativos. A faixa de tolerância costuma ficar mais afastada. Dourado e prateado não podem ser dígitos. Em caso de dúvida, meça o resistor ou consulte o fabricante."
+        },
+        {
+          "question": "O que significa a sexta faixa?",
+          "answer": "No formato aceito, ela indica o coeficiente de temperatura em partes por milhão por grau Celsius. 100 ppm/°C equivalem a uma variação relativa de 0,01% por grau. O intervalo mostrado considera apenas a tolerância."
+        },
+        {
+          "question": "Que marcações posso ler?",
+          "answer": "Resistores axiais comuns de quatro a seis faixas com tolerância separada e multiplicadores de prateado (×0,01) a branco (×10⁹). Jumpers de zero ohm com uma faixa preta, códigos SMD e marcações especiais seguem outras convenções."
+        }
+      ]
+    }
+  },
+  "resistorColorCode": {
+    "count": "Número de faixas",
+    "roles": {
+      "first": "Primeiro dígito",
+      "second": "Segundo dígito",
+      "third": "Terceiro dígito",
+      "multiplier": "Multiplicador",
+      "tolerance": "Faixa de tolerância",
+      "temperature": "Faixa de temperatura"
+    },
+    "colors": {
+      "black": "Preto",
+      "brown": "Marrom",
+      "red": "Vermelho",
+      "orange": "Laranja",
+      "yellow": "Amarelo",
+      "green": "Verde",
+      "blue": "Azul",
+      "violet": "Violeta",
+      "gray": "Cinza",
+      "white": "Branco",
+      "gold": "Dourado",
+      "silver": "Prateado"
+    },
+    "choose": "Escolha uma cor",
+    "missing": "Selecione uma cor para esta faixa.",
+    "decode": "Decodificar",
+    "empty": "Selecione as cores e clique em Decodificar.",
+    "ready": "Resistência calculada.",
+    "nominalOhms": "Resistência nominal",
+    "tolerancePercent": "Tolerância",
+    "minimumOhms": "Resistência mínima",
+    "maximumOhms": "Resistência máxima",
+    "temperatureCoefficientPpmPerC": "Coeficiente de temperatura",
+    "report": "Relatório JSON"
+  }
+}

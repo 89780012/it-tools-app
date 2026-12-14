@@ -86,6 +86,7 @@ export const toolsConfig: ToolCategory[] = [
     ['gpx-to-geojson', 'map-pin'],
     ['dice-probability-calculator', 'hash'],
     ['voltage-divider-calculator', 'hash'],
+    ['resistor-color-code-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "resistor-color-code-calculator": {
+      "name": "Resistor Color Code Calculator",
+      "description": "Decode 4-, 5- and 6-band resistors into resistance, tolerance and temperature coefficient.",
+      "meta": {
+        "title": "Resistor Color Code Calculator",
+        "description": "Read resistor color bands and calculate nominal resistance and its tolerance range. Save the decoded bands and values as JSON.",
+        "keywords": "resistor color code, resistor bands, ohm calculator, resistor tolerance, temperature coefficient"
+      },
+      "introduction": "Use this calculator to identify an unmarked through-hole resistor before choosing a replacement or checking a parts bin. Compare the tolerance range with a meter reading taken out of circuit.",
+      "usage": [
+        "Select the Band count and read the bands from the significant digits toward the tolerance band. Choose the colors in order. For six bands, fill in Temperature band too.",
+        "Select Decode and check Nominal resistance and the tolerance range. Use Copy or Download to export the JSON report.",
+        "Choose Load example to fill the colors for the selected count, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which end should I start from?",
+          "answer": "Start at the end with the significant digits. The tolerance band is often separated by a wider gap, and gold or silver cannot be digits. When band spacing is ambiguous, use a meter or check the manufacturer’s markings."
+        },
+        {
+          "question": "What does the sixth band mean?",
+          "answer": "For the supported six-band layout, it is the temperature coefficient in parts per million per degree Celsius. For example, 100 ppm/°C corresponds to a relative change of 0.01% per degree. The reported range uses the tolerance alone."
+        },
+        {
+          "question": "Which markings can I enter?",
+          "answer": "This tool covers common 4–6 band axial resistors with a separate tolerance band and multipliers from silver (×0.01) to white (×10⁹). A single black zero-ohm link, surface-mount codes and special manufacturer markings need a different reference."
+        }
+      ]
+    }
+  },
+  "resistorColorCode": {
+    "count": "Band count",
+    "roles": {
+      "first": "First digit",
+      "second": "Second digit",
+      "third": "Third digit",
+      "multiplier": "Multiplier",
+      "tolerance": "Tolerance band",
+      "temperature": "Temperature band"
+    },
+    "colors": {
+      "black": "Black",
+      "brown": "Brown",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "violet": "Violet",
+      "gray": "Gray",
+      "white": "White",
+      "gold": "Gold",
+      "silver": "Silver"
+    },
+    "choose": "Choose a color",
+    "missing": "Select a color for this band.",
+    "decode": "Decode",
+    "empty": "Select the band colors and choose Decode.",
+    "ready": "Resistance calculated.",
+    "nominalOhms": "Nominal resistance",
+    "tolerancePercent": "Tolerance",
+    "minimumOhms": "Minimum resistance",
+    "maximumOhms": "Maximum resistance",
+    "temperatureCoefficientPpmPerC": "Temperature coefficient",
+    "report": "JSON report"
+  }
+}

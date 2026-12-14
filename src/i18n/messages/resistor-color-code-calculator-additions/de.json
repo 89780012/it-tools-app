@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "resistor-color-code-calculator": {
+      "name": "Widerstandsfarbcode-Rechner",
+      "description": "Lies Widerstände mit 4, 5 oder 6 Farbringen ab und ermittle Widerstand, Toleranz und Temperaturkoeffizient.",
+      "meta": {
+        "title": "Widerstandsfarbcode-Rechner",
+        "description": "Entschlüssle die Farbringe eines axialen Widerstands, berechne Nennwert und Toleranzbereich und exportiere die Werte als JSON.",
+        "keywords": "Widerstandsfarbcode, Widerstand Farbringe, Ohm Rechner, Widerstandstoleranz, Temperaturkoeffizient"
+      },
+      "introduction": "Bestimme den Wert unbeschrifteter bedrahteter Widerstände beim Sortieren oder vor dem Austausch. Vergleiche den berechneten Bereich mit einer Messung am ausgebauten Bauteil.",
+      "usage": [
+        "Wähle die Ringanzahl und gib die Farben von den Ziffern zum Toleranzring ein. Wähle bei sechs Ringen auch den Temperaturring.",
+        "Klicke auf Auswerten und prüfe Nennwiderstand und Toleranzbereich. Exportiere den Bericht mit „Kopieren“ oder „Herunterladen“.",
+        "„Beispiel laden“ füllt Farben für die gewählte Ringanzahl aus. „Leeren“ setzt das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "An welchem Ende beginne ich?",
+          "answer": "Beginne an der Seite mit den Ziffern. Der Toleranzring hat oft einen größeren Abstand. Gold und Silber stehen nie für Ziffern. Miss im Zweifel nach oder prüfe die Herstellerkennzeichnung."
+        },
+        {
+          "question": "Was bedeutet der sechste Ring?",
+          "answer": "Im unterstützten Schema gibt er den Temperaturkoeffizienten in ppm pro Grad Celsius an. 100 ppm/°C entsprechen einer relativen Änderung von 0,01 % pro Grad. Der ausgegebene Bereich ergibt sich allein aus der Toleranz."
+        },
+        {
+          "question": "Welche Kennzeichnungen werden unterstützt?",
+          "answer": "Übliche axiale Widerstände mit vier bis sechs Ringen, separatem Toleranzring und Multiplikatoren von Silber (×0,01) bis Weiß (×10⁹). Für Null-Ohm-Brücken mit einem schwarzen Ring, SMD-Codes und Sonderkennzeichnungen brauchst du eine andere Referenz."
+        }
+      ]
+    }
+  },
+  "resistorColorCode": {
+    "count": "Ringanzahl",
+    "roles": {
+      "first": "Erste Ziffer",
+      "second": "Zweite Ziffer",
+      "third": "Dritte Ziffer",
+      "multiplier": "Multiplikator",
+      "tolerance": "Toleranzring",
+      "temperature": "Temperaturring"
+    },
+    "colors": {
+      "black": "Schwarz",
+      "brown": "Braun",
+      "red": "Rot",
+      "orange": "Orange",
+      "yellow": "Gelb",
+      "green": "Grün",
+      "blue": "Blau",
+      "violet": "Violett",
+      "gray": "Grau",
+      "white": "Weiß",
+      "gold": "Gold",
+      "silver": "Silber"
+    },
+    "choose": "Farbe wählen",
+    "missing": "Wähle eine Farbe für diesen Ring.",
+    "decode": "Auswerten",
+    "empty": "Wähle die Farben und klicke auf Auswerten.",
+    "ready": "Widerstand berechnet.",
+    "nominalOhms": "Nennwiderstand",
+    "tolerancePercent": "Toleranz",
+    "minimumOhms": "Mindestwiderstand",
+    "maximumOhms": "Höchstwiderstand",
+    "temperatureCoefficientPpmPerC": "Temperaturkoeffizient",
+    "report": "JSON-Bericht"
+  }
+}

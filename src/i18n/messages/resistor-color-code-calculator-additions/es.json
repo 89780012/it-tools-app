@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "resistor-color-code-calculator": {
+      "name": "Calculadora de códigos de colores de resistencias",
+      "description": "Interpreta resistencias de 4, 5 y 6 bandas y calcula su valor, tolerancia y coeficiente térmico.",
+      "meta": {
+        "title": "Calculadora de códigos de colores de resistencias",
+        "description": "Lee las bandas de una resistencia axial, comprueba su valor nominal y su intervalo de tolerancia, y exporta un informe JSON.",
+        "keywords": "código de colores de resistencias, bandas de resistencia, ohmios, tolerancia de resistencias, coeficiente térmico"
+      },
+      "introduction": "Identifica una resistencia de orificio pasante sin valor impreso cuando busques un repuesto o clasifiques componentes. Puedes comparar el intervalo con una medición hecha fuera del circuito.",
+      "usage": [
+        "Elige el Número de bandas y selecciona los colores desde los dígitos significativos hacia la banda de tolerancia. Para seis bandas, completa también Banda de temperatura.",
+        "Pulsa Decodificar y comprueba la Resistencia nominal y el intervalo. Usa «Copiar» o «Descargar» para exportar el informe.",
+        "Pulsa «Cargar ejemplo» para rellenar los colores del formato seleccionado o «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué extremo empiezo?",
+          "answer": "Empieza por los dígitos significativos. Suele haber un espacio mayor antes de la banda de tolerancia y el dorado y el plateado no representan dígitos. En caso de duda, mide con un multímetro o consulta al fabricante."
+        },
+        {
+          "question": "¿Qué representa la sexta banda?",
+          "answer": "En el formato de seis bandas admitido es el coeficiente de temperatura en partes por millón por grado Celsius. 100 ppm/°C equivale al 0,01 % de cambio relativo por grado. El intervalo mostrado se basa en la tolerancia."
+        },
+        {
+          "question": "¿Qué marcas admite la calculadora?",
+          "answer": "Admite resistencias axiales comunes de cuatro a seis bandas con tolerancia separada y multiplicadores entre plateado (×0,01) y blanco (×10⁹). Los puentes de cero ohmios con una banda negra, los códigos SMD y las marcas especiales requieren otra referencia."
+        }
+      ]
+    }
+  },
+  "resistorColorCode": {
+    "count": "Número de bandas",
+    "roles": {
+      "first": "Primer dígito",
+      "second": "Segundo dígito",
+      "third": "Tercer dígito",
+      "multiplier": "Multiplicador",
+      "tolerance": "Banda de tolerancia",
+      "temperature": "Banda de temperatura"
+    },
+    "colors": {
+      "black": "Negro",
+      "brown": "Marrón",
+      "red": "Rojo",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "blue": "Azul",
+      "violet": "Violeta",
+      "gray": "Gris",
+      "white": "Blanco",
+      "gold": "Dorado",
+      "silver": "Plateado"
+    },
+    "choose": "Elige un color",
+    "missing": "Selecciona un color para esta banda.",
+    "decode": "Decodificar",
+    "empty": "Selecciona los colores y pulsa Decodificar.",
+    "ready": "Resistencia calculada.",
+    "nominalOhms": "Resistencia nominal",
+    "tolerancePercent": "Tolerancia",
+    "minimumOhms": "Resistencia mínima",
+    "maximumOhms": "Resistencia máxima",
+    "temperatureCoefficientPpmPerC": "Coeficiente de temperatura",
+    "report": "Informe JSON"
+  }
+}

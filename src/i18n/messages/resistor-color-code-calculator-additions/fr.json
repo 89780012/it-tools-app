@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "resistor-color-code-calculator": {
+      "name": "Calculateur de code couleur des résistances",
+      "description": "Identifiez les résistances à 4, 5 ou 6 anneaux et calculez leur valeur, leur tolérance et leur coefficient de température.",
+      "meta": {
+        "title": "Calculateur de code couleur des résistances",
+        "description": "Décodez les anneaux d’une résistance axiale, calculez sa valeur nominale et sa plage de tolérance, puis exportez les valeurs en JSON.",
+        "keywords": "code couleur résistance, anneaux de résistance, calcul ohms, tolérance, coefficient de température"
+      },
+      "introduction": "Identifiez une résistance traversante sans indication chiffrée avant de la remplacer ou de trier vos composants. Comparez la plage calculée à une mesure prise hors du circuit.",
+      "usage": [
+        "Choisissez le Nombre d’anneaux et sélectionnez les couleurs en partant des chiffres significatifs vers la tolérance. Pour six anneaux, renseignez aussi Anneau de température.",
+        "Cliquez sur Décoder pour vérifier la Résistance nominale et sa plage de tolérance. Exportez le rapport avec « Copier » ou « Télécharger ».",
+        "Utilisez « Charger un exemple » pour remplir les couleurs du format sélectionné ou « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Par quel côté commencer ?",
+          "answer": "Commencez du côté des chiffres significatifs. L’anneau de tolérance est souvent plus espacé. L’or et l’argent ne codent pas de chiffre. En cas de doute, mesurez la résistance ou consultez la documentation du fabricant."
+        },
+        {
+          "question": "Que signifie le sixième anneau ?",
+          "answer": "Dans le format pris en charge, il indique le coefficient de température en parties par million par degré Celsius. 100 ppm/°C correspondent à une variation relative de 0,01 % par degré. La plage affichée tient uniquement compte de la tolérance."
+        },
+        {
+          "question": "Quels marquages sont pris en charge ?",
+          "answer": "Les résistances axiales courantes de quatre à six anneaux avec une tolérance séparée et des multiplicateurs de l’argent (×0,01) au blanc (×10⁹). Les cavaliers zéro ohm à un anneau noir, les codes CMS et les marquages spéciaux suivent d’autres conventions."
+        }
+      ]
+    }
+  },
+  "resistorColorCode": {
+    "count": "Nombre d’anneaux",
+    "roles": {
+      "first": "Premier chiffre",
+      "second": "Deuxième chiffre",
+      "third": "Troisième chiffre",
+      "multiplier": "Multiplicateur",
+      "tolerance": "Anneau de tolérance",
+      "temperature": "Anneau de température"
+    },
+    "colors": {
+      "black": "Noir",
+      "brown": "Marron",
+      "red": "Rouge",
+      "orange": "Orange",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "blue": "Bleu",
+      "violet": "Violet",
+      "gray": "Gris",
+      "white": "Blanc",
+      "gold": "Or",
+      "silver": "Argent"
+    },
+    "choose": "Choisir une couleur",
+    "missing": "Sélectionnez une couleur pour cet anneau.",
+    "decode": "Décoder",
+    "empty": "Sélectionnez les couleurs, puis cliquez sur Décoder.",
+    "ready": "Résistance calculée.",
+    "nominalOhms": "Résistance nominale",
+    "tolerancePercent": "Tolérance",
+    "minimumOhms": "Résistance minimale",
+    "maximumOhms": "Résistance maximale",
+    "temperatureCoefficientPpmPerC": "Coefficient de température",
+    "report": "Rapport JSON"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "tools": {
+    "resistor-color-code-calculator": {
+      "name": "Calcolatore del codice colori delle resistenze",
+      "description": "Decodifica resistenze a 4, 5 o 6 bande e calcola valore, tolleranza e coefficiente di temperatura.",
+      "meta": {
+        "title": "Calcolatore del codice colori delle resistenze",
+        "description": "Leggi le bande di una resistenza assiale, verifica valore nominale e intervallo di tolleranza ed esporta un rapporto JSON.",
+        "keywords": "codice colori resistenze, bande resistore, calcolo ohm, tolleranza resistore, coefficiente di temperatura"
+      },
+      "introduction": "Identifica un resistore a terminali passanti privo di indicazioni numeriche quando cerchi un ricambio o ordini i componenti. Confronta l’intervallo con una misura eseguita fuori dal circuito.",
+      "usage": [
+        "Scegli il Numero di bande e seleziona i colori dalle cifre significative verso la tolleranza. Con sei bande compila anche Banda di temperatura.",
+        "Premi Decodifica e controlla Resistenza nominale e intervallo di tolleranza. Esporta il rapporto con «Copia» o «Scarica».",
+        "Usa «Carica esempio» per compilare i colori del formato scelto o «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Da quale estremità si comincia?",
+          "answer": "Dall’estremità delle cifre significative. La banda di tolleranza è spesso più distanziata. Oro e argento non indicano cifre. Nel dubbio, misura il resistore o consulta la documentazione del produttore."
+        },
+        {
+          "question": "Che cosa indica la sesta banda?",
+          "answer": "Nel formato supportato indica il coefficiente di temperatura in parti per milione per grado Celsius. 100 ppm/°C equivalgono a una variazione relativa dello 0,01% per grado. L’intervallo mostrato considera solo la tolleranza."
+        },
+        {
+          "question": "Quali marcature sono supportate?",
+          "answer": "I comuni resistori assiali da quattro a sei bande con tolleranza separata e moltiplicatori da argento (×0,01) a bianco (×10⁹). Per ponticelli da zero ohm con una banda nera, codici SMD e marcature speciali serve un’altra tabella."
+        }
+      ]
+    }
+  },
+  "resistorColorCode": {
+    "count": "Numero di bande",
+    "roles": {
+      "first": "Prima cifra",
+      "second": "Seconda cifra",
+      "third": "Terza cifra",
+      "multiplier": "Moltiplicatore",
+      "tolerance": "Banda di tolleranza",
+      "temperature": "Banda di temperatura"
+    },
+    "colors": {
+      "black": "Nero",
+      "brown": "Marrone",
+      "red": "Rosso",
+      "orange": "Arancione",
+      "yellow": "Giallo",
+      "green": "Verde",
+      "blue": "Blu",
+      "violet": "Viola",
+      "gray": "Grigio",
+      "white": "Bianco",
+      "gold": "Oro",
+      "silver": "Argento"
+    },
+    "choose": "Scegli un colore",
+    "missing": "Seleziona un colore per questa banda.",
+    "decode": "Decodifica",
+    "empty": "Scegli i colori e premi Decodifica.",
+    "ready": "Resistenza calcolata.",
+    "nominalOhms": "Resistenza nominale",
+    "tolerancePercent": "Tolleranza",
+    "minimumOhms": "Resistenza minima",
+    "maximumOhms": "Resistenza massima",
+    "temperatureCoefficientPpmPerC": "Coefficiente di temperatura",
+    "report": "Rapporto JSON"
+  }
+}
