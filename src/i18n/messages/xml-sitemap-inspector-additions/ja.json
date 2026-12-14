@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "XML サイトマップチェッカー",
+      "description": "サイトマップやサイトマップインデックスで URL の欠落、形式の誤り、重複を確認します。",
+      "introduction": "サイトマップを提出する前やサイトの URL 生成ルールを変えた後に、出力された XML を点検できます。項目番号と取得できた lastmod の値が XML の順に並ぶため、修正箇所を探しやすくなります。",
+      "usage": [
+        "「サイトマップ XML」にファイル 1 個の内容を貼り付けるか、「サンプルを読み込む」を選択します。",
+        "「サイトマップをチェック」を押します。「問題のある項目のみ」を選ぶと、URL に問題がある項目に絞り込めます。",
+        "「コピー」または「ダウンロード」で全件の JSON レポートを取得します。「クリア」で入力と結果を消去できます。"
+      ],
+      "faq": [
+        {
+          "question": "どの形式を貼り付けられますか？",
+          "answer": "標準の Sitemaps 0.9 名前空間を持つ urlset または sitemapindex に対応しています。同じ名前空間で、ルート直下の url または sitemap を読み取り、拡張要素は読み飛ばします。UTF-16 コード単位で 200 万、項目数で 5000 件まで入力できます。"
+        },
+        {
+          "question": "URL はどのようにチェックされますか？",
+          "answer": "各項目には、絶対 HTTP または HTTPS URL を記載した空でない loc テキスト要素が 1 個必要です。URL は UTF-16 コード単位で 2048 未満とし、内部の空白、バックスラッシュ、認証情報、不正なパーセントエンコードは受け付けません。XML の実体参照を解決して前後の空白を除去し、最初に現れた有効な URL と完全に一致する後続項目を重複として扱います。"
+        },
+        {
+          "question": "JSON レポートには何が含まれますか？",
+          "answer": "「問題のある項目のみ」の選択にかかわらず、全項目を元の順序で記録します。表では長い値が省略表示されることがあります。読み取れた lastmod の値は文字列のまま収録します。貼り付けた XML の URL 欄を調べるもので、日付の検証、URL へのアクセス、検索エンジンへの登録状況、ホストやパスのルールの確認は行いません。"
+        }
+      ],
+      "meta": {
+        "title": "XML サイトマップとインデックスの URL をチェック",
+        "description": "XML サイトマップを貼り付け、ブラウザーで URL をチェックできます。問題のある項目を絞り込み、全件のレポートを JSON で出力できます。",
+        "keywords": "XML サイトマップ チェック, サイトマップインデックス, urlset, sitemapindex, URL 重複, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "サイトマップ XML",
+    "hint": "XML 文書を 1 件貼り付けます。上限は UTF-16 コード単位で {chars}、項目数で {entries} 件です。",
+    "inspect": "サイトマップをチェック",
+    "emptyResult": "サイトマップをチェックすると、項目の一覧と URL の問題が表示されます。",
+    "summary": "全 {total} 件中、問題あり {issues} 件",
+    "issuesOnly": "問題のある項目のみ",
+    "entries": "サイトマップの項目",
+    "status": "状態",
+    "lastModified": "最終更新",
+    "previous": "前へ",
+    "next": "次へ",
+    "page": "{total} ページ中 {current} ページ目",
+    "noIssues": "URL の問題は見つかりませんでした。",
+    "report": "JSON レポート",
+    "statuses": {
+      "valid": "有効な URL",
+      "missing": "URL なし",
+      "multiple": "loc 要素が複数",
+      "invalid": "無効な URL",
+      "duplicate": "重複 URL"
+    },
+    "errors": {
+      "required": "サイトマップを貼り付けるか、サンプルを読み込んでください。",
+      "textLimit": "XML が UTF-16 コード単位で {chars} を超えています。",
+      "doctype": "文書型宣言（DOCTYPE）を取り除いてください。",
+      "xml": "XML の構文が正しくありません。閉じタグや文字のエスケープを確認してください。",
+      "root": "Sitemaps 0.9 名前空間（http://www.sitemaps.org/schemas/sitemap/0.9）を指定した urlset または sitemapindex を使ってください。",
+      "empty": "文書にサイトマップの項目がありません。",
+      "entryLimit": "サイトマップの項目数が {entries} 件を超えています。"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "Analizzatore di sitemap XML",
+      "description": "Controlla una sitemap o il relativo indice per trovare URL mancanti, non validi o duplicati.",
+      "introduction": "Controlla l’XML generato prima di inviare una sitemap o dopo aver cambiato la struttura degli URL del sito. La tabella segue l’ordine del file e mostra i numeri delle voci e i valori lastmod disponibili, così puoi risalire al punto da correggere.",
+      "usage": [
+        "Incolla il contenuto di un file in «XML della sitemap» o scegli «Carica esempio».",
+        "Seleziona «Controlla sitemap». Attiva «Solo problemi» per visualizzare le voci il cui URL richiede attenzione.",
+        "Usa «Copia» o «Scarica» per esportare l’intero rapporto JSON. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa posso incollare?",
+          "answer": "Puoi usare un urlset o un sitemapindex con lo spazio dei nomi standard Sitemaps 0.9. Lo strumento legge le voci figlie dirette url o sitemap in quello spazio dei nomi e salta le estensioni. Accetta fino a 2.000.000 di unità di codice UTF-16 e 5.000 voci."
+        },
+        {
+          "question": "Come vengono individuati i problemi degli URL?",
+          "answer": "Ogni voce deve contenere un solo loc di testo non vuoto con un URL HTTP o HTTPS assoluto di meno di 2048 unità di codice UTF-16. Sono esclusi gli spazi interni, le barre inverse, le credenziali e le sequenze percentuali malformate. Le entità XML sono decodificate e gli spazi iniziali e finali rimossi. Dopo il primo URL valido, le occorrenze identiche sono contrassegnate come duplicate."
+        },
+        {
+          "question": "Che cosa include il rapporto JSON?",
+          "answer": "Riporta tutte le voci nell’ordine originale anche con «Solo problemi» attivo. I valori lunghi possono essere abbreviati nella tabella. Gli eventuali valori leggibili di lastmod vengono conservati come testo. Il controllo riguarda i campi URL nell’XML incollato e non verifica date, accessibilità degli URL, indicizzazione o regole di host e percorso."
+        }
+      ],
+      "meta": {
+        "title": "Controllo di sitemap XML e indici di sitemap",
+        "description": "Incolla una sitemap XML o un indice per controllarne gli URL nel browser. Filtra i problemi ed esporta il rapporto JSON completo.",
+        "keywords": "analizzatore sitemap XML, controllo mappa del sito, indice sitemap, urlset, sitemapindex, URL duplicati, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "XML della sitemap",
+    "hint": "Incolla un documento XML con al massimo {chars} unità di codice UTF-16 e {entries} voci.",
+    "inspect": "Controlla sitemap",
+    "emptyResult": "Controlla una sitemap per vedere le voci e gli eventuali problemi degli URL.",
+    "summary": "{total} voci · {issues} con problemi",
+    "issuesOnly": "Solo problemi",
+    "entries": "Voci della sitemap",
+    "status": "Stato",
+    "lastModified": "Ultima modifica",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "page": "Pagina {current} di {total}",
+    "noIssues": "Nessun problema negli URL.",
+    "report": "Rapporto JSON",
+    "statuses": {
+      "valid": "URL valido",
+      "missing": "URL mancante",
+      "multiple": "Più elementi loc",
+      "invalid": "URL non valido",
+      "duplicate": "URL duplicato"
+    },
+    "errors": {
+      "required": "Incolla una sitemap o carica l’esempio.",
+      "textLimit": "L’XML supera {chars} unità di codice UTF-16.",
+      "doctype": "Rimuovi la dichiarazione del tipo di documento (DOCTYPE).",
+      "xml": "L’XML non è ben formato. Controlla la chiusura dei tag e i caratteri con escape.",
+      "root": "Usa un urlset o un sitemapindex con lo spazio dei nomi Sitemaps 0.9 (http://www.sitemaps.org/schemas/sitemap/0.9).",
+      "empty": "Il documento non contiene voci di sitemap.",
+      "entryLimit": "La sitemap supera {entries} voci."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "XML Sitemap 检查器",
+      "description": "检查站点地图或索引中缺失、无效和重复的网址。",
+      "introduction": "发布站点地图之前，或修改网站的网址生成规则之后，可以用这个工具核对生成的 XML。结果按源文件顺序列出条目编号、网址和 lastmod 值，方便定位并修正对应条目。",
+      "usage": [
+        "在「站点地图 XML」中粘贴一个文件的内容，或点击「载入示例」。",
+        "点击「检查站点地图」。勾选「仅显示问题条目」可集中查看有网址问题的条目。",
+        "使用「复制」或「下载」导出完整 JSON 报告。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "可以粘贴哪些格式的站点地图？",
+          "answer": "支持使用标准 Sitemaps 0.9 命名空间的 urlset 和 sitemapindex。工具读取该命名空间下直接隶属根元素的 url 或 sitemap 条目，跳过扩展元素。最多接受 200 万个 UTF-16 代码单元和 5000 条记录。"
+        },
+        {
+          "question": "如何判断网址有问题？",
+          "answer": "每个条目应只有一个非空的纯文本 loc，内容为少于 2048 个 UTF-16 代码单元的绝对 HTTP 或 HTTPS 网址。网址中不得包含空白字符、反斜杠、凭据或格式错误的百分号编码。按 XML 解码并去除首尾空白后，保留首个有效网址，后续完全相同的值标为重复。"
+        },
+        {
+          "question": "JSON 报告包含什么？",
+          "answer": "即使勾选「仅显示问题条目」，报告也会按源文件顺序保留所有条目。表格中的长值可能缩写。可读取的 lastmod 值以文本保留。检查范围是粘贴的 XML 中的网址字段，不验证日期、访问网址，也不核对搜索引擎收录、主机或路径规则。"
+        }
+      ],
+      "meta": {
+        "title": "XML Sitemap 检查器｜检查站点地图与索引网址",
+        "description": "在浏览器中粘贴 XML 站点地图或索引，检查 loc 缺失、网址格式及重复条目。可筛选问题并导出完整 JSON 报告。",
+        "keywords": "XML Sitemap 检查器, 站点地图检查, 网站地图索引, urlset, sitemapindex, 重复网址, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "站点地图 XML",
+    "hint": "粘贴一份 XML 文档，最多 {chars} 个 UTF-16 代码单元、{entries} 条记录。",
+    "inspect": "检查站点地图",
+    "emptyResult": "检查后可查看站点地图条目及其中的网址问题。",
+    "summary": "共 {total} 条 · {issues} 条有问题",
+    "issuesOnly": "仅显示问题条目",
+    "entries": "站点地图条目",
+    "status": "状态",
+    "lastModified": "最后修改时间",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {current} 页，共 {total} 页",
+    "noIssues": "未发现网址问题。",
+    "report": "JSON 报告",
+    "statuses": {
+      "valid": "网址有效",
+      "missing": "缺少网址",
+      "multiple": "包含多个 loc 元素",
+      "invalid": "无效网址",
+      "duplicate": "重复网址"
+    },
+    "errors": {
+      "required": "请粘贴站点地图或载入示例。",
+      "textLimit": "XML 超过 {chars} 个 UTF-16 代码单元。",
+      "doctype": "请移除文档类型声明（DOCTYPE）。",
+      "xml": "XML 格式错误。请检查标签配对和字符转义。",
+      "root": "请使用带有 Sitemaps 0.9 命名空间（http://www.sitemaps.org/schemas/sitemap/0.9）的 urlset 或 sitemapindex。",
+      "empty": "文档中没有站点地图条目。",
+      "entryLimit": "站点地图超过 {entries} 条记录。"
+    }
+  }
+}

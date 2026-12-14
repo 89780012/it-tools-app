@@ -1,11 +1,11 @@
+import { parseLocalXml } from './local-xml'
+
 export const gpxTextLimit = 1_000_000
 export const gpxFileLimit = 1024 * 1024
 export const gpxPointLimit = 20_000
 
 const gpxNamespaces = new Set(['http://www.topografix.com/GPX/1/0', 'http://www.topografix.com/GPX/1/1'])
 const decimal = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/
-// Consume unterminated sections to the end too, so malformed XML is scanned once.
-const xmlDeclarations = /<!--[\s\S]*?(?:-->|$)|<!\[CDATA\[[\s\S]*?(?:\]\]>|$)|<\?[\s\S]*?(?:\?>|$)|<!DOCTYPE\b/g
 
 type Position = [longitude: number, latitude: number]
 type Point = { position: Position; elevation: number | null; time: string | null }
@@ -68,15 +68,9 @@ function makeFeature(points: Point[], properties: Properties): Feature {
 export function convertGpx(source: string): Conversion {
   if (source.length > gpxTextLimit) return failure('textLimit')
   if (!source.trim()) return failure('required')
-  for (const [declaration] of source.matchAll(xmlDeclarations)) {
-    if (declaration.startsWith('<!DOCTYPE')) return failure('doctype')
-  }
-  const doc = new DOMParser().parseFromString(source, 'application/xml')
-  const root = doc.documentElement
-  if (!root || root.localName === 'parsererror' ||
-      doc.getElementsByTagNameNS('http://www.mozilla.org/newlayout/xml/parsererror.xml', 'parsererror').length ||
-      doc.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'parsererror').length) return failure('xml')
-  if (doc.doctype) return failure('doctype')
+  const parsed = parseLocalXml(source)
+  if ('error' in parsed) return failure(parsed.error)
+  const { root } = parsed
   if (root.localName !== 'gpx' || (root.namespaceURI !== null && !gpxNamespaces.has(root.namespaceURI))) return failure('root')
 
   const features: Feature[] = []

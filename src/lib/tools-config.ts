@@ -88,6 +88,7 @@ export const toolsConfig: ToolCategory[] = [
     ['voltage-divider-calculator', 'hash'],
     ['resistor-color-code-calculator', 'hash'],
     ['rc-time-constant-calculator', 'clock-8'],
+    ['xml-sitemap-inspector', 'file-code'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

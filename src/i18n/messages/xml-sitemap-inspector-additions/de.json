@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "XML-Sitemap-Prüfer",
+      "description": "Prüft Sitemaps und Sitemap-Indizes auf fehlende, ungültige und doppelte URLs.",
+      "introduction": "Prüfe das erzeugte XML vor dem Einreichen einer Sitemap oder nach einer Änderung deiner URL-Struktur. Die Tabelle zeigt Eintragsnummern und vorhandene lastmod-Werte in der Reihenfolge der Quelldatei. So findest du die betroffenen Stellen im XML wieder.",
+      "usage": [
+        "Füge den Inhalt einer Datei in „Sitemap-XML“ ein oder wähle „Beispiel laden“.",
+        "Wähle „Sitemap prüfen“. Mit „Nur Auffälligkeiten“ blendest du Einträge mit gültiger, eindeutiger URL aus.",
+        "Exportiere den vollständigen JSON-Bericht mit „Kopieren“ oder „Herunterladen“. Über „Leeren“ beginnst du erneut."
+      ],
+      "faq": [
+        {
+          "question": "Welche Eingabeformate werden unterstützt?",
+          "answer": "Du kannst ein urlset oder einen sitemapindex im Standard-Namensraum Sitemaps 0.9 einfügen. Geprüft werden direkte url- oder sitemap-Einträge dieses Namensraums. Erweiterungselemente werden übersprungen. Die Obergrenzen liegen bei 2.000.000 UTF-16-Codeeinheiten und 5.000 Einträgen."
+        },
+        {
+          "question": "Wann wird eine URL beanstandet?",
+          "answer": "Jeder Eintrag braucht genau ein nicht leeres loc-Textelement mit einer absoluten HTTP- oder HTTPS-URL unter 2048 UTF-16-Codeeinheiten. Leerzeichen innerhalb der URL, Rückstriche, Zugangsdaten und ungültige Prozentkodierung sind unzulässig. XML-Entitäten werden dekodiert und äußere Leerzeichen entfernt. Nach dem ersten gültigen Vorkommen gelten exakt gleiche URLs als Duplikate."
+        },
+        {
+          "question": "Was steht im JSON-Bericht?",
+          "answer": "Der Bericht enthält alle Einträge in der ursprünglichen Reihenfolge, auch wenn „Nur Auffälligkeiten“ aktiv ist. Lange Werte können in der Tabelle gekürzt sein. Lesbare lastmod-Werte bleiben als Text erhalten. Die Prüfung beschränkt sich auf die URL-Felder im eingefügten XML und umfasst weder Datumsprüfung noch URL-Abruf, Indexierung oder Host- und Pfadregeln."
+        }
+      ],
+      "meta": {
+        "title": "XML-Sitemap und Sitemap-Index im Browser prüfen",
+        "description": "Füge eine XML-Sitemap oder einen Sitemap-Index ein und prüfe die loc-Einträge auf Fehler. Filtere die Liste und exportiere den vollständigen JSON-Bericht.",
+        "keywords": "XML-Sitemap prüfen, Sitemap-Index, urlset, sitemapindex, doppelte URLs, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "Sitemap-XML",
+    "hint": "Füge ein XML-Dokument mit höchstens {chars} UTF-16-Codeeinheiten und {entries} Einträgen ein.",
+    "inspect": "Sitemap prüfen",
+    "emptyResult": "Prüfe eine Sitemap, um ihre Einträge und mögliche URL-Probleme zu sehen.",
+    "summary": "{total} Einträge · {issues} mit Auffälligkeiten",
+    "issuesOnly": "Nur Auffälligkeiten",
+    "entries": "Sitemap-Einträge",
+    "status": "Status",
+    "lastModified": "Zuletzt geändert",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {current} von {total}",
+    "noIssues": "Keine auffälligen URLs gefunden.",
+    "report": "JSON-Bericht",
+    "statuses": {
+      "valid": "Gültige URL",
+      "missing": "URL fehlt",
+      "multiple": "Mehrere loc-Elemente",
+      "invalid": "Ungültige URL",
+      "duplicate": "Doppelte URL"
+    },
+    "errors": {
+      "required": "Füge eine Sitemap ein oder lade das Beispiel.",
+      "textLimit": "Das XML überschreitet {chars} UTF-16-Codeeinheiten.",
+      "doctype": "Entferne die Dokumenttypdeklaration (DOCTYPE).",
+      "xml": "Das XML ist nicht wohlgeformt. Prüfe schließende Tags und maskierte Zeichen.",
+      "root": "Verwende ein urlset oder einen sitemapindex mit dem Sitemaps-0.9-Namensraum (http://www.sitemaps.org/schemas/sitemap/0.9).",
+      "empty": "Das Dokument enthält keine Sitemap-Einträge.",
+      "entryLimit": "Die Sitemap umfasst mehr als {entries} Einträge."
+    }
+  }
+}

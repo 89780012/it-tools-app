@@ -16,6 +16,7 @@ const socialPreviewTools = new Set([
   'spf-record-analyzer', 'voltage-divider-calculator',
   'resistor-color-code-calculator',
   'rc-time-constant-calculator',
+  'xml-sitemap-inspector',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

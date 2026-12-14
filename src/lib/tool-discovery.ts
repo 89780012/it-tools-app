@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'xml-sitemap-inspector': 'sitemap.xml sitemapindex urlset loc search indexing 站点地图 网站地图 网址检查',
   'rc-time-constant-calculator': 'RC time constant capacitor charging discharge transient resistor capacitance tau 电容充电 电容放电 时间常数 电阻 电容 储能',
   'dice-probability-calculator': 'dice odds tabletop RPG dice roll distribution 2d6 probability 骰子 掷骰 骰点 概率分布',
   'wav-file-inspector': 'WAV RIFF WAVE audio metadata sample rate bit depth channels duration PCM audio header inspector 音频 文件 采样率 位深 声道 时长',
@@ -203,6 +204,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['xml-sitemap-inspector', 'xml-formatter', 'url-parser'],
   ['rc-time-constant-calculator', 'voltage-divider-calculator', 'resistor-color-code-calculator'],
   ['jsonl-schema-generator', 'json-schema-validator', 'json-formatter', 'json-to-types'],
   ['css-unicode-range-generator', 'unicode-inspector', 'unicode-normalizer', 'css-formatter'],

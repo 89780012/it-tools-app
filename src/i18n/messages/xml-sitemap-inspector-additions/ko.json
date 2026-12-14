@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "XML 사이트맵 검사기",
+      "description": "사이트맵이나 사이트맵 색인에서 누락되거나 잘못된 URL과 중복 URL을 찾습니다.",
+      "introduction": "사이트맵을 제출하기 전이나 사이트의 URL 생성 방식을 바꾼 뒤에 생성된 XML을 검토할 수 있습니다. 항목 번호와 확인 가능한 lastmod 값이 원본 순서대로 표시되어 수정할 위치를 쉽게 찾을 수 있습니다.",
+      "usage": [
+        "파일 하나의 내용을 「사이트맵 XML」에 붙여넣거나 「예제 불러오기」를 선택하세요.",
+        "「사이트맵 검사」를 선택하세요. 「문제가 있는 항목만」을 선택하면 URL에 문제가 있는 항목으로 좁혀 볼 수 있습니다.",
+        "「복사」 또는 「다운로드」로 전체 JSON 보고서를 내보내세요. 「비우기」를 선택하면 처음부터 다시 시작할 수 있습니다."
+      ],
+      "faq": [
+        {
+          "question": "어떤 형식을 붙여넣을 수 있나요?",
+          "answer": "표준 Sitemaps 0.9 네임스페이스를 사용하는 urlset 또는 sitemapindex를 붙여넣을 수 있습니다. 같은 네임스페이스에 속한 루트 바로 아래의 url 또는 sitemap 항목을 읽고 확장 요소는 건너뜁니다. 최대 UTF-16 코드 단위 200만 개, 항목 5000개를 처리합니다."
+        },
+        {
+          "question": "URL에 문제가 있는지는 어떻게 판단하나요?",
+          "answer": "각 항목에는 절대 HTTP 또는 HTTPS URL을 담은 비어 있지 않은 loc 텍스트 요소가 하나 있어야 합니다. URL은 UTF-16 코드 단위 2048개 미만이어야 하며 내부 공백, 역슬래시, 인증 정보, 잘못된 퍼센트 인코딩은 허용되지 않습니다. XML 엔티티를 해석하고 앞뒤 공백을 제거한 뒤, 처음 등장한 유효한 URL과 완전히 일치하는 이후의 URL을 중복으로 표시합니다."
+        },
+        {
+          "question": "JSON 보고서에는 무엇이 들어 있나요?",
+          "answer": "「문제가 있는 항목만」을 선택해도 보고서는 모든 항목을 원본 순서대로 담습니다. 표에서 긴 값은 줄여 표시할 수 있습니다. 읽을 수 있는 lastmod 값은 텍스트로 보존합니다. 붙여넣은 XML의 URL 필드를 검사하며 날짜 검증, URL 접속, 검색 색인 확인, 호스트 및 경로 규칙 확인은 수행하지 않습니다."
+        }
+      ],
+      "meta": {
+        "title": "XML 사이트맵과 사이트맵 색인 검사",
+        "description": "붙여넣은 XML 사이트맵 또는 색인의 URL을 브라우저에서 확인합니다. 문제가 있는 항목을 추려 보고 전체 JSON 보고서를 내보낼 수 있습니다.",
+        "keywords": "XML 사이트맵 검사기, 사이트맵 검증, 사이트맵 색인, urlset, sitemapindex, 주소 중복, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "사이트맵 XML",
+    "hint": "XML 문서 하나를 붙여넣으세요. UTF-16 코드 단위 {chars}개, 항목 {entries}개까지 처리합니다.",
+    "inspect": "사이트맵 검사",
+    "emptyResult": "사이트맵을 검사하면 항목 목록과 URL 문제가 표시됩니다.",
+    "summary": "전체 {total}개 · 문제 {issues}개",
+    "issuesOnly": "문제가 있는 항목만",
+    "entries": "사이트맵 항목",
+    "status": "상태",
+    "lastModified": "마지막 수정",
+    "previous": "이전",
+    "next": "다음",
+    "page": "전체 {total}페이지 중 {current}페이지",
+    "noIssues": "URL 문제가 발견되지 않았습니다.",
+    "report": "JSON 보고서",
+    "statuses": {
+      "valid": "유효한 URL",
+      "missing": "URL 누락",
+      "multiple": "loc 요소가 여러 개임",
+      "invalid": "잘못된 URL",
+      "duplicate": "중복 URL"
+    },
+    "errors": {
+      "required": "사이트맵을 붙여넣거나 예제를 불러오세요.",
+      "textLimit": "XML이 UTF-16 코드 단위 {chars}개를 넘습니다.",
+      "doctype": "문서 유형 선언(DOCTYPE)을 제거하세요.",
+      "xml": "XML 구문이 올바르지 않습니다. 닫는 태그와 문자 이스케이프를 확인하세요.",
+      "root": "Sitemaps 0.9 네임스페이스(http://www.sitemaps.org/schemas/sitemap/0.9)를 지정한 urlset 또는 sitemapindex를 사용하세요.",
+      "empty": "문서에 사이트맵 항목이 없습니다.",
+      "entryLimit": "사이트맵 항목이 {entries}개를 넘습니다."
+    }
+  }
+}

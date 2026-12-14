@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "Inspecteur de sitemaps XML",
+      "description": "Repérez les URL manquantes, mal formées ou en double dans un sitemap ou un index de sitemaps.",
+      "introduction": "Contrôlez le XML généré avant de soumettre un sitemap ou après avoir modifié la structure des URL du site. La liste affiche le numéro de chaque entrée et la valeur de lastmod si elle est disponible, dans l’ordre du fichier d’origine.",
+      "usage": [
+        "Collez le contenu d’un fichier dans « XML du sitemap » ou cliquez sur « Charger un exemple ».",
+        "Cliquez sur « Inspecter le sitemap ». Cochez « Problèmes uniquement » pour afficher les entrées dont l’URL pose problème.",
+        "Utilisez « Copier » ou « Télécharger » pour exporter l’intégralité du rapport JSON. Cliquez sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quels formats sont acceptés ?",
+          "answer": "Collez un urlset ou un sitemapindex dans l’espace de noms standard Sitemaps 0.9. L’outil lit les entrées directes url ou sitemap de cet espace de noms et ignore les extensions. Il accepte jusqu’à 2 000 000 d’unités de code UTF-16 et 5 000 entrées."
+        },
+        {
+          "question": "Comment les problèmes d’URL sont-ils repérés ?",
+          "answer": "Chaque entrée doit contenir un seul élément loc avec une URL HTTP ou HTTPS absolue de moins de 2 048 unités de code UTF-16. Les espaces à l’intérieur de l’URL, les barres obliques inverses, les identifiants et les échappements en pourcentage mal formés sont refusés. Après décodage des entités XML et suppression des espaces autour de l’URL, les occurrences strictement identiques à une première URL valide sont signalées comme doublons."
+        },
+        {
+          "question": "Que contient le rapport JSON ?",
+          "answer": "Il contient toutes les entrées dans leur ordre d’origine, même avec « Problèmes uniquement ». Le tableau peut abréger les valeurs longues. La valeur lisible de lastmod est conservée comme texte. Le contrôle porte sur les URL du XML collé, sans vérifier les dates, visiter les liens, tester l’indexation ni appliquer les règles d’hôte et de chemin."
+        }
+      ],
+      "meta": {
+        "title": "Inspecter un sitemap XML ou un index de sitemaps",
+        "description": "Contrôlez les URL d’un sitemap XML dans le navigateur. Filtrez les entrées à corriger et exportez le rapport complet au format JSON.",
+        "keywords": "inspecteur sitemap XML, vérifier plan de site, index de sitemaps, urlset, sitemapindex, doublons URL, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "XML du sitemap",
+    "hint": "Collez un document XML de {chars} unités de code UTF-16 et {entries} entrées au maximum.",
+    "inspect": "Inspecter le sitemap",
+    "emptyResult": "Inspectez un sitemap pour afficher ses entrées et les éventuels problèmes d’URL.",
+    "summary": "{total} entrées · {issues} avec un problème",
+    "issuesOnly": "Problèmes uniquement",
+    "entries": "Entrées du sitemap",
+    "status": "État",
+    "lastModified": "Dernière modification",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {current} sur {total}",
+    "noIssues": "Aucun problème d’URL détecté.",
+    "report": "Rapport JSON",
+    "statuses": {
+      "valid": "URL valide",
+      "missing": "URL manquante",
+      "multiple": "Plusieurs éléments loc",
+      "invalid": "URL invalide",
+      "duplicate": "URL en double"
+    },
+    "errors": {
+      "required": "Collez un sitemap ou chargez l’exemple.",
+      "textLimit": "Le XML dépasse {chars} unités de code UTF-16.",
+      "doctype": "Retirez la déclaration de type de document (DOCTYPE).",
+      "xml": "Le XML est mal formé. Vérifiez les balises fermantes et les caractères échappés.",
+      "root": "Utilisez un urlset ou un sitemapindex avec l’espace de noms Sitemaps 0.9 (http://www.sitemaps.org/schemas/sitemap/0.9).",
+      "empty": "Le document ne contient aucune entrée de sitemap.",
+      "entryLimit": "Le sitemap dépasse {entries} entrées."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "xml-sitemap-inspector": {
+      "name": "XML Sitemap Inspector",
+      "description": "Inspect a sitemap or sitemap index for missing, malformed or repeated locations.",
+      "introduction": "Use this tool to review the XML produced by a site generator before submitting a sitemap or after changing how your site builds URLs. It lists locations in their original order with entry numbers and any lastmod value, so you can trace problems back to the source.",
+      "usage": [
+        "Paste the contents of one file into Sitemap XML, or select Load example.",
+        "Select Inspect sitemap. Turn on Issues only to focus on entries with a location problem.",
+        "Use Copy or Download to export the full JSON report. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which sitemap formats can I paste?",
+          "answer": "Paste a urlset or a sitemapindex in the standard Sitemaps 0.9 namespace. The inspector reads the direct url or sitemap entries in that namespace and skips extension elements. The input supports up to 2,000,000 UTF-16 code units and 5,000 entries."
+        },
+        {
+          "question": "How are location issues detected?",
+          "answer": "Each entry needs exactly one nonempty text loc containing an absolute HTTP or HTTPS URL under 2,048 UTF-16 code units. Whitespace within the URL, backslashes, credentials and malformed percent escapes are rejected. After trimming surrounding whitespace and decoding XML entities, the first valid occurrence is kept and later identical locations are marked as duplicates."
+        },
+        {
+          "question": "What does the JSON report cover?",
+          "answer": "It includes every entry in source order, even when Issues only is selected. Long values may be shortened in the table. The report preserves any readable lastmod as text. The check covers location fields in the pasted XML, without validating dates, fetching URLs or testing indexing or host and path rules."
+        }
+      ],
+      "meta": {
+        "title": "XML Sitemap Inspector for URL Sets and Sitemap Indexes",
+        "description": "Check a pasted XML sitemap or sitemap index for location issues in your browser. Filter the results and export the full JSON report.",
+        "keywords": "XML sitemap inspector, sitemap checker, sitemap index, urlset, sitemapindex, duplicate sitemap URLs, loc"
+      }
+    }
+  },
+  "xmlSitemap": {
+    "source": "Sitemap XML",
+    "hint": "Paste one XML document up to {chars} UTF-16 code units and {entries} entries.",
+    "inspect": "Inspect sitemap",
+    "emptyResult": "Inspect a sitemap to see its entries and location issues.",
+    "summary": "{total} entries · {issues} with issues",
+    "issuesOnly": "Issues only",
+    "entries": "Sitemap entries",
+    "status": "Status",
+    "lastModified": "Last modified",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {current} of {total}",
+    "noIssues": "No location issues found.",
+    "report": "JSON report",
+    "statuses": {
+      "valid": "Valid location",
+      "missing": "Missing location",
+      "multiple": "Multiple loc elements",
+      "invalid": "Invalid location",
+      "duplicate": "Duplicate location"
+    },
+    "errors": {
+      "required": "Paste a sitemap or load the example.",
+      "textLimit": "The XML exceeds {chars} UTF-16 code units.",
+      "doctype": "Remove the document type declaration (DOCTYPE).",
+      "xml": "The XML is malformed. Check matching tags and escaped characters.",
+      "root": "Use a urlset or sitemapindex with the Sitemaps 0.9 namespace (http://www.sitemaps.org/schemas/sitemap/0.9).",
+      "empty": "The document contains no sitemap entries.",
+      "entryLimit": "The sitemap exceeds {entries} entries."
+    }
+  }
+}
