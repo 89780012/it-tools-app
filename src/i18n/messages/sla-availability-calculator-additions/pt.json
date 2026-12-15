@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "sla-availability-calculator": {
+      "name": "Calculadora de disponibilidade do SLA",
+      "description": "Calcule o tempo de indisponibilidade permitido por uma meta de disponibilidade e compare-o com o tempo registado.",
+      "introduction": "Estime a margem de indisponibilidade ao preparar um acordo de nível de serviço ou analisar um incidente. Use o mesmo período do relatório para saber quanto tempo de indisponibilidade pode ser contabilizado e quanta margem ainda tem.",
+      "usage": [
+        "Preencha o Período de medição e escolha a Unidade do período, ou selecione Carregar exemplo.",
+        "Preencha a Meta de disponibilidade (%). Se quiser verificar um período real, indique o Tempo de indisponibilidade medido (opcional) e a Unidade de indisponibilidade.",
+        "Selecione Calcular disponibilidade. Confira a margem e, se indicou tempo de indisponibilidade, verifique se a meta foi cumprida. Use Copiar ou Transferir para exportar o relatório JSON, ou Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Quanto dura um dia e que valor devo usar para um mês?",
+          "answer": "Um dia tem exatamente 24 horas. Indique a duração real do seu período de medição. Por exemplo, use 31 dias para um mês com 31 dias ou horas, se o período incluir uma mudança de hora."
+        },
+        {
+          "question": "Por que motivo a meta pode não ser cumprida se a percentagem apresentada coincide com ela?",
+          "answer": "A disponibilidade observada é arredondada a seis casas decimais. A comparação usa as durações exatas. No relatório JSON, as durações são cadeias decimais em segundos. Um valor negativo em remainingBudgetSeconds indica que a margem foi excedida."
+        },
+        {
+          "question": "Que interrupções devo contabilizar?",
+          "answer": "Siga as regras do acordo. Some o tempo em que o serviço esteve indisponível e conte apenas uma vez os intervalos sobrepostos. Se o acordo excluir uma janela de manutenção, retire-a do período e exclua as interrupções que ocorreram dentro dela."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora SLA de disponibilidade e limite de indisponibilidade",
+        "description": "Calcule o tempo de indisponibilidade permitido para uma meta. Indique o tempo medido para verificar o cumprimento do SLA e exportar um relatório JSON.",
+        "keywords": "calculadora SLA, disponibilidade do serviço, limite de indisponibilidade, meta de disponibilidade, acordo de nível de serviço"
+      }
+    }
+  },
+  "slaAvailability": {
+    "period": "Período de medição",
+    "periodUnit": "Unidade do período",
+    "periodHint": "Indique a duração total com até três casas decimais, sem separador de milhares.",
+    "target": "Meta de disponibilidade (%)",
+    "targetHint": "Indique um valor entre 0 e 100 com até seis casas decimais. Pode usar ponto ou vírgula decimal.",
+    "downtime": "Tempo de indisponibilidade medido (opcional)",
+    "downtimeUnit": "Unidade de indisponibilidade",
+    "downtimeHint": "Indique o total de indisponibilidade contabilizado ou deixe em branco para calcular apenas a margem.",
+    "calculate": "Calcular disponibilidade",
+    "empty": "Indique o período de medição e a meta de disponibilidade para calcular a margem.",
+    "planned": "Margem de indisponibilidade calculada.",
+    "met": "A meta de disponibilidade foi cumprida.",
+    "missed": "A meta de disponibilidade não foi cumprida.",
+    "allowed": "Tempo de indisponibilidade permitido",
+    "actual": "Disponibilidade observada",
+    "remaining": "Margem de indisponibilidade restante",
+    "over": "Tempo de indisponibilidade em excesso",
+    "report": "Relatório JSON",
+    "units": {
+      "day": "Dias",
+      "hour": "Horas",
+      "minute": "Minutos",
+      "second": "Segundos"
+    },
+    "errors": {
+      "period": "Indique um período superior a zero com até três casas decimais.",
+      "periodLimit": "O período não pode exceder {days} dias.",
+      "target": "Indique uma percentagem de 0 a 100 com até seis casas decimais.",
+      "downtime": "Indique uma duração igual ou superior a zero com até três casas decimais.",
+      "downtimeLimit": "O tempo de indisponibilidade medido não pode exceder o período de medição."
+    }
+  }
+}

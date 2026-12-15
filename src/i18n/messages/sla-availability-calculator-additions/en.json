@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "sla-availability-calculator": {
+      "name": "SLA Availability Calculator",
+      "description": "Calculate the downtime allowed by an availability target and compare it with measured downtime.",
+      "introduction": "Use the downtime budget when planning a service level agreement or reviewing an incident. Set the period to match your reporting window, then check how much counted downtime fits within it and how much of the budget is left.",
+      "usage": [
+        "Enter the total Measurement period and choose its Period unit, or select Load example.",
+        "Enter an Availability target (%) and, to check the result for a real period, enter Measured downtime (optional) with its Downtime unit.",
+        "Select Calculate availability. Review the budget and, if you entered downtime, whether the target was met. Select Copy or Download to export the JSON report, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How long is a day and what do I enter for a month?",
+          "answer": "A day is exactly 24 hours. Enter the duration of your actual reporting window. For example, enter 31 days for a 31-day month or use hours if your window crosses a clock change."
+        },
+        {
+          "question": "Why can the displayed percentage match the target when the target was missed?",
+          "answer": "Observed availability is rounded to six decimal places. The comparison uses the exact durations. In the JSON report, duration fields are decimal strings in seconds, and a negative remainingBudgetSeconds means the budget was exceeded."
+        },
+        {
+          "question": "Which outages should I count?",
+          "answer": "Use the rules in your agreement. Add the time the service was down, counting overlapping outages once. If your agreement omits a maintenance window from measurement, omit that time from the period and exclude any downtime within it."
+        }
+      ],
+      "meta": {
+        "title": "SLA Availability and Downtime Budget Calculator",
+        "description": "Calculate allowable downtime for a service availability target. Enter measured downtime to check if the SLA was met and export a JSON report.",
+        "keywords": "SLA availability calculator, uptime calculator, downtime budget, availability target, service level agreement, outage duration"
+      }
+    }
+  },
+  "slaAvailability": {
+    "period": "Measurement period",
+    "periodUnit": "Period unit",
+    "periodHint": "Enter the total duration. Use up to three decimal places, without digit grouping.",
+    "target": "Availability target (%)",
+    "targetHint": "Enter a number from 0 to 100 with up to six decimal places. A dot or comma works as the decimal separator.",
+    "downtime": "Measured downtime (optional)",
+    "downtimeUnit": "Downtime unit",
+    "downtimeHint": "Enter the total counted downtime, or leave this blank to calculate the budget only.",
+    "calculate": "Calculate availability",
+    "empty": "Enter a measurement period and availability target to calculate the budget.",
+    "planned": "Downtime budget calculated.",
+    "met": "The availability target was met.",
+    "missed": "The availability target was missed.",
+    "allowed": "Allowed downtime",
+    "actual": "Observed availability",
+    "remaining": "Remaining downtime budget",
+    "over": "Downtime over budget",
+    "report": "JSON report",
+    "units": {
+      "day": "Days",
+      "hour": "Hours",
+      "minute": "Minutes",
+      "second": "Seconds"
+    },
+    "errors": {
+      "period": "Enter a period greater than zero with up to three decimal places.",
+      "periodLimit": "The period must be {days} days or less.",
+      "target": "Enter a percentage from 0 to 100 with up to six decimal places.",
+      "downtime": "Enter zero or a positive duration with up to three decimal places.",
+      "downtimeLimit": "Measured downtime cannot exceed the measurement period."
+    }
+  }
+}

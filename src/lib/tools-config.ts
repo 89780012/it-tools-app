@@ -90,6 +90,7 @@ export const toolsConfig: ToolCategory[] = [
     ['rc-time-constant-calculator', 'clock-8'],
     ['xml-sitemap-inspector', 'file-code'],
     ['unit-price-comparator', 'hash'],
+    ['sla-availability-calculator', 'clock-8'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

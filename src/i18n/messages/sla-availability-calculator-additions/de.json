@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "sla-availability-calculator": {
+      "name": "SLA-Verfügbarkeitsrechner",
+      "description": "Berechne die für ein Verfügbarkeitsziel zulässige Ausfallzeit und vergleiche sie mit der gemessenen Ausfallzeit.",
+      "introduction": "Ermittle beim Erstellen einer Service-Level-Vereinbarung oder bei der Nachbereitung eines Vorfalls das Ausfallzeitbudget. Verwende den Zeitraum aus deinem Bericht, um die zulässige Ausfallzeit und den verbleibenden Spielraum abzulesen.",
+      "usage": [
+        "Gib den gesamten Messzeitraum ein und wähle die Zeiteinheit für den Zeitraum oder klicke auf Beispiel laden.",
+        "Gib das Verfügbarkeitsziel (%) ein. Um einen gemessenen Zeitraum zu prüfen, fülle Gemessene Ausfallzeit (optional) aus und wähle die Zeiteinheit für die Ausfallzeit.",
+        "Klicke auf Verfügbarkeit berechnen. Prüfe das Budget und ob das Ziel bei eingegebener Ausfallzeit erreicht wurde. Mit Kopieren oder Herunterladen exportierst du den JSON-Bericht. Mit Leeren setzt du die Eingaben zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie lang ist ein Tag und was gebe ich für einen Monat ein?",
+          "answer": "Ein Tag entspricht genau 24 Stunden. Gib die tatsächliche Dauer des Berichtszeitraums ein. Nutze zum Beispiel 31 Tage für einen Monat mit 31 Tagen oder Stunden, wenn in den Zeitraum eine Zeitumstellung fällt."
+        },
+        {
+          "question": "Wieso kann der angezeigte Prozentwert dem Ziel entsprechen, obwohl es verfehlt wurde?",
+          "answer": "Die beobachtete Verfügbarkeit wird auf sechs Nachkommastellen gerundet. Der Vergleich verwendet die exakten Zeitangaben. Im JSON-Bericht stehen die Zeiten als Dezimalzeichenfolgen in Sekunden. Ein negativer Wert in remainingBudgetSeconds bedeutet, dass das Budget überschritten wurde."
+        },
+        {
+          "question": "Welche Ausfälle sollte ich zählen?",
+          "answer": "Halte dich an die Regeln der Vereinbarung. Addiere die Zeit ohne Dienstverfügbarkeit und zähle überlappende Ausfälle einmal. Nimmt die Vereinbarung ein Wartungsfenster von der Messung aus, ziehe das Fenster vom Zeitraum ab und lasse darin liegende Ausfallzeit weg."
+        }
+      ],
+      "meta": {
+        "title": "SLA-Rechner für Verfügbarkeit und zulässige Ausfallzeit",
+        "description": "Berechne die zulässige Ausfallzeit für ein Verfügbarkeitsziel. Prüfe anhand der gemessenen Ausfallzeit, ob das SLA erfüllt wurde, und exportiere den JSON-Bericht.",
+        "keywords": "SLA-Rechner, Verfügbarkeit berechnen, Ausfallzeitbudget, Verfügbarkeitsziel, zulässige Ausfallzeit"
+      }
+    }
+  },
+  "slaAvailability": {
+    "period": "Messzeitraum",
+    "periodUnit": "Zeiteinheit für den Zeitraum",
+    "periodHint": "Gib die Gesamtdauer mit bis zu drei Nachkommastellen und ohne Tausendertrennzeichen ein.",
+    "target": "Verfügbarkeitsziel (%)",
+    "targetHint": "Gib einen Wert von 0 bis 100 mit bis zu sechs Nachkommastellen ein. Punkt und Komma sind als Dezimalzeichen möglich.",
+    "downtime": "Gemessene Ausfallzeit (optional)",
+    "downtimeUnit": "Zeiteinheit für die Ausfallzeit",
+    "downtimeHint": "Gib die gesamte anzurechnende Ausfallzeit ein. Lass das Feld für eine reine Budgetberechnung leer.",
+    "calculate": "Verfügbarkeit berechnen",
+    "empty": "Gib einen Messzeitraum und ein Verfügbarkeitsziel ein, um das Budget zu berechnen.",
+    "planned": "Das Ausfallzeitbudget wurde berechnet.",
+    "met": "Das Verfügbarkeitsziel wurde erreicht.",
+    "missed": "Das Verfügbarkeitsziel wurde verfehlt.",
+    "allowed": "Zulässige Ausfallzeit",
+    "actual": "Beobachtete Verfügbarkeit",
+    "remaining": "Verbleibendes Ausfallzeitbudget",
+    "over": "Ausfallzeit über dem Budget",
+    "report": "JSON-Bericht",
+    "units": {
+      "day": "Tage",
+      "hour": "Stunden",
+      "minute": "Minuten",
+      "second": "Sekunden"
+    },
+    "errors": {
+      "period": "Gib einen Zeitraum größer als null mit bis zu drei Nachkommastellen ein.",
+      "periodLimit": "Der Zeitraum darf höchstens {days} Tage betragen.",
+      "target": "Gib einen Prozentwert von 0 bis 100 mit bis zu sechs Nachkommastellen ein.",
+      "downtime": "Gib null oder eine positive Dauer mit bis zu drei Nachkommastellen ein.",
+      "downtimeLimit": "Die gemessene Ausfallzeit darf den Messzeitraum nicht überschreiten."
+    }
+  }
+}

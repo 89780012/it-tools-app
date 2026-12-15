@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "sla-availability-calculator": {
+      "name": "Calculateur de disponibilité SLA",
+      "description": "Calculez la durée d’indisponibilité autorisée par un objectif de disponibilité et comparez-la à la durée mesurée.",
+      "introduction": "Évaluez la marge d’indisponibilité lors de la rédaction d’un accord de niveau de service ou de l’analyse d’un incident. Reprenez la période de votre rapport pour savoir combien de temps d’arrêt est acceptable et quelle marge il vous reste.",
+      "usage": [
+        "Saisissez la Période de mesure et choisissez l’Unité de la période, ou cliquez sur Charger un exemple.",
+        "Saisissez l’Objectif de disponibilité (%). Pour contrôler une période réelle, renseignez la Durée d’arrêt mesurée (facultatif) et choisissez l’Unité de la durée d’arrêt.",
+        "Cliquez sur Calculer la disponibilité. Vérifiez la marge et, si vous avez saisi une durée d’arrêt, si l’objectif est atteint. Cliquez sur Copier ou Télécharger pour exporter le rapport JSON, ou sur Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Combien de temps dure une journée et quelle durée saisir pour un mois ?",
+          "answer": "Une journée dure exactement 24 heures. Saisissez la durée réelle de la période suivie. Par exemple, utilisez 31 jours pour un mois de 31 jours ou exprimez la durée en heures si la période comprend un changement d’heure."
+        },
+        {
+          "question": "Pourquoi l’objectif peut-il être manqué alors que le pourcentage affiché lui correspond ?",
+          "answer": "La disponibilité observée est arrondie à six décimales. La comparaison utilise les durées exactes. Dans le rapport JSON, les durées sont des chaînes décimales exprimées en secondes. Une valeur négative de remainingBudgetSeconds signale un dépassement."
+        },
+        {
+          "question": "Quels arrêts dois-je comptabiliser ?",
+          "answer": "Suivez les règles de votre accord. Additionnez les durées où le service était indisponible et ne comptez qu’une fois les arrêts qui se chevauchent. Si l’accord exclut une fenêtre de maintenance, retirez-la de la période et écartez les arrêts qui y ont eu lieu."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur SLA de disponibilité et de durée d’indisponibilité autorisée",
+        "description": "Calculez la durée d’indisponibilité autorisée pour un objectif de disponibilité. Saisissez la durée mesurée pour vérifier le SLA et exportez un rapport JSON.",
+        "keywords": "calculateur SLA, disponibilité du service, durée d’indisponibilité autorisée, objectif de disponibilité, accord de niveau de service"
+      }
+    }
+  },
+  "slaAvailability": {
+    "period": "Période de mesure",
+    "periodUnit": "Unité de la période",
+    "periodHint": "Saisissez la durée totale avec trois décimales au maximum, sans séparateur de milliers.",
+    "target": "Objectif de disponibilité (%)",
+    "targetHint": "Saisissez une valeur comprise entre 0 et 100 avec six décimales au maximum. Le point et la virgule sont acceptés.",
+    "downtime": "Durée d’arrêt mesurée (facultatif)",
+    "downtimeUnit": "Unité de la durée d’arrêt",
+    "downtimeHint": "Saisissez le total des arrêts comptabilisés ou laissez le champ vide pour calculer uniquement la marge.",
+    "calculate": "Calculer la disponibilité",
+    "empty": "Renseignez la période de mesure et l’objectif de disponibilité pour calculer la marge.",
+    "planned": "La marge d’indisponibilité a été calculée.",
+    "met": "L’objectif de disponibilité est atteint.",
+    "missed": "L’objectif de disponibilité n’est pas atteint.",
+    "allowed": "Durée d’indisponibilité autorisée",
+    "actual": "Disponibilité observée",
+    "remaining": "Marge d’indisponibilité restante",
+    "over": "Durée d’arrêt au-delà de la marge",
+    "report": "Rapport JSON",
+    "units": {
+      "day": "Jours",
+      "hour": "Heures",
+      "minute": "Minutes",
+      "second": "Secondes"
+    },
+    "errors": {
+      "period": "Saisissez une durée supérieure à zéro, avec trois décimales au maximum.",
+      "periodLimit": "La période ne peut pas dépasser {days} jours.",
+      "target": "Saisissez un pourcentage entre 0 et 100, avec six décimales au maximum.",
+      "downtime": "Saisissez une durée nulle ou positive, avec trois décimales au maximum.",
+      "downtimeLimit": "La durée d’arrêt mesurée ne peut pas dépasser la période de mesure."
+    }
+  }
+}

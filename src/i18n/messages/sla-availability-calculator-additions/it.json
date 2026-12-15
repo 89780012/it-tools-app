@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "sla-availability-calculator": {
+      "name": "Calcolatore di disponibilità SLA",
+      "description": "Calcola il tempo di inattività consentito dall’obiettivo di disponibilità e confrontalo con il tempo rilevato.",
+      "introduction": "Stima il margine di inattività quando prepari un accordo sul livello di servizio o analizzi un incidente. Usa lo stesso periodo del tuo rapporto per verificare quanto tempo di inattività puoi conteggiare e quanto margine resta.",
+      "usage": [
+        "Inserisci il Periodo di misurazione e scegli l’Unità del periodo, oppure seleziona Carica esempio.",
+        "Inserisci l’Obiettivo di disponibilità (%). Per verificare un periodo reale, compila Inattività misurata (facoltativa) e scegli l’Unità dell’inattività.",
+        "Seleziona Calcola disponibilità. Controlla il margine e, se hai inserito l’inattività, verifica se hai raggiunto l’obiettivo. Seleziona Copia o Scarica per esportare il report JSON, oppure Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quanto dura un giorno e che valore inserisco per un mese?",
+          "answer": "Un giorno dura esattamente 24 ore. Inserisci la durata effettiva del periodo. Usa, ad esempio, 31 giorni per un mese di 31 giorni oppure le ore se il periodo comprende un cambio di orario."
+        },
+        {
+          "question": "Perché l’obiettivo risulta mancato se la percentuale visualizzata coincide?",
+          "answer": "La disponibilità osservata viene arrotondata a sei decimali. Il confronto usa le durate esatte. Nel report JSON le durate sono stringhe decimali in secondi. Un valore negativo in remainingBudgetSeconds indica che il margine è stato superato."
+        },
+        {
+          "question": "Quali interruzioni devo conteggiare?",
+          "answer": "Segui le regole dell’accordo. Somma il tempo di inattività del servizio contando una sola volta le interruzioni sovrapposte. Se l’accordo esclude una finestra di manutenzione, sottraila dal periodo ed escludi le interruzioni al suo interno."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore SLA di disponibilità e inattività consentita",
+        "description": "Calcola l’inattività consentita per un obiettivo di disponibilità. Inserisci il tempo rilevato per verificare lo SLA ed esportare un report JSON.",
+        "keywords": "calcolatore SLA, disponibilità del servizio, inattività consentita, obiettivo di disponibilità, accordo sul livello di servizio"
+      }
+    }
+  },
+  "slaAvailability": {
+    "period": "Periodo di misurazione",
+    "periodUnit": "Unità del periodo",
+    "periodHint": "Inserisci la durata totale con un massimo di tre decimali e senza separatori delle migliaia.",
+    "target": "Obiettivo di disponibilità (%)",
+    "targetHint": "Inserisci un valore da 0 a 100 con un massimo di sei decimali. Il separatore può essere un punto o una virgola.",
+    "downtime": "Inattività misurata (facoltativa)",
+    "downtimeUnit": "Unità dell’inattività",
+    "downtimeHint": "Inserisci l’inattività totale conteggiata o lascia vuoto il campo per calcolare solo il margine.",
+    "calculate": "Calcola disponibilità",
+    "empty": "Inserisci il periodo di misurazione e l’obiettivo di disponibilità per calcolare il margine.",
+    "planned": "Margine di inattività calcolato.",
+    "met": "L’obiettivo di disponibilità è stato raggiunto.",
+    "missed": "L’obiettivo di disponibilità non è stato raggiunto.",
+    "allowed": "Inattività consentita",
+    "actual": "Disponibilità osservata",
+    "remaining": "Margine di inattività residuo",
+    "over": "Inattività oltre il margine",
+    "report": "Report JSON",
+    "units": {
+      "day": "Giorni",
+      "hour": "Ore",
+      "minute": "Minuti",
+      "second": "Secondi"
+    },
+    "errors": {
+      "period": "Inserisci un periodo maggiore di zero con un massimo di tre decimali.",
+      "periodLimit": "Il periodo non può superare {days} giorni.",
+      "target": "Inserisci una percentuale da 0 a 100 con un massimo di sei decimali.",
+      "downtime": "Inserisci una durata pari o superiore a zero con un massimo di tre decimali.",
+      "downtimeLimit": "L’inattività misurata non può superare il periodo di misurazione."
+    }
+  }
+}

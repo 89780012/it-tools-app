@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "sla-availability-calculator": {
+      "name": "Calculadora de disponibilidad del SLA",
+      "description": "Calcula el tiempo de inactividad permitido por un objetivo de disponibilidad y compáralo con el registrado.",
+      "introduction": "Estima el margen de inactividad al redactar un acuerdo de nivel de servicio o al revisar una incidencia. Usa el mismo periodo que en tu informe para saber cuánto tiempo de inactividad puedes contabilizar y qué margen queda.",
+      "usage": [
+        "Indica el Periodo de medición y selecciona su Unidad del periodo, o pulsa Cargar ejemplo.",
+        "Introduce el Objetivo de disponibilidad (%) y, si quieres revisar un periodo real, añade el Tiempo de inactividad medido (opcional) y su Unidad de inactividad.",
+        "Pulsa Calcular disponibilidad. Revisa el margen y, si aportaste el tiempo de inactividad, comprueba si se cumplió el objetivo. Usa Copiar o Descargar para exportar el informe JSON, o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cuánto dura un día y qué valor uso para un mes?",
+          "answer": "Un día equivale exactamente a 24 horas. Escribe la duración real de tu periodo de medición. Por ejemplo, usa 31 días para un mes de 31 días u horas si el periodo incluye un cambio de hora."
+        },
+        {
+          "question": "¿Por qué aparece como incumplido si el porcentaje mostrado coincide con el objetivo?",
+          "answer": "La disponibilidad observada se redondea a seis decimales. La comparación usa las duraciones exactas. En el informe JSON, las duraciones aparecen como cadenas decimales en segundos. Si remainingBudgetSeconds es negativo, se superó el margen de inactividad."
+        },
+        {
+          "question": "¿Qué interrupciones debo contabilizar?",
+          "answer": "Aplica las reglas de tu acuerdo. Suma el tiempo que el servicio estuvo inactivo y cuenta una sola vez las interrupciones que se solapen. Si el acuerdo excluye el mantenimiento del cálculo, resta ese intervalo del periodo y excluye las interrupciones que ocurran en él."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de disponibilidad del SLA y tiempo de inactividad permitido",
+        "description": "Calcula el tiempo de inactividad permitido para un objetivo de disponibilidad. Indica el tiempo medido para comprobar el SLA y exportar un informe JSON.",
+        "keywords": "calculadora SLA, disponibilidad del servicio, tiempo de inactividad permitido, objetivo de disponibilidad, acuerdo de nivel de servicio"
+      }
+    }
+  },
+  "slaAvailability": {
+    "period": "Periodo de medición",
+    "periodUnit": "Unidad del periodo",
+    "periodHint": "Indica la duración total con hasta tres decimales y sin separador de miles.",
+    "target": "Objetivo de disponibilidad (%)",
+    "targetHint": "Introduce un número entre 0 y 100 con hasta seis decimales. Puedes usar el punto o la coma decimal.",
+    "downtime": "Tiempo de inactividad medido (opcional)",
+    "downtimeUnit": "Unidad de inactividad",
+    "downtimeHint": "Introduce el tiempo total de inactividad contabilizado o deja el campo vacío para calcular solo el margen.",
+    "calculate": "Calcular disponibilidad",
+    "empty": "Indica un periodo de medición y un objetivo para calcular el margen de inactividad.",
+    "planned": "Se calculó el margen de inactividad.",
+    "met": "Se cumplió el objetivo de disponibilidad.",
+    "missed": "No se cumplió el objetivo de disponibilidad.",
+    "allowed": "Tiempo de inactividad permitido",
+    "actual": "Disponibilidad observada",
+    "remaining": "Margen de inactividad restante",
+    "over": "Tiempo de inactividad en exceso",
+    "report": "Informe JSON",
+    "units": {
+      "day": "Días",
+      "hour": "Horas",
+      "minute": "Minutos",
+      "second": "Segundos"
+    },
+    "errors": {
+      "period": "Introduce un periodo mayor que cero con hasta tres decimales.",
+      "periodLimit": "El periodo no puede superar {days} días.",
+      "target": "Introduce un porcentaje entre 0 y 100 con hasta seis decimales.",
+      "downtime": "Introduce una duración igual o mayor que cero con hasta tres decimales.",
+      "downtimeLimit": "El tiempo de inactividad medido no puede superar el periodo de medición."
+    }
+  }
+}
