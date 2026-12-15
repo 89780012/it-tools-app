@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "unit-price-comparator": {
+      "name": "Comparador de preços por unidade",
+      "description": "Compare o custo por peso, volume ou unidade de embalagens com tamanhos diferentes.",
+      "introduction": "Compare vários formatos do mesmo produto ou verifique se comprar um conjunto fica mais barato. Indique quanto vai pagar por cada oferta, com os descontos que pretende considerar.",
+      "usage": [
+        "Escolha uma Base de comparação ou selecione «Carregar exemplo» para ver uma comparação por peso.",
+        "Para cada oferta, indique Preço total, Quantidade por embalagem e Número de embalagens. Selecione a Unidade caso apareça. Use «Adicionar oferta» para comparar até oito opções.",
+        "Selecione «Comparar preços» para ordenar as ofertas da mais barata à mais cara. Use «Copiar» ou «Transferir» para exportar o relatório JSON, ou «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Que preço devo indicar se a oferta incluir várias embalagens?",
+          "answer": "Indique o preço do conjunto. Se três embalagens de 250 g custarem 7,50 no total, introduza 7,50 em Preço total, 250 em Quantidade por embalagem e 3 em Número de embalagens. Escolha Grama (g) como Unidade."
+        },
+        {
+          "question": "Posso misturar quilogramas e libras ou comparar moedas diferentes?",
+          "answer": "No peso, pode combinar gramas, quilogramas, onças e libras. No volume, pode combinar mililitros, litros, onças líquidas dos EUA e galões dos EUA. Use a mesma moeda em todas as ofertas. Ao alternar entre peso, volume e unidades, os campos de quantidade são limpos."
+        },
+        {
+          "question": "Porque é que dois preços apresentados podem ser iguais sem haver empate?",
+          "answer": "A classificação usa divisões exatas. A apresentação e o JSON arredondam até seis casas decimais. Se um valor positivo for arredondado para zero, aparece como inferior a 0,000001. No relatório, belowDisplayPrecision assinala estes valores e lowestOffers lista os números das ofertas com o mesmo preço mínimo exato."
+        }
+      ],
+      "meta": {
+        "title": "Comparador de preços por unidade para embalagens e conjuntos",
+        "description": "Compare até oito ofertas por 100 g, quilo, 100 ml, litro ou unidade. Inclua conjuntos de embalagens, encontre o menor preço e exporte o resultado em JSON.",
+        "keywords": "comparador de preços por unidade, cálculo preço por quilo, preço por litro, preço unitário, comparação de embalagens, ofertas em conjunto"
+      }
+    }
+  },
+  "unitPrice": {
+    "basis": "Base de comparação",
+    "offer": "Oferta {number}",
+    "price": "Preço total",
+    "quantity": "Quantidade por embalagem",
+    "packs": "Número de embalagens",
+    "unit": "Unidade",
+    "add": "Adicionar oferta",
+    "remove": "Remover",
+    "removeOffer": "Remover oferta {number}",
+    "compare": "Comparar preços",
+    "hint": "Use a mesma moeda e omita os separadores de milhares. Pode usar vírgula ou ponto decimal. Os preços, pesos e volumes aceitam até seis casas decimais.",
+    "empty": "Compare pelo menos duas ofertas para ver os preços por unidade.",
+    "winner": "A oferta {number} tem o preço por unidade mais baixo.",
+    "tie": "Ofertas empatadas no menor preço: {number}.",
+    "option": "Oferta",
+    "unitPrice": "Preço por unidade",
+    "lowest": "Preço mais baixo",
+    "report": "Relatório JSON",
+    "bases": {
+      "per100g": "Por 100 g",
+      "perKg": "Por kg",
+      "per100mL": "Por 100 ml",
+      "perL": "Por litro",
+      "perItem": "Por unidade"
+    },
+    "units": {
+      "g": "Grama (g)",
+      "kg": "Quilograma (kg)",
+      "oz": "Onça (oz)",
+      "lb": "Libra (lb)",
+      "mL": "Mililitro (ml)",
+      "L": "Litro (l)",
+      "flOzUS": "Onça líquida dos EUA",
+      "galUS": "Galão dos EUA"
+    },
+    "errors": {
+      "offerCount": "Indique entre duas e oito ofertas.",
+      "price": "Introduza um preço igual ou superior a zero com até nove algarismos inteiros e seis decimais.",
+      "quantity": "Introduza uma quantidade superior a zero com até nove algarismos inteiros e seis decimais.",
+      "itemQuantity": "Introduza um número inteiro de unidades entre 1 e 999 999 999.",
+      "packs": "Introduza um número inteiro de embalagens entre 1 e 9 999.",
+      "unit": "Escolha uma unidade compatível com a base de comparação."
+    }
+  }
+}

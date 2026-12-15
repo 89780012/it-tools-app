@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "unit-price-comparator": {
+      "name": "Comparatore di prezzi unitari",
+      "description": "Confronta il prezzo per peso, volume o pezzo di confezioni con formati diversi.",
+      "introduction": "Confronta i formati di uno stesso prodotto o verifica se un’offerta multipla conviene. Per ogni offerta indica la somma che pagherai davvero, includendo gli sconti che vuoi considerare.",
+      "usage": [
+        "Scegli un’Unità di confronto o seleziona «Carica esempio» per vedere un confronto per peso.",
+        "Per ogni offerta, indica Prezzo totale, Quantità per confezione e Numero di confezioni. Seleziona l’Unità di misura quando è disponibile. Usa «Aggiungi offerta» per confrontare fino a otto opzioni.",
+        "Seleziona «Confronta prezzi» per ordinare le offerte dalla più economica alla più cara. Usa «Copia» o «Scarica» per il rapporto JSON, oppure «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Che prezzo devo indicare per una confezione multipla?",
+          "answer": "Indica il prezzo dell’intera offerta. Se tre confezioni da 250 g costano insieme 7,50, inserisci 7,50 come Prezzo totale, 250 come Quantità per confezione e 3 come Numero di confezioni. Scegli Grammo (g) come Unità di misura."
+        },
+        {
+          "question": "Posso combinare chilogrammi e libbre o confrontare valute diverse?",
+          "answer": "Per il peso puoi combinare grammi, chilogrammi, once e libbre. Per il volume puoi combinare millilitri, litri, once liquide statunitensi e galloni statunitensi. Usa sempre la stessa valuta. Quando passi tra peso, volume e numero di pezzi, i campi delle quantità vengono svuotati."
+        },
+        {
+          "question": "Perché due prezzi visualizzati possono coincidere senza essere a pari merito?",
+          "answer": "L’ordine usa rapporti esatti. La visualizzazione e il JSON arrotondano al massimo a sei decimali. Un valore positivo arrotondato a zero appare come inferiore a 0,000001. Nel rapporto, belowDisplayPrecision contrassegna questi valori e lowestOffers elenca i numeri delle offerte con lo stesso minimo esatto."
+        }
+      ],
+      "meta": {
+        "title": "Comparatore di prezzi unitari per confezioni e offerte multiple",
+        "description": "Confronta fino a otto offerte per 100 g, chilo, 100 ml, litro o pezzo. Calcola il prezzo delle confezioni multiple ed esporta la classifica in JSON.",
+        "keywords": "comparatore prezzi unitari, calcolo prezzo al chilo, prezzo al litro, prezzo al pezzo, convenienza confezioni, offerte multiple"
+      }
+    }
+  },
+  "unitPrice": {
+    "basis": "Unità di confronto",
+    "offer": "Offerta {number}",
+    "price": "Prezzo totale",
+    "quantity": "Quantità per confezione",
+    "packs": "Numero di confezioni",
+    "unit": "Unità di misura",
+    "add": "Aggiungi offerta",
+    "remove": "Rimuovi",
+    "removeOffer": "Rimuovi offerta {number}",
+    "compare": "Confronta prezzi",
+    "hint": "Usa la stessa valuta e ometti i separatori delle migliaia. Puoi usare la virgola o il punto decimale. Prezzi, pesi e volumi ammettono fino a sei decimali.",
+    "empty": "Confronta almeno due offerte per vedere i rispettivi prezzi unitari.",
+    "winner": "L’offerta {number} ha il prezzo unitario più basso.",
+    "tie": "Offerte a pari merito al prezzo minimo: {number}.",
+    "option": "Offerta",
+    "unitPrice": "Prezzo unitario",
+    "lowest": "Prezzo minimo",
+    "report": "Rapporto JSON",
+    "bases": {
+      "per100g": "Per 100 g",
+      "perKg": "Al kg",
+      "per100mL": "Per 100 ml",
+      "perL": "Al litro",
+      "perItem": "Al pezzo"
+    },
+    "units": {
+      "g": "Grammo (g)",
+      "kg": "Chilogrammo (kg)",
+      "oz": "Oncia (oz)",
+      "lb": "Libbra (lb)",
+      "mL": "Millilitro (ml)",
+      "L": "Litro (l)",
+      "flOzUS": "Oncia fluida statunitense",
+      "galUS": "Gallone statunitense"
+    },
+    "errors": {
+      "offerCount": "Inserisci da due a otto offerte.",
+      "price": "Inserisci un prezzo pari o superiore a zero con fino a nove cifre intere e sei decimali.",
+      "quantity": "Inserisci una quantità superiore a zero con fino a nove cifre intere e sei decimali.",
+      "itemQuantity": "Inserisci un numero intero di pezzi da 1 a 999 999 999.",
+      "packs": "Inserisci un numero intero di confezioni da 1 a 9 999.",
+      "unit": "Scegli un’unità di misura compatibile con l’unità di confronto."
+    }
+  }
+}

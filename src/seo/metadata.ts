@@ -18,6 +18,7 @@ const socialPreviewTools = new Set([
   'rc-time-constant-calculator',
   'xml-sitemap-inspector',
   'csv-column-profiler',
+  'unit-price-comparator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "unit-price-comparator": {
+      "name": "Unit Price Comparator",
+      "description": "Compare the cost per weight, volume or item for different pack sizes.",
+      "introduction": "Compare shelf prices for different sizes of the same product, or check a bulk quote against smaller packs. Enter the amount you will actually pay for each offer, including any discount you want reflected in the comparison.",
+      "usage": [
+        "Choose a Comparison basis, or select Load example to see a comparison by weight.",
+        "For each offer, enter Total price, Quantity per pack and Number of packs. Select the Unit when shown. Use Add offer to compare up to eight options.",
+        "Select Compare prices to rank offers from cheapest to most expensive. Use Copy or Download for the JSON report, or select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "What price should I enter for a multipack?",
+          "answer": "Enter the price for the entire offer. If three 250 g packs cost 7.50 together, enter 7.50 as Total price, 250 as Quantity per pack and 3 as Number of packs. Select Gram (g) for Unit."
+        },
+        {
+          "question": "Can I mix kilograms and pounds, or compare different currencies?",
+          "answer": "Weight options can mix grams, kilograms, ounces and pounds. Volume options can mix millilitres, litres, US fluid ounces and US gallons. Use one currency throughout. A change between weight, volume and item count clears quantities so you can enter them in the appropriate units."
+        },
+        {
+          "question": "Why can two displayed prices match without a tie?",
+          "answer": "The ranking uses exact ratios, while the display and JSON round to at most six decimal places. A positive result rounded to zero is shown as less than 0.000001. In the report, belowDisplayPrecision marks those values and lowestOffers lists all exact winners by offer number."
+        }
+      ],
+      "meta": {
+        "title": "Unit Price Comparator for Pack Sizes and Bulk Offers",
+        "description": "Compare up to eight offers by price per 100 g, kg, 100 mL, litre or item. Account for multipacks, see which costs less and export the rankings as JSON.",
+        "keywords": "unit price calculator, compare grocery prices, cost per kilogram, price per litre, price per item, bulk price comparison"
+      }
+    }
+  },
+  "unitPrice": {
+    "basis": "Comparison basis",
+    "offer": "Offer {number}",
+    "price": "Total price",
+    "quantity": "Quantity per pack",
+    "packs": "Number of packs",
+    "unit": "Unit",
+    "add": "Add offer",
+    "remove": "Remove",
+    "removeOffer": "Remove offer {number}",
+    "compare": "Compare prices",
+    "hint": "Use one currency and omit grouping separators. Use a dot or comma for decimals. Prices and measured quantities can have up to six decimal places.",
+    "empty": "Compare at least two offers to see their unit prices.",
+    "winner": "Offer {number} has the lowest unit price.",
+    "tie": "Lowest unit price shared by {number} offers.",
+    "option": "Offer",
+    "unitPrice": "Unit price",
+    "lowest": "Lowest price",
+    "report": "JSON report",
+    "bases": {
+      "per100g": "Per 100 g",
+      "perKg": "Per kg",
+      "per100mL": "Per 100 mL",
+      "perL": "Per litre",
+      "perItem": "Per item"
+    },
+    "units": {
+      "g": "Gram (g)",
+      "kg": "Kilogram (kg)",
+      "oz": "Ounce (oz)",
+      "lb": "Pound (lb)",
+      "mL": "Millilitre (mL)",
+      "L": "Litre (L)",
+      "flOzUS": "US fluid ounce",
+      "galUS": "US gallon"
+    },
+    "errors": {
+      "offerCount": "Enter between two and eight offers.",
+      "price": "Enter a price of zero or more with up to nine digits before the decimal separator and six after it.",
+      "quantity": "Enter a quantity greater than zero with up to nine digits before the decimal separator and six after it.",
+      "itemQuantity": "Enter a whole number of items from 1 to 999,999,999.",
+      "packs": "Enter a whole number of packs from 1 to 9,999.",
+      "unit": "Choose a unit compatible with the comparison basis."
+    }
+  }
+}

@@ -1,20 +1,20 @@
-import { type Locale } from './config'
+import { defaultLocale, type Locale } from './config'
 
 type Messages = Record<string, unknown>
-const loaders = import.meta.glob(['./messages/*-additions/*.json', '!./messages/*-additions/en.json'], {
+const loaders = import.meta.glob('./messages/*-additions/*.json', {
   import: 'default',
 }) as Record<string, () => Promise<Messages>>
-// The SSR branch is removed from the browser build. Only English additions are
-// eager in the client; the other locales load before their provider is shown.
+// Prerendering needs all locales synchronously. Production browsers load only
+// the requested language, including on a cold visit to an English page.
 const bundled = import.meta.env.SSR
   ? (import.meta.glob('./messages/*-additions/*.json', {
       eager: true,
       import: 'default',
     }) as Record<string, Messages>)
-  : (import.meta.glob('./messages/*-additions/en.json', {
+  : import.meta.env.DEV ? (import.meta.glob('./messages/*-additions/en.json', {
       eager: true,
       import: 'default',
-    }) as Record<string, Messages>)
+    }) as Record<string, Messages>) : {}
 const cache = new Map<string, Messages>()
 const pending = new Map<string, Promise<void>>()
 const prerenderMessages = import.meta.env.SSR ? new WeakMap<Messages, Map<string, Messages>>() : undefined
@@ -56,7 +56,7 @@ export async function loadAdditionalMessages(
   locale: string | Locale,
 ): Promise<void> {
   if (cache.has(locale)) return
-  if (import.meta.env.SSR || locale === 'en') {
+  if (import.meta.env.SSR || (import.meta.env.DEV && locale === defaultLocale)) {
     bundledFor(locale)
     return
   }

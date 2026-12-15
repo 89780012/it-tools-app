@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "unit-price-comparator": {
+      "name": "Comparateur de prix à l’unité",
+      "description": "Ramenez les prix au poids, au volume ou à la pièce pour comparer des conditionnements différents.",
+      "introduction": "Comparez plusieurs formats d’un même produit ou vérifiez l’intérêt d’un achat en lot. Saisissez la somme réellement payée pour chaque offre, en tenant compte des remises que vous souhaitez inclure.",
+      "usage": [
+        "Choisissez une Base de comparaison ou sélectionnez « Charger un exemple » pour voir un calcul selon le poids.",
+        "Pour chaque offre, renseignez Prix total, Quantité par paquet et Nombre de paquets. Choisissez l’Unité si elle est proposée. Utilisez « Ajouter une offre » pour comparer jusqu’à huit options.",
+        "Sélectionnez « Comparer les prix » pour classer les offres du prix le plus bas au plus élevé. Utilisez « Copier » ou « Télécharger » pour exporter le rapport JSON, ou « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quel prix indiquer pour un lot de plusieurs paquets ?",
+          "answer": "Saisissez le prix de tout le lot. Pour trois paquets de 250 g vendus ensemble à 7,50, indiquez 7,50 dans Prix total, 250 dans Quantité par paquet et 3 dans Nombre de paquets. Sélectionnez Gramme (g) comme Unité."
+        },
+        {
+          "question": "Puis-je mélanger les kilos et les livres ou comparer des devises différentes ?",
+          "answer": "Pour le poids, vous pouvez combiner grammes, kilogrammes, onces et livres. Pour le volume, vous pouvez combiner millilitres, litres, onces liquides américaines et gallons américains. Utilisez la même devise partout. Le passage du poids au volume ou au nombre de pièces efface les quantités saisies."
+        },
+        {
+          "question": "Pourquoi deux prix affichés peuvent-ils coïncider sans être ex æquo ?",
+          "answer": "Le classement repose sur des rapports exacts. L’affichage et le rapport JSON arrondissent à six décimales au maximum. Un résultat positif arrondi à zéro s’affiche comme inférieur à 0,000001. Dans le rapport, belowDisplayPrecision signale ces valeurs et lowestOffers énumère les numéros des offres au prix minimal exact."
+        }
+      ],
+      "meta": {
+        "title": "Comparateur de prix à l’unité pour formats et lots",
+        "description": "Comparez jusqu’à huit offres aux 100 g, au kilo, aux 100 ml, au litre ou à la pièce. Tenez compte des lots et exportez le classement en JSON.",
+        "keywords": "comparateur de prix à l’unité, prix au kilo, prix au litre, prix à la pièce, prix au poids, comparaison de lots"
+      }
+    }
+  },
+  "unitPrice": {
+    "basis": "Base de comparaison",
+    "offer": "Offre {number}",
+    "price": "Prix total",
+    "quantity": "Quantité par paquet",
+    "packs": "Nombre de paquets",
+    "unit": "Unité",
+    "add": "Ajouter une offre",
+    "remove": "Retirer",
+    "removeOffer": "Retirer l’offre {number}",
+    "compare": "Comparer les prix",
+    "hint": "Gardez la même devise et omettez les séparateurs de milliers. Utilisez la virgule ou le point décimal. Les prix, poids et volumes peuvent comporter jusqu’à six décimales.",
+    "empty": "Comparez au moins deux offres pour afficher leurs prix à l’unité.",
+    "winner": "L’offre {number} a le prix à l’unité le plus bas.",
+    "tie": "Nombre d’offres ex æquo au prix minimal : {number}.",
+    "option": "Offre",
+    "unitPrice": "Prix à l’unité",
+    "lowest": "Prix le plus bas",
+    "report": "Rapport JSON",
+    "bases": {
+      "per100g": "Pour 100 g",
+      "perKg": "Par kg",
+      "per100mL": "Pour 100 ml",
+      "perL": "Par litre",
+      "perItem": "Par pièce"
+    },
+    "units": {
+      "g": "Gramme (g)",
+      "kg": "Kilogramme (kg)",
+      "oz": "Once (oz)",
+      "lb": "Livre (lb)",
+      "mL": "Millilitre (ml)",
+      "L": "Litre (l)",
+      "flOzUS": "Once liquide américaine",
+      "galUS": "Gallon américain"
+    },
+    "errors": {
+      "offerCount": "Renseignez entre deux et huit offres.",
+      "price": "Saisissez un prix positif ou nul avec au plus neuf chiffres avant la virgule et six après.",
+      "quantity": "Saisissez une quantité supérieure à zéro avec au plus neuf chiffres avant la virgule et six après.",
+      "itemQuantity": "Saisissez un nombre entier de pièces entre 1 et 999 999 999.",
+      "packs": "Saisissez un nombre entier de paquets entre 1 et 9 999.",
+      "unit": "Choisissez une unité compatible avec la base de comparaison."
+    }
+  }
+}

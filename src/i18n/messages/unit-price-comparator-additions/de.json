@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "unit-price-comparator": {
+      "name": "Grundpreisvergleich",
+      "description": "Vergleiche den Preis je Gewicht, Volumen oder Stück für verschiedene Packungsgrößen.",
+      "introduction": "Vergleiche verschiedene Größen desselben Produkts oder prüfe, ob eine Großpackung günstiger ist. Gib für jedes Angebot den tatsächlichen Zahlbetrag ein und berücksichtige dabei die Rabatte, die du vergleichen möchtest.",
+      "usage": [
+        "Wähle eine Bezugsgröße oder klicke auf „Beispiel laden“, um Preise nach Gewicht zu vergleichen.",
+        "Gib je Angebot Gesamtpreis, Menge pro Packung und Anzahl der Packungen ein. Wähle die Einheit, falls sie angezeigt wird. Über „Angebot hinzufügen“ kannst du bis zu acht Angebote vergleichen.",
+        "Klicke auf „Preise vergleichen“, um die Angebote aufsteigend zu sortieren. Exportiere den JSON-Bericht über „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnst du neu."
+      ],
+      "faq": [
+        {
+          "question": "Wie gebe ich eine Mehrfachpackung ein?",
+          "answer": "Trage den Preis für das gesamte Angebot ein. Kosten drei Packungen mit je 250 g zusammen 7,50, gib 7,50 als Gesamtpreis, 250 als Menge pro Packung und 3 als Anzahl der Packungen ein. Wähle Gramm (g) als Einheit."
+        },
+        {
+          "question": "Kann ich Kilogramm und Pfund oder verschiedene Währungen vergleichen?",
+          "answer": "Bei Gewicht sind Gramm, Kilogramm, Unzen und Pfund kombinierbar. Bei Volumen gilt das für Milliliter, Liter, US-Flüssigunzen und US-Gallonen. Verwende eine gemeinsame Währung. Beim Wechsel zwischen Gewicht, Volumen und Stückzahl werden die Mengenfelder geleert."
+        },
+        {
+          "question": "Warum sind angezeigte Preise gleich, obwohl kein Gleichstand vorliegt?",
+          "answer": "Die Reihenfolge ergibt sich aus den exakten Quotienten. Anzeige und JSON runden auf höchstens sechs Nachkommastellen. Ein positiver Wert, der auf null gerundet wird, erscheint als kleiner als 0,000001. Im Bericht markiert belowDisplayPrecision solche Werte. lowestOffers enthält die Nummern aller Angebote mit exakt gleichem Mindestpreis."
+        }
+      ],
+      "meta": {
+        "title": "Grundpreisvergleich für Packungen und Mengenangebote",
+        "description": "Vergleiche bis zu acht Angebote pro 100 g, Kilogramm, 100 ml, Liter oder Stück. Berechne den Grundpreis für Mehrfachpackungen und exportiere die Rangliste als JSON.",
+        "keywords": "Grundpreis berechnen, Grundpreisvergleich, Preis pro Kilogramm, Preis pro Liter, Stückpreis, Mehrfachpackung"
+      }
+    }
+  },
+  "unitPrice": {
+    "basis": "Bezugsgröße",
+    "offer": "Angebot {number}",
+    "price": "Gesamtpreis",
+    "quantity": "Menge pro Packung",
+    "packs": "Anzahl der Packungen",
+    "unit": "Einheit",
+    "add": "Angebot hinzufügen",
+    "remove": "Entfernen",
+    "removeOffer": "Angebot {number} entfernen",
+    "compare": "Preise vergleichen",
+    "hint": "Verwende dieselbe Währung und keine Tausendertrennzeichen. Als Dezimalzeichen sind Komma und Punkt möglich. Preise sowie Gewichts- und Volumenangaben erlauben bis zu sechs Nachkommastellen.",
+    "empty": "Vergleiche mindestens zwei Angebote, um die Grundpreise zu sehen.",
+    "winner": "Angebot {number} hat den niedrigsten Grundpreis.",
+    "tie": "Niedrigster Grundpreis bei {number} Angeboten.",
+    "option": "Angebot",
+    "unitPrice": "Grundpreis",
+    "lowest": "Niedrigster Preis",
+    "report": "JSON-Bericht",
+    "bases": {
+      "per100g": "Pro 100 g",
+      "perKg": "Pro kg",
+      "per100mL": "Pro 100 ml",
+      "perL": "Pro Liter",
+      "perItem": "Pro Stück"
+    },
+    "units": {
+      "g": "Gramm (g)",
+      "kg": "Kilogramm (kg)",
+      "oz": "Unze (oz)",
+      "lb": "Pfund (lb)",
+      "mL": "Milliliter (ml)",
+      "L": "Liter (l)",
+      "flOzUS": "US-Flüssigunze",
+      "galUS": "US-Gallone"
+    },
+    "errors": {
+      "offerCount": "Gib zwei bis acht Angebote ein.",
+      "price": "Gib einen Preis ab null mit bis zu neun Vorkomma- und sechs Nachkommastellen ein.",
+      "quantity": "Gib eine positive Menge mit bis zu neun Vorkomma- und sechs Nachkommastellen ein.",
+      "itemQuantity": "Gib eine ganze Stückzahl von 1 bis 999 999 999 ein.",
+      "packs": "Gib eine ganze Packungsanzahl von 1 bis 9 999 ein.",
+      "unit": "Wähle eine Einheit, die zur Bezugsgröße passt."
+    }
+  }
+}

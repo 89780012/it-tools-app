@@ -25,7 +25,7 @@ const locale = useLocale()
 // Link 自动添加当前语言前缀，href 传无前缀的应用路径。
 ```
 
-保持各语言翻译键同步。翻译支持命名空间、`{name}` 插值、`t.raw()` 和 `t.has()`。浏览器入口先加载当前语言字典；预渲染通过 LocaleProvider 的 initialMessages 提供字典。
+保持各语言翻译键同步。翻译支持命名空间、`{name}` 插值、`t.raw()` 和 `t.has()`。生产浏览器入口按路由异步加载当前语言字典，英语同样按需加载。预渲染通过 LocaleProvider 的 initialMessages 提供字典。
 
 分组字典可以覆盖同名旧键，但未指定的嵌套键必须保留。`__tests__/additions.test.ts` 检查分组键、插值参数和全部工具元数据的完整性。
 

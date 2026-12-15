@@ -17,6 +17,11 @@ test('changing language preserves catalog filters, view, page and fragment', asy
 })
 
 test('localized catalog search becomes editable when the dictionary is ready', async ({ page }) => {
+  const productionDictionaries: string[] = []
+  page.on('request', request => {
+    const locale = /\/assets\/messages-([a-z]+)-[\w-]+\.js$/.exec(new URL(request.url()).pathname)?.[1]
+    if (locale) productionDictionaries.push(locale)
+  })
   let releaseDictionary!: () => void
   const dictionaryReady = new Promise<void>(resolve => { releaseDictionary = resolve })
   const dictionary = /\/(?:assets\/messages-ar-[\w-]+\.js|src\/i18n\/messages\/ar\.json)(?:\?|$)/
@@ -25,12 +30,14 @@ test('localized catalog search becomes editable when the dictionary is ready', a
     await route.continue()
   })
   const search = page.getByTestId('tool-search')
+  let prerendered = false
   try {
     const [response] = await Promise.all([
-      page.goto('/ar/', { waitUntil: 'domcontentloaded' }),
+      page.goto('/ar', { waitUntil: 'domcontentloaded' }),
       page.waitForRequest(dictionary),
     ])
-    if ((await response!.text()).includes('data-testid="tool-search"')) {
+    prerendered = (await response!.text()).includes('data-testid="tool-search"')
+    if (prerendered) {
       await expect(search).toBeDisabled()
     } else {
       await expect(search).toHaveCount(0)
@@ -42,6 +49,16 @@ test('localized catalog search becomes editable when the dictionary is ready', a
   await search.fill('wav-file-inspector')
   await expect(page.getByTestId('tool-card-wav-file-inspector').getByRole('link'))
     .toHaveAttribute('href', '/ar/tools/wav-file-inspector')
+  if (prerendered) {
+    await expect(page.locator('link[rel="modulepreload"][href^="/assets/messages-ar-"]')).toHaveCount(1)
+    expect(productionDictionaries).toEqual(['ar'])
+    await page.getByRole('button', { name: 'Toggle language' }).click()
+    await page.getByRole('menuitem', { name: 'English', exact: true }).click()
+    await expect(search).toHaveValue('wav-file-inspector')
+    await expect(page.getByTestId('tool-card-wav-file-inspector').getByRole('link'))
+      .toHaveAttribute('href', '/tools/wav-file-inspector')
+    expect(productionDictionaries).toEqual(['ar', 'en'])
+  }
 })
 
 const earlyJsonPaths = [
@@ -183,6 +200,7 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
     await expect(page.locator('html')).toHaveAttribute('lang', locale)
     await expect(page.getByTestId('tool-search')).toBeVisible()
     const search = page.getByTestId('tool-search')
+    await expect(search).toBeEnabled()
     await expect.poll(() => search.evaluate(input => innerHeight - input.getBoundingClientRect().top))
       .toBeGreaterThan(70)
     const initialScripts = await page.evaluate(() => performance.getEntriesByType('resource')
@@ -190,8 +208,8 @@ test('search beyond first page, mobile navigation, RTL and themes', async ({ pag
       .filter(pathname => pathname.startsWith('/assets/') && pathname.endsWith('.js')))
     if (initialScripts.some(pathname => pathname.startsWith('/assets/index-'))) {
       const localeScripts = initialScripts.filter(pathname => pathname.startsWith('/assets/messages-'))
-      expect(localeScripts).toHaveLength(locale === 'en' ? 0 : 1)
-      if (locale !== 'en') expect(localeScripts[0]).toMatch(new RegExp(`^/assets/messages-${locale}-`))
+      expect(localeScripts).toHaveLength(1)
+      expect(localeScripts[0]).toMatch(new RegExp(`^/assets/messages-${locale}-`))
       expect(initialScripts.length).toBeLessThanOrEqual(3)
     }
     if (locale === 'pt') {

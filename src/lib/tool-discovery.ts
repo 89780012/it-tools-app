@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'unit-price-comparator': 'unit cost grocery price per pound ounce kilogram litre liter item bulk multipack shopping price comparison 比价 多件装 每百克 每公斤 每升 每件 单价',
   'xml-sitemap-inspector': 'sitemap.xml sitemapindex urlset loc search indexing 站点地图 网站地图 网址检查',
   'rc-time-constant-calculator': 'RC time constant capacitor charging discharge transient resistor capacitance tau 电容充电 电容放电 时间常数 电阻 电容 储能',
   'dice-probability-calculator': 'dice odds tabletop RPG dice roll distribution 2d6 probability 骰子 掷骰 骰点 概率分布',
@@ -330,6 +331,7 @@ const workflows = [
   ['cron-expression-parser', 'time-converter', 'date-duration-calculator', 'iso-week-calculator'],
   ['csv-column-profiler', 'csv-table-editor', 'csv-pivot-table', 'descriptive-statistics'],
   ['spreadsheet-column-converter', 'csv-table-editor', 'csv-join', 'csv-pivot-table', 'csv-unpivot', 'csv-splitter', 'csv-to-json', 'json-to-csv', 'data-to-sql'],
+  ['unit-price-comparator', 'weighted-average-calculator', 'fraction-calculator', 'descriptive-statistics', 'csv-table-editor', 'csv-column-profiler', 'csv-pivot-table'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

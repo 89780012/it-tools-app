@@ -4,6 +4,7 @@ import { createServer } from 'vite'
 
 const dist = path.resolve('dist')
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8')
+const assetFiles = await fs.readdir(path.join(dist, 'assets'))
 const htmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', ssr: { noExternal: ['react-router-dom', 'react-router'], resolve: { conditions: ['module', 'module-sync', 'import'] } } })
 try {
@@ -12,6 +13,9 @@ try {
   const routes = ['/', '/changelog', ...toolIds.map(id => `/tools/${id}`)]
   let count = 0
   for (const locale of locales) {
+    const dictionary = assetFiles.find(file => file.startsWith(`messages-${locale}-`) && file.endsWith('.js'))
+    if (!dictionary) throw new Error(`Missing browser dictionary chunk: ${locale}`)
+    const preload = `<link rel="modulepreload" crossorigin href="/assets/${dictionary}" />`
     const messages = getMessages(locale)
     const translate = key => {
       const value = key.split('.').reduce((current, name) => current?.[name], messages)
@@ -30,7 +34,7 @@ try {
         .replace(/<html lang="[^"]*">/, `<html lang="${locale}"${locale === 'ar' ? ' dir="rtl"' : ''}>`)
         .replace(/\s*<meta name="(?:description|keywords)"[^>]*>/g, '')
         .replace(/<title>[^<]*<\/title>/, `<title>${htmlEscape(head.title)}</title>`)
-        .replace('</head>', `    ${headHtml}\n  </head>`)
+        .replace('</head>', `    ${preload}\n    ${headHtml}\n  </head>`)
         .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
       const file = url === '/' ? path.join(dist, 'index.html') : path.join(dist, url, 'index.html')
       await fs.mkdir(path.dirname(file), { recursive: true })

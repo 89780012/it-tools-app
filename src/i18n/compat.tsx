@@ -1,21 +1,23 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import enBaseMessages from './messages/en.json'
 import { locales, defaultLocale, type Locale } from './config'
 import { extendMessages, loadAdditionalMessages } from './additions'
 
-const enMessages = extendMessages('en', enBaseMessages)
-
 type Messages = Record<string, unknown>
 type LocaleValue = { locale: Locale; messages: Messages }
-const dictionaryLoaders = import.meta.glob(['./messages/*.json', '!./messages/en.json'], { import: 'default' }) as Record<string, () => Promise<Messages>>
-const LocaleContext = createContext<LocaleValue>({ locale: defaultLocale, messages: enMessages })
+const defaultBase = import.meta.env.SSR || import.meta.env.DEV
+  ? import.meta.glob<Messages>('./messages/en.json', { eager: true, import: 'default' })['./messages/en.json']
+  : undefined
+const defaultMessages = defaultBase && extendMessages(defaultLocale, defaultBase)
+const dictionaryLoaders = import.meta.glob<Messages>('./messages/*.json', { import: 'default' })
+const LocaleContext = createContext<LocaleValue>({ locale: defaultLocale, messages: defaultMessages ?? {} })
 
-const dictionaryCache = new Map<Locale, Messages>([[defaultLocale, enMessages]])
+const dictionaryCache = new Map<Locale, Messages>()
+if (defaultMessages) dictionaryCache.set(defaultLocale, defaultMessages)
 export async function loadLocaleMessages(locale: Locale): Promise<Messages> {
   const cached = dictionaryCache.get(locale)
   if (cached) return cached
   const loader = dictionaryLoaders[`./messages/${locale}.json`]
-  const [base] = await Promise.all([loader ? loader() : Promise.resolve(enBaseMessages), loadAdditionalMessages(locale)])
+  const [base] = await Promise.all([loader(), loadAdditionalMessages(locale)])
   const messages = extendMessages(locale, base)
   dictionaryCache.set(locale, messages)
   return messages
@@ -27,12 +29,14 @@ export function LocaleProvider({ locale, children, initialMessages }: { locale: 
   useEffect(() => {
     if (initialMessages || dictionaryCache.has(locale)) return
     let active = true
-    void loadLocaleMessages(locale).then(messages => { if (active) setLoaded({ locale, messages }) }).catch(() => { if (active) setLoaded({ locale, messages: enMessages }) })
+    void loadLocaleMessages(locale)
+      .catch(() => locale === defaultLocale ? undefined : loadLocaleMessages(defaultLocale).catch(() => undefined))
+      .then(messages => { if (active) setLoaded({ locale, messages }) })
     return () => { active = false }
   }, [locale, initialMessages])
   const messages = providedMessages ?? dictionaryCache.get(locale) ?? (loaded.locale === locale ? loaded.messages : undefined)
-  const value = useMemo(() => ({ locale, messages: messages ?? enMessages }), [locale, messages])
-  return messages ? <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider> : null
+  const value = useMemo(() => messages && { locale, messages }, [locale, messages])
+  return value ? <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider> : null
 }
 
 export function useLocale(): Locale {
