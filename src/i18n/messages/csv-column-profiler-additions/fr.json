@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "csv-column-profiler": {
+      "name": "Analyseur de colonnes CSV",
+      "description": "Repérez les cellules vides, les valeurs distinctes et les répétitions dans chaque colonne d’un CSV ou d’un TSV.",
+      "introduction": "Examinez un export de tableur avant de l’importer dans une base de données ou de le joindre à une autre table. Vérifiez si une clé potentielle se répète et repérez les saisies incohérentes parmi les libellés les plus courants.",
+      "usage": [
+        "Collez un tableau avec une ligne d’en-tête dans Données CSV ou TSV, ou cliquez sur « Charger un exemple ».",
+        "Choisissez le Séparateur utilisé dans le tableau, puis cliquez sur « Analyser les colonnes ».",
+        "Choisissez une Colonne pour voir ses totaux et les valeurs les plus fréquentes. Cliquez sur « Copier » ou « Télécharger » pour exporter le rapport JSON de toutes les colonnes. Utilisez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Qu’est-ce qu’une valeur vide ou répétée ?",
+          "answer": "Une cellule sans contenu ou composée uniquement de caractères d’espacement est vide. La comparaison des valeurs renseignées conserve la casse, les espaces et les zéros initiaux. Trois occurrences d’une même valeur donnent une valeur distincte et deux répétitions."
+        },
+        {
+          "question": "Comment les valeurs les plus fréquentes sont-elles choisies ?",
+          "answer": "Le rapport liste jusqu’à cinq valeurs renseignées par colonne, par fréquence décroissante. En cas d’égalité, la première rencontrée est affichée en premier. Les guillemets aident à repérer les espaces et les sauts de ligne échappés. Le rapport JSON conserve les textes entiers, même si l’aperçu les abrège."
+        },
+        {
+          "question": "Quels formats de tableau sont acceptés ?",
+          "answer": "Utilisez la virgule, le point-virgule ou la tabulation. Les noms d’en-tête doivent être distincts et non vides, et chaque enregistrement doit contenir le même nombre de cellules. Les cellules entre guillemets peuvent contenir des séparateurs ou des sauts de ligne. Les lignes entièrement vides sont ignorées. Un en-tête seul donne des totaux nuls."
+        }
+      ],
+      "meta": {
+        "title": "Analyse des colonnes CSV et contrôle de la qualité des données",
+        "description": "Comptez les cellules vides, les valeurs distinctes et les répétitions par colonne dans un CSV ou un TSV. Consultez les fréquences et exportez le rapport JSON.",
+        "keywords": "analyse de colonnes CSV, qualité des données CSV, TSV, cellules vides, valeurs distinctes, répétitions, fréquences"
+      }
+    }
+  },
+  "csvProfile": {
+    "source": "Données CSV ou TSV",
+    "delimiter": "Séparateur",
+    "comma": "Virgule (,)",
+    "semicolon": "Point-virgule (;)",
+    "tab": "Tabulation (TSV)",
+    "analyze": "Analyser les colonnes",
+    "emptyResult": "Analysez un tableau pour obtenir le profil de ses colonnes.",
+    "column": "Colonne",
+    "filled": "Cellules remplies",
+    "blank": "Cellules vides",
+    "distinct": "Valeurs distinctes",
+    "repeats": "Répétitions",
+    "topValues": "Valeurs les plus fréquentes",
+    "value": "Valeur",
+    "count": "Occurrences",
+    "noValues": "Cette colonne ne contient aucune valeur renseignée.",
+    "report": "Rapport JSON",
+    "summary": "{rows} enregistrements · {columns} colonnes",
+    "hint": "Collez jusqu’à {chars} unités de code UTF-16, {rows} enregistrements et {columns} colonnes.",
+    "errors": {
+      "required": "Collez un tableau ou chargez un exemple.",
+      "textLimit": "La saisie dépasse {chars} unités de code UTF-16.",
+      "syntax": "Vérifiez si des guillemets sont restés ouverts ou si du texte inattendu suit un guillemet fermant.",
+      "shape": "Utilisez des noms de colonne distincts et non vides, ainsi que le même nombre de cellules par enregistrement. Vérifiez le séparateur choisi.",
+      "tableLimit": "Le tableau dépasse {rows} enregistrements ou {columns} colonnes."
+    }
+  }
+}

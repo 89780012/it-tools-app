@@ -17,6 +17,7 @@ const socialPreviewTools = new Set([
   'resistor-color-code-calculator',
   'rc-time-constant-calculator',
   'xml-sitemap-inspector',
+  'csv-column-profiler',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

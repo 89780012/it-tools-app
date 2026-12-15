@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "csv-column-profiler": {
+      "name": "Analizzatore di colonne CSV",
+      "description": "Conta celle vuote, valori distinti e ripetizioni in ciascuna colonna di un CSV o TSV.",
+      "introduction": "Controlla un foglio esportato prima di importarlo in un database o unirlo a un’altra tabella. Verifica se una possibile chiave si ripete ed esamina le etichette più comuni per individuare inserimenti incoerenti.",
+      "usage": [
+        "Incolla una tabella con intestazioni in Dati CSV o TSV oppure seleziona «Carica esempio».",
+        "Scegli il Separatore usato nella tabella e seleziona «Analizza colonne».",
+        "Scegli una Colonna per vedere i conteggi e i valori più frequenti. Usa «Copia» o «Scarica» per esportare il report JSON di tutte le colonne. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quali celle risultano vuote o ripetute?",
+          "answer": "Sono vuote le celle senza contenuto o con soli caratteri di spaziatura. Il confronto tra valori compilati conserva maiuscole, minuscole, spazi e zeri iniziali. Se un valore è presente tre volte, conta come un valore distinto e due ripetizioni."
+        },
+        {
+          "question": "Come vengono scelti i valori più frequenti?",
+          "answer": "Il report elenca fino a cinque valori non vuoti per colonna in ordine di frequenza decrescente. A parità di frequenza conta il primo incontro nella tabella. Le virgolette aiutano a distinguere spazi e sequenze di escape per gli a capo. Il report JSON conserva per intero anche i testi abbreviati nell’anteprima."
+        },
+        {
+          "question": "Quali formati di tabella sono supportati?",
+          "answer": "Puoi usare virgole, punti e virgola o tabulazioni. Le intestazioni devono avere nomi distinti e non vuoti. Tutti i record devono contenere lo stesso numero di celle. I campi tra virgolette possono contenere separatori e ritorni a capo. Le righe completamente vuote vengono ignorate. Con le sole intestazioni i conteggi sono zero."
+        }
+      ],
+      "meta": {
+        "title": "Analisi delle colonne CSV e controllo della qualità dei dati",
+        "description": "Trova celle vuote, valori distinti e ripetizioni in ogni colonna di un CSV o TSV. Controlla le frequenze nel browser ed esporta un report JSON.",
+        "keywords": "analizzatore colonne CSV, qualità dei dati, TSV, celle vuote, valori distinti, duplicati, frequenze"
+      }
+    }
+  },
+  "csvProfile": {
+    "source": "Dati CSV o TSV",
+    "delimiter": "Separatore",
+    "comma": "Virgola (,)",
+    "semicolon": "Punto e virgola (;)",
+    "tab": "Tabulazione (TSV)",
+    "analyze": "Analizza colonne",
+    "emptyResult": "Analizza una tabella per vedere il profilo delle colonne.",
+    "column": "Colonna",
+    "filled": "Celle compilate",
+    "blank": "Celle vuote",
+    "distinct": "Valori distinti",
+    "repeats": "Ripetizioni",
+    "topValues": "Valori più frequenti",
+    "value": "Valore",
+    "count": "Occorrenze",
+    "noValues": "La colonna non contiene valori compilati.",
+    "report": "Report JSON",
+    "summary": "{rows} record di dati · {columns} colonne",
+    "hint": "Incolla fino a {chars} unità di codice UTF-16, {rows} record di dati e {columns} colonne.",
+    "errors": {
+      "required": "Incolla una tabella o carica l’esempio.",
+      "textLimit": "L’input supera {chars} unità di codice UTF-16.",
+      "syntax": "Verifica se mancano virgolette di chiusura o se sono seguite da testo inatteso.",
+      "shape": "Usa intestazioni distinte e non vuote e lo stesso numero di celle per record. Verifica il separatore scelto.",
+      "tableLimit": "La tabella supera {rows} record di dati o {columns} colonne."
+    }
+  }
+}

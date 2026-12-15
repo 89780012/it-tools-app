@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "csv-column-profiler": {
+      "name": "CSV Column Profiler",
+      "description": "Check every column in CSV or TSV for blanks, distinct values and repeats.",
+      "introduction": "Profile a spreadsheet export before importing it into a database or joining it with another table. Check whether a candidate key repeats and review the most common labels to spot inconsistent data entry.",
+      "usage": [
+        "Paste a table with a header row into CSV or TSV data, or select Load example.",
+        "Choose the Separator used in the table and select Analyze columns.",
+        "Choose a Column to see its counts and most frequent values. Use Copy or Download to export the JSON report for all columns. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "What does the tool count as blank or repeated?",
+          "answer": "Empty cells and cells containing only whitespace are blank. For filled cells, the comparison preserves case, spaces and leading zeros. If the same value appears three times, the first appearance contributes one distinct value and the next two add two repeat occurrences."
+        },
+        {
+          "question": "How are the most frequent values chosen?",
+          "answer": "The report includes up to five filled values per column. Higher counts come first. Tied values appear in the order they first occurred. Values are shown in quotes so you can see spaces and escaped line breaks. Long labels may be shortened in the preview. The JSON report preserves them in full."
+        },
+        {
+          "question": "What table format is supported?",
+          "answer": "Use commas, semicolons or tabs. Provide a header row with nonblank, distinct names and the same number of cells in each record. Quoted cells may contain separators and line breaks. Entirely empty lines are ignored. A header with no records produces zero counts."
+        }
+      ],
+      "meta": {
+        "title": "CSV Column Profiler and Data Quality Checker",
+        "description": "Check blank, distinct and repeated values by column in pasted CSV or TSV. Review value frequencies in your browser and export a JSON report.",
+        "keywords": "CSV column profiler, CSV data quality, TSV, blank cells, distinct values, repeated values, frequency counts"
+      }
+    }
+  },
+  "csvProfile": {
+    "source": "CSV or TSV data",
+    "delimiter": "Separator",
+    "comma": "Comma (,)",
+    "semicolon": "Semicolon (;)",
+    "tab": "Tab (TSV)",
+    "analyze": "Analyze columns",
+    "emptyResult": "Analyze a table to see the column profile.",
+    "column": "Column",
+    "filled": "Filled cells",
+    "blank": "Blank cells",
+    "distinct": "Distinct values",
+    "repeats": "Repeat occurrences",
+    "topValues": "Most frequent values",
+    "value": "Value",
+    "count": "Count",
+    "noValues": "This column has no filled values.",
+    "report": "JSON report",
+    "summary": "{rows} data records · {columns} columns",
+    "hint": "Paste up to {chars} UTF-16 code units, {rows} data records and {columns} columns.",
+    "errors": {
+      "required": "Paste a table or load the example.",
+      "textLimit": "The input exceeds {chars} UTF-16 code units.",
+      "syntax": "Check for unclosed quotes or unexpected text after a closing quote.",
+      "shape": "Use nonblank, distinct column names and the same number of cells in every record. Check the selected separator.",
+      "tableLimit": "The table exceeds {rows} data records or {columns} columns."
+    }
+  }
+}

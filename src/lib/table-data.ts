@@ -8,6 +8,8 @@ export interface DataTable {
   columns: string[]
   rows: string[][]
 }
+export const tableColumnLimit = 200
+
 export function parseTable(input: string, delimiter = ''): DataTable {
   if (input.length > 5_000_000) throw new Error('tooLarge')
   if (delimiter && (delimiter.length !== 1 || /["\r\n]/.test(delimiter)))
@@ -25,7 +27,7 @@ export function parseTable(input: string, delimiter = ''): DataTable {
       cursor = result.meta.cursor
       // Ignore physical blank lines, but retain quoted empty and whitespace records.
       if (/^(?:\r\n|\r|\n)?$/.test(raw)) return
-      if (data.length >= 50_001 || result.data.length > 200)
+      if (data.length >= 50_001 || result.data.length > tableColumnLimit)
         throw new Error('tooLarge')
       data.push(result.data)
     },
@@ -38,13 +40,13 @@ export function parseTable(input: string, delimiter = ''): DataTable {
     rows.some((row) => row.length !== columns.length)
   )
     throw new Error('columns')
-  if (rows.length > 50_000 || columns.length > 200) throw new Error('tooLarge')
+  if (rows.length > 50_000 || columns.length > tableColumnLimit) throw new Error('tooLarge')
   return { columns, rows }
 }
 export function mergeTables(tables: DataTable[]): DataTable {
   if (!tables.length) throw new Error('invalid')
   const columns = [...new Set(tables.flatMap((table) => table.columns))]
-  if (columns.length > 200) throw new Error('tooLarge')
+  if (columns.length > tableColumnLimit) throw new Error('tooLarge')
   const rows = tables.flatMap((table) => {
     const indices = columns.map((name) => table.columns.indexOf(name))
     return table.rows.map((row) =>

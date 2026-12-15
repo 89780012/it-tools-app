@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "csv-column-profiler": {
+      "name": "CSV-Spaltenanalyse",
+      "description": "Ermittle leere Zellen, unterschiedliche Werte und Wiederholungen je CSV- oder TSV-Spalte.",
+      "introduction": "Prüfe einen Tabellenexport vor dem Import in eine Datenbank oder vor dem Verknüpfen mit einer anderen Tabelle. So erkennst du doppelte Werte in möglichen Schlüsselspalten und uneinheitliche Schreibweisen in häufigen Kategorien.",
+      "usage": [
+        "Füge eine Tabelle mit Kopfzeile in CSV- oder TSV-Daten ein oder wähle „Beispiel laden“.",
+        "Wähle das Trennzeichen der Tabelle und klicke auf „Spalten analysieren“.",
+        "Wähle unter Spalte aus, welche Zählwerte und häufigen Werte du sehen möchtest. Über „Kopieren“ oder „Herunterladen“ exportierst du den JSON-Bericht für alle Spalten. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Was zählt als leer oder wiederholt?",
+          "answer": "Zellen ohne Inhalt oder mit ausschließlich Leerraum zählen als leer. Bei befüllten Zellen bleiben Groß- und Kleinschreibung, Leerzeichen und führende Nullen erhalten. Ein dreimal vorkommender Wert zählt als ein unterschiedlicher Wert und zwei Wiederholungen."
+        },
+        {
+          "question": "Wie werden die häufigsten Werte ausgewählt?",
+          "answer": "Der Bericht enthält bis zu fünf befüllte Werte je Spalte, nach Häufigkeit absteigend sortiert. Bei Gleichstand entscheidet das erste Vorkommen. Die Darstellung in Anführungszeichen macht Leerzeichen und maskierte Zeilenumbrüche erkennbar. Der JSON-Bericht enthält auch in der Vorschau gekürzte Texte in voller Länge."
+        },
+        {
+          "question": "Welches Tabellenformat wird unterstützt?",
+          "answer": "Verwende Kommas, Semikolons oder Tabs als Trennzeichen. Die Kopfzeile braucht eindeutige, nicht leere Namen. Jeder Datensatz muss gleich viele Zellen haben. In Anführungszeichen gesetzte Felder dürfen Trennzeichen und Zeilenumbrüche enthalten. Ganz leere Zeilen werden übersprungen. Eine reine Kopfzeile ergibt überall null."
+        }
+      ],
+      "meta": {
+        "title": "CSV-Spaltenanalyse für Datenqualität und Häufigkeiten",
+        "description": "Prüfe eingefügte CSV- oder TSV-Daten je Spalte auf leere Zellen, unterschiedliche Werte und Wiederholungen. Häufigkeiten ansehen und JSON-Bericht exportieren.",
+        "keywords": "CSV-Spaltenanalyse, Datenqualität, TSV, leere Zellen, unterschiedliche Werte, Dubletten, Häufigkeiten"
+      }
+    }
+  },
+  "csvProfile": {
+    "source": "CSV- oder TSV-Daten",
+    "delimiter": "Trennzeichen",
+    "comma": "Komma (,)",
+    "semicolon": "Semikolon (;)",
+    "tab": "Tabulator (TSV)",
+    "analyze": "Spalten analysieren",
+    "emptyResult": "Analysiere eine Tabelle, um die Spaltenübersicht zu sehen.",
+    "column": "Spalte",
+    "filled": "Befüllte Zellen",
+    "blank": "Leere Zellen",
+    "distinct": "Unterschiedliche Werte",
+    "repeats": "Wiederholungen",
+    "topValues": "Häufigste Werte",
+    "value": "Wert",
+    "count": "Anzahl",
+    "noValues": "Diese Spalte enthält keine befüllten Zellen.",
+    "report": "JSON-Bericht",
+    "summary": "{rows} Datensätze · {columns} Spalten",
+    "hint": "Füge bis zu {chars} UTF-16-Codeeinheiten, {rows} Datensätze und {columns} Spalten ein.",
+    "errors": {
+      "required": "Füge eine Tabelle ein oder lade das Beispiel.",
+      "textLimit": "Die Eingabe überschreitet {chars} UTF-16-Codeeinheiten.",
+      "syntax": "Prüfe, ob schließende Anführungszeichen fehlen oder darauf unerwarteter Text folgt.",
+      "shape": "Verwende eindeutige, nicht leere Spaltennamen und gleich viele Zellen je Datensatz. Prüfe das gewählte Trennzeichen.",
+      "tableLimit": "Die Tabelle überschreitet {rows} Datensätze oder {columns} Spalten."
+    }
+  }
+}

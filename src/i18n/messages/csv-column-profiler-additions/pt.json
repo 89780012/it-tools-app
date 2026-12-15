@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "csv-column-profiler": {
+      "name": "Analisador de colunas CSV",
+      "description": "Verifica células vazias, valores distintos e repetições em cada coluna de um CSV ou TSV.",
+      "introduction": "Examine uma exportação de uma folha de cálculo antes de a importar para uma base de dados ou cruzar com outra tabela. Verifique se uma possível chave se repete e reveja as categorias mais comuns para detetar diferenças na introdução dos dados.",
+      "usage": [
+        "Cole uma tabela com uma linha de cabeçalho em Dados CSV ou TSV ou escolha «Carregar exemplo».",
+        "Escolha o Separador da tabela e selecione «Analisar colunas».",
+        "Escolha uma Coluna para ver as contagens e os valores mais frequentes. Use «Copiar» ou «Transferir» para exportar o relatório JSON de todas as colunas. Selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "O que conta como valor vazio ou repetido?",
+          "answer": "As células sem conteúdo ou preenchidas apenas com caracteres de espaço em branco contam como vazias. A comparação dos valores preenchidos distingue maiúsculas de minúsculas e preserva espaços e zeros à esquerda. Um valor que ocorre três vezes conta como um valor distinto e duas repetições."
+        },
+        {
+          "question": "Como são escolhidos os valores mais frequentes?",
+          "answer": "O relatório lista até cinco valores preenchidos por coluna por ordem decrescente de frequência. Em caso de empate, vem primeiro o valor que apareceu mais cedo. As aspas ajudam a identificar espaços e quebras de linha representadas por sequências de escape. O relatório JSON conserva os textos completos, mesmo quando são abreviados na pré-visualização."
+        },
+        {
+          "question": "Que formato de tabela é aceite?",
+          "answer": "Use vírgulas, ponto e vírgula ou tabulações. Os nomes das colunas no cabeçalho devem ser distintos e não vazios. Todos os registos devem ter o mesmo número de células. Os campos entre aspas podem conter separadores e quebras de linha. As linhas totalmente vazias são ignoradas. Uma tabela só com o cabeçalho tem contagens a zero."
+        }
+      ],
+      "meta": {
+        "title": "Analisador de colunas CSV e qualidade dos dados",
+        "description": "Conte células vazias, valores distintos e repetições por coluna em dados CSV ou TSV. Consulte as frequências no navegador e exporte um relatório JSON.",
+        "keywords": "analisador de colunas CSV, qualidade dos dados CSV, TSV, células vazias, valores distintos, duplicados, frequências"
+      }
+    }
+  },
+  "csvProfile": {
+    "source": "Dados CSV ou TSV",
+    "delimiter": "Separador",
+    "comma": "Vírgula (,)",
+    "semicolon": "Ponto e vírgula (;)",
+    "tab": "Tabulação (TSV)",
+    "analyze": "Analisar colunas",
+    "emptyResult": "Analise uma tabela para ver o perfil das colunas.",
+    "column": "Coluna",
+    "filled": "Células preenchidas",
+    "blank": "Células vazias",
+    "distinct": "Valores distintos",
+    "repeats": "Repetições",
+    "topValues": "Valores mais frequentes",
+    "value": "Valor",
+    "count": "Ocorrências",
+    "noValues": "Esta coluna não tem valores preenchidos.",
+    "report": "Relatório JSON",
+    "summary": "{rows} registos de dados · {columns} colunas",
+    "hint": "Cole até {chars} unidades de código UTF-16, {rows} registos de dados e {columns} colunas.",
+    "errors": {
+      "required": "Cole uma tabela ou carregue o exemplo.",
+      "textLimit": "A entrada ultrapassa {chars} unidades de código UTF-16.",
+      "syntax": "Verifique se faltam aspas de fecho ou se há texto inesperado depois delas.",
+      "shape": "Use nomes de coluna distintos e não vazios, com o mesmo número de células em cada registo. Verifique o separador escolhido.",
+      "tableLimit": "A tabela ultrapassa {rows} registos de dados ou {columns} colunas."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "csv-column-profiler": {
+      "name": "Analizador de columnas CSV",
+      "description": "Detecta celdas vacías, valores distintos y repeticiones en cada columna de un CSV o TSV.",
+      "introduction": "Revisa una exportación de tu hoja de cálculo antes de importarla a una base de datos o cruzarla con otra tabla. Comprueba si una posible clave se repite y revisa los valores más comunes para detectar inconsistencias de captura.",
+      "usage": [
+        "Pega una tabla con encabezados en Datos CSV o TSV, o pulsa Cargar ejemplo.",
+        "Elige el Separador de la tabla y pulsa Analizar columnas.",
+        "Elige una Columna para consultar los recuentos y los valores más frecuentes. Pulsa Copiar o Descargar para exportar el informe JSON de toda la tabla. Usa Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué se considera vacío o repetido?",
+          "answer": "Las celdas sin contenido o con solo caracteres de espacio en blanco se cuentan como vacías. Los valores no vacíos se comparan conservando mayúsculas, espacios y ceros iniciales. Un valor que aparece tres veces suma un valor distinto y dos repeticiones."
+        },
+        {
+          "question": "¿Cómo se eligen los valores más frecuentes?",
+          "answer": "El informe incluye hasta cinco valores no vacíos por columna, ordenados por frecuencia. En caso de empate, aparece primero el valor que se encontró antes. Las comillas ayudan a distinguir espacios y saltos de línea escapados. El informe JSON conserva los textos completos aunque se recorten en la vista previa."
+        },
+        {
+          "question": "¿Qué formato admite la tabla?",
+          "answer": "Puedes usar comas, punto y coma o tabulaciones. La fila de encabezados debe tener nombres distintos y no vacíos, y todos los registros deben tener el mismo número de celdas. Los campos entre comillas admiten separadores y saltos de línea. Las líneas totalmente vacías se ignoran. Con solo encabezados, los recuentos dan cero."
+        }
+      ],
+      "meta": {
+        "title": "Analizador de columnas y calidad de datos CSV",
+        "description": "Cuenta celdas vacías, valores distintos y repeticiones por columna en archivos CSV o TSV pegados. Revisa las frecuencias y exporta un informe JSON.",
+        "keywords": "analizador CSV, perfil de columnas CSV, calidad de datos, TSV, celdas vacías, valores distintos, duplicados, frecuencia"
+      }
+    }
+  },
+  "csvProfile": {
+    "source": "Datos CSV o TSV",
+    "delimiter": "Separador",
+    "comma": "Coma (,)",
+    "semicolon": "Punto y coma (;)",
+    "tab": "Tabulación (TSV)",
+    "analyze": "Analizar columnas",
+    "emptyResult": "Analiza una tabla para consultar el perfil de sus columnas.",
+    "column": "Columna",
+    "filled": "Celdas con datos",
+    "blank": "Celdas vacías",
+    "distinct": "Valores distintos",
+    "repeats": "Repeticiones",
+    "topValues": "Valores más frecuentes",
+    "value": "Valor",
+    "count": "Frecuencia",
+    "noValues": "Esta columna no contiene valores no vacíos.",
+    "report": "Informe JSON",
+    "summary": "{rows} registros de datos · {columns} columnas",
+    "hint": "Pega hasta {chars} unidades de código UTF-16, {rows} registros de datos y {columns} columnas.",
+    "errors": {
+      "required": "Pega una tabla o carga el ejemplo.",
+      "textLimit": "La entrada supera {chars} unidades de código UTF-16.",
+      "syntax": "Comprueba si faltan comillas de cierre o si hay texto inesperado después de ellas.",
+      "shape": "Usa nombres de columna distintos y no vacíos, y el mismo número de celdas por registro. Revisa el separador seleccionado.",
+      "tableLimit": "La tabla supera {rows} registros de datos o {columns} columnas."
+    }
+  }
+}

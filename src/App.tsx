@@ -39,6 +39,11 @@ function SeoMetadata({ page, toolId, locale }: { page: string; toolId?: string; 
   return null
 }
 
+function ToolLoading() {
+  const t = useTranslations('workbench')
+  return <p role="status" className="p-8 text-muted-foreground">{t('loadingTool')}</p>
+}
+
 export function LocalizedApp({ initialMessages, toolComponent }: { initialMessages?: Record<string, unknown>; toolComponent?: React.ComponentType } = {}) {
   const location = useLocation()
   const navigate = useNavigate()
@@ -55,7 +60,7 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
     : route.page === 'changelog'
       ? <Changelog />
       : validTool
-        ? <Suspense fallback={<div className="p-8 text-muted-foreground">Loading tool…</div>}><ToolPage /></Suspense>
+        ? <Suspense fallback={<ToolLoading />}><ToolPage /></Suspense>
         : <NotFound onHome={() => navigate('/')} />
 
   useEffect(() => {
