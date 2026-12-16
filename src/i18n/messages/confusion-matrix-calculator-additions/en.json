@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "confusion-matrix-calculator": {
+      "name": "Confusion Matrix Calculator",
+      "description": "Build a binary confusion matrix from four counts and calculate accuracy, precision, recall, specificity, F1 and balanced accuracy.",
+      "introduction": "Use the outcome counts from a labeled test set to review a classifier such as a spam filter. Choose the positive class consistently before entering the counts. If most samples belong to one class, compare balanced accuracy with overall accuracy to see how the classifier performs across both classes.",
+      "usage": [
+        "Enter True positives (TP), False negatives (FN), False positives (FP) and True negatives (TN), or click Load example.",
+        "Click Calculate metrics to see the Confusion matrix, its row and column totals, and the Classification metrics.",
+        "Use Copy or Download under JSON report to save the result. Use Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "Which counts go in the rows and columns?",
+          "answer": "Rows use the actual class and columns use the predicted class. An actual positive predicted as negative is a false negative. An actual negative predicted as positive is a false positive."
+        },
+        {
+          "question": "When is a metric undefined?",
+          "answer": "A ratio is undefined when its denominator is zero. For example, precision is undefined with no predicted positives, and recall is undefined with no actual positives. Balanced accuracy requires both recall and specificity."
+        },
+        {
+          "question": "How is the JSON report different from the percentages on screen?",
+          "answer": "The display rounds percentages to at most two decimal places. The report contains counts, totals and metric values as fractions from 0 to 1 before display rounding. Undefined metrics use null."
+        }
+      ],
+      "meta": {
+        "title": "Binary Confusion Matrix Calculator with F1 and Balanced Accuracy",
+        "description": "Enter true positives, false negatives, false positives and true negatives. Review the confusion matrix, precision, recall, specificity and F1, then export the metrics as JSON.",
+        "keywords": "confusion matrix, binary classification, accuracy, precision recall, sensitivity, specificity, F1 score, balanced accuracy, TP TN FP FN"
+      }
+    }
+  },
+  "confusionMatrix": {
+    "counts": {
+      "truePositive": "True positives (TP)",
+      "falseNegative": "False negatives (FN)",
+      "falsePositive": "False positives (FP)",
+      "trueNegative": "True negatives (TN)"
+    },
+    "countHint": "Enter whole counts from 0 to 1,000,000,000 without grouping separators.",
+    "calculate": "Calculate metrics",
+    "empty": "Enter all four counts to build the matrix.",
+    "ready": "Matrix and metrics calculated.",
+    "matrix": "Confusion matrix",
+    "actualPositive": "Actual positive",
+    "actualNegative": "Actual negative",
+    "predictedPositive": "Predicted positive",
+    "predictedNegative": "Predicted negative",
+    "total": "Total",
+    "metricsHeading": "Classification metrics",
+    "undefinedMetric": "Undefined",
+    "report": "JSON report",
+    "metrics": {
+      "accuracy": "Accuracy",
+      "precision": "Precision",
+      "recall": "Recall",
+      "specificity": "Specificity",
+      "f1": "F1 score",
+      "balancedAccuracy": "Balanced accuracy"
+    },
+    "errors": {
+      "invalidCount": "Enter a whole number from 0 to 1,000,000,000 without grouping separators.",
+      "emptyMatrix": "Enter at least one count greater than zero."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "confusion-matrix-calculator": {
+      "name": "Konfusionsmatrix-Rechner",
+      "description": "Erstelle aus vier Häufigkeiten eine binäre Konfusionsmatrix und berechne Genauigkeit, Präzision, Sensitivität, Spezifität, F1-Wert und ausgewogene Genauigkeit.",
+      "introduction": "Bewerte einen Klassifikator wie einen Spamfilter anhand eines beschrifteten Testdatensatzes. Lege vor der Eingabe fest, welche Klasse als positiv gilt. Ist eine Klasse deutlich häufiger, vergleiche die ausgewogene Genauigkeit mit der Gesamtgenauigkeit, um die Leistung in beiden Klassen einzuschätzen.",
+      "usage": [
+        "Gib Richtig positiv (TP), Falsch negativ (FN), Falsch positiv (FP) und Richtig negativ (TN) ein oder wähle „Beispiel laden“.",
+        "Klicke auf „Kennzahlen berechnen“, um die Konfusionsmatrix, ihre Zeilen- und Spaltensummen und die Klassifikationskennzahlen zu sehen.",
+        "Speichere das Ergebnis unter „JSON-Bericht“ mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wofür stehen die Zeilen und Spalten der Konfusionsmatrix?",
+          "answer": "Zeilen geben die tatsächliche Klasse an, Spalten die vorhergesagte Klasse. Ein positiver Fall mit negativer Vorhersage ist falsch negativ. Ein negativer Fall mit positiver Vorhersage ist falsch positiv."
+        },
+        {
+          "question": "Wann ist eine Kennzahl nicht definiert?",
+          "answer": "Eine Quote ist nicht definiert, wenn ihr Nenner null ist. Ohne positive Vorhersagen ist zum Beispiel die Präzision nicht definiert, ohne tatsächlich positive Fälle die Sensitivität. Für die ausgewogene Genauigkeit müssen Sensitivität und Spezifität definiert sein."
+        },
+        {
+          "question": "Wie unterscheidet sich der JSON-Bericht von der Prozentanzeige?",
+          "answer": "Die Anzeige rundet Prozentwerte auf höchstens zwei Nachkommastellen. Der Bericht enthält Häufigkeiten, Summen und Kennzahlen als Anteile zwischen 0 und 1 vor dieser Rundung. Nicht definierte Kennzahlen erscheinen als null."
+        }
+      ],
+      "meta": {
+        "title": "Rechner für binäre Konfusionsmatrix, F1-Wert und ausgewogene Genauigkeit",
+        "description": "Gib die Häufigkeiten richtig und falsch klassifizierter Fälle ein. Prüfe Konfusionsmatrix, Präzision, Sensitivität, Spezifität und F1-Wert und exportiere die Ergebnisse als JSON.",
+        "keywords": "Konfusionsmatrix, Wahrheitsmatrix, binäre Klassifikation, Genauigkeit, Präzision, Trefferquote, Sensitivität, Spezifität, F1-Wert, ausgewogene Genauigkeit"
+      }
+    }
+  },
+  "confusionMatrix": {
+    "counts": {
+      "truePositive": "Richtig positiv (TP)",
+      "falseNegative": "Falsch negativ (FN)",
+      "falsePositive": "Falsch positiv (FP)",
+      "trueNegative": "Richtig negativ (TN)"
+    },
+    "countHint": "Gib ganze Zahlen von 0 bis 1 Milliarde ohne Tausendertrennzeichen ein.",
+    "calculate": "Kennzahlen berechnen",
+    "empty": "Gib alle vier Häufigkeiten ein, um die Matrix zu erstellen.",
+    "ready": "Matrix und Kennzahlen berechnet.",
+    "matrix": "Konfusionsmatrix",
+    "actualPositive": "Tatsächlich positiv",
+    "actualNegative": "Tatsächlich negativ",
+    "predictedPositive": "Positiv vorhergesagt",
+    "predictedNegative": "Negativ vorhergesagt",
+    "total": "Summe",
+    "metricsHeading": "Klassifikationskennzahlen",
+    "undefinedMetric": "Nicht definiert",
+    "report": "JSON-Bericht",
+    "metrics": {
+      "accuracy": "Genauigkeit",
+      "precision": "Präzision",
+      "recall": "Sensitivität",
+      "specificity": "Spezifität",
+      "f1": "F1-Wert",
+      "balancedAccuracy": "Ausgewogene Genauigkeit"
+    },
+    "errors": {
+      "invalidCount": "Gib eine ganze Zahl von 0 bis 1 Milliarde ohne Tausendertrennzeichen ein.",
+      "emptyMatrix": "Mindestens eine Häufigkeit muss größer als null sein."
+    }
+  }
+}

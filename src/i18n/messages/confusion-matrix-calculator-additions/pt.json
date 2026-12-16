@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "confusion-matrix-calculator": {
+      "name": "Calculadora de matriz de confusão",
+      "description": "Crie uma matriz de confusão binária a partir de quatro contagens e calcule a exatidão, a precisão, a sensibilidade, a especificidade, a pontuação F1 e a exatidão equilibrada.",
+      "introduction": "Avalie um classificador, como um filtro de spam, com os resultados de um conjunto de teste rotulado. Defina a classe positiva antes de inserir as contagens. Se uma classe for muito mais frequente, compare a exatidão equilibrada com a global para avaliar o desempenho nas duas classes.",
+      "usage": [
+        "Preencha Verdadeiros positivos (TP), Falsos negativos (FN), Falsos positivos (FP) e Verdadeiros negativos (TN) ou selecione «Carregar exemplo».",
+        "Selecione «Calcular métricas» para ver a matriz de confusão, os totais de linhas e colunas e as métricas de classificação.",
+        "Em «Relatório JSON», selecione «Copiar» ou «Transferir» para guardar o resultado. Selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "O que representam as linhas e as colunas da matriz?",
+          "answer": "As linhas indicam a classe real e as colunas, a classe prevista. Um positivo real previsto como negativo é um falso negativo. Um negativo real previsto como positivo é um falso positivo."
+        },
+        {
+          "question": "Quando é que uma métrica fica indefinida?",
+          "answer": "Uma proporção fica indefinida quando o denominador é zero. Por exemplo, sem previsões positivas não há precisão e sem positivos reais não há sensibilidade. A exatidão equilibrada requer que a sensibilidade e a especificidade estejam definidas."
+        },
+        {
+          "question": "Qual é a diferença entre o relatório JSON e as percentagens apresentadas?",
+          "answer": "As percentagens são arredondadas a, no máximo, duas casas decimais. O relatório contém as contagens, os totais e as métricas em proporções de 0 a 1 antes desse arredondamento. As métricas indefinidas aparecem como null."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de matriz de confusão binária, F1 e exatidão equilibrada",
+        "description": "Introduza os verdadeiros e falsos positivos e negativos. Analise a matriz de confusão, a precisão, a sensibilidade, a especificidade e F1 e exporte o relatório JSON.",
+        "keywords": "matriz de confusão, classificação binária, exatidão, acurácia, precisão, sensibilidade, revocação, especificidade, pontuação F1, exatidão equilibrada"
+      }
+    }
+  },
+  "confusionMatrix": {
+    "counts": {
+      "truePositive": "Verdadeiros positivos (TP)",
+      "falseNegative": "Falsos negativos (FN)",
+      "falsePositive": "Falsos positivos (FP)",
+      "trueNegative": "Verdadeiros negativos (TN)"
+    },
+    "countHint": "Introduza números inteiros de 0 a mil milhões, sem separadores de milhares.",
+    "calculate": "Calcular métricas",
+    "empty": "Preencha as quatro contagens para criar a matriz.",
+    "ready": "Matriz e métricas calculadas.",
+    "matrix": "Matriz de confusão",
+    "actualPositive": "Positivo real",
+    "actualNegative": "Negativo real",
+    "predictedPositive": "Positivo previsto",
+    "predictedNegative": "Negativo previsto",
+    "total": "Total",
+    "metricsHeading": "Métricas de classificação",
+    "undefinedMetric": "Indefinida",
+    "report": "Relatório JSON",
+    "metrics": {
+      "accuracy": "Exatidão",
+      "precision": "Precisão",
+      "recall": "Sensibilidade",
+      "specificity": "Especificidade",
+      "f1": "Pontuação F1",
+      "balancedAccuracy": "Exatidão equilibrada"
+    },
+    "errors": {
+      "invalidCount": "Introduza um número inteiro de 0 a mil milhões, sem separadores de milhares.",
+      "emptyMatrix": "Pelo menos uma contagem tem de ser maior do que zero."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'confusion-matrix-calculator': 'confusion matrix binary classifier classification metrics precision recall sensitivity specificity true positive false positive TP FP FN TN F1 score balanced accuracy 二分类混淆矩阵 精确率 召回率 灵敏度 特异度 平衡准确率',
   'loan-amortization-calculator': 'loan amortization schedule fixed rate monthly payment repayment installment EMI mortgage principal interest 贷款月供 等额本息 还款计划 房贷 车贷 贷款利息 本金余额',
   'break-even-calculator': 'break even point sales volume fixed costs contribution margin cost volume profit CVP target profit 盈亏平衡 损益平衡 保本销量 边际贡献 目标利润 固定成本',
   'sla-availability-calculator': 'SLA SLO site reliability uptime downtime budget error budget outage monthly availability service level agreement 可用率 在线率 停机预算 服务等级协议 故障时间',
@@ -338,6 +339,7 @@ const workflows = [
   ['sla-availability-calculator', 'date-duration-calculator', 'iso-duration-converter', 'time-converter', 'linux-log-helper'],
   ['break-even-calculator', 'unit-price-comparator', 'weighted-average-calculator', 'csv-table-editor'],
   ['loan-amortization-calculator', 'break-even-calculator', 'csv-table-editor'],
+  ['confusion-matrix-calculator', 'csv-pivot-table', 'csv-join', 'csv-column-profiler', 'csv-table-editor', 'descriptive-statistics', 'linear-regression-calculator'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

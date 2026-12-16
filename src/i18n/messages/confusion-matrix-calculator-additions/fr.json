@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "confusion-matrix-calculator": {
+      "name": "Calculateur de matrice de confusion",
+      "description": "Construisez une matrice de confusion binaire à partir de quatre effectifs et calculez l’exactitude, la précision, le rappel, la spécificité, le score F1 et l’exactitude équilibrée.",
+      "introduction": "Évaluez un classificateur comme un filtre antispam à partir des résultats d’un jeu de test annoté. Définissez la classe positive avant de relever les effectifs. Si une classe domine, comparez l’exactitude équilibrée à l’exactitude globale pour tenir compte des performances sur les deux classes.",
+      "usage": [
+        "Renseignez Vrais positifs (TP), Faux négatifs (FN), Faux positifs (FP) et Vrais négatifs (TN), ou cliquez sur « Charger un exemple ».",
+        "Cliquez sur « Calculer les métriques » pour consulter la matrice de confusion, les totaux par ligne et par colonne et les métriques de classification.",
+        "Dans « Rapport JSON », utilisez « Copier » ou « Télécharger » pour enregistrer le résultat. Cliquez sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Que représentent les lignes et les colonnes de la matrice ?",
+          "answer": "Les lignes indiquent la classe réelle et les colonnes la classe prédite. Un positif réel prédit comme négatif est un faux négatif. Un négatif réel prédit comme positif est un faux positif."
+        },
+        {
+          "question": "Quand une métrique est-elle indéfinie ?",
+          "answer": "Une proportion est indéfinie si son dénominateur est nul. C’est le cas de la précision sans prédiction positive, ou du rappel sans positif réel. L’exactitude équilibrée demande un rappel et une spécificité tous deux définis."
+        },
+        {
+          "question": "En quoi le rapport JSON diffère-t-il des pourcentages affichés ?",
+          "answer": "L’affichage arrondit les pourcentages à deux décimales au maximum. Le rapport contient les effectifs, les totaux et les métriques exprimées en proportions de 0 à 1 avant cet arrondi. Une métrique indéfinie vaut null."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur de matrice de confusion binaire, score F1 et exactitude équilibrée",
+        "description": "Saisissez les vrais et faux positifs et négatifs. Examinez la matrice, la précision, le rappel, la spécificité et le score F1, puis exportez le rapport JSON.",
+        "keywords": "matrice de confusion, classification binaire, exactitude, précision, rappel, sensibilité, spécificité, score F1, exactitude équilibrée"
+      }
+    }
+  },
+  "confusionMatrix": {
+    "counts": {
+      "truePositive": "Vrais positifs (TP)",
+      "falseNegative": "Faux négatifs (FN)",
+      "falsePositive": "Faux positifs (FP)",
+      "trueNegative": "Vrais négatifs (TN)"
+    },
+    "countHint": "Saisissez des entiers de 0 à 1 milliard, sans séparateur de milliers.",
+    "calculate": "Calculer les métriques",
+    "empty": "Renseignez les quatre effectifs pour construire la matrice.",
+    "ready": "Matrice et métriques calculées.",
+    "matrix": "Matrice de confusion",
+    "actualPositive": "Positif réel",
+    "actualNegative": "Négatif réel",
+    "predictedPositive": "Positif prédit",
+    "predictedNegative": "Négatif prédit",
+    "total": "Total",
+    "metricsHeading": "Métriques de classification",
+    "undefinedMetric": "Indéfinie",
+    "report": "Rapport JSON",
+    "metrics": {
+      "accuracy": "Exactitude",
+      "precision": "Précision",
+      "recall": "Rappel",
+      "specificity": "Spécificité",
+      "f1": "Score F1",
+      "balancedAccuracy": "Exactitude équilibrée"
+    },
+    "errors": {
+      "invalidCount": "Saisissez un entier de 0 à 1 milliard, sans séparateur de milliers.",
+      "emptyMatrix": "Au moins un effectif doit être supérieur à zéro."
+    }
+  }
+}

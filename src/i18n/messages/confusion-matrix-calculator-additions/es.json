@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "confusion-matrix-calculator": {
+      "name": "Calculadora de matrices de confusión",
+      "description": "Crea una matriz de confusión binaria a partir de cuatro recuentos y calcula la exactitud, la precisión, la sensibilidad, la especificidad, F1 y la exactitud equilibrada.",
+      "introduction": "Evalúa un clasificador, como un filtro de correo no deseado, con los recuentos de un conjunto de prueba etiquetado. Usa la misma clase positiva en todos los recuentos. Si una clase predomina, compara la exactitud equilibrada con la global para ver el rendimiento en ambas clases.",
+      "usage": [
+        "Introduce Verdaderos positivos (TP), Falsos negativos (FN), Falsos positivos (FP) y Verdaderos negativos (TN), o pulsa «Cargar ejemplo».",
+        "Pulsa «Calcular métricas» para ver la matriz de confusión, los totales de filas y columnas y las métricas de clasificación.",
+        "Pulsa «Copiar» o «Descargar» debajo de «Informe JSON» para guardar el resultado. Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué representan las filas y las columnas?",
+          "answer": "Las filas indican la clase real y las columnas, la clase predicha. Un positivo real predicho como negativo es un falso negativo. Un negativo real predicho como positivo es un falso positivo."
+        },
+        {
+          "question": "¿Cuándo queda indefinida una métrica?",
+          "answer": "Cuando su denominador es cero. Por ejemplo, la precisión queda indefinida si no hay positivos predichos y la sensibilidad si no hay positivos reales. La exactitud equilibrada requiere que la sensibilidad y la especificidad estén definidas."
+        },
+        {
+          "question": "¿Qué diferencia hay entre el informe JSON y los porcentajes de la pantalla?",
+          "answer": "Los porcentajes de la pantalla se redondean a un máximo de dos decimales. El informe incluye los recuentos, los totales y las métricas como proporciones de 0 a 1 antes de ese redondeo. Las métricas indefinidas aparecen como null."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de matriz de confusión binaria, F1 y exactitud equilibrada",
+        "description": "Introduce los cuatro recuentos de un clasificador binario. Consulta la matriz de confusión, la precisión, la sensibilidad, la especificidad y F1, y exporta el informe JSON.",
+        "keywords": "matriz de confusión, clasificación binaria, exactitud, precisión, sensibilidad, exhaustividad, especificidad, puntuación F1, exactitud equilibrada"
+      }
+    }
+  },
+  "confusionMatrix": {
+    "counts": {
+      "truePositive": "Verdaderos positivos (TP)",
+      "falseNegative": "Falsos negativos (FN)",
+      "falsePositive": "Falsos positivos (FP)",
+      "trueNegative": "Verdaderos negativos (TN)"
+    },
+    "countHint": "Introduce números enteros entre 0 y 1000 millones, sin separadores de millares.",
+    "calculate": "Calcular métricas",
+    "empty": "Introduce los cuatro recuentos para crear la matriz.",
+    "ready": "Matriz y métricas calculadas.",
+    "matrix": "Matriz de confusión",
+    "actualPositive": "Positivo real",
+    "actualNegative": "Negativo real",
+    "predictedPositive": "Positivo predicho",
+    "predictedNegative": "Negativo predicho",
+    "total": "Total",
+    "metricsHeading": "Métricas de clasificación",
+    "undefinedMetric": "Indefinida",
+    "report": "Informe JSON",
+    "metrics": {
+      "accuracy": "Exactitud",
+      "precision": "Precisión",
+      "recall": "Sensibilidad",
+      "specificity": "Especificidad",
+      "f1": "Puntuación F1",
+      "balancedAccuracy": "Exactitud equilibrada"
+    },
+    "errors": {
+      "invalidCount": "Introduce un número entero entre 0 y 1000 millones, sin separadores de millares.",
+      "emptyMatrix": "Al menos uno de los recuentos debe ser mayor que cero."
+    }
+  }
+}

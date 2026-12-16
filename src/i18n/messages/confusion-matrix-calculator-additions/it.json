@@ -1,0 +1,66 @@
+{
+  "tools": {
+    "confusion-matrix-calculator": {
+      "name": "Calcolatore della matrice di confusione",
+      "description": "Crea una matrice di confusione binaria da quattro conteggi e calcola accuratezza, precisione, sensibilità, specificità, punteggio F1 e accuratezza bilanciata.",
+      "introduction": "Valuta un classificatore, come un filtro antispam, usando i conteggi di un insieme di test con etichette. Decidi quale classe è positiva prima di inserire i valori. Se una classe è molto più frequente, confronta l’accuratezza bilanciata con quella complessiva per valutare entrambe le classi.",
+      "usage": [
+        "Inserisci Veri positivi (TP), Falsi negativi (FN), Falsi positivi (FP) e Veri negativi (TN), oppure scegli «Carica esempio».",
+        "Seleziona «Calcola metriche» per vedere la matrice di confusione, i totali di righe e colonne e le metriche di classificazione.",
+        "Usa «Copia» o «Scarica» sotto «Report JSON» per salvare il risultato. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa rappresentano le righe e le colonne?",
+          "answer": "Le righe indicano la classe reale e le colonne quella predetta. Un positivo reale classificato come negativo è un falso negativo. Un negativo reale classificato come positivo è un falso positivo."
+        },
+        {
+          "question": "Quando una metrica non è definita?",
+          "answer": "Un rapporto non è definito quando il denominatore è zero. Senza positivi predetti non si può calcolare la precisione, e senza positivi reali non si può calcolare la sensibilità. L’accuratezza bilanciata richiede sia la sensibilità sia la specificità."
+        },
+        {
+          "question": "Che differenza c’è tra il report JSON e le percentuali visualizzate?",
+          "answer": "Le percentuali sullo schermo sono arrotondate a un massimo di due decimali. Il report contiene conteggi, totali e metriche come frazioni tra 0 e 1 prima dell’arrotondamento. Le metriche non definite sono indicate con null."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore di matrice di confusione binaria, F1 e accuratezza bilanciata",
+        "description": "Inserisci i conteggi di veri e falsi positivi e negativi. Consulta matrice di confusione, precisione, sensibilità, specificità e F1, poi esporta il report JSON.",
+        "keywords": "matrice di confusione, classificazione binaria, accuratezza, precisione, sensibilità, richiamo, specificità, punteggio F1, accuratezza bilanciata"
+      }
+    }
+  },
+  "confusionMatrix": {
+    "counts": {
+      "truePositive": "Veri positivi (TP)",
+      "falseNegative": "Falsi negativi (FN)",
+      "falsePositive": "Falsi positivi (FP)",
+      "trueNegative": "Veri negativi (TN)"
+    },
+    "countHint": "Inserisci numeri interi da 0 a 1 miliardo senza separatori delle migliaia.",
+    "calculate": "Calcola metriche",
+    "empty": "Inserisci tutti e quattro i conteggi per creare la matrice.",
+    "ready": "Matrice e metriche calcolate.",
+    "matrix": "Matrice di confusione",
+    "actualPositive": "Positivo reale",
+    "actualNegative": "Negativo reale",
+    "predictedPositive": "Positivo predetto",
+    "predictedNegative": "Negativo predetto",
+    "total": "Totale",
+    "metricsHeading": "Metriche di classificazione",
+    "undefinedMetric": "Non definita",
+    "report": "Report JSON",
+    "metrics": {
+      "accuracy": "Accuratezza",
+      "precision": "Precisione",
+      "recall": "Sensibilità",
+      "specificity": "Specificità",
+      "f1": "Punteggio F1",
+      "balancedAccuracy": "Accuratezza bilanciata"
+    },
+    "errors": {
+      "invalidCount": "Inserisci un numero intero da 0 a 1 miliardo senza separatori delle migliaia.",
+      "emptyMatrix": "Almeno un conteggio deve essere maggiore di zero."
+    }
+  }
+}
