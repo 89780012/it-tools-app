@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "break-even-calculator": {
+      "name": "Calcolatore del punto di pareggio",
+      "description": "Calcola il volume minimo di vendita per coprire i costi o raggiungere un utile obiettivo.",
+      "introduction": "Stima quanti pezzi vendere al lancio di un prodotto o in un periodo di vendita per coprire affitto, spese di avvio e altri costi fissi. Includi l’imballaggio e le commissioni per vendita nel costo variabile unitario. Il calcolo si riferisce a un solo prodotto con prezzo e costo unitario costanti.",
+      "usage": [
+        "Inserisci i Costi fissi del periodo, il Prezzo di vendita unitario e il Costo variabile unitario oppure seleziona «Carica esempio».",
+        "Compila «Utile obiettivo (facoltativo)» per calcolare una seconda soglia. Seleziona «Calcola il volume di vendita».",
+        "Confronta quantità minime, ricavi e utile. Usa «Copia» o «Scarica» per esportare il rapporto JSON oppure «Svuota» per iniziare un nuovo calcolo."
+      ],
+      "faq": [
+        {
+          "question": "Perché al punto di pareggio l’utile può essere superiore a zero?",
+          "answer": "Ogni pezzo venduto contribuisce per la differenza tra prezzo e costo variabile unitario. Il calcolatore divide i costi fissi per quel margine e arrotonda all’unità intera superiore se necessario. L’ultimo pezzo può quindi generare un piccolo utile."
+        },
+        {
+          "question": "Cosa succede se ogni vendita ha un margine nullo o negativo?",
+          "answer": "In questo caso le vendite non possono coprire costi fissi positivi né raggiungere un utile obiettivo positivo. Se costi fissi e obiettivo sono entrambi zero, l’obiettivo è già raggiunto senza vendite."
+        },
+        {
+          "question": "Posso usare valute diverse o inserire le imposte a parte?",
+          "answer": "Usa sempre la stessa valuta e lo stesso criterio fiscale. Includi imposte e commissioni a tuo carico nei costi fissi o nel costo unitario, a seconda del caso. Nel JSON i numeri sono stringhe con il punto decimale e una soglia irraggiungibile è indicata con null."
+        }
+      ],
+      "meta": {
+        "title": "Calcolo del punto di pareggio e dell’utile obiettivo",
+        "description": "Calcola quantità e ricavi per coprire costi fissi e variabili o raggiungere un utile obiettivo. Confronta le due soglie ed esporta il rapporto JSON.",
+        "keywords": "calcolatore punto di pareggio, break even point, volume di vendita, margine di contribuzione, costi fissi, utile obiettivo"
+      }
+    }
+  },
+  "breakEven": {
+    "fixedCosts": "Costi fissi",
+    "sellingPrice": "Prezzo di vendita unitario",
+    "variableCost": "Costo variabile unitario",
+    "targetProfit": "Utile obiettivo (facoltativo)",
+    "amountHint": "Usa la stessa valuta per tutti gli importi. Inserisci fino a 12 cifre intere e due decimali, con punto o virgola decimale e senza separatore delle migliaia.",
+    "calculate": "Calcola il volume di vendita",
+    "empty": "Inserisci i costi e il prezzo di vendita per vedere il volume minimo.",
+    "ready": "Soglie di vendita calcolate.",
+    "contribution": "Margine di contribuzione unitario",
+    "threshold": "Punto di pareggio",
+    "goal": "Utile obiettivo",
+    "requestedProfit": "Utile desiderato",
+    "units": "Unità minime",
+    "revenue": "Ricavi",
+    "profit": "Utile a questo volume",
+    "unreachable": "Con questi costi e questo prezzo, nessun volume di vendita raggiunge l’obiettivo.",
+    "report": "Rapporto JSON",
+    "errors": {
+      "amount": "Inserisci zero o un importo positivo con un massimo di 12 cifre intere e due decimali.",
+      "price": "Inserisci un prezzo di vendita maggiore di zero."
+    }
+  }
+}

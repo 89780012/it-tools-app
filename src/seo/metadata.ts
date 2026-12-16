@@ -20,6 +20,7 @@ const socialPreviewTools = new Set([
   'csv-column-profiler',
   'unit-price-comparator',
   'sla-availability-calculator',
+  'break-even-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

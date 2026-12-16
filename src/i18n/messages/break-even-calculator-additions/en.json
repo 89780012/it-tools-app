@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "break-even-calculator": {
+      "name": "Break-Even Calculator",
+      "description": "Find the minimum sales volume needed to cover costs or earn a target profit.",
+      "introduction": "Estimate how many orders a product launch or sales period needs to cover rent, setup fees or other fixed costs. Enter costs such as packaging and transaction fees in the variable cost per unit. The calculation assumes a single product with constant selling price and unit cost over the period.",
+      "usage": [
+        "Enter Fixed costs for the period, Selling price per unit and Variable cost per unit, or select Load example.",
+        "Enter Target profit (optional) to add a second sales threshold. Select Calculate sales volume.",
+        "Compare the minimum units, revenue and profit. Use Copy or Download to export the JSON report, or Clear to enter a new scenario."
+      ],
+      "faq": [
+        {
+          "question": "Why can the profit at break-even be above zero?",
+          "answer": "Each sale contributes the selling price minus the variable cost. The calculator divides fixed costs by that amount and rounds up to the next whole unit when needed. The final unit can leave a small profit."
+        },
+        {
+          "question": "What if each sale earns nothing or loses money?",
+          "answer": "Sales cannot cover positive fixed costs or deliver a positive target profit in that case. If fixed costs and the goal are both zero, zero units already satisfy the goal."
+        },
+        {
+          "question": "Can I mix currencies or enter taxes separately?",
+          "answer": "Use the same currency and tax basis for every amount. Include any fees or taxes you bear in the fixed costs or the cost per unit as appropriate. The JSON uses a dot for the decimal mark, stores numbers as strings and uses null for an unreachable threshold."
+        }
+      ],
+      "meta": {
+        "title": "Break-Even Point and Target Profit Calculator",
+        "description": "Calculate the units and revenue needed to cover fixed and variable costs or reach a target profit. Compare both sales thresholds and export JSON.",
+        "keywords": "break-even calculator, break-even point, sales volume, contribution margin, fixed costs, target profit"
+      }
+    }
+  },
+  "breakEven": {
+    "fixedCosts": "Fixed costs",
+    "sellingPrice": "Selling price per unit",
+    "variableCost": "Variable cost per unit",
+    "targetProfit": "Target profit (optional)",
+    "amountHint": "Use one currency throughout. Amounts can have up to 12 digits before the decimal mark and two after it. Use a dot or comma and omit thousands separators.",
+    "calculate": "Calculate sales volume",
+    "empty": "Enter your costs and selling price to see the minimum sales volume.",
+    "ready": "Sales thresholds calculated.",
+    "contribution": "Contribution per unit",
+    "threshold": "Break-even point",
+    "goal": "Target profit",
+    "requestedProfit": "Requested profit",
+    "units": "Minimum units",
+    "revenue": "Revenue",
+    "profit": "Profit at this volume",
+    "unreachable": "No sales volume reaches this goal with these costs and this price.",
+    "report": "JSON report",
+    "errors": {
+      "amount": "Enter zero or a positive amount with up to 12 whole digits and two decimal places.",
+      "price": "Enter a selling price greater than zero."
+    }
+  }
+}

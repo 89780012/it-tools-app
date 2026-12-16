@@ -91,6 +91,7 @@ export const toolsConfig: ToolCategory[] = [
     ['xml-sitemap-inspector', 'file-code'],
     ['unit-price-comparator', 'hash'],
     ['sla-availability-calculator', 'clock-8'],
+    ['break-even-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

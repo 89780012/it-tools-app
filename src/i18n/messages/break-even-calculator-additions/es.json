@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "break-even-calculator": {
+      "name": "Calculadora del punto de equilibrio",
+      "description": "Calcula cuánto necesitas vender para cubrir los costes o alcanzar un beneficio determinado.",
+      "introduction": "Estima cuántas unidades debes vender al lanzar un producto o durante un periodo de ventas para cubrir el alquiler, los gastos de puesta en marcha y otros costes fijos. Incluye el embalaje y las comisiones por venta en el coste variable unitario. El cálculo se aplica a un solo producto con precio y coste unitario constantes durante el periodo.",
+      "usage": [
+        "Introduce los Costes fijos del periodo, el Precio de venta por unidad y el Coste variable por unidad, o pulsa «Cargar ejemplo».",
+        "Rellena «Beneficio objetivo (opcional)» si quieres calcular un segundo umbral. Pulsa «Calcular volumen de ventas».",
+        "Compara las unidades mínimas, los ingresos y el beneficio. Usa «Copiar» o «Descargar» para exportar el informe JSON, o «Vaciar» para introducir otros datos."
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué puede haber beneficio en el punto de equilibrio?",
+          "answer": "Cada unidad aporta la diferencia entre su precio y su coste variable. La calculadora divide los costes fijos entre ese margen y, si es necesario, redondea hacia arriba a una unidad entera. La última unidad puede dejar un pequeño beneficio."
+        },
+        {
+          "question": "¿Qué pasa si cada venta aporta cero o genera una pérdida?",
+          "answer": "En ese caso las ventas no pueden cubrir costes fijos positivos ni generar el beneficio deseado si este es mayor que cero. Si tanto los costes fijos como el objetivo son cero, basta con vender cero unidades."
+        },
+        {
+          "question": "¿Puedo mezclar monedas o introducir los impuestos por separado?",
+          "answer": "Usa una sola moneda y aplica el mismo criterio fiscal a todos los importes. Incluye los impuestos y comisiones que asumes en los costes fijos o en el coste por unidad, según corresponda. El JSON usa el punto decimal, guarda los números como cadenas de texto y usa null para un umbral inalcanzable."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de punto de equilibrio y beneficio objetivo",
+        "description": "Calcula unidades e ingresos necesarios para cubrir costes fijos y variables o lograr un beneficio objetivo. Compara ambos umbrales y exporta a JSON.",
+        "keywords": "calculadora del punto de equilibrio, umbral de rentabilidad, volumen de ventas, margen de contribución, costes fijos, beneficio objetivo"
+      }
+    }
+  },
+  "breakEven": {
+    "fixedCosts": "Costes fijos",
+    "sellingPrice": "Precio de venta por unidad",
+    "variableCost": "Coste variable por unidad",
+    "targetProfit": "Beneficio objetivo (opcional)",
+    "amountHint": "Usa una sola moneda. Introduce hasta 12 cifras enteras y dos decimales, con punto o coma decimal y sin separador de miles.",
+    "calculate": "Calcular volumen de ventas",
+    "empty": "Introduce los costes y el precio para ver el volumen mínimo de ventas.",
+    "ready": "Se han calculado los umbrales de ventas.",
+    "contribution": "Margen de contribución unitario",
+    "threshold": "Punto de equilibrio",
+    "goal": "Beneficio objetivo",
+    "requestedProfit": "Beneficio deseado",
+    "units": "Unidades mínimas",
+    "revenue": "Ingresos",
+    "profit": "Beneficio a este volumen",
+    "unreachable": "Con estos costes y este precio, ningún volumen de ventas alcanza este objetivo.",
+    "report": "Informe JSON",
+    "errors": {
+      "amount": "Introduce cero o un importe positivo con hasta 12 cifras enteras y dos decimales.",
+      "price": "Introduce un precio de venta mayor que cero."
+    }
+  }
+}

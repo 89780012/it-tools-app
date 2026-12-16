@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "break-even-calculator": {
+      "name": "Gewinnschwellenrechner",
+      "description": "Berechne die Mindestabsatzmenge für Kostendeckung oder einen gewünschten Gewinn.",
+      "introduction": "Schätze für eine Produkteinführung oder einen Verkaufszeitraum, wie viele Stück du verkaufen musst, um Miete, Einrichtung und andere Fixkosten zu decken. Verpackung und Verkaufsgebühren kannst du den variablen Stückkosten zurechnen. Die Rechnung gilt für ein Produkt mit konstantem Preis und konstanten Stückkosten im Zeitraum.",
+      "usage": [
+        "Gib die Fixkosten für den Zeitraum, den Verkaufspreis pro Stück und die Variablen Kosten pro Stück ein oder wähle „Beispiel laden“.",
+        "Gib unter „Zielgewinn (optional)“ einen Betrag für eine zweite Absatzschwelle ein. Wähle „Absatzmenge berechnen“.",
+        "Vergleiche Mindestmenge, Umsatz und Gewinn. Mit „Kopieren“ oder „Herunterladen“ exportierst du den JSON-Bericht. Mit „Leeren“ beginnst du eine neue Berechnung."
+      ],
+      "faq": [
+        {
+          "question": "Warum kann der Gewinn an der Gewinnschwelle über null liegen?",
+          "answer": "Jedes verkaufte Stück trägt die Differenz zwischen Preis und variablen Stückkosten bei. Der Rechner teilt die Fixkosten durch diesen Deckungsbeitrag und rundet bei Bedarf auf ganze Stücke auf. Das letzte Stück kann einen kleinen Gewinn ergeben."
+        },
+        {
+          "question": "Was passiert, wenn jeder Verkauf nichts einbringt oder einen Verlust verursacht?",
+          "answer": "Dann kann der Absatz weder positive Fixkosten decken noch einen positiven Zielgewinn erzielen. Wenn Fixkosten und Gewinnziel null sind, ist das Ziel bereits ohne Verkäufe erfüllt."
+        },
+        {
+          "question": "Kann ich Währungen mischen oder Steuern separat eingeben?",
+          "answer": "Verwende durchgehend dieselbe Währung und dieselbe steuerliche Grundlage. Rechne die von dir getragenen Steuern und Gebühren je nach Art den Fixkosten oder den Stückkosten zu. JSON speichert Zahlen als Zeichenfolgen mit Dezimalpunkt und verwendet null für eine unerreichbare Schwelle."
+        }
+      ],
+      "meta": {
+        "title": "Gewinnschwelle und Zielgewinn berechnen",
+        "description": "Berechne Stückzahl und Umsatz zur Deckung fixer und variabler Kosten oder für einen Zielgewinn. Vergleiche die Absatzschwellen und exportiere JSON.",
+        "keywords": "Gewinnschwellenrechner, Break-even-Point, Mindestabsatz, Deckungsbeitrag, Fixkosten, Zielgewinn"
+      }
+    }
+  },
+  "breakEven": {
+    "fixedCosts": "Fixkosten",
+    "sellingPrice": "Verkaufspreis pro Stück",
+    "variableCost": "Variable Kosten pro Stück",
+    "targetProfit": "Zielgewinn (optional)",
+    "amountHint": "Verwende eine einheitliche Währung. Gib bis zu 12 Vor- und zwei Nachkommastellen ein, mit Komma oder Punkt und ohne Tausendertrennzeichen.",
+    "calculate": "Absatzmenge berechnen",
+    "empty": "Gib Kosten und Verkaufspreis ein, um die Mindestabsatzmenge zu sehen.",
+    "ready": "Absatzschwellen berechnet.",
+    "contribution": "Deckungsbeitrag pro Stück",
+    "threshold": "Gewinnschwelle",
+    "goal": "Zielgewinn",
+    "requestedProfit": "Gewünschter Gewinn",
+    "units": "Mindeststückzahl",
+    "revenue": "Umsatz",
+    "profit": "Gewinn bei dieser Absatzmenge",
+    "unreachable": "Mit diesen Kosten und diesem Preis ist das Ziel bei keiner Absatzmenge erreichbar.",
+    "report": "JSON-Bericht",
+    "errors": {
+      "amount": "Gib null oder einen positiven Betrag mit höchstens 12 Vor- und zwei Nachkommastellen ein.",
+      "price": "Gib einen Verkaufspreis größer als null ein."
+    }
+  }
+}

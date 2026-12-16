@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "break-even-calculator": {
+      "name": "Calculadora do ponto de equilíbrio",
+      "description": "Calcule o volume mínimo de vendas para cobrir os custos ou atingir um lucro pretendido.",
+      "introduction": "Ao lançar um produto ou planear um período de vendas, estime quantas unidades terá de vender para cobrir a renda, as despesas de abertura e outros custos fixos. Inclua embalagens e comissões por venda no custo variável unitário. O cálculo considera um único produto com preço e custo unitário constantes.",
+      "usage": [
+        "Introduza os Custos fixos do período, o Preço de venda unitário e o Custo variável unitário ou selecione «Carregar exemplo».",
+        "Preencha «Lucro pretendido (opcional)» para calcular um segundo limiar. Selecione «Calcular volume de vendas».",
+        "Compare as unidades mínimas, a receita e o lucro. Use «Copiar» ou «Transferir» para exportar o relatório JSON ou «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Porque pode haver lucro no ponto de equilíbrio?",
+          "answer": "Cada unidade vendida contribui com a diferença entre o preço e o custo variável unitário. A calculadora divide os custos fixos por essa margem e arredonda para a unidade inteira seguinte quando necessário. A última unidade pode gerar um pequeno lucro."
+        },
+        {
+          "question": "O que acontece se cada venda tiver uma margem nula ou negativa?",
+          "answer": "Nesse caso, as vendas não permitem cobrir custos fixos positivos nem alcançar um lucro pretendido positivo. Se os custos fixos e o objetivo forem ambos zero, não é preciso vender nenhuma unidade."
+        },
+        {
+          "question": "Posso misturar moedas ou introduzir os impostos em separado?",
+          "answer": "Use a mesma moeda e o mesmo critério fiscal em todos os montantes. Inclua os impostos e comissões que suporta nos custos fixos ou no custo unitário, conforme o caso. O JSON usa ponto decimal, guarda os números como texto e usa null quando um limiar é inalcançável."
+        }
+      ],
+      "meta": {
+        "title": "Cálculo do ponto de equilíbrio e do lucro pretendido",
+        "description": "Calcule as unidades e a receita necessárias para cobrir custos fixos e variáveis ou atingir um lucro pretendido. Compare os limiares e exporte JSON.",
+        "keywords": "calculadora ponto de equilíbrio, limiar de rentabilidade, volume de vendas, margem de contribuição, custos fixos, lucro pretendido"
+      }
+    }
+  },
+  "breakEven": {
+    "fixedCosts": "Custos fixos",
+    "sellingPrice": "Preço de venda unitário",
+    "variableCost": "Custo variável unitário",
+    "targetProfit": "Lucro pretendido (opcional)",
+    "amountHint": "Use a mesma moeda em todos os montantes. Introduza até 12 algarismos inteiros e duas casas decimais, com ponto ou vírgula decimal e sem separador de milhares.",
+    "calculate": "Calcular volume de vendas",
+    "empty": "Introduza os custos e o preço de venda para ver o volume mínimo.",
+    "ready": "Limiares de vendas calculados.",
+    "contribution": "Margem de contribuição unitária",
+    "threshold": "Ponto de equilíbrio",
+    "goal": "Lucro pretendido",
+    "requestedProfit": "Objetivo de lucro",
+    "units": "Unidades mínimas",
+    "revenue": "Receita",
+    "profit": "Lucro com este volume",
+    "unreachable": "Com estes custos e este preço, nenhum volume de vendas atinge este objetivo.",
+    "report": "Relatório JSON",
+    "errors": {
+      "amount": "Introduza zero ou um montante positivo com até 12 algarismos inteiros e duas casas decimais.",
+      "price": "Introduza um preço de venda superior a zero."
+    }
+  }
+}

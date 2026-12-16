@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "break-even-calculator": {
+      "name": "Calculateur du seuil de rentabilité",
+      "description": "Calculez le volume minimal de ventes pour couvrir les coûts ou atteindre un bénéfice cible.",
+      "introduction": "Pour un lancement ou une période de vente, estimez le nombre d’articles à vendre pour couvrir le loyer, les frais de mise en place et les autres coûts fixes. Intégrez les emballages et les commissions par vente aux coûts variables unitaires. Le calcul suppose un seul produit dont le prix et le coût unitaire restent constants.",
+      "usage": [
+        "Saisissez les Coûts fixes de la période, le Prix de vente unitaire et le Coût variable unitaire, ou cliquez sur « Charger un exemple ».",
+        "Renseignez « Bénéfice cible (facultatif) » pour calculer un deuxième seuil. Cliquez sur « Calculer le volume de ventes ».",
+        "Comparez les quantités minimales, le chiffre d’affaires et le bénéfice. Cliquez sur « Copier » ou « Télécharger » pour exporter le rapport JSON, ou sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi le bénéfice peut-il être positif au seuil de rentabilité ?",
+          "answer": "Chaque vente apporte une marge égale au prix diminué du coût variable unitaire. Le calcul divise les coûts fixes par cette marge et arrondit à l’unité supérieure si nécessaire. La dernière unité peut dégager un petit bénéfice."
+        },
+        {
+          "question": "Que se passe-t-il si une vente ne rapporte rien ou engendre une perte ?",
+          "answer": "Les ventes ne permettent alors ni de couvrir des coûts fixes positifs ni d’atteindre un bénéfice cible positif. Si les coûts fixes et l’objectif sont tous deux nuls, l’objectif est atteint sans vente."
+        },
+        {
+          "question": "Peut-on mélanger des devises ou saisir les taxes séparément ?",
+          "answer": "Utilisez la même devise et la même base fiscale pour tous les montants. Intégrez les taxes et commissions à votre charge aux coûts fixes ou au coût unitaire selon le cas. Le JSON stocke les valeurs sous forme de chaînes avec un point décimal et indique un seuil inaccessible par null."
+        }
+      ],
+      "meta": {
+        "title": "Calcul du seuil de rentabilité et du bénéfice cible",
+        "description": "Calculez les ventes et le chiffre d’affaires nécessaires pour couvrir les coûts fixes et variables ou atteindre un bénéfice cible. Exportez le rapport JSON.",
+        "keywords": "calcul seuil de rentabilité, point mort, volume des ventes, marge sur coût variable, coûts fixes, bénéfice cible"
+      }
+    }
+  },
+  "breakEven": {
+    "fixedCosts": "Coûts fixes",
+    "sellingPrice": "Prix de vente unitaire",
+    "variableCost": "Coût variable unitaire",
+    "targetProfit": "Bénéfice cible (facultatif)",
+    "amountHint": "Saisissez tous les montants dans la même devise. Utilisez jusqu’à 12 chiffres avant la virgule et deux après, avec un point ou une virgule décimale et sans séparateur de milliers.",
+    "calculate": "Calculer le volume de ventes",
+    "empty": "Saisissez les coûts et le prix de vente pour obtenir le volume minimal.",
+    "ready": "Les seuils de ventes ont été calculés.",
+    "contribution": "Marge sur coût variable unitaire",
+    "threshold": "Seuil de rentabilité",
+    "goal": "Bénéfice cible",
+    "requestedProfit": "Bénéfice souhaité",
+    "units": "Quantité minimale",
+    "revenue": "Chiffre d’affaires",
+    "profit": "Bénéfice à ce volume",
+    "unreachable": "Avec ces coûts et ce prix, aucun volume de ventes ne permet d’atteindre cet objectif.",
+    "report": "Rapport JSON",
+    "errors": {
+      "amount": "Saisissez zéro ou un montant positif, avec au maximum 12 chiffres entiers et deux décimales.",
+      "price": "Saisissez un prix de vente supérieur à zéro."
+    }
+  }
+}
