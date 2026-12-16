@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "loan-amortization-calculator": {
+      "name": "Loan Amortization Calculator",
+      "description": "Estimate a fixed-rate loan payment and see how principal, interest and the balance change each month.",
+      "introduction": "Compare repayment terms for a car loan, personal loan or mortgage before choosing a budget. Each row shows how much of an installment pays down the principal and how much goes to interest. The first payment is due one month after borrowing.",
+      "usage": [
+        "Enter Loan amount, Annual interest rate (%) and Term (months), or select Load example.",
+        "Select Calculate payments to see the regular monthly payment, total interest and total repaid.",
+        "Use Previous and Next to browse the monthly schedule. Select Copy or Download for the complete CSV, or Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "How is the monthly payment calculated?",
+          "answer": "The calculator takes the nominal annual interest rate, divides it by 12 and applies it to the opening balance each month. It rounds interest to the nearest cent, rounding half cents up, and finds the smallest whole-cent payment that clears the loan within the term."
+        },
+        {
+          "question": "Why can the last payment be lower, or the schedule end early?",
+          "answer": "The calculator caps the final payment at the remaining principal plus that month's interest. Rounding to cents can also shorten the schedule, especially with a small balance or a long term."
+        },
+        {
+          "question": "What is included in the schedule and CSV?",
+          "answer": "The calculation covers principal and interest for a fixed rate and monthly payments. Fees, taxes, insurance, extra payments and daily interest are excluded. The CSV includes every payment row with decimal points and no thousands separators."
+        }
+      ],
+      "meta": {
+        "title": "Fixed-Rate Loan Amortization and Monthly Payment Calculator",
+        "description": "Estimate monthly payments and total interest on a fixed-rate loan. Review the principal and balance for each month and export the full repayment schedule as CSV.",
+        "keywords": "loan amortization calculator, monthly loan payment, fixed rate loan, repayment schedule, principal and interest, mortgage calculator"
+      }
+    }
+  },
+  "loanAmortization": {
+    "principal": "Loan amount",
+    "annualRate": "Annual interest rate (%)",
+    "term": "Term (months)",
+    "formatHint": "Enter amounts without a currency symbol or thousands separators. Use a dot or comma as the decimal mark.",
+    "calculate": "Calculate payments",
+    "empty": "Enter the loan terms to generate a monthly repayment schedule.",
+    "ready": "Repayment schedule calculated.",
+    "payment": "Regular monthly payment",
+    "totalInterest": "Total interest",
+    "totalPaid": "Total repaid",
+    "paymentCount": "Number of payments",
+    "schedule": "Monthly repayment schedule",
+    "csv": "Complete CSV",
+    "errors": {
+      "principal": "Enter a positive loan amount with up to nine whole digits and two decimal places.",
+      "annualRate": "Enter an annual rate from 0 to 100 with up to four decimal places.",
+      "term": "Enter a whole number of months from 1 to 600."
+    },
+    "columns": {
+      "month": "Month",
+      "payment": "Payment",
+      "principal": "Principal",
+      "interest": "Interest",
+      "balance": "Remaining balance"
+    }
+  }
+}

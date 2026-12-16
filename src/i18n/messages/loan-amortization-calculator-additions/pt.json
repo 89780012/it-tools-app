@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "loan-amortization-calculator": {
+      "name": "Calculadora de amortização de empréstimos",
+      "description": "Estime a prestação de um empréstimo com taxa fixa e acompanhe o capital amortizado, os juros e o saldo mensal.",
+      "introduction": "Compare prazos de crédito pessoal, automóvel ou à habitação antes de definir o orçamento. O plano mostra que parte de cada prestação reduz a dívida e que parte corresponde aos juros. A primeira prestação vence um mês após a disponibilização do montante.",
+      "usage": [
+        "Introduza o Montante do empréstimo, a Taxa de juro anual (%) e o Prazo (meses) ou selecione Carregar exemplo.",
+        "Selecione Calcular prestações para ver a prestação mensal regular, o total de juros e o total pago.",
+        "Use Anterior e Seguinte para percorrer o plano. Selecione Copiar ou Transferir para obter o CSV completo ou Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Como é calculada a prestação mensal?",
+          "answer": "A taxa anual nominal é dividida por 12 e aplicada ao saldo no início de cada mês. Os juros são arredondados ao cêntimo mais próximo, para cima quando ficam a meio. A calculadora procura a menor prestação em cêntimos que liquida o empréstimo dentro do prazo."
+        },
+        {
+          "question": "Por que razão a última prestação pode ser menor ou o plano terminar mais cedo?",
+          "answer": "A última prestação é limitada ao capital em dívida mais os juros do mês. O arredondamento ao cêntimo também pode encurtar o plano, sobretudo com um montante baixo ou um prazo longo."
+        },
+        {
+          "question": "O que incluem o plano e o CSV?",
+          "answer": "O plano inclui capital e juros para uma taxa fixa e pagamentos mensais. Comissões, impostos, seguros, amortizações adicionais e juros diários ficam de fora. O CSV inclui todas as prestações com ponto decimal e sem separador de milhares."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de prestações e amortização de empréstimo a taxa fixa",
+        "description": "Estime a prestação mensal e o total de juros de um empréstimo a taxa fixa. Consulte o capital e o saldo de cada mês e exporte o plano completo em CSV.",
+        "keywords": "calculadora de empréstimo, plano de amortização, prestação mensal, taxa fixa, capital em dívida, juros do empréstimo"
+      }
+    }
+  },
+  "loanAmortization": {
+    "principal": "Montante do empréstimo",
+    "annualRate": "Taxa de juro anual (%)",
+    "term": "Prazo (meses)",
+    "formatHint": "Indique os valores sem símbolo de moeda nem separador de milhares. Pode usar vírgula ou ponto decimal.",
+    "calculate": "Calcular prestações",
+    "empty": "Introduza as condições do empréstimo para gerar o plano mensal.",
+    "ready": "Plano de amortização calculado.",
+    "payment": "Prestação mensal regular",
+    "totalInterest": "Total de juros",
+    "totalPaid": "Total pago",
+    "paymentCount": "Número de prestações",
+    "schedule": "Plano mensal de amortização",
+    "csv": "CSV completo",
+    "errors": {
+      "principal": "Introduza um montante positivo com até nove algarismos na parte inteira e duas casas decimais.",
+      "annualRate": "Introduza uma taxa anual entre 0 e 100, com até quatro casas decimais.",
+      "term": "Introduza um número inteiro de meses entre 1 e 600."
+    },
+    "columns": {
+      "month": "Mês",
+      "payment": "Prestação",
+      "principal": "Capital",
+      "interest": "Juros",
+      "balance": "Saldo em dívida"
+    }
+  }
+}

@@ -21,6 +21,7 @@ const socialPreviewTools = new Set([
   'unit-price-comparator',
   'sla-availability-calculator',
   'break-even-calculator',
+  'loan-amortization-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

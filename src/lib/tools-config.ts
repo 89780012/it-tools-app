@@ -92,6 +92,7 @@ export const toolsConfig: ToolCategory[] = [
     ['unit-price-comparator', 'hash'],
     ['sla-availability-calculator', 'clock-8'],
     ['break-even-calculator', 'hash'],
+    ['loan-amortization-calculator', 'table'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

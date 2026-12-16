@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "loan-amortization-calculator": {
+      "name": "Calculateur d’amortissement de prêt",
+      "description": "Estimez la mensualité d’un prêt à taux fixe et suivez le capital remboursé, les intérêts et le solde mois par mois.",
+      "introduction": "Comparez plusieurs durées de crédit auto, de prêt personnel ou de prêt immobilier pour préparer votre budget. Le tableau indique quelle part de chaque échéance rembourse le capital et quelle part couvre les intérêts. Le premier versement intervient un mois après le déblocage des fonds.",
+      "usage": [
+        "Renseignez Montant du prêt, Taux d’intérêt annuel (%) et Durée (en mois), ou sélectionnez Charger un exemple.",
+        "Sélectionnez Calculer les mensualités pour afficher la mensualité habituelle, le total des intérêts et le montant total remboursé.",
+        "Parcourez le tableau avec Précédent et Suivant. Choisissez Copier ou Télécharger pour récupérer le CSV complet, ou Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment la mensualité est-elle calculée ?",
+          "answer": "Le taux annuel nominal est divisé par 12 puis appliqué au capital restant au début de chaque mois. Les intérêts sont arrondis au centime le plus proche, avec arrondi au supérieur en cas d’égalité. Le calculateur cherche la plus petite mensualité au centime près qui solde le prêt dans le délai prévu."
+        },
+        {
+          "question": "Pourquoi le dernier versement peut-il être inférieur ou le prêt remboursé plus tôt ?",
+          "answer": "Le dernier versement est limité au capital restant et aux intérêts du mois. L’arrondi au centime peut aussi réduire le nombre de versements, en particulier pour un faible montant ou une longue durée."
+        },
+        {
+          "question": "Que contiennent le tableau d’amortissement et le CSV ?",
+          "answer": "Le calcul couvre le capital et les intérêts d’un prêt à taux fixe et à échéances mensuelles. Les frais, les taxes, l’assurance, les remboursements supplémentaires et les intérêts journaliers sont exclus. Le CSV contient toutes les échéances, avec un point décimal et sans séparateur de milliers."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur de mensualités et d’amortissement de prêt à taux fixe",
+        "description": "Estimez les mensualités et les intérêts d’un prêt à taux fixe. Consultez le capital et le solde mois par mois, puis exportez le tableau d’amortissement en CSV.",
+        "keywords": "calculateur de prêt, tableau d’amortissement, mensualité, prêt à taux fixe, capital restant dû, intérêts"
+      }
+    }
+  },
+  "loanAmortization": {
+    "principal": "Montant du prêt",
+    "annualRate": "Taux d’intérêt annuel (%)",
+    "term": "Durée (en mois)",
+    "formatHint": "Saisissez les montants sans symbole monétaire ni séparateur de milliers. La virgule et le point sont acceptés comme séparateurs décimaux.",
+    "calculate": "Calculer les mensualités",
+    "empty": "Renseignez les conditions du prêt pour générer le tableau mensuel.",
+    "ready": "Tableau d’amortissement calculé.",
+    "payment": "Mensualité habituelle",
+    "totalInterest": "Total des intérêts",
+    "totalPaid": "Montant total remboursé",
+    "paymentCount": "Nombre de mensualités",
+    "schedule": "Tableau d’amortissement mensuel",
+    "csv": "CSV complet",
+    "errors": {
+      "principal": "Saisissez un montant positif, avec neuf chiffres au maximum avant le séparateur décimal et deux après.",
+      "annualRate": "Saisissez un taux annuel compris entre 0 et 100, avec quatre décimales au maximum.",
+      "term": "Saisissez un nombre entier de mois compris entre 1 et 600."
+    },
+    "columns": {
+      "month": "Mois",
+      "payment": "Versement",
+      "principal": "Capital remboursé",
+      "interest": "Intérêts",
+      "balance": "Capital restant dû"
+    }
+  }
+}

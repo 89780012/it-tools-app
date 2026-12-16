@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "loan-amortization-calculator": {
+      "name": "Calcolatore del piano di ammortamento",
+      "description": "Stima la rata di un prestito a tasso fisso e consulta ogni mese quota capitale, interessi e debito residuo.",
+      "introduction": "Confronta diverse durate per un finanziamento auto, un prestito personale o un mutuo prima di definire il tuo budget. Il piano mostra quanta parte di ogni rata rimborsa il capitale e quanta copre gli interessi. La prima rata scade un mese dopo l’erogazione.",
+      "usage": [
+        "Inserisci Importo del prestito, Tasso di interesse annuo (%) e Durata (mesi) oppure seleziona Carica esempio.",
+        "Seleziona Calcola le rate per vedere la rata mensile ordinaria, gli interessi totali e il totale rimborsato.",
+        "Sfoglia il piano con Precedente e Successiva. Usa Copia o Scarica per ottenere il CSV completo oppure Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come si calcola la rata mensile?",
+          "answer": "Il tasso nominale annuo viene diviso per 12 e applicato al debito residuo all’inizio di ogni mese. Gli interessi si arrotondano al centesimo più vicino, arrotondando per eccesso i mezzi centesimi. Il calcolatore cerca la rata minima in centesimi che estingue il prestito entro la durata indicata."
+        },
+        {
+          "question": "Perché l’ultima rata può essere più bassa o il piano può finire prima?",
+          "answer": "L’ultima rata copre solo il capitale residuo più gli interessi del mese. L’arrotondamento ai centesimi può anche ridurre il numero di rate, soprattutto con importi ridotti o durate lunghe."
+        },
+        {
+          "question": "Che cosa includono il piano e il CSV?",
+          "answer": "Il piano comprende capitale e interessi per un prestito a tasso fisso con rate mensili. Spese, imposte, assicurazioni, versamenti extra e interessi giornalieri sono esclusi. Il CSV riporta tutte le rate con il punto decimale e senza separatori delle migliaia."
+        }
+      ],
+      "meta": {
+        "title": "Calcolo della rata e del piano di ammortamento a tasso fisso",
+        "description": "Stima le rate mensili e gli interessi totali di un prestito a tasso fisso. Consulta capitale e debito residuo mese per mese ed esporta il piano completo in CSV.",
+        "keywords": "calcolatore prestito, piano di ammortamento, rata mensile, prestito a tasso fisso, quota capitale, debito residuo"
+      }
+    }
+  },
+  "loanAmortization": {
+    "principal": "Importo del prestito",
+    "annualRate": "Tasso di interesse annuo (%)",
+    "term": "Durata (mesi)",
+    "formatHint": "Ometti i simboli di valuta e i separatori delle migliaia. Per i decimali usa una virgola o un punto.",
+    "calculate": "Calcola le rate",
+    "empty": "Inserisci i dati del prestito per ottenere il piano mensile.",
+    "ready": "Piano di ammortamento calcolato.",
+    "payment": "Rata mensile ordinaria",
+    "totalInterest": "Interessi totali",
+    "totalPaid": "Totale rimborsato",
+    "paymentCount": "Numero di rate",
+    "schedule": "Piano di ammortamento mensile",
+    "csv": "CSV completo",
+    "errors": {
+      "principal": "Inserisci un importo positivo con fino a nove cifre intere e due decimali.",
+      "annualRate": "Inserisci un tasso annuo da 0 a 100 con al massimo quattro decimali.",
+      "term": "Inserisci un numero intero di mesi compreso tra 1 e 600."
+    },
+    "columns": {
+      "month": "Mese",
+      "payment": "Rata",
+      "principal": "Quota capitale",
+      "interest": "Interessi",
+      "balance": "Debito residuo"
+    }
+  }
+}

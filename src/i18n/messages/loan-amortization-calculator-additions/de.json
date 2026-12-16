@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "loan-amortization-calculator": {
+      "name": "Tilgungsrechner für Kredite",
+      "description": "Berechne die Rate für einen Kredit mit Festzins und prüfe monatlich Tilgung, Zinsen und Restschuld.",
+      "introduction": "Vergleiche Laufzeiten für einen Auto-, Raten- oder Immobilienkredit, um das monatliche Budget abzuschätzen. Der Tilgungsplan zeigt, welcher Teil jeder Rate die Restschuld senkt und welcher Teil auf Zinsen entfällt. Die erste Rate ist einen Monat nach der Auszahlung fällig.",
+      "usage": [
+        "Gib Kreditbetrag, Jährlicher Sollzins (%) und Laufzeit (Monate) ein oder wähle Beispiel laden.",
+        "Wähle Raten berechnen, um die reguläre Monatsrate, die Gesamtzinsen und die Gesamtrückzahlung zu sehen.",
+        "Blättere mit Zurück und Weiter durch den Tilgungsplan. Mit Kopieren oder Herunterladen erhältst du die vollständige CSV-Datei. Wähle Leeren für eine neue Berechnung."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird die Monatsrate berechnet?",
+          "answer": "Der nominale Jahreszins wird durch 12 geteilt und auf die Restschuld zu Monatsbeginn angewandt. Die Zinsen werden auf den nächsten Cent gerundet, halbe Cent werden aufgerundet. Der Rechner ermittelt die kleinste Rate in ganzen Cent, mit der der Kredit innerhalb der Laufzeit getilgt ist."
+        },
+        {
+          "question": "Warum kann die Schlussrate geringer sein oder der Plan früher enden?",
+          "answer": "Die Schlussrate deckt nur die verbleibende Restschuld und die Zinsen für diesen Monat. Die Rundung auf Cent kann die Rückzahlung auch verkürzen, besonders bei kleinen Beträgen oder langen Laufzeiten."
+        },
+        {
+          "question": "Was enthalten der Tilgungsplan und die CSV-Datei?",
+          "answer": "Der Rechner erfasst Tilgung und Zinsen bei festem Zinssatz und monatlichen Raten. Gebühren, Steuern, Versicherungen, Sondertilgungen und taggenaue Zinsen bleiben außen vor. Die CSV-Datei enthält alle Raten mit Dezimalpunkt und ohne Tausendertrennzeichen."
+        }
+      ],
+      "meta": {
+        "title": "Tilgungsrechner für Festzinskredite mit Monatsrate",
+        "description": "Berechne Monatsrate und Gesamtzinsen für einen Festzinskredit. Prüfe Tilgung und Restschuld pro Monat und exportiere den vollständigen Tilgungsplan als CSV.",
+        "keywords": "Tilgungsrechner, Kreditrechner, Monatsrate, Festzinskredit, Tilgungsplan, Sollzins, Restschuld"
+      }
+    }
+  },
+  "loanAmortization": {
+    "principal": "Kreditbetrag",
+    "annualRate": "Jährlicher Sollzins (%)",
+    "term": "Laufzeit (Monate)",
+    "formatHint": "Gib Beträge ohne Währungssymbol und Tausendertrennzeichen ein. Als Dezimalzeichen sind Komma und Punkt möglich.",
+    "calculate": "Raten berechnen",
+    "empty": "Gib die Kreditdaten ein, um einen monatlichen Tilgungsplan zu erstellen.",
+    "ready": "Tilgungsplan berechnet.",
+    "payment": "Reguläre Monatsrate",
+    "totalInterest": "Gesamtzinsen",
+    "totalPaid": "Gesamtrückzahlung",
+    "paymentCount": "Anzahl der Raten",
+    "schedule": "Monatlicher Tilgungsplan",
+    "csv": "Vollständige CSV-Datei",
+    "errors": {
+      "principal": "Gib einen positiven Kreditbetrag mit bis zu neun Stellen vor und zwei Stellen nach dem Dezimalzeichen ein.",
+      "annualRate": "Gib einen Jahreszins von 0 bis 100 mit höchstens vier Nachkommastellen ein.",
+      "term": "Gib eine ganze Monatszahl zwischen 1 und 600 ein."
+    },
+    "columns": {
+      "month": "Monat",
+      "payment": "Rate",
+      "principal": "Tilgung",
+      "interest": "Zinsen",
+      "balance": "Restschuld"
+    }
+  }
+}

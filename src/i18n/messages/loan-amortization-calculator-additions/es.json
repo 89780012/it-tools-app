@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "loan-amortization-calculator": {
+      "name": "Calculadora de amortización de préstamos",
+      "description": "Estima la cuota de un préstamo a tipo fijo y consulta el capital amortizado, los intereses y el saldo de cada mes.",
+      "introduction": "Compara varios plazos para planificar el presupuesto de un préstamo personal, de coche o hipotecario. La tabla muestra cuánto de cada cuota reduce la deuda y cuánto corresponde a intereses. El primer pago vence un mes después de recibir el préstamo.",
+      "usage": [
+        "Introduce el Importe del préstamo, el Tipo de interés anual (%) y el Plazo (meses), o selecciona Cargar ejemplo.",
+        "Pulsa Calcular cuotas para ver la cuota mensual habitual, los intereses totales y el total pagado.",
+        "Usa Anterior y Siguiente para recorrer el calendario. Elige Copiar o Descargar para obtener el CSV completo, o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se calcula la cuota mensual?",
+          "answer": "El tipo nominal anual se divide entre 12 y se aplica al saldo al comienzo de cada mes. El interés se redondea al céntimo más cercano, hacia arriba si queda justo a la mitad. Se busca la cuota mínima en céntimos que liquida la deuda dentro del plazo."
+        },
+        {
+          "question": "¿Por qué puede bajar la última cuota o acabar antes el calendario?",
+          "answer": "La última cuota se limita al capital pendiente más el interés del mes. El redondeo a céntimos también puede acortar el calendario, sobre todo con un saldo pequeño o un plazo largo."
+        },
+        {
+          "question": "¿Qué incluyen el calendario y el CSV?",
+          "answer": "Se calculan el capital y los intereses de un préstamo a tipo fijo con pagos mensuales. Quedan fuera las comisiones, los impuestos, los seguros, los pagos extra y el interés diario. El CSV recoge todas las cuotas con punto decimal y sin separador de miles."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de amortización y cuotas de préstamos a tipo fijo",
+        "description": "Estima la cuota mensual y los intereses totales de un préstamo a tipo fijo. Consulta el capital y el saldo por mes y exporta el calendario completo a CSV.",
+        "keywords": "calculadora de préstamos, amortización de préstamo, cuota mensual, préstamo a tipo fijo, calendario de pagos, capital e intereses"
+      }
+    }
+  },
+  "loanAmortization": {
+    "principal": "Importe del préstamo",
+    "annualRate": "Tipo de interés anual (%)",
+    "term": "Plazo (meses)",
+    "formatHint": "Omite el símbolo de moneda y los separadores de miles. Puedes usar coma o punto decimal.",
+    "calculate": "Calcular cuotas",
+    "empty": "Introduce las condiciones del préstamo para obtener el calendario mensual.",
+    "ready": "Calendario de pagos calculado.",
+    "payment": "Cuota mensual habitual",
+    "totalInterest": "Intereses totales",
+    "totalPaid": "Total pagado",
+    "paymentCount": "Número de cuotas",
+    "schedule": "Calendario mensual de pagos",
+    "csv": "CSV completo",
+    "errors": {
+      "principal": "Introduce un importe positivo con hasta nueve cifras enteras y dos decimales.",
+      "annualRate": "Introduce un tipo anual entre 0 y 100, con hasta cuatro decimales.",
+      "term": "Introduce un número entero de meses entre 1 y 600."
+    },
+    "columns": {
+      "month": "Mes",
+      "payment": "Cuota",
+      "principal": "Capital",
+      "interest": "Interés",
+      "balance": "Saldo pendiente"
+    }
+  }
+}
