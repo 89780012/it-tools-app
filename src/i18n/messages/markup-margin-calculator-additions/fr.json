@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "markup-margin-calculator": {
+      "name": "Calculateur de majoration et de marge brute",
+      "description": "Calculez un prix de vente à partir du coût avec une majoration ou une marge brute cible, puis comparez le bénéfice et les deux taux.",
+      "introduction": "Utilisez cet outil pour fixer le prix de vente d’un produit ou d’un service à partir de son coût d’achat ou de production. Une majoration de 25 % ajoute un quart du coût au prix. Une marge brute de 25 % signifie qu’un quart du prix de vente constitue le bénéfice brut. L’affichage des deux résultats évite de confondre ces méthodes de tarification.",
+      "usage": [
+        "Saisissez le « Coût » et choisissez le « Mode de calcul ». Sélectionnez « Majoration du coût » ou « Marge brute cible ». Utilisez « Charger un exemple » pour essayer un coût de 80 et une majoration de 25 %.",
+        "Saisissez le « Taux de majoration (%) » ou la « Marge brute cible (%) », puis cliquez sur « Calculer le prix ».",
+        "Consultez le « Prix de vente », le « Bénéfice brut », la « Majoration du coût » et la « Marge brute sur le prix de vente ». Utilisez « Copier » ou « Télécharger » sous « Rapport JSON » pour enregistrer le résultat, ou « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quelle différence y a-t-il entre la majoration et la marge brute ?",
+          "answer": "La majoration correspond au bénéfice brut divisé par le coût. La marge brute correspond au bénéfice brut divisé par le prix de vente. Pour un coût de 80, une majoration de 25 % donne un prix de 100 et une marge brute de 20 %. Avec une marge brute cible de 25 %, le prix atteint 106,67 et la majoration, après arrondi au centime, est de 33,34 %."
+        },
+        {
+          "question": "Pourquoi la marge brute cible doit-elle être inférieure à 100 % ?",
+          "answer": "Le prix est calculé en divisant le coût par un moins le taux de marge. À 100 %, le dénominateur est nul et aucun prix de vente fini ne peut atteindre cette marge. Le calculateur accepte les cibles inférieures à 100 % et arrondit le prix à deux décimales."
+        },
+        {
+          "question": "Quels montants et formats décimaux puis-je saisir ?",
+          "answer": "Le coût doit être supérieur à zéro. Il peut comporter jusqu’à 12 chiffres avant la virgule et deux après. Le taux peut être égal à zéro et comporte jusqu’à cinq chiffres avant la virgule et deux après. Les séparateurs décimaux courants ainsi que les chiffres arabes, persans, devanagari et pleine chasse sont acceptés. Aucune devise n’est imposée. Les taxes, frais et charges d’exploitation ne sont pas inclus."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur de prix de vente, majoration et marge brute",
+        "description": "Calculez un prix de vente depuis le coût selon une majoration ou une marge brute cible. Comparez le bénéfice et les deux taux, puis exportez un rapport JSON.",
+        "keywords": "calculateur de majoration, calculateur de marge brute, prix de vente, prix de revient, différence majoration marge, bénéfice brut, tarification"
+      }
+    }
+  },
+  "markupMargin": {
+    "cost": "Coût",
+    "basis": "Mode de calcul",
+    "markupBasis": "Majoration du coût",
+    "marginBasis": "Marge brute cible",
+    "markupRate": "Taux de majoration (%)",
+    "marginRate": "Marge brute cible (%)",
+    "amountHint": "Saisissez un montant sans symbole monétaire. Deux décimales au maximum.",
+    "markupHint": "La majoration s’ajoute au coût pour déterminer le prix de vente.",
+    "marginHint": "Saisissez une marge inférieure à 100 %. L’arrondi du prix à deux décimales peut modifier la marge obtenue.",
+    "calculate": "Calculer le prix",
+    "empty": "Saisissez un coût et un taux cible pour calculer le prix.",
+    "ready": "Le prix de vente et les taux réels ont été calculés.",
+    "sellingPrice": "Prix de vente",
+    "grossProfit": "Bénéfice brut",
+    "markupPercent": "Majoration du coût",
+    "grossMarginPercent": "Marge brute sur le prix de vente",
+    "report": "Rapport JSON",
+    "errors": {
+      "invalidAmount": "Saisissez un montant positif avec 12 chiffres entiers et deux décimales au maximum.",
+      "positiveAmount": "Le coût doit être supérieur à zéro.",
+      "invalidPercent": "Saisissez un taux de 0 à 99 999,99 avec deux décimales au maximum.",
+      "marginBelowHundred": "La marge brute cible doit être inférieure à 100 %."
+    }
+  }
+}

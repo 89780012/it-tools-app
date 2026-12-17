@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "markup-margin-calculator": {
+      "name": "Markup & Margin Calculator",
+      "description": "Set a selling price from cost using a markup or target gross margin, then compare the resulting profit and both rates.",
+      "introduction": "Use this calculator when pricing a product or service from its purchase or production cost. A 25% markup adds one quarter of cost to the price, while a 25% gross margin keeps one quarter of the selling price as gross profit. Seeing both figures helps avoid confusing these two pricing methods.",
+      "usage": [
+        "Enter Cost amount and choose Pricing method. Select Cost markup or Target gross margin. Use Load example to try a cost of 80 and a markup of 25%.",
+        "Enter Markup rate (%) or Target gross margin (%) and click Calculate price.",
+        "Review Selling price, Gross profit, Markup over cost and Gross margin of sale price. Use Copy or Download under JSON report to save the result, or Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "How do markup and gross margin differ?",
+          "answer": "Markup is gross profit divided by cost. Gross margin is gross profit divided by the selling price. With a cost of 80, a 25% markup gives a price of 100 and a 20% gross margin. A 25% gross margin instead gives a price of 106.67 and a 33.34% markup after rounding to cents."
+        },
+        {
+          "question": "Why must a target gross margin be below 100%?",
+          "answer": "The price formula is cost divided by one minus the margin rate. At 100%, the denominator is zero, so no finite selling price can produce that margin. The calculator accepts targets below 100% and rounds the price to two decimal places."
+        },
+        {
+          "question": "What amounts and decimal formats can I enter?",
+          "answer": "Enter a positive cost with up to 12 digits before the decimal point and two decimal places. Enter a non-negative rate with up to five digits before the decimal point and two decimal places. The tool accepts common decimal separators and Arabic, Persian, Devanagari and full-width digits. It treats the amount as currency-neutral and does not include tax, fees or operating expenses."
+        }
+      ],
+      "meta": {
+        "title": "Markup and Gross Margin Calculator for Selling Price",
+        "description": "Calculate a selling price from cost using markup or target gross margin. Compare gross profit and both rates, then copy or download a JSON report.",
+        "keywords": "markup calculator, gross margin calculator, selling price, cost plus pricing, markup versus margin, gross profit, retail pricing"
+      }
+    }
+  },
+  "markupMargin": {
+    "cost": "Cost amount",
+    "basis": "Pricing method",
+    "markupBasis": "Cost markup",
+    "marginBasis": "Target gross margin",
+    "markupRate": "Markup rate (%)",
+    "marginRate": "Target gross margin (%)",
+    "amountHint": "Enter an amount without a currency symbol. Use up to two decimal places.",
+    "markupHint": "The markup is added to cost to set the selling price.",
+    "marginHint": "Use a rate below 100%. Rounding the price to two decimal places can change the achieved margin.",
+    "calculate": "Calculate price",
+    "empty": "Enter a cost and a target rate to calculate a price.",
+    "ready": "Selling price and actual rates calculated.",
+    "sellingPrice": "Selling price",
+    "grossProfit": "Gross profit",
+    "markupPercent": "Markup over cost",
+    "grossMarginPercent": "Gross margin of sale price",
+    "report": "JSON report",
+    "errors": {
+      "invalidAmount": "Enter a positive amount with up to 12 whole digits and two decimal places.",
+      "positiveAmount": "Cost must be greater than zero.",
+      "invalidPercent": "Enter a rate from 0 to 99999.99 with up to two decimal places.",
+      "marginBelowHundred": "Target gross margin must be below 100%."
+    }
+  }
+}

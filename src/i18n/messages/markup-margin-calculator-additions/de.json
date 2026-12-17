@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "markup-margin-calculator": {
+      "name": "Aufschlag- und Bruttomargen-Rechner",
+      "description": "Berechnet aus den Kosten einen Verkaufspreis mit Kostenaufschlag oder gewünschter Bruttomarge und vergleicht Gewinn und beide Prozentsätze.",
+      "introduction": "Nutzen Sie den Rechner, um für ein Produkt oder eine Dienstleistung aus Einkaufs- oder Herstellungskosten einen Verkaufspreis abzuleiten. Ein Aufschlag von 25 % addiert ein Viertel der Kosten zum Preis. Bei einer Bruttomarge von 25 % macht der Bruttogewinn ein Viertel des Verkaufspreises aus. Die gemeinsame Anzeige hilft, die beiden Preisberechnungen auseinanderzuhalten.",
+      "usage": [
+        "Geben Sie die „Kosten“ ein und wählen Sie bei „Preisberechnung“ entweder „Kostenaufschlag“ oder „Ziel-Bruttomarge“. Mit „Beispiel laden“ können Sie Kosten von 80 und einen Aufschlag von 25 % ausprobieren.",
+        "Geben Sie „Aufschlag (%)“ oder „Gewünschte Bruttomarge (%)“ ein und klicken Sie auf „Preis berechnen“.",
+        "Prüfen Sie „Verkaufspreis“, „Bruttogewinn“, „Aufschlag auf die Kosten“ und „Bruttomarge vom Verkaufspreis“. Speichern Sie das Ergebnis über „Kopieren“ oder „Herunterladen“ unter „JSON-Bericht“, oder wählen Sie „Leeren“ für einen Neustart."
+      ],
+      "faq": [
+        {
+          "question": "Worin unterscheiden sich Aufschlag und Bruttomarge?",
+          "answer": "Der Aufschlag ist der Bruttogewinn geteilt durch die Kosten. Die Bruttomarge ist der Bruttogewinn geteilt durch den Verkaufspreis. Bei Kosten von 80 ergibt ein Aufschlag von 25 % einen Preis von 100 und eine Bruttomarge von 20 %. Für eine Bruttomarge von 25 % beträgt der Preis 106,67 und der Aufschlag nach Rundung auf Cent 33,34 %."
+        },
+        {
+          "question": "Warum muss die gewünschte Bruttomarge unter 100 % liegen?",
+          "answer": "Der Preis wird berechnet, indem die Kosten durch eins abzüglich der Margenrate geteilt werden. Bei 100 % ist der Nenner null, daher gibt es keinen endlichen Verkaufspreis, der dieses Ziel erreicht. Der Rechner akzeptiert Ziele unter 100 % und rundet den Preis auf zwei Nachkommastellen."
+        },
+        {
+          "question": "Welche Beträge und Dezimalformate kann ich eingeben?",
+          "answer": "Die Kosten müssen größer als null sein und dürfen bis zu 12 Vorkommastellen sowie zwei Nachkommastellen haben. Die Rate darf null betragen und unterstützt bis zu fünf Vorkommastellen sowie zwei Nachkommastellen. Übliche Dezimaltrennzeichen sowie arabische, persische, Devanagari- und Vollbreitenziffern werden akzeptiert. Es wird keine Währung festgelegt. Steuern, Gebühren und Betriebskosten sind nicht enthalten."
+        }
+      ],
+      "meta": {
+        "title": "Verkaufspreis mit Aufschlag und Bruttomarge berechnen",
+        "description": "Berechnen Sie einen Verkaufspreis aus Kosten und Aufschlag oder gewünschter Bruttomarge. Vergleichen Sie Gewinn und beide Raten und exportieren Sie einen JSON-Bericht.",
+        "keywords": "Aufschlag Rechner, Bruttomarge Rechner, Verkaufspreis berechnen, Kostenaufschlag, Aufschlag und Marge Unterschied, Bruttogewinn, Preisgestaltung"
+      }
+    }
+  },
+  "markupMargin": {
+    "cost": "Kosten",
+    "basis": "Preisberechnung",
+    "markupBasis": "Kostenaufschlag",
+    "marginBasis": "Ziel-Bruttomarge",
+    "markupRate": "Aufschlag (%)",
+    "marginRate": "Gewünschte Bruttomarge (%)",
+    "amountHint": "Geben Sie einen Betrag ohne Währungssymbol ein. Bis zu zwei Nachkommastellen sind möglich.",
+    "markupHint": "Der Aufschlag wird zu den Kosten addiert und ergibt den Verkaufspreis.",
+    "marginHint": "Geben Sie eine Marge unter 100 % ein. Durch Rundung des Preises auf zwei Nachkommastellen kann die tatsächliche Marge abweichen.",
+    "calculate": "Preis berechnen",
+    "empty": "Geben Sie Kosten und eine Zielrate ein, um den Preis zu berechnen.",
+    "ready": "Verkaufspreis und tatsächliche Raten wurden berechnet.",
+    "sellingPrice": "Verkaufspreis",
+    "grossProfit": "Bruttogewinn",
+    "markupPercent": "Aufschlag auf die Kosten",
+    "grossMarginPercent": "Bruttomarge vom Verkaufspreis",
+    "report": "JSON-Bericht",
+    "errors": {
+      "invalidAmount": "Geben Sie einen positiven Betrag mit bis zu 12 Vorkommastellen und zwei Nachkommastellen ein.",
+      "positiveAmount": "Die Kosten müssen größer als null sein.",
+      "invalidPercent": "Geben Sie eine Rate von 0 bis 99999,99 mit bis zu zwei Nachkommastellen ein.",
+      "marginBelowHundred": "Die gewünschte Bruttomarge muss unter 100 % liegen."
+    }
+  }
+}

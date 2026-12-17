@@ -95,6 +95,7 @@ export const toolsConfig: ToolCategory[] = [
     ['loan-amortization-calculator', 'table'],
     ['confusion-matrix-calculator', 'table'],
     ['ab-test-sample-size-calculator', 'table'],
+    ['markup-margin-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

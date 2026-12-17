@@ -201,6 +201,10 @@ describe('image transformations and discovery', () => {
   })
   it('finds task aliases and recommends workflow tools without duplicates', () => {
     expect(matchesTool(allTools.find(tool => tool.id === 'time-converter')!, 'epoch', key => key)).toBe(true)
+    expect(matchesTool(allTools.find(tool => tool.id === 'markup-margin-calculator')!, 'gross margin calculator', key => key)).toBe(true)
+    expect(relatedToolsFor('markup-margin-calculator').slice(0, 4).map(tool => tool.id)).toEqual([
+      'break-even-calculator', 'unit-price-comparator', 'loan-amortization-calculator', 'sla-availability-calculator',
+    ])
     expect(relatedToolsFor('nginx-certificate-generator').map(tool => tool.id)).toContain('tls-checker')
     expect(relatedToolsFor('dns-lookup').map(tool => tool.id)).not.toContain('dns-lookup')
   })

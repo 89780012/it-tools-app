@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "markup-margin-calculator": {
+      "name": "Calculadora de recargo y margen bruto",
+      "description": "Calcula el precio de venta a partir del coste con un recargo o un margen bruto objetivo y compara el beneficio y ambos porcentajes.",
+      "introduction": "Utiliza esta calculadora para fijar el precio de venta de un producto o servicio a partir de su coste de compra o producción. Un recargo del 25% añade una cuarta parte del coste al precio, mientras que un margen bruto del 25% reserva una cuarta parte del precio de venta como beneficio bruto. Ver ambos resultados ayuda a distinguir estos dos métodos de fijación de precios.",
+      "usage": [
+        "Introduce el «Coste» y elige el «Criterio de cálculo». Selecciona «Recargo sobre el coste» o «Margen bruto objetivo». Usa «Cargar ejemplo» para probar un coste de 80 y un recargo del 25%.",
+        "Introduce el «Porcentaje de recargo (%)» o el «Margen bruto objetivo (%)» y pulsa «Calcular precio».",
+        "Consulta «Precio de venta», «Beneficio bruto», «Recargo sobre el coste» y «Margen bruto sobre el precio de venta». Usa «Copiar» o «Descargar» debajo de «Informe JSON» para guardar el resultado, o «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿En qué se diferencian el recargo y el margen bruto?",
+          "answer": "El recargo es el beneficio bruto dividido entre el coste. El margen bruto es el beneficio bruto dividido entre el precio de venta. Con un coste de 80, un recargo del 25% da un precio de 100 y un margen bruto del 20%. Si el margen bruto objetivo es del 25%, el precio será 106,67 y el recargo, tras redondear a céntimos, será del 33,34%."
+        },
+        {
+          "question": "¿Por qué el margen bruto objetivo debe ser inferior al 100%?",
+          "answer": "El precio se calcula dividiendo el coste entre uno menos el margen. Con un margen del 100%, el denominador es cero y no existe un precio de venta finito que lo consiga. La calculadora admite objetivos inferiores al 100% y redondea el precio a dos decimales."
+        },
+        {
+          "question": "¿Qué importes y formatos decimales puedo introducir?",
+          "answer": "El coste debe ser positivo y admite hasta 12 cifras enteras y dos decimales. El porcentaje puede ser cero y admite hasta cinco cifras enteras y dos decimales. Se aceptan separadores decimales habituales y dígitos árabes, persas, devanagari y de ancho completo. El importe no tiene moneda asociada. No se incluyen impuestos, comisiones ni gastos operativos."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de precio de venta, recargo y margen bruto",
+        "description": "Calcula el precio de venta desde el coste con un recargo o un margen bruto objetivo. Compara el beneficio y ambos porcentajes y guarda un informe JSON.",
+        "keywords": "calculadora de recargo, calculadora de margen bruto, precio de venta, precio basado en coste, diferencia entre recargo y margen, beneficio bruto, fijar precios"
+      }
+    }
+  },
+  "markupMargin": {
+    "cost": "Coste",
+    "basis": "Criterio de cálculo",
+    "markupBasis": "Recargo sobre el coste",
+    "marginBasis": "Margen bruto objetivo",
+    "markupRate": "Porcentaje de recargo (%)",
+    "marginRate": "Margen bruto objetivo (%)",
+    "amountHint": "Introduce un importe sin símbolo de moneda. Puedes usar hasta dos decimales.",
+    "markupHint": "El recargo se añade al coste para fijar el precio de venta.",
+    "marginHint": "Introduce un margen inferior al 100%. Al redondear el precio a dos decimales, el margen efectivo puede variar.",
+    "calculate": "Calcular precio",
+    "empty": "Introduce el coste y un porcentaje objetivo para calcular el precio.",
+    "ready": "Se han calculado el precio de venta y los porcentajes efectivos.",
+    "sellingPrice": "Precio de venta",
+    "grossProfit": "Beneficio bruto",
+    "markupPercent": "Recargo sobre el coste",
+    "grossMarginPercent": "Margen bruto sobre el precio de venta",
+    "report": "Informe JSON",
+    "errors": {
+      "invalidAmount": "Introduce un importe positivo con hasta 12 cifras enteras y dos decimales.",
+      "positiveAmount": "El coste debe ser mayor que cero.",
+      "invalidPercent": "Introduce un porcentaje de 0 a 99999,99 con hasta dos decimales.",
+      "marginBelowHundred": "El margen bruto objetivo debe ser inferior al 100%."
+    }
+  }
+}

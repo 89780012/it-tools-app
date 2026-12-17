@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "markup-margin-calculator": {
+      "name": "Calculadora de markup e margem bruta",
+      "description": "Calcule o preço de venda a partir do custo usando markup ou margem bruta desejada e compare o lucro e os dois percentuais.",
+      "introduction": "Use esta calculadora para definir o preço de venda de um produto ou serviço com base no custo de compra ou produção. Um markup de 25% acrescenta um quarto do custo ao preço, enquanto uma margem bruta de 25% reserva um quarto do preço de venda como lucro bruto. Consultar os dois valores ajuda a não confundir essas formas de precificação.",
+      "usage": [
+        "Informe o «Custo» e escolha o «Critério de cálculo». Selecione «Markup sobre o custo» ou «Margem bruta desejada». Use «Carregar exemplo» para testar um custo de 80 e um markup de 25%.",
+        "Informe o «Percentual de markup (%)» ou a «Margem bruta desejada (%)» e clique em «Calcular preço».",
+        "Confira «Preço de venda», «Lucro bruto», «Markup sobre o custo» e «Margem bruta sobre o preço de venda». Use «Copiar» ou «Transferir» abaixo de «Relatório JSON» para salvar o resultado, ou «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Qual é a diferença entre markup e margem bruta?",
+          "answer": "Markup é o lucro bruto dividido pelo custo. Margem bruta é o lucro bruto dividido pelo preço de venda. Com custo de 80, um markup de 25% gera preço de 100 e margem bruta de 20%. Para uma margem bruta desejada de 25%, o preço é 106,67 e o markup, após arredondar para centavos, é 33,34%."
+        },
+        {
+          "question": "Por que a margem bruta desejada precisa ser menor que 100%?",
+          "answer": "O preço é calculado dividindo o custo por um menos a margem. Com margem de 100%, o denominador é zero e não existe um preço de venda finito que alcance esse resultado. A calculadora aceita metas abaixo de 100% e arredonda o preço para duas casas decimais."
+        },
+        {
+          "question": "Quais valores e formatos decimais posso informar?",
+          "answer": "O custo deve ser maior que zero e aceita até 12 dígitos inteiros e duas casas decimais. O percentual pode ser zero e aceita até cinco dígitos inteiros e duas casas decimais. São aceitos separadores decimais comuns e algarismos árabes, persas, devanágari e de largura completa. O valor não tem moeda associada. Impostos, taxas e despesas operacionais ficam de fora."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de preço de venda, markup e margem bruta",
+        "description": "Calcule o preço de venda pelo custo com markup ou margem bruta desejada. Compare o lucro e os dois percentuais e salve um relatório JSON.",
+        "keywords": "calculadora de markup, calculadora de margem bruta, preço de venda, preço por custo, diferença entre markup e margem, lucro bruto, formação de preço"
+      }
+    }
+  },
+  "markupMargin": {
+    "cost": "Custo",
+    "basis": "Critério de cálculo",
+    "markupBasis": "Markup sobre o custo",
+    "marginBasis": "Margem bruta desejada",
+    "markupRate": "Percentual de markup (%)",
+    "marginRate": "Margem bruta desejada (%)",
+    "amountHint": "Informe um valor sem símbolo de moeda. Use até duas casas decimais.",
+    "markupHint": "O markup é acrescentado ao custo para definir o preço de venda.",
+    "marginHint": "Informe uma margem abaixo de 100%. A margem efetiva pode mudar ao arredondar o preço para duas casas decimais.",
+    "calculate": "Calcular preço",
+    "empty": "Informe o custo e um percentual desejado para calcular o preço.",
+    "ready": "Preço de venda e percentuais efetivos calculados.",
+    "sellingPrice": "Preço de venda",
+    "grossProfit": "Lucro bruto",
+    "markupPercent": "Markup sobre o custo",
+    "grossMarginPercent": "Margem bruta sobre o preço de venda",
+    "report": "Relatório JSON",
+    "errors": {
+      "invalidAmount": "Informe um valor positivo com até 12 dígitos inteiros e duas casas decimais.",
+      "positiveAmount": "O custo precisa ser maior que zero.",
+      "invalidPercent": "Informe um percentual de 0 a 99999,99 com até duas casas decimais.",
+      "marginBelowHundred": "A margem bruta desejada precisa ser menor que 100%."
+    }
+  }
+}

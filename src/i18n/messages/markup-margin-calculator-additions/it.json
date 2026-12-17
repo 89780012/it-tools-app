@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "markup-margin-calculator": {
+      "name": "Calcolatore di ricarico e margine lordo",
+      "description": "Calcola il prezzo di vendita dal costo applicando un ricarico o un margine lordo obiettivo e confronta il profitto e le due percentuali.",
+      "introduction": "Usa questo calcolatore per stabilire il prezzo di vendita di un prodotto o servizio partendo dal costo di acquisto o produzione. Un ricarico del 25% aggiunge al costo un quarto del suo valore. Con un margine lordo del 25%, invece, un quarto del prezzo di vendita è profitto lordo. Vedere entrambi i risultati aiuta a non confondere i due criteri di prezzo.",
+      "usage": [
+        "Inserisci il «Costo» e scegli il «Metodo di calcolo». Seleziona «Ricarico sul costo» oppure «Margine lordo obiettivo». Usa «Carica esempio» per provare un costo di 80 e un ricarico del 25%.",
+        "Inserisci la «Percentuale di ricarico (%)» o il «Margine lordo obiettivo (%)», quindi fai clic su «Calcola prezzo».",
+        "Controlla «Prezzo di vendita», «Profitto lordo», «Ricarico sul costo» e «Margine lordo sul prezzo di vendita». Usa «Copia» o «Scarica» sotto «Report JSON» per salvare il risultato, oppure «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Che differenza c’è tra ricarico e margine lordo?",
+          "answer": "Il ricarico è il profitto lordo diviso per il costo. Il margine lordo è il profitto lordo diviso per il prezzo di vendita. Con un costo di 80, un ricarico del 25% produce un prezzo di 100 e un margine lordo del 20%. Per ottenere un margine lordo del 25%, il prezzo è 106,67 e il ricarico, arrotondato ai centesimi, è del 33,34%."
+        },
+        {
+          "question": "Perché il margine lordo obiettivo deve essere inferiore al 100%?",
+          "answer": "Il prezzo si calcola dividendo il costo per uno meno il margine. Al 100% il denominatore è zero, quindi nessun prezzo di vendita finito può raggiungere quel valore. Il calcolatore accetta obiettivi inferiori al 100% e arrotonda il prezzo a due cifre decimali."
+        },
+        {
+          "question": "Quali importi e formati decimali posso inserire?",
+          "answer": "Il costo deve essere maggiore di zero e può avere fino a 12 cifre intere e due decimali. La percentuale può essere zero e può avere fino a cinque cifre intere e due decimali. Sono accettati separatori decimali comuni e cifre arabe, persiane, devanagari e a larghezza intera. L’importo non è associato a una valuta. Imposte, commissioni e spese operative non sono incluse."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore del prezzo di vendita, ricarico e margine lordo",
+        "description": "Calcola il prezzo di vendita dal costo con un ricarico o un margine lordo obiettivo. Confronta il profitto e le due percentuali ed esporta un report JSON.",
+        "keywords": "calcolatore ricarico, calcolatore margine lordo, prezzo di vendita, prezzo basato sul costo, differenza ricarico margine, profitto lordo, definire prezzi"
+      }
+    }
+  },
+  "markupMargin": {
+    "cost": "Costo",
+    "basis": "Metodo di calcolo",
+    "markupBasis": "Ricarico sul costo",
+    "marginBasis": "Margine lordo obiettivo",
+    "markupRate": "Percentuale di ricarico (%)",
+    "marginRate": "Margine lordo obiettivo (%)",
+    "amountHint": "Inserisci un importo senza simbolo di valuta. Puoi usare fino a due decimali.",
+    "markupHint": "Il ricarico si aggiunge al costo per definire il prezzo di vendita.",
+    "marginHint": "Inserisci un margine inferiore al 100%. Il margine effettivo può variare quando il prezzo viene arrotondato a due decimali.",
+    "calculate": "Calcola prezzo",
+    "empty": "Inserisci il costo e una percentuale obiettivo per calcolare il prezzo.",
+    "ready": "Prezzo di vendita e percentuali effettive calcolati.",
+    "sellingPrice": "Prezzo di vendita",
+    "grossProfit": "Profitto lordo",
+    "markupPercent": "Ricarico sul costo",
+    "grossMarginPercent": "Margine lordo sul prezzo di vendita",
+    "report": "Report JSON",
+    "errors": {
+      "invalidAmount": "Inserisci un importo positivo con fino a 12 cifre intere e due decimali.",
+      "positiveAmount": "Il costo deve essere maggiore di zero.",
+      "invalidPercent": "Inserisci una percentuale da 0 a 99999,99 con fino a due cifre decimali.",
+      "marginBelowHundred": "Il margine lordo obiettivo deve essere inferiore al 100%."
+    }
+  }
+}
