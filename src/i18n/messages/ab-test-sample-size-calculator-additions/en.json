@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "ab-test-sample-size-calculator": {
+      "name": "A/B Test Sample Size Calculator",
+      "description": "Estimate how many participants a two-sided A/B test needs to detect a change in conversion rate.",
+      "introduction": "Before launching an experiment such as a checkout redesign, use recent traffic to estimate your baseline. Set the target to the smallest conversion rate difference worth detecting. The estimate assumes independent participants, an even split between groups and a sample size set in advance.",
+      "usage": [
+        "Enter Baseline rate (%) and Target rate (%), or select Load example for a move from 10% to 12%.",
+        "Choose Confidence level and Statistical power, then select Calculate sample size.",
+        "Check Participants per group and Total participants. Use Copy or Download under JSON report to save the plan, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "What is the difference between percentage points and relative change?",
+          "answer": "Going from 10% to 12% is a change of +2 percentage points and a relative change of +20%. Enter 12 as the target rate. You can also enter a target below the baseline to plan for a decrease."
+        },
+        {
+          "question": "What do confidence level and statistical power mean here?",
+          "answer": "A 95% confidence level sets a 5% false-positive rate under the null hypothesis. At 80% power, the test is designed to detect the specified difference about 80% of the time if it is real. These estimates assume you analyze the test at the planned sample size."
+        },
+        {
+          "question": "How should I interpret the low-count warning?",
+          "answer": "The tool uses a normal approximation for two independent proportions and rounds up the sample size in each group. If either group expects fewer than 10 conversions or non-conversions at that size, the approximation can be unreliable. The estimate has no allowance for dropouts or repeated checks."
+        }
+      ],
+      "meta": {
+        "title": "A/B Test Sample Size Calculator for Conversion Rates",
+        "description": "Set baseline and target conversion rates, confidence and power. Estimate the per-group and total sample size for a two-sided A/B test and export the plan as JSON.",
+        "keywords": "A/B testing, sample size calculator, conversion rate, minimum detectable effect, statistical power, split test, two proportions"
+      }
+    }
+  },
+  "abTestSampleSize": {
+    "baseline": "Baseline rate (%)",
+    "target": "Target rate (%)",
+    "confidence": "Confidence level",
+    "power": "Statistical power",
+    "rateHint": "Enter rates from 0.01 to 99.99, with up to two decimal places and no percent sign.",
+    "calculate": "Calculate sample size",
+    "empty": "Enter both conversion rates to estimate the sample size.",
+    "ready": "Sample size estimated for two equally sized groups.",
+    "perGroup": "Participants per group",
+    "total": "Total participants",
+    "points": "Change in percentage points",
+    "relative": "Relative change",
+    "warning": "At least one group expects fewer than 10 conversions or non-conversions. The normal approximation may be unreliable.",
+    "report": "JSON report",
+    "errors": {
+      "invalidRate": "Enter a rate from 0.01 to 99.99 with up to two decimal places.",
+      "equalRates": "Enter a target rate different from the baseline."
+    }
+  }
+}

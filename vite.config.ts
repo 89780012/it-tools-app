@@ -47,6 +47,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           const locale = /\/src\/i18n\/messages\/(?:[^/]+-additions\/)?([a-z]+)\.json$/.exec(id)?.[1]
+            ?? /\/src\/i18n\/locale-bundles\/([a-z]+)\.ts$/.exec(id)?.[1]
           if (locale) return `messages-${locale}`
         },
       },

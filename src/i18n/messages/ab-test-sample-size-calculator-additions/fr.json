@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "ab-test-sample-size-calculator": {
+      "name": "Calculateur de taille d’échantillon pour test A/B",
+      "description": "Estimez combien de participants il faut pour détecter une variation du taux de conversion lors d’un test A/B bilatéral.",
+      "introduction": "Avant de tester un nouveau parcours d’achat, par exemple, estimez le taux de référence à partir de données récentes. Fixez le taux cible au seuil à partir duquel la différence présente un intérêt pour vous. Le calcul suppose des participants indépendants, des groupes de même taille et un effectif fixé avant le test.",
+      "usage": [
+        "Saisissez le Taux de référence (%) et le Taux cible (%), ou sélectionnez « Charger un exemple » pour tester un passage de 10 % à 12 %.",
+        "Choisissez le Niveau de confiance et la Puissance statistique, puis cliquez sur « Calculer la taille d’échantillon ».",
+        "Consultez « Participants par groupe » et « Nombre total de participants ». Utilisez « Copier » ou « Télécharger » sous « Rapport JSON » pour conserver le plan, ou « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quelle différence entre les points de pourcentage et la variation relative ?",
+          "answer": "Passer de 10 % à 12 % représente une hausse de 2 points de pourcentage et une variation relative de 20 %. Saisissez 12 comme taux cible. Pour détecter une baisse, vous pouvez aussi choisir un taux cible inférieur au taux de référence."
+        },
+        {
+          "question": "Que signifient le niveau de confiance et la puissance statistique ?",
+          "answer": "Avec un niveau de confiance de 95 %, le risque de faux positif est de 5 % sous l’hypothèse nulle. Une puissance de 80 % signifie que le test devrait détecter la différence prévue dans environ 80 % des cas où elle existe. L’estimation suppose que l’analyse a lieu une fois l’effectif prévu atteint."
+        },
+        {
+          "question": "Comment interpréter l’avertissement sur les faibles effectifs attendus ?",
+          "answer": "Le calcul repose sur l’approximation normale de deux proportions indépendantes et arrondit l’effectif par groupe à l’entier supérieur. Si un groupe compte moins de 10 conversions ou non-conversions attendues, l’approximation peut être peu fiable. Les abandons et les analyses intermédiaires sont exclus du calcul."
+        }
+      ],
+      "meta": {
+        "title": "Taille d’échantillon d’un test A/B sur des taux de conversion",
+        "description": "Saisissez les taux de référence et cible, le niveau de confiance et la puissance. Estimez l’effectif par groupe et total pour un test A/B bilatéral, puis exportez le plan en JSON.",
+        "keywords": "test A/B, taille d’échantillon, taux de conversion, effet minimal détectable, puissance statistique, test bilatéral"
+      }
+    }
+  },
+  "abTestSampleSize": {
+    "baseline": "Taux de référence (%)",
+    "target": "Taux cible (%)",
+    "confidence": "Niveau de confiance",
+    "power": "Puissance statistique",
+    "rateHint": "Saisissez des taux compris entre 0,01 et 99,99, avec deux décimales au maximum et sans signe pour cent.",
+    "calculate": "Calculer la taille d’échantillon",
+    "empty": "Saisissez les deux taux de conversion pour estimer la taille d’échantillon.",
+    "ready": "Effectif estimé pour deux groupes de même taille.",
+    "perGroup": "Participants par groupe",
+    "total": "Nombre total de participants",
+    "points": "Variation en points de pourcentage",
+    "relative": "Variation relative",
+    "warning": "Au moins un groupe présente moins de 10 conversions ou non-conversions attendues. L’approximation normale peut être peu fiable.",
+    "report": "Rapport JSON",
+    "errors": {
+      "invalidRate": "Saisissez un taux compris entre 0,01 et 99,99, avec deux décimales au maximum.",
+      "equalRates": "Le taux cible doit être différent du taux de référence."
+    }
+  }
+}

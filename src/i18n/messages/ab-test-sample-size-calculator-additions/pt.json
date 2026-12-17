@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "ab-test-sample-size-calculator": {
+      "name": "Calculadora do tamanho da amostra para testes A/B",
+      "description": "Estime quantos participantes são necessários para detetar uma alteração na taxa de conversão num teste A/B bilateral.",
+      "introduction": "Antes de testar, por exemplo, uma alteração no processo de compra, use dados recentes para estimar a taxa de referência. Defina a taxa pretendida com base na menor diferença que interessa detetar. O cálculo pressupõe participantes independentes, grupos de igual tamanho e uma dimensão da amostra definida antecipadamente.",
+      "usage": [
+        "Introduza a Taxa de referência (%) e a Taxa pretendida (%) ou selecione «Carregar exemplo» para simular uma subida de 10% para 12%.",
+        "Escolha o Nível de confiança e a Potência estatística e selecione «Calcular tamanho da amostra».",
+        "Consulte «Participantes por grupo» e «Total de participantes». Em «Relatório JSON», utilize «Copiar» ou «Transferir» para guardar o plano, ou selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Qual é a diferença entre pontos percentuais e variação relativa?",
+          "answer": "Uma subida de 10% para 12% corresponde a 2 pontos percentuais e a uma variação relativa de 20%. Introduza 12 como taxa pretendida. Para testar uma descida, também pode indicar uma taxa pretendida inferior à de referência."
+        },
+        {
+          "question": "O que significam o nível de confiança e a potência estatística?",
+          "answer": "Um nível de confiança de 95% corresponde a uma probabilidade de 5% de obter um falso positivo quando a hipótese nula é verdadeira. Com uma potência de 80%, espera-se detetar a diferença indicada em cerca de 80% dos casos em que ela existe. A estimativa pressupõe que a análise seja feita ao atingir o tamanho previsto da amostra."
+        },
+        {
+          "question": "O que significa o aviso de contagens esperadas baixas?",
+          "answer": "A ferramenta usa uma aproximação normal para duas proporções independentes e arredonda o tamanho de cada grupo por excesso. Se forem esperadas menos de 10 conversões ou não conversões num grupo, a aproximação pode ser pouco fiável. A estimativa não inclui desistências nem análises intermédias."
+        }
+      ],
+      "meta": {
+        "title": "Tamanho da amostra para testes A/B de taxas de conversão",
+        "description": "Defina as taxas de referência e pretendida, o nível de confiança e a potência. Estime a amostra por grupo e o total de um teste A/B bilateral e exporte o plano em JSON.",
+        "keywords": "teste A/B, tamanho da amostra, taxa de conversão, efeito mínimo detetável, potência estatística, teste bilateral"
+      }
+    }
+  },
+  "abTestSampleSize": {
+    "baseline": "Taxa de referência (%)",
+    "target": "Taxa pretendida (%)",
+    "confidence": "Nível de confiança",
+    "power": "Potência estatística",
+    "rateHint": "Introduza taxas de 0,01 a 99,99, com até duas casas decimais e sem o símbolo de percentagem.",
+    "calculate": "Calcular tamanho da amostra",
+    "empty": "Introduza as duas taxas de conversão para estimar o tamanho da amostra.",
+    "ready": "Tamanho da amostra estimado para dois grupos iguais.",
+    "perGroup": "Participantes por grupo",
+    "total": "Total de participantes",
+    "points": "Variação em pontos percentuais",
+    "relative": "Variação relativa",
+    "warning": "Em pelo menos um grupo são esperadas menos de 10 conversões ou não conversões. A aproximação normal pode ser pouco fiável.",
+    "report": "Relatório JSON",
+    "errors": {
+      "invalidRate": "Introduza uma taxa de 0,01 a 99,99 com até duas casas decimais.",
+      "equalRates": "A taxa pretendida deve ser diferente da taxa de referência."
+    }
+  }
+}

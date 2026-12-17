@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "ab-test-sample-size-calculator": {
+      "name": "Stichprobenrechner für A/B-Tests",
+      "description": "Schätzen Sie, wie viele Personen ein zweiseitiger A/B-Test braucht, um eine Änderung der Konversionsrate zu erkennen.",
+      "introduction": "Planen Sie etwa eine neue Bestellstrecke, schätzen Sie die Ausgangsrate anhand aktueller Daten. Wählen Sie als Ziel die Rate, bei der der kleinste für Sie relevante Unterschied erreicht ist. Die Schätzung setzt unabhängige Teilnehmende, gleich große Gruppen und einen vorab festgelegten Stichprobenumfang voraus.",
+      "usage": [
+        "Geben Sie Ausgangsrate (%) und Zielrate (%) ein oder wählen Sie „Beispiel laden“, um den Anstieg von 10 % auf 12 % zu prüfen.",
+        "Wählen Sie Konfidenzniveau und Teststärke aus, und klicken Sie auf „Stichprobengröße berechnen“.",
+        "Prüfen Sie „Personen pro Gruppe“ und „Personen insgesamt“. Speichern Sie den Plan unter „JSON-Bericht“ mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ können Sie neu beginnen."
+      ],
+      "faq": [
+        {
+          "question": "Wie unterscheiden sich Prozentpunkte und relative Änderung?",
+          "answer": "Der Anstieg von 10 % auf 12 % entspricht +2 Prozentpunkten und einer relativen Änderung von +20 %. Geben Sie als Zielrate 12 ein. Für eine erwartete Abnahme können Sie auch eine niedrigere Zielrate wählen."
+        },
+        {
+          "question": "Was bedeuten Konfidenzniveau und Teststärke?",
+          "answer": "Bei einem Konfidenzniveau von 95 % beträgt die Wahrscheinlichkeit eines falsch positiven Befunds unter der Nullhypothese 5 %. Bei 80 % Teststärke soll der Test den festgelegten Unterschied in rund 80 % der Fälle erkennen, falls er tatsächlich besteht. Die Schätzung setzt eine Auswertung beim geplanten Stichprobenumfang voraus."
+        },
+        {
+          "question": "Was bedeutet die Warnung zu kleinen erwarteten Häufigkeiten?",
+          "answer": "Das Werkzeug verwendet eine Normalapproximation für zwei unabhängige Anteile und rundet die Gruppengröße auf. Werden in einer Gruppe weniger als 10 Konversionen oder Nichtkonversionen erwartet, kann die Näherung unzuverlässig sein. Ausfälle und Zwischenanalysen sind nicht eingerechnet."
+        }
+      ],
+      "meta": {
+        "title": "A/B-Test: Stichprobengröße für Konversionsraten berechnen",
+        "description": "Ausgangsrate, Zielrate, Konfidenzniveau und Teststärke festlegen. Stichprobengröße je Gruppe und insgesamt für einen zweiseitigen A/B-Test schätzen und als JSON exportieren.",
+        "keywords": "A/B-Test, Stichprobengröße berechnen, Konversionsrate, minimal nachweisbarer Effekt, Teststärke, zweiseitiger Test"
+      }
+    }
+  },
+  "abTestSampleSize": {
+    "baseline": "Ausgangsrate (%)",
+    "target": "Zielrate (%)",
+    "confidence": "Konfidenzniveau",
+    "power": "Teststärke",
+    "rateHint": "Geben Sie Raten von 0,01 bis 99,99 mit maximal zwei Dezimalstellen und ohne Prozentzeichen ein.",
+    "calculate": "Stichprobengröße berechnen",
+    "empty": "Geben Sie beide Konversionsraten ein, um die Stichprobengröße zu schätzen.",
+    "ready": "Die Stichprobengröße für zwei gleich große Gruppen wurde geschätzt.",
+    "perGroup": "Personen pro Gruppe",
+    "total": "Personen insgesamt",
+    "points": "Änderung in Prozentpunkten",
+    "relative": "Relative Änderung",
+    "warning": "In mindestens einer Gruppe werden weniger als 10 Konversionen oder Nichtkonversionen erwartet. Die Normalapproximation kann unzuverlässig sein.",
+    "report": "JSON-Bericht",
+    "errors": {
+      "invalidRate": "Geben Sie eine Rate von 0,01 bis 99,99 mit maximal zwei Dezimalstellen ein.",
+      "equalRates": "Die Zielrate muss sich von der Ausgangsrate unterscheiden."
+    }
+  }
+}

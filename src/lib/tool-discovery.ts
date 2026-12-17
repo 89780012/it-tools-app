@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'ab-test-sample-size-calculator': 'A/B test AB testing split test experiment sample size calculator statistical power minimum detectable effect MDE conversion rate A/B 测试 AB 实验 样本量 样本大小 最小可检测效应 转化率',
   'confusion-matrix-calculator': 'confusion matrix binary classifier classification metrics precision recall sensitivity specificity true positive false positive TP FP FN TN F1 score balanced accuracy 二分类混淆矩阵 精确率 召回率 灵敏度 特异度 平衡准确率',
   'loan-amortization-calculator': 'loan amortization schedule fixed rate monthly payment repayment installment EMI mortgage principal interest 贷款月供 等额本息 还款计划 房贷 车贷 贷款利息 本金余额',
   'break-even-calculator': 'break even point sales volume fixed costs contribution margin cost volume profit CVP target profit 盈亏平衡 损益平衡 保本销量 边际贡献 目标利润 固定成本',
@@ -340,6 +341,7 @@ const workflows = [
   ['break-even-calculator', 'unit-price-comparator', 'weighted-average-calculator', 'csv-table-editor'],
   ['loan-amortization-calculator', 'break-even-calculator', 'csv-table-editor'],
   ['confusion-matrix-calculator', 'csv-pivot-table', 'csv-join', 'csv-column-profiler', 'csv-table-editor', 'descriptive-statistics', 'linear-regression-calculator'],
+  ['ab-test-sample-size-calculator', 'descriptive-statistics', 'csv-pivot-table', 'csv-column-profiler'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

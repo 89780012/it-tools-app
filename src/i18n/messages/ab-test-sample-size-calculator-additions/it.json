@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "ab-test-sample-size-calculator": {
+      "name": "Calcolatore della dimensione del campione per test A/B",
+      "description": "Stima quanti partecipanti servono per rilevare una variazione del tasso di conversione in un test A/B a due code.",
+      "introduction": "Prima di sperimentare una modifica, ad esempio al percorso di acquisto, stima il tasso di riferimento con dati recenti. Imposta il tasso obiettivo in base alla più piccola differenza che vale la pena rilevare. Il calcolo presuppone partecipanti indipendenti, gruppi di uguali dimensioni e un campione definito prima del test.",
+      "usage": [
+        "Inserisci il Tasso di riferimento (%) e il Tasso obiettivo (%) oppure scegli «Carica esempio» per simulare un passaggio dal 10% al 12%.",
+        "Scegli Livello di confidenza e Potenza statistica, quindi seleziona «Calcola dimensione del campione».",
+        "Controlla «Partecipanti per gruppo» e «Partecipanti totali». Salva il piano con «Copia» o «Scarica» sotto «Report JSON», oppure scegli «Svuota» per ripartire."
+      ],
+      "faq": [
+        {
+          "question": "Che differenza c’è tra punti percentuali e variazione relativa?",
+          "answer": "Passare dal 10% al 12% equivale a un aumento di 2 punti percentuali e a una variazione relativa del 20%. Inserisci 12 come tasso obiettivo. Per rilevare una diminuzione puoi scegliere un tasso obiettivo più basso."
+        },
+        {
+          "question": "Che cosa indicano il livello di confidenza e la potenza statistica?",
+          "answer": "Un livello di confidenza del 95% corrisponde a una probabilità del 5% di ottenere un falso positivo quando vale l’ipotesi nulla. Con una potenza dell’80%, il test dovrebbe rilevare la differenza indicata in circa l’80% dei casi in cui esiste. La stima presuppone che l’analisi avvenga una volta raggiunto il campione previsto."
+        },
+        {
+          "question": "Come si interpreta l’avviso sulle basse frequenze attese?",
+          "answer": "Lo strumento usa l’approssimazione normale per due proporzioni indipendenti e arrotonda per eccesso la dimensione di ogni gruppo. Se in un gruppo sono attese meno di 10 conversioni o non conversioni, l’approssimazione può essere poco affidabile. Il calcolo non tiene conto degli abbandoni o delle analisi intermedie."
+        }
+      ],
+      "meta": {
+        "title": "Dimensione del campione per un test A/B sui tassi di conversione",
+        "description": "Imposta tasso di riferimento, tasso obiettivo, confidenza e potenza. Stima il campione per gruppo e totale di un test A/B a due code ed esporta il piano in JSON.",
+        "keywords": "test A/B, dimensione del campione, tasso di conversione, effetto minimo rilevabile, potenza statistica, test a due code"
+      }
+    }
+  },
+  "abTestSampleSize": {
+    "baseline": "Tasso di riferimento (%)",
+    "target": "Tasso obiettivo (%)",
+    "confidence": "Livello di confidenza",
+    "power": "Potenza statistica",
+    "rateHint": "Inserisci tassi da 0,01 a 99,99 con al massimo due cifre decimali e senza il simbolo di percentuale.",
+    "calculate": "Calcola dimensione del campione",
+    "empty": "Inserisci entrambi i tassi di conversione per stimare la dimensione del campione.",
+    "ready": "Dimensione del campione stimata per due gruppi uguali.",
+    "perGroup": "Partecipanti per gruppo",
+    "total": "Partecipanti totali",
+    "points": "Variazione in punti percentuali",
+    "relative": "Variazione relativa",
+    "warning": "In almeno un gruppo sono attese meno di 10 conversioni o non conversioni. L’approssimazione normale può essere poco affidabile.",
+    "report": "Report JSON",
+    "errors": {
+      "invalidRate": "Inserisci un tasso da 0,01 a 99,99 con al massimo due cifre decimali.",
+      "equalRates": "Il tasso obiettivo deve essere diverso dal tasso di riferimento."
+    }
+  }
+}

@@ -12,6 +12,7 @@
 - `index.ts`：语言偏好持久化。
 - `messages/*.json`：翻译字典。
 - `messages/*-additions/{locale}.json` 与 `additions.ts`：新增工具分组字典及深度合并，同步用于客户端、预渲染和 SEO。每组必须包含全部 12 种语言。
+- `locale-bundles/{locale}.ts`：生产浏览器按语言加载分组字典。每个入口自动收集对应语言的增量文件，Vite 将它们与基础字典打包到同一个语言资源。
 - `__tests__/compat.test.tsx`：翻译、路由和字典加载测试。
 
 ## 使用方式

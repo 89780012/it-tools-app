@@ -1,9 +1,14 @@
 import { defaultLocale, type Locale } from './config'
 
 type Messages = Record<string, unknown>
-const loaders = import.meta.glob('./messages/*-additions/*.json', {
-  import: 'default',
-}) as Record<string, () => Promise<Messages>>
+// Production resolves one additions module per locale. Keep the individual
+// loaders in development, where editing a dictionary should stay granular.
+const bundles = !import.meta.env.DEV && !import.meta.env.SSR
+  ? import.meta.glob<Record<string, Messages>>('./locale-bundles/*.ts', { import: 'default' })
+  : {}
+const loaders = import.meta.env.DEV
+  ? import.meta.glob<Messages>('./messages/*-additions/*.json', { import: 'default' })
+  : {}
 // Prerendering needs all locales synchronously. Production browsers load only
 // the requested language, including on a cold visit to an English page.
 const bundled = import.meta.env.SSR
@@ -41,15 +46,17 @@ export function mergeMessages(base: Messages, extra: Messages): Messages {
 function bundledFor(locale: string): Messages {
   const saved = cache.get(locale)
   if (saved) return saved
-  const entries = Object.entries(bundled)
-    .filter(([path]) => path.endsWith(`/${locale}.json`))
-    .sort(([left], [right]) => left.localeCompare(right))
-  const messages = entries.reduce(
+  const entries = Object.entries(bundled).filter(([path]) => path.endsWith(`/${locale}.json`))
+  const messages = mergeGroups(entries)
+  if (entries.length) cache.set(locale, messages)
+  return messages
+}
+
+function mergeGroups(groups: ReadonlyArray<readonly [string, Messages]>): Messages {
+  return [...groups].sort(([left], [right]) => left.localeCompare(right)).reduce(
     (combined, [, extra]) => mergeMessages(combined, extra),
     {} as Messages,
   )
-  if (entries.length) cache.set(locale, messages)
-  return messages
 }
 
 export async function loadAdditionalMessages(
@@ -62,17 +69,15 @@ export async function loadAdditionalMessages(
   }
   const loading = pending.get(locale)
   if (loading) return loading
-  const operation = Promise.all(
-    Object.entries(loaders)
+  const bundle = bundles[`./locale-bundles/${locale}.ts`]
+  const groups = bundle
+    ? bundle().then(messages => Object.entries(messages))
+    : Promise.all(Object.entries(loaders)
       .filter(([path]) => path.endsWith(`/${locale}.json`))
-      .sort(([left], [right]) => left.localeCompare(right))
-      .map(([, loader]) => loader()),
-  )
-    .then((groups) => {
-      cache.set(
-        locale,
-        groups.reduce((combined, extra) => mergeMessages(combined, extra), {}),
-      )
+      .map(async ([path, loader]) => [path, await loader()] as const))
+  const operation = groups
+    .then(entries => {
+      cache.set(locale, mergeGroups(entries))
     })
     .finally(() => {
       pending.delete(locale)

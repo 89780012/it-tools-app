@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "ab-test-sample-size-calculator": {
+      "name": "Calculadora de tamaño muestral para pruebas A/B",
+      "description": "Estima cuántos participantes necesita una prueba A/B bilateral para detectar un cambio en la tasa de conversión.",
+      "introduction": "Antes de probar un cambio, por ejemplo en el proceso de compra, estima la tasa inicial con datos recientes. Elige como objetivo la tasa que supone el menor cambio que te interesa detectar. La estimación supone participantes independientes, un reparto equitativo y un tamaño muestral fijado de antemano.",
+      "usage": [
+        "Introduce la Tasa de referencia (%) y la Tasa objetivo (%) o pulsa «Cargar ejemplo» para pasar del 10 % al 12 %.",
+        "Selecciona el Nivel de confianza y la Potencia estadística. Después, pulsa «Calcular tamaño muestral».",
+        "Consulta «Participantes por grupo» y «Participantes en total». Guarda el plan con «Copiar» o «Descargar» en «Informe JSON», o pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿En qué se diferencian los puntos porcentuales y el cambio relativo?",
+          "answer": "Pasar del 10 % al 12 % supone un aumento de 2 puntos porcentuales y un cambio relativo del 20 %. Introduce 12 como tasa objetivo. También puedes introducir una tasa inferior si quieres detectar una caída."
+        },
+        {
+          "question": "¿Qué significan el nivel de confianza y la potencia estadística?",
+          "answer": "Un nivel de confianza del 95 % fija una tasa de falsos positivos del 5 % si se cumple la hipótesis nula. Con una potencia del 80 %, se espera detectar la diferencia especificada cerca del 80 % de las veces cuando existe. La estimación contempla analizar los datos tras alcanzar el tamaño muestral previsto."
+        },
+        {
+          "question": "¿Qué indica el aviso de frecuencias esperadas bajas?",
+          "answer": "La herramienta usa una aproximación normal para dos proporciones independientes y redondea hacia arriba el tamaño de cada grupo. Si un grupo espera menos de 10 conversiones o no conversiones, la aproximación puede ser poco fiable. La estimación no tiene en cuenta el abandono ni los análisis intermedios."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de tamaño muestral A/B para tasas de conversión",
+        "description": "Elige las tasas de referencia y objetivo, el nivel de confianza y la potencia. Estima la muestra por grupo y total de una prueba A/B bilateral y exporta el plan a JSON.",
+        "keywords": "prueba A/B, cálculo del tamaño muestral, tasa de conversión, efecto mínimo detectable, potencia estadística, prueba bilateral"
+      }
+    }
+  },
+  "abTestSampleSize": {
+    "baseline": "Tasa de referencia (%)",
+    "target": "Tasa objetivo (%)",
+    "confidence": "Nivel de confianza",
+    "power": "Potencia estadística",
+    "rateHint": "Introduce tasas entre 0,01 y 99,99 con un máximo de dos decimales y sin el signo de porcentaje.",
+    "calculate": "Calcular tamaño muestral",
+    "empty": "Introduce ambas tasas de conversión para estimar el tamaño muestral.",
+    "ready": "Tamaño muestral estimado para dos grupos del mismo tamaño.",
+    "perGroup": "Participantes por grupo",
+    "total": "Participantes en total",
+    "points": "Cambio en puntos porcentuales",
+    "relative": "Cambio relativo",
+    "warning": "En al menos un grupo se esperan menos de 10 conversiones o no conversiones. La aproximación normal puede ser poco fiable.",
+    "report": "Informe JSON",
+    "errors": {
+      "invalidRate": "Introduce una tasa entre 0,01 y 99,99 con un máximo de dos decimales.",
+      "equalRates": "La tasa objetivo debe ser distinta de la tasa de referencia."
+    }
+  }
+}
