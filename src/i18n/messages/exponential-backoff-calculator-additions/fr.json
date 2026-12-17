@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "exponential-backoff-calculator": {
+      "name": "Calculateur de backoff exponentiel",
+      "description": "Planifiez les délais entre les tentatives avec un multiplicateur, un plafond et une gigue facultative. Consultez les plages et l’attente totale en millisecondes.",
+      "introduction": "Ce calculateur aide à régler les nouvelles tentatives d’un client API, d’un service de traitement de file d’attente ou d’une tâche planifiée. Des pauses croissantes donnent au service le temps de se rétablir. La gigue répartit les nouvelles tentatives de clients qui rencontrent une panne au même moment.",
+      "usage": [
+        "Renseignez Délai initial (ms), Multiplicateur, Délai maximal (ms) et Nombre de relances. Cliquez sur Charger un exemple pour essayer cinq relances à partir de 500 ms.",
+        "Choisissez Gigue (jitter), puis cliquez sur Calculer les délais. Comparez l’attente totale minimale, moyenne et maximale, puis consultez le Tableau des relances.",
+        "Sous Rapport JSON, utilisez Copier ou Télécharger pour enregistrer le résultat. Cliquez sur Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment les délais sont-ils calculés ?",
+          "answer": "Pour la n-ième relance, le délai nominal est le délai initial multiplié par le multiplicateur à la puissance n−1. Chaque valeur est arrondie à la milliseconde la plus proche, vers le haut à mi-chemin, puis limitée au Délai maximal (ms). Le plafond s’applique dès la première relance. Un multiplicateur de 1 donne un délai constant."
+        },
+        {
+          "question": "Comment fonctionnent les trois modes de gigue ?",
+          "answer": "Sans gigue, le délai nominal est utilisé. La gigue complète donne la même probabilité à chaque milliseconde entière de zéro au délai nominal inclus. La demi-gigue suit aussi un tirage uniforme, dont la borne basse est la moitié du délai nominal arrondie vers le haut. L’attente totale moyenne est la somme des milieux de ces plages."
+        },
+        {
+          "question": "Le budget comprend-il la durée de chaque requête ?",
+          "answer": "Les durées indiquées couvrent uniquement l’attente avant les relances. Le Nombre de relances est compté après la tentative initiale. Pour respecter une échéance, ajoutez séparément le temps d’exécution et les délais d’expiration des requêtes."
+        }
+      ],
+      "meta": {
+        "title": "Calcul du backoff exponentiel avec gigue et budget de relance",
+        "description": "Calculez les délais de relance exponentiels avec un plafond et une gigue complète, partielle ou désactivée. Comparez les attentes totales et exportez le JSON.",
+        "keywords": "backoff exponentiel, calculateur backoff, gigue, jitter, délai de relance, délai maximal, nouvelles tentatives API"
+      }
+    }
+  },
+  "backoffCalculator": {
+    "initialDelay": "Délai initial (ms)",
+    "multiplier": "Multiplicateur",
+    "maxDelay": "Délai maximal (ms)",
+    "retryCount": "Nombre de relances",
+    "jitter": "Gigue (jitter)",
+    "waitHint": "Seules les pauses avant les relances sont comptées.",
+    "calculate": "Calculer les délais",
+    "empty": "Renseignez les paramètres pour calculer les délais.",
+    "ready": "Délais des relances calculés.",
+    "minimumWaitMs": "Attente totale min. (ms)",
+    "expectedWaitMs": "Attente totale moyenne (ms)",
+    "maximumWaitMs": "Attente totale max. (ms)",
+    "schedule": "Tableau des relances",
+    "scheduleHint": "Les délais sont en millisecondes. Faites défiler le tableau pour voir les autres valeurs. Le maximum cumulé comprend l’attente jusqu’à cette relance.",
+    "retry": "Relance",
+    "nominal": "Nominal",
+    "range": "Plage",
+    "cumulative": "Max. cumulé",
+    "report": "Rapport JSON",
+    "modes": {
+      "none": "Sans gigue",
+      "full": "Gigue complète",
+      "equal": "Demi-gigue"
+    },
+    "errors": {
+      "initialDelay": "Saisissez un entier compris entre 1 et 86 400 000 ms.",
+      "multiplier": "Saisissez un multiplicateur de 1 à 10 avec deux décimales au maximum.",
+      "maxDelay": "Saisissez un entier compris entre 1 et 86 400 000 ms.",
+      "retryCount": "Saisissez un entier compris entre 1 et 100."
+    }
+  }
+}

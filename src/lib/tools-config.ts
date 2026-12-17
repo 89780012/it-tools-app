@@ -250,6 +250,7 @@ export const toolsConfig: ToolCategory[] = [
     ['http-link-parser', 'link'],
     ['har-analyzer', 'file-text'],
     ['url-query-inspector', 'link'],
+    ['exponential-backoff-calculator', 'clock-8'],
   ]),
   category('frontend', 'frontend', 'palette', [
     ['color-converter', 'palette'],

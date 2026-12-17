@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'exponential-backoff-calculator': 'exponential retry delay schedule retry budget jitter full jitter equal jitter capped backoff 指数退避 重试间隔 重试计划 等待预算 抖动 最大延迟',
   'ab-test-sample-size-calculator': 'A/B test AB testing split test experiment sample size calculator statistical power minimum detectable effect MDE conversion rate A/B 测试 AB 实验 样本量 样本大小 最小可检测效应 转化率',
   'markup-margin-calculator': 'markup margin markup calculator gross margin calculator markup versus margin selling price cost plus pricing gross profit 加价率 毛利率 毛利计算 售价 成本定价 加价率与毛利率 毛利润',
   'confusion-matrix-calculator': 'confusion matrix binary classifier classification metrics precision recall sensitivity specificity true positive false positive TP FP FN TN F1 score balanced accuracy 二分类混淆矩阵 精确率 召回率 灵敏度 特异度 平衡准确率',
@@ -228,6 +229,7 @@ const workflows = [
   ['email-header-decoder', 'quoted-printable', 'base64-encoder-decoder', 'hex-encoder-decoder', 'unicode-normalizer'],
   ['hsts-analyzer', 'http-header-parser', 'tls-checker', 'nginx-certificate-generator', 'nginx-cheatsheet'],
   ['mailto-link-builder', 'url-parser', 'url-encoder-decoder', 'idn-converter', 'string-escape'],
+  ['exponential-backoff-calculator', 'retry-after-calculator', 'http-header-parser', 'sla-availability-calculator'],
   ['retry-after-calculator', 'http-header-parser', 'curl-converter', 'time-converter', 'cache-control-analyzer'],
   ['transfer-time-calculator', 'number-base-converter', 'file-hash', 'image-compressor'],
   ['crc-calculator', 'file-hash', 'hex-encoder-decoder', 'sri-generator'],

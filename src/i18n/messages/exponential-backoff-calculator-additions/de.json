@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "exponential-backoff-calculator": {
+      "name": "Rechner für exponentielles Backoff",
+      "description": "Plane Wartezeiten für Wiederholungen mit Faktor, Obergrenze und optionalem Jitter. Die Zeitspannen und die Gesamtwartezeit werden in Millisekunden angezeigt.",
+      "introduction": "Mit diesem Rechner kannst du die Wiederholungsstrategie eines API-Clients, eines Warteschlangen-Workers oder eines geplanten Jobs abstimmen. Längere Pausen geben einem Dienst Zeit, sich zu erholen. Jitter verteilt die Anfragen, wenn viele Clients gleichzeitig einen Fehler sehen.",
+      "usage": [
+        "Gib Startwartezeit (ms), Faktor, Max. Wartezeit (ms) und Anzahl der Wiederholungen ein. Mit Beispiel laden kannst du fünf Wiederholungen ab 500 ms ausprobieren.",
+        "Wähle Jitter und klicke auf Ablauf berechnen. Prüfe die minimale, erwartete und maximale Gesamtwartezeit und lies die Wiederholungstabelle.",
+        "Speichere das Ergebnis unter JSON-Bericht mit Kopieren oder Herunterladen. Mit Leeren beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird die Wartezeit berechnet?",
+          "answer": "Für die n-te Wiederholung wird die Startwartezeit mit dem Faktor hoch n−1 multipliziert. Jede Wartezeit wird auf die nächste ganze Millisekunde gerundet, bei genau einer halben Millisekunde nach oben, und auf Max. Wartezeit (ms) begrenzt. Die Grenze gilt bereits ab der ersten Wiederholung. Mit Faktor 1 bleibt die nominale Wartezeit konstant."
+        },
+        {
+          "question": "Wie unterscheiden sich die Jitter-Modi?",
+          "answer": "Ohne Jitter gilt die nominale Wartezeit. Voller Jitter wählt gleichverteilt eine ganze Millisekunde zwischen null und der nominalen Wartezeit einschließlich. Halber Jitter ist ebenfalls gleichverteilt, beginnt jedoch bei der aufgerundeten Hälfte der nominalen Wartezeit. Der Erwartungswert für die Gesamtwartezeit ist die Summe der Mittelpunkte aller Bereiche."
+        },
+        {
+          "question": "Zählt die Ausführungszeit der Anfragen mit?",
+          "answer": "Die Werte erfassen nur die Wartezeit vor jeder Wiederholung. Die Anzahl der Wiederholungen beginnt nach dem ursprünglichen Versuch. Rechne bei einem Zeitlimit die Ausführungszeiten und Anfrage-Timeouts separat hinzu."
+        }
+      ],
+      "meta": {
+        "title": "Exponentielles Backoff berechnen mit Jitter und Wartezeitbudget",
+        "description": "Berechne begrenzte exponentielle Wartezeiten mit vollem, halbem oder ohne Jitter. Vergleiche minimale, erwartete und maximale Wartezeiten und exportiere JSON.",
+        "keywords": "exponentielles Backoff, Backoff-Rechner, Jitter, Wiederholungsintervall, maximale Wartezeit, API-Wiederholung"
+      }
+    }
+  },
+  "backoffCalculator": {
+    "initialDelay": "Startwartezeit (ms)",
+    "multiplier": "Faktor",
+    "maxDelay": "Max. Wartezeit (ms)",
+    "retryCount": "Anzahl der Wiederholungen",
+    "jitter": "Jitter",
+    "waitHint": "Es zählen nur die Pausen vor den Wiederholungen.",
+    "calculate": "Ablauf berechnen",
+    "empty": "Gib die Parameter ein, um den Ablauf zu berechnen.",
+    "ready": "Wiederholungsablauf berechnet.",
+    "minimumWaitMs": "Min. Gesamtwartezeit (ms)",
+    "expectedWaitMs": "Erwartete Gesamtwartezeit (ms)",
+    "maximumWaitMs": "Max. Gesamtwartezeit (ms)",
+    "schedule": "Wiederholungstabelle",
+    "scheduleHint": "Alle Wartezeiten sind in Millisekunden angegeben. Scrolle in der Tabelle für weitere Werte. Die kumulierte Obergrenze gilt bis zu dieser Wiederholung.",
+    "retry": "Versuch",
+    "nominal": "Nominal",
+    "range": "Spanne",
+    "cumulative": "Kumuliertes Maximum",
+    "report": "JSON-Bericht",
+    "modes": {
+      "none": "Ohne Jitter",
+      "full": "Voller Jitter",
+      "equal": "Halber Jitter"
+    },
+    "errors": {
+      "initialDelay": "Gib eine ganze Zahl von 1 bis 86.400.000 ms ein.",
+      "multiplier": "Gib einen Faktor von 1 bis 10 mit höchstens zwei Nachkommastellen ein.",
+      "maxDelay": "Gib eine ganze Zahl von 1 bis 86.400.000 ms ein.",
+      "retryCount": "Gib eine ganze Zahl von 1 bis 100 ein."
+    }
+  }
+}

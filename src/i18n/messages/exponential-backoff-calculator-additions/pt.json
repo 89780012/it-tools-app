@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "exponential-backoff-calculator": {
+      "name": "Calculadora de recuo exponencial",
+      "description": "Planeie os intervalos entre tentativas com um multiplicador, um limite e uma variação aleatória opcional. Consulte os intervalos e a espera total em milissegundos.",
+      "introduction": "Use a calculadora para ajustar as novas tentativas de um cliente de API, de um serviço que processa filas ou de uma tarefa agendada. Pausas crescentes dão tempo ao serviço para recuperar. A variação aleatória distribui as tentativas de clientes que encontram a mesma falha.",
+      "usage": [
+        "Preencha Atraso inicial (ms), Multiplicador, Atraso máximo (ms) e Número de novas tentativas. Use Carregar exemplo para experimentar cinco novas tentativas a partir de 500 ms.",
+        "Em Variação (jitter), escolha um modo e clique em Calcular intervalos. Compare as esperas totais mínima, prevista e máxima no resumo. Consulte a Tabela de tentativas para ver cada intervalo.",
+        "Em Relatório JSON, use Copiar ou Transferir para guardar o resultado. Clique em Limpar para começar de novo."
+      ],
+      "faq": [
+        {
+          "question": "Como é calculado o atraso?",
+          "answer": "O atraso nominal da n-ésima nova tentativa é o atraso inicial multiplicado pelo multiplicador elevado a n−1. O valor é arredondado ao milissegundo mais próximo, para cima em caso de empate, e limitado pelo Atraso máximo (ms). O limite aplica-se desde a primeira nova tentativa. Um multiplicador de 1 mantém o atraso constante."
+        },
+        {
+          "question": "Como funcionam os três modos de variação?",
+          "answer": "Sem variação, usa-se o atraso nominal. Com variação total, cada milissegundo inteiro de zero até ao atraso nominal, inclusive, tem a mesma probabilidade. A variação parcial também é uniforme, mas começa em metade do atraso nominal arredondada para cima. A espera total esperada é a soma dos pontos médios dos intervalos."
+        },
+        {
+          "question": "O orçamento inclui a duração dos pedidos?",
+          "answer": "O cálculo considera apenas as pausas antes de cada nova tentativa. O Número de novas tentativas é contado após a tentativa original. Para respeitar um prazo, some à parte o tempo de execução e os limites de tempo dos pedidos."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de recuo exponencial com jitter e orçamento de espera",
+        "description": "Calcule atrasos de recuo exponencial com limite, com variação total, parcial ou desativada. Compare as esperas acumuladas e exporte JSON.",
+        "keywords": "recuo exponencial, backoff exponencial, jitter, novas tentativas API, intervalo de espera, atraso máximo, espera acumulada"
+      }
+    }
+  },
+  "backoffCalculator": {
+    "initialDelay": "Atraso inicial (ms)",
+    "multiplier": "Multiplicador",
+    "maxDelay": "Atraso máximo (ms)",
+    "retryCount": "Número de novas tentativas",
+    "jitter": "Variação (jitter)",
+    "waitHint": "Só são contadas as pausas antes das novas tentativas.",
+    "calculate": "Calcular intervalos",
+    "empty": "Preencha os parâmetros para calcular os intervalos.",
+    "ready": "Intervalos entre tentativas calculados.",
+    "minimumWaitMs": "Espera total mín. (ms)",
+    "expectedWaitMs": "Espera total esperada (ms)",
+    "maximumWaitMs": "Espera total máx. (ms)",
+    "schedule": "Tabela de tentativas",
+    "scheduleHint": "Os atrasos estão em milissegundos. Desloque a tabela para ver mais. O máximo acumulado inclui a espera até essa tentativa.",
+    "retry": "Tentativa",
+    "nominal": "Nominal",
+    "range": "Intervalo",
+    "cumulative": "Máx. acumulado",
+    "report": "Relatório JSON",
+    "modes": {
+      "none": "Sem variação",
+      "full": "Variação total",
+      "equal": "Variação parcial"
+    },
+    "errors": {
+      "initialDelay": "Introduza um número inteiro de 1 a 86 400 000 ms.",
+      "multiplier": "Introduza um multiplicador de 1 a 10 com até duas casas decimais.",
+      "maxDelay": "Introduza um número inteiro de 1 a 86 400 000 ms.",
+      "retryCount": "Introduza um número inteiro de 1 a 100."
+    }
+  }
+}

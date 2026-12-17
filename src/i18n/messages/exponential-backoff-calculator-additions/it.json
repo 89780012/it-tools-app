@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "exponential-backoff-calculator": {
+      "name": "Calcolatore del backoff esponenziale",
+      "description": "Pianifica le attese tra i tentativi con un moltiplicatore, un limite e una variazione casuale facoltativa. Controlla gli intervalli e l’attesa totale in millisecondi.",
+      "introduction": "Usa questo calcolatore per regolare i tentativi di un client API, di un processo in coda o di un’attività pianificata. Le pause crescenti danno al servizio il tempo di riprendersi. Il jitter distribuisce nel tempo i tentativi dei client che incontrano lo stesso errore.",
+      "usage": [
+        "Compila Ritardo iniziale (ms), Moltiplicatore, Ritardo massimo (ms) e Numero di nuovi tentativi. In alternativa, fai clic su Carica esempio per provare cinque nuovi tentativi a partire da 500 ms.",
+        "Scegli Jitter e fai clic su Calcola intervalli. Confronta i valori minimo, medio e massimo dell’attesa totale, quindi consulta la Tabella dei tentativi.",
+        "Sotto Report JSON, usa Copia o Scarica per salvare il risultato. Fai clic su Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come si calcola il ritardo?",
+          "answer": "Per l’n-esimo nuovo tentativo, il ritardo nominale è il ritardo iniziale per il moltiplicatore elevato a n−1. Ogni termine viene arrotondato al millisecondo più vicino, per eccesso a metà, e limitato al Ritardo massimo (ms). Il limite vale anche per il primo nuovo tentativo. Con un moltiplicatore di 1 il ritardo è costante."
+        },
+        {
+          "question": "In cosa differiscono le tre modalità di jitter?",
+          "answer": "Senza jitter si usa il ritardo nominale. Con il jitter completo ogni millisecondo intero tra zero e il ritardo nominale incluso ha la stessa probabilità. Anche il jitter parziale è uniforme, ma parte dalla metà del ritardo nominale arrotondata per eccesso. Il valore atteso dell’attesa totale è la somma dei punti medi degli intervalli."
+        },
+        {
+          "question": "L’attesa totale comprende la durata delle richieste?",
+          "answer": "I risultati comprendono solo le pause prima dei nuovi tentativi. Il Numero di nuovi tentativi viene contato dopo il tentativo iniziale. Se hai una scadenza, aggiungi a parte il tempo di esecuzione e i timeout delle richieste."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore del backoff esponenziale con jitter e tempi di attesa",
+        "description": "Calcola i ritardi esponenziali dei tentativi con un limite e jitter completo, parziale o disattivato. Confronta le attese totali ed esporta un report JSON.",
+        "keywords": "backoff esponenziale, jitter, intervalli tra tentativi, ritardo massimo, tempo di attesa, tentativi API"
+      }
+    }
+  },
+  "backoffCalculator": {
+    "initialDelay": "Ritardo iniziale (ms)",
+    "multiplier": "Moltiplicatore",
+    "maxDelay": "Ritardo massimo (ms)",
+    "retryCount": "Numero di nuovi tentativi",
+    "jitter": "Jitter",
+    "waitHint": "Si contano soltanto le pause prima dei nuovi tentativi.",
+    "calculate": "Calcola intervalli",
+    "empty": "Inserisci i parametri per calcolare gli intervalli.",
+    "ready": "Intervalli tra tentativi calcolati.",
+    "minimumWaitMs": "Attesa totale min. (ms)",
+    "expectedWaitMs": "Attesa totale media (ms)",
+    "maximumWaitMs": "Attesa totale max. (ms)",
+    "schedule": "Tabella dei tentativi",
+    "scheduleHint": "I ritardi sono in millisecondi. Scorri la tabella per visualizzare altri valori. Il massimo cumulato comprende l’attesa fino a quel tentativo.",
+    "retry": "Tentativo",
+    "nominal": "Nominale",
+    "range": "Intervallo",
+    "cumulative": "Max cumulato",
+    "report": "Report JSON",
+    "modes": {
+      "none": "Senza jitter",
+      "full": "Jitter completo",
+      "equal": "Jitter parziale"
+    },
+    "errors": {
+      "initialDelay": "Inserisci un numero intero da 1 a 86.400.000 ms.",
+      "multiplier": "Inserisci un moltiplicatore da 1 a 10 con al massimo due decimali.",
+      "maxDelay": "Inserisci un numero intero da 1 a 86.400.000 ms.",
+      "retryCount": "Inserisci un numero intero da 1 a 100."
+    }
+  }
+}

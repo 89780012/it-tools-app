@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "exponential-backoff-calculator": {
+      "name": "Exponential Backoff Calculator",
+      "description": "Plan retry delays with a multiplier, a maximum delay and optional jitter. See the wait range and total retry budget in milliseconds.",
+      "introduction": "Use this calculator to tune the retry policy of an API client, a queue worker or a scheduled job. A growing pause gives a dependency time to recover. Jitter spreads retries across time when many clients encounter the same failure.",
+      "usage": [
+        "Enter Initial delay (ms), Multiplier, Max delay (ms) and Retry count, or click Load example to try five retries starting at 500 ms.",
+        "Choose Jitter, then click Calculate schedule. Check the minimum, expected and maximum total waits, then review the Retry schedule.",
+        "Under JSON report, use Copy or Download to save the timing plan. Click Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How are the delays calculated?",
+          "answer": "The nominal delay is the initial delay multiplied by the multiplier raised to the retry number minus one. Each term is rounded to the nearest millisecond, with halves rounded up, and limited by Max delay (ms). The cap also applies to the first retry. A multiplier of 1 gives a constant delay."
+        },
+        {
+          "question": "What are the three jitter modes?",
+          "answer": "No jitter uses the nominal delay. Full jitter gives every whole millisecond from zero through the nominal delay an equal chance. Equal jitter uses the same uniform draw, with a lower bound of half the nominal delay rounded up. The expected total is the sum of the midpoints of those ranges."
+        },
+        {
+          "question": "Does the budget include the time spent on each request?",
+          "answer": "All times represent waits before retries. Retry count excludes the original attempt. Add execution time and any request timeouts separately when comparing the budget with a deadline."
+        }
+      ],
+      "meta": {
+        "title": "Exponential Backoff Calculator with Jitter and Retry Budget",
+        "description": "Calculate capped exponential retry delays with full, equal or no jitter. Compare minimum, expected and maximum total waits and export the schedule as JSON.",
+        "keywords": "exponential backoff calculator, retry delay, full jitter, equal jitter, retry budget, maximum delay, API retries"
+      }
+    }
+  },
+  "backoffCalculator": {
+    "initialDelay": "Initial delay (ms)",
+    "multiplier": "Multiplier",
+    "maxDelay": "Max delay (ms)",
+    "retryCount": "Retry count",
+    "jitter": "Jitter",
+    "waitHint": "Only waits before retries are counted.",
+    "calculate": "Calculate schedule",
+    "empty": "Enter the retry settings to calculate a schedule.",
+    "ready": "Retry schedule calculated.",
+    "minimumWaitMs": "Min total wait (ms)",
+    "expectedWaitMs": "Expected total wait (ms)",
+    "maximumWaitMs": "Max total wait (ms)",
+    "schedule": "Retry schedule",
+    "scheduleHint": "All delays are in milliseconds. Scroll the table to see more. Cumulative max is the longest total wait through that retry.",
+    "retry": "Retry",
+    "nominal": "Nominal",
+    "range": "Delay range",
+    "cumulative": "Cumulative max",
+    "report": "JSON report",
+    "modes": {
+      "none": "No jitter",
+      "full": "Full jitter",
+      "equal": "Equal jitter"
+    },
+    "errors": {
+      "initialDelay": "Enter a whole number from 1 to 86,400,000 ms.",
+      "multiplier": "Enter a multiplier from 1 to 10 with up to two decimal places.",
+      "maxDelay": "Enter a whole number from 1 to 86,400,000 ms.",
+      "retryCount": "Enter a whole number from 1 to 100."
+    }
+  }
+}

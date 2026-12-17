@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "exponential-backoff-calculator": {
+      "name": "Calculadora de retroceso exponencial",
+      "description": "Planifica los intervalos entre reintentos con un multiplicador, un tope y una variación aleatoria opcional. Consulta el rango y la espera total en milisegundos.",
+      "introduction": "Utiliza esta calculadora para ajustar la política de reintentos de un cliente de API, un proceso de cola o una tarea programada. Las pausas crecientes dan tiempo a que se recupere un servicio. La variación aleatoria evita que muchos clientes vuelvan a intentarlo al mismo tiempo.",
+      "usage": [
+        "Completa Retardo inicial (ms), Multiplicador, Retardo máximo (ms) y Número de reintentos. También puedes pulsar Cargar ejemplo para probar cinco reintentos a partir de 500 ms.",
+        "Elige Variación (jitter) y pulsa Calcular intervalos. Comprueba las esperas totales mínima, esperada y máxima, y consulta la Tabla de reintentos.",
+        "En Informe JSON, usa Copiar o Descargar para guardar los resultados. Pulsa Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se calcula el retardo?",
+          "answer": "El retardo nominal del reintento n es el retardo inicial multiplicado por el multiplicador elevado a n−1. Cada valor se redondea al milisegundo más cercano, al alza si queda justo a la mitad, y se limita al Retardo máximo (ms). El tope se aplica desde el primer reintento. Un multiplicador de 1 da un retardo constante."
+        },
+        {
+          "question": "¿Cómo funcionan los tres modos de variación?",
+          "answer": "Sin variación se usa el retardo nominal. La variación completa da la misma probabilidad a cada milisegundo entero entre cero y el retardo nominal, ambos incluidos. La variación parcial también es uniforme, pero su límite inferior es la mitad del retardo nominal redondeada hacia arriba. La espera total esperada es la suma de los puntos medios de los rangos."
+        },
+        {
+          "question": "¿Se incluye el tiempo de ejecución de cada solicitud?",
+          "answer": "Solo se cuentan las pausas previas a los reintentos. El Número de reintentos se cuenta a partir del intento original. Si tienes un plazo, añade por separado el tiempo de ejecución y los tiempos de espera de las solicitudes."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de retroceso exponencial con jitter y reintentos",
+        "description": "Calcula intervalos de retroceso exponencial con tope y jitter completo, parcial o desactivado. Compara las esperas totales y exporta un informe JSON.",
+        "keywords": "retroceso exponencial, jitter, reintentos API, retardo entre reintentos, espera acumulada, retardo máximo"
+      }
+    }
+  },
+  "backoffCalculator": {
+    "initialDelay": "Retardo inicial (ms)",
+    "multiplier": "Multiplicador",
+    "maxDelay": "Retardo máximo (ms)",
+    "retryCount": "Número de reintentos",
+    "jitter": "Variación (jitter)",
+    "waitHint": "Solo se cuentan las pausas previas a los reintentos.",
+    "calculate": "Calcular intervalos",
+    "empty": "Introduce los ajustes para calcular los intervalos.",
+    "ready": "Intervalos de reintento calculados.",
+    "minimumWaitMs": "Espera total mín. (ms)",
+    "expectedWaitMs": "Espera total esperada (ms)",
+    "maximumWaitMs": "Espera total máx. (ms)",
+    "schedule": "Tabla de reintentos",
+    "scheduleHint": "Los retardos están en milisegundos. Desplaza la tabla para ver más. El máximo acumulado incluye la espera hasta ese reintento.",
+    "retry": "Reintento",
+    "nominal": "Nominal",
+    "range": "Rango",
+    "cumulative": "Máx. acumulado",
+    "report": "Informe JSON",
+    "modes": {
+      "none": "Sin variación",
+      "full": "Variación completa",
+      "equal": "Variación parcial"
+    },
+    "errors": {
+      "initialDelay": "Introduce un número entero de 1 a 86.400.000 ms.",
+      "multiplier": "Introduce un multiplicador de 1 a 10 con un máximo de dos decimales.",
+      "maxDelay": "Introduce un número entero de 1 a 86.400.000 ms.",
+      "retryCount": "Introduce un número entero de 1 a 100."
+    }
+  }
+}
