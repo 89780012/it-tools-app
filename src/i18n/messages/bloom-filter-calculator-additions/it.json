@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bloom-filter-calculator": {
+      "name": "Calcolatore del filtro di Bloom",
+      "description": "Dimensiona un filtro di Bloom in base al numero di elementi distinti attesi e al tasso obiettivo di falsi positivi. Ottieni la dimensione dell’array di bit e il numero di posizioni hash per elemento.",
+      "introduction": "Pianifica la memoria del filtro da usare per interrogazioni della cache, record duplicati o ricerche costose. Il risultato «forse presente» può essere verificato nei dati originali.",
+      "usage": [
+        "Inserisci il numero di valori unici in Elementi distinti attesi oppure fai clic su Carica esempio per provare con un milione di valori.",
+        "Inserisci una percentuale in Tasso obiettivo di falsi positivi e fai clic su Calcola dimensione. Controlla la dimensione dell’array, le posizioni hash e il tasso stimato.",
+        "Fai clic su Copia o Scarica sotto Report di dimensionamento (JSON) per salvare i parametri. Usa Svuota per iniziare un nuovo calcolo."
+      ],
+      "faq": [
+        {
+          "question": "Come viene determinata la dimensione del filtro?",
+          "answer": "Il modello stima la frazione di bit impostati dopo tutti gli inserimenti e la eleva al numero di posizioni hash. Il calcolatore sceglie il minimo numero di byte interi che rispetta il tasso obiettivo. A parità di dimensione, preferisce meno posizioni. Il tasso reale può discostarsi dalla stima, soprattutto per i filtri piccoli."
+        },
+        {
+          "question": "Quale numero devo inserire se il flusso contiene duplicati?",
+          "answer": "Usa il numero di valori distinti previsti durante la vita del filtro. Inserendo di nuovo lo stesso valore con la stessa configurazione hash si impostano gli stessi bit. Se i valori distinti superano la stima, aumentano sia i bit occupati sia la probabilità di falsi positivi."
+        },
+        {
+          "question": "Che cosa rappresentano i byte e le posizioni hash?",
+          "answer": "I byte indicano la memoria dell’array di bit. Metadati e costi dell’implementazione vanno conteggiati a parte. Le posizioni hash sono gli indici dei bit generati per ogni inserimento o ricerca. Il modello le considera uniformi e indipendenti."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore del filtro di Bloom per dimensione e posizioni hash",
+        "description": "Stima memoria in byte, posizioni hash e tasso di falsi positivi di un filtro di Bloom. Imposta capacità e tasso obiettivo ed esporta i parametri in JSON.",
+        "keywords": "calcolatore filtro di Bloom, dimensionamento filtro di Bloom, array di bit, posizioni hash, tasso di falsi positivi"
+      }
+    }
+  },
+  "bloomFilter": {
+    "items": "Elementi distinti attesi",
+    "target": "Tasso obiettivo di falsi positivi",
+    "calculate": "Calcola dimensione",
+    "bytes": "Array di bit (byte)",
+    "bits": "Numero di bit",
+    "hashes": "Posizioni hash per elemento",
+    "estimated": "Tasso stimato di falsi positivi",
+    "report": "Report di dimensionamento (JSON)",
+    "waiting": "Inserisci il numero di elementi distinti e il tasso obiettivo per calcolare la dimensione.",
+    "ready": "Dimensione del filtro calcolata.",
+    "model": "La stima usa il numero inserito e presume posizioni hash uniformi e indipendenti. La memoria indicata riguarda l’array di bit.",
+    "hints": {
+      "items": "Inserisci un numero intero da 1 a {max} senza separatori delle migliaia.",
+      "target": "Inserisci un valore da {min} a {max} senza il simbolo di percentuale, con un massimo di sei decimali."
+    },
+    "errors": {
+      "items": "Inserisci un numero intero nell’intervallo indicato.",
+      "target": "Inserisci una percentuale nell’intervallo indicato, con un massimo di sei decimali."
+    }
+  }
+}

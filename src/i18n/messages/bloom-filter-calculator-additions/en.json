@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bloom-filter-calculator": {
+      "name": "Bloom Filter Calculator",
+      "description": "Size a Bloom filter from the expected distinct item count and a target false-positive rate. Get the bit-array size and the number of hash positions per item.",
+      "introduction": "Plan the memory for a Bloom filter that screens cache misses, duplicate records or costly lookups. A membership check that returns “possibly present” may still need to be confirmed against the source data.",
+      "usage": [
+        "Enter the number of unique values you expect in Expected distinct items, or click Load example to try a set of one million values.",
+        "Enter a percentage in Target false-positive rate and click Calculate size. Review the bit-array size, hash positions and estimated rate.",
+        "Use Copy or Download below Sizing report (JSON) to save the parameters. Click Clear to start a new estimate."
+      ],
+      "faq": [
+        {
+          "question": "How is the filter sized?",
+          "answer": "The calculator estimates the share of occupied bits after all inserts and raises it to the number of hash positions. It picks the smallest whole-byte array that meets your target in this model and prefers fewer hash positions when sizes tie. The actual rate can differ, especially for small filters."
+        },
+        {
+          "question": "Which count should I use for a stream with duplicates?",
+          "answer": "Use the expected number of distinct values over the filter’s lifetime. Inserting the same value with the same hash setup sets the same positions again. As new values exceed your estimate, more bits are occupied and false positives become more likely."
+        },
+        {
+          "question": "What do the bytes and hash positions represent?",
+          "answer": "The bytes cover the bit array. Allow separate memory for metadata and implementation overhead. The hash positions are the bit indexes produced for each insert or lookup. The estimated rate assumes uniform, independent hash positions."
+        }
+      ],
+      "meta": {
+        "title": "Bloom Filter Calculator for Bit-Array Size and Hash Count",
+        "description": "Estimate a Bloom filter’s byte-aligned memory, hash count and false-positive rate from a capacity and target percentage. Export sizing parameters as JSON.",
+        "keywords": "Bloom filter calculator, Bloom filter sizing, bit array size, hash count, false positive probability, membership test"
+      }
+    }
+  },
+  "bloomFilter": {
+    "items": "Expected distinct items",
+    "target": "Target false-positive rate",
+    "calculate": "Calculate size",
+    "bytes": "Bit array (bytes)",
+    "bits": "Bit count",
+    "hashes": "Hash positions per item",
+    "estimated": "Estimated false-positive rate",
+    "report": "Sizing report (JSON)",
+    "waiting": "Enter a distinct item count and a target rate to calculate a size.",
+    "ready": "Filter size calculated.",
+    "model": "The estimate assumes uniform, independent hash positions at the entered item count. The memory figure covers the bit array.",
+    "hints": {
+      "items": "Enter a whole number from 1 to {max} without grouping separators.",
+      "target": "Enter a value from {min} to {max} without the percent sign. Use up to six decimal places."
+    },
+    "errors": {
+      "items": "Enter a whole number in the indicated range.",
+      "target": "Enter a percentage in the indicated range using at most six decimal places."
+    }
+  }
+}

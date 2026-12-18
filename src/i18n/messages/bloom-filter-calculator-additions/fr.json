@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bloom-filter-calculator": {
+      "name": "Calculateur de filtre de Bloom",
+      "description": "Dimensionnez un filtre de Bloom selon le nombre d’éléments distincts attendu et le taux de faux positifs visé. Obtenez la taille du tableau de bits et le nombre de positions de hachage par élément.",
+      "introduction": "Prévoyez la mémoire nécessaire pour filtrer des requêtes au cache, des doublons ou des recherches coûteuses. Une réponse « peut-être présent » peut être confirmée dans les données d’origine.",
+      "usage": [
+        "Saisissez le nombre de valeurs uniques dans Nombre d’éléments distincts attendu ou cliquez sur Charger un exemple pour essayer avec un million de valeurs.",
+        "Saisissez un pourcentage dans Taux de faux positifs visé et cliquez sur Calculer la taille. Consultez la taille du tableau, le nombre de positions et le taux estimé.",
+        "Cliquez sur Copier ou Télécharger sous Rapport de dimensionnement (JSON) pour enregistrer les paramètres. Cliquez sur Vider pour lancer un autre calcul."
+      ],
+      "faq": [
+        {
+          "question": "Comment la taille du filtre est-elle calculée ?",
+          "answer": "Le calcul estime la proportion de bits à 1 après toutes les insertions et l’élève à la puissance du nombre de positions de hachage. Il choisit le plus petit nombre d’octets entiers qui atteint le taux visé dans ce modèle. À taille égale, il retient le moins de positions. Le taux réel peut s’écarter de cette estimation, surtout pour les petits filtres."
+        },
+        {
+          "question": "Quel nombre saisir si le flux contient des doublons ?",
+          "answer": "Utilisez le nombre de valeurs distinctes attendu pour toute la durée de vie du filtre. Avec la même configuration de hachage, réinsérer une valeur remet les mêmes bits à 1. Si le nombre de valeurs distinctes dépasse l’estimation, davantage de bits sont occupés et les faux positifs deviennent plus probables."
+        },
+        {
+          "question": "À quoi correspondent les octets et les positions de hachage ?",
+          "answer": "Les octets indiquent la mémoire du tableau de bits. Prévoyez à part les métadonnées et le surcoût de l’implémentation. Les positions de hachage sont les indices de bits produits à chaque insertion ou recherche. Le modèle suppose qu’elles sont uniformes et indépendantes."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur de filtre de Bloom : taille et nombre de positions de hachage",
+        "description": "Estimez la taille en octets, le nombre de positions de hachage et le taux de faux positifs d’un filtre de Bloom. Exportez ses paramètres au format JSON.",
+        "keywords": "filtre de Bloom, dimensionnement de filtre de Bloom, tableau de bits, hachage, taux de faux positifs"
+      }
+    }
+  },
+  "bloomFilter": {
+    "items": "Nombre d’éléments distincts attendu",
+    "target": "Taux de faux positifs visé",
+    "calculate": "Calculer la taille",
+    "bytes": "Tableau de bits (octets)",
+    "bits": "Nombre de bits",
+    "hashes": "Positions de hachage par élément",
+    "estimated": "Taux de faux positifs estimé",
+    "report": "Rapport de dimensionnement (JSON)",
+    "waiting": "Saisissez un nombre d’éléments distincts et un taux visé pour calculer la taille.",
+    "ready": "Taille du filtre calculée.",
+    "model": "L’estimation utilise la quantité saisie et suppose des positions de hachage uniformes et indépendantes. La mémoire affichée correspond au tableau de bits.",
+    "hints": {
+      "items": "Saisissez un entier de 1 à {max} sans séparateur de milliers.",
+      "target": "Saisissez une valeur comprise entre {min} et {max} sans le signe de pourcentage, avec au plus six décimales."
+    },
+    "errors": {
+      "items": "Saisissez un entier dans l’intervalle indiqué.",
+      "target": "Saisissez un pourcentage dans l’intervalle indiqué, avec au plus six décimales."
+    }
+  }
+}

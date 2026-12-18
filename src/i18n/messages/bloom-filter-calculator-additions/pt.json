@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bloom-filter-calculator": {
+      "name": "Calculadora de filtro de Bloom",
+      "description": "Dimensione um filtro de Bloom a partir do número previsto de elementos distintos e da taxa pretendida de falsos positivos. Veja o tamanho do vetor de bits e quantas posições de hash são usadas por elemento.",
+      "introduction": "Planeie a memória do filtro para consultas à cache, registos duplicados ou pesquisas dispendiosas. Um resultado «possivelmente presente» pode ser confirmado nos dados de origem.",
+      "usage": [
+        "Introduza o número de valores únicos em Elementos distintos previstos ou clique em Carregar exemplo para experimentar com um milhão de valores.",
+        "Introduza uma percentagem em Taxa pretendida de falsos positivos e clique em Calcular tamanho. Consulte o tamanho do vetor, o número de posições de hash e a taxa estimada.",
+        "Clique em Copiar ou em Transferir abaixo de Relatório de dimensionamento (JSON) para guardar os parâmetros. Clique em Limpar para iniciar outro cálculo."
+      ],
+      "faq": [
+        {
+          "question": "Como se calcula o tamanho do filtro?",
+          "answer": "O modelo estima a proporção de bits ocupados depois de todas as inserções e eleva-a ao número de posições de hash. A calculadora escolhe o menor tamanho em bytes inteiros que cumpre a taxa pretendida. Em caso de empate, usa menos posições. A taxa real pode diferir da estimativa, sobretudo em filtros pequenos."
+        },
+        {
+          "question": "Que número devo usar se houver duplicados?",
+          "answer": "Use o número de valores distintos esperados durante a vida útil do filtro. Voltar a inserir o mesmo valor com a mesma configuração de hash ocupa as mesmas posições. Se forem inseridos mais valores distintos do que o previsto, aumenta a proporção de bits ocupados e a probabilidade de falsos positivos."
+        },
+        {
+          "question": "O que representam os bytes e as posições de hash?",
+          "answer": "Os bytes indicam a memória do vetor de bits. Conte os metadados e o restante custo da implementação à parte. As posições de hash são os índices de bits produzidos por cada inserção ou consulta. O modelo pressupõe posições uniformes e independentes."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de filtro de Bloom para tamanho e posições de hash",
+        "description": "Estime a memória em bytes, o número de posições de hash e a taxa de falsos positivos de um filtro de Bloom. Exporte os parâmetros em JSON.",
+        "keywords": "calculadora de filtro de Bloom, dimensionar filtro de Bloom, vetor de bits, funções hash, taxa de falsos positivos"
+      }
+    }
+  },
+  "bloomFilter": {
+    "items": "Elementos distintos previstos",
+    "target": "Taxa pretendida de falsos positivos",
+    "calculate": "Calcular tamanho",
+    "bytes": "Vetor de bits (bytes)",
+    "bits": "Total de bits",
+    "hashes": "Posições de hash por elemento",
+    "estimated": "Taxa estimada de falsos positivos",
+    "report": "Relatório de dimensionamento (JSON)",
+    "waiting": "Introduza o número de elementos distintos e a taxa pretendida para calcular o tamanho.",
+    "ready": "Tamanho do filtro calculado.",
+    "model": "A estimativa usa o número introduzido e pressupõe posições de hash uniformes e independentes. A memória indicada refere-se ao vetor de bits.",
+    "hints": {
+      "items": "Introduza um número inteiro de 1 a {max}, sem separadores de milhares.",
+      "target": "Introduza um valor de {min} a {max} sem o símbolo de percentagem, com um máximo de seis casas decimais."
+    },
+    "errors": {
+      "items": "Introduza um número inteiro no intervalo indicado.",
+      "target": "Introduza uma percentagem no intervalo indicado, com um máximo de seis casas decimais."
+    }
+  }
+}

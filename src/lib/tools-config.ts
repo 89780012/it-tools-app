@@ -96,6 +96,7 @@ export const toolsConfig: ToolCategory[] = [
     ['confusion-matrix-calculator', 'table'],
     ['ab-test-sample-size-calculator', 'table'],
     ['markup-margin-calculator', 'hash'],
+    ['bloom-filter-calculator', 'database'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

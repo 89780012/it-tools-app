@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bloom-filter-calculator": {
+      "name": "Bloomfilter-Rechner",
+      "description": "Berechne die Größe eines Bloomfilters anhand der erwarteten Anzahl verschiedener Elemente und der gewünschten Falsch-Positiv-Rate. Das Ergebnis enthält die Größe des Bitfelds und die Zahl der Hashpositionen pro Element.",
+      "introduction": "Plane den Speicher für einen Bloomfilter, der Cache-Abfragen, doppelte Datensätze oder teure Datenbankabfragen vorfiltert. Meldet der Filter „möglicherweise enthalten“, lässt sich das anhand der Quelldaten prüfen.",
+      "usage": [
+        "Gib unter Erwartete verschiedene Elemente die Anzahl eindeutiger Werte ein oder wähle Beispiel laden für eine Million Werte.",
+        "Gib unter Gewünschte Falsch-Positiv-Rate einen Prozentwert ein und wähle Größe berechnen. Prüfe die Größe des Bitfelds, die Hashpositionen und die geschätzte Rate.",
+        "Wähle unter Größenbericht (JSON) die Option Kopieren oder Herunterladen, um die Parameter zu speichern. Mit Leeren beginnst du eine neue Berechnung."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird die Filtergröße ermittelt?",
+          "answer": "Der Rechner schätzt den Anteil gesetzter Bits nach allen Einfügungen und potenziert ihn mit der Zahl der Hashpositionen. Er wählt die kleinste Anzahl ganzer Bytes, die im Modell das Ziel erreicht. Bei gleicher Größe bevorzugt er weniger Hashpositionen. Die tatsächliche Rate kann abweichen, besonders bei kleinen Filtern."
+        },
+        {
+          "question": "Welche Anzahl gebe ich bei doppelten Werten ein?",
+          "answer": "Verwende die Zahl der verschiedenen Werte, die während der Lebensdauer des Filters erwartet werden. Derselbe Wert setzt bei gleicher Hashkonfiguration dieselben Bits. Überschreitet die Zahl verschiedener Werte die Schätzung, sind mehr Bits gesetzt und falsch positive Treffer werden häufiger."
+        },
+        {
+          "question": "Wofür stehen die Bytezahl und die Hashpositionen?",
+          "answer": "Die Bytezahl gibt den Speicher des Bitfelds an. Plane Metadaten und den Aufwand der Implementierung gesondert ein. Die Hashpositionen sind die Bitindizes, die bei jedem Einfügen oder Abfragen erzeugt werden. Das Modell setzt gleichverteilte, unabhängige Positionen voraus."
+        }
+      ],
+      "meta": {
+        "title": "Bloomfilter-Rechner für Bitfeldgröße, Hashes und Fehlerrate",
+        "description": "Schätze die Speichergröße in Bytes, die Zahl der Hashpositionen und die Falsch-Positiv-Rate eines Bloomfilters. Speichere die Parameter als JSON.",
+        "keywords": "Bloomfilter-Rechner, Bloomfilter dimensionieren, Bitfeldgröße, Hashfunktionen, Falsch-Positiv-Rate, Speicherbedarf"
+      }
+    }
+  },
+  "bloomFilter": {
+    "items": "Erwartete verschiedene Elemente",
+    "target": "Gewünschte Falsch-Positiv-Rate",
+    "calculate": "Größe berechnen",
+    "bytes": "Bitfeld (Bytes)",
+    "bits": "Anzahl der Bits",
+    "hashes": "Hashpositionen pro Element",
+    "estimated": "Geschätzte Falsch-Positiv-Rate",
+    "report": "Größenbericht (JSON)",
+    "waiting": "Gib die Anzahl verschiedener Elemente und die gewünschte Rate ein, um die Größe zu berechnen.",
+    "ready": "Filtergröße berechnet.",
+    "model": "Die Schätzung gilt für die eingegebene Anzahl und setzt gleichverteilte, unabhängige Hashpositionen voraus. Die Speicherangabe bezieht sich auf das Bitfeld.",
+    "hints": {
+      "items": "Gib eine ganze Zahl von 1 bis {max} ohne Tausendertrennzeichen ein.",
+      "target": "Gib einen Wert von {min} bis {max} ohne Prozentzeichen und mit bis zu sechs Nachkommastellen ein."
+    },
+    "errors": {
+      "items": "Gib eine ganze Zahl im angegebenen Bereich ein.",
+      "target": "Gib einen Prozentwert im angegebenen Bereich mit höchstens sechs Nachkommastellen ein."
+    }
+  }
+}

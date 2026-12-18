@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'bloom-filter-calculator': 'Bloom filter sizing probabilistic membership false positive rate hash functions bit array capacity 布隆过滤器 布隆筛选器 误判率 假阳性 位数组 哈希次数 去重',
   'uri-template-expander': 'RFC 6570 URI Template Level 4 URL template expansion expand variables explode prefix hypermedia URL 模板 URI 模板 URL 变量替换 URI 模板展开 RFC6570 百分号编码',
   'exponential-backoff-calculator': 'exponential retry delay schedule retry budget jitter full jitter equal jitter capped backoff 指数退避 重试间隔 重试计划 等待预算 抖动 最大延迟',
   'ab-test-sample-size-calculator': 'A/B test AB testing split test experiment sample size calculator statistical power minimum detectable effect MDE conversion rate A/B 测试 AB 实验 样本量 样本大小 最小可检测效应 转化率',
@@ -348,6 +349,7 @@ const workflows = [
   ['ab-test-sample-size-calculator', 'descriptive-statistics', 'csv-pivot-table', 'csv-column-profiler'],
   ['markup-margin-calculator', 'break-even-calculator', 'unit-price-comparator', 'loan-amortization-calculator', 'sla-availability-calculator'],
   ['uri-template-expander', 'url-query-inspector', 'url-parser', 'url-encoder-decoder', 'http-link-parser'],
+  ['bloom-filter-calculator', 'descriptive-statistics', 'bitwise-calculator', 'file-hash'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)
