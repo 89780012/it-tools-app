@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Estatísticas de patches Git",
+      "description": "Conte as linhas adicionadas e removidas por ficheiro num diff do Git. Identifique renomeações, cópias e alterações binárias e exporte o resumo em JSON.",
+      "introduction": "Avalie a dimensão de um pedido de integração ou de um patch recebido. A lista mostra onde o texto mudou e quais as entradas que correspondem a mudanças de caminho, de modo do ficheiro ou de conteúdo binário.",
+      "usage": [
+        "Cole o resultado de git diff --no-color em «Patch Git» ou escolha «Carregar exemplo».",
+        "Selecione «Analisar patch». Consulte os totais e veja os caminhos em «Alterações por ficheiro».",
+        "Em «Relatório do patch (JSON)», escolha «Copiar» ou «Transferir» para guardar todas as entradas. Escolha «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Como é feita a contagem das linhas adicionadas e removidas?",
+          "answer": "Dentro de cada bloco, uma linha começada por + conta como adição e uma começada por − como remoção. Uma substituição conta nas duas colunas. As linhas de contexto, os cabeçalhos e o aviso de que falta a quebra de linha final ficam fora da contagem."
+        },
+        {
+          "question": "Como são apresentadas as alterações binárias e as renomeações?",
+          "answer": "Um aviso de alteração binária cria uma entrada sem contagem de linhas (null no JSON). Uma renomeação ou cópia sem alteração de conteúdo tem zero linhas adicionadas e removidas. Se o texto também mudar, as linhas são contabilizadas normalmente."
+        },
+        {
+          "question": "Que formato de patch posso colar?",
+          "answer": "Use um patch Git entre duas versões com os prefixos a/ e b/ e nomes em UTF-8. Este formato exclui diffs combinados de merges, blocos codificados GIT binary patch e resumos --stat. A análise verifica as contagens dos blocos sem aplicar o patch. Uma mudança de tipo de ficheiro pode surgir como remoção e adição."
+        }
+      ],
+      "meta": {
+        "title": "Estatísticas de patches Git e contagem de linhas no diff",
+        "description": "Resuma um patch Git por caminho. Conte linhas adicionadas e removidas, detete renomeações, cópias e alterações binárias, e exporte em JSON.",
+        "keywords": "estatísticas patch Git, contagem de linhas git diff, diff unificado, linhas adicionadas, linhas removidas, diffstat"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Patch Git",
+    "analyze": "Analisar patch",
+    "hint": "Cole a saída de git diff --no-color com os prefixos a/ e b/. Até {chars} unidades de código UTF-16 e {files} entradas de ficheiro.",
+    "waiting": "Cole um patch Git e analise-o para ver as estatísticas.",
+    "ready": "Análise concluída. Entradas de ficheiro: {count}.",
+    "changedFiles": "Entradas de ficheiro",
+    "addedLines": "Linhas adicionadas",
+    "removedLines": "Linhas removidas",
+    "binaryFiles": "Entradas binárias",
+    "fileChanges": "Alterações por ficheiro",
+    "path": "Caminho",
+    "change": "Alteração",
+    "from": "Origem",
+    "to": "Destino",
+    "binary": "Binário",
+    "noLineCount": "Sem contagem de linhas",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "page": "Página {current} de {total}",
+    "report": "Relatório do patch (JSON)",
+    "statuses": {
+      "modified": "Modificado",
+      "added": "Adicionado",
+      "deleted": "Removido",
+      "renamed": "Renomeado",
+      "copied": "Copiado"
+    },
+    "errors": {
+      "empty": "Cole um patch Git ou carregue o exemplo.",
+      "length": "Reduza o patch para, no máximo, {chars} unidades de código UTF-16.",
+      "files": "Limite o patch a {files} entradas de ficheiro.",
+      "format": "Linha {line}: era esperado um cabeçalho de patch Git ou metadados de ficheiro válidos. Verifique o texto colado.",
+      "unsupported": "Linha {line}: use um diff Git entre duas versões sem blocos binários codificados.",
+      "path": "Linha {line}: verifique os caminhos, as sequências de escape UTF-8 e os prefixos a/ e b/.",
+      "hunk": "Linha {line}: o cabeçalho do bloco ou a contagem de linhas não corresponde ao patch."
+    }
+  }
+}

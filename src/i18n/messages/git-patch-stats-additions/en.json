@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Git Patch Statistics",
+      "description": "Count added and removed lines per file in a Git diff. See renames, copies and binary changes, then export the full summary as JSON.",
+      "introduction": "Review the scope of a pull request or a patch someone sent you. The file list shows where the text changed and which entries only move a file, change its mode or contain binary data.",
+      "usage": [
+        "Paste the output of git diff --no-color in Git patch, or choose Load example.",
+        "Choose Analyze patch. Review the totals and File changes to see which paths account for the edits.",
+        "Choose Copy or Download under Patch report (JSON) to save all entries. Choose Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "How are added and removed lines counted?",
+          "answer": "Inside each hunk, a line beginning with + is an addition and a line beginning with − is a deletion. Replacing one line counts in both columns. Context, file headers and the missing-newline marker do not count."
+        },
+        {
+          "question": "How do binary changes and renames appear?",
+          "answer": "A binary notice contributes a file entry and no text line count (null in JSON). A pure rename or copy contributes zero added and removed lines. If a rename also edits the file, those text lines count normally."
+        },
+        {
+          "question": "What patch format can I paste?",
+          "answer": "Use a plain two-sided Git patch with a/ and b/ path prefixes and UTF-8 filenames. Combined merge diffs, encoded GIT binary patch blocks and --stat summaries are outside this format. The report checks hunk lengths and does not apply the patch. A Git file type change can appear as separate deletion and addition entries."
+        }
+      ],
+      "meta": {
+        "title": "Git Patch Statistics and Diff Line Counter",
+        "description": "Summarize a Git patch by changed path and count its added and removed lines. Identify renames, copies and binary changes, and export the results as JSON.",
+        "keywords": "Git patch statistics, git diff line count, unified diff, added lines, removed lines, diffstat, patch report"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Git patch",
+    "analyze": "Analyze patch",
+    "hint": "Paste git diff --no-color output with a/ and b/ path prefixes. Up to {chars} UTF-16 code units and {files} file entries.",
+    "waiting": "Paste a Git patch and analyze it to see the statistics.",
+    "ready": "Analysis complete. File entries: {count}.",
+    "changedFiles": "File entries",
+    "addedLines": "Lines added",
+    "removedLines": "Lines removed",
+    "binaryFiles": "Binary entries",
+    "fileChanges": "File changes",
+    "path": "Path",
+    "change": "Change",
+    "from": "From",
+    "to": "To",
+    "binary": "Binary",
+    "noLineCount": "No text line count",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {current} of {total}",
+    "report": "Patch report (JSON)",
+    "statuses": {
+      "modified": "Modified",
+      "added": "Added",
+      "deleted": "Deleted",
+      "renamed": "Renamed",
+      "copied": "Copied"
+    },
+    "errors": {
+      "empty": "Paste a Git patch or load the example.",
+      "length": "Shorten the patch to at most {chars} UTF-16 code units.",
+      "files": "Limit the patch to {files} file entries.",
+      "format": "Line {line}: expected a Git patch header or supported file metadata. Check the pasted output.",
+      "unsupported": "Line {line}: use a two-sided Git diff without encoded binary blocks.",
+      "path": "Line {line}: check the file paths, UTF-8 quoting and a/ and b/ prefixes.",
+      "hunk": "Line {line}: the hunk header or its line counts do not match the patch."
+    }
+  }
+}

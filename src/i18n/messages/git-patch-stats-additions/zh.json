@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Git 补丁统计",
+      "description": "统计 Git diff 中每个文件的增删行，查看重命名、复制和二进制变更，并将完整统计导出为 JSON。",
+      "introduction": "审阅合并请求或别人发来的补丁时，可以先用文件列表估算改动范围，找出修改集中的文件，并识别只移动了路径、只改了文件模式或涉及二进制内容的条目。",
+      "usage": [
+        "将 git diff --no-color 的输出粘贴到「Git 补丁」，或点击「载入示例」。",
+        "点击「分析补丁」，查看统计总数，并在「文件变更」中定位具体路径。",
+        "在「补丁报告（JSON）」下点击「复制」或「下载」保存全部条目。点击「清空」开始下一次分析。"
+      ],
+      "faq": [
+        {
+          "question": "新增和删除行数如何计算？",
+          "answer": "在每个差异块内，以 + 开头的行计为新增，以 − 开头的行计为删除。替换一行会同时增加两列的计数。上下文、文件头和缺少末尾换行的标记均不计入。"
+        },
+        {
+          "question": "如何统计二进制变更和重命名？",
+          "answer": "二进制变更计为一个文件条目，文本行数在 JSON 中记为 null。仅重命名或复制时，增删行数均为零。同时修改文本时，照常统计增删行。"
+        },
+        {
+          "question": "可以粘贴什么格式的补丁？",
+          "answer": "请使用带 a/ 和 b/ 路径前缀、文件名为 UTF-8 的双边 Git 补丁。合并提交的组合差异、GIT binary patch 编码块和 --stat 摘要超出输入格式。工具会校验差异块的行数，不会应用补丁。Git 文件类型变化可能分别显示为删除和新增条目。"
+        }
+      ],
+      "meta": {
+        "title": "Git 补丁统计与 diff 增删行计数",
+        "description": "按路径汇总 Git 补丁中的文件变更和增删行，识别重命名、复制和二进制变更。支持导出 JSON 报告。",
+        "keywords": "Git 补丁统计, Git diff 增删行, 代码变更行数, 统一差异格式, 文件重命名, diffstat"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Git 补丁",
+    "analyze": "分析补丁",
+    "hint": "粘贴带 a/ 和 b/ 路径前缀的 git diff --no-color 输出。最多 {chars} 个 UTF-16 代码单元、{files} 个文件条目。",
+    "waiting": "粘贴 Git 补丁并分析，即可查看统计结果。",
+    "ready": "分析完成，共 {count} 个文件条目。",
+    "changedFiles": "文件条目",
+    "addedLines": "新增行",
+    "removedLines": "删除行",
+    "binaryFiles": "二进制条目",
+    "fileChanges": "文件变更",
+    "path": "路径",
+    "change": "变更类型",
+    "from": "原路径",
+    "to": "新路径",
+    "binary": "二进制",
+    "noLineCount": "无文本行数",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {current} 页，共 {total} 页",
+    "report": "补丁报告（JSON）",
+    "statuses": {
+      "modified": "修改",
+      "added": "新增",
+      "deleted": "删除",
+      "renamed": "重命名",
+      "copied": "复制"
+    },
+    "errors": {
+      "empty": "请粘贴 Git 补丁或载入示例。",
+      "length": "请将补丁缩减到 {chars} 个 UTF-16 代码单元以内。",
+      "files": "补丁最多可包含 {files} 个文件条目。",
+      "format": "第 {line} 行应为 Git 补丁头或受支持的文件元数据，请检查粘贴的输出。",
+      "unsupported": "第 {line} 行的格式不受支持，请使用无二进制编码块的双边 Git 差异。",
+      "path": "第 {line} 行的文件路径有误，请检查 UTF-8 转义和 a/、b/ 前缀。",
+      "hunk": "第 {line} 行的差异块头或行数与补丁内容不符。"
+    }
+  }
+}

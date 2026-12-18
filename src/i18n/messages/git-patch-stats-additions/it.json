@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Statistiche delle patch Git",
+      "description": "Conta le righe aggiunte e rimosse per file in un diff Git. Individua rinominazioni, copie e modifiche binarie, poi esporta il riepilogo in JSON.",
+      "introduction": "Valuta l’entità di una pull request o di una patch ricevuta. L’elenco mostra dove è cambiato il testo e quali voci riguardano spostamenti, modalità dei file o contenuti binari.",
+      "usage": [
+        "Incolla l’output di git diff --no-color in «Patch Git» oppure scegli «Carica esempio».",
+        "Seleziona «Analizza patch». Controlla i totali e consulta i percorsi in «Modifiche per file».",
+        "Sotto «Report della patch (JSON)», scegli «Copia» o «Scarica» per salvare tutte le voci. Scegli «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come si contano le righe aggiunte e rimosse?",
+          "answer": "In ogni blocco, una riga che inizia con + è un’aggiunta e una che inizia con − è una rimozione. Una sostituzione conta in entrambe le colonne. Le righe di contesto, le intestazioni e l’avviso sull’a capo finale mancante non contano."
+        },
+        {
+          "question": "Come appaiono le modifiche binarie e le rinominazioni?",
+          "answer": "Un avviso di modifica binaria genera una voce senza conteggio delle righe (null in JSON). Una rinominazione o una copia senza modifiche al contenuto riporta zero righe aggiunte e rimosse. Le modifiche testuali durante una rinominazione si contano normalmente."
+        },
+        {
+          "question": "Quale formato di patch posso incollare?",
+          "answer": "Usa una patch Git fra due versioni con i prefissi a/ e b/ e nomi di file UTF-8. I diff combinati di merge, i blocchi codificati GIT binary patch e i riepiloghi --stat non rientrano nel formato. Il report verifica la lunghezza dei blocchi senza applicare la patch. Un cambio di tipo di file può apparire come rimozione e aggiunta."
+        }
+      ],
+      "meta": {
+        "title": "Statistiche delle patch Git e contatore di righe del diff",
+        "description": "Riepiloga una patch Git per percorso, conta le righe aggiunte e rimosse e rileva rinominazioni, copie e modifiche binarie. Esporta il report in JSON.",
+        "keywords": "statistiche patch Git, conteggio righe git diff, diff unificato, righe aggiunte, righe rimosse, diffstat"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Patch Git",
+    "analyze": "Analizza patch",
+    "hint": "Incolla l’output di git diff --no-color con i prefissi a/ e b/. Fino a {chars} unità di codice UTF-16 e {files} voci di file.",
+    "waiting": "Incolla e analizza una patch Git per visualizzare le statistiche.",
+    "ready": "Analisi completata. Voci di file: {count}.",
+    "changedFiles": "Voci di file",
+    "addedLines": "Righe aggiunte",
+    "removedLines": "Righe rimosse",
+    "binaryFiles": "Voci binarie",
+    "fileChanges": "Modifiche per file",
+    "path": "Percorso",
+    "change": "Modifica",
+    "from": "Da",
+    "to": "A",
+    "binary": "Binario",
+    "noLineCount": "Nessun conteggio di righe",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "page": "Pagina {current} di {total}",
+    "report": "Report della patch (JSON)",
+    "statuses": {
+      "modified": "Modificato",
+      "added": "Aggiunto",
+      "deleted": "Rimosso",
+      "renamed": "Rinominato",
+      "copied": "Copiato"
+    },
+    "errors": {
+      "empty": "Incolla una patch Git o carica l’esempio.",
+      "length": "Riduci la patch a un massimo di {chars} unità di codice UTF-16.",
+      "files": "Limita la patch a {files} voci di file.",
+      "format": "Riga {line}: era prevista un’intestazione di patch Git o metadati di file supportati. Controlla il testo incollato.",
+      "unsupported": "Riga {line}: usa un diff Git fra due versioni senza blocchi binari codificati.",
+      "path": "Riga {line}: controlla percorsi, sequenze di escape UTF-8 e prefissi a/ e b/.",
+      "hunk": "Riga {line}: l’intestazione del blocco o il conteggio delle righe non corrisponde alla patch."
+    }
+  }
+}

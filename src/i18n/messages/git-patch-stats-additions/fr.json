@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Statistiques de patch Git",
+      "description": "Comptez les lignes ajoutées et supprimées par fichier dans un diff Git. Repérez les renommages, les copies et les modifications binaires, puis exportez le bilan en JSON.",
+      "introduction": "Évaluez la portée d’une demande de fusion ou d’un patch reçu. La liste des fichiers indique où le texte a changé et quelles entrées concernent un déplacement, un mode de fichier ou un contenu binaire.",
+      "usage": [
+        "Collez la sortie de git diff --no-color dans « Patch Git » ou cliquez sur « Charger un exemple ».",
+        "Cliquez sur « Analyser le patch ». Consultez les totaux et les chemins sous « Modifications par fichier ».",
+        "Sous « Rapport du patch (JSON) », cliquez sur « Copier » ou « Télécharger » pour conserver toutes les entrées. Cliquez sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment sont comptées les lignes ajoutées et supprimées ?",
+          "answer": "Dans un bloc de diff, une ligne qui commence par + est ajoutée et une ligne qui commence par − est supprimée. Un remplacement compte dans les deux colonnes. Les lignes de contexte, les en-têtes et l’avis de fin de ligne manquante ne sont pas comptés."
+        },
+        {
+          "question": "Comment apparaissent les changements binaires et les renommages ?",
+          "answer": "Un changement binaire produit une entrée sans nombre de lignes (null en JSON). Un renommage ou une copie sans modification du contenu totalise zéro ligne ajoutée et supprimée. Les modifications textuelles lors d’un renommage sont comptées normalement."
+        },
+        {
+          "question": "Quel format de patch puis-je coller ?",
+          "answer": "Utilisez un patch Git à deux versions avec les préfixes a/ et b/ et des noms UTF-8. Les diffs de fusion combinés, les blocs encodés GIT binary patch et les résumés --stat sont hors format. L’analyse vérifie les longueurs des blocs sans appliquer le patch. Un changement de type de fichier peut apparaître comme une suppression et un ajout."
+        }
+      ],
+      "meta": {
+        "title": "Statistiques de patch Git et compteur de lignes de diff",
+        "description": "Résumez un patch Git par chemin. Comptez les ajouts et suppressions, relevez les renommages, copies et changements binaires, puis exportez en JSON.",
+        "keywords": "statistiques patch Git, compteur de lignes Git, diff unifié, lignes ajoutées, lignes supprimées, diffstat"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Patch Git",
+    "analyze": "Analyser le patch",
+    "hint": "Collez la sortie de git diff --no-color avec les préfixes a/ et b/. Jusqu’à {chars} unités de code UTF-16 et {files} entrées de fichier.",
+    "waiting": "Collez et analysez un patch Git pour voir ses statistiques.",
+    "ready": "Analyse terminée. Entrées de fichier : {count}.",
+    "changedFiles": "Entrées de fichier",
+    "addedLines": "Lignes ajoutées",
+    "removedLines": "Lignes supprimées",
+    "binaryFiles": "Entrées binaires",
+    "fileChanges": "Modifications par fichier",
+    "path": "Chemin",
+    "change": "Modification",
+    "from": "Origine",
+    "to": "Destination",
+    "binary": "Binaire",
+    "noLineCount": "Aucun nombre de lignes",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "page": "Page {current} sur {total}",
+    "report": "Rapport du patch (JSON)",
+    "statuses": {
+      "modified": "Modifié",
+      "added": "Ajouté",
+      "deleted": "Supprimé",
+      "renamed": "Renommé",
+      "copied": "Copié"
+    },
+    "errors": {
+      "empty": "Collez un patch Git ou chargez un exemple.",
+      "length": "Réduisez le patch à {chars} unités de code UTF-16 au maximum.",
+      "files": "Limitez le patch à {files} entrées de fichier.",
+      "format": "Ligne {line} : un en-tête de patch Git ou des métadonnées compatibles sont attendus. Vérifiez le texte collé.",
+      "unsupported": "Ligne {line} : utilisez un diff Git à deux versions sans blocs binaires encodés.",
+      "path": "Ligne {line} : vérifiez les chemins, l’échappement UTF-8 et les préfixes a/ et b/.",
+      "hunk": "Ligne {line} : l’en-tête du bloc ou ses nombres de lignes ne correspondent pas au patch."
+    }
+  }
+}

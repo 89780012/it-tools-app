@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Git-Patch-Statistik",
+      "description": "Zähle hinzugefügte und entfernte Zeilen pro Datei in einem Git-Diff. Prüfe Umbenennungen, Kopien und Binäränderungen und exportiere die Übersicht als JSON.",
+      "introduction": "Verschaffe dir einen Überblick über einen Pull Request oder einen zugesandten Patch. Die Dateiliste zeigt, wo sich Text geändert hat und welche Einträge nur den Pfad, den Dateimodus oder binäre Inhalte betreffen.",
+      "usage": [
+        "Füge die Ausgabe von git diff --no-color in Git-Patch ein oder wähle „Beispiel laden“.",
+        "Wähle „Patch analysieren“. Prüfe die Summen und sieh unter „Dateiänderungen“ nach, welche Pfade betroffen sind.",
+        "Wähle unter „Patchbericht (JSON)“ die Option „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnst du eine neue Analyse."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden hinzugefügte und entfernte Zeilen gezählt?",
+          "answer": "In jedem Änderungsblock zählt eine Zeile mit + als hinzugefügt und eine mit − als entfernt. Eine ersetzte Zeile zählt in beiden Spalten. Kontextzeilen, Dateiköpfe und der Hinweis auf einen fehlenden Zeilenumbruch zählen nicht."
+        },
+        {
+          "question": "Wie erscheinen Binäränderungen und Umbenennungen?",
+          "answer": "Ein Binärhinweis ergibt einen Dateieintrag ohne Zeilenzahlen (null im JSON). Eine reine Umbenennung oder Kopie hat null hinzugefügte und entfernte Zeilen. Textänderungen bei einer Umbenennung werden regulär gezählt."
+        },
+        {
+          "question": "Welches Patchformat kann ich einfügen?",
+          "answer": "Verwende einen zweiseitigen Git-Patch mit den Pfadpräfixen a/ und b/ sowie UTF-8-Dateinamen. Kombinierte Merge-Diffs, kodierte GIT binary patch-Blöcke und --stat-Zusammenfassungen sind nicht Teil dieses Formats. Die Analyse prüft Blocklängen und wendet den Patch nicht an. Ein Dateitypwechsel kann als Löschung und Neuanlage erscheinen."
+        }
+      ],
+      "meta": {
+        "title": "Git-Patch-Statistik und Zeilenzähler für Git-Diffs",
+        "description": "Fasse die Änderungen eines Git-Patches nach Pfad zusammen. Zähle hinzugefügte und entfernte Zeilen, erkenne Umbenennungen und exportiere JSON.",
+        "keywords": "Git Patch Statistik, git diff Zeilen zählen, Patch auswerten, Unified Diff, hinzugefügte Zeilen, entfernte Zeilen, diffstat"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Git-Patch",
+    "analyze": "Patch analysieren",
+    "hint": "Füge die Ausgabe von git diff --no-color mit den Pfadpräfixen a/ und b/ ein. Höchstens {chars} UTF-16-Codeeinheiten und {files} Dateieinträge.",
+    "waiting": "Füge einen Git-Patch ein und analysiere ihn für eine Übersicht.",
+    "ready": "Analyse abgeschlossen. Dateieinträge: {count}.",
+    "changedFiles": "Dateieinträge",
+    "addedLines": "Hinzugefügte Zeilen",
+    "removedLines": "Entfernte Zeilen",
+    "binaryFiles": "Binäre Einträge",
+    "fileChanges": "Dateiänderungen",
+    "path": "Pfad",
+    "change": "Änderung",
+    "from": "Von",
+    "to": "Nach",
+    "binary": "Binär",
+    "noLineCount": "Keine Zeilenzahl",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {current} von {total}",
+    "report": "Patchbericht (JSON)",
+    "statuses": {
+      "modified": "Geändert",
+      "added": "Hinzugefügt",
+      "deleted": "Gelöscht",
+      "renamed": "Umbenannt",
+      "copied": "Kopiert"
+    },
+    "errors": {
+      "empty": "Füge einen Git-Patch ein oder lade das Beispiel.",
+      "length": "Kürze den Patch auf höchstens {chars} UTF-16-Codeeinheiten.",
+      "files": "Begrenze den Patch auf {files} Dateieinträge.",
+      "format": "Zeile {line}: Git-Patchkopf oder unterstützte Dateimetadaten erwartet. Prüfe die eingefügte Ausgabe.",
+      "unsupported": "Zeile {line}: Verwende einen zweiseitigen Git-Diff ohne kodierte Binärblöcke.",
+      "path": "Zeile {line}: Prüfe die Dateipfade, die UTF-8-Maskierung und die Präfixe a/ und b/.",
+      "hunk": "Zeile {line}: Der Blockkopf oder die Zeilenzahlen passen nicht zum Patch."
+    }
+  }
+}

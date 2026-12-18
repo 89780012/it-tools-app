@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "git-patch-stats": {
+      "name": "Estadísticas de parches Git",
+      "description": "Cuenta las líneas añadidas y eliminadas por archivo en un diff de Git. Revisa renombrados, copias y cambios binarios y exporta el resumen como JSON.",
+      "introduction": "Revisa el alcance de una solicitud de cambios o de un parche que te han enviado. La lista de archivos indica dónde cambió el texto y qué entradas corresponden a traslados, cambios de modo o datos binarios.",
+      "usage": [
+        "Pega la salida de git diff --no-color en «Parche Git» o elige «Cargar ejemplo».",
+        "Pulsa «Analizar parche». Consulta los totales y revisa las rutas en «Cambios por archivo».",
+        "En «Informe del parche (JSON)», pulsa «Copiar» o «Descargar» para guardar todas las entradas. Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se cuentan las líneas añadidas y eliminadas?",
+          "answer": "Dentro de cada bloque, una línea que empieza por + cuenta como añadida y una que empieza por − como eliminada. Una sustitución suma en ambas columnas. El contexto, las cabeceras y el aviso de que falta el salto de línea final no se cuentan."
+        },
+        {
+          "question": "¿Cómo se muestran los cambios binarios y los renombrados?",
+          "answer": "Un aviso de cambio binario crea una entrada sin recuento de líneas (null en JSON). Un renombrado o una copia sin cambios de contenido tiene cero líneas añadidas y eliminadas. Si también se modifica el texto, esas líneas se cuentan normalmente."
+        },
+        {
+          "question": "¿Qué formato de parche puedo pegar?",
+          "answer": "Usa un parche Git de dos versiones con los prefijos a/ y b/ y nombres de archivo en UTF-8. El formato excluye los diffs combinados de una fusión, los bloques codificados GIT binary patch y los resúmenes --stat. El informe comprueba la longitud de los bloques sin aplicar el parche. Un cambio de tipo de archivo puede figurar como una eliminación y una adición."
+        }
+      ],
+      "meta": {
+        "title": "Estadísticas de parches Git y recuento de líneas de diff",
+        "description": "Resume un parche Git por ruta. Cuenta líneas añadidas y eliminadas, identifica renombrados, copias y cambios binarios, y exporta los resultados en JSON.",
+        "keywords": "estadísticas de parches Git, contar líneas git diff, diff unificado, líneas añadidas, líneas eliminadas, diffstat"
+      }
+    }
+  },
+  "gitPatchStats": {
+    "source": "Parche Git",
+    "analyze": "Analizar parche",
+    "hint": "Pega la salida de git diff --no-color con los prefijos a/ y b/. Hasta {chars} unidades de código UTF-16 y {files} entradas de archivo.",
+    "waiting": "Pega un parche Git y analízalo para ver las estadísticas.",
+    "ready": "Análisis terminado. Entradas de archivo: {count}.",
+    "changedFiles": "Entradas de archivo",
+    "addedLines": "Líneas añadidas",
+    "removedLines": "Líneas eliminadas",
+    "binaryFiles": "Entradas binarias",
+    "fileChanges": "Cambios por archivo",
+    "path": "Ruta",
+    "change": "Cambio",
+    "from": "Origen",
+    "to": "Destino",
+    "binary": "Binario",
+    "noLineCount": "Sin recuento de líneas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {current} de {total}",
+    "report": "Informe del parche (JSON)",
+    "statuses": {
+      "modified": "Modificado",
+      "added": "Añadido",
+      "deleted": "Eliminado",
+      "renamed": "Renombrado",
+      "copied": "Copiado"
+    },
+    "errors": {
+      "empty": "Pega un parche Git o carga el ejemplo.",
+      "length": "Reduce el parche a un máximo de {chars} unidades de código UTF-16.",
+      "files": "Limita el parche a {files} entradas de archivo.",
+      "format": "Línea {line}: se esperaba una cabecera de parche Git o metadatos de archivo compatibles. Comprueba el texto pegado.",
+      "unsupported": "Línea {line}: usa un diff de dos versiones sin bloques binarios codificados.",
+      "path": "Línea {line}: revisa las rutas, el escapado UTF-8 y los prefijos a/ y b/.",
+      "hunk": "Línea {line}: la cabecera del bloque o el recuento de líneas no coincide con el parche."
+    }
+  }
+}

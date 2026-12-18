@@ -26,6 +26,7 @@ const socialPreviewTools = new Set([
   'exponential-backoff-calculator',
   'uri-template-expander',
   'bloom-filter-calculator',
+  'git-patch-stats',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
