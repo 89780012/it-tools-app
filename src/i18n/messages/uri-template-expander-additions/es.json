@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "Expansor de plantillas URI",
+      "description": "Expande plantillas URI de RFC 6570 con variables JSON. Revisa los segmentos de ruta, los parámetros de consulta y los fragmentos antes de copiar el resultado.",
+      "introduction": "Prueba valores de la documentación de una API o de enlaces hipermedia para comprobar cómo se construye una referencia URI. Así puedes reproducir el destino que genera un cliente y revisar los parámetros repetidos y la codificación porcentual.",
+      "usage": [
+        "Pega una plantilla en «Plantilla URI» o pulsa «Cargar ejemplo» para probar un enlace a las incidencias de un repositorio.",
+        "Introduce un objeto en «Variables JSON» y pulsa «Expandir plantilla». Revisa «URI expandida» y los nombres de las variables omitidas.",
+        "En «URI expandida», pulsa «Copiar» o «Descargar». Para empezar de nuevo, pulsa «Vaciar»."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué valores puedo usar como variables?",
+          "answer": "Puedes usar cadenas, números, booleanos, listas planas y objetos planos. Los números conservan su escritura en JSON. Se omiten las variables ausentes, null y las colecciones vacías. Una cadena vacía sí puede generar un parámetro de consulta sin valor."
+        },
+        {
+          "question": "¿Qué hacen * y :n?",
+          "answer": "El modificador * expande cada elemento de una lista o un objeto por separado. :n toma los primeros n puntos de código Unicode de un valor escalar sin cortar un carácter codificado con porcentajes. Las expresiones normales codifican los caracteres reservados. + y # los conservan, al igual que las secuencias porcentuales válidas."
+        },
+        {
+          "question": "¿Puedo expandir una ruta relativa o probar una URL real?",
+          "answer": "Se aceptan referencias absolutas y relativas. El resultado es texto plano. La expansión se realiza localmente, sin enviar solicitudes ni verificar el destino."
+        }
+      ],
+      "meta": {
+        "title": "Expansor de plantillas URI RFC 6570 con variables JSON",
+        "description": "Expande plantillas URI de nivel 4 con variables JSON, prefijos y expansión por elemento. Revisa las variables omitidas y descarga la URI como texto.",
+        "keywords": "expansor de plantillas URI, RFC 6570, plantilla URL, codificación porcentual, parámetros de consulta, plantilla URI nivel 4"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "Plantilla URI",
+    "variables": "Variables JSON",
+    "templateHint": "Introduce una plantilla RFC 6570 en una sola línea, con un máximo de 12.000 unidades UTF-16.",
+    "variablesHint": "Usa un objeto JSON con valores escalares, listas planas u objetos planos. Déjalo vacío si no hay variables.",
+    "expand": "Expandir plantilla",
+    "output": "URI expandida",
+    "waiting": "Introduce una plantilla para ver la URI expandida.",
+    "ready": "Plantilla expandida.",
+    "emptyResult": "La expansión ha producido una referencia URI vacía.",
+    "omitted": "Variables omitidas ({count})",
+    "errors": {
+      "templateRequired": "Introduce una plantilla URI.",
+      "templateLimit": "La plantilla supera las 12.000 unidades UTF-16.",
+      "literal": "Literal no válido en la posición {position}. Revisa los espacios, las llaves y las secuencias porcentuales.",
+      "expression": "Expresión no válida en la posición {position}. Revisa el operador, el nombre de variable y el modificador.",
+      "prefix": "El modificador de prefijo de la posición {position} requiere un valor escalar.",
+      "outputLimit": "La URI expandida supera los 200.000 caracteres.",
+      "variablesLimit": "Las variables superan las 50.000 unidades UTF-16.",
+      "variablesComplexity": "El JSON es demasiado complejo. Revisa la línea {line}, columna {column}, por si hay una clave demasiado larga, demasiados valores o demasiados niveles.",
+      "json": "JSON no válido en la línea {line}, columna {column}.",
+      "duplicate": "Las claves deben ser únicas dentro de cada objeto JSON.",
+      "object": "Introduce un objeto JSON con las variables por nombre.",
+      "value": "Usa cadenas, números, booleanos o null. Las listas y los objetos solo pueden contener esos valores. Comprueba que los caracteres Unicode estén completos."
+    }
+  }
+}

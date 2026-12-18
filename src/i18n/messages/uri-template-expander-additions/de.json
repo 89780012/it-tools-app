@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "URI-Template-Expander",
+      "description": "URI-Templates nach RFC 6570 mit JSON-Variablen expandieren. Pfadsegmente, Abfrageparameter und Fragmente vor dem Kopieren prüfen.",
+      "introduction": "Setzen Sie Werte aus einer API-Dokumentation oder aus Hypermedia-Links ein, um den Aufbau einer URI-Referenz nachzuvollziehen. So können Sie prüfen, welche Abfrageparameter sich wiederholen und wie Sonderzeichen codiert werden.",
+      "usage": [
+        "Fügen Sie eine Vorlage in „URI-Vorlage“ ein oder klicken Sie auf „Beispiel laden“, um einen Link zur Issue-Liste eines Repositories auszuprobieren.",
+        "Geben Sie unter „JSON-Variablen“ ein Objekt ein und klicken Sie auf „Vorlage expandieren“. Prüfen Sie die expandierte URI und die ausgelassenen Variablen.",
+        "Klicken Sie unter „Expandierte URI“ auf „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnen Sie von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Welche Werte dürfen Variablen haben?",
+          "answer": "Erlaubt sind Zeichenfolgen, Zahlen, boolesche Werte, flache Listen und flache Objekte. Zahlen behalten ihre JSON-Schreibweise. Fehlende Variablen, null und leere Sammlungen entfallen. Eine leere Zeichenfolge kann einen Abfrageparameter mit leerem Wert erzeugen."
+        },
+        {
+          "question": "Wie wirken sich * und :n aus?",
+          "answer": "Mit * werden Listen oder Objekte elementweise expandiert. :n verwendet die ersten n Unicode-Codepunkte eines Skalars und trennt keine prozentcodierten Zeichen. Normale Ausdrücke codieren reservierte Zeichen. + und # lassen diese Zeichen und gültige Prozenttripel unverändert."
+        },
+        {
+          "question": "Kann ich relative Pfade expandieren oder eine Adresse aufrufen?",
+          "answer": "Absolute und relative Referenzen werden unterstützt. Das Ergebnis ist Klartext. Das Werkzeug expandiert die Vorlage lokal, sendet keine Anfrage und prüft das Ziel nicht."
+        }
+      ],
+      "meta": {
+        "title": "URI-Template-Expander nach RFC 6570 mit JSON-Variablen",
+        "description": "URI-Templates der Stufe 4 mit JSON-Variablen, Präfixen und elementweiser Expansion auswerten. Ausgelassene Variablen prüfen und URI als Text herunterladen.",
+        "keywords": "URI-Template-Expander, RFC 6570, URL-Vorlage, Prozentcodierung, Abfrageparameter, URI-Template Stufe 4"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "URI-Vorlage",
+    "variables": "JSON-Variablen",
+    "templateHint": "Geben Sie eine einzeilige Vorlage nach RFC 6570 mit höchstens 12.000 UTF-16-Codeeinheiten ein.",
+    "variablesHint": "Geben Sie ein JSON-Objekt mit Skalaren oder flachen Listen und Objekten ein. Ohne Variablen kann das Feld leer bleiben.",
+    "expand": "Vorlage expandieren",
+    "output": "Expandierte URI",
+    "waiting": "Geben Sie eine Vorlage ein, um die expandierte URI anzuzeigen.",
+    "ready": "Vorlage expandiert.",
+    "emptyResult": "Die Expansion ergibt eine leere URI-Referenz.",
+    "omitted": "Ausgelassene Variablen ({count})",
+    "errors": {
+      "templateRequired": "Geben Sie eine URI-Vorlage ein.",
+      "templateLimit": "Die Vorlage überschreitet 12.000 UTF-16-Codeeinheiten.",
+      "literal": "Ungültiges Literal an Position {position}. Prüfen Sie Leerzeichen, geschweifte Klammern und Prozentcodierung.",
+      "expression": "Ungültiger Ausdruck an Position {position}. Prüfen Sie Operator, Variablennamen und Modifikator.",
+      "prefix": "Der Präfixmodifikator an Position {position} verlangt einen Skalar.",
+      "outputLimit": "Die expandierte URI überschreitet 200.000 Zeichen.",
+      "variablesLimit": "Die Variablen überschreiten 50.000 UTF-16-Codeeinheiten.",
+      "variablesComplexity": "Das JSON ist zu komplex. Prüfen Sie Zeile {line}, Spalte {column} auf zu lange Schlüssel, zu viele Werte oder tiefe Verschachtelung.",
+      "json": "Ungültiges JSON in Zeile {line}, Spalte {column}.",
+      "duplicate": "Schlüssel müssen innerhalb eines JSON-Objekts eindeutig sein.",
+      "object": "Geben Sie ein JSON-Objekt mit benannten Variablen ein.",
+      "value": "Verwenden Sie Zeichenfolgen, Zahlen, boolesche Werte oder null. Listen und Objekte dürfen nur solche Werte enthalten. Prüfen Sie, ob alle Unicode-Zeichen vollständig sind."
+    }
+  }
+}

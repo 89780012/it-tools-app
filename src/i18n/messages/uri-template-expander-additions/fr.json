@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "Outil d’expansion de modèles d’URI",
+      "description": "Développez des modèles d’URI RFC 6570 avec des variables JSON. Vérifiez le chemin, les paramètres de requête et le fragment avant de copier le résultat.",
+      "introduction": "Essayez des valeurs issues de la documentation d’une API ou de liens hypermédias pour voir comment la référence URI est assemblée. Vous pouvez vérifier les paramètres répétés et l’encodage des caractères spéciaux avant d’intégrer le lien.",
+      "usage": [
+        "Collez un modèle dans « Modèle d’URI » ou cliquez sur « Charger un exemple » pour essayer un lien vers les tickets d’un dépôt.",
+        "Saisissez un objet dans « Variables JSON », puis cliquez sur « Développer le modèle ». Consultez « URI développée » et les noms des variables omises.",
+        "Sous « URI développée », cliquez sur « Copier » ou « Télécharger ». Cliquez sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quelles valeurs puis-je utiliser ?",
+          "answer": "Les chaînes, nombres, booléens, listes à un niveau et objets à un niveau sont acceptés. Les nombres gardent leur écriture JSON. Les variables absentes, null et les collections vides sont omises. Une chaîne vide peut produire un paramètre de requête à valeur vide."
+        },
+        {
+          "question": "Que font * et :n ?",
+          "answer": "Le modificateur * développe une liste ou un objet élément par élément. :n garde les n premiers points de code Unicode d’un scalaire sans couper un caractère encodé en pourcentage. Les expressions ordinaires encodent les caractères réservés, tandis que + et # conservent ces caractères et les triplets valides."
+        },
+        {
+          "question": "Puis-je développer un chemin relatif ou tester une URL en ligne ?",
+          "answer": "Les références absolues et relatives sont acceptées. Le résultat est du texte brut. L’expansion se fait localement, sans envoyer de requête ni vérifier la destination."
+        }
+      ],
+      "meta": {
+        "title": "Expansion de modèles d’URI RFC 6570 avec des variables JSON",
+        "description": "Développez les modèles d’URI de niveau 4 avec des variables JSON, des préfixes et l’expansion par élément. Vérifiez les variables omises et téléchargez l’URI en texte.",
+        "keywords": "expansion de modèle URI, RFC 6570, modèle URL, encodage en pourcentage, paramètres de requête, modèle URI niveau 4"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "Modèle d’URI",
+    "variables": "Variables JSON",
+    "templateHint": "Saisissez un modèle RFC 6570 sur une seule ligne, dans la limite de 12 000 unités UTF-16.",
+    "variablesHint": "Utilisez un objet JSON avec des valeurs scalaires ou des listes et objets à un niveau. Sans variable, laissez le champ vide.",
+    "expand": "Développer le modèle",
+    "output": "URI développée",
+    "waiting": "Saisissez un modèle pour voir l’URI développée.",
+    "ready": "Le modèle a été développé.",
+    "emptyResult": "L’expansion a produit une référence URI vide.",
+    "omitted": "Variables omises ({count})",
+    "errors": {
+      "templateRequired": "Saisissez un modèle d’URI.",
+      "templateLimit": "Le modèle dépasse 12 000 unités UTF-16.",
+      "literal": "Caractère littéral invalide à la position {position}. Vérifiez les espaces, les accolades et les séquences en pourcentage.",
+      "expression": "Expression invalide à la position {position}. Vérifiez l’opérateur, le nom de variable et le modificateur.",
+      "prefix": "À la position {position}, le modificateur de préfixe exige une valeur scalaire.",
+      "outputLimit": "L’URI développée dépasse 200 000 caractères.",
+      "variablesLimit": "Les variables dépassent 50 000 unités UTF-16.",
+      "variablesComplexity": "Le JSON est trop complexe. À la ligne {line}, colonne {column}, vérifiez la longueur des clés, le nombre de valeurs et la profondeur.",
+      "json": "JSON invalide à la ligne {line}, colonne {column}.",
+      "duplicate": "Les clés doivent être uniques dans chaque objet JSON.",
+      "object": "Saisissez un objet JSON qui associe les noms de variables à leurs valeurs.",
+      "value": "Utilisez des chaînes, des nombres, des booléens ou null. Les listes et objets ne peuvent contenir que ces valeurs. Vérifiez que les caractères Unicode sont complets."
+    }
+  }
+}

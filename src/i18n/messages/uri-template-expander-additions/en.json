@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "URI Template Expander",
+      "description": "Expand RFC 6570 URI templates with JSON variables. Preview path segments, query parameters and fragments before copying the result.",
+      "introduction": "Try variable values from API documentation or hypermedia links to see exactly how a URI reference is assembled. This helps reproduce how a client builds a request target, including repeated query parameters and percent encoding.",
+      "usage": [
+        "Paste a template into URI template, or click Load example to try a repository issues link.",
+        "Enter a JSON object in JSON variables and click Expand template. Review Expanded URI and any omitted variable names.",
+        "Click Copy or Download under Expanded URI. Click Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which variable values can I use?",
+          "answer": "Use strings, numbers, booleans, flat lists or flat objects. Numbers retain their JSON spelling. Missing variables, null and empty collections are omitted. An empty string is defined, so it can produce a query parameter with an empty value."
+        },
+        {
+          "question": "How do * and :n change the output?",
+          "answer": "The * modifier expands a list or map item by item. The :n modifier uses the first n Unicode code points of a scalar, without splitting a percent-encoded character. Ordinary expressions encode reserved characters, while + and # preserve reserved characters and valid percent triplets."
+        },
+        {
+          "question": "Can I expand a relative path or test a live URL?",
+          "answer": "Both absolute and relative references are accepted. The result is plain text. The tool expands the template locally and does not send requests or validate the destination."
+        }
+      ],
+      "meta": {
+        "title": "RFC 6570 URI Template Expander with JSON Variables",
+        "description": "Expand Level 4 URI templates with JSON variables, including prefix and explode modifiers. Review optional variables and download the URI as text.",
+        "keywords": "URI template expander, RFC 6570, URL template, percent encoding, query parameters, URI template level 4"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "URI template",
+    "variables": "JSON variables",
+    "templateHint": "Enter a single-line RFC 6570 template. The limit is 12,000 UTF-16 code units.",
+    "variablesHint": "Use a JSON object with scalar values or flat lists and maps. Leave blank for no variables.",
+    "expand": "Expand template",
+    "output": "Expanded URI",
+    "waiting": "Enter a template to preview the expanded URI.",
+    "ready": "Template expanded.",
+    "emptyResult": "The template expanded to an empty URI reference.",
+    "omitted": "Omitted variables ({count})",
+    "errors": {
+      "templateRequired": "Enter a URI template.",
+      "templateLimit": "The template exceeds 12,000 UTF-16 code units.",
+      "literal": "Invalid literal at position {position}. Check whitespace, braces and percent escapes.",
+      "expression": "Invalid expression at position {position}. Check the operator, variable name and modifier.",
+      "prefix": "At position {position}, the prefix modifier requires a scalar value.",
+      "outputLimit": "The expanded URI exceeds 200,000 characters.",
+      "variablesLimit": "The variables exceed 50,000 UTF-16 code units.",
+      "variablesComplexity": "The JSON is too complex. Check line {line}, column {column} for an unusually long key, too many values or deep nesting.",
+      "json": "Invalid JSON at line {line}, column {column}.",
+      "duplicate": "JSON variable keys must be unique within each object.",
+      "object": "Enter a JSON object to supply variables by name.",
+      "value": "Use strings, numbers, booleans or null. Lists and maps may contain only these values. Check that Unicode characters are complete."
+    }
+  }
+}

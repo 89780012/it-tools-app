@@ -24,6 +24,7 @@ const socialPreviewTools = new Set([
   'loan-amortization-calculator',
   'markup-margin-calculator',
   'exponential-backoff-calculator',
+  'uri-template-expander',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

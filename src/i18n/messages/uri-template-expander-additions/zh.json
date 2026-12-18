@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "URI 模板展开器",
+      "description": "按 RFC 6570 使用 JSON 变量展开 URI 模板，预览生成的路径、查询参数和片段。",
+      "introduction": "把 API 文档或超媒体链接里的变量值代入模板，核对客户端会怎样拼接请求地址。可以检查查询参数是否重复生成，以及空格、斜杠等字符如何编码。",
+      "usage": [
+        "在「URI 模板」中粘贴模板，或点击「载入示例」查看仓库问题列表的链接。",
+        "在「JSON 变量」中填写对象，点击「展开模板」，查看「展开后的 URI」及省略的变量。",
+        "在「展开后的 URI」下点击「复制」或「下载」。点击「清空」重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "变量可以填哪些值？",
+          "answer": "支持字符串、数字、布尔值，以及一层的数组和对象。数字保留 JSON 中的写法。缺失变量、null 和空集合会被省略。空字符串是有效值，可生成值为空的查询参数。"
+        },
+        {
+          "question": "* 和 :n 有什么作用？",
+          "answer": "* 会逐项展开数组或对象。:n 只取标量值的前 n 个 Unicode 码点，不会截断百分号编码的字符。普通表达式会编码保留字符，+ 和 # 则保留这些字符及有效的百分号编码。"
+        },
+        {
+          "question": "能展开相对路径或测试在线地址吗？",
+          "answer": "支持绝对和相对引用。结果是纯文本。工具在本地展开模板，不发送请求，也不验证目标地址。"
+        }
+      ],
+      "meta": {
+        "title": "RFC 6570 URI 模板展开器与 JSON 变量",
+        "description": "使用 JSON 变量展开 RFC 6570 第 4 级 URI 模板，支持前缀和逐项展开修饰符，查看省略项并下载 URI 文本。",
+        "keywords": "URI 模板展开器, URL 模板, RFC 6570, JSON 变量, 查询参数, 百分号编码"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "URI 模板",
+    "variables": "JSON 变量",
+    "templateHint": "输入单行 RFC 6570 模板，最多 12,000 个 UTF-16 码元。",
+    "variablesHint": "输入 JSON 对象，值可以是标量、一层数组或一层对象。没有变量时可留空。",
+    "expand": "展开模板",
+    "output": "展开后的 URI",
+    "waiting": "输入模板后可预览展开后的 URI。",
+    "ready": "模板已展开。",
+    "emptyResult": "模板已展开，结果为空 URI 引用。",
+    "omitted": "已省略的变量（{count} 个）",
+    "errors": {
+      "templateRequired": "请输入 URI 模板。",
+      "templateLimit": "模板超过 12,000 个 UTF-16 码元。",
+      "literal": "第 {position} 个位置有无效的字面字符。请检查空白、花括号和百分号编码。",
+      "expression": "第 {position} 个位置的表达式无效。请检查运算符、变量名和修饰符。",
+      "prefix": "第 {position} 个位置的前缀修饰符只能用于标量值。",
+      "outputLimit": "展开后的 URI 超过 200,000 个字符。",
+      "variablesLimit": "变量超过 50,000 个 UTF-16 码元。",
+      "variablesComplexity": "JSON 过于复杂。请检查第 {line} 行第 {column} 列是否有过长的键、过多的值或过深的嵌套。",
+      "json": "第 {line} 行第 {column} 列的 JSON 无效。",
+      "duplicate": "同一个 JSON 对象中的键不能重复。",
+      "object": "请输入 JSON 对象，按名称提供变量。",
+      "value": "请输入字符串、数字、布尔值或 null。数组和对象只能包含这些值。请检查 Unicode 字符是否完整。"
+    }
+  }
+}

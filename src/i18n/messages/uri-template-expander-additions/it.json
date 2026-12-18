@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "Espansore di modelli URI",
+      "description": "Espandi modelli URI RFC 6570 con variabili JSON. Controlla i segmenti del percorso, i parametri di query e i frammenti prima di copiare il risultato.",
+      "introduction": "Prova i valori indicati nella documentazione di un’API o in un link ipermediale per vedere come viene composta una URI. Puoi controllare i parametri ripetuti e la codifica dei caratteri prima di usare il riferimento in un client.",
+      "usage": [
+        "Incolla un modello in «Modello URI» oppure fai clic su «Carica esempio» per provare un link alle segnalazioni di un repository.",
+        "Inserisci un oggetto in «Variabili JSON» e fai clic su «Espandi modello». Controlla «URI espanso» e i nomi delle variabili omesse.",
+        "In «URI espanso» fai clic su «Copia» o «Scarica». Usa «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quali valori posso usare per le variabili?",
+          "answer": "Sono ammessi stringhe, numeri, booleani, liste semplici e oggetti senza annidamento. I numeri mantengono la rappresentazione JSON. Le variabili mancanti, null e le raccolte vuote vengono omesse. Una stringa vuota può produrre un parametro di query con un valore vuoto."
+        },
+        {
+          "question": "A cosa servono * e :n?",
+          "answer": "* espande ciascun elemento di una lista o di un oggetto. :n prende i primi n punti di codice Unicode di uno scalare senza spezzare un carattere codificato con percentuali. Le espressioni ordinarie codificano i caratteri riservati, mentre + e # conservano questi caratteri e le sequenze percentuali valide."
+        },
+        {
+          "question": "Posso espandere un percorso relativo o provare un URL online?",
+          "answer": "Sono ammessi riferimenti assoluti e relativi. Il risultato è testo semplice. L’espansione avviene in locale, senza inviare richieste o verificare la destinazione."
+        }
+      ],
+      "meta": {
+        "title": "Espansore di modelli URI RFC 6570 con variabili JSON",
+        "description": "Espandi modelli URI di livello 4 con variabili JSON, prefissi ed espansione per elemento. Controlla le variabili omesse e scarica l’URI come testo.",
+        "keywords": "espansore di modelli URI, RFC 6570, modello URL, codifica percentuale, parametri di query, modello URI livello 4"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "Modello URI",
+    "variables": "Variabili JSON",
+    "templateHint": "Inserisci un modello RFC 6570 su una sola riga, fino a 12.000 unità UTF-16.",
+    "variablesHint": "Usa un oggetto JSON con valori scalari, liste semplici o oggetti senza annidamento. Lascia vuoto il campo se non hai variabili.",
+    "expand": "Espandi modello",
+    "output": "URI espanso",
+    "waiting": "Inserisci un modello per visualizzare l’URI espanso.",
+    "ready": "Modello espanso.",
+    "emptyResult": "L’espansione ha prodotto un riferimento URI vuoto.",
+    "omitted": "Variabili omesse ({count})",
+    "errors": {
+      "templateRequired": "Inserisci un modello URI.",
+      "templateLimit": "Il modello supera le 12.000 unità UTF-16.",
+      "literal": "Carattere letterale non valido in posizione {position}. Controlla spazi, parentesi graffe e sequenze percentuali.",
+      "expression": "Espressione non valida in posizione {position}. Controlla operatore, nome della variabile e modificatore.",
+      "prefix": "Il modificatore di prefisso in posizione {position} richiede uno scalare.",
+      "outputLimit": "L’URI espanso supera i 200.000 caratteri.",
+      "variablesLimit": "Le variabili superano le 50.000 unità UTF-16.",
+      "variablesComplexity": "Il JSON è troppo complesso. Alla riga {line}, colonna {column}, verifica la lunghezza delle chiavi, il numero di valori e i livelli di annidamento.",
+      "json": "JSON non valido alla riga {line}, colonna {column}.",
+      "duplicate": "Le chiavi devono essere univoche all’interno di ogni oggetto JSON.",
+      "object": "Inserisci un oggetto JSON con le variabili per nome.",
+      "value": "Usa stringhe, numeri, booleani o null. Liste e oggetti possono contenere solo questi valori. Verifica che i caratteri Unicode siano completi."
+    }
+  }
+}

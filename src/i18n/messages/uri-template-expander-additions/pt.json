@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "uri-template-expander": {
+      "name": "Expansor de modelos de URI",
+      "description": "Expanda modelos de URI da RFC 6570 com variáveis JSON. Verifique os segmentos de caminho, os parâmetros de consulta e os fragmentos antes de copiar o resultado.",
+      "introduction": "Experimente valores da documentação de uma API ou de ligações hipermédia para ver como é construída uma referência URI. Assim pode confirmar os parâmetros repetidos e a codificação de caracteres antes de usar a ligação num cliente.",
+      "usage": [
+        "Cole um modelo em «Modelo de URI» ou use «Carregar exemplo» para experimentar uma ligação para os problemas de um repositório.",
+        "Introduza um objeto em «Variáveis JSON» e selecione «Expandir modelo». Verifique «URI expandido» e os nomes das variáveis omitidas.",
+        "Em «URI expandido», selecione «Copiar» ou «Transferir». Use «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Que valores posso usar nas variáveis?",
+          "answer": "Pode usar texto, números, booleanos, listas simples e objetos sem aninhamento. Os números mantêm a escrita em JSON. As variáveis em falta, null e as coleções vazias são omitidas. Uma cadeia vazia pode gerar um parâmetro de consulta com valor vazio."
+        },
+        {
+          "question": "Para que servem * e :n?",
+          "answer": "O modificador * expande cada elemento de uma lista ou de um objeto separadamente. :n usa os primeiros n pontos de código Unicode de um escalar sem dividir caracteres codificados por percentagem. As expressões comuns codificam caracteres reservados. + e # preservam esses caracteres e as sequências percentuais válidas."
+        },
+        {
+          "question": "Posso expandir caminhos relativos ou testar um URL em linha?",
+          "answer": "São aceites referências absolutas e relativas. O resultado é texto simples. A expansão é local, sem enviar pedidos nem verificar o destino."
+        }
+      ],
+      "meta": {
+        "title": "Expansor de modelos de URI RFC 6570 com variáveis JSON",
+        "description": "Expanda modelos de URI de nível 4 com variáveis JSON, prefixos e expansão por elemento. Consulte as variáveis omitidas e transfira o URI como texto.",
+        "keywords": "expansor de modelos URI, RFC 6570, modelo de URL, codificação percentual, parâmetros de consulta, modelo URI nível 4"
+      }
+    }
+  },
+  "uriTemplate": {
+    "template": "Modelo de URI",
+    "variables": "Variáveis JSON",
+    "templateHint": "Introduza um modelo RFC 6570 numa só linha, até 12 000 unidades UTF-16.",
+    "variablesHint": "Use um objeto JSON com escalares, listas simples ou objetos sem aninhamento. Deixe o campo vazio se não houver variáveis.",
+    "expand": "Expandir modelo",
+    "output": "URI expandido",
+    "waiting": "Introduza um modelo para ver o URI expandido.",
+    "ready": "Modelo expandido.",
+    "emptyResult": "O modelo gerou uma referência URI vazia.",
+    "omitted": "Variáveis omitidas ({count})",
+    "errors": {
+      "templateRequired": "Introduza um modelo de URI.",
+      "templateLimit": "O modelo excede 12 000 unidades UTF-16.",
+      "literal": "Caráter literal inválido na posição {position}. Verifique espaços, chavetas e sequências percentuais.",
+      "expression": "Expressão inválida na posição {position}. Verifique o operador, o nome da variável e o modificador.",
+      "prefix": "O modificador de prefixo na posição {position} requer um escalar.",
+      "outputLimit": "O URI expandido excede 200 000 caracteres.",
+      "variablesLimit": "As variáveis excedem 50 000 unidades UTF-16.",
+      "variablesComplexity": "O JSON é demasiado complexo. Na linha {line}, coluna {column}, verifique o comprimento das chaves, o número de valores e o aninhamento.",
+      "json": "JSON inválido na linha {line}, coluna {column}.",
+      "duplicate": "Cada chave deve ser única dentro do respetivo objeto JSON.",
+      "object": "Introduza um objeto JSON com as variáveis identificadas pelo nome.",
+      "value": "Use texto, números, booleanos ou null. As listas e os objetos só podem conter estes valores. Verifique se os caracteres Unicode estão completos."
+    }
+  }
+}
