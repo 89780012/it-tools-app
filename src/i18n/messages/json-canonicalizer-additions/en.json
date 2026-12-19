@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "json-canonicalizer": {
+      "name": "JSON Canonicalizer",
+      "description": "Convert JSON into deterministic RFC 8785 canonical form for signatures, hashes, cache keys and reproducible comparisons.",
+      "introduction": "Canonicalize JSON before comparing documents or preparing data for a signing workflow that expects RFC 8785 (JCS). The result recursively sorts object names, normalizes numbers to ECMAScript notation and removes insignificant whitespace while keeping array order.",
+      "usage": [
+        "Paste a JSON value into JSON input, or select Load example to see keys and numbers normalized.",
+        "Select Canonicalize and review the compact Canonical JSON result.",
+        "Select Copy or Download to use canonical.json. Select Clear to remove the input and result."
+      ],
+      "faq": [
+        {
+          "question": "What does canonicalization change?",
+          "answer": "Object names are sorted recursively by UTF-16 code units, numbers use ECMAScript JSON number serialization, and whitespace is removed. Array order and string contents are preserved. The tool does not sign or hash the result."
+        },
+        {
+          "question": "Why are duplicate keys rejected?",
+          "answer": "JSON parsers can interpret repeated names differently, so RFC 8785 requires unique names in each object. The tool also rejects unpaired UTF-16 surrogates and values that become non-finite IEEE-754 numbers."
+        },
+        {
+          "question": "Are large or high-precision numbers preserved exactly?",
+          "answer": "No. JCS serializes numbers as IEEE-754 binary64 values using ECMAScript rules. A long integer or decimal can therefore be rounded. Do not use this output when exact decimal digits must be retained."
+        }
+      ],
+      "meta": {
+        "title": "RFC 8785 JSON Canonicalizer",
+        "description": "Convert valid JSON to compact RFC 8785 canonical form with sorted keys and ECMAScript number formatting. Reject duplicate keys and invalid Unicode locally.",
+        "keywords": "JSON canonicalizer, RFC 8785, JCS, canonical JSON, JSON signatures, deterministic JSON, JSON hash input"
+      }
+    }
+  },
+  "jsonCanonicalizer": {
+    "input": "JSON input",
+    "output": "Canonical JSON",
+    "canonicalize": "Canonicalize",
+    "hint": "Use up to {input} UTF-16 code units, {depth} nesting levels and {output} output units.",
+    "emptyResult": "Paste JSON and select Canonicalize to produce the canonical form.",
+    "rules": "This follows RFC 8785: object names use UTF-16 ordering, numbers use ECMAScript serialization, and output has no extra whitespace. Arrays keep their order. Duplicate names, unpaired surrogates and non-finite numbers are rejected.",
+    "empty": "Enter JSON to canonicalize.",
+    "invalidJson": "Invalid JSON. Check the quotes, commas, brackets and number syntax.",
+    "duplicateKey": "Object property names must be unique, including names written with different escapes.",
+    "depthLimit": "Use at most {depth} nested levels.",
+    "inputLimit": "Use at most {input} UTF-16 code units of input.",
+    "outputLimit": "The canonical output exceeds {output} UTF-16 code units.",
+    "nonFiniteNumber": "A number is outside the finite IEEE-754 range required by RFC 8785.",
+    "invalidUnicode": "Strings and property names must not contain unpaired UTF-16 surrogates."
+  }
+}

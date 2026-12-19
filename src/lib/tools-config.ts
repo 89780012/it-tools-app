@@ -138,6 +138,7 @@ export const toolsConfig: ToolCategory[] = [
     ['json-flatten', 'file-json'],
     ['json-duplicate-keys', 'file-json'],
     ['jsonl-schema-generator', 'file-json'],
+    ['json-canonicalizer', 'file-json'],
   ]),
   category('image', 'image', 'grid-3x3', [
     ['qr-code-generator', 'qr-code'],

@@ -29,6 +29,7 @@ const socialPreviewTools = new Set([
   'git-patch-stats',
   'compound-interest-calculator',
   'markdown-link-extractor',
+  'json-canonicalizer',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

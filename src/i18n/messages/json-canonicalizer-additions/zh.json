@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "json-canonicalizer": {
+      "name": "JSON 规范化工具",
+      "description": "将 JSON 转换为确定性的 RFC 8785 规范形式，适用于签名、哈希、缓存键和可重复比较。",
+      "introduction": "在比较 JSON 文档，或为要求 RFC 8785（JCS）的签名流程准备数据时，可以先进行规范化。工具会递归排序对象属性、按 ECMAScript 规则规范数字并移除多余空白，同时保留数组顺序。",
+      "usage": [
+        "把 JSON 值粘贴到「JSON 输入」，或选择「载入示例」查看属性和数字如何规范化。",
+        "选择「规范化」，检查紧凑的「规范 JSON」结果。",
+        "选择「复制」或「下载」获取 canonical.json；选择「清空」移除输入和结果。"
+      ],
+      "faq": [
+        {
+          "question": "规范化会改变哪些内容？",
+          "answer": "对象属性会按 UTF-16 码元递归排序，数字会使用 ECMAScript JSON 数字序列化规则，并移除空白。数组顺序和字符串内容保持不变。此工具不会为结果签名或计算哈希。"
+        },
+        {
+          "question": "为什么拒绝重复属性名？",
+          "answer": "不同 JSON 解析器可能以不同方式解释重复名称，因此 RFC 8785 要求每个对象中的名称唯一。工具也会拒绝不成对的 UTF-16 代理项，以及转换后成为非有限 IEEE-754 数值的数字。"
+        },
+        {
+          "question": "大整数或高精度小数会原样保留吗？",
+          "answer": "不会。JCS 按 ECMAScript 规则将数字序列化为 IEEE-754 双精度值，因此很长的整数或小数可能会舍入。如果必须保留精确十进制位数，请勿用此结果代替原值。"
+        }
+      ],
+      "meta": {
+        "title": "RFC 8785 JSON 规范化工具",
+        "description": "在本地将有效 JSON 转换为 RFC 8785 紧凑规范形式，排序属性并规范数字格式。重复属性和无效 Unicode 会被拒绝。",
+        "keywords": "JSON 规范化, RFC 8785, JCS, 规范 JSON, JSON 签名, 确定性 JSON, JSON 哈希输入"
+      }
+    }
+  },
+  "jsonCanonicalizer": {
+    "input": "JSON 输入",
+    "output": "规范 JSON",
+    "canonicalize": "规范化",
+    "hint": "输入最多 {input} 个 UTF-16 代码单元、{depth} 层嵌套，输出最多 {output} 个代码单元。",
+    "emptyResult": "粘贴 JSON 并选择「规范化」以生成规范形式。",
+    "rules": "遵循 RFC 8785：对象名称按 UTF-16 排序，数字按 ECMAScript 规则序列化，输出不含额外空白。数组顺序不变。重复名称、不成对代理项和非有限数字会被拒绝。",
+    "empty": "请输入要规范化的 JSON。",
+    "invalidJson": "JSON 无效，请检查引号、逗号、括号和数字格式。",
+    "duplicateKey": "对象属性名称必须唯一，即使它们使用了不同的转义写法。",
+    "depthLimit": "嵌套层数最多为 {depth} 层。",
+    "inputLimit": "输入最多为 {input} 个 UTF-16 代码单元。",
+    "outputLimit": "规范化结果超过 {output} 个 UTF-16 代码单元。",
+    "nonFiniteNumber": "数字超出 RFC 8785 要求的有限 IEEE-754 范围。",
+    "invalidUnicode": "字符串和属性名称不能包含不成对的 UTF-16 代理项。"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "json-canonicalizer": {
+      "name": "Canonicaliseur JSON",
+      "description": "Convertit le JSON au format déterministe RFC 8785 pour les signatures, les empreintes, les clés de cache et les comparaisons reproductibles.",
+      "introduction": "Canonicalisez un document JSON avant de le comparer ou de préparer des données pour un processus de signature qui exige RFC 8785 (JCS). Le résultat trie récursivement les noms de propriétés, normalise les nombres selon ECMAScript et retire les espaces superflus tout en conservant l’ordre des tableaux.",
+      "usage": [
+        "Collez une valeur dans Entrée JSON ou choisissez Charger un exemple pour voir la normalisation des propriétés et des nombres.",
+        "Choisissez Canonicaliser puis vérifiez le résultat compact JSON canonique.",
+        "Choisissez Copier ou Télécharger pour récupérer canonical.json. Choisissez Vider pour effacer l’entrée et le résultat."
+      ],
+      "faq": [
+        {
+          "question": "Que modifie la canonicalisation ?",
+          "answer": "Les noms de propriétés sont triés récursivement selon les unités de code UTF-16, les nombres suivent la sérialisation JSON d’ECMAScript et les espaces superflus sont supprimés. L’ordre des tableaux et le contenu des chaînes sont conservés. L’outil ne signe pas et ne hache pas le résultat."
+        },
+        {
+          "question": "Pourquoi les clés en double sont-elles refusées ?",
+          "answer": "Les analyseurs JSON peuvent interpréter les noms répétés différemment. RFC 8785 impose donc des noms uniques dans chaque objet. Les substituts UTF-16 isolés et les nombres qui deviennent non finis en IEEE-754 sont également refusés."
+        },
+        {
+          "question": "Les grands nombres et les décimales précises restent-ils exacts ?",
+          "answer": "Non. JCS sérialise les nombres comme des valeurs IEEE-754 binary64 selon les règles ECMAScript. Un entier long ou une décimale peut être arrondi. N’utilisez pas ce résultat si chaque chiffre décimal doit être préservé."
+        }
+      ],
+      "meta": {
+        "title": "Canonicaliseur JSON RFC 8785",
+        "description": "Convertissez localement le JSON valide au format canonique compact RFC 8785. Les clés sont triées et les nombres suivent ECMAScript. Les doublons sont refusés.",
+        "keywords": "canonicaliseur JSON, RFC 8785, JCS, JSON canonique, signatures JSON, JSON déterministe, entrée de hachage JSON"
+      }
+    }
+  },
+  "jsonCanonicalizer": {
+    "input": "Entrée JSON",
+    "output": "JSON canonique",
+    "canonicalize": "Canonicaliser",
+    "hint": "Limite de {input} unités UTF-16, {depth} niveaux d’imbrication et {output} unités en sortie.",
+    "emptyResult": "Collez du JSON et choisissez Canonicaliser pour obtenir la forme canonique.",
+    "rules": "RFC 8785 trie les noms selon UTF-16 et sérialise les nombres selon ECMAScript. La sortie ne contient pas d’espaces superflus et les tableaux gardent leur ordre. Les noms répétés, substituts isolés et nombres non finis sont refusés.",
+    "empty": "Saisissez du JSON à canonicaliser.",
+    "invalidJson": "JSON invalide. Vérifiez les guillemets, virgules, crochets et nombres.",
+    "duplicateKey": "Les noms de propriétés doivent être uniques, même avec des échappements différents.",
+    "depthLimit": "Utilisez au plus {depth} niveaux d’imbrication.",
+    "inputLimit": "L’entrée est limitée à {input} unités UTF-16.",
+    "outputLimit": "La sortie canonique dépasse {output} unités UTF-16.",
+    "nonFiniteNumber": "Un nombre dépasse la plage IEEE-754 finie requise par RFC 8785.",
+    "invalidUnicode": "Les chaînes et les noms ne doivent pas contenir de substitut UTF-16 isolé."
+  }
+}

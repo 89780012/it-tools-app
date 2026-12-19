@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "json-canonicalizer": {
+      "name": "JSON-Kanonisierer",
+      "description": "Wandelt JSON in die deterministische kanonische Form nach RFC 8785 um, etwa für Signaturen, Hashes, Cache-Schlüssel und reproduzierbare Vergleiche.",
+      "introduction": "Kanonisiere JSON vor einem Dokumentvergleich oder bevor du Daten für einen Signaturablauf mit RFC-8785-Anforderung (JCS) vorbereitest. Das Ergebnis sortiert Objektnamen rekursiv, formatiert Zahlen nach ECMAScript und entfernt überflüssige Leerzeichen. Die Reihenfolge von Arrays bleibt erhalten.",
+      "usage": [
+        "Füge einen JSON-Wert in JSON-Eingabe ein oder wähle Beispiel laden, um die Normalisierung von Namen und Zahlen anzusehen.",
+        "Wähle Kanonisieren und prüfe das kompakte kanonische JSON-Ergebnis.",
+        "Wähle Kopieren oder Herunterladen für canonical.json. Mit Leeren entfernst du Eingabe und Ergebnis."
+      ],
+      "faq": [
+        {
+          "question": "Was ändert die Kanonisierung?",
+          "answer": "Objektnamen werden rekursiv nach UTF-16-Codeeinheiten sortiert, Zahlen nach der ECMAScript-JSON-Serialisierung ausgegeben und überflüssige Leerzeichen entfernt. Array-Reihenfolge und Zeichenketten bleiben erhalten. Das Werkzeug signiert oder hasht das Ergebnis nicht."
+        },
+        {
+          "question": "Warum werden doppelte Namen abgelehnt?",
+          "answer": "JSON-Parser können wiederholte Namen unterschiedlich auslegen. RFC 8785 verlangt daher eindeutige Namen in jedem Objekt. Abgelehnt werden auch ungepaarte UTF-16-Surrogate und Zahlen, die außerhalb des endlichen IEEE-754-Bereichs liegen."
+        },
+        {
+          "question": "Bleiben große oder präzise Zahlen exakt erhalten?",
+          "answer": "Nein. JCS serialisiert Zahlen als IEEE-754-Binary64-Werte nach ECMAScript-Regeln. Lange Ganzzahlen und Dezimalzahlen können gerundet werden. Verwende das Ergebnis nicht, wenn jede Dezimalstelle erhalten bleiben muss."
+        }
+      ],
+      "meta": {
+        "title": "JSON-Kanonisierer nach RFC 8785",
+        "description": "Wandle gültiges JSON lokal in die kompakte kanonische Form nach RFC 8785 um. Schlüssel werden sortiert, Zahlen nach ECMAScript formatiert und doppelte Namen abgelehnt.",
+        "keywords": "JSON-Kanonisierer, RFC 8785, JCS, kanonisches JSON, JSON-Signaturen, deterministisches JSON, JSON-Hash-Eingabe"
+      }
+    }
+  },
+  "jsonCanonicalizer": {
+    "input": "JSON-Eingabe",
+    "output": "Kanonisches JSON",
+    "canonicalize": "Kanonisieren",
+    "hint": "Bis zu {input} UTF-16-Codeeinheiten, {depth} Verschachtelungsebenen und {output} Ausgabeeinheiten.",
+    "emptyResult": "Füge JSON ein und wähle Kanonisieren, um die kanonische Form zu erstellen.",
+    "rules": "RFC 8785 sortiert Objektnamen nach UTF-16 und serialisiert Zahlen nach ECMAScript. Die Ausgabe enthält keine überflüssigen Leerzeichen, Arrays behalten ihre Reihenfolge. Doppelte Namen, ungepaarte Surrogate und nicht endliche Zahlen werden abgelehnt.",
+    "empty": "Gib JSON zum Kanonisieren ein.",
+    "invalidJson": "Ungültiges JSON. Prüfe Anführungszeichen, Kommas, Klammern und Zahlenschreibweise.",
+    "duplicateKey": "Eigenschaftsnamen müssen eindeutig sein, auch wenn sie unterschiedlich maskiert geschrieben sind.",
+    "depthLimit": "Verwende höchstens {depth} Verschachtelungsebenen.",
+    "inputLimit": "Die Eingabe darf höchstens {input} UTF-16-Codeeinheiten enthalten.",
+    "outputLimit": "Die kanonische Ausgabe überschreitet {output} UTF-16-Codeeinheiten.",
+    "nonFiniteNumber": "Eine Zahl liegt außerhalb des endlichen IEEE-754-Bereichs von RFC 8785.",
+    "invalidUnicode": "Zeichenketten und Namen dürfen keine ungepaarten UTF-16-Surrogate enthalten."
+  }
+}
