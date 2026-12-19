@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "compound-interest-calculator": {
+      "name": "Calculateur d’intérêts composés",
+      "description": "Projetez la croissance d’une épargne avec un montant initial, des versements réguliers, un taux annuel, une durée et une fréquence de capitalisation. Le calcul reste local.",
+      "introduction": "Planifiez un objectif d’épargne ou un calendrier de versements sans envoyer vos montants à un serveur. Les intérêts sont appliqués selon la fréquence choisie, puis le versement est ajouté en fin de période.",
+      "usage": [
+        "Renseignez « Montant initial » et « Versement par période », ou cliquez sur « Charger un exemple ».",
+        "Renseignez « Taux nominal annuel (%) », « Années » et « Capitalisations par an », puis cliquez sur « Calculer la croissance ».",
+        "Consultez le « Calendrier de croissance ». Utilisez « Copier » ou « Télécharger » sous « Rapport de croissance (JSON) », ou « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quand chaque versement est-il ajouté ?",
+          "answer": "Chaque versement régulier est ajouté après le calcul des intérêts de la période. Le montant initial produit des intérêts dès la première période."
+        },
+        {
+          "question": "Que signifie capitalisations par an ?",
+          "answer": "C’est le nombre de périodes d’intérêts égales dans une année. 12 correspond à une capitalisation mensuelle et à douze versements par an."
+        },
+        {
+          "question": "Les impôts, frais et rendements variables sont-ils inclus ?",
+          "answer": "Non. Il s’agit d’une projection à taux fixe avec des versements en fin de période. Les impôts, frais et variations du marché doivent être évalués séparément."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur d’intérêts composés pour l’épargne",
+        "description": "Estimez la croissance d’une épargne selon le montant initial, les versements, le taux annuel et la fréquence de capitalisation. Exportez le calendrier en JSON.",
+        "keywords": "calculateur intérêts composés, croissance épargne, versement investissement, dépôt régulier, calendrier intérêts"
+      }
+    }
+  },
+  "compoundInterest": {
+    "initial": "Montant initial",
+    "contribution": "Versement par période",
+    "rate": "Taux nominal annuel (%)",
+    "years": "Années",
+    "frequency": "Capitalisations par an",
+    "calculate": "Calculer la croissance",
+    "waiting": "Saisissez les hypothèses pour calculer une projection.",
+    "ready": "Projection calculée.",
+    "finalBalance": "Solde final",
+    "totalContributed": "Total versé",
+    "totalInterest": "Intérêts gagnés",
+    "periodCount": "Nombre de périodes",
+    "schedule": "Calendrier de croissance",
+    "report": "Rapport de croissance (JSON)",
+    "formatHint": "Saisissez les montants sans séparateur de milliers. Les versements sont ajoutés en fin de période.",
+    "model": "Le calculateur divise le taux annuel nominal par le nombre de périodes dans l’année et arrondit les intérêts de chaque période à deux décimales.",
+    "hints": {
+      "initial": "De 0 à 1 000 000 000, avec deux décimales maximum.",
+      "contribution": "De 0 à 1 000 000 000, avec deux décimales maximum.",
+      "rate": "De 0 % à 100 %, avec quatre décimales maximum. N’ajoutez pas le signe de pourcentage.",
+      "years": "Nombre entier de 1 à 100.",
+      "frequency": "Nombre entier de 1 à 52."
+    },
+    "errors": {
+      "initial": "Saisissez un montant valide. Au moins un des deux montants doit être supérieur à zéro.",
+      "contribution": "Saisissez un montant non négatif valide.",
+      "rate": "Saisissez un taux annuel de 0 % à 100 %.",
+      "years": "Saisissez un nombre entier d’années de 1 à 100.",
+      "frequency": "Saisissez une fréquence de 1 à 52."
+    },
+    "columns": {
+      "period": "Période",
+      "contribution": "Versement",
+      "interest": "Intérêts",
+      "balance": "Solde"
+    }
+  }
+}

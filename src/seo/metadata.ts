@@ -27,6 +27,7 @@ const socialPreviewTools = new Set([
   'uri-template-expander',
   'bloom-filter-calculator',
   'git-patch-stats',
+  'compound-interest-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

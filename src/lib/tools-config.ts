@@ -98,6 +98,7 @@ export const toolsConfig: ToolCategory[] = [
     ['markup-margin-calculator', 'hash'],
     ['bloom-filter-calculator', 'database'],
     ['git-patch-stats', 'file-diff'],
+    ['compound-interest-calculator', 'trending-up'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "compound-interest-calculator": {
+      "name": "Compound Interest Calculator",
+      "description": "Project savings growth with an initial amount, regular contributions, annual rate, term and compounding frequency. Review the balance, interest and every period locally.",
+      "introduction": "Plan a savings goal or investment contribution schedule without sending amounts anywhere. The calculation applies interest at the selected frequency and adds each contribution at the end of that period.",
+      "usage": [
+        "Enter the starting amount in “Initial amount” and the regular deposit in “Contribution per period”, or click “Load example”.",
+        "Enter the Nominal annual rate (%), Years and Compounds per year, then click Calculate growth. Review the balance, contributions and interest totals.",
+        "Use the Growth schedule to inspect each period. Click Copy or Download below Growth report (JSON), or click Clear for another plan."
+      ],
+      "faq": [
+        {
+          "question": "When is each contribution added?",
+          "answer": "Each regular contribution is added after that period’s interest is calculated. The initial amount earns interest from the first period."
+        },
+        {
+          "question": "What does Compounds per year mean?",
+          "answer": "It is the number of equal interest periods in one year. For example, 12 applies the annual rate in monthly periods and adds the regular contribution twelve times per year."
+        },
+        {
+          "question": "Does this include taxes, fees or market returns?",
+          "answer": "No. This is a fixed-rate projection with deposits at the end of each period. Taxes, fees, changing rates and investment volatility must be considered separately."
+        }
+      ],
+      "meta": {
+        "title": "Compound Interest Calculator for Savings Growth",
+        "description": "Estimate savings growth from an initial amount, recurring contribution, annual interest rate and compounding frequency. Export the period schedule as JSON.",
+        "keywords": "compound interest calculator, savings growth, investment contributions, recurring deposit, interest schedule"
+      }
+    }
+  },
+  "compoundInterest": {
+    "initial": "Initial amount",
+    "contribution": "Contribution per period",
+    "rate": "Nominal annual rate (%)",
+    "years": "Years",
+    "frequency": "Compounds per year",
+    "calculate": "Calculate growth",
+    "waiting": "Enter the savings assumptions to calculate a growth projection.",
+    "ready": "Growth projection calculated.",
+    "finalBalance": "Final balance",
+    "totalContributed": "Total contributed",
+    "totalInterest": "Interest earned",
+    "periodCount": "Number of periods",
+    "schedule": "Growth schedule",
+    "report": "Growth report (JSON)",
+    "formatHint": "Enter decimal amounts without grouping separators. Contributions are added at the end of each compounding period.",
+    "model": "The calculator divides the nominal annual rate by the number of periods per year. Each interest amount is rounded to two decimal places, with half cents rounded up.",
+    "hints": {
+      "initial": "From 0 to 1,000,000,000 with up to two decimal places.",
+      "contribution": "From 0 to 1,000,000,000 with up to two decimal places.",
+      "rate": "From 0% to 100% with up to four decimal places. Omit the percent sign.",
+      "years": "A whole number from 1 to 100.",
+      "frequency": "A whole number from 1 to 52."
+    },
+    "errors": {
+      "initial": "Enter a valid amount. At least one amount must be greater than zero.",
+      "contribution": "Enter a valid non-negative amount.",
+      "rate": "Enter an annual rate from 0% to 100%.",
+      "years": "Enter a whole number of years from 1 to 100.",
+      "frequency": "Enter a compounding frequency from 1 to 52."
+    },
+    "columns": {
+      "period": "Period",
+      "contribution": "Contribution",
+      "interest": "Interest",
+      "balance": "Balance"
+    }
+  }
+}

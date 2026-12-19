@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "compound-interest-calculator": {
+      "name": "Calculadora de juros compostos",
+      "description": "Projete o crescimento da poupança com valor inicial, contribuições regulares, taxa anual, prazo e frequência de capitalização. O cálculo é feito localmente.",
+      "introduction": "Planeje uma meta de poupança ou um cronograma de contribuições sem enviar valores para um servidor. Os juros são aplicados na frequência escolhida e a contribuição entra no fim de cada período.",
+      "usage": [
+        "Preencha «Valor inicial» e «Contribuição por período» ou clique em «Carregar exemplo».",
+        "Preencha «Taxa nominal anual (%)», «Anos» e «Capitalizações por ano» e clique em «Calcular crescimento».",
+        "Consulte o «Cronograma de crescimento». Use «Copiar» ou «Transferir» em «Relatório de crescimento (JSON)», ou clique em «Limpar»."
+      ],
+      "faq": [
+        {
+          "question": "Quando cada contribuição é adicionada?",
+          "answer": "A contribuição regular é adicionada depois do cálculo dos juros daquele período. O valor inicial rende juros desde o primeiro período."
+        },
+        {
+          "question": "O que significa capitalizações por ano?",
+          "answer": "É a quantidade de períodos de juros iguais em um ano. 12 representa capitalização mensal e doze contribuições por ano."
+        },
+        {
+          "question": "O cálculo inclui impostos, tarifas ou retornos variáveis?",
+          "answer": "Não. É uma projeção de taxa fixa com contribuições no fim de cada período. Impostos, tarifas e oscilações do investimento precisam ser avaliados separadamente."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de juros compostos para poupança",
+        "description": "Estime o crescimento da poupança com valor inicial, contribuição recorrente, taxa anual e frequência de capitalização. Exporte o cronograma em JSON.",
+        "keywords": "calculadora juros compostos, crescimento poupança, contribuição investimento, depósito recorrente, cronograma juros"
+      }
+    }
+  },
+  "compoundInterest": {
+    "initial": "Valor inicial",
+    "contribution": "Contribuição por período",
+    "rate": "Taxa nominal anual (%)",
+    "years": "Anos",
+    "frequency": "Capitalizações por ano",
+    "calculate": "Calcular crescimento",
+    "waiting": "Informe as premissas para calcular uma projeção.",
+    "ready": "Projeção calculada.",
+    "finalBalance": "Saldo final",
+    "totalContributed": "Total contribuído",
+    "totalInterest": "Juros ganhos",
+    "periodCount": "Número de períodos",
+    "schedule": "Cronograma de crescimento",
+    "report": "Relatório de crescimento (JSON)",
+    "formatHint": "Informe os valores sem separadores de milhar. As contribuições entram no fim de cada período.",
+    "model": "A calculadora divide a taxa anual nominal pelo número de períodos por ano e arredonda os juros de cada período para duas casas decimais.",
+    "hints": {
+      "initial": "De 0 a 1.000.000.000, com até duas casas decimais.",
+      "contribution": "De 0 a 1.000.000.000, com até duas casas decimais.",
+      "rate": "De 0% a 100%, com até quatro casas decimais. Omita o símbolo de porcentagem.",
+      "years": "Número inteiro de 1 a 100.",
+      "frequency": "Número inteiro de 1 a 52."
+    },
+    "errors": {
+      "initial": "Informe um valor válido. Pelo menos um dos valores deve ser maior que zero.",
+      "contribution": "Informe um valor não negativo válido.",
+      "rate": "Informe uma taxa anual entre 0% e 100%.",
+      "years": "Informe um número inteiro de anos entre 1 e 100.",
+      "frequency": "Informe uma frequência entre 1 e 52."
+    },
+    "columns": {
+      "period": "Período",
+      "contribution": "Contribuição",
+      "interest": "Juros",
+      "balance": "Saldo"
+    }
+  }
+}

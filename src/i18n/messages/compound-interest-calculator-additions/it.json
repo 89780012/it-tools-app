@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "compound-interest-calculator": {
+      "name": "Calcolatore dell’interesse composto",
+      "description": "Prevedi la crescita dei risparmi con importo iniziale, versamenti periodici, tasso annuo, durata e frequenza di capitalizzazione. I calcoli restano nel browser.",
+      "introduction": "Pianifica un obiettivo di risparmio o un piano di versamenti senza inviare gli importi a un server. Gli interessi maturano con la frequenza scelta e il versamento viene aggiunto alla fine del periodo.",
+      "usage": [
+        "Compila «Importo iniziale» e «Versamento per periodo» oppure fai clic su «Carica esempio».",
+        "Compila «Tasso annuo nominale (%)», «Anni» e «Capitalizzazioni annue», poi fai clic su «Calcola crescita».",
+        "Controlla il «Piano di crescita». Usa «Copia» o «Scarica» sotto «Report di crescita (JSON)», oppure «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quando viene aggiunto il versamento?",
+          "answer": "Ogni versamento periodico viene aggiunto dopo il calcolo degli interessi del periodo. L’importo iniziale matura interessi dal primo periodo."
+        },
+        {
+          "question": "Che cosa significa capitalizzazioni annue?",
+          "answer": "È il numero di periodi di interesse uguali in un anno. 12 applica la capitalizzazione mensile e dodici versamenti all’anno."
+        },
+        {
+          "question": "Sono inclusi tasse, commissioni o rendimenti di mercato?",
+          "answer": "No. È una proiezione a tasso fisso con versamenti a fine periodo. Tasse, commissioni e rendimenti variabili richiedono una valutazione separata."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore interesse composto per la crescita dei risparmi",
+        "description": "Stima la crescita dei risparmi da importo iniziale, versamento ricorrente, tasso annuo e frequenza di capitalizzazione. Esporta il piano in JSON.",
+        "keywords": "calcolatore interesse composto, crescita risparmi, versamenti investimento, deposito ricorrente, piano interessi"
+      }
+    }
+  },
+  "compoundInterest": {
+    "initial": "Importo iniziale",
+    "contribution": "Versamento per periodo",
+    "rate": "Tasso annuo nominale (%)",
+    "years": "Anni",
+    "frequency": "Capitalizzazioni annue",
+    "calculate": "Calcola crescita",
+    "waiting": "Inserisci le ipotesi per calcolare una proiezione.",
+    "ready": "Proiezione calcolata.",
+    "finalBalance": "Saldo finale",
+    "totalContributed": "Totale versato",
+    "totalInterest": "Interessi maturati",
+    "periodCount": "Numero di periodi",
+    "schedule": "Piano di crescita",
+    "report": "Report di crescita (JSON)",
+    "formatHint": "Inserisci gli importi senza separatori delle migliaia. I versamenti vengono aggiunti alla fine di ogni periodo.",
+    "model": "Il calcolatore divide il tasso annuo nominale per il numero di periodi in un anno e arrotonda gli interessi di ogni periodo a due decimali.",
+    "hints": {
+      "initial": "Da 0 a 1.000.000.000, con massimo due decimali.",
+      "contribution": "Da 0 a 1.000.000.000, con massimo due decimali.",
+      "rate": "Da 0% a 100%, con massimo quattro decimali. Ometti il simbolo di percentuale.",
+      "years": "Numero intero da 1 a 100.",
+      "frequency": "Numero intero da 1 a 52."
+    },
+    "errors": {
+      "initial": "Inserisci un importo valido. Almeno uno dei due importi deve essere maggiore di zero.",
+      "contribution": "Inserisci un importo non negativo valido.",
+      "rate": "Inserisci un tasso annuo tra 0% e 100%.",
+      "years": "Inserisci un numero intero di anni tra 1 e 100.",
+      "frequency": "Inserisci una frequenza tra 1 e 52."
+    },
+    "columns": {
+      "period": "Periodo",
+      "contribution": "Versamento",
+      "interest": "Interessi",
+      "balance": "Saldo"
+    }
+  }
+}

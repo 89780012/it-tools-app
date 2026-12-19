@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "compound-interest-calculator": {
+      "name": "Zinseszinsrechner",
+      "description": "Planen Sie das Wachstum von Ersparnissen mit Anfangsbetrag, regelmäßiger Einzahlung, Jahreszins, Laufzeit und Zinsperioden. Die Berechnung läuft lokal.",
+      "introduction": "Planen Sie ein Sparziel oder regelmäßige Einzahlungen, ohne Beträge an einen Server zu senden. Der Zins wird mit der gewählten Häufigkeit berechnet, die Einzahlung am Ende jeder Periode hinzugefügt.",
+      "usage": [
+        "Geben Sie „Anfangsbetrag“ und „Einzahlung je Periode“ ein oder klicken Sie auf „Beispiel laden“.",
+        "Füllen Sie „Nominaler Jahreszinssatz (%)“, „Jahre“ und „Zinsperioden pro Jahr“ aus, und klicken Sie auf „Wachstum berechnen“.",
+        "Prüfen Sie den „Wachstumsplan“. Unter „Wachstumsbericht (JSON)“ können Sie „Kopieren“ oder „Herunterladen“ wählen. „Leeren“ startet neu."
+      ],
+      "faq": [
+        {
+          "question": "Wann wird eine Einzahlung hinzugefügt?",
+          "answer": "Die regelmäßige Einzahlung wird nach der Zinsberechnung für diese Periode hinzugefügt. Der Anfangsbetrag wird ab der ersten Periode verzinst."
+        },
+        {
+          "question": "Was bedeutet Zinsperioden pro Jahr?",
+          "answer": "Damit legen Sie die Anzahl gleich langer Zinsperioden im Jahr fest. 12 bedeutet monatliche Verzinsung und zwölf Einzahlungen pro Jahr."
+        },
+        {
+          "question": "Berücksichtigt die Berechnung Steuern, Gebühren oder Marktrenditen?",
+          "answer": "Nein. Es handelt sich um eine Projektion mit festem Zinssatz und Einzahlungen am Periodenende. Steuern, Gebühren und schwankende Renditen müssen separat berücksichtigt werden."
+        }
+      ],
+      "meta": {
+        "title": "Zinseszinsrechner für Sparwachstum",
+        "description": "Schätzen Sie Sparwachstum mit Anfangsbetrag, regelmäßiger Einzahlung, Jahreszins und Zinsperioden. Exportieren Sie den Periodenplan als JSON.",
+        "keywords": "Zinseszinsrechner, Sparwachstum, Anlage Einzahlung, regelmäßiges Sparen, Zinsplan"
+      }
+    }
+  },
+  "compoundInterest": {
+    "initial": "Anfangsbetrag",
+    "contribution": "Einzahlung je Periode",
+    "rate": "Nominaler Jahreszinssatz (%)",
+    "years": "Jahre",
+    "frequency": "Zinsperioden pro Jahr",
+    "calculate": "Wachstum berechnen",
+    "waiting": "Geben Sie die Sparannahmen ein, um eine Projektion zu berechnen.",
+    "ready": "Wachstumsprojektion berechnet.",
+    "finalBalance": "Endguthaben",
+    "totalContributed": "Einzahlungen gesamt",
+    "totalInterest": "Zinsen gesamt",
+    "periodCount": "Anzahl der Perioden",
+    "schedule": "Wachstumsplan",
+    "report": "Wachstumsbericht (JSON)",
+    "formatHint": "Geben Sie Dezimalbeträge ohne Tausendertrennzeichen ein. Einzahlungen werden am Ende jeder Zinsperiode hinzugefügt.",
+    "model": "Der Rechner teilt den nominalen Jahreszins durch die Anzahl der Perioden pro Jahr und rundet die Zinsen je Periode kaufmännisch auf zwei Nachkommastellen.",
+    "hints": {
+      "initial": "0 bis 1.000.000.000 mit bis zu zwei Dezimalstellen.",
+      "contribution": "0 bis 1.000.000.000 mit bis zu zwei Dezimalstellen.",
+      "rate": "0 % bis 100 % mit bis zu vier Dezimalstellen. Lassen Sie das Prozentzeichen weg.",
+      "years": "Ganze Zahl von 1 bis 100.",
+      "frequency": "Ganze Zahl von 1 bis 52."
+    },
+    "errors": {
+      "initial": "Geben Sie einen gültigen Betrag ein. Mindestens ein Betrag muss größer als null sein.",
+      "contribution": "Geben Sie einen gültigen nichtnegativen Betrag ein.",
+      "rate": "Geben Sie einen Jahreszins von 0 % bis 100 % ein.",
+      "years": "Geben Sie eine ganze Jahreszahl von 1 bis 100 ein.",
+      "frequency": "Geben Sie eine Häufigkeit von 1 bis 52 ein."
+    },
+    "columns": {
+      "period": "Periode",
+      "contribution": "Einzahlung",
+      "interest": "Zinsen",
+      "balance": "Guthaben"
+    }
+  }
+}

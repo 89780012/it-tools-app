@@ -35,6 +35,7 @@ import {
   Box,
   Languages,
   FileDiff,
+  TrendingUp,
   Server,
   Shield,
 } from "lucide-react"
@@ -77,6 +78,7 @@ export const toolIconMap = {
   box: Box,                      // Docker run to compose
   languages: Languages,          // i18n translator
   "file-diff": FileDiff,         // JSON key fixer
+  "trending-up": TrendingUp,
   server: Server,                // Nginx cheatsheet
   shield: Shield,                // Firewall cheatsheet
 }

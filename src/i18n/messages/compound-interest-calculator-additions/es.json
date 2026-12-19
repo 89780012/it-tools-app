@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "compound-interest-calculator": {
+      "name": "Calculadora de interés compuesto",
+      "description": "Proyecta el crecimiento de tus ahorros con un importe inicial, aportaciones periódicas, tasa anual, plazo y frecuencia de capitalización. Todo se calcula localmente.",
+      "introduction": "Planifica una meta de ahorro o un calendario de aportaciones sin enviar importes a ningún servidor. El cálculo aplica los intereses con la frecuencia elegida y suma cada aportación al final del periodo.",
+      "usage": [
+        "Introduce el «Importe inicial» y la «Aportación por periodo», o pulsa «Cargar ejemplo».",
+        "Completa «Tasa nominal anual (%)», «Años» y «Capitalizaciones por año», y pulsa «Calcular crecimiento». Revisa los totales.",
+        "Consulta el «Calendario de crecimiento». Usa «Copiar» o «Descargar» bajo «Informe de crecimiento (JSON)», o pulsa «Vaciar» para empezar."
+      ],
+      "faq": [
+        {
+          "question": "¿Cuándo se añade cada aportación?",
+          "answer": "Cada aportación periódica se suma después de calcular los intereses de ese periodo. El importe inicial genera intereses desde el primer periodo."
+        },
+        {
+          "question": "¿Qué significa capitalizaciones por año?",
+          "answer": "Es el número de periodos de interés iguales de un año. Por ejemplo, 12 representa capitalización mensual y doce aportaciones al año."
+        },
+        {
+          "question": "¿Incluye impuestos, comisiones o rendimientos variables?",
+          "answer": "No. Es una proyección a tasa fija con aportaciones al final de cada periodo. Los impuestos, las comisiones y la variación de los mercados se deben valorar aparte."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de interés compuesto para ahorros",
+        "description": "Estima el crecimiento de tus ahorros con importe inicial, aportación periódica, tasa anual y frecuencia de capitalización. Exporta el calendario en JSON.",
+        "keywords": "calculadora interés compuesto, crecimiento ahorro, aportaciones inversión, depósito periódico, calendario intereses"
+      }
+    }
+  },
+  "compoundInterest": {
+    "initial": "Importe inicial",
+    "contribution": "Aportación por periodo",
+    "rate": "Tasa nominal anual (%)",
+    "years": "Años",
+    "frequency": "Capitalizaciones por año",
+    "calculate": "Calcular crecimiento",
+    "waiting": "Introduce los supuestos para calcular una proyección.",
+    "ready": "Proyección calculada.",
+    "finalBalance": "Saldo final",
+    "totalContributed": "Total aportado",
+    "totalInterest": "Intereses ganados",
+    "periodCount": "Número de periodos",
+    "schedule": "Calendario de crecimiento",
+    "report": "Informe de crecimiento (JSON)",
+    "formatHint": "Introduce importes decimales sin separadores de miles. Las aportaciones se suman al final de cada periodo.",
+    "model": "La calculadora divide la tasa anual nominal entre los periodos del año y redondea el interés de cada periodo a dos decimales.",
+    "hints": {
+      "initial": "De 0 a 1.000.000.000, con hasta dos decimales.",
+      "contribution": "De 0 a 1.000.000.000, con hasta dos decimales.",
+      "rate": "De 0% a 100%, con hasta cuatro decimales. Omite el signo de porcentaje.",
+      "years": "Número entero entre 1 y 100.",
+      "frequency": "Número entero entre 1 y 52."
+    },
+    "errors": {
+      "initial": "Introduce un importe válido. Al menos uno de los dos importes debe ser mayor que cero.",
+      "contribution": "Introduce un importe no negativo válido.",
+      "rate": "Introduce una tasa anual entre 0% y 100%.",
+      "years": "Introduce un número entero de años entre 1 y 100.",
+      "frequency": "Introduce una frecuencia entre 1 y 52."
+    },
+    "columns": {
+      "period": "Periodo",
+      "contribution": "Aportación",
+      "interest": "Interés",
+      "balance": "Saldo"
+    }
+  }
+}

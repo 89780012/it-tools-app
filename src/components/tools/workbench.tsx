@@ -116,6 +116,7 @@ export function Output({
   allowEmpty = false,
   dir = 'ltr',
   fixedHeight = false,
+  showPreview = true,
   actionsClassName,
   textareaClassName,
 }: {
@@ -126,6 +127,7 @@ export function Output({
   allowEmpty?: boolean
   dir?: 'ltr' | 'rtl' | 'auto'
   fixedHeight?: boolean
+  showPreview?: boolean
   actionsClassName?: string
   textareaClassName?: string
 }) {
@@ -134,7 +136,7 @@ export function Output({
   const outputLabel = label ?? t('output')
   return (
     <div className="space-y-3">
-      <label className="block space-y-2">
+      {showPreview ? <label className="block space-y-2">
         <span className="text-sm font-medium">{outputLabel}</span>
         <Textarea
           aria-label={outputLabel}
@@ -156,8 +158,9 @@ export function Output({
           className={cn('min-h-64 font-mono text-sm', fixedHeight && 'h-64 field-sizing-fixed', textareaClassName)}
           dir={dir}
         />
-      </label>
-      <div className={cn('flex flex-wrap gap-2', actionsClassName)}>
+      </label> : <p className="text-sm font-medium">{outputLabel}</p>}
+      <div role={showPreview ? undefined : 'group'} aria-label={showPreview ? undefined : outputLabel}
+        className={cn('flex flex-wrap gap-2', actionsClassName)}>
         <Button
           type="button"
           variant="outline"

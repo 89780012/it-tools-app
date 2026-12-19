@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'compound-interest-calculator': 'compound interest savings future value periodic deposits investment projection 复利增长 复利计算 定期追加 储蓄 利息',
   'git-patch-stats': 'git diff diffstat numstat unified patch added deleted lines rename code review Git 补丁统计 代码行数 增删行 文件变更',
   'bloom-filter-calculator': 'Bloom filter sizing probabilistic membership false positive rate hash functions bit array capacity 布隆过滤器 布隆筛选器 误判率 假阳性 位数组 哈希次数 去重',
   'uri-template-expander': 'RFC 6570 URI Template Level 4 URL template expansion expand variables explode prefix hypermedia URL 模板 URI 模板 URL 变量替换 URI 模板展开 RFC6570 百分号编码',
@@ -352,6 +353,7 @@ const workflows = [
   ['uri-template-expander', 'url-query-inspector', 'url-parser', 'url-encoder-decoder', 'http-link-parser'],
   ['bloom-filter-calculator', 'descriptive-statistics', 'bitwise-calculator', 'file-hash'],
   ['git-patch-stats', 'git-cheatsheet', 'text-diff'],
+  ['compound-interest-calculator', 'loan-amortization-calculator', 'markup-margin-calculator'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)
