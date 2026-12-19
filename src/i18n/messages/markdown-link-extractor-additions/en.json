@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "markdown-link-extractor": {
+      "name": "Markdown Link Extractor",
+      "description": "List the links and image sources in pasted Markdown and export their destinations as JSON.",
+      "introduction": "Before migrating a README or publishing documentation, build an inventory of the pages and assets it refers to. Use the list to spot repeated references and review relative paths.",
+      "usage": [
+        "Paste your document into Markdown source, or select Load example.",
+        "Select Extract links and review the links and images in source order. Use Previous and Next when the list spans several pages.",
+        "Under Link report (JSON), select Copy or Download for the full inventory. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which Markdown links are included?",
+          "answer": "The extractor recognizes inline links and images, used reference links and images, angle-bracket autolinks, and bare addresses recognized by GitHub Flavored Markdown. It skips unused definitions, raw HTML attributes and code."
+        },
+        {
+          "question": "How are relative paths and repeated links handled?",
+          "answer": "Relative paths and fragments remain relative. Every occurrence gets its own entry, including repeats. A linked image produces one link entry followed by one image entry. The tool reads the document locally and makes no requests to the listed addresses."
+        },
+        {
+          "question": "What does the JSON contain?",
+          "answer": "It gives link and image totals and an ordered array with each entry’s kind, label, destination and title. A missing title is null. Long labels and destinations can be shortened on screen, and the export keeps the full values."
+        }
+      ],
+      "meta": {
+        "title": "Markdown Link and Image Extractor",
+        "description": "Extract links, image sources and reference destinations from GitHub Flavored Markdown. Review them locally and copy or download an ordered JSON inventory.",
+        "keywords": "Markdown link extractor, Markdown image sources, reference links, link inventory, GFM, JSON export"
+      }
+    }
+  },
+  "markdownLinks": {
+    "source": "Markdown source",
+    "extract": "Extract links",
+    "hint": "Paste up to {chars} UTF-16 code units. The report can contain up to {entries} entries.",
+    "waiting": "Paste Markdown and extract its links to see the inventory.",
+    "summary": "Links ({links}) · Images ({images})",
+    "entries": "Extracted entries",
+    "link": "Link",
+    "image": "Image",
+    "report": "Link report (JSON)",
+    "errors": {
+      "required": "Paste Markdown or load the example.",
+      "inputLimit": "The Markdown exceeds {chars} UTF-16 code units.",
+      "reportLimit": "The report exceeds {entries} entries or {reportChars} UTF-16 code units in the compact entry array. Extract a smaller section.",
+      "parse": "The Markdown could not be processed. Try extracting a smaller or less deeply nested section."
+    }
+  }
+}

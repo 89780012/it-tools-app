@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "markdown-link-extractor": {
+      "name": "Extracteur de liens Markdown",
+      "description": "Listez les liens et les adresses d’images d’un texte Markdown, puis exportez leurs destinations en JSON.",
+      "introduction": "Avant de migrer un fichier README ou de publier une documentation, recensez les pages et les ressources auxquelles elle renvoie. La liste permet de repérer les références répétées et de vérifier les chemins relatifs.",
+      "usage": [
+        "Collez votre document dans « Source Markdown » ou sélectionnez « Charger un exemple ».",
+        "Sélectionnez « Extraire les liens » et parcourez les liens et les images dans leur ordre d’apparition. Utilisez « Précédent » et « Suivant » si la liste comporte plusieurs pages.",
+        "Sous « Rapport des liens (JSON) », sélectionnez « Copier » ou « Télécharger » pour récupérer la liste complète. Sélectionnez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quels liens Markdown sont pris en compte ?",
+          "answer": "L’outil reconnaît les liens et les images en ligne, les liens et les images dont la référence est utilisée, les liens automatiques entre chevrons et les adresses que GitHub Flavored Markdown reconnaît sans délimiteurs. Il ignore les définitions inutilisées, les attributs HTML et le code."
+        },
+        {
+          "question": "Comment sont traités les chemins relatifs et les liens répétés ?",
+          "answer": "Les chemins relatifs et les fragments sont conservés. Chaque occurrence a sa propre entrée, même si elle se répète. Une image cliquable donne une entrée de lien suivie d’une entrée d’image. Le traitement a lieu localement, sans requête vers les adresses de la liste."
+        },
+        {
+          "question": "Que contient le JSON ?",
+          "answer": "Il contient le nombre de liens et d’images et, pour chaque entrée dans l’ordre d’apparition, son type, son libellé, sa destination et son titre. La valeur null indique un titre absent. L’affichage peut raccourcir les libellés ou les destinations. L’export conserve les valeurs complètes."
+        }
+      ],
+      "meta": {
+        "title": "Extraction de liens et d’images Markdown",
+        "description": "Extrayez les liens, les adresses d’images et les cibles des références dans GitHub Flavored Markdown. Consultez la liste dans le navigateur et exportez-la en JSON.",
+        "keywords": "extraction de liens Markdown, adresses d’images, liens par référence, inventaire de liens, GFM, export JSON"
+      }
+    }
+  },
+  "markdownLinks": {
+    "source": "Source Markdown",
+    "extract": "Extraire les liens",
+    "hint": "Collez jusqu’à {chars} unités de code UTF-16. Le rapport peut contenir jusqu’à {entries} entrées.",
+    "waiting": "Collez du Markdown et extrayez les liens pour afficher l’inventaire.",
+    "summary": "Liens ({links}) · Images ({images})",
+    "entries": "Éléments extraits",
+    "link": "Lien",
+    "image": "Image",
+    "report": "Rapport des liens (JSON)",
+    "errors": {
+      "required": "Collez du Markdown ou chargez l’exemple.",
+      "inputLimit": "La source Markdown dépasse {chars} unités de code UTF-16.",
+      "reportLimit": "Le rapport dépasse {entries} entrées ou {reportChars} unités de code UTF-16 dans le tableau JSON compact. Extrayez une section plus courte.",
+      "parse": "Impossible de traiter ce Markdown. Essayez une section plus courte ou moins imbriquée."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "markdown-link-extractor": {
+      "name": "Extrator de links Markdown",
+      "description": "Liste os links e os endereços das imagens de um texto Markdown e exporte os destinos em JSON.",
+      "introduction": "Antes de migrar um README ou publicar documentação, faça um inventário das páginas e dos recursos mencionados. Use a lista para encontrar referências repetidas e revisar os caminhos relativos.",
+      "usage": [
+        "Cole o documento em “Código-fonte Markdown” ou selecione “Carregar exemplo”.",
+        "Selecione “Extrair links” e confira os links e as imagens na ordem em que aparecem. Use “Anterior” e “Seguinte” se houver várias páginas.",
+        "Em “Relatório de links (JSON)”, selecione “Copiar” ou “Transferir” para exportar a lista completa. Selecione “Limpar” para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Quais links Markdown entram na lista?",
+          "answer": "A ferramenta reconhece links e imagens em linha, links e imagens com referências usadas, links automáticos entre colchetes angulares e endereços reconhecidos por GitHub Flavored Markdown sem delimitadores. Definições sem uso, atributos HTML e código são ignorados."
+        },
+        {
+          "question": "Como os caminhos relativos e os links repetidos são tratados?",
+          "answer": "Os caminhos relativos e os fragmentos são preservados. Cada ocorrência tem a sua própria entrada, inclusive as repetições. Uma imagem clicável gera primeiro uma entrada de link e depois uma de imagem. A ferramenta processa o documento localmente e não consulta os endereços listados."
+        },
+        {
+          "question": "O que o JSON contém?",
+          "answer": "O relatório inclui os totais de links e de imagens e uma lista ordenada com o tipo, o texto, o destino e o título de cada entrada. Um título ausente aparece como null. A visualização pode abreviar textos ou destinos longos. A exportação mantém os valores completos."
+        }
+      ],
+      "meta": {
+        "title": "Extrator de links e imagens de Markdown",
+        "description": "Extraia links, endereços de imagens e destinos de referências de GitHub Flavored Markdown. Confira a lista no navegador e exporte-a em JSON.",
+        "keywords": "extrator de links Markdown, endereços de imagens, links por referência, inventário de links, GFM, exportar JSON"
+      }
+    }
+  },
+  "markdownLinks": {
+    "source": "Código-fonte Markdown",
+    "extract": "Extrair links",
+    "hint": "Cole até {chars} unidades de código UTF-16. O relatório aceita até {entries} entradas.",
+    "waiting": "Cole o Markdown e extraia os links para ver o inventário.",
+    "summary": "Links ({links}) · Imagens ({images})",
+    "entries": "Entradas extraídas",
+    "link": "Link",
+    "image": "Imagem",
+    "report": "Relatório de links (JSON)",
+    "errors": {
+      "required": "Cole o Markdown ou carregue o exemplo.",
+      "inputLimit": "O Markdown excede {chars} unidades de código UTF-16.",
+      "reportLimit": "O relatório excede {entries} entradas ou {reportChars} unidades de código UTF-16 no array JSON compacto. Extraia um trecho menor.",
+      "parse": "Não foi possível processar o Markdown. Tente um trecho mais curto ou com menos níveis de aninhamento."
+    }
+  }
+}

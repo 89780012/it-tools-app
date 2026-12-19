@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "markdown-link-extractor": {
+      "name": "Markdown 链接提取器",
+      "description": "从粘贴的 Markdown 中列出链接和图片地址，并将清单导出为 JSON。",
+      "introduction": "迁移 README 或发布文档前，可以先盘点文档引用的页面和资源。通过清单检查重复引用，以及迁移后需要核对的相对路径。",
+      "usage": [
+        "将文档粘贴到「Markdown 原文」，或点击「载入示例」。",
+        "点击「提取链接」，按原文顺序查看链接和图片。清单有多页时，点击「上一页」或「下一页」翻阅。",
+        "在「链接报告（JSON）」下点击「复制」或「下载」，即可导出完整清单。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "哪些 Markdown 链接会被提取？",
+          "answer": "工具识别行内链接和图片、已使用的引用式链接和图片、尖括号中的自动链接，以及 GitHub Flavored Markdown 识别的裸地址。未使用的引用定义、HTML 标签属性和代码中的地址会被跳过。"
+        },
+        {
+          "question": "相对路径和重复链接如何处理？",
+          "answer": "相对路径和片段标识保持原样。同一地址出现多次时，每次出现都会保留。可点击的图片会先生成一条链接记录，再生成一条图片记录。工具在本地读取文档，不会访问清单中的地址。"
+        },
+        {
+          "question": "JSON 包含哪些字段？",
+          "answer": "报告包含链接和图片的总数，以及按原文顺序排列的记录。每条记录含类型、标签文本、目标地址和标题；未填写的标题记为 null。页面可能截短较长的标签或地址，导出的值完整保留。"
+        }
+      ],
+      "meta": {
+        "title": "Markdown 链接与图片地址提取器",
+        "description": "提取 GitHub Flavored Markdown 中的链接、图片地址和引用目标，在浏览器本地核对并复制或下载有序 JSON 清单。",
+        "keywords": "Markdown 链接提取, 图片地址提取, 引用式链接, 文档链接清单, GFM, JSON 导出"
+      }
+    }
+  },
+  "markdownLinks": {
+    "source": "Markdown 原文",
+    "extract": "提取链接",
+    "hint": "最多粘贴 {chars} 个 UTF-16 代码单元，报告最多包含 {entries} 条记录。",
+    "waiting": "粘贴 Markdown 并提取链接后，即可查看清单。",
+    "summary": "{links} 条链接 · {images} 张图片",
+    "entries": "提取结果",
+    "link": "链接",
+    "image": "图片",
+    "report": "链接报告（JSON）",
+    "errors": {
+      "required": "请粘贴 Markdown 或载入示例。",
+      "inputLimit": "Markdown 超过 {chars} 个 UTF-16 代码单元。",
+      "reportLimit": "记录超过 {entries} 条，或记录数组的紧凑 JSON 超过 {reportChars} 个 UTF-16 代码单元。请分段提取。",
+      "parse": "无法处理这段 Markdown。请尝试提取更短或嵌套层数更少的段落。"
+    }
+  }
+}

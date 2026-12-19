@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'markdown-link-extractor': 'markdown links extract URL inventory audit image src href GitHub flavored Markdown GFM reference links Markdown 链接提取 批量抽取 图片地址 引用链接 文档链接清单',
   'compound-interest-calculator': 'compound interest savings future value periodic deposits investment projection 复利增长 复利计算 定期追加 储蓄 利息',
   'git-patch-stats': 'git diff diffstat numstat unified patch added deleted lines rename code review Git 补丁统计 代码行数 增删行 文件变更',
   'bloom-filter-calculator': 'Bloom filter sizing probabilistic membership false positive rate hash functions bit array capacity 布隆过滤器 布隆筛选器 误判率 假阳性 位数组 哈希次数 去重',
@@ -354,6 +355,7 @@ const workflows = [
   ['bloom-filter-calculator', 'descriptive-statistics', 'bitwise-calculator', 'file-hash'],
   ['git-patch-stats', 'git-cheatsheet', 'text-diff'],
   ['compound-interest-calculator', 'loan-amortization-calculator', 'markup-margin-calculator'],
+  ['markdown-link-extractor', 'markdown-preview', 'xml-sitemap-inspector', 'url-parser'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)
