@@ -30,6 +30,7 @@ const socialPreviewTools = new Set([
   'compound-interest-calculator',
   'markdown-link-extractor',
   'json-canonicalizer',
+  'csv-diff',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

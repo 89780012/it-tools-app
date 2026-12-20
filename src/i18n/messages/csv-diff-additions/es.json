@@ -1,0 +1,70 @@
+{
+  "tools": {
+    "csv-diff": {
+      "name": "Comparador de exportaciones CSV",
+      "description": "Compara dos exportaciones CSV o TSV para detectar registros añadidos, eliminados o modificados.",
+      "introduction": "Contrasta un inventario, una lista de clientes o una exportación de base de datos con una versión anterior antes de importar o conciliar los datos. Puedes identificar los registros por varias columnas, aunque las filas y las columnas estén en otro orden.",
+      "usage": [
+        "Pega las exportaciones en Versión anterior y Versión posterior, o pulsa Cargar ejemplo.",
+        "Selecciona el Separador y pulsa Leer encabezados. En Columnas clave, marca las columnas que identifican cada registro de forma única. El ejemplo usa sku y warehouse.",
+        "Pulsa Comparar versiones y elige una categoría en Vista previa de cambios. Usa Copiar o Descargar para obtener el informe JSON completo. Pulsa Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se emparejan los registros?",
+          "answer": "Los valores de todas las columnas clave deben coincidir exactamente. Se tienen en cuenta las mayúsculas, los espacios y los ceros iniciales. Una celda clave vacía o una clave duplicada detiene la comparación e indica los registros afectados. Se numeran desde el 1 después del encabezado, sin contar las líneas completamente vacías."
+        },
+        {
+          "question": "¿Pueden estar en otro orden las filas o las columnas?",
+          "answer": "Sí. Ambas exportaciones deben usar el mismo separador y el mismo conjunto de encabezados distintos y no vacíos. Los campos entre comillas pueden contener separadores y saltos de línea. Una versión con solo encabezados se trata como un conjunto sin registros."
+        },
+        {
+          "question": "¿Qué contiene el informe JSON?",
+          "answer": "Los registros añadidos y eliminados incluyen la clave y todos los valores en el orden del encabezado anterior. Cada celda modificada incluye su valor anterior, su valor posterior y columnIndex, un índice que empieza en 0 dentro de columns. El informe también cuenta los registros sin cambios y conserva el texto íntegro."
+        }
+      ],
+      "meta": {
+        "title": "Comparador de CSV y diferencias entre filas",
+        "description": "Compara exportaciones CSV o TSV por una o varias columnas clave. Revisa altas, bajas y valores modificados, y exporta un informe JSON desde tu navegador.",
+        "keywords": "comparar CSV, diferencias CSV, comparar TSV, clave compuesta, comparar filas, conciliación de datos"
+      }
+    }
+  },
+  "csvDiff": {
+    "before": "Versión anterior",
+    "after": "Versión posterior",
+    "delimiter": "Separador",
+    "comma": "Coma (,)",
+    "semicolon": "Punto y coma (;)",
+    "tab": "Tabulador (TSV)",
+    "read": "Leer encabezados",
+    "compare": "Comparar versiones",
+    "keyColumns": "Columnas clave",
+    "keyHelp": "Selecciona una o varias columnas que, en conjunto, identifiquen cada registro. La primera viene seleccionada.",
+    "limits": "Cada versión admite hasta {chars} unidades UTF-16, {rows} registros de datos y {columns} columnas.",
+    "emptyResult": "Lee ambos encabezados y compara las versiones para ver las diferencias.",
+    "added": "Añadidos",
+    "removed": "Eliminados",
+    "changed": "Modificados",
+    "unchanged": "Sin cambios",
+    "preview": "Vista previa de cambios",
+    "oldValue": "Antes",
+    "newValue": "Después",
+    "noRecords": "No hay registros de este tipo.",
+    "moreCells": "Hay {count} celdas modificadas más en el informe JSON.",
+    "previewLimit": "Se muestran los primeros {shown} de {total} registros. El informe JSON los incluye todos.",
+    "report": "Informe JSON completo",
+    "copyError": "No se pudo copiar. Usa Descargar para guardar el informe JSON.",
+    "errors": {
+      "empty": "Pega esta versión o carga el ejemplo.",
+      "textLimit": "Esta versión supera las {chars} unidades UTF-16.",
+      "syntax": "Comprueba si falta cerrar alguna comilla o si hay texto inesperado después de la comilla de cierre.",
+      "shape": "Usa encabezados distintos y no vacíos, con el mismo número de celdas en cada registro. Revisa el separador.",
+      "tableLimit": "Esta versión supera los {rows} registros de datos o las {columns} columnas.",
+      "headers": "La versión posterior debe tener los mismos encabezados que la anterior.",
+      "selection": "Selecciona al menos una columna clave.",
+      "emptyKey": "En «{snapshot}», el registro {row} tiene una celda clave vacía.",
+      "duplicateKey": "En «{snapshot}», los registros {first} y {row} tienen la misma clave. Corrige los datos o selecciona más columnas clave."
+    }
+  }
+}

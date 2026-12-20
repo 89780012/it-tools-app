@@ -119,6 +119,7 @@ export function Output({
   showPreview = true,
   actionsClassName,
   textareaClassName,
+  copyError,
 }: {
   value: string
   filename?: string
@@ -130,6 +131,7 @@ export function Output({
   showPreview?: boolean
   actionsClassName?: string
   textareaClassName?: string
+  copyError?: string
 }) {
   const t = useTranslations('workbench')
   const [notice, setNotice] = useState('')
@@ -170,7 +172,7 @@ export function Output({
               await navigator.clipboard.writeText(value)
               setNotice(t('copied'))
             } catch {
-              setNotice(t('copyError'))
+              setNotice(copyError ?? t('copyError'))
             }
           }}
         >

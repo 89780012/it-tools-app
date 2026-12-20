@@ -1,0 +1,70 @@
+{
+  "tools": {
+    "csv-diff": {
+      "name": "Comparador de exportações CSV",
+      "description": "Compare duas exportações CSV ou TSV e encontre registos adicionados, removidos ou alterados.",
+      "introduction": "Confira um inventário, uma lista de clientes ou uma exportação de base de dados com uma versão anterior antes de importar ou reconciliar dados. Pode identificar cada registo através de várias colunas, mesmo que as linhas e colunas tenham mudado de ordem.",
+      "usage": [
+        "Cole as exportações em Versão anterior e Versão mais recente ou selecione Carregar exemplo.",
+        "Escolha o Separador e selecione Ler cabeçalhos. Em Colunas-chave, assinale as colunas que identificam cada registo de forma inequívoca. O exemplo usa sku e warehouse.",
+        "Selecione Comparar versões. Escolha uma opção em Pré-visualização de alterações ou use Copiar ou Transferir para obter o relatório JSON completo. Selecione Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Como são associados os registos?",
+          "answer": "Os valores de todas as colunas-chave têm de coincidir exatamente. Maiúsculas, espaços e zeros à esquerda contam. Uma célula-chave vazia ou uma chave duplicada interrompe a comparação e indica os registos afetados. A numeração começa em 1 depois do cabeçalho e ignora as linhas totalmente vazias."
+        },
+        {
+          "question": "A ordem das linhas e das colunas pode ser diferente?",
+          "answer": "Sim. As duas exportações têm de usar o mesmo separador e o mesmo conjunto de cabeçalhos distintos e preenchidos. Os campos entre aspas podem conter separadores ou quebras de linha. Uma versão só com cabeçalho tem zero registos de dados."
+        },
+        {
+          "question": "O que inclui o relatório JSON?",
+          "answer": "Os registos adicionados e removidos incluem a chave e todos os valores na ordem dos cabeçalhos da versão anterior. Cada célula alterada inclui o valor anterior, o novo valor e columnIndex, o índice a partir de zero em columns. O relatório também conta os registos inalterados e mantém os textos completos."
+        }
+      ],
+      "meta": {
+        "title": "Comparador de exportações CSV e diferenças entre linhas",
+        "description": "Compare ficheiros CSV ou TSV por uma ou mais colunas-chave. Veja os registos adicionados, removidos e alterados e exporte um relatório JSON no navegador.",
+        "keywords": "comparar CSV, diferenças CSV, comparar TSV, chave composta, linhas alteradas, reconciliação de dados"
+      }
+    }
+  },
+  "csvDiff": {
+    "before": "Versão anterior",
+    "after": "Versão mais recente",
+    "delimiter": "Separador",
+    "comma": "Vírgula (,)",
+    "semicolon": "Ponto e vírgula (;)",
+    "tab": "Tabulação (TSV)",
+    "read": "Ler cabeçalhos",
+    "compare": "Comparar versões",
+    "keyColumns": "Colunas-chave",
+    "keyHelp": "Escolha uma ou mais colunas que, em conjunto, identifiquem cada registo. A primeira coluna vem selecionada.",
+    "limits": "Cada versão pode conter até {chars} unidades de código UTF-16, {rows} registos de dados e {columns} colunas.",
+    "emptyResult": "Leia os dois cabeçalhos e compare as versões para ver as diferenças.",
+    "added": "Adicionados",
+    "removed": "Removidos",
+    "changed": "Alterados",
+    "unchanged": "Inalterados",
+    "preview": "Pré-visualização de alterações",
+    "oldValue": "Antes",
+    "newValue": "Depois",
+    "noRecords": "Não existem registos deste tipo.",
+    "moreCells": "O relatório JSON inclui mais {count} células alteradas.",
+    "previewLimit": "São mostrados os primeiros {shown} de {total} registos. O relatório JSON inclui todos.",
+    "report": "Relatório JSON completo",
+    "copyError": "Não foi possível copiar. Use Transferir para guardar o relatório JSON.",
+    "errors": {
+      "empty": "Cole esta versão ou carregue o exemplo.",
+      "textLimit": "Esta versão excede {chars} unidades de código UTF-16.",
+      "syntax": "Verifique se faltam aspas de fecho ou se existe texto inesperado depois delas.",
+      "shape": "Use cabeçalhos distintos e preenchidos e o mesmo número de células em cada registo. Verifique o separador.",
+      "tableLimit": "Esta versão excede {rows} registos de dados ou {columns} colunas.",
+      "headers": "A versão mais recente tem de ter os mesmos cabeçalhos da versão anterior.",
+      "selection": "Escolha pelo menos uma coluna-chave.",
+      "emptyKey": "Em «{snapshot}», o registo {row} tem uma célula-chave vazia.",
+      "duplicateKey": "Em «{snapshot}», os registos {first} e {row} têm a mesma chave. Corrija os dados ou escolha mais colunas-chave."
+    }
+  }
+}

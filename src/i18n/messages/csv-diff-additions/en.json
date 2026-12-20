@@ -1,0 +1,70 @@
+{
+  "tools": {
+    "csv-diff": {
+      "name": "CSV Snapshot Diff",
+      "description": "Compare two CSV or TSV exports to find added, removed and modified records.",
+      "introduction": "Check an inventory, customer list or database export against an earlier snapshot before import or reconciliation. Match records across reordered rows and columns, even when you need several columns to identify a record.",
+      "usage": [
+        "Paste the two exports into Earlier snapshot and Later snapshot, or select Load example.",
+        "Choose the Separator and select Read headers. In Key columns, select the columns that uniquely identify each record. The example uses sku and warehouse.",
+        "Select Compare snapshots. Choose a Change preview, or use Copy or Download for the full JSON report. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How are records matched?",
+          "answer": "All selected key cells must match exactly. Case, spaces and leading zeros count. An empty key cell or a repeated key combination stops the comparison and identifies the affected data record numbers, counted from 1 after the header and excluding entirely blank lines."
+        },
+        {
+          "question": "Can the rows or columns be in a different order?",
+          "answer": "Yes. Use the same separator and the same set of distinct, nonblank column headers in both exports. Quoted fields may contain separators or line breaks. A snapshot with only a header is treated as having zero data records."
+        },
+        {
+          "question": "What is in the JSON report?",
+          "answer": "Added and removed records include their key and all values in the earlier header order. For a modified record, each changed cell has the old and new values and a zero-based columnIndex into columns. The report also counts unchanged records and keeps text that the preview shortens."
+        }
+      ],
+      "meta": {
+        "title": "CSV Snapshot Diff and Row Comparison",
+        "description": "Compare CSV or TSV exports by one or more key columns. See added, removed and changed rows with before-and-after values and export a JSON report locally.",
+        "keywords": "CSV diff, compare CSV files, compare TSV snapshots, composite key, changed rows, CSV reconciliation"
+      }
+    }
+  },
+  "csvDiff": {
+    "before": "Earlier snapshot",
+    "after": "Later snapshot",
+    "delimiter": "Separator",
+    "comma": "Comma (,)",
+    "semicolon": "Semicolon (;)",
+    "tab": "Tab (TSV)",
+    "read": "Read headers",
+    "compare": "Compare snapshots",
+    "keyColumns": "Key columns",
+    "keyHelp": "Choose one or more columns that together identify a record. The first column is selected initially.",
+    "limits": "Each snapshot can contain up to {chars} UTF-16 code units, {rows} data records and {columns} columns.",
+    "emptyResult": "Read both headers and compare the snapshots to see the differences.",
+    "added": "Added",
+    "removed": "Removed",
+    "changed": "Modified",
+    "unchanged": "Unchanged",
+    "preview": "Change preview",
+    "oldValue": "Before",
+    "newValue": "After",
+    "noRecords": "No records of this type.",
+    "moreCells": "{count} more changed cells in the JSON report.",
+    "previewLimit": "Showing the first {shown} of {total} records. The JSON report includes all of them.",
+    "report": "Complete JSON report",
+    "copyError": "Copy failed. Use Download to save the JSON report.",
+    "errors": {
+      "empty": "Paste this snapshot or load the example.",
+      "textLimit": "This snapshot exceeds {chars} UTF-16 code units.",
+      "syntax": "Check quoted fields for an unclosed quote or unexpected text after the closing quote.",
+      "shape": "Enter distinct, nonblank column headers and the same number of cells in every record. Check the separator.",
+      "tableLimit": "This snapshot exceeds {rows} data records or {columns} columns.",
+      "headers": "The later snapshot must have the same column headers as the earlier snapshot.",
+      "selection": "Select at least one key column.",
+      "emptyKey": "{snapshot} has an empty key cell in data record {row}.",
+      "duplicateKey": "{snapshot} uses the same key for data records {first} and {row}. Correct the data or choose additional key columns."
+    }
+  }
+}

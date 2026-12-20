@@ -121,6 +121,7 @@ export const toolsConfig: ToolCategory[] = [
     ['csv-splitter', 'table'],
     ['csv-unpivot', 'table'],
     ['csv-column-profiler', 'table'],
+    ['csv-diff', 'file-diff'],
   ]),
   category('json-tools', 'json_tools', 'file-json', [
     ['json-formatter', 'code'],

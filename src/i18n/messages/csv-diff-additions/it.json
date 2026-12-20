@@ -1,0 +1,70 @@
+{
+  "tools": {
+    "csv-diff": {
+      "name": "Confronto di esportazioni CSV",
+      "description": "Confronta due esportazioni CSV o TSV per trovare i record aggiunti, rimossi o modificati.",
+      "introduction": "Verifica un inventario, un elenco di clienti o un’esportazione di database rispetto a una versione precedente prima di importare o riconciliare i dati. Puoi identificare ogni record con più colonne, anche se l’ordine delle righe e delle colonne è cambiato.",
+      "usage": [
+        "Incolla le due esportazioni in Versione precedente e Versione successiva, oppure scegli Carica esempio.",
+        "Scegli il Separatore e seleziona Leggi intestazioni. In Colonne chiave, spunta le colonne che identificano ogni record in modo univoco. L’esempio usa sku e warehouse.",
+        "Seleziona Confronta versioni. Scegli una categoria in Anteprima delle modifiche oppure usa Copia o Scarica per ottenere il rapporto JSON completo. Seleziona Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono abbinati i record?",
+          "answer": "I valori di tutte le colonne chiave devono coincidere esattamente. Contano maiuscole, spazi e zeri iniziali. Una cella chiave vuota o una combinazione duplicata interrompe il confronto e segnala i record interessati. La numerazione parte da 1 dopo l’intestazione e salta le righe completamente vuote."
+        },
+        {
+          "question": "L’ordine delle righe o delle colonne può cambiare?",
+          "answer": "Sì. Le esportazioni devono avere lo stesso separatore e lo stesso insieme di intestazioni distinte e non vuote. I campi tra virgolette possono contenere separatori e ritorni a capo. Una versione con le sole intestazioni contiene zero record."
+        },
+        {
+          "question": "Cosa contiene il rapporto JSON?",
+          "answer": "I record aggiunti e rimossi includono la chiave e tutti i valori nell’ordine delle intestazioni precedenti. Ogni cella modificata riporta il valore precedente, quello successivo e columnIndex, l’indice a partire da zero in columns. Il rapporto conta anche i record invariati e conserva il testo integrale."
+        }
+      ],
+      "meta": {
+        "title": "Confronto tra esportazioni CSV e differenze tra righe",
+        "description": "Confronta esportazioni CSV o TSV per una o più colonne chiave. Esamina aggiunte, rimozioni e valori modificati, poi esporta un rapporto JSON dal browser.",
+        "keywords": "confronto CSV, differenze CSV, confronto TSV, chiave composta, righe modificate, riconciliazione dati"
+      }
+    }
+  },
+  "csvDiff": {
+    "before": "Versione precedente",
+    "after": "Versione successiva",
+    "delimiter": "Separatore",
+    "comma": "Virgola (,)",
+    "semicolon": "Punto e virgola (;)",
+    "tab": "Tabulazione (TSV)",
+    "read": "Leggi intestazioni",
+    "compare": "Confronta versioni",
+    "keyColumns": "Colonne chiave",
+    "keyHelp": "Seleziona una o più colonne che insieme identificano ogni record. La prima colonna è già selezionata.",
+    "limits": "Ogni versione può contenere fino a {chars} unità di codice UTF-16, {rows} record di dati e {columns} colonne.",
+    "emptyResult": "Leggi entrambe le intestazioni e confronta le versioni per vedere le differenze.",
+    "added": "Aggiunti",
+    "removed": "Rimossi",
+    "changed": "Modificati",
+    "unchanged": "Invariati",
+    "preview": "Anteprima delle modifiche",
+    "oldValue": "Prima",
+    "newValue": "Dopo",
+    "noRecords": "Nessun record di questo tipo.",
+    "moreCells": "Nel rapporto JSON ci sono altre {count} celle modificate.",
+    "previewLimit": "L’anteprima mostra i primi {shown} record su {total}. Il rapporto JSON li contiene tutti.",
+    "report": "Rapporto JSON completo",
+    "copyError": "Copia non riuscita. Usa Scarica per salvare il rapporto JSON.",
+    "errors": {
+      "empty": "Incolla questa versione o carica l’esempio.",
+      "textLimit": "Questa versione supera {chars} unità di codice UTF-16.",
+      "syntax": "Verifica se mancano virgolette di chiusura o se sono seguite da testo inatteso.",
+      "shape": "Usa intestazioni distinte e non vuote e lo stesso numero di celle in ogni record. Controlla il separatore.",
+      "tableLimit": "Questa versione supera {rows} record di dati o {columns} colonne.",
+      "headers": "La versione successiva deve avere le stesse intestazioni di quella precedente.",
+      "selection": "Seleziona almeno una colonna chiave.",
+      "emptyKey": "In «{snapshot}», il record {row} ha una cella chiave vuota.",
+      "duplicateKey": "In «{snapshot}», i record {first} e {row} hanno la stessa chiave. Correggi i dati o scegli altre colonne chiave."
+    }
+  }
+}

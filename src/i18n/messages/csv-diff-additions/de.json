@@ -1,0 +1,70 @@
+{
+  "tools": {
+    "csv-diff": {
+      "name": "CSV-Datenstände vergleichen",
+      "description": "Vergleichen Sie zwei CSV- oder TSV-Exporte und finden Sie neue, entfernte und geänderte Datensätze.",
+      "introduction": "Gleichen Sie Bestandslisten, Kundendaten oder Datenbankexporte vor einem Import mit einem früheren Stand ab. Die Zuordnung funktioniert auch bei anderer Zeilen- und Spaltenreihenfolge und mit Schlüsseln aus mehreren Spalten.",
+      "usage": [
+        "Fügen Sie die Exporte in Früherer Datenstand und Neuerer Datenstand ein oder wählen Sie Beispiel laden.",
+        "Wählen Sie das Trennzeichen und klicken Sie auf Spaltenüberschriften lesen. Markieren Sie unter Schlüsselspalten die Spalten, die jeden Datensatz eindeutig kennzeichnen. Im Beispiel sind das sku und warehouse.",
+        "Klicken Sie auf Datenstände vergleichen. Wählen Sie in der Änderungsvorschau eine Änderungsart. Kopieren oder Herunterladen gibt den vollständigen JSON-Bericht aus. Mit Leeren beginnen Sie von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Datensätze einander zugeordnet?",
+          "answer": "Die Werte aller Schlüsselspalten müssen exakt übereinstimmen. Groß- und Kleinschreibung, Leerzeichen und führende Nullen zählen. Leere Schlüsselzellen oder doppelte Schlüssel stoppen den Vergleich und zeigen die betroffenen Datensatznummern an. Gezählt wird ab 1 nach der Kopfzeile. Vollständig leere Zeilen werden übersprungen."
+        },
+        {
+          "question": "Dürfen Zeilen und Spalten anders angeordnet sein?",
+          "answer": "Ja. Beide Exporte müssen dasselbe Trennzeichen und dieselben eindeutigen, nicht leeren Spaltennamen verwenden. In Anführungszeichen sind Trennzeichen und Zeilenumbrüche erlaubt. Eine reine Kopfzeile gilt als Datenstand mit null Datensätzen."
+        },
+        {
+          "question": "Was enthält der JSON-Bericht?",
+          "answer": "Neue und entfernte Datensätze enthalten Schlüssel und Werte in der Spaltenreihenfolge des früheren Datenstands. Jede geänderte Zelle enthält den alten und neuen Wert sowie columnIndex, den bei 0 beginnenden Index in columns. Der Bericht zählt auch unveränderte Datensätze und enthält in der Vorschau gekürzte Texte vollständig."
+        }
+      ],
+      "meta": {
+        "title": "CSV-Datenstände und Tabellenzeilen vergleichen",
+        "description": "Vergleichen Sie CSV- oder TSV-Exporte anhand von Schlüsselspalten. Prüfen Sie neue, entfernte und geänderte Datensätze und exportieren Sie lokal einen JSON-Bericht.",
+        "keywords": "CSV vergleichen, CSV-Differenz, TSV vergleichen, zusammengesetzter Schlüssel, geänderte Zeilen, Datenabgleich"
+      }
+    }
+  },
+  "csvDiff": {
+    "before": "Früherer Datenstand",
+    "after": "Neuerer Datenstand",
+    "delimiter": "Trennzeichen",
+    "comma": "Komma (,)",
+    "semicolon": "Semikolon (;)",
+    "tab": "Tabulator (TSV)",
+    "read": "Spaltenüberschriften lesen",
+    "compare": "Datenstände vergleichen",
+    "keyColumns": "Schlüsselspalten",
+    "keyHelp": "Wählen Sie eine oder mehrere Spalten, die zusammen jeden Datensatz kennzeichnen. Die erste Spalte ist vorausgewählt.",
+    "limits": "Pro Datenstand sind bis zu {chars} UTF-16-Codeeinheiten, {rows} Datensätze und {columns} Spalten möglich.",
+    "emptyResult": "Lesen Sie beide Kopfzeilen und vergleichen Sie die Datenstände, um die Unterschiede zu sehen.",
+    "added": "Neu",
+    "removed": "Entfernt",
+    "changed": "Geändert",
+    "unchanged": "Unverändert",
+    "preview": "Änderungsvorschau",
+    "oldValue": "Vorher",
+    "newValue": "Nachher",
+    "noRecords": "Keine Datensätze dieser Art.",
+    "moreCells": "{count} weitere geänderte Zellen stehen im JSON-Bericht.",
+    "previewLimit": "Die Vorschau zeigt die ersten {shown} von {total} Datensätzen. Der JSON-Bericht enthält alle.",
+    "report": "Vollständiger JSON-Bericht",
+    "copyError": "Kopieren fehlgeschlagen. Speichern Sie den JSON-Bericht über Herunterladen.",
+    "errors": {
+      "empty": "Fügen Sie diesen Datenstand ein oder laden Sie das Beispiel.",
+      "textLimit": "Dieser Datenstand überschreitet {chars} UTF-16-Codeeinheiten.",
+      "syntax": "Prüfen Sie, ob Anführungszeichen fehlen oder hinter einem schließenden Anführungszeichen unerwarteter Text steht.",
+      "shape": "Verwenden Sie eindeutige, nicht leere Spaltennamen und gleich viele Zellen pro Datensatz. Prüfen Sie das Trennzeichen.",
+      "tableLimit": "Dieser Datenstand überschreitet {rows} Datensätze oder {columns} Spalten.",
+      "headers": "Der neuere Datenstand muss dieselben Spaltennamen wie der frühere haben.",
+      "selection": "Wählen Sie mindestens eine Schlüsselspalte.",
+      "emptyKey": "Im Feld „{snapshot}“ hat Datensatz {row} eine leere Schlüsselzelle.",
+      "duplicateKey": "Im Feld „{snapshot}“ haben die Datensätze {first} und {row} denselben Schlüssel. Korrigieren Sie die Daten oder wählen Sie weitere Schlüsselspalten."
+    }
+  }
+}

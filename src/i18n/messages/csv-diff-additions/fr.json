@@ -1,0 +1,70 @@
+{
+  "tools": {
+    "csv-diff": {
+      "name": "Comparateur d’exports CSV",
+      "description": "Comparez deux exports CSV ou TSV pour repérer les lignes ajoutées, supprimées et modifiées.",
+      "introduction": "Contrôlez un inventaire, une liste de clients ou un export de base de données par rapport à une version antérieure avant un import ou un rapprochement. Une ou plusieurs colonnes permettent d’identifier les lignes même si leur ordre a changé.",
+      "usage": [
+        "Collez les deux exports dans Version antérieure et Version récente, ou choisissez Charger un exemple.",
+        "Choisissez le Séparateur puis sélectionnez Lire les en-têtes. Dans Colonnes clés, cochez celles qui identifient chaque ligne de façon unique. L’exemple utilise sku et warehouse.",
+        "Sélectionnez Comparer les versions. Choisissez un type dans Aperçu des changements ou utilisez Copier ou Télécharger pour obtenir le rapport JSON complet. Sélectionnez Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment les lignes sont-elles associées ?",
+          "answer": "Les valeurs de toutes les colonnes clés doivent correspondre exactement. La casse, les espaces et les zéros initiaux comptent. Une cellule clé vide ou une clé en double interrompt la comparaison et indique les lignes de données concernées. Elles sont numérotées à partir de 1 après l’en-tête, en ignorant les lignes entièrement vides."
+        },
+        {
+          "question": "Les lignes ou les colonnes peuvent-elles être dans un autre ordre ?",
+          "answer": "Oui. Les exports doivent utiliser le même séparateur et le même ensemble d’en-têtes distincts et non vides. Les champs entre guillemets peuvent contenir des séparateurs ou des sauts de ligne. Une version réduite à ses en-têtes compte pour zéro ligne de données."
+        },
+        {
+          "question": "Que contient le rapport JSON ?",
+          "answer": "Les lignes ajoutées et supprimées incluent leur clé et toutes leurs valeurs dans l’ordre des en-têtes de la version antérieure. Chaque cellule modifiée indique l’ancienne et la nouvelle valeur ainsi que columnIndex, son indice à partir de zéro dans columns. Le rapport compte aussi les lignes inchangées et conserve les textes complets."
+        }
+      ],
+      "meta": {
+        "title": "Comparateur d’exports CSV et de lignes de données",
+        "description": "Comparez des exports CSV ou TSV par colonnes clés. Examinez les ajouts, suppressions et valeurs modifiées, puis exportez un rapport JSON dans le navigateur.",
+        "keywords": "comparateur CSV, différences CSV, comparaison TSV, clé composite, lignes modifiées, rapprochement de données"
+      }
+    }
+  },
+  "csvDiff": {
+    "before": "Version antérieure",
+    "after": "Version récente",
+    "delimiter": "Séparateur",
+    "comma": "Virgule (,)",
+    "semicolon": "Point-virgule (;)",
+    "tab": "Tabulation (TSV)",
+    "read": "Lire les en-têtes",
+    "compare": "Comparer les versions",
+    "keyColumns": "Colonnes clés",
+    "keyHelp": "Cochez une ou plusieurs colonnes qui, ensemble, identifient chaque ligne. La première est présélectionnée.",
+    "limits": "Chaque version peut contenir jusqu’à {chars} unités UTF-16, {rows} lignes de données et {columns} colonnes.",
+    "emptyResult": "Lisez les deux en-têtes puis comparez les versions pour afficher les différences.",
+    "added": "Ajoutées",
+    "removed": "Supprimées",
+    "changed": "Modifiées",
+    "unchanged": "Inchangées",
+    "preview": "Aperçu des changements",
+    "oldValue": "Avant",
+    "newValue": "Après",
+    "noRecords": "Aucune ligne de ce type.",
+    "moreCells": "Le rapport JSON contient {count} autres cellules modifiées.",
+    "previewLimit": "Les {shown} premières lignes sur {total} sont affichées. Le rapport JSON les contient toutes.",
+    "report": "Rapport JSON complet",
+    "copyError": "La copie a échoué. Utilisez Télécharger pour enregistrer le rapport JSON.",
+    "errors": {
+      "empty": "Collez cette version ou chargez l’exemple.",
+      "textLimit": "Cette version dépasse {chars} unités UTF-16.",
+      "syntax": "Vérifiez si un guillemet fermant manque ou si du texte inattendu le suit.",
+      "shape": "Utilisez des en-têtes distincts et non vides et le même nombre de cellules par ligne de données. Vérifiez le séparateur.",
+      "tableLimit": "Cette version dépasse {rows} lignes de données ou {columns} colonnes.",
+      "headers": "La version récente doit avoir les mêmes en-têtes que la version antérieure.",
+      "selection": "Sélectionnez au moins une colonne clé.",
+      "emptyKey": "Dans « {snapshot} », la ligne de données {row} contient une cellule clé vide.",
+      "duplicateKey": "Dans « {snapshot} », les lignes de données {first} et {row} ont la même clé. Corrigez les données ou sélectionnez d’autres colonnes clés."
+    }
+  }
+}
