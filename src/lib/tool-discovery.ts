@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'hex-file-viewer': 'hexdump hex dump hex viewer binary file byte offset magic bytes ASCII 十六进制查看 二进制文件 文件头 字节偏移 魔数',
   'markdown-link-extractor': 'markdown links extract URL inventory audit image src href GitHub flavored Markdown GFM reference links Markdown 链接提取 批量抽取 图片地址 引用链接 文档链接清单',
   'compound-interest-calculator': 'compound interest savings future value periodic deposits investment projection 复利增长 复利计算 定期追加 储蓄 利息',
   'git-patch-stats': 'git diff diffstat numstat unified patch added deleted lines rename code review Git 补丁统计 代码行数 增删行 文件变更',

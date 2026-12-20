@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "hex-file-viewer": {
+      "name": "Visor hexadecimal de archivos",
+      "description": "Inspecciona los bytes de un archivo local en hexadecimal y como caracteres ASCII imprimibles.",
+      "introduction": "Comprueba la firma de un archivo, revisa bytes inesperados en su cabecera o inspecciona la posición indicada por un analizador. El navegador lee un bloque pequeño cada vez, así que puedes saltar a posiciones avanzadas sin cargar el archivo entero en memoria.",
+      "usage": [
+        "Selecciona Abrir archivo o Cargar ejemplo para ver el primer bloque.",
+        "Introduce una Posición en bytes y selecciona Ir a la posición. Usa Bloque anterior y Bloque siguiente para recorrer los bytes cercanos.",
+        "Usa Copiar o Descargar para guardar como texto el volcado hexadecimal visible. Selecciona Vaciar para cerrar el archivo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué posiciones puedo introducir?",
+          "answer": "Las posiciones en bytes se cuentan desde cero. Introduce un entero decimal con los dígitos 0–9 o un entero hexadecimal con el prefijo 0x, como 128 o 0x80. La última posición válida es el tamaño en bytes del archivo menos uno."
+        },
+        {
+          "question": "¿Qué significan los puntos en la columna ASCII?",
+          "answer": "Los bytes fuera del intervalo ASCII imprimible (20–7e en hexadecimal) aparecen como puntos. Un punto real corresponde al byte 2e. La columna hexadecimal conserva los valores originales, incluidos los bytes que forman caracteres UTF-8."
+        },
+        {
+          "question": "¿Cuántos datos contiene el volcado exportado?",
+          "answer": "Copiar y Descargar incluyen solo el bloque visible, de hasta 128 bytes. El navegador lee el archivo de forma local y el original se mantiene intacto. Después de ir a una posición concreta, los bloques próximos se calculan desde esa posición hasta llegar a un extremo del archivo."
+        }
+      ],
+      "meta": {
+        "title": "Visor hexadecimal para archivos binarios",
+        "description": "Revisa cabeceras y posiciones en bytes de archivos locales en hexadecimal y ASCII. Salta a posiciones decimales o hexadecimales y guarda el volcado visible como texto.",
+        "keywords": "visor hexadecimal, volcado hexadecimal, archivo binario, cabecera de archivo, posición en bytes, vista ASCII"
+      }
+    }
+  },
+  "hexFileViewer": {
+    "choose": "Abrir archivo",
+    "fileHint": "Sirve cualquier archivo no vacío. El navegador lee hasta {count} bytes cada vez.",
+    "size": "Tamaño del archivo: {bytes} bytes",
+    "offset": "Posición en bytes",
+    "offsetHint": "Empieza desde cero. Usa dígitos del 0 al 9 o el prefijo 0x para valores hexadecimales, como 0x80.",
+    "jump": "Ir a la posición",
+    "previous": "Bloque anterior",
+    "next": "Bloque siguiente",
+    "range": "Se muestran las posiciones de byte de {first} a {last}.",
+    "dump": "Volcado hexadecimal",
+    "dumpHint": "Cada fila muestra una posición hexadecimal, hasta ocho bytes y sus caracteres ASCII imprimibles.",
+    "scrollHint": "Desplázate horizontalmente para ver el resto de las columnas.",
+    "export": "Exportar volcado hexadecimal",
+    "empty": "Abre un archivo o carga el ejemplo para ver sus bytes.",
+    "reading": "Leyendo bytes…",
+    "errors": {
+      "empty": "El archivo está vacío. Selecciona uno que contenga al menos un byte.",
+      "offset": "Introduce un entero decimal no negativo o hexadecimal con el prefijo 0x dentro del intervalo admitido.",
+      "bounds": "La posición está en el final del archivo o más allá. Introduce una posición menor.",
+      "read": "No se pudieron leer los bytes seleccionados. Vuelve a abrir el archivo o elige otro."
+    }
+  }
+}

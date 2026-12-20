@@ -99,6 +99,7 @@ export const toolsConfig: ToolCategory[] = [
     ['bloom-filter-calculator', 'database'],
     ['git-patch-stats', 'file-diff'],
     ['compound-interest-calculator', 'trending-up'],
+    ['hex-file-viewer', 'binary'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

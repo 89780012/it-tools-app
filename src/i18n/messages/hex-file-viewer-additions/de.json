@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "hex-file-viewer": {
+      "name": "Hex-Viewer für Dateien",
+      "description": "Zeige die Bytes einer lokalen Datei hexadezimal und als druckbares ASCII an.",
+      "introduction": "Prüfe eine Dateisignatur, untersuche unerwartete Bytes im Dateikopf oder sieh an der von einem Parser gemeldeten Position nach. Der Browser liest jeweils nur einen kleinen Block. So kannst du auch in großen Dateien direkt zu einer Position springen.",
+      "usage": [
+        "Wähle Datei öffnen oder Beispiel laden, um den ersten Block anzuzeigen.",
+        "Gib einen Byte-Offset ein und wähle Zu Offset springen. Mit Vorheriger Block und Nächster Block siehst du die benachbarten Bytes.",
+        "Speichere den angezeigten Hexdump über Kopieren oder Herunterladen als Text. Wähle Leeren, um die Datei zu schließen."
+      ],
+      "faq": [
+        {
+          "question": "Welche Offsets kann ich eingeben?",
+          "answer": "Die Byte-Zählung beginnt bei null. Gib eine ganze Dezimalzahl mit den Ziffern 0–9 oder eine Hexadezimalzahl mit dem Präfix 0x ein, etwa 128 oder 0x80. Der letzte gültige Offset ist die Dateigröße in Bytes minus eins."
+        },
+        {
+          "question": "Was bedeuten die Punkte in der ASCII-Spalte?",
+          "answer": "Bytes außerhalb des druckbaren ASCII-Bereichs (hexadezimal 20–7e) erscheinen als Punkte. Ein tatsächlicher Punkt entspricht dem Byte 2e. Die Hex-Spalte enthält die ursprünglichen Werte, auch bei UTF-8-Zeichen aus mehreren Bytes."
+        },
+        {
+          "question": "Wie viele Daten enthält der Export?",
+          "answer": "Kopieren und Herunterladen übernehmen nur den angezeigten Block mit bis zu 128 Bytes. Der Browser liest die Datei lokal und verändert sie nicht. Nach einem Sprung werden die folgenden Blöcke ab der gewählten Position bis zum Dateirand berechnet."
+        }
+      ],
+      "meta": {
+        "title": "Hex-Viewer für Binärdateien",
+        "description": "Dateiköpfe und Byte-Positionen lokal in Hexadezimal und ASCII prüfen. Dezimale oder hexadezimale Offsets anspringen und den angezeigten Hexdump als Text speichern.",
+        "keywords": "Hex-Viewer, Hexdump, Binärdatei anzeigen, Dateikopf, Byte-Offset, ASCII-Vorschau"
+      }
+    }
+  },
+  "hexFileViewer": {
+    "choose": "Datei öffnen",
+    "fileHint": "Jede nicht leere Datei ist möglich. Der Browser liest bis zu {count} Bytes pro Block.",
+    "size": "Dateigröße: {bytes} Bytes",
+    "offset": "Byte-Offset",
+    "offsetHint": "Beginne bei null. Verwende die Ziffern 0–9 oder das Präfix 0x für Hexadezimalzahlen, etwa 0x80.",
+    "jump": "Zu Offset springen",
+    "previous": "Vorheriger Block",
+    "next": "Nächster Block",
+    "range": "Byte-Offsets {first} bis {last} werden angezeigt.",
+    "dump": "Hexdump",
+    "dumpHint": "Jede Zeile zeigt einen hexadezimalen Offset, bis zu acht Bytes und die zugehörigen druckbaren ASCII-Zeichen.",
+    "scrollHint": "Scrolle seitwärts, um die übrigen Spalten zu sehen.",
+    "export": "Hexdump exportieren",
+    "empty": "Öffne eine Datei oder lade das Beispiel, um die Bytes anzuzeigen.",
+    "reading": "Bytes werden gelesen …",
+    "errors": {
+      "empty": "Die Datei ist leer. Wähle eine Datei mit mindestens einem Byte.",
+      "offset": "Gib eine nicht negative ganze Dezimalzahl oder eine Hexadezimalzahl mit 0x im unterstützten Bereich ein.",
+      "bounds": "Der Offset liegt am oder hinter dem Dateiende. Gib einen kleineren Offset ein.",
+      "read": "Die gewählten Bytes konnten nicht gelesen werden. Öffne die Datei erneut oder wähle eine andere."
+    }
+  }
+}

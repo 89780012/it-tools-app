@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "hex-file-viewer": {
+      "name": "Hex File Viewer",
+      "description": "Inspect the bytes of a local file in hexadecimal and printable ASCII.",
+      "introduction": "Check a file signature, diagnose unexpected bytes in a header, or inspect the offset reported by a parser. The browser reads one small block at a time, so you can jump deep into a large file without loading the whole file into memory.",
+      "usage": [
+        "Select Open file or Load example to display the first block.",
+        "Enter a Byte offset and select Go to offset. Use Previous block and Next block to browse nearby bytes.",
+        "Use Copy or Download to save the displayed hex dump as text. Select Clear to close the file."
+      ],
+      "faq": [
+        {
+          "question": "Which offsets can I enter?",
+          "answer": "Byte offsets start at zero. Enter an integer in decimal using 0–9 or in hexadecimal with a 0x prefix, such as 128 or 0x80. The last valid offset is the file size in bytes minus one."
+        },
+        {
+          "question": "What do the dots in the ASCII column mean?",
+          "answer": "Each byte outside printable ASCII (hex 20–7e) is displayed as a dot. A literal dot is byte 2e. The hex column preserves the original byte values, including bytes that are part of UTF-8 characters."
+        },
+        {
+          "question": "How much data does the export contain?",
+          "answer": "Copy and Download include only the displayed block, up to 128 bytes. The file is read locally and remains unchanged. If you jump to a custom offset, subsequent blocks start from that position until you reach an edge of the file."
+        }
+      ],
+      "meta": {
+        "title": "Hex File Viewer for Binary Files",
+        "description": "Inspect local file headers and byte offsets with a hex and ASCII preview. Jump to decimal or hexadecimal offsets, and export the displayed hex dump as text.",
+        "keywords": "hex file viewer, hexdump, binary file viewer, file header, byte offset, ASCII preview"
+      }
+    }
+  },
+  "hexFileViewer": {
+    "choose": "Open file",
+    "fileHint": "Any nonempty file works. The browser reads up to {count} bytes at a time.",
+    "size": "File size: {bytes} bytes",
+    "offset": "Byte offset",
+    "offsetHint": "Start at zero. Use digits 0–9 or prefix hexadecimal with 0x, as in 0x80.",
+    "jump": "Go to offset",
+    "previous": "Previous block",
+    "next": "Next block",
+    "range": "Showing byte offsets {first} through {last}.",
+    "dump": "Hex dump",
+    "dumpHint": "Each row shows a hexadecimal offset, up to eight bytes and their printable ASCII.",
+    "scrollHint": "Scroll sideways to see the remaining columns.",
+    "export": "Hex dump export",
+    "empty": "Open a file or load the example to view its bytes.",
+    "reading": "Reading bytes…",
+    "errors": {
+      "empty": "The file is empty. Select a file that contains at least one byte.",
+      "offset": "Enter a nonnegative decimal or 0x-prefixed hexadecimal integer within the supported range.",
+      "bounds": "This offset is at or beyond the end of the file. Enter a smaller offset.",
+      "read": "Could not read the selected bytes. Open the file again or choose another one."
+    }
+  }
+}

@@ -31,6 +31,7 @@ const socialPreviewTools = new Set([
   'markdown-link-extractor',
   'json-canonicalizer',
   'csv-diff',
+  'hex-file-viewer',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

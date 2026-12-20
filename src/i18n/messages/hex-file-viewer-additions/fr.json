@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "hex-file-viewer": {
+      "name": "Visionneuse hexadécimale de fichiers",
+      "description": "Examinez les octets d’un fichier local en hexadécimal et en ASCII imprimable.",
+      "introduction": "Vérifiez la signature d’un fichier, repérez des octets inattendus dans un en-tête ou examinez la position signalée par un analyseur. Le navigateur lit un petit bloc à la fois, ce qui permet d’atteindre un emplacement précis dans un gros fichier sans charger l’ensemble en mémoire.",
+      "usage": [
+        "Sélectionnez Ouvrir un fichier ou Charger un exemple pour afficher le premier bloc.",
+        "Saisissez une Position en octets et sélectionnez Aller à la position. Utilisez Bloc précédent et Bloc suivant pour parcourir les octets voisins.",
+        "Utilisez Copier ou Télécharger pour enregistrer le relevé hexadécimal affiché sous forme de texte. Sélectionnez Vider pour fermer le fichier."
+      ],
+      "faq": [
+        {
+          "question": "Quelles positions puis-je saisir ?",
+          "answer": "La numérotation des octets commence à zéro. Saisissez un entier décimal avec les chiffres 0 à 9 ou un entier hexadécimal précédé de 0x, par exemple 128 ou 0x80. La dernière position valide vaut la taille du fichier en octets moins un."
+        },
+        {
+          "question": "Que signifient les points dans la colonne ASCII ?",
+          "answer": "Les octets hors de la plage ASCII imprimable (20–7e en hexadécimal) sont représentés par des points. Un véritable point correspond à l’octet 2e. La colonne hexadécimale conserve les valeurs d’origine, y compris les octets qui composent des caractères UTF-8."
+        },
+        {
+          "question": "Quelle quantité de données est exportée ?",
+          "answer": "Copier et Télécharger n’incluent que le bloc affiché, soit 128 octets au maximum. Le navigateur lit le fichier localement et ne le modifie pas. Après un saut, les blocs voisins sont calculés depuis la position choisie jusqu’au bord du fichier."
+        }
+      ],
+      "meta": {
+        "title": "Visionneuse hexadécimale de fichiers binaires",
+        "description": "Examinez les en-têtes et les positions d’octets d’un fichier local en hexadécimal et en ASCII. Accédez à une position décimale ou hexadécimale et exportez le relevé affiché.",
+        "keywords": "visionneuse hexadécimale, relevé hexadécimal, fichier binaire, en-tête de fichier, position en octets, aperçu ASCII"
+      }
+    }
+  },
+  "hexFileViewer": {
+    "choose": "Ouvrir un fichier",
+    "fileHint": "Tout fichier non vide convient. Le navigateur lit jusqu’à {count} octets à la fois.",
+    "size": "Taille du fichier : {bytes} octets",
+    "offset": "Position en octets",
+    "offsetHint": "Commencez à zéro. Utilisez les chiffres de 0 à 9 ou le préfixe 0x en hexadécimal, par exemple 0x80.",
+    "jump": "Aller à la position",
+    "previous": "Bloc précédent",
+    "next": "Bloc suivant",
+    "range": "Affichage des octets aux positions {first} à {last}.",
+    "dump": "Relevé hexadécimal",
+    "dumpHint": "Chaque ligne présente une position hexadécimale, jusqu’à huit octets et leurs caractères ASCII imprimables.",
+    "scrollHint": "Faites défiler horizontalement pour voir les autres colonnes.",
+    "export": "Exporter le relevé hexadécimal",
+    "empty": "Ouvrez un fichier ou chargez l’exemple pour afficher ses octets.",
+    "reading": "Lecture des octets…",
+    "errors": {
+      "empty": "Le fichier est vide. Sélectionnez un fichier contenant au moins un octet.",
+      "offset": "Saisissez un entier décimal positif ou nul, ou un entier hexadécimal précédé de 0x, dans la plage acceptée.",
+      "bounds": "La position est à la fin du fichier ou au-delà. Saisissez une position inférieure.",
+      "read": "Impossible de lire les octets sélectionnés. Rouvrez le fichier ou choisissez-en un autre."
+    }
+  }
+}

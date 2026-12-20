@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "hex-file-viewer": {
+      "name": "Visualizador hexadecimal de ficheiros",
+      "description": "Inspecione os bytes de um ficheiro local em hexadecimal e em ASCII imprimível.",
+      "introduction": "Verifique a assinatura de um ficheiro, examine bytes inesperados no cabeçalho ou consulte a posição indicada por um analisador. O navegador lê um pequeno bloco de cada vez, permitindo saltar para qualquer ponto de um ficheiro grande sem o carregar todo em memória.",
+      "usage": [
+        "Selecione Abrir ficheiro ou Carregar exemplo para ver o primeiro bloco.",
+        "Introduza uma Posição em bytes e selecione Ir para a posição. Use Bloco anterior e Bloco seguinte para navegar pelos bytes próximos.",
+        "Use Copiar ou Transferir para guardar em texto a listagem hexadecimal apresentada. Selecione Limpar para fechar o ficheiro."
+      ],
+      "faq": [
+        {
+          "question": "Que posições posso introduzir?",
+          "answer": "As posições começam em zero. Introduza um inteiro decimal com os algarismos de 0 a 9 ou um inteiro hexadecimal com o prefixo 0x, como 128 ou 0x80. A última posição válida é o tamanho do ficheiro em bytes menos um."
+        },
+        {
+          "question": "O que significam os pontos na coluna ASCII?",
+          "answer": "Os bytes fora do intervalo ASCII imprimível (20–7e em hexadecimal) aparecem como pontos. Um ponto literal corresponde ao byte 2e. A coluna hexadecimal preserva os valores originais, incluindo os bytes que compõem caracteres UTF-8."
+        },
+        {
+          "question": "Quantos dados são incluídos na exportação?",
+          "answer": "Copiar e Transferir incluem apenas o bloco apresentado, até 128 bytes. O ficheiro é lido localmente e mantém-se intacto. Depois de saltar para uma posição específica, os blocos próximos são calculados a partir desse ponto até uma extremidade do ficheiro."
+        }
+      ],
+      "meta": {
+        "title": "Visualizador hexadecimal de ficheiros binários",
+        "description": "Examine cabeçalhos e posições em bytes de ficheiros locais em hexadecimal e ASCII. Salte para posições decimais ou hexadecimais e exporte a listagem que está a ver.",
+        "keywords": "visualizador hexadecimal, listagem hexadecimal, ficheiro binário, cabeçalho de ficheiro, posição em bytes, pré-visualização ASCII"
+      }
+    }
+  },
+  "hexFileViewer": {
+    "choose": "Abrir ficheiro",
+    "fileHint": "Pode usar qualquer ficheiro não vazio. O navegador lê até {count} bytes de cada vez.",
+    "size": "Tamanho do ficheiro: {bytes} bytes",
+    "offset": "Posição em bytes",
+    "offsetHint": "Comece no zero. Use os algarismos de 0 a 9 ou o prefixo 0x para hexadecimal, por exemplo 0x80.",
+    "jump": "Ir para a posição",
+    "previous": "Bloco anterior",
+    "next": "Bloco seguinte",
+    "range": "A mostrar as posições em bytes de {first} a {last}.",
+    "dump": "Listagem hexadecimal",
+    "dumpHint": "Cada linha mostra uma posição hexadecimal, até oito bytes e os seus caracteres ASCII imprimíveis.",
+    "scrollHint": "Desloque na horizontal para ver as restantes colunas.",
+    "export": "Exportar listagem hexadecimal",
+    "empty": "Abra um ficheiro ou carregue o exemplo para ver os bytes.",
+    "reading": "A ler bytes…",
+    "errors": {
+      "empty": "O ficheiro está vazio. Selecione um ficheiro com pelo menos um byte.",
+      "offset": "Introduza um inteiro decimal não negativo ou hexadecimal com o prefixo 0x dentro do intervalo suportado.",
+      "bounds": "A posição está no fim do ficheiro ou para além dele. Introduza um valor inferior.",
+      "read": "Não foi possível ler os bytes selecionados. Volte a abrir o ficheiro ou escolha outro."
+    }
+  }
+}

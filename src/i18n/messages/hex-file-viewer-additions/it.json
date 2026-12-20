@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "hex-file-viewer": {
+      "name": "Visualizzatore esadecimale di file",
+      "description": "Esamina i byte di un file locale in esadecimale e in ASCII stampabile.",
+      "introduction": "Controlla la firma di un file, verifica i byte inattesi nell’intestazione o raggiungi una posizione segnalata da un parser. Il browser legge un piccolo blocco alla volta, così puoi consultare anche un file grande senza caricarlo interamente in memoria.",
+      "usage": [
+        "Seleziona Apri file o Carica esempio per visualizzare il primo blocco.",
+        "Inserisci un Offset in byte e seleziona Vai all’offset. Usa Blocco precedente e Blocco successivo per scorrere i byte vicini.",
+        "Usa Copia o Scarica per salvare come testo il dump esadecimale visualizzato. Seleziona Svuota per chiudere il file."
+      ],
+      "faq": [
+        {
+          "question": "Quali offset posso inserire?",
+          "answer": "Gli offset iniziano da zero. Inserisci un intero decimale con le cifre da 0 a 9 o un intero esadecimale con il prefisso 0x, ad esempio 128 oppure 0x80. L’ultimo offset valido corrisponde alla dimensione del file in byte meno uno."
+        },
+        {
+          "question": "Che cosa indicano i punti nella colonna ASCII?",
+          "answer": "I byte al di fuori dell’intervallo ASCII stampabile (20–7e in esadecimale) sono rappresentati da punti. Il punto effettivo è il byte 2e. La colonna esadecimale conserva i valori originali, compresi i byte che formano i caratteri UTF-8."
+        },
+        {
+          "question": "Quanti dati sono inclusi nell’esportazione?",
+          "answer": "Copia e Scarica includono solo il blocco mostrato, fino a 128 byte. Il file viene letto in locale e rimane invariato. Dopo un salto, i blocchi vicini partono dalla posizione scelta fino a raggiungere un’estremità del file."
+        }
+      ],
+      "meta": {
+        "title": "Visualizzatore esadecimale per file binari",
+        "description": "Controlla intestazioni e offset dei file locali in esadecimale e ASCII. Raggiungi offset decimali o esadecimali ed esporta il dump visualizzato come testo.",
+        "keywords": "visualizzatore esadecimale, dump esadecimale, file binario, intestazione file, offset in byte, anteprima ASCII"
+      }
+    }
+  },
+  "hexFileViewer": {
+    "choose": "Apri file",
+    "fileHint": "Va bene qualsiasi file non vuoto. Il browser legge fino a {count} byte alla volta.",
+    "size": "Dimensione del file: {bytes} byte",
+    "offset": "Offset in byte",
+    "offsetHint": "Parti da zero. Usa le cifre da 0 a 9 o il prefisso 0x per i valori esadecimali, come 0x80.",
+    "jump": "Vai all’offset",
+    "previous": "Blocco precedente",
+    "next": "Blocco successivo",
+    "range": "Offset in byte visualizzati da {first} a {last}.",
+    "dump": "Dump esadecimale",
+    "dumpHint": "Ogni riga mostra un offset esadecimale, fino a otto byte e i relativi caratteri ASCII stampabili.",
+    "scrollHint": "Scorri in orizzontale per vedere le colonne rimanenti.",
+    "export": "Esporta dump esadecimale",
+    "empty": "Apri un file o carica l’esempio per visualizzarne i byte.",
+    "reading": "Lettura dei byte…",
+    "errors": {
+      "empty": "Il file è vuoto. Seleziona un file con almeno un byte.",
+      "offset": "Inserisci un intero decimale non negativo o un intero esadecimale con il prefisso 0x nell’intervallo supportato.",
+      "bounds": "L’offset è alla fine del file o oltre. Inserisci un offset inferiore.",
+      "read": "Impossibile leggere i byte selezionati. Riapri il file o scegline un altro."
+    }
+  }
+}
