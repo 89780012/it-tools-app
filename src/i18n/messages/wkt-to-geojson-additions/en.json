@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "WKT to GeoJSON Converter",
+      "description": "Convert WKT points, lines, polygons and collections to GeoJSON in your browser.",
+      "introduction": "Paste the geometry text returned by a spatial database, such as PostGIS ST_AsText or ST_AsEWKT. Export the result to inspect it in a GIS editor or use it in a map application.",
+      "usage": [
+        "Paste one geometry into WKT geometry or select Load example.",
+        "Select Convert to check the input and see the geometry type and coordinate count above GeoJSON.",
+        "Select Copy or Download to save the geometry. Select Clear to empty the workspace."
+      ],
+      "faq": [
+        {
+          "question": "Which coordinate system should I use?",
+          "answer": "Use WGS 84 decimal degrees, with longitude first and latitude second. Plain WKT and the optional SRID=4326; prefix are accepted. Reproject data from other coordinate systems before pasting it."
+        },
+        {
+          "question": "What does the export contain?",
+          "answer": "The export is a GeoJSON geometry without a Feature wrapper or properties. Polygon rings are oriented counterclockwise for exteriors and clockwise for holes where an orientation can be determined. Check topology and split geometries at the antimeridian before conversion if needed."
+        },
+        {
+          "question": "Which WKT inputs work?",
+          "answer": "Use a nonempty 2D Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon or GeometryCollection. The converter accepts up to 5,000 coordinate pairs and 16 geometry levels. Curves, EMPTY geometries and Z or M ordinates are unsupported."
+        }
+      ],
+      "meta": {
+        "title": "WKT to GeoJSON Converter for 2D Geometries",
+        "description": "Paste 2D WKT or EWKT from a spatial database. Check longitude, latitude and polygon rings, then copy or download the GeoJSON geometry.",
+        "keywords": "WKT to GeoJSON, Well-Known Text converter, PostGIS WKT, EWKT, SRID 4326, GIS geometry"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "WKT geometry",
+    "hint": "Use longitude and latitude in WGS 84 decimal degrees. Separate the two numbers with a space.",
+    "convert": "Convert",
+    "output": "GeoJSON",
+    "empty": "The converted geometry will appear here.",
+    "converted": "Coordinate pairs: {positions} ·",
+    "location": "Line {line}, column {column}.",
+    "errors": {
+      "required": "Enter a WKT geometry.",
+      "textLimit": "Use at most {limit} UTF-16 code units.",
+      "syntax": "Check parentheses, commas and spaces between coordinates. Paste a single geometry.",
+      "type": "Use Point, LineString, Polygon, their Multi variants, or GeometryCollection.",
+      "srid": "Use WGS 84 coordinates with no SRID prefix or with SRID=4326;.",
+      "dimensions": "Use exactly two ordinates per position. Remove Z and M dimensions from the source.",
+      "empty": "Use a nonempty geometry and remove any EMPTY members.",
+      "coordinates": "Enter finite longitude and latitude, within ±180° and ±90° respectively.",
+      "shortLine": "A line needs at least two coordinate pairs.",
+      "shortRing": "A polygon ring needs at least four coordinate pairs, including its closing pair.",
+      "openRing": "A polygon ring must end at its starting coordinates.",
+      "positionLimit": "Use at most {positions} coordinate pairs.",
+      "depthLimit": "Use at most {depth} geometry levels."
+    }
+  }
+}

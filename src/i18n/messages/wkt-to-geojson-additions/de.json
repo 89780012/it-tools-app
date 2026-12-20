@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "WKT-zu-GeoJSON-Konverter",
+      "description": "Wandle WKT-Punkte, Linien, Polygone und Geometriesammlungen im Browser in GeoJSON um.",
+      "introduction": "Füge den Geometrietext aus einer Geodatenbank ein, etwa das Ergebnis von ST_AsText oder ST_AsEWKT in PostGIS. Exportiere die Geometrie zur Prüfung in einem GIS-Editor oder zur Verwendung in einer Kartenanwendung.",
+      "usage": [
+        "Füge eine Geometrie in WKT-Geometrie ein oder wähle Beispiel laden.",
+        "Wähle Konvertieren, um die Eingabe zu prüfen. Über GeoJSON erscheinen der Geometrietyp und die Zahl der Koordinatenpaare.",
+        "Wähle Kopieren oder Herunterladen, um die Geometrie zu sichern. Mit Leeren entfernst du Eingabe und Ergebnis."
+      ],
+      "faq": [
+        {
+          "question": "Welches Koordinatenreferenzsystem soll ich verwenden?",
+          "answer": "Verwende WGS 84 in Dezimalgrad, zuerst den Längengrad und dann den Breitengrad. Einfaches WKT und das optionale Präfix SRID=4326; werden akzeptiert. Transformiere Daten aus anderen Koordinatensystemen vorher."
+        },
+        {
+          "question": "Was enthält der Export?",
+          "answer": "Der Export enthält eine GeoJSON-Geometrie ohne umschließendes Feature-Objekt oder Eigenschaften. Wenn sich die Orientierung bestimmen lässt, laufen Außenringe gegen den Uhrzeigersinn und Innenringe im Uhrzeigersinn. Prüfe bei Bedarf die Topologie und teile Geometrien vorab am Antimeridian."
+        },
+        {
+          "question": "Welche WKT-Eingaben sind möglich?",
+          "answer": "Verwende nicht leere 2D-Geometrien der Typen Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon oder GeometryCollection. Möglich sind bis zu 5.000 Koordinatenpaare und 16 Geometrieebenen. Kurven, EMPTY-Geometrien und Z- oder M-Werte werden nicht unterstützt."
+        }
+      ],
+      "meta": {
+        "title": "WKT in GeoJSON umwandeln für 2D-Geometrien",
+        "description": "Füge 2D-WKT oder EWKT aus einer Geodatenbank ein. Prüfe Längen- und Breitengrade sowie Polygonringe und kopiere oder lade die GeoJSON-Geometrie herunter.",
+        "keywords": "WKT in GeoJSON umwandeln, WKT-Konverter, PostGIS-Geometrie, EWKT, SRID 4326, GIS"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "WKT-Geometrie",
+    "hint": "Verwende WGS 84 in Dezimalgrad. Trenne Längen- und Breitengrad in dieser Reihenfolge mit einem Leerzeichen.",
+    "convert": "Konvertieren",
+    "output": "GeoJSON",
+    "empty": "Hier erscheint die konvertierte Geometrie.",
+    "converted": "{positions} Koordinatenpaare ·",
+    "location": "Zeile {line}, Spalte {column}.",
+    "errors": {
+      "required": "Gib eine WKT-Geometrie ein.",
+      "textLimit": "Verwende höchstens {limit} UTF-16-Codeeinheiten.",
+      "syntax": "Prüfe Klammern, Kommas und Leerzeichen zwischen Koordinaten. Füge nur eine Geometrie ein.",
+      "type": "Verwende Point, LineString, Polygon, deren Multi-Varianten oder GeometryCollection.",
+      "srid": "Verwende WGS-84-Koordinaten ohne SRID-Präfix oder mit SRID=4326;.",
+      "dimensions": "Gib genau zwei Werte je Position an. Entferne Z- und M-Dimensionen aus den Quelldaten.",
+      "empty": "Verwende eine nicht leere Geometrie und entferne alle EMPTY-Elemente.",
+      "coordinates": "Erforderlich sind endliche Werte für den Längengrad (±180°) und den Breitengrad (±90°).",
+      "shortLine": "Eine Linie braucht mindestens zwei Koordinatenpaare.",
+      "shortRing": "Ein Polygonring braucht mindestens vier Koordinatenpaare einschließlich des Schlusspunkts.",
+      "openRing": "Erstes und letztes Koordinatenpaar eines Polygonrings müssen übereinstimmen.",
+      "positionLimit": "Verwende höchstens {positions} Koordinatenpaare.",
+      "depthLimit": "Verwende höchstens {depth} Geometrieebenen."
+    }
+  }
+}

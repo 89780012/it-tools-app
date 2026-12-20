@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "Convertisseur WKT vers GeoJSON",
+      "description": "Convertissez des points, des lignes, des polygones et des collections WKT en GeoJSON dans votre navigateur.",
+      "introduction": "Collez le texte d’une géométrie issue d’une base de données spatiale, par exemple le résultat de ST_AsText ou de ST_AsEWKT dans PostGIS. Exportez la géométrie pour l’examiner dans un éditeur SIG ou l’intégrer à une application cartographique.",
+      "usage": [
+        "Collez une seule géométrie dans Géométrie WKT ou choisissez Charger un exemple.",
+        "Sélectionnez Convertir pour contrôler la saisie. Le type de géométrie et le nombre de paires de coordonnées s’affichent au-dessus de GeoJSON.",
+        "Sélectionnez Copier ou Télécharger pour enregistrer la géométrie. Choisissez Vider pour effacer la saisie et le résultat."
+      ],
+      "faq": [
+        {
+          "question": "Quel système de coordonnées dois-je utiliser ?",
+          "answer": "Utilisez des degrés décimaux en WGS 84, longitude puis latitude. Le WKT simple et le préfixe facultatif SRID=4326; sont acceptés. Reprojetez les données issues d’un autre système avant de les coller."
+        },
+        {
+          "question": "Que contient l’export ?",
+          "answer": "L’export contient une géométrie GeoJSON sans objet Feature ni propriétés. Si leur orientation peut être déterminée, les anneaux extérieurs sont orientés dans le sens inverse des aiguilles d’une montre, et les anneaux intérieurs dans le sens des aiguilles d’une montre. Vérifiez la topologie et découpez au besoin les géométries à l’antiméridien avant la conversion."
+        },
+        {
+          "question": "Quels types de WKT puis-je utiliser ?",
+          "answer": "Les géométries 2D non vides de type Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon ou GeometryCollection sont acceptées, dans la limite de 5 000 paires de coordonnées et de 16 niveaux de géométrie. Les courbes, les géométries EMPTY et les dimensions Z ou M sont exclues."
+        }
+      ],
+      "meta": {
+        "title": "Conversion de géométries 2D de WKT vers GeoJSON",
+        "description": "Collez du WKT ou de l’EWKT 2D issu d’une base spatiale. Vérifiez les longitudes, les latitudes et les anneaux de polygone, puis exportez le GeoJSON.",
+        "keywords": "conversion WKT GeoJSON, géométrie PostGIS, texte WKT, EWKT, SRID 4326, géométrie SIG"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "Géométrie WKT",
+    "hint": "Utilisez des degrés décimaux en WGS 84. Indiquez la longitude puis la latitude et séparez les valeurs par un espace.",
+    "convert": "Convertir",
+    "output": "GeoJSON",
+    "empty": "La géométrie convertie s’affichera ici.",
+    "converted": "{positions} paires de coordonnées ·",
+    "location": "Ligne {line}, colonne {column}.",
+    "errors": {
+      "required": "Saisissez une géométrie WKT.",
+      "textLimit": "Utilisez au plus {limit} unités de code UTF-16.",
+      "syntax": "Vérifiez les parenthèses, les virgules et les espaces entre les coordonnées. Collez une seule géométrie.",
+      "type": "Utilisez Point, LineString, Polygon, leurs variantes Multi ou GeometryCollection.",
+      "srid": "Utilisez des coordonnées WGS 84 sans préfixe SRID ou avec SRID=4326;.",
+      "dimensions": "Indiquez exactement deux valeurs par position. Supprimez les dimensions Z et M des données d’origine.",
+      "empty": "Utilisez une géométrie non vide et supprimez les éléments EMPTY.",
+      "coordinates": "La longitude et la latitude doivent être finies et comprises respectivement entre ±180° et ±90°.",
+      "shortLine": "Il faut au moins deux paires de coordonnées pour une ligne.",
+      "shortRing": "Un anneau de polygone nécessite au moins quatre paires de coordonnées, fermeture comprise.",
+      "openRing": "La dernière paire de coordonnées d’un anneau doit être identique à la première.",
+      "positionLimit": "Utilisez au plus {positions} paires de coordonnées.",
+      "depthLimit": "Utilisez au plus {depth} niveaux de géométrie."
+    }
+  }
+}

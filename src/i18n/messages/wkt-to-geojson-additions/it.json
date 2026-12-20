@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "Convertitore da WKT a GeoJSON",
+      "description": "Converti punti, linee, poligoni e collezioni WKT in GeoJSON nel browser.",
+      "introduction": "Incolla il testo di una geometria restituita da un database spaziale, per esempio da ST_AsText o ST_AsEWKT in PostGIS. Esporta il risultato per esaminarlo in un editor GIS o usarlo in un’applicazione cartografica.",
+      "usage": [
+        "Incolla una geometria in Geometria WKT o seleziona Carica esempio.",
+        "Seleziona Converti per verificare l’input. Il tipo di geometria e il numero di coppie di coordinate appaiono sopra GeoJSON.",
+        "Seleziona Copia o Scarica per salvare la geometria. Usa Svuota per eliminare l’input e il risultato."
+      ],
+      "faq": [
+        {
+          "question": "Quale sistema di coordinate devo usare?",
+          "answer": "Usa gradi decimali WGS 84, con la longitudine prima della latitudine. Puoi usare WKT semplice o il prefisso facoltativo SRID=4326;. Riproietta i dati di altri sistemi prima di incollarli."
+        },
+        {
+          "question": "Che cosa contiene il file esportato?",
+          "answer": "Contiene una geometria GeoJSON senza un oggetto Feature e senza proprietà. Quando l’orientamento si può determinare, gli anelli esterni sono antiorari e quelli interni orari. Verifica la topologia e, se necessario, suddividi le geometrie lungo l’antimeridiano prima di convertirle."
+        },
+        {
+          "question": "Quali geometrie WKT posso usare?",
+          "answer": "Sono supportate geometrie 2D non vuote di tipo Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon o GeometryCollection, fino a 5.000 coppie di coordinate e 16 livelli di geometria. Sono escluse le curve, le geometrie EMPTY e le dimensioni Z e M."
+        }
+      ],
+      "meta": {
+        "title": "Convertitore da WKT a GeoJSON per geometrie 2D",
+        "description": "Incolla WKT o EWKT 2D da un database spaziale. Verifica longitudine, latitudine e anelli dei poligoni, poi copia o scarica la geometria GeoJSON.",
+        "keywords": "conversione WKT GeoJSON, geometria PostGIS, testo WKT, EWKT, SRID 4326, geometria GIS"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "Geometria WKT",
+    "hint": "Usa i gradi decimali WGS 84. Inserisci la longitudine e poi la latitudine, separate da uno spazio.",
+    "convert": "Converti",
+    "output": "GeoJSON",
+    "empty": "La geometria convertita verrà visualizzata qui.",
+    "converted": "{positions} coppie di coordinate ·",
+    "location": "Riga {line}, colonna {column}.",
+    "errors": {
+      "required": "Inserisci una geometria WKT.",
+      "textLimit": "Usa al massimo {limit} unità di codice UTF-16.",
+      "syntax": "Controlla le parentesi, le virgole e gli spazi tra le coordinate. Incolla una sola geometria.",
+      "type": "Usa Point, LineString, Polygon, le rispettive varianti Multi o GeometryCollection.",
+      "srid": "Usa coordinate WGS 84 con il prefisso SRID=4326; oppure senza prefisso SRID.",
+      "dimensions": "Inserisci esattamente due valori per posizione. Rimuovi le dimensioni Z e M dai dati originali.",
+      "empty": "Usa una geometria non vuota e rimuovi tutti gli elementi EMPTY.",
+      "coordinates": "Usa valori finiti tra ±180° per la longitudine e ±90° per la latitudine.",
+      "shortLine": "Per una linea servono almeno due coppie di coordinate.",
+      "shortRing": "Un anello di poligono richiede almeno quattro coppie di coordinate, compresa quella di chiusura.",
+      "openRing": "La prima e l’ultima coppia di coordinate di un anello devono coincidere.",
+      "positionLimit": "Usa al massimo {positions} coppie di coordinate.",
+      "depthLimit": "Usa al massimo {depth} livelli di geometria."
+    }
+  }
+}

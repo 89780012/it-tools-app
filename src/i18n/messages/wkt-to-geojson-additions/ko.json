@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "WKT를 GeoJSON으로 변환",
+      "description": "브라우저에서 WKT 점, 선, 폴리곤, 지오메트리 컬렉션을 GeoJSON으로 변환합니다.",
+      "introduction": "PostGIS의 ST_AsText 또는 ST_AsEWKT처럼 공간 데이터베이스에서 반환한 지오메트리 텍스트를 붙여 넣으세요. 변환 결과를 내보내 GIS 편집기에서 확인하거나 지도 애플리케이션에서 사용할 수 있습니다.",
+      "usage": [
+        "‘WKT 지오메트리’에 지오메트리 하나를 붙여 넣거나 ‘예제 불러오기’를 선택하세요.",
+        "‘변환’을 선택하세요. ‘GeoJSON’ 위에 지오메트리 유형과 좌표 쌍 개수가 표시됩니다.",
+        "‘복사’ 또는 ‘다운로드’를 선택해 지오메트리를 저장하세요. ‘비우기’를 선택하면 입력과 결과가 지워집니다."
+      ],
+      "faq": [
+        {
+          "question": "어떤 좌표계를 사용해야 하나요?",
+          "answer": "WGS 84 십진 도 단위로 경도, 위도 순서로 입력하세요. 일반 WKT와 SRID=4326; 접두사가 붙은 WKT를 사용할 수 있습니다. 다른 좌표계의 데이터는 붙여 넣기 전에 재투영하세요."
+        },
+        {
+          "question": "내보낸 결과에는 무엇이 들어 있나요?",
+          "answer": "GeoJSON 지오메트리 객체를 내보냅니다. Feature 객체나 속성은 포함되지 않습니다. 방향을 판단할 수 있다면 바깥쪽 링은 반시계 방향으로, 안쪽 링은 시계 방향으로 정렬합니다. 필요하면 변환 전에 위상을 검사하고 대척 자오선에서 지오메트리를 분할하세요."
+        },
+        {
+          "question": "어떤 WKT를 사용할 수 있나요?",
+          "answer": "비어 있지 않은 2차원 Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon, GeometryCollection을 지원합니다. 좌표는 최대 5,000쌍, 지오메트리는 최대 16단계까지 허용됩니다. 곡선, EMPTY 지오메트리, Z 또는 M 차원은 지원하지 않습니다."
+        }
+      ],
+      "meta": {
+        "title": "2차원 WKT를 GeoJSON으로 변환하는 도구",
+        "description": "공간 데이터베이스의 2차원 WKT 또는 EWKT를 붙여 넣으세요. 경도, 위도와 폴리곤의 링을 확인한 뒤 GeoJSON을 복사하거나 다운로드할 수 있습니다.",
+        "keywords": "WKT GeoJSON 변환, WKT 변환기, PostGIS 지오메트리, EWKT, SRID 4326, GIS"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "WKT 지오메트리",
+    "hint": "WGS 84 십진 도 단위를 사용하세요. 경도와 위도를 순서대로 입력하고 두 값은 공백으로 구분하세요.",
+    "convert": "변환",
+    "output": "GeoJSON",
+    "empty": "변환된 지오메트리가 여기에 표시됩니다.",
+    "converted": "좌표 {positions}쌍 ·",
+    "location": "{line}행 {column}열.",
+    "errors": {
+      "required": "WKT 지오메트리를 입력하세요.",
+      "textLimit": "UTF-16 코드 단위로 {limit}개까지 입력하세요.",
+      "syntax": "괄호, 쉼표 및 좌표 사이의 공백을 확인하세요. 지오메트리를 하나만 붙여 넣으세요.",
+      "type": "Point, LineString, Polygon, 해당 Multi 유형 또는 GeometryCollection을 사용하세요.",
+      "srid": "WGS 84 좌표를 입력하고 SRID 접두사는 생략하거나 SRID=4326;을 사용하세요.",
+      "dimensions": "위치마다 값이 정확히 두 개 있어야 합니다. 원본에서 Z 및 M 차원을 제거하세요.",
+      "empty": "비어 있지 않은 지오메트리를 사용하고 EMPTY 요소를 모두 제거하세요.",
+      "coordinates": "경도는 ±180°, 위도는 ±90° 범위의 유한한 값이어야 합니다.",
+      "shortLine": "선에는 좌표가 두 쌍 이상 필요합니다.",
+      "shortRing": "폴리곤의 링에는 닫는 점을 포함해 좌표가 네 쌍 이상 필요합니다.",
+      "openRing": "폴리곤 링의 처음과 끝 좌표가 같아야 합니다.",
+      "positionLimit": "좌표는 {positions}쌍까지 입력하세요.",
+      "depthLimit": "지오메트리는 {depth}단계까지만 중첩할 수 있습니다."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "WKT 转 GeoJSON",
+      "description": "在浏览器中将 WKT 点、线、面和几何集合转换为 GeoJSON。",
+      "introduction": "从空间数据库复制几何文本，例如 PostGIS 的 ST_AsText 或 ST_AsEWKT 查询结果。转换后可以在 GIS 编辑器中查看，也可以将结果用于地图应用。",
+      "usage": [
+        "在「WKT 几何」中粘贴一个几何对象，或选择「载入示例」。",
+        "选择「转换」，检查输入，并在「GeoJSON」上方查看几何类型和坐标对数。",
+        "选择「复制」或「下载」保存几何对象。选择「清空」可清除输入和结果。"
+      ],
+      "faq": [
+        {
+          "question": "应使用哪种坐标系？",
+          "answer": "请使用 WGS 84 十进制度，先输入经度，再输入纬度。可粘贴普通 WKT，也可加上 SRID=4326; 前缀。其他坐标系的数据请先进行坐标转换。"
+        },
+        {
+          "question": "导出的 GeoJSON 包含什么？",
+          "answer": "导出的是 GeoJSON 几何对象，不带 Feature 包装或属性。在能确定方向时，外环调整为逆时针，内环调整为顺时针。必要时请先检查拓扑，并沿反经线切分几何。"
+        },
+        {
+          "question": "支持哪些 WKT 输入？",
+          "answer": "支持非空二维 Point、LineString、Polygon、MultiPoint、MultiLineString、MultiPolygon 和 GeometryCollection，最多 5,000 对坐标、16 层几何对象。不支持曲线、EMPTY 几何以及 Z 或 M 维度。"
+        }
+      ],
+      "meta": {
+        "title": "WKT 转 GeoJSON 工具｜转换二维几何",
+        "description": "粘贴空间数据库导出的二维 WKT 或 EWKT，检查经纬度及多边形闭环，复制或下载 GeoJSON 几何对象。",
+        "keywords": "WKT 转 GeoJSON, WKT 转换, 空间数据库, PostGIS 几何, EWKT, SRID 4326, 经纬度"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "WKT 几何",
+    "hint": "使用 WGS 84 十进制度，按经度、纬度顺序输入，两个数字用空格隔开。",
+    "convert": "转换",
+    "output": "GeoJSON",
+    "empty": "转换后的几何对象将显示在这里。",
+    "converted": "坐标对数：{positions} ·",
+    "location": "第 {line} 行，第 {column} 列。",
+    "errors": {
+      "required": "请输入 WKT 几何。",
+      "textLimit": "最多可输入 {limit} 个 UTF-16 代码单元。",
+      "syntax": "请检查括号、逗号和坐标之间的空格，并且只粘贴一个几何对象。",
+      "type": "请使用 Point、LineString、Polygon、对应的 Multi 类型或 GeometryCollection。",
+      "srid": "请使用 WGS 84 坐标，省略 SRID 前缀或使用 SRID=4326;。",
+      "dimensions": "每个位置必须恰好有两个坐标值。请先从源数据中移除 Z 和 M 维度。",
+      "empty": "请使用非空几何，并移除所有 EMPTY 成员。",
+      "coordinates": "经度和纬度须为有限数值，范围分别为 ±180° 和 ±90°。",
+      "shortLine": "每条线至少需要两对坐标。",
+      "shortRing": "多边形的每个环至少需要四对坐标，包含闭合点。",
+      "openRing": "多边形环的起点和终点坐标必须相同。",
+      "positionLimit": "最多可使用 {positions} 对坐标。",
+      "depthLimit": "几何对象最多可嵌套 {depth} 层。"
+    }
+  }
+}

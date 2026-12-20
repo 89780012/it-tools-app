@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "wkt-to-geojson": {
+      "name": "WKT から GeoJSON への変換",
+      "description": "WKT の点、線、ポリゴン、ジオメトリコレクションをブラウザーで GeoJSON に変換します。",
+      "introduction": "PostGIS の ST_AsText や ST_AsEWKT など、空間データベースが返すジオメトリのテキストを貼り付けます。変換結果をエクスポートして、GIS エディターで確認したり地図アプリで利用したりできます。",
+      "usage": [
+        "「WKT ジオメトリ」にジオメトリを 1 件貼り付けるか、「サンプルを読み込む」を選びます。",
+        "「変換」を選びます。ジオメトリの種類と座標の組数が「GeoJSON」の上に表示されます。",
+        "「コピー」または「ダウンロード」でジオメトリを保存します。「クリア」で入力と結果を消去できます。"
+      ],
+      "faq": [
+        {
+          "question": "どの座標系を使えばよいですか？",
+          "answer": "WGS 84 の十進度で、経度、緯度の順に指定してください。通常の WKT または SRID=4326; プレフィックス付きの WKT を使用できます。他の座標系のデータは、貼り付ける前に変換してください。"
+        },
+        {
+          "question": "エクスポートには何が含まれますか？",
+          "answer": "GeoJSON のジオメトリオブジェクトを出力します。Feature オブジェクトや属性は付きません。向きを判定できる場合、外周は反時計回り、穴の境界は時計回りにそろえます。必要に応じて、変換前にトポロジーを確認し、反子午線でジオメトリを分割してください。"
+        },
+        {
+          "question": "どのような WKT を入力できますか？",
+          "answer": "空でない 2 次元の Point、LineString、Polygon、MultiPoint、MultiLineString、MultiPolygon、GeometryCollection に対応します。座標は最大 5,000 組、ジオメトリは最大 16 階層です。曲線、EMPTY ジオメトリ、Z や M の座標値には対応していません。"
+        }
+      ],
+      "meta": {
+        "title": "2 次元ジオメトリの WKT・GeoJSON 変換ツール",
+        "description": "空間データベースの 2 次元 WKT や EWKT を貼り付けて、経緯度とポリゴンのリングを確認し、GeoJSON をコピーまたはダウンロードできます。",
+        "keywords": "WKT GeoJSON 変換, WKT コンバーター, PostGIS ジオメトリ, EWKT, SRID 4326, GIS"
+      }
+    }
+  },
+  "wktToGeoJson": {
+    "source": "WKT ジオメトリ",
+    "hint": "WGS 84 の十進度を使い、経度、緯度の順に空白で区切って入力してください。",
+    "convert": "変換",
+    "output": "GeoJSON",
+    "empty": "変換したジオメトリがここに表示されます。",
+    "converted": "座標 {positions} 組 ·",
+    "location": "{line} 行目、{column} 列目。",
+    "errors": {
+      "required": "WKT ジオメトリを入力してください。",
+      "textLimit": "入力は UTF-16 コード単位で {limit} 以内にしてください。",
+      "syntax": "括弧、コンマ、座標間の空白を確認してください。貼り付けるジオメトリは 1 件です。",
+      "type": "Point、LineString、Polygon、それぞれの Multi 型、または GeometryCollection を使ってください。",
+      "srid": "WGS 84 の座標を SRID=4326; プレフィックス付き、または SRID プレフィックスなしで入力してください。",
+      "dimensions": "1 点につき座標値を 2 個指定してください。元データから Z と M の次元を取り除いてください。",
+      "empty": "空でないジオメトリを使い、EMPTY 要素を削除してください。",
+      "coordinates": "経度は ±180° 以内、緯度は ±90° 以内の有限値を入力してください。",
+      "shortLine": "線には少なくとも 2 組の座標が必要です。",
+      "shortRing": "ポリゴンのリングには、閉じる点を含めて 4 組以上の座標が必要です。",
+      "openRing": "ポリゴンのリングの始点と終点の座標を同じにしてください。",
+      "positionLimit": "座標は {positions} 組以内にしてください。",
+      "depthLimit": "ジオメトリは {depth} 階層以内にしてください。"
+    }
+  }
+}

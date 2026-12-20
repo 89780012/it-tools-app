@@ -100,6 +100,7 @@ export const toolsConfig: ToolCategory[] = [
     ['git-patch-stats', 'file-diff'],
     ['compound-interest-calculator', 'trending-up'],
     ['hex-file-viewer', 'binary'],
+    ['wkt-to-geojson', 'map-pin'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],
