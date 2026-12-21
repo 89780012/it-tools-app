@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "paper-sheet-layout-calculator": {
+      "name": "Calcolatore di disposizione su foglio",
+      "description": "Calcola quante etichette, biglietti o pezzi identici entrano in un foglio. Confronta due orientamenti con lo stesso margine e la stessa distanza.",
+      "introduction": "Stima la resa di ogni foglio prima di calcolare la carta necessaria per una tiratura o di preparare un lavoro di taglio.",
+      "usage": [
+        "Indica Larghezza del foglio, Altezza del foglio, le dimensioni del pezzo, Margine e Distanza in millimetri. Puoi anche scegliere Carica esempio per provare con un foglio A4.",
+        "Seleziona Calcola e confronta colonne, righe e numero totale di pezzi nei due orientamenti.",
+        "Seleziona Copia o Scarica per salvare il rapporto. Premi Svuota per eseguire un nuovo calcolo."
+      ],
+      "faq": [
+        {
+          "question": "Si possono mescolare pezzi ruotati e non ruotati sullo stesso foglio?",
+          "answer": "Ogni risultato utilizza una griglia regolare con un solo orientamento. Lo strumento confronta le dimensioni originali e la rotazione di tutti i pezzi di 90°. A parità di pezzi mostra l’orientamento originale."
+        },
+        {
+          "question": "Come considero i margini di stampa e l’abbondanza?",
+          "answer": "Il margine viene riservato su tutti e quattro i lati. La distanza separa solo i pezzi adiacenti ed è la stessa in orizzontale e in verticale. Se serve l’abbondanza, includila nelle dimensioni di ciascun pezzo."
+        }
+      ],
+      "meta": {
+        "title": "Calcolo della disposizione su foglio per etichette e biglietti",
+        "description": "Inserisci le dimensioni del foglio e dei pezzi in millimetri. Confronta le griglie, visualizza quella che contiene più pezzi ed esporta il rapporto JSON.",
+        "keywords": "disposizione su foglio, pezzi per foglio, imposizione di stampa, etichette per foglio, biglietti da visita, piano di taglio"
+      }
+    }
+  },
+  "paperSheetLayout": {
+    "fields": {
+      "sheetWidth": "Larghezza del foglio (mm)",
+      "sheetHeight": "Altezza del foglio (mm)",
+      "pieceWidth": "Larghezza del pezzo (mm)",
+      "pieceHeight": "Altezza del pezzo (mm)",
+      "margin": "Margine (mm)",
+      "gap": "Distanza (mm)"
+    },
+    "hint": "Usa i millimetri con al massimo due cifre decimali. Inserisci 0 se non occorrono margine o distanza.",
+    "calculate": "Calcola",
+    "comparison": "Pezzi per foglio per orientamento",
+    "orientation": "Orientamento",
+    "original": "Originale",
+    "rotated": "Ruotato di 90°",
+    "columns": "Colonne",
+    "rows": "Righe",
+    "count": "Totale",
+    "best": "L’orientamento «{orientation}» contiene più pezzi, con {count} per foglio.",
+    "noFit": "Nessuno dei due orientamenti consente di collocare un pezzo sul foglio.",
+    "empty": "Qui verranno mostrate le due disposizioni.",
+    "preview": "Anteprima della disposizione migliore",
+    "previewLimit": "L’anteprima è disponibile per disposizioni fino a {limit} pezzi.",
+    "report": "Rapporto di disposizione (JSON)",
+    "errors": {
+      "required": "Inserisci un valore nel campo evidenziato.",
+      "dimension": "Inserisci una dimensione tra 0,01 e {max} mm con un massimo di due cifre decimali.",
+      "spacing": "Inserisci un margine o una distanza tra 0 e {max} mm con un massimo di due cifre decimali.",
+      "marginTooLarge": "Il doppio del margine deve essere inferiore sia alla larghezza sia all’altezza del foglio."
+    }
+  }
+}

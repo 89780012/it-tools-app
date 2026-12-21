@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'paper-sheet-layout-calculator': 'paper imposition print yield labels stickers business cards cuts A4 pieces per sheet 纸张拼版 印刷拼版 每张纸排几个 标签排版 名片排版 裁切 张数',
   'graphql-formatter': 'GraphQL pretty print beautifier Schema Definition Language SDL query mutation subscription fragment GraphQL 美化 查询排版 模式定义 语法检查',
   'wkt-to-geojson': 'Well-Known Text EWKT PostGIS ST_AsText ST_AsEWKT geometry GIS GeoJSON WKT 转 GeoJSON 空间数据库 几何文本',
   'hex-file-viewer': 'hexdump hex dump hex viewer binary file byte offset magic bytes ASCII 十六进制查看 二进制文件 文件头 字节偏移 魔数',

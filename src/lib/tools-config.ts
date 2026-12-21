@@ -101,6 +101,7 @@ export const toolsConfig: ToolCategory[] = [
     ['compound-interest-calculator', 'trending-up'],
     ['hex-file-viewer', 'binary'],
     ['wkt-to-geojson', 'map-pin'],
+    ['paper-sheet-layout-calculator', 'grid-3x3'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

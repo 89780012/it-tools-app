@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "paper-sheet-layout-calculator": {
+      "name": "Calculateur de disposition sur feuille",
+      "description": "Calculez combien d’étiquettes, de cartes ou de pièces identiques tiennent sur une feuille. Comparez deux orientations à marge et espacement identiques.",
+      "introduction": "Estimez le nombre de pièces par feuille avant de prévoir la quantité de papier pour un tirage ou de préparer une découpe.",
+      "usage": [
+        "Renseignez Largeur de la feuille, Hauteur de la feuille, les dimensions de la pièce, Marge et Espacement en millimètres. Cliquez sur Charger un exemple pour essayer avec une feuille A4.",
+        "Cliquez sur Calculer et comparez les colonnes, les lignes et le nombre total de pièces pour chaque orientation.",
+        "Cliquez sur Copier ou Télécharger pour conserver le rapport de disposition. Utilisez Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Puis-je mélanger des pièces pivotées et non pivotées sur une feuille ?",
+          "answer": "Chaque résultat utilise une grille régulière avec une seule orientation. L’outil compare les dimensions d’origine et la rotation de toutes les pièces à 90°. À nombre égal, l’orientation d’origine est affichée."
+        },
+        {
+          "question": "Comment tenir compte des marges d’impression et du fond perdu ?",
+          "answer": "La marge est réservée sur les quatre côtés. L’espacement ne sépare que les pièces voisines et reste identique à l’horizontale et à la verticale. Si un fond perdu est nécessaire, incluez-le dans les dimensions de chaque pièce."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur de disposition pour étiquettes et cartes",
+        "description": "Saisissez les dimensions de la feuille et des pièces en millimètres. Comparez les orientations, visualisez celle qui contient le plus de pièces et exportez le rapport JSON.",
+        "keywords": "disposition sur feuille, pièces par feuille, imposition, étiquettes par feuille, mise en page de cartes, plan de découpe"
+      }
+    }
+  },
+  "paperSheetLayout": {
+    "fields": {
+      "sheetWidth": "Largeur de la feuille (mm)",
+      "sheetHeight": "Hauteur de la feuille (mm)",
+      "pieceWidth": "Largeur de la pièce (mm)",
+      "pieceHeight": "Hauteur de la pièce (mm)",
+      "margin": "Marge (mm)",
+      "gap": "Espacement (mm)"
+    },
+    "hint": "Utilisez des millimètres avec deux décimales au maximum. Saisissez 0 si vous n’avez pas besoin de marge ou d’espacement.",
+    "calculate": "Calculer",
+    "comparison": "Pièces par feuille selon l’orientation",
+    "orientation": "Orientation",
+    "original": "D’origine",
+    "rotated": "Rotation de 90°",
+    "columns": "Colonnes",
+    "rows": "Lignes",
+    "count": "Total",
+    "best": "« {orientation} » offre la meilleure disposition, avec {count} pièces par feuille.",
+    "noFit": "Aucune pièce ne tient sur la feuille, quelle que soit l’orientation.",
+    "empty": "Les deux dispositions apparaîtront ici.",
+    "preview": "Aperçu de la meilleure disposition",
+    "previewLimit": "L’aperçu est disponible jusqu’à {limit} pièces.",
+    "report": "Rapport de disposition (JSON)",
+    "errors": {
+      "required": "Saisissez une valeur dans le champ indiqué.",
+      "dimension": "Saisissez une dimension de 0,01 à {max} mm avec deux décimales au maximum.",
+      "spacing": "Saisissez une marge ou un espacement de 0 à {max} mm avec deux décimales au maximum.",
+      "marginTooLarge": "Le double de la marge doit être inférieur à la largeur et à la hauteur de la feuille."
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "paper-sheet-layout-calculator": {
+      "name": "Bogenlayout-Rechner",
+      "description": "Berechne, wie viele gleich große Etiketten, Karten oder Zuschnitte auf einen Bogen passen. Vergleiche zwei Ausrichtungen mit gleichem Rand und Abstand.",
+      "introduction": "Ermittle vor dem Druck oder Zuschnitt die Stückzahl pro Bogen, um den Papierbedarf abzuschätzen und eine Ausrichtung zu wählen.",
+      "usage": [
+        "Gib Bogenbreite, Bogenhöhe, die Maße der Stücke, Rand und Abstand in Millimetern ein. Alternativ kannst du mit Beispiel laden ein A4-Layout ausprobieren.",
+        "Wähle Berechnen und vergleiche Spalten, Zeilen und die Gesamtstückzahl je Ausrichtung.",
+        "Wähle Kopieren oder Herunterladen, um den Layoutbericht zu speichern. Mit Leeren startest du eine neue Berechnung."
+      ],
+      "faq": [
+        {
+          "question": "Kann ein Bogen gedrehte und ungedrehte Stücke enthalten?",
+          "answer": "Jedes Ergebnis verwendet ein regelmäßiges Raster in einer einheitlichen Ausrichtung. Verglichen werden die Originalmaße und eine Drehung aller Stücke um 90°. Bei gleicher Stückzahl wird die Originalausrichtung angezeigt."
+        },
+        {
+          "question": "Wie berücksichtige ich Druckränder und Beschnittzugabe?",
+          "answer": "Der Rand bleibt an allen vier Seiten frei. Der Abstand gilt nur zwischen benachbarten Stücken, waagerecht und senkrecht gleichermaßen. Rechne eine benötigte Beschnittzugabe in die Maße der einzelnen Stücke ein."
+        }
+      ],
+      "meta": {
+        "title": "Bogenlayout-Rechner für Etiketten und Karten",
+        "description": "Gib Bogen- und Stückmaße in Millimetern ein. Vergleiche zwei Ausrichtungen, prüfe das Raster mit der höheren Stückzahl und exportiere einen JSON-Bericht.",
+        "keywords": "Bogenlayout Rechner, Stück pro Bogen, Druckbogen, Etiketten pro Bogen, Kartenlayout, Zuschnittplanung"
+      }
+    }
+  },
+  "paperSheetLayout": {
+    "fields": {
+      "sheetWidth": "Bogenbreite (mm)",
+      "sheetHeight": "Bogenhöhe (mm)",
+      "pieceWidth": "Stückbreite (mm)",
+      "pieceHeight": "Stückhöhe (mm)",
+      "margin": "Rand (mm)",
+      "gap": "Abstand (mm)"
+    },
+    "hint": "Gib Millimeter mit höchstens zwei Nachkommastellen ein. Trage bei Rand oder Abstand 0 ein, wenn du sie nicht brauchst.",
+    "calculate": "Berechnen",
+    "comparison": "Stückzahl pro Bogen nach Ausrichtung",
+    "orientation": "Ausrichtung",
+    "original": "Original",
+    "rotated": "Um 90° gedreht",
+    "columns": "Spalten",
+    "rows": "Zeilen",
+    "count": "Gesamt",
+    "best": "Die beste Ausrichtung ist „{orientation}“ mit {count} Stück pro Bogen.",
+    "noFit": "In keiner Ausrichtung passt ein Stück auf den Bogen.",
+    "empty": "Hier erscheinen die beiden Layouts.",
+    "preview": "Vorschau des besten Layouts",
+    "previewLimit": "Die Vorschau ist für Layouts mit bis zu {limit} Stück verfügbar.",
+    "report": "Layoutbericht (JSON)",
+    "errors": {
+      "required": "Gib im markierten Feld einen Wert ein.",
+      "dimension": "Gib ein Maß von 0,01 bis {max} mm mit höchstens zwei Nachkommastellen ein.",
+      "spacing": "Gib für Rand oder Abstand 0 bis {max} mm mit höchstens zwei Nachkommastellen ein.",
+      "marginTooLarge": "Der doppelte Rand muss kleiner als die Breite und die Höhe des Bogens sein."
+    }
+  }
+}

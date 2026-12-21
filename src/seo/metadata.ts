@@ -33,6 +33,7 @@ const socialPreviewTools = new Set([
   'csv-diff',
   'hex-file-viewer',
   'graphql-formatter',
+  'paper-sheet-layout-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

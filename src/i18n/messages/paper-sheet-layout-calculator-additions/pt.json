@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "paper-sheet-layout-calculator": {
+      "name": "Calculadora de distribuição em folhas",
+      "description": "Calcule quantas etiquetas, cartões ou peças iguais cabem numa folha. Compare duas orientações com a mesma margem e o mesmo espaçamento.",
+      "introduction": "Estime quantas peças obtém por folha antes de reservar papel para uma tiragem ou preparar um trabalho de corte.",
+      "usage": [
+        "Preencha Largura da folha, Altura da folha, as dimensões da peça, Margem e Espaçamento em milímetros. Também pode escolher Carregar exemplo para usar uma folha A4.",
+        "Selecione Calcular e compare as colunas, as linhas e o total de peças por orientação.",
+        "Selecione Copiar ou Transferir para guardar o relatório de distribuição. Use Limpar para começar um novo cálculo."
+      ],
+      "faq": [
+        {
+          "question": "Posso juntar peças rodadas e não rodadas na mesma folha?",
+          "answer": "Cada resultado usa uma grelha regular com uma orientação única. A ferramenta compara as dimensões originais com a rotação de todas as peças a 90°. Em caso de empate, mostra a orientação original."
+        },
+        {
+          "question": "Como considero as margens de impressão e a sangria?",
+          "answer": "A margem é reservada nos quatro lados. O espaçamento aplica-se apenas entre peças adjacentes e é igual nos dois eixos. Se for necessária sangria, inclua-a nas dimensões de cada peça."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora por folha para etiquetas e cartões",
+        "description": "Introduza as medidas da folha e das peças em milímetros. Compare as duas orientações, pré-visualize a disposição que comporta mais peças e exporte um relatório JSON.",
+        "keywords": "distribuição em folhas, peças por folha, imposição, etiquetas por folha, cartões de visita, plano de corte"
+      }
+    }
+  },
+  "paperSheetLayout": {
+    "fields": {
+      "sheetWidth": "Largura da folha (mm)",
+      "sheetHeight": "Altura da folha (mm)",
+      "pieceWidth": "Largura da peça (mm)",
+      "pieceHeight": "Altura da peça (mm)",
+      "margin": "Margem (mm)",
+      "gap": "Espaçamento (mm)"
+    },
+    "hint": "Use milímetros com até duas casas decimais. Introduza 0 se não precisar de margem ou espaçamento.",
+    "calculate": "Calcular",
+    "comparison": "Peças por folha conforme a orientação",
+    "orientation": "Orientação",
+    "original": "Original",
+    "rotated": "Rodada 90°",
+    "columns": "Colunas",
+    "rows": "Linhas",
+    "count": "Total",
+    "best": "A melhor orientação é «{orientation}», com {count} peças por folha.",
+    "noFit": "Nenhuma peça cabe na folha, seja qual for a orientação.",
+    "empty": "As duas distribuições vão aparecer aqui.",
+    "preview": "Pré-visualização da melhor distribuição",
+    "previewLimit": "A pré-visualização está disponível para distribuições de até {limit} peças.",
+    "report": "Relatório de distribuição (JSON)",
+    "errors": {
+      "required": "Introduza um valor no campo assinalado.",
+      "dimension": "Introduza uma dimensão de 0,01 a {max} mm com até duas casas decimais.",
+      "spacing": "Introduza uma margem ou um espaçamento de 0 a {max} mm com até duas casas decimais.",
+      "marginTooLarge": "O dobro da margem tem de ser inferior à largura e à altura da folha."
+    }
+  }
+}

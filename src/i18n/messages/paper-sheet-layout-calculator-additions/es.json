@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "paper-sheet-layout-calculator": {
+      "name": "Calculadora de distribución en hojas",
+      "description": "Calcula cuántas etiquetas, tarjetas o piezas iguales caben en una hoja. Compara ambas orientaciones con el mismo margen y la misma separación.",
+      "introduction": "Estima el rendimiento de cada hoja antes de preparar el papel para una tirada de impresión o planificar un trabajo de corte.",
+      "usage": [
+        "Rellena Ancho de la hoja, Alto de la hoja, las dimensiones de la pieza, Margen de borde y Separación en milímetros. También puedes pulsar Cargar ejemplo para probar con A4.",
+        "Pulsa Calcular y compara las columnas, las filas y el total de piezas en cada orientación.",
+        "Pulsa Copiar o Descargar para guardar el informe de distribución. Usa Vaciar para iniciar otro cálculo."
+      ],
+      "faq": [
+        {
+          "question": "¿Se pueden combinar piezas giradas y sin girar en la misma hoja?",
+          "answer": "Cada resultado usa una cuadrícula regular con una sola orientación. Se comparan las dimensiones originales y el giro de todas las piezas 90°. Si hay empate, se muestra la orientación original."
+        },
+        {
+          "question": "¿Cómo tengo en cuenta los márgenes de impresión y el sangrado?",
+          "answer": "El margen de borde se reserva en los cuatro lados. La separación solo se aplica entre piezas contiguas y es igual en ambos ejes. Si necesitas sangrado, suma el de cada pieza a sus dimensiones."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora por hoja para etiquetas y tarjetas",
+        "description": "Introduce las dimensiones de la hoja y de las piezas en milímetros. Compara las dos orientaciones, revisa la distribución que más piezas admite y exporta un informe JSON.",
+        "keywords": "distribución por hoja, piezas por hoja, imposición de impresión, etiquetas por hoja, tarjetas, planificación de corte"
+      }
+    }
+  },
+  "paperSheetLayout": {
+    "fields": {
+      "sheetWidth": "Ancho de la hoja (mm)",
+      "sheetHeight": "Alto de la hoja (mm)",
+      "pieceWidth": "Ancho de la pieza (mm)",
+      "pieceHeight": "Alto de la pieza (mm)",
+      "margin": "Margen de borde (mm)",
+      "gap": "Separación (mm)"
+    },
+    "hint": "Usa milímetros con hasta dos decimales. Introduce 0 si no necesitas margen de borde o separación.",
+    "calculate": "Calcular",
+    "comparison": "Piezas por hoja según la orientación",
+    "orientation": "Orientación",
+    "original": "Original",
+    "rotated": "Giro de 90°",
+    "columns": "Columnas",
+    "rows": "Filas",
+    "count": "Total",
+    "best": "La mejor opción es «{orientation}», con {count} piezas por hoja.",
+    "noFit": "No cabe ninguna pieza en ninguna de las dos orientaciones.",
+    "empty": "Aquí se mostrarán las dos distribuciones.",
+    "preview": "Vista previa de la mejor distribución",
+    "previewLimit": "La vista previa admite distribuciones de hasta {limit} piezas.",
+    "report": "Informe de distribución (JSON)",
+    "errors": {
+      "required": "Introduce un valor en el campo marcado.",
+      "dimension": "Introduce una dimensión de 0,01 a {max} mm con hasta dos decimales.",
+      "spacing": "Introduce un margen o una separación de 0 a {max} mm con hasta dos decimales.",
+      "marginTooLarge": "El doble del margen de borde debe ser menor que el ancho y el alto de la hoja."
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "paper-sheet-layout-calculator": {
+      "name": "Paper Sheet Layout Calculator",
+      "description": "Calculate how many identical labels, cards or cut pieces fit on a sheet. Compare two orientations with the same edge margin and gap.",
+      "introduction": "Estimate how many pieces a sheet can yield before reserving paper for a print run or setting up a cutting job.",
+      "usage": [
+        "Enter Sheet width and Sheet height, the piece dimensions, Edge margin and Gap, all in millimeters. Or select Load example for an A4 layout.",
+        "Select Calculate and compare the columns, rows and total pieces for each orientation.",
+        "Select Copy or Download to save the layout report. Select Clear to start a new calculation."
+      ],
+      "faq": [
+        {
+          "question": "Can the layouts mix original and rotated pieces?",
+          "answer": "Each result uses a regular grid with one orientation. The tool compares the original dimensions with a 90° rotation of every piece and shows the original orientation if the counts tie."
+        },
+        {
+          "question": "How should I account for printer margins and bleed?",
+          "answer": "Edge margin is reserved on all four sides. Gap is added between adjacent pieces only and is the same horizontally and vertically. If the job requires bleed around each piece, include it in the piece dimensions."
+        }
+      ],
+      "meta": {
+        "title": "Paper Sheet Layout Calculator for Labels and Cards",
+        "description": "Enter sheet and piece dimensions in millimeters to estimate pieces per sheet. Compare both grid orientations, preview the better fit and export a JSON report.",
+        "keywords": "paper sheet layout, pieces per sheet, print imposition, label layout, business card layout, cutting layout"
+      }
+    }
+  },
+  "paperSheetLayout": {
+    "fields": {
+      "sheetWidth": "Sheet width (mm)",
+      "sheetHeight": "Sheet height (mm)",
+      "pieceWidth": "Piece width (mm)",
+      "pieceHeight": "Piece height (mm)",
+      "margin": "Edge margin (mm)",
+      "gap": "Gap (mm)"
+    },
+    "hint": "Use millimeters with up to two decimal places. Enter 0 for an edge margin or gap you do not need.",
+    "calculate": "Calculate",
+    "comparison": "Pieces per sheet by orientation",
+    "orientation": "Orientation",
+    "original": "Original",
+    "rotated": "Rotated 90°",
+    "columns": "Columns",
+    "rows": "Rows",
+    "count": "Total",
+    "best": "The best layout is {orientation}, with a total of {count} per sheet.",
+    "noFit": "No pieces fit in either orientation.",
+    "empty": "The two layouts will appear here.",
+    "preview": "Best layout preview",
+    "previewLimit": "The preview is available for layouts of up to {limit} pieces.",
+    "report": "Layout report (JSON)",
+    "errors": {
+      "required": "Enter a value in the highlighted field.",
+      "dimension": "Enter a dimension from 0.01 to {max} mm with up to two decimal places.",
+      "spacing": "Enter a margin or gap from 0 to {max} mm with up to two decimal places.",
+      "marginTooLarge": "Twice the edge margin must be smaller than both dimensions of the sheet."
+    }
+  }
+}
