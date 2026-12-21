@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "GraphQL Formatter",
+      "description": "Format GraphQL operations, fragments and schema definitions directly in your browser.",
+      "introduction": "Use this tool to make a compact GraphQL document easier to review before adding it to a client, a code review or API documentation.",
+      "usage": [
+        "Paste raw GraphQL into GraphQL source, or select Load example.",
+        "Choose Indentation and select Format. If a syntax error appears, check the stated line and column.",
+        "Select Copy or Download to save the formatted document. Select Clear to reset the workspace."
+      ],
+      "faq": [
+        {
+          "question": "What can I paste into the formatter?",
+          "answer": "Paste raw GraphQL operations, fragments or schema definitions written in SDL. If your source is a JSON request body, extract the GraphQL text from its query field first."
+        },
+        {
+          "question": "Does formatting validate an operation against my schema?",
+          "answer": "The formatter checks GraphQL syntax locally. To check whether fields, arguments and types exist, validate the operation against your schema in your GraphQL client."
+        }
+      ],
+      "meta": {
+        "title": "GraphQL Formatter for Queries and Schemas",
+        "description": "Format GraphQL queries, mutations, fragments and SDL with two or four spaces. Find syntax errors by line and column and download a .graphql file.",
+        "keywords": "GraphQL formatter, format GraphQL queries, SDL formatter, GraphQL schema, GraphQL syntax, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "GraphQL source",
+    "hint": "Paste raw GraphQL. The limit is {limit} UTF-16 code units.",
+    "indent": "Indentation",
+    "spaces": "{count} spaces",
+    "output": "Formatted GraphQL",
+    "empty": "The formatted document will appear here.",
+    "busy": "Formatting…",
+    "ready": "The formatted document is ready to copy or download.",
+    "errors": {
+      "required": "Enter a GraphQL document.",
+      "textLimit": "Use at most {limit} UTF-16 code units.",
+      "syntax": "GraphQL syntax error at line {line}, column {column}. Check the nearby fields, brackets or quotes.",
+      "unavailable": "Unable to format this document. Try again or split the document into smaller sections."
+    }
+  }
+}

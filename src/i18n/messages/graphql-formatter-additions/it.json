@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "Formattatore GraphQL",
+      "description": "Formatta operazioni, frammenti e definizioni di schema GraphQL nel browser.",
+      "introduction": "Rendi più leggibile un documento GraphQL compatto prima di usarlo in un client, sottoporlo a revisione o inserirlo nella documentazione di un’API.",
+      "usage": [
+        "Incolla il documento in «Codice GraphQL» oppure seleziona «Carica esempio».",
+        "Scegli il «Rientro» e seleziona «Formatta». In caso di errore di sintassi, controlla la riga e la colonna indicate.",
+        "Seleziona «Copia» o «Scarica» per salvare il documento. Usa «Svuota» per ripristinare l’area di lavoro."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa posso incollare nel formattatore?",
+          "answer": "Puoi incollare operazioni, frammenti o definizioni di schema in SDL. Se hai il corpo JSON di una richiesta, estrai prima il testo GraphQL dal campo query."
+        },
+        {
+          "question": "L’operazione viene convalidata rispetto al mio schema?",
+          "answer": "Il formattatore controlla localmente la sintassi GraphQL. Per verificare che campi, argomenti e tipi esistano, convalida l’operazione nel client GraphQL usando il tuo schema."
+        }
+      ],
+      "meta": {
+        "title": "Formattatore di query e schemi GraphQL",
+        "description": "Formatta query, mutazioni, frammenti e SDL con due o quattro spazi. Individua gli errori di sintassi per riga e colonna e scarica il file .graphql.",
+        "keywords": "formattatore GraphQL, formattare query GraphQL, formattazione SDL, schema GraphQL, sintassi GraphQL, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "Codice GraphQL",
+    "hint": "Incolla direttamente il codice GraphQL. Il limite è di {limit} unità di codice UTF-16.",
+    "indent": "Rientro",
+    "spaces": "{count} spazi",
+    "output": "Codice GraphQL formattato",
+    "empty": "Il documento formattato comparirà qui.",
+    "busy": "Formattazione in corso…",
+    "ready": "Il documento formattato è pronto da copiare o scaricare.",
+    "errors": {
+      "required": "Inserisci un documento GraphQL.",
+      "textLimit": "Usa al massimo {limit} unità di codice UTF-16.",
+      "syntax": "Errore di sintassi GraphQL alla riga {line}, colonna {column}. Controlla i campi, le parentesi o le virgolette nelle vicinanze.",
+      "unavailable": "Impossibile formattare il documento. Riprova o dividilo in sezioni più brevi."
+    }
+  }
+}

@@ -259,6 +259,7 @@ export const toolsConfig: ToolCategory[] = [
     ['url-query-inspector', 'link'],
     ['exponential-backoff-calculator', 'clock-8'],
     ['uri-template-expander', 'link'],
+    ['graphql-formatter', 'code'],
   ]),
   category('frontend', 'frontend', 'palette', [
     ['color-converter', 'palette'],

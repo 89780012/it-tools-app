@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "Formateur GraphQL",
+      "description": "Mettez en forme des opérations, des fragments et des définitions de schéma GraphQL dans votre navigateur.",
+      "introduction": "Rendez un document GraphQL compact plus lisible avant de le coller dans un client, de le relire en équipe ou de l’ajouter à la documentation d’une API.",
+      "usage": [
+        "Collez la source dans « Code GraphQL » ou sélectionnez « Charger un exemple ».",
+        "Choisissez l’« Indentation », puis sélectionnez « Formater ». En cas d’erreur de syntaxe, vérifiez la ligne et la colonne indiquées.",
+        "Sélectionnez « Copier » ou « Télécharger » pour enregistrer le document. Utilisez « Vider » pour réinitialiser l’espace de travail."
+      ],
+      "faq": [
+        {
+          "question": "Quel texte puis-je coller dans le formateur ?",
+          "answer": "Collez des opérations, des fragments ou des définitions de schéma en SDL. Si vous disposez du corps JSON d’une requête, extrayez d’abord le texte GraphQL du champ query."
+        },
+        {
+          "question": "L’opération est-elle validée par rapport à mon schéma ?",
+          "answer": "Le formateur vérifie la syntaxe GraphQL localement. Pour vérifier l’existence des champs, des arguments et des types, validez l’opération dans votre client GraphQL à l’aide de votre schéma."
+        }
+      ],
+      "meta": {
+        "title": "Formateur de requêtes et de schémas GraphQL",
+        "description": "Formatez requêtes, mutations, fragments et SDL avec deux ou quatre espaces. Repérez les erreurs par ligne et colonne, puis téléchargez le fichier .graphql.",
+        "keywords": "formateur GraphQL, formater une requête GraphQL, formatage SDL, schéma GraphQL, syntaxe GraphQL, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "Code GraphQL",
+    "hint": "Collez directement le code GraphQL. La limite est de {limit} unités de code UTF-16.",
+    "indent": "Indentation",
+    "spaces": "{count} espaces",
+    "output": "Code GraphQL formaté",
+    "empty": "Le document formaté s’affichera ici.",
+    "busy": "Formatage en cours…",
+    "ready": "Le document formaté est prêt à être copié ou téléchargé.",
+    "errors": {
+      "required": "Saisissez un document GraphQL.",
+      "textLimit": "Utilisez au plus {limit} unités de code UTF-16.",
+      "syntax": "Erreur de syntaxe GraphQL à la ligne {line}, colonne {column}. Vérifiez les champs, les parenthèses, les accolades ou les guillemets à proximité.",
+      "unavailable": "Impossible de formater le document. Réessayez ou divisez-le en sections plus courtes."
+    }
+  }
+}

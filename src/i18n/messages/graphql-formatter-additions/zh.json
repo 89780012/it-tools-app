@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "GraphQL 格式化工具",
+      "description": "在浏览器内格式化 GraphQL 操作、片段和模式定义。",
+      "introduction": "把压缩成一行或缩进混乱的 GraphQL 文档整理成便于阅读的格式，用于提交代码审查、编写 API 文档或粘贴到客户端。",
+      "usage": [
+        "将原始 GraphQL 粘贴到「GraphQL 源码」，或点击「载入示例」。",
+        "选择「缩进」，再点击「格式化」。如出现语法错误，按提示查看相应行和列。",
+        "点击「复制」或「下载」保存结果。点击「清空」重置工作区。"
+      ],
+      "faq": [
+        {
+          "question": "支持粘贴哪些内容？",
+          "answer": "可以粘贴原始 GraphQL 操作、片段或用 SDL 编写的模式定义。如果手上是 JSON 请求体，请先取出 query 字段里的 GraphQL 文本。"
+        },
+        {
+          "question": "格式化时会根据我的模式校验操作吗？",
+          "answer": "工具在本地检查 GraphQL 语法。要确认字段、参数和类型是否存在，请在 GraphQL 客户端中根据目标模式校验操作。"
+        }
+      ],
+      "meta": {
+        "title": "GraphQL 格式化工具｜整理查询与模式定义",
+        "description": "使用两个或四个空格缩进，格式化 GraphQL 查询、变更操作、片段和 SDL。根据行列号定位语法错误，可下载 .graphql 文件。",
+        "keywords": "GraphQL 格式化, GraphQL 美化, 查询排版, SDL 格式化, GraphQL 模式, GraphQL 语法, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "GraphQL 源码",
+    "hint": "粘贴原始 GraphQL 文本，最多 {limit} 个 UTF-16 代码单元。",
+    "indent": "缩进",
+    "spaces": "{count} 个空格",
+    "output": "格式化后的 GraphQL",
+    "empty": "格式化结果将在此处显示。",
+    "busy": "正在格式化…",
+    "ready": "格式化完成，可以复制或下载文档。",
+    "errors": {
+      "required": "请输入 GraphQL 文档。",
+      "textLimit": "请输入不超过 {limit} 个 UTF-16 代码单元的文本。",
+      "syntax": "第 {line} 行第 {column} 列有 GraphQL 语法错误。请检查附近的字段、括号或引号。",
+      "unavailable": "无法格式化这份文档。请重试，或将文档拆成较短的部分。"
+    }
+  }
+}

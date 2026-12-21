@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "GraphQL-Formatierer",
+      "description": "Formatiere GraphQL-Operationen, Fragmente und Schemadefinitionen direkt im Browser.",
+      "introduction": "Bringe kompakte GraphQL-Dokumente in eine lesbare Form, bevor du sie im Client verwendest, zur Codeprüfung einreichst oder in die API-Dokumentation aufnimmst.",
+      "usage": [
+        "Füge den Text unter „GraphQL-Quelltext“ ein oder wähle „Beispiel laden“.",
+        "Wähle die „Einrückung“ und klicke auf „Formatieren“. Prüfe bei einem Syntaxfehler die angegebene Zeile und Spalte.",
+        "Speichere das Ergebnis mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ setzt du den Arbeitsbereich zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welche Inhalte kann ich einfügen?",
+          "answer": "Füge GraphQL-Operationen, Fragmente oder Schemadefinitionen in SDL ein. Wenn der Anfrageinhalt als JSON vorliegt, entnimm den GraphQL-Text zuerst dem Feld query."
+        },
+        {
+          "question": "Wird die Operation mit meinem Schema abgeglichen?",
+          "answer": "Der Formatierer prüft die GraphQL-Syntax lokal. Ob Felder, Argumente und Typen vorhanden sind, kannst du im GraphQL-Client anhand deines Schemas prüfen."
+        }
+      ],
+      "meta": {
+        "title": "GraphQL-Formatierer für Abfragen und Schemata",
+        "description": "Formatiere Abfragen, Mutationen, Fragmente und SDL mit zwei oder vier Leerzeichen. Finde Syntaxfehler über Zeile und Spalte und lade die .graphql-Datei herunter.",
+        "keywords": "GraphQL-Formatierer, GraphQL-Abfragen formatieren, SDL formatieren, GraphQL-Schema, GraphQL-Syntax, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "GraphQL-Quelltext",
+    "hint": "Füge den GraphQL-Quelltext direkt ein. Es sind bis zu {limit} UTF-16-Codeeinheiten möglich.",
+    "indent": "Einrückung",
+    "spaces": "{count} Leerzeichen",
+    "output": "Formatierter GraphQL-Quelltext",
+    "empty": "Das formatierte Dokument erscheint hier.",
+    "busy": "Formatierung läuft…",
+    "ready": "Das Dokument kann jetzt kopiert oder heruntergeladen werden.",
+    "errors": {
+      "required": "Gib ein GraphQL-Dokument ein.",
+      "textLimit": "Verwende höchstens {limit} UTF-16-Codeeinheiten.",
+      "syntax": "GraphQL-Syntaxfehler in Zeile {line}, Spalte {column}. Prüfe dort die Felder, Klammern oder Anführungszeichen.",
+      "unavailable": "Das Dokument konnte nicht formatiert werden. Versuche es erneut oder teile es in kleinere Abschnitte auf."
+    }
+  }
+}

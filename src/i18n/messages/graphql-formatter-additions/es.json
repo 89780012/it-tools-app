@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "Formateador de GraphQL",
+      "description": "Da formato a operaciones, fragmentos y definiciones de esquema de GraphQL desde el navegador.",
+      "introduction": "Haz más legible un documento GraphQL compacto antes de pegarlo en un cliente, revisarlo con tu equipo o incorporarlo a la documentación de una API.",
+      "usage": [
+        "Pega el documento en «Código GraphQL» o selecciona «Cargar ejemplo».",
+        "Elige la «Sangría» y selecciona «Formatear». Si aparece un error de sintaxis, comprueba la línea y la columna indicadas.",
+        "Selecciona «Copiar» o «Descargar» para guardar el documento. Usa «Vaciar» para restablecer el área de trabajo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué puedo pegar en el formateador?",
+          "answer": "Puedes pegar operaciones, fragmentos o definiciones de esquema en SDL. Si tienes el cuerpo JSON de una solicitud, extrae primero el texto GraphQL del campo query."
+        },
+        {
+          "question": "¿Se valida la operación con mi esquema?",
+          "answer": "El formateador comprueba la sintaxis de GraphQL en tu navegador. Para verificar que los campos, argumentos y tipos existen, valida la operación con tu esquema en el cliente GraphQL."
+        }
+      ],
+      "meta": {
+        "title": "Formateador de consultas y esquemas GraphQL",
+        "description": "Formatea consultas, mutaciones, fragmentos y SDL con dos o cuatro espacios. Localiza errores de sintaxis por línea y columna y descarga el archivo .graphql.",
+        "keywords": "formateador GraphQL, formato de consultas GraphQL, formato SDL, esquema GraphQL, sintaxis GraphQL, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "Código GraphQL",
+    "hint": "Pega el código GraphQL directamente. El límite es de {limit} unidades de código UTF-16.",
+    "indent": "Sangría",
+    "spaces": "{count} espacios",
+    "output": "GraphQL formateado",
+    "empty": "El documento formateado aparecerá aquí.",
+    "busy": "Formateando…",
+    "ready": "El documento está listo para copiar o descargar.",
+    "errors": {
+      "required": "Introduce un documento GraphQL.",
+      "textLimit": "Usa como máximo {limit} unidades de código UTF-16.",
+      "syntax": "Error de sintaxis GraphQL en la línea {line}, columna {column}. Revisa los campos, paréntesis, llaves o comillas cercanos.",
+      "unavailable": "No se ha podido formatear el documento. Inténtalo de nuevo o divide el documento en partes más pequeñas."
+    }
+  }
+}

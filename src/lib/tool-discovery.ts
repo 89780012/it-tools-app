@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'graphql-formatter': 'GraphQL pretty print beautifier Schema Definition Language SDL query mutation subscription fragment GraphQL 美化 查询排版 模式定义 语法检查',
   'wkt-to-geojson': 'Well-Known Text EWKT PostGIS ST_AsText ST_AsEWKT geometry GIS GeoJSON WKT 转 GeoJSON 空间数据库 几何文本',
   'hex-file-viewer': 'hexdump hex dump hex viewer binary file byte offset magic bytes ASCII 十六进制查看 二进制文件 文件头 字节偏移 魔数',
   'markdown-link-extractor': 'markdown links extract URL inventory audit image src href GitHub flavored Markdown GFM reference links Markdown 链接提取 批量抽取 图片地址 引用链接 文档链接清单',

@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "graphql-formatter": {
+      "name": "GraphQL 포매터",
+      "description": "브라우저에서 GraphQL 연산, 프래그먼트, 스키마 정의의 서식을 정리합니다.",
+      "introduction": "한 줄로 압축된 GraphQL 문서를 읽기 쉽게 정리해 클라이언트에 붙여 넣거나 코드 리뷰와 API 문서 작성에 활용할 수 있습니다.",
+      "usage": [
+        "‘GraphQL 소스’에 원본 코드를 붙여 넣거나 ‘예제 불러오기’를 선택합니다.",
+        "‘들여쓰기’를 선택하고 ‘서식 정리’를 누릅니다. 구문 오류가 표시되면 해당 줄과 열을 확인합니다.",
+        "‘복사’ 또는 ‘다운로드’로 문서를 저장합니다. ‘비우기’를 누르면 입력과 설정이 초기화됩니다."
+      ],
+      "faq": [
+        {
+          "question": "어떤 내용을 붙여 넣을 수 있나요?",
+          "answer": "GraphQL 연산, 프래그먼트, SDL로 작성한 스키마 정의를 붙여 넣을 수 있습니다. JSON 요청 본문이 있다면 먼저 query 필드에서 GraphQL 텍스트를 꺼내세요."
+        },
+        {
+          "question": "내 스키마에 맞는 연산인지 검증하나요?",
+          "answer": "이 도구는 브라우저에서 GraphQL 구문을 확인합니다. 필드, 인수, 타입이 실제로 존재하는지 확인하려면 GraphQL 클라이언트에서 대상 스키마를 기준으로 연산을 검증하세요."
+        }
+      ],
+      "meta": {
+        "title": "GraphQL 쿼리 및 스키마 포매터",
+        "description": "쿼리, 뮤테이션, 프래그먼트, SDL을 공백 2개 또는 4개로 들여씁니다. 줄과 열로 구문 오류를 찾고 .graphql 파일을 다운로드하세요.",
+        "keywords": "GraphQL 포매터, GraphQL 쿼리 서식, SDL 포매터, GraphQL 스키마, GraphQL 구문, Prettier"
+      }
+    }
+  },
+  "graphqlFormatter": {
+    "source": "GraphQL 소스",
+    "hint": "GraphQL 원문을 붙여 넣으세요. UTF-16 코드 단위로 최대 {limit}개까지 입력할 수 있습니다.",
+    "indent": "들여쓰기",
+    "spaces": "공백 {count}개",
+    "output": "서식을 정리한 GraphQL",
+    "empty": "서식을 정리한 문서가 여기에 표시됩니다.",
+    "busy": "서식 정리 중…",
+    "ready": "서식 정리가 완료되었습니다. 복사하거나 다운로드할 수 있습니다.",
+    "errors": {
+      "required": "GraphQL 문서를 입력하세요.",
+      "textLimit": "UTF-16 코드 단위로 {limit}개 이하를 입력하세요.",
+      "syntax": "{line}번째 줄의 {column}번째 열에 GraphQL 구문 오류가 있습니다. 주변 필드, 괄호 또는 따옴표를 확인하세요.",
+      "unavailable": "문서의 서식을 정리할 수 없습니다. 다시 시도하거나 문서를 더 짧은 부분으로 나누세요."
+    }
+  }
+}
