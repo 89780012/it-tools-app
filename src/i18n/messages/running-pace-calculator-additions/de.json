@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "running-pace-calculator": {
+      "name": "Lauftempo-Rechner",
+      "description": "Berechne aus Strecke und Laufzeit das durchschnittliche Tempo, die Geschwindigkeit und die Abschnittszeiten bei gleichmäßigem Tempo.",
+      "introduction": "Plane Zwischenzeiten für eine angestrebte Zielzeit oder nutze das Durchschnittstempo eines absolvierten Laufs als Richtwert für das nächste Training.",
+      "usage": [
+        "Gib Strecke und Laufzeit ein und wähle die Streckeneinheit. Alternativ kannst du Beispiel laden wählen.",
+        "Wähle Tempo berechnen und vergleiche Tempo und Geschwindigkeit. Blättere mit Zurück und Weiter durch die Abschnitte.",
+        "Wähle Kopieren oder Herunterladen, um den vollständigen JSON-Bericht zu speichern. Leeren setzt die Eingaben zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie entstehen die Abschnittszeiten?",
+          "answer": "Die Berechnung geht von gleichmäßigem Tempo aus. Jede Zwischenzeit wird auf volle Sekunden gerundet. Die Differenz zweier aufeinanderfolgender Zwischenzeiten ergibt die Abschnittszeit. Der letzte Abschnitt kann kürzer als ein Kilometer oder eine Meile sein."
+        },
+        {
+          "question": "Welche Strecken und Zeiten kann ich eingeben?",
+          "answer": "Gib 0,0001 bis 1000 km oder mi mit bis zu vier Nachkommastellen und ohne Tausendertrennzeichen ein. Zeiten von 0:01 bis 999:59:59 sind im Format Minuten:Sekunden oder Stunden:Minuten:Sekunden möglich."
+        }
+      ],
+      "meta": {
+        "title": "Lauftempo-Rechner mit Zwischenzeittabelle",
+        "description": "Berechne aus Strecke und Laufzeit die Minuten pro Kilometer und Meile, die Durchschnittsgeschwindigkeit und die Zwischenzeiten.",
+        "keywords": "Lauftempo Rechner, Pace berechnen, Zwischenzeiten, Laufgeschwindigkeit, Zielzeit, Minuten pro Kilometer"
+      }
+    }
+  },
+  "runningPace": {
+    "distance": "Strecke",
+    "unit": "Streckeneinheit",
+    "unitNames": {
+      "km": "Kilometer (km)",
+      "mi": "Meilen (mi)"
+    },
+    "units": {
+      "km": "km",
+      "mi": "mi"
+    },
+    "duration": "Laufzeit",
+    "durationHint": "Verwende Minuten:Sekunden oder Stunden:Minuten:Sekunden, etwa 45:30 oder 1:45:00.",
+    "calculate": "Tempo berechnen",
+    "empty": "Hier erscheinen Durchschnittstempo und Abschnittszeiten.",
+    "paceKm": "Tempo pro Kilometer",
+    "paceMi": "Tempo pro Meile",
+    "speedKm": "Geschwindigkeit (km/h)",
+    "speedMi": "Geschwindigkeit (mi/h)",
+    "underSecond": "Unter 1 s",
+    "splits": "Zeiten bei gleichmäßigem Tempo ({unit})",
+    "checkpoint": "Wegmarke",
+    "splitTime": "Abschnitt",
+    "elapsed": "Gesamtzeit",
+    "splitsHint": "Die Zeiten werden auf volle Sekunden gerundet. Der letzte Abschnitt kann kürzer sein.",
+    "page": "Seite {current} von {total}",
+    "report": "Vollständiger Tempobericht (JSON)",
+    "errors": {
+      "distance": "Gib eine Strecke von 0,0001 bis 1000 mit bis zu vier Nachkommastellen und ohne Tausendertrennzeichen ein.",
+      "duration": "Gib eine Zeit von 0:01 bis 999:59:59 im Format Minuten:Sekunden oder Stunden:Minuten:Sekunden ein."
+    }
+  }
+}

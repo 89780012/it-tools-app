@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'running-pace-calculator': 'running jogging marathon race finish time average speed even split pace chart minutes per mile split times 跑步 跑速 配速表 马拉松 每公里 分段用时 完赛时间',
   'paper-sheet-layout-calculator': 'paper imposition print yield labels stickers business cards cuts A4 pieces per sheet 纸张拼版 印刷拼版 每张纸排几个 标签排版 名片排版 裁切 张数',
   'graphql-formatter': 'GraphQL pretty print beautifier Schema Definition Language SDL query mutation subscription fragment GraphQL 美化 查询排版 模式定义 语法检查',
   'wkt-to-geojson': 'Well-Known Text EWKT PostGIS ST_AsText ST_AsEWKT geometry GIS GeoJSON WKT 转 GeoJSON 空间数据库 几何文本',

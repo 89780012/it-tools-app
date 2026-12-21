@@ -102,6 +102,7 @@ export const toolsConfig: ToolCategory[] = [
     ['hex-file-viewer', 'binary'],
     ['wkt-to-geojson', 'map-pin'],
     ['paper-sheet-layout-calculator', 'grid-3x3'],
+    ['running-pace-calculator', 'clock-8'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "running-pace-calculator": {
+      "name": "Calculateur d’allure de course",
+      "description": "À partir d’une distance et d’une durée, calculez l’allure moyenne, la vitesse et les temps de passage à allure constante.",
+      "introduction": "Préparez les temps de passage pour un objectif chronométrique ou prenez l’allure moyenne d’une sortie comme repère pour le prochain entraînement.",
+      "usage": [
+        "Saisissez la Distance et le Temps total, puis choisissez l’Unité de distance. Vous pouvez aussi cliquer sur Charger un exemple.",
+        "Cliquez sur Calculer l’allure pour comparer l’allure et la vitesse. Utilisez Précédent et Suivant pour parcourir les segments.",
+        "Choisissez Copier ou Télécharger pour conserver tout le rapport JSON. Cliquez sur Vider pour réinitialiser la saisie."
+      ],
+      "faq": [
+        {
+          "question": "Comment les temps par segment sont-ils calculés ?",
+          "answer": "L’allure est supposée constante. Le total à chaque point de passage est arrondi à la seconde, puis comparé au total précédent pour obtenir la durée du segment. Le dernier segment couvre la fraction de kilomètre ou de mile restante."
+        },
+        {
+          "question": "Quelles distances et durées puis-je saisir ?",
+          "answer": "Saisissez de 0,0001 à 1 000 km ou mi avec quatre décimales au plus et sans séparateur de milliers. Le temps peut aller de 0:01 à 999:59:59 au format minutes:secondes ou heures:minutes:secondes."
+        }
+      ],
+      "meta": {
+        "title": "Calculateur d’allure de course et de temps de passage",
+        "description": "Obtenez l’allure en minutes par kilomètre et par mile, la vitesse moyenne et les temps de passage à partir de la distance et de la durée.",
+        "keywords": "calcul allure course, temps de passage, allure marathon, vitesse moyenne, minutes par kilomètre, temps d’arrivée"
+      }
+    }
+  },
+  "runningPace": {
+    "distance": "Distance",
+    "unit": "Unité de distance",
+    "unitNames": {
+      "km": "Kilomètres (km)",
+      "mi": "Miles (mi)"
+    },
+    "units": {
+      "km": "km",
+      "mi": "mi"
+    },
+    "duration": "Temps total",
+    "durationHint": "Utilisez minutes:secondes ou heures:minutes:secondes, par exemple 45:30 ou 1:45:00.",
+    "calculate": "Calculer l’allure",
+    "empty": "L’allure moyenne et les temps par segment s’afficheront ici.",
+    "paceKm": "Allure par kilomètre",
+    "paceMi": "Allure par mile",
+    "speedKm": "Vitesse (km/h)",
+    "speedMi": "Vitesse (mi/h)",
+    "underSecond": "Moins de 1 s",
+    "splits": "Segments à allure constante ({unit})",
+    "checkpoint": "Point de passage",
+    "splitTime": "Segment",
+    "elapsed": "Cumul",
+    "splitsHint": "Les temps sont arrondis à la seconde. Le dernier segment peut être plus court.",
+    "page": "Page {current} sur {total}",
+    "report": "Rapport d’allure complet (JSON)",
+    "errors": {
+      "distance": "Saisissez une distance de 0,0001 à 1 000 avec quatre décimales au plus et sans séparateur de milliers.",
+      "duration": "Saisissez un temps entre 0:01 et 999:59:59 au format minutes:secondes ou heures:minutes:secondes."
+    }
+  }
+}

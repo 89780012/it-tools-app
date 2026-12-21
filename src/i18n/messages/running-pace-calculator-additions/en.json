@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "running-pace-calculator": {
+      "name": "Running Pace Calculator",
+      "description": "Convert a run’s distance and time into average pace, speed and an even-paced split chart.",
+      "introduction": "Plan checkpoint times for a target finish or use the average pace from a completed run to set a benchmark for your next workout.",
+      "usage": [
+        "Enter Distance, select a Distance unit and enter Elapsed time, or choose Load example.",
+        "Select Calculate pace to compare average pace and speed. Use Previous and Next to browse the splits.",
+        "Choose Copy or Download to save the full JSON report, or Clear to reset the inputs."
+      ],
+      "faq": [
+        {
+          "question": "How are split times calculated?",
+          "answer": "The calculator assumes a constant pace. It rounds elapsed time at each checkpoint to the nearest second and subtracts consecutive checkpoints. The final split covers any remaining fraction of a kilometer or mile."
+        },
+        {
+          "question": "Which distances and times can I enter?",
+          "answer": "Enter from 0.0001 to 1,000 km or mi with up to four decimal places and no grouping separators. Use minutes:seconds or hours:minutes:seconds for times from 0:01 to 999:59:59."
+        }
+      ],
+      "meta": {
+        "title": "Running Pace Calculator and Split Chart",
+        "description": "Calculate running pace in minutes per kilometer and mile, see average speed and get a split chart from distance and elapsed time.",
+        "keywords": "running pace calculator, race splits, finish time, minutes per mile, minutes per kilometer, running speed"
+      }
+    }
+  },
+  "runningPace": {
+    "distance": "Distance",
+    "unit": "Distance unit",
+    "unitNames": {
+      "km": "Kilometers (km)",
+      "mi": "Miles (mi)"
+    },
+    "units": {
+      "km": "km",
+      "mi": "mi"
+    },
+    "duration": "Elapsed time",
+    "durationHint": "Use minutes:seconds or hours:minutes:seconds, for example 45:30 or 1:45:00.",
+    "calculate": "Calculate pace",
+    "empty": "Average pace and splits will appear here.",
+    "paceKm": "Pace per kilometer",
+    "paceMi": "Pace per mile",
+    "speedKm": "Speed (km/h)",
+    "speedMi": "Speed (mph)",
+    "underSecond": "Under 1 s",
+    "splits": "Even-paced splits ({unit})",
+    "checkpoint": "Checkpoint",
+    "splitTime": "Split time",
+    "elapsed": "Elapsed",
+    "splitsHint": "Values are rounded to whole seconds. The last split may be shorter.",
+    "page": "Page {current} of {total}",
+    "report": "Full pace report (JSON)",
+    "errors": {
+      "distance": "Enter a distance from 0.0001 to 1,000 with up to four decimal places and no grouping separators.",
+      "duration": "Enter a time from 0:01 to 999:59:59 as minutes:seconds or hours:minutes:seconds."
+    }
+  }
+}

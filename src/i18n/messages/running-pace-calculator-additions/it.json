@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "running-pace-calculator": {
+      "name": "Calcolatore del ritmo di corsa",
+      "description": "Converti distanza e tempo di corsa in passo medio, velocità e tempi parziali a ritmo costante.",
+      "introduction": "Pianifica i passaggi intermedi per raggiungere un tempo obiettivo oppure usa il passo medio di una corsa già conclusa come riferimento per il prossimo allenamento.",
+      "usage": [
+        "Inserisci Distanza e Tempo totale e scegli l’Unità di distanza, oppure seleziona Carica esempio.",
+        "Seleziona Calcola passo per confrontare passo e velocità. Usa Precedente e Successiva per scorrere i parziali.",
+        "Seleziona Copia o Scarica per salvare il rapporto JSON completo, oppure Svuota per azzerare i campi."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono calcolati i parziali?",
+          "answer": "Il calcolo presuppone un passo costante. Il tempo cumulato a ogni passaggio viene arrotondato al secondo e confrontato con il precedente per ottenere il parziale. L’ultimo tratto copre la frazione di chilometro o miglio rimanente."
+        },
+        {
+          "question": "Quali distanze e tempi posso inserire?",
+          "answer": "Inserisci da 0,0001 a 1000 km o mi con al massimo quattro decimali, senza separatori delle migliaia. Il tempo va da 0:01 a 999:59:59 nel formato minuti:secondi oppure ore:minuti:secondi."
+        }
+      ],
+      "meta": {
+        "title": "Calcolatore del ritmo di corsa e dei tempi parziali",
+        "description": "Calcola il passo in minuti al chilometro e al miglio, la velocità media e i parziali dalla distanza e dal tempo totale.",
+        "keywords": "calcolo passo corsa, ritmo maratona, tempi parziali, minuti al chilometro, velocità media, tempo finale"
+      }
+    }
+  },
+  "runningPace": {
+    "distance": "Distanza",
+    "unit": "Unità di distanza",
+    "unitNames": {
+      "km": "Chilometri (km)",
+      "mi": "Miglia (mi)"
+    },
+    "units": {
+      "km": "km",
+      "mi": "mi"
+    },
+    "duration": "Tempo totale",
+    "durationHint": "Usa minuti:secondi oppure ore:minuti:secondi, ad esempio 45:30 o 1:45:00.",
+    "calculate": "Calcola passo",
+    "empty": "Qui compariranno il passo medio e i parziali.",
+    "paceKm": "Passo al chilometro",
+    "paceMi": "Passo al miglio",
+    "speedKm": "Velocità (km/h)",
+    "speedMi": "Velocità (mi/h)",
+    "underSecond": "Meno di 1 s",
+    "splits": "Parziali a passo costante ({unit})",
+    "checkpoint": "Distanza cumulata",
+    "splitTime": "Parziale",
+    "elapsed": "Cumulato",
+    "splitsHint": "I tempi sono arrotondati al secondo. L’ultimo tratto può essere più breve.",
+    "page": "Pagina {current} di {total}",
+    "report": "Rapporto completo del passo (JSON)",
+    "errors": {
+      "distance": "Inserisci una distanza da 0,0001 a 1000 con al massimo quattro decimali e senza separatori delle migliaia.",
+      "duration": "Inserisci un tempo da 0:01 a 999:59:59 nel formato minuti:secondi oppure ore:minuti:secondi."
+    }
+  }
+}

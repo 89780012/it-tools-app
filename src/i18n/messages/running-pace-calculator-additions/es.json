@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "running-pace-calculator": {
+      "name": "Calculadora de ritmo de carrera",
+      "description": "Convierte la distancia y el tiempo de una carrera en ritmo medio, velocidad y tiempos parciales a ritmo constante.",
+      "introduction": "Planifica a qué hora pasar por cada punto para lograr una marca objetivo o usa una carrera anterior para fijar el ritmo de tu próximo entrenamiento.",
+      "usage": [
+        "Introduce la Distancia, elige la Unidad de distancia y escribe el Tiempo total, o pulsa Cargar ejemplo.",
+        "Pulsa Calcular ritmo para comparar el ritmo y la velocidad. Usa Anterior y Siguiente para consultar los parciales.",
+        "Pulsa Copiar o Descargar para guardar el informe JSON completo, o Vaciar para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se calculan los tiempos parciales?",
+          "answer": "Se supone un ritmo constante. El tiempo acumulado se redondea al segundo en cada punto y se resta el del punto anterior. El último parcial cubre la fracción restante de kilómetro o milla."
+        },
+        {
+          "question": "¿Qué valores puedo introducir?",
+          "answer": "Introduce una distancia entre 0,0001 y 1000 km o mi, con hasta cuatro decimales y sin separadores de miles. El tiempo va de 0:01 a 999:59:59, en formato minutos:segundos u horas:minutos:segundos."
+        }
+      ],
+      "meta": {
+        "title": "Calculadora de ritmo de carrera y tiempos parciales",
+        "description": "Calcula el ritmo en minutos por kilómetro y por milla, la velocidad media y los tiempos parciales a partir de la distancia y la duración.",
+        "keywords": "calculadora ritmo carrera, tiempos parciales, tiempo de llegada, minutos por kilómetro, ritmo de maratón, velocidad media"
+      }
+    }
+  },
+  "runningPace": {
+    "distance": "Distancia",
+    "unit": "Unidad de distancia",
+    "unitNames": {
+      "km": "Kilómetros (km)",
+      "mi": "Millas (mi)"
+    },
+    "units": {
+      "km": "km",
+      "mi": "mi"
+    },
+    "duration": "Tiempo total",
+    "durationHint": "Usa minutos:segundos u horas:minutos:segundos, por ejemplo 45:30 o 1:45:00.",
+    "calculate": "Calcular ritmo",
+    "empty": "Aquí aparecerán el ritmo medio y los parciales.",
+    "paceKm": "Ritmo por kilómetro",
+    "paceMi": "Ritmo por milla",
+    "speedKm": "Velocidad (km/h)",
+    "speedMi": "Velocidad (mi/h)",
+    "underSecond": "Menos de 1 s",
+    "splits": "Parciales a ritmo constante ({unit})",
+    "checkpoint": "Distancia acumulada",
+    "splitTime": "Parcial",
+    "elapsed": "Acumulado",
+    "splitsHint": "Los tiempos se redondean al segundo. El último tramo puede ser más corto.",
+    "page": "Página {current} de {total}",
+    "report": "Informe de ritmo completo (JSON)",
+    "errors": {
+      "distance": "Introduce una distancia entre 0,0001 y 1000 con hasta cuatro decimales y sin separadores de miles.",
+      "duration": "Introduce un tiempo entre 0:01 y 999:59:59 en formato minutos:segundos u horas:minutos:segundos."
+    }
+  }
+}
