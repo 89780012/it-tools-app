@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "GPX 轨迹统计",
+      "description": "根据 GPX 轨迹计算水平里程、累计爬升和累计下降。",
+      "introduction": "查看 GPS 设备记录的徒步或骑行里程及爬升。分段明细可以帮助你核对暂停或中断记录的位置，避免把断点两端相连而高估里程。",
+      "usage": [
+        "选择「打开 GPX 文件」加载 UTF-8 文件，也可以将内容粘贴到「GPX XML」，或选择「载入示例」。",
+        "选择「分析轨迹」，查看汇总、高程数据覆盖情况和「分段统计」表格。",
+        "选择「复制」或「下载」保存 JSON 报告，或选择「清空」重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "里程是怎样算出来的？",
+          "answer": "工具在球面地球模型上计算同一轨迹段内各对相邻点之间的最短水平距离，再将这些距离相加。分段之间的空档不会连线，规划路线和航点不参与统计。"
+        },
+        {
+          "question": "轨迹缺少高程数据时会怎样？",
+          "answer": "累计爬升和累计下降只汇总两个点都有高程值的相邻点对，并分别累加上升量和下降量。缺失的值不插补，数据不平滑。覆盖情况会注明有多少对参与计算，若一对都没有，则显示无法计算。"
+        },
+        {
+          "question": "JSON 报告包含什么？",
+          "answer": "报告包含汇总及所有非空轨迹段，即使一段只有一个点也会列出。轨迹和轨迹段各自按 GPX 中的顺序从 1 开始编号。里程和高程以米为单位。报告不含坐标或时间。"
+        }
+      ],
+      "meta": {
+        "title": "GPX 轨迹统计工具：里程与高程分析",
+        "description": "在浏览器中按段分析 GPX 记录的里程、爬升、下降及高程数据覆盖情况，并导出 JSON 汇总。",
+        "keywords": "GPX 轨迹统计, GPS 轨迹长度, 徒步里程, 累计爬升, 累计下降, 分段统计"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "打开 GPX 文件",
+    "reading": "正在读取文件…",
+    "source": "GPX XML",
+    "hint": "可打开不超过 1 MiB 的 UTF-8 GPX 1.0 或 1.1 文件，也可直接粘贴 XML。",
+    "analyze": "分析轨迹",
+    "empty": "分析 GPX 记录后，此处将显示轨迹统计。",
+    "counts": "轨迹 {tracks} 条 · 分段 {segments} 个 · 点 {points} 个",
+    "distance": "里程",
+    "ascent": "累计爬升",
+    "descent": "累计下降",
+    "lowest": "最低高程",
+    "highest": "最高高程",
+    "unavailable": "无法计算",
+    "coverage": "{total} 对相邻点中，有 {covered} 对的两个点都有高程值。",
+    "segments": "分段统计",
+    "segment": "轨迹段",
+    "points": "点数",
+    "row": "轨迹 {track}，第 {segment} 段",
+    "page": "第 {page} 页，共 {pages} 页",
+    "report": "完整 JSON 报告",
+    "copyError": "复制失败，请选择「下载」保存 JSON 报告。",
+    "errors": {
+      "required": "请粘贴 GPX XML 或打开 GPX 文件。",
+      "textLimit": "输入不能超过 {limit} 个 UTF-16 代码单元。",
+      "doctype": "请删除 XML 文档类型声明（DOCTYPE）。",
+      "xml": "输入不符合 XML 语法。",
+      "root": "请使用以 gpx 为根元素的 GPX 文档。",
+      "noTrack": "没有找到轨迹点。请使用含有 trk、trkseg 和 trkpt 元素的 GPX 文件。",
+      "pointLimit": "文档最多可包含 {points} 个 GPX 点。",
+      "coordinates": "第 {index} 个点必须有十进制度坐标，纬度为 −90° 至 90°，经度为 −180° 至 180°。",
+      "elevation": "第 {index} 个点的高程必须是有限的十进制数。",
+      "elevationOverflow": "累计高程变化超出可计算范围。请核对以米为单位的高程值。",
+      "fileLimit": "请选择不超过 1 MiB 的文件。",
+      "fileRead": "无法读取文件，请重新打开。",
+      "fileEncoding": "请将文件保存为 UTF-8 后重新打开。"
+    }
+  }
+}

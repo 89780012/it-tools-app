@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "Estadísticas de tracks GPX",
+      "description": "Calcula la distancia horizontal y el desnivel positivo y negativo de un track GPX.",
+      "introduction": "Consulta el recorrido y la subida acumulada de una excursión o salida en bicicleta a partir del archivo de tu GPS. El desglose por tramos permite localizar cortes en la grabación que aumentarían la distancia si se unieran sus extremos.",
+      "usage": [
+        "Elige Abrir archivo GPX para cargar un archivo UTF-8, pega el contenido en XML de GPX o pulsa Cargar ejemplo.",
+        "Pulsa Analizar track. Revisa los totales, la cobertura de altitud y la tabla Por tramo.",
+        "Pulsa Copiar o Descargar para guardar el informe JSON, o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se calcula la distancia?",
+          "answer": "Se suman las distancias horizontales más cortas entre puntos consecutivos de cada tramo, con un modelo esférico de la Tierra. Los tramos no se unen entre sí y las rutas y los puntos de paso quedan fuera del cálculo."
+        },
+        {
+          "question": "¿Qué pasa si faltan altitudes?",
+          "answer": "El desnivel positivo y negativo se obtiene de los cambios entre puntos consecutivos que tienen altitud en ambos extremos. No se interpolan ni se suavizan los datos. La cobertura indica cuántos pares se han usado. Si no hay ninguno, no se muestra el desnivel."
+        },
+        {
+          "question": "¿Qué contiene el informe?",
+          "answer": "El JSON contiene los totales y todos los tramos no vacíos, incluidos los de un solo punto. Los tracks y sus tramos se numeran a partir de 1 según su orden en el GPX. Las distancias y altitudes se expresan en metros. No se incluyen coordenadas ni horas."
+        }
+      ],
+      "meta": {
+        "title": "Estadísticas GPX: distancia y desnivel del track",
+        "description": "Analiza por tramos la distancia, el desnivel positivo y negativo y la cobertura de altitud de una grabación GPX. Exporta un resumen JSON en el navegador.",
+        "keywords": "estadísticas GPX, distancia GPS, desnivel acumulado, altitud, senderismo, análisis de track"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "Abrir archivo GPX",
+    "reading": "Leyendo el archivo…",
+    "source": "XML de GPX",
+    "hint": "Usa un archivo GPX 1.0 o 1.1 en UTF-8 de hasta 1 MiB o pega el XML.",
+    "analyze": "Analizar track",
+    "empty": "Analiza una grabación GPX para ver las estadísticas del track.",
+    "counts": "Tracks: {tracks} · Tramos: {segments} · Puntos: {points}",
+    "distance": "Distancia",
+    "ascent": "Desnivel positivo",
+    "descent": "Desnivel negativo",
+    "lowest": "Altitud mínima",
+    "highest": "Altitud máxima",
+    "unavailable": "Sin datos",
+    "coverage": "Hay altitud en ambos extremos de {covered} de {total} pares de puntos consecutivos.",
+    "segments": "Por tramo",
+    "segment": "Tramo",
+    "points": "Puntos",
+    "row": "Track {track}, tramo {segment}",
+    "page": "Página {page} de {pages}",
+    "report": "Informe JSON completo",
+    "copyError": "No se pudo copiar. Pulsa Descargar para guardar el informe JSON.",
+    "errors": {
+      "required": "Pega el XML de GPX o abre un archivo GPX.",
+      "textLimit": "Usa como máximo {limit} unidades de código UTF-16.",
+      "doctype": "Quita la declaración de tipo de documento XML (DOCTYPE).",
+      "xml": "La entrada no es un XML bien formado.",
+      "root": "Usa un documento GPX cuyo elemento raíz sea gpx.",
+      "noTrack": "No se encontraron puntos grabados. Usa un GPX con elementos trk, trkseg y trkpt.",
+      "pointLimit": "Usa un documento con un máximo de {points} puntos GPX.",
+      "coordinates": "El punto {index} debe tener una latitud decimal entre −90° y 90° y una longitud entre −180° y 180°.",
+      "elevation": "La altitud del punto {index} debe ser un número decimal finito.",
+      "elevationOverflow": "El desnivel acumulado es demasiado grande. Comprueba los valores de altitud en metros.",
+      "fileLimit": "Elige un archivo de hasta 1 MiB.",
+      "fileRead": "No se pudo leer el archivo. Intenta abrirlo de nuevo.",
+      "fileEncoding": "Guarda el archivo en UTF-8 y vuelve a abrirlo."
+    }
+  }
+}

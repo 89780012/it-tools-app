@@ -9,13 +9,13 @@ const decimal = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/
 
 type Position = [longitude: number, latitude: number]
 type Point = { position: Position; elevation: number | null; time: string | null }
-type Properties = {
-  kind: 'waypoint' | 'route' | 'track'
+type Properties = (
+  | { kind: 'waypoint' }
+  | { kind: 'route'; route: number }
+  | { kind: 'track'; track: number; segment: number }
+) & {
   name?: string
   description?: string
-  route?: number
-  track?: number
-  segment?: number
   elevation?: number
   elevations?: (number | null)[]
   time?: string

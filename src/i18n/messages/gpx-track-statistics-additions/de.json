@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "GPX-Trackstatistik",
+      "description": "Berechnet die horizontale Strecke sowie die Höhenmeter im Auf- und Abstieg aus einem GPX-Track.",
+      "introduction": "Prüfe anhand eines Exports deines GPS-Geräts die Streckenlänge und den Anstieg einer Wanderung oder Radtour. An den einzelnen Abschnitten erkennst du Aufzeichnungslücken, die beim Verbinden aller Punkte die Strecke verfälschen würden.",
+      "usage": [
+        "Wähle GPX-Datei öffnen, um eine UTF-8-Datei zu laden, füge den Inhalt in GPX-XML ein oder wähle Beispiel laden.",
+        "Wähle Track auswerten und prüfe die Gesamtwerte, die Abdeckung der Höhendaten und die Tabelle Nach Abschnitt.",
+        "Speichere den JSON-Bericht über Kopieren oder Herunterladen oder beginne mit Leeren von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird die Strecke berechnet?",
+          "answer": "Die kürzesten horizontalen Entfernungen zwischen aufeinanderfolgenden Punkten eines Trackabschnitts werden auf einer kugelförmigen Erde berechnet und addiert. Die Abschnitte werden nicht verbunden. Routen und Wegpunkte fließen nicht in die Summen ein."
+        },
+        {
+          "question": "Was passiert bei fehlenden Höhenangaben?",
+          "answer": "Für Auf- und Abstieg zählen nur Höhenänderungen zwischen aufeinanderfolgenden Punkten, für die beide Höhenwerte vorliegen. Es wird weder interpoliert noch geglättet. Die Abdeckung zeigt die Anzahl der verwendeten Punktpaare. Ohne geeignetes Paar gibt es keinen Wert für Auf- und Abstieg."
+        },
+        {
+          "question": "Was steht im Bericht?",
+          "answer": "Das JSON enthält die Gesamtwerte und alle nicht leeren Trackabschnitte, auch Abschnitte mit nur einem Punkt. Tracks und Abschnitte werden in GPX-Reihenfolge ab 1 nummeriert. Entfernungen und Höhen sind in Metern angegeben. Koordinaten und Zeitangaben fehlen im Bericht."
+        }
+      ],
+      "meta": {
+        "title": "GPX-Trackstatistik für Strecke und Höhenmeter",
+        "description": "Werte Strecke, Aufstieg, Abstieg und Abdeckung der Höhendaten einer GPX-Aufzeichnung je Abschnitt aus. Exportiere die Zusammenfassung als JSON im Browser.",
+        "keywords": "GPX Trackstatistik, GPS Streckenlänge, Höhenmeter, Aufstieg, Abstieg, Wandertour, Trackabschnitt"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "GPX-Datei öffnen",
+    "reading": "Datei wird gelesen…",
+    "source": "GPX-XML",
+    "hint": "Verwende eine GPX-1.0- oder GPX-1.1-Datei in UTF-8 bis 1 MiB oder füge XML ein.",
+    "analyze": "Track auswerten",
+    "empty": "Werte eine GPX-Aufzeichnung aus, um die Trackstatistik zu sehen.",
+    "counts": "Tracks: {tracks} · Abschnitte: {segments} · Punkte: {points}",
+    "distance": "Strecke",
+    "ascent": "Aufstieg",
+    "descent": "Abstieg",
+    "lowest": "Tiefster Punkt",
+    "highest": "Höchster Punkt",
+    "unavailable": "Keine Angabe",
+    "coverage": "Für {covered} von {total} aufeinanderfolgenden Punktpaaren liegen beide Höhenwerte vor.",
+    "segments": "Nach Abschnitt",
+    "segment": "Abschnitt",
+    "points": "Punkte",
+    "row": "Track {track}, Abschnitt {segment}",
+    "page": "Seite {page} von {pages}",
+    "report": "Vollständiger JSON-Bericht",
+    "copyError": "Kopieren fehlgeschlagen. Wähle Herunterladen, um den JSON-Bericht zu speichern.",
+    "errors": {
+      "required": "Füge GPX-XML ein oder öffne eine GPX-Datei.",
+      "textLimit": "Verwende höchstens {limit} UTF-16-Codeeinheiten.",
+      "doctype": "Entferne die XML-Dokumenttypdeklaration (DOCTYPE).",
+      "xml": "Die Eingabe ist kein wohlgeformtes XML.",
+      "root": "Verwende ein GPX-Dokument mit dem Wurzelelement gpx.",
+      "noTrack": "Es wurden keine aufgezeichneten Trackpunkte gefunden. Verwende GPX mit den Elementen trk, trkseg und trkpt.",
+      "pointLimit": "Verwende ein Dokument mit höchstens {points} GPX-Punkten.",
+      "coordinates": "Punkt {index} benötigt einen dezimalen Breitengrad von −90° bis 90° und Längengrad von −180° bis 180°.",
+      "elevation": "Die Höhe an Punkt {index} muss eine endliche Dezimalzahl sein.",
+      "elevationOverflow": "Die Summe der Höhenänderungen ist zu groß. Prüfe die Höhenangaben in Metern.",
+      "fileLimit": "Wähle eine Datei mit höchstens 1 MiB.",
+      "fileRead": "Die Datei konnte nicht gelesen werden. Öffne sie erneut.",
+      "fileEncoding": "Speichere die Datei in UTF-8 und öffne sie erneut."
+    }
+  }
+}

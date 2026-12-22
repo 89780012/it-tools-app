@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "GPX Track Statistics",
+      "description": "Calculate horizontal distance, ascent and descent from a GPX track.",
+      "introduction": "Check the length and climbing of a recorded hike or ride from a GPS device export. The segment breakdown helps you spot pauses or recording gaps that would inflate a distance calculated as one continuous line.",
+      "usage": [
+        "Select Open GPX file to use a UTF-8 file, paste into GPX XML, or select Load example.",
+        "Select Analyze track. Review the totals, elevation coverage and By segment table.",
+        "Select Copy or Download to keep the JSON report, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How is distance calculated?",
+          "answer": "The tool adds the shortest horizontal distances on a spherical Earth between consecutive points within each track segment. It leaves recording gaps between segments open and excludes routes and waypoints from the totals."
+        },
+        {
+          "question": "What happens when elevation is missing?",
+          "answer": "Ascent and descent add up the positive and negative elevation changes between consecutive points that both have an elevation. Missing values are skipped without interpolation or smoothing. The coverage shows how many adjacent pairs were used. If none qualify, ascent and descent are unavailable."
+        },
+        {
+          "question": "What is included in the report?",
+          "answer": "The JSON contains totals and every non-empty track segment, including segments with one point. Tracks and segments are numbered from 1 in GPX order. Distance and elevation use meters. The report contains no coordinates or times."
+        }
+      ],
+      "meta": {
+        "title": "GPX Track Statistics for Distance and Elevation",
+        "description": "Analyze the distance, ascent, descent and elevation coverage of a GPX recording by segment. Export a JSON summary locally in your browser.",
+        "keywords": "GPX track statistics, GPS track distance, cumulative elevation gain, ascent and descent, GPX hiking, segment analysis"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "Open GPX file",
+    "reading": "Reading file…",
+    "source": "GPX XML",
+    "hint": "Use GPX 1.0 or 1.1 in a UTF-8 file up to 1 MiB, or paste the XML.",
+    "analyze": "Analyze track",
+    "empty": "Analyze a GPX recording to see the track statistics.",
+    "counts": "Tracks: {tracks} · Segments: {segments} · Points: {points}",
+    "distance": "Distance",
+    "ascent": "Ascent",
+    "descent": "Descent",
+    "lowest": "Lowest elevation",
+    "highest": "Highest elevation",
+    "unavailable": "Unavailable",
+    "coverage": "Elevation available for {covered} of {total} adjacent point pairs.",
+    "segments": "By segment",
+    "segment": "Segment",
+    "points": "Points",
+    "row": "Track {track}, segment {segment}",
+    "page": "Page {page} of {pages}",
+    "report": "Complete JSON report",
+    "copyError": "Copy failed. Use Download to save the JSON report.",
+    "errors": {
+      "required": "Paste GPX XML or open a GPX file.",
+      "textLimit": "Use at most {limit} UTF-16 code units.",
+      "doctype": "Remove the XML document type declaration (DOCTYPE).",
+      "xml": "The input is not well-formed XML.",
+      "root": "Use a GPX document with a gpx root element.",
+      "noTrack": "No recorded track points were found. Use a GPX file with trk, trkseg and trkpt elements.",
+      "pointLimit": "Use a document with at most {points} GPX points.",
+      "coordinates": "Point {index} needs decimal latitude from −90° to 90° and longitude from −180° to 180°.",
+      "elevation": "The elevation at point {index} must be a finite decimal number.",
+      "elevationOverflow": "The accumulated elevation change is too large. Check the elevation values in meters.",
+      "fileLimit": "Choose a file of at most 1 MiB.",
+      "fileRead": "The file could not be read. Try opening it again.",
+      "fileEncoding": "Save the file as UTF-8 and open it again."
+    }
+  }
+}

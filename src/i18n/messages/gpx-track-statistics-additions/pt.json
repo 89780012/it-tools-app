@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "Estatísticas de trilhas GPX",
+      "description": "Calcule a distância horizontal, a subida e a descida acumuladas de uma trilha GPX.",
+      "introduction": "Confira a distância e o ganho de elevação de uma caminhada ou pedalada usando o arquivo do seu GPS. A divisão por trecho ajuda a encontrar lacunas da gravação que aumentariam a distância se todos os pontos fossem conectados.",
+      "usage": [
+        "Selecione Abrir arquivo GPX para carregar um arquivo UTF-8, cole o conteúdo em XML GPX ou selecione Carregar exemplo.",
+        "Selecione Analisar trilha. Confira os totais, a cobertura dos dados de altitude e a tabela Por trecho.",
+        "Selecione Copiar ou Transferir para salvar o relatório JSON, ou Limpar para começar de novo."
+      ],
+      "faq": [
+        {
+          "question": "Como a distância é calculada?",
+          "answer": "A ferramenta soma as menores distâncias horizontais entre pontos consecutivos de cada trecho, usando um modelo esférico da Terra. Os trechos não são ligados uns aos outros. Rotas planejadas e pontos de referência ficam fora dos totais."
+        },
+        {
+          "question": "O que acontece quando faltam altitudes?",
+          "answer": "A subida e a descida acumuladas somam as variações entre pontos consecutivos quando ambos têm altitude. Os dados faltantes não são interpolados e não há suavização. A cobertura indica quantos pares foram usados. Sem nenhum par válido, a subida e a descida ficam indisponíveis."
+        },
+        {
+          "question": "O que o relatório inclui?",
+          "answer": "O JSON traz os totais e todos os trechos não vazios, inclusive os de um só ponto. Trilhas e trechos são numerados a partir de 1 na ordem do GPX. Distâncias e altitudes estão em metros. O relatório não inclui coordenadas nem horários."
+        }
+      ],
+      "meta": {
+        "title": "Estatísticas GPX: distância e elevação da trilha",
+        "description": "Analise distância, subidas, descidas e cobertura de altitude por trecho de uma trilha GPX. Exporte um resumo JSON pelo navegador.",
+        "keywords": "estatísticas GPX, distância GPS, ganho de elevação, subida acumulada, descida acumulada, trilha GPX, caminhada"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "Abrir arquivo GPX",
+    "reading": "Lendo o arquivo…",
+    "source": "XML GPX",
+    "hint": "Use um arquivo GPX 1.0 ou 1.1 em UTF-8 de até 1 MiB ou cole o XML.",
+    "analyze": "Analisar trilha",
+    "empty": "Analise uma gravação GPX para ver as estatísticas da trilha.",
+    "counts": "Trilhas: {tracks} · Trechos: {segments} · Pontos: {points}",
+    "distance": "Distância",
+    "ascent": "Subida acumulada",
+    "descent": "Descida acumulada",
+    "lowest": "Menor altitude",
+    "highest": "Maior altitude",
+    "unavailable": "Indisponível",
+    "coverage": "Há altitude nos dois pontos de {covered} dos {total} pares consecutivos.",
+    "segments": "Por trecho",
+    "segment": "Trecho",
+    "points": "Pontos",
+    "row": "Trilha {track}, trecho {segment}",
+    "page": "Página {page} de {pages}",
+    "report": "Relatório JSON completo",
+    "copyError": "Não foi possível copiar. Selecione Transferir para salvar o relatório JSON.",
+    "errors": {
+      "required": "Cole o XML GPX ou abra um arquivo GPX.",
+      "textLimit": "Use até {limit} unidades de código UTF-16.",
+      "doctype": "Remova a declaração de tipo de documento XML (DOCTYPE).",
+      "xml": "A entrada não é um XML bem-formado.",
+      "root": "Use um documento GPX com o elemento raiz gpx.",
+      "noTrack": "Nenhum ponto de trilha gravada foi encontrado. Use um GPX com os elementos trk, trkseg e trkpt.",
+      "pointLimit": "Use um documento com até {points} pontos GPX.",
+      "coordinates": "O ponto {index} precisa ter latitude decimal entre −90° e 90° e longitude entre −180° e 180°.",
+      "elevation": "A altitude do ponto {index} deve ser um número decimal finito.",
+      "elevationOverflow": "A variação acumulada de altitude é grande demais. Confira os valores de altitude em metros.",
+      "fileLimit": "Escolha um arquivo de até 1 MiB.",
+      "fileRead": "Não foi possível ler o arquivo. Tente abri-lo novamente.",
+      "fileEncoding": "Salve o arquivo em UTF-8 e abra-o novamente."
+    }
+  }
+}

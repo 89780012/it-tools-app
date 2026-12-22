@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "Statistiques de trace GPX",
+      "description": "Calculez la distance horizontale et les dénivelés positif et négatif à partir d’une trace GPX.",
+      "introduction": "Vérifiez la longueur et le dénivelé d’une randonnée ou d’une sortie à vélo à partir du fichier de votre GPS. Le détail par segment permet de repérer les interruptions qui fausseraient la distance si tous les points étaient reliés.",
+      "usage": [
+        "Choisissez Ouvrir un fichier GPX pour charger un fichier UTF-8, collez son contenu dans XML GPX ou choisissez Charger un exemple.",
+        "Cliquez sur Analyser la trace. Consultez les totaux, la couverture des données d’altitude et le tableau Par segment.",
+        "Choisissez Copier ou Télécharger pour conserver le rapport JSON, ou Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment la distance est-elle calculée ?",
+          "answer": "L’outil additionne les plus courtes distances horizontales entre les points successifs d’un même segment sur une Terre sphérique. Les interruptions entre segments, les itinéraires et les points de passage ne contribuent pas aux totaux."
+        },
+        {
+          "question": "Que faire si des altitudes manquent ?",
+          "answer": "Les dénivelés cumulent les montées et les descentes entre points successifs dont les deux altitudes sont connues. Il n’y a ni interpolation ni lissage. La couverture indique le nombre de paires utilisées. Sans paire exploitable, les dénivelés sont indisponibles."
+        },
+        {
+          "question": "Que contient le rapport ?",
+          "answer": "Le JSON contient les totaux et tous les segments non vides, y compris ceux avec un seul point. Les traces et leurs segments sont numérotés à partir de 1 dans l’ordre du GPX. Les distances et les altitudes sont en mètres. Le rapport ne contient ni coordonnées ni heures."
+        }
+      ],
+      "meta": {
+        "title": "Statistiques GPX : distance et dénivelés de la trace",
+        "description": "Analysez la distance, les dénivelés et la couverture des altitudes par segment d’une trace GPX. Exportez un rapport JSON depuis votre navigateur.",
+        "keywords": "statistiques GPX, distance GPS, dénivelé positif, dénivelé négatif, altitude, randonnée, segment GPX"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "Ouvrir un fichier GPX",
+    "reading": "Lecture du fichier…",
+    "source": "XML GPX",
+    "hint": "Utilisez un fichier GPX 1.0 ou 1.1 en UTF-8 de 1 Mio au plus, ou collez le XML.",
+    "analyze": "Analyser la trace",
+    "empty": "Analysez un enregistrement GPX pour afficher les statistiques de la trace.",
+    "counts": "Traces : {tracks} · Segments : {segments} · Points : {points}",
+    "distance": "Distance",
+    "ascent": "Dénivelé positif",
+    "descent": "Dénivelé négatif",
+    "lowest": "Altitude minimale",
+    "highest": "Altitude maximale",
+    "unavailable": "Indisponible",
+    "coverage": "L’altitude est connue aux deux extrémités de {covered} paires de points successifs sur {total}.",
+    "segments": "Par segment",
+    "segment": "Segment",
+    "points": "Points",
+    "row": "Trace {track}, segment {segment}",
+    "page": "Page {page} sur {pages}",
+    "report": "Rapport JSON complet",
+    "copyError": "La copie a échoué. Choisissez Télécharger pour enregistrer le rapport JSON.",
+    "errors": {
+      "required": "Collez le XML GPX ou ouvrez un fichier GPX.",
+      "textLimit": "Utilisez au plus {limit} unités de code UTF-16.",
+      "doctype": "Supprimez la déclaration de type de document XML (DOCTYPE).",
+      "xml": "Le XML saisi est mal formé.",
+      "root": "Utilisez un document GPX dont l’élément racine est gpx.",
+      "noTrack": "Aucun point de trace enregistré n’a été trouvé. Utilisez un GPX avec les éléments trk, trkseg et trkpt.",
+      "pointLimit": "Utilisez un document contenant au plus {points} points GPX.",
+      "coordinates": "Le point {index} doit avoir une latitude décimale de −90° à 90° et une longitude de −180° à 180°.",
+      "elevation": "L’altitude du point {index} doit être un nombre décimal fini.",
+      "elevationOverflow": "Le dénivelé cumulé est trop grand. Vérifiez les valeurs d’altitude en mètres.",
+      "fileLimit": "Choisissez un fichier de 1 Mio au plus.",
+      "fileRead": "Le fichier n’a pas pu être lu. Essayez de l’ouvrir à nouveau.",
+      "fileEncoding": "Enregistrez le fichier en UTF-8, puis ouvrez-le à nouveau."
+    }
+  }
+}

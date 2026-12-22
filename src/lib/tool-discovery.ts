@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'gpx-track-statistics': 'GPS track distance hiking cycling Garmin total climb elevation gain loss cumulative ascent 徒步里程 GPS 轨迹长度 爬升统计 累计爬升 骑行',
   'robots-txt-tester': 'robots.txt tester robots validator robots exclusion protocol crawler access Googlebot crawl rules URL blocking RFC 9309 爬虫规则 抓取规则 搜索引擎抓取 抓取权限 爬虫协议 规则验证',
   'running-pace-calculator': 'running jogging marathon race finish time average speed even split pace chart minutes per mile split times 跑步 跑速 配速表 马拉松 每公里 分段用时 完赛时间',
   'paper-sheet-layout-calculator': 'paper imposition print yield labels stickers business cards cuts A4 pieces per sheet 纸张拼版 印刷拼版 每张纸排几个 标签排版 名片排版 裁切 张数',
@@ -264,7 +265,7 @@ const workflows = [
   ['geojson-bbox-calculator', 'coordinate-format-converter', 'coordinate-distance-calculator', 'geohash-converter', 'json-formatter', 'json-visualizer', 'jsonpath-query'],
   ['web-mercator-tile-calculator', 'geojson-bbox-calculator', 'coordinate-format-converter', 'geohash-converter'],
   ['encoded-polyline-converter', 'geojson-bbox-calculator', 'coordinate-format-converter', 'coordinate-distance-calculator'],
-  ['gpx-to-geojson', 'geojson-bbox-calculator', 'encoded-polyline-converter', 'coordinate-format-converter'],
+  ['gpx-to-geojson', 'gpx-track-statistics', 'geojson-bbox-calculator', 'encoded-polyline-converter', 'coordinate-format-converter'],
   ['wkt-to-geojson', 'geojson-bbox-calculator', 'coordinate-format-converter', 'gpx-to-geojson'],
   ['webp-animation-inspector', 'image-compressor', 'png-chunk-inspector', 'png-dpi-editor', 'png-sprite-sheet-generator'],
   ['image-palette-extractor', 'color-converter', 'color-contrast-checker', 'css-gradient-generator'],

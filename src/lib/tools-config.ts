@@ -103,6 +103,7 @@ export const toolsConfig: ToolCategory[] = [
     ['wkt-to-geojson', 'map-pin'],
     ['paper-sheet-layout-calculator', 'grid-3x3'],
     ['running-pace-calculator', 'clock-8'],
+    ['gpx-track-statistics', 'map-pin'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

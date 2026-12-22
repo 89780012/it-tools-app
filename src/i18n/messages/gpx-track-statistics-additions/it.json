@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "gpx-track-statistics": {
+      "name": "Statistiche di traccia GPX",
+      "description": "Calcola la distanza orizzontale e il dislivello in salita e in discesa da una traccia GPX.",
+      "introduction": "Controlla la lunghezza e il dislivello di un’escursione o di un giro in bici a partire da un file del GPS. Il dettaglio per segmento aiuta a individuare le interruzioni della registrazione che gonfierebbero la distanza se si collegassero tutti i punti.",
+      "usage": [
+        "Seleziona Apri file GPX per caricare un file UTF-8, incolla il contenuto in XML GPX oppure seleziona Carica esempio.",
+        "Seleziona Analizza traccia. Controlla i totali, la copertura dei dati di quota e la tabella Per segmento.",
+        "Seleziona Copia o Scarica per salvare il report JSON, oppure Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come viene calcolata la distanza?",
+          "answer": "Lo strumento somma le distanze orizzontali più brevi tra punti consecutivi dello stesso segmento su una Terra sferica. I segmenti restano separati. Percorsi e punti di passaggio non concorrono ai totali."
+        },
+        {
+          "question": "Che cosa succede se mancano delle quote?",
+          "answer": "Le variazioni positive e negative si sommano solo per coppie di punti consecutivi con entrambe le quote disponibili. I dati mancanti non vengono interpolati e le quote non vengono smussate. La copertura indica quante coppie sono state usate. Se non ce ne sono, i dislivelli non sono disponibili."
+        },
+        {
+          "question": "Che cosa contiene il report?",
+          "answer": "Il JSON contiene i totali e tutti i segmenti non vuoti, compresi quelli con un solo punto. Tracce e segmenti sono numerati da 1 nell’ordine del GPX. Distanze e quote sono espresse in metri. Il report non contiene coordinate né orari."
+        }
+      ],
+      "meta": {
+        "title": "Statistiche GPX: distanza e dislivello della traccia",
+        "description": "Analizza distanza, dislivello e copertura delle quote per ogni segmento di una traccia GPX. Esporta un riepilogo JSON dal browser.",
+        "keywords": "statistiche GPX, distanza GPS, dislivello cumulato, salita, discesa, escursionismo, segmenti GPX"
+      }
+    }
+  },
+  "gpxTrackStatistics": {
+    "openFile": "Apri file GPX",
+    "reading": "Lettura del file…",
+    "source": "XML GPX",
+    "hint": "Usa un file GPX 1.0 o 1.1 in UTF-8 di massimo 1 MiB oppure incolla l’XML.",
+    "analyze": "Analizza traccia",
+    "empty": "Analizza una registrazione GPX per visualizzare le statistiche della traccia.",
+    "counts": "Tracce: {tracks} · Segmenti: {segments} · Punti: {points}",
+    "distance": "Distanza",
+    "ascent": "Dislivello in salita",
+    "descent": "Dislivello in discesa",
+    "lowest": "Quota minima",
+    "highest": "Quota massima",
+    "unavailable": "Non disponibile",
+    "coverage": "Entrambe le quote sono disponibili per {covered} di {total} coppie di punti consecutivi.",
+    "segments": "Per segmento",
+    "segment": "Segmento",
+    "points": "Punti",
+    "row": "Traccia {track}, segmento {segment}",
+    "page": "Pagina {page} di {pages}",
+    "report": "Report JSON completo",
+    "copyError": "Copia non riuscita. Seleziona Scarica per salvare il report JSON.",
+    "errors": {
+      "required": "Incolla l’XML GPX o apri un file GPX.",
+      "textLimit": "Usa al massimo {limit} unità di codice UTF-16.",
+      "doctype": "Rimuovi la dichiarazione del tipo di documento XML (DOCTYPE).",
+      "xml": "L’XML inserito non è ben formato.",
+      "root": "Usa un documento GPX con elemento radice gpx.",
+      "noTrack": "Non sono stati trovati punti di una traccia registrata. Usa un GPX con elementi trk, trkseg e trkpt.",
+      "pointLimit": "Usa un documento con al massimo {points} punti GPX.",
+      "coordinates": "Il punto {index} deve avere latitudine decimale tra −90° e 90° e longitudine tra −180° e 180°.",
+      "elevation": "La quota del punto {index} deve essere un numero decimale finito.",
+      "elevationOverflow": "Il dislivello cumulato è troppo grande. Controlla le quote espresse in metri.",
+      "fileLimit": "Scegli un file di al massimo 1 MiB.",
+      "fileRead": "Impossibile leggere il file. Prova ad aprirlo nuovamente.",
+      "fileEncoding": "Salva il file in UTF-8 e riaprilo."
+    }
+  }
+}
