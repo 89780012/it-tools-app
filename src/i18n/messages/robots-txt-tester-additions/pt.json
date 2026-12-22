@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "Testador de robots.txt",
+      "description": "Verifique se as regras de robots.txt coladas permitem que um rastreador aceda a um URL e encontre a regra que determina o resultado.",
+      "meta": {
+        "title": "Testador de robots.txt e regras de rastreio",
+        "description": "Teste um URL com o seu robots.txt no navegador. Veja o grupo do rastreador, a linha Allow ou Disallow que prevalece e os avisos de leitura.",
+        "keywords": "testar robots.txt, regras de rastreio, acesso de rastreadores, motores de pesquisa, RFC 9309"
+      },
+      "introduction": "Valide um rascunho antes de migrar um site ou investigue por que motivo um rastreador não consegue aceder a uma página. Cole o ficheiro e teste um URL de cada vez. O navegador analisa o texto sem contactar o site.",
+      "usage": [
+        "Cole o ficheiro em «Conteúdo de robots.txt» ou selecione «Carregar exemplo».",
+        "Em «Identificador do rastreador», introduza um nome como Googlebot. Em «URL ou caminho», introduza um URL HTTP(S) ou um caminho que comece por /.",
+        "Selecione «Testar regras» e veja a decisão e a regra determinante. Guarde o relatório JSON com «Copiar» ou «Transferir»."
+      ],
+      "faq": [
+        {
+          "question": "Qual é o grupo de rastreadores utilizado?",
+          "answer": "Os grupos com o mesmo identificador são combinados sem distinguir maiúsculas de minúsculas. O grupo * só se aplica quando não existe uma correspondência exata."
+        },
+        {
+          "question": "Que regra tem prioridade?",
+          "answer": "A comparação distingue maiúsculas de minúsculas e inclui o caminho e a cadeia de consulta. Prevalece o padrão normalizado mais longo que corresponder. Em caso de empate, Allow tem prioridade. * corresponde a zero ou mais caracteres e um $ final exige que a correspondência chegue ao fim. A codificação percentual é tida em conta."
+        },
+        {
+          "question": "O que significa «Rastreio permitido»?",
+          "answer": "O texto colado permite que esse rastreador solicite o caminho. O teste não verifica respostas HTTP nem determina se um motor de pesquisa indexa a página."
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "Conteúdo de robots.txt",
+    "textHint": "Cole até 512 KiB de texto UTF-8. Um ficheiro vazio é válido e não contém regras.",
+    "agent": "Identificador do rastreador",
+    "target": "URL ou caminho",
+    "targetHint": "Use um URL HTTP(S) ou um caminho que comece por /. A cadeia de consulta é incluída e o fragmento é ignorado.",
+    "test": "Testar regras",
+    "empty": "Indique o identificador do rastreador e o destino para ver o resultado.",
+    "decision": "Decisão de rastreio",
+    "checkedPath": "Caminho testado",
+    "group": "Grupo de rastreadores",
+    "winningRule": "Regra determinante (linha {line})",
+    "matchCount": "Regras correspondentes: {count}",
+    "report": "Relatório do teste de rastreio (JSON)",
+    "warningsTitle": "Linhas ignoradas ({count})",
+    "warningLine": "Linha {line}: {message}",
+    "moreWarnings": "A lista mostra apenas as cinco primeiras linhas ignoradas.",
+    "decisions": {
+      "allow": "Rastreio permitido",
+      "disallow": "Rastreio proibido"
+    },
+    "groups": {
+      "specific": "Correspondência exata do identificador",
+      "wildcard": "Grupo genérico (*)",
+      "none": "Nenhum grupo aplicável"
+    },
+    "reasons": {
+      "noMatch": "Nenhuma regra do grupo selecionado corresponde.",
+      "noGroup": "Não existe um grupo aplicável a este rastreador.",
+      "robotsFile": "O acesso ao caminho /robots.txt é sempre permitido."
+    },
+    "errors": {
+      "size": "O conteúdo de robots.txt não pode exceder 512 KiB.",
+      "encoding": "Cole texto Unicode válido.",
+      "agent": "Introduza um identificador como Googlebot. São permitidas até 128 letras de A a Z, hífenes ou traços inferiores.",
+      "target": "Introduza um URL HTTP(S) válido ou um caminho que comece por /. O limite é de 4096 caracteres. Cada % deve ser seguido de dois algarismos hexadecimais."
+    },
+    "warnings": {
+      "syntax": "Era esperada uma diretiva seguida de dois pontos.",
+      "agent": "Identificador User-agent inválido.",
+      "pattern": "A regra requer um caminho válido que comece por /.",
+      "outsideGroup": "A regra está fora de um grupo User-agent."
+    }
+  }
+}

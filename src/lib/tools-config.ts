@@ -232,6 +232,7 @@ export const toolsConfig: ToolCategory[] = [
     ['ipv4-cidr-subtractor', 'server'],
     ['reverse-dns-converter', 'server'],
     ['spf-record-analyzer', 'shield-check'],
+    ['robots-txt-tester', 'file-text'],
   ]),
   category('time', 'time', 'clock-8', [
     ['time-converter', 'history'],

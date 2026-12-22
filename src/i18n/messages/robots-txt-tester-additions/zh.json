@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "robots.txt 规则测试器",
+      "description": "检查粘贴的 robots.txt 是否允许某个爬虫抓取指定网址，并定位决定结果的规则。",
+      "meta": {
+        "title": "robots.txt 规则测试器与抓取权限检查",
+        "description": "在浏览器中检查网址是否符合 robots.txt 抓取规则，查看匹配的爬虫组、决定结果的 Allow 或 Disallow 行及解析提示。",
+        "keywords": "robots.txt 测试器, 爬虫协议, 抓取规则, 搜索引擎爬虫, RFC 9309"
+      },
+      "introduction": "在迁移网站前验证规则草稿，或排查爬虫无法抓取某个页面的原因。粘贴文件后可逐个测试网址，浏览器只处理文本，无需访问目标网站。",
+      "usage": [
+        "把文件内容粘贴到「robots.txt 内容」，也可以点击「载入示例」。",
+        "在「爬虫标识」中输入 Googlebot 等产品标识，在「网址或路径」中输入 HTTP(S) 网址或以 / 开头的路径。",
+        "点击「测试规则」，查看判定和对应规则，再点击「复制」或「下载」保存 JSON 报告。"
+      ],
+      "faq": [
+        {
+          "question": "如何选中爬虫组？",
+          "answer": "爬虫标识不区分大小写，多个同名组的规则会合并。只有没有完全匹配的标识时，才使用 * 通配组。"
+        },
+        {
+          "question": "哪一行规则决定结果？",
+          "answer": "匹配区分大小写，并包含路径和查询字符串。规范化后最长的匹配规则优先，同长度时 Allow 优先。* 可匹配零个或多个字符，末尾的 $ 要求匹配到结尾。测试会处理百分号编码。"
+        },
+        {
+          "question": "「允许抓取」表示什么？",
+          "answer": "表示当前粘贴的规则允许该爬虫请求这条路径。工具不会检查网站的 HTTP 响应，也无法判断搜索引擎是否会收录页面。"
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "robots.txt 内容",
+    "textHint": "最多粘贴 512 KiB 的 UTF-8 文本。空文件有效，表示没有规则。",
+    "agent": "爬虫标识",
+    "target": "网址或路径",
+    "targetHint": "输入 HTTP(S) 网址或以 / 开头的路径。查询字符串参与匹配，片段会被忽略。",
+    "test": "测试规则",
+    "empty": "输入爬虫标识和测试目标后即可查看判定。",
+    "decision": "抓取判定",
+    "checkedPath": "测试路径",
+    "group": "爬虫组",
+    "winningRule": "决定结果的规则（第 {line} 行）",
+    "matchCount": "匹配规则数：{count}",
+    "report": "抓取测试报告（JSON）",
+    "warningsTitle": "跳过的行（{count}）",
+    "warningLine": "第 {line} 行：{message}",
+    "moreWarnings": "这里只列出前五条跳过的行。",
+    "decisions": {
+      "allow": "允许抓取",
+      "disallow": "禁止抓取"
+    },
+    "groups": {
+      "specific": "爬虫标识完全匹配",
+      "wildcard": "通配组（*）",
+      "none": "没有适用的组"
+    },
+    "reasons": {
+      "noMatch": "所选爬虫组中没有匹配的规则。",
+      "noGroup": "没有适用于此爬虫的组。",
+      "robotsFile": "/robots.txt 路径始终允许抓取。"
+    },
+    "errors": {
+      "size": "robots.txt 内容不得超过 512 KiB。",
+      "encoding": "请粘贴有效的 Unicode 文本。",
+      "agent": "请输入爬虫标识，例如 Googlebot。限 128 个英文字母、连字符或下划线。",
+      "target": "请输入有效的 HTTP(S) 网址或以 / 开头的路径，最多 4096 个字符。百分号后须有两位十六进制数字。"
+    },
+    "warnings": {
+      "syntax": "指令后应有冒号。",
+      "agent": "User-agent 标识无效。",
+      "pattern": "规则需要有效且以 / 开头的路径。",
+      "outsideGroup": "该规则不在任何 User-agent 组中。"
+    }
+  }
+}

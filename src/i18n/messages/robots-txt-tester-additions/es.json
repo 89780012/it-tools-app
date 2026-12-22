@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "Comprobador de robots.txt",
+      "description": "Comprueba si las reglas de robots.txt que has pegado permiten a un rastreador acceder a una URL y localiza la regla decisiva.",
+      "meta": {
+        "title": "Comprobador de robots.txt y reglas de rastreo",
+        "description": "Prueba una URL con tus reglas de robots.txt en el navegador. Consulta el grupo aplicado, la línea de Allow o Disallow y los avisos de análisis.",
+        "keywords": "comprobar robots.txt, reglas de rastreo, acceso de rastreadores, protocolo de exclusión de robots, RFC 9309"
+      },
+      "introduction": "Revisa un borrador antes de migrar un sitio o comprueba por qué un rastreador no puede acceder a una página. Pega el archivo y prueba una URL cada vez. El navegador analiza el texto sin visitar el sitio.",
+      "usage": [
+        "Pega el archivo en «Contenido de robots.txt» o pulsa «Cargar ejemplo».",
+        "Indica un nombre como Googlebot en «Identificador del rastreador». En «URL o ruta», introduce una URL HTTP(S) o una ruta que empiece por /.",
+        "Pulsa «Probar reglas» para ver la decisión y la regla decisiva. Guarda el informe JSON con «Copiar» o «Descargar»."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué grupo de rastreadores se utiliza?",
+          "answer": "Se combinan los grupos que tienen el mismo identificador sin distinguir mayúsculas y minúsculas. El grupo * solo se usa si no hay una coincidencia exacta."
+        },
+        {
+          "question": "¿Qué regla tiene prioridad?",
+          "answer": "La comparación distingue mayúsculas y minúsculas e incluye la ruta y la consulta. Se aplica el patrón normalizado coincidente más largo. En caso de empate, gana Allow. * admite cero o más caracteres y un $ al final exige que la coincidencia llegue al final. Se tiene en cuenta la codificación porcentual."
+        },
+        {
+          "question": "¿Qué significa «Rastreo permitido»?",
+          "answer": "El texto pegado permite a ese rastreador solicitar la ruta. La prueba no comprueba respuestas HTTP ni determina si un buscador indexará la página."
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "Contenido de robots.txt",
+    "textHint": "Pega hasta 512 KiB de texto UTF-8. Un archivo vacío es válido y no contiene reglas.",
+    "agent": "Identificador del rastreador",
+    "target": "URL o ruta",
+    "targetHint": "Usa una URL HTTP(S) o una ruta que empiece por /. Se incluye la consulta y se omite el fragmento.",
+    "test": "Probar reglas",
+    "empty": "Introduce el identificador del rastreador y el destino para ver la decisión.",
+    "decision": "Decisión de rastreo",
+    "checkedPath": "Ruta comprobada",
+    "group": "Grupo de rastreadores",
+    "winningRule": "Regla decisiva (línea {line})",
+    "matchCount": "Reglas coincidentes: {count}",
+    "report": "Informe de la prueba de rastreo (JSON)",
+    "warningsTitle": "Líneas omitidas ({count})",
+    "warningLine": "Línea {line}: {message}",
+    "moreWarnings": "Se muestran solo las cinco primeras líneas omitidas.",
+    "decisions": {
+      "allow": "Rastreo permitido",
+      "disallow": "Rastreo bloqueado"
+    },
+    "groups": {
+      "specific": "Coincidencia exacta del identificador",
+      "wildcard": "Grupo comodín (*)",
+      "none": "Ningún grupo aplicable"
+    },
+    "reasons": {
+      "noMatch": "Ninguna regla del grupo seleccionado coincide.",
+      "noGroup": "No hay un grupo aplicable a este rastreador.",
+      "robotsFile": "El acceso a /robots.txt siempre está permitido."
+    },
+    "errors": {
+      "size": "El contenido de robots.txt no puede superar 512 KiB.",
+      "encoding": "Pega texto Unicode válido.",
+      "agent": "Introduce un identificador como Googlebot. Admite hasta 128 letras de la A a la Z, guiones o guiones bajos.",
+      "target": "Introduce una URL HTTP(S) válida o una ruta que empiece por /. El límite es de 4096 caracteres. Cada % debe ir seguido de dos dígitos hexadecimales."
+    },
+    "warnings": {
+      "syntax": "Se esperaba una directiva seguida de dos puntos.",
+      "agent": "El identificador de User-agent no es válido.",
+      "pattern": "La regla requiere una ruta válida que empiece por /.",
+      "outsideGroup": "La regla está fuera de un grupo User-agent."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "robots.txt Tester",
+      "description": "Test whether pasted robots.txt rules allow a crawler to fetch a URL path and see which rule decides.",
+      "meta": {
+        "title": "robots.txt Tester and Crawl Rule Checker",
+        "description": "Check a URL against robots.txt rules in your browser. Inspect the selected crawler group, winning Allow or Disallow line, and parsing warnings.",
+        "keywords": "robots.txt tester, robots exclusion protocol, RFC 9309, crawler access, crawl rule checker"
+      },
+      "introduction": "Check a draft before a site migration or investigate why a crawler cannot reach a page. Paste the file and test one URL at a time. The browser evaluates the rules as text without contacting the site.",
+      "usage": [
+        "Paste the file into robots.txt content or choose Load example.",
+        "In Crawler token, enter a product name such as Googlebot. In URL or path, enter an HTTP(S) URL or a path starting with /.",
+        "Choose Test rules. Review the decision and decisive rule, then use Copy or Download to save the JSON report."
+      ],
+      "faq": [
+        {
+          "question": "Which crawler group is used?",
+          "answer": "Groups with the same crawler token are combined without regard to case. The * group applies only when there is no exact token match."
+        },
+        {
+          "question": "How is the winning rule chosen?",
+          "answer": "Comparison includes the path and query string and is case-sensitive. The longest normalized matching pattern wins. Allow wins ties. A * matches zero or more characters and a final $ anchors the end. Percent encoding is taken into account."
+        },
+        {
+          "question": "What does “Crawl allowed” tell me?",
+          "answer": "The pasted text permits that crawler to request the path under the tested rules. The tool evaluates neither HTTP responses nor whether a search engine actually indexes the page."
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "robots.txt content",
+    "textHint": "Paste up to 512 KiB of UTF-8 text. An empty file is valid and contains no rules.",
+    "agent": "Crawler token",
+    "target": "URL or path",
+    "targetHint": "Use an HTTP(S) URL or a path beginning with /. Query strings are included and fragments are ignored.",
+    "test": "Test rules",
+    "empty": "Enter a crawler token and target to see the crawl decision.",
+    "decision": "Crawl decision",
+    "checkedPath": "Path tested",
+    "group": "Crawler group",
+    "winningRule": "Decisive rule (line {line})",
+    "matchCount": "Matching rules: {count}",
+    "report": "Crawl test report (JSON)",
+    "warningsTitle": "Skipped lines ({count})",
+    "warningLine": "Line {line}: {message}",
+    "moreWarnings": "Only the first five skipped lines are listed.",
+    "decisions": {
+      "allow": "Crawl allowed",
+      "disallow": "Crawl disallowed"
+    },
+    "groups": {
+      "specific": "Exact token match",
+      "wildcard": "Wildcard group (*)",
+      "none": "No applicable group"
+    },
+    "reasons": {
+      "noMatch": "The selected group has no matching rule.",
+      "noGroup": "No group applies to this crawler.",
+      "robotsFile": "The /robots.txt path is always allowed."
+    },
+    "errors": {
+      "size": "Enter at most 512 KiB of robots.txt content.",
+      "encoding": "Paste valid Unicode text.",
+      "agent": "Enter a crawler token of up to 128 letters (A–Z), hyphens or underscores, such as Googlebot.",
+      "target": "Enter a valid HTTP(S) URL or a path starting with /. The limit is 4,096 characters. Percent escapes must have two hexadecimal digits."
+    },
+    "warnings": {
+      "syntax": "Expected a directive followed by a colon.",
+      "agent": "Invalid User-agent token.",
+      "pattern": "The rule needs a valid path starting with /.",
+      "outsideGroup": "The rule is outside any User-agent group."
+    }
+  }
+}

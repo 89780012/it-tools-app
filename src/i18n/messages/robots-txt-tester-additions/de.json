@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "robots.txt-Tester",
+      "description": "Prüfe, ob die eingefügten robots.txt-Regeln einem Crawler den Abruf einer URL erlauben, und sieh die entscheidende Regel.",
+      "meta": {
+        "title": "robots.txt-Tester für Crawling-Regeln",
+        "description": "Teste eine URL im Browser anhand deiner robots.txt. Das Ergebnis zeigt die Crawler-Gruppe, die entscheidende Zeile und Hinweise zu übersprungenen Zeilen.",
+        "keywords": "robots.txt prüfen, Crawling-Regeln, Crawler-Zugriff, Suchmaschinen, RFC 9309"
+      },
+      "introduction": "Prüfe einen Entwurf vor einem Website-Umzug oder finde heraus, warum ein Crawler eine Seite nicht abrufen darf. Füge die Datei ein und teste jeweils eine URL. Der Browser wertet den Text aus, ohne die Website aufzurufen.",
+      "usage": [
+        "Füge den Dateitext in „robots.txt-Inhalt“ ein oder wähle „Beispiel laden“.",
+        "Trage unter „Crawler-Kennung“ einen Produktnamen wie Googlebot ein. Gib unter „URL oder Pfad“ eine HTTP(S)-URL oder einen Pfad ein, der mit / beginnt.",
+        "Wähle „Regeln testen“ und prüfe die Entscheidung und die maßgebliche Regel. Speichere den JSON-Bericht über „Kopieren“ oder „Herunterladen“."
+      ],
+      "faq": [
+        {
+          "question": "Welche Crawler-Gruppe gilt?",
+          "answer": "Gruppen mit derselben Crawler-Kennung werden unabhängig von der Groß- und Kleinschreibung zusammengeführt. Die Gruppe * gilt nur, wenn keine Kennung genau übereinstimmt."
+        },
+        {
+          "question": "Welche Regel entscheidet?",
+          "answer": "Pfad und Abfrageparameter werden mit Beachtung der Groß- und Kleinschreibung verglichen. Das längste normalisierte passende Muster entscheidet, bei Gleichstand hat Allow Vorrang. * steht für beliebig viele Zeichen, auch null. Ein abschließendes $ markiert das Ende. Prozentkodierung wird berücksichtigt."
+        },
+        {
+          "question": "Was bedeutet „Abruf erlaubt“?",
+          "answer": "Die eingefügten Regeln erlauben dem Crawler, den Pfad anzufordern. Der Test ruft keine HTTP-Antwort ab und stellt nicht fest, ob eine Suchmaschine die Seite indexiert."
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "robots.txt-Inhalt",
+    "textHint": "Füge bis zu 512 KiB UTF-8-Text ein. Eine leere Datei ist gültig und enthält keine Regeln.",
+    "agent": "Crawler-Kennung",
+    "target": "URL oder Pfad",
+    "targetHint": "Gib eine HTTP(S)-URL oder einen mit / beginnenden Pfad ein. Der Abfrageteil zählt mit, das Fragment wird ignoriert.",
+    "test": "Regeln testen",
+    "empty": "Gib die Crawler-Kennung und das Testziel ein, um das Ergebnis zu sehen.",
+    "decision": "Crawling-Entscheidung",
+    "checkedPath": "Geprüfter Pfad",
+    "group": "Crawler-Gruppe",
+    "winningRule": "Entscheidende Regel (Zeile {line})",
+    "matchCount": "Passende Regeln: {count}",
+    "report": "Bericht zum Crawling-Test (JSON)",
+    "warningsTitle": "Übersprungene Zeilen ({count})",
+    "warningLine": "Zeile {line}: {message}",
+    "moreWarnings": "Es werden nur die ersten fünf übersprungenen Zeilen angezeigt.",
+    "decisions": {
+      "allow": "Abruf erlaubt",
+      "disallow": "Abruf untersagt"
+    },
+    "groups": {
+      "specific": "Exakte Übereinstimmung der Kennung",
+      "wildcard": "Platzhaltergruppe (*)",
+      "none": "Keine passende Gruppe"
+    },
+    "reasons": {
+      "noMatch": "In der gewählten Gruppe passt keine Regel.",
+      "noGroup": "Für diesen Crawler gilt keine Gruppe.",
+      "robotsFile": "Der Pfad /robots.txt ist immer erlaubt."
+    },
+    "errors": {
+      "size": "Der robots.txt-Inhalt darf höchstens 512 KiB groß sein.",
+      "encoding": "Füge gültigen Unicode-Text ein.",
+      "agent": "Gib eine Crawler-Kennung wie Googlebot ein. Erlaubt sind bis zu 128 Buchstaben (A–Z), Bindestriche oder Unterstriche.",
+      "target": "Gib eine gültige HTTP(S)-URL oder einen Pfad mit führendem / ein. Die Grenze liegt bei 4096 Zeichen. Nach einem Prozentzeichen müssen zwei Hexadezimalziffern folgen."
+    },
+    "warnings": {
+      "syntax": "Es wird eine Anweisung mit folgendem Doppelpunkt erwartet.",
+      "agent": "Ungültige User-agent-Kennung.",
+      "pattern": "Die Regel benötigt einen gültigen Pfad, der mit / beginnt.",
+      "outsideGroup": "Die Regel steht außerhalb einer User-agent-Gruppe."
+    }
+  }
+}

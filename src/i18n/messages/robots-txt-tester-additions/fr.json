@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "Testeur de robots.txt",
+      "description": "Vérifiez si les règles robots.txt collées autorisent un robot à explorer une URL et repérez la règle décisive.",
+      "meta": {
+        "title": "Testeur de robots.txt et de règles d’exploration",
+        "description": "Testez une URL avec votre fichier robots.txt dans le navigateur. Retrouvez le groupe utilisé, la ligne prioritaire et les avertissements de lecture.",
+        "keywords": "tester robots.txt, règles d’exploration, accès robot, moteur de recherche, RFC 9309"
+      },
+      "introduction": "Vérifiez un brouillon avant une migration de site ou cherchez pourquoi un robot ne peut pas accéder à une page. Collez le fichier, puis testez une URL à la fois. Le navigateur lit le texte sans contacter le site.",
+      "usage": [
+        "Collez le contenu du fichier dans « Contenu de robots.txt » ou cliquez sur « Charger un exemple ».",
+        "Indiquez un nom de produit tel que Googlebot dans « Identifiant du robot ». Dans « URL ou chemin », saisissez une URL HTTP(S) ou un chemin commençant par /.",
+        "Cliquez sur « Tester les règles » et vérifiez la décision et la règle appliquée. Enregistrez le rapport JSON avec « Copier » ou « Télécharger »."
+      ],
+      "faq": [
+        {
+          "question": "Quel groupe de robots est utilisé ?",
+          "answer": "Les groupes portant le même identifiant sont fusionnés sans distinction de casse. Le groupe * s’applique uniquement en l’absence de correspondance exacte."
+        },
+        {
+          "question": "Quelle règle est prioritaire ?",
+          "answer": "La comparaison porte sur le chemin et la chaîne de requête et tient compte de la casse. Le motif normalisé le plus long qui correspond l’emporte. En cas d’égalité, Allow est prioritaire. * représente zéro ou plusieurs caractères et un $ final marque la fin du motif. L’encodage en pourcentage est pris en compte."
+        },
+        {
+          "question": "Que signifie « Exploration autorisée » ?",
+          "answer": "Le texte collé permet à ce robot de demander ce chemin. Le test ne vérifie ni les réponses HTTP ni l’indexation de la page par un moteur de recherche."
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "Contenu de robots.txt",
+    "textHint": "Collez jusqu’à 512 Kio de texte UTF-8. Un fichier vide est valide et ne contient aucune règle.",
+    "agent": "Identifiant du robot",
+    "target": "URL ou chemin",
+    "targetHint": "Saisissez une URL HTTP(S) ou un chemin commençant par /. La chaîne de requête est incluse, le fragment est ignoré.",
+    "test": "Tester les règles",
+    "empty": "Indiquez l’identifiant du robot et la cible pour afficher la décision.",
+    "decision": "Décision d’exploration",
+    "checkedPath": "Chemin testé",
+    "group": "Groupe de robots",
+    "winningRule": "Règle décisive (ligne {line})",
+    "matchCount": "Règles correspondantes : {count}",
+    "report": "Rapport du test d’exploration (JSON)",
+    "warningsTitle": "Lignes ignorées ({count})",
+    "warningLine": "Ligne {line} : {message}",
+    "moreWarnings": "Seules les cinq premières lignes ignorées sont affichées.",
+    "decisions": {
+      "allow": "Exploration autorisée",
+      "disallow": "Exploration interdite"
+    },
+    "groups": {
+      "specific": "Correspondance exacte de l’identifiant",
+      "wildcard": "Groupe générique (*)",
+      "none": "Aucun groupe applicable"
+    },
+    "reasons": {
+      "noMatch": "Aucune règle du groupe sélectionné ne correspond.",
+      "noGroup": "Aucun groupe ne s’applique à ce robot.",
+      "robotsFile": "Le chemin /robots.txt est toujours autorisé."
+    },
+    "errors": {
+      "size": "La taille du contenu de robots.txt doit être inférieure ou égale à 512 Kio.",
+      "encoding": "Collez du texte Unicode valide.",
+      "agent": "Saisissez un identifiant tel que Googlebot. Vous pouvez utiliser jusqu’à 128 lettres de A à Z, tirets ou tirets bas.",
+      "target": "Saisissez une URL HTTP(S) valide ou un chemin commençant par /. La limite est de 4 096 caractères. Chaque signe % doit précéder deux chiffres hexadécimaux."
+    },
+    "warnings": {
+      "syntax": "Une directive suivie de deux-points est attendue.",
+      "agent": "L’identifiant User-agent est invalide.",
+      "pattern": "La règle doit contenir un chemin valide commençant par /.",
+      "outsideGroup": "La règle ne figure dans aucun groupe User-agent."
+    }
+  }
+}

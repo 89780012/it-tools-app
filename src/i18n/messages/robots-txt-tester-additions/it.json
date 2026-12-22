@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "robots-txt-tester": {
+      "name": "Verifica robots.txt",
+      "description": "Controlla se le regole robots.txt incollate consentono a un crawler di accedere a un URL e individua la regola decisiva.",
+      "meta": {
+        "title": "Verifica robots.txt e regole di scansione",
+        "description": "Prova un URL con il tuo robots.txt nel browser. Consulta il gruppo del crawler, la riga Allow o Disallow che prevale e gli avvisi.",
+        "keywords": "verifica robots.txt, regole di scansione, accesso crawler, motori di ricerca, RFC 9309"
+      },
+      "introduction": "Verifica una bozza prima di migrare un sito oppure indaga perché un crawler non riesce ad accedere a una pagina. Incolla il file e prova un URL alla volta. Il browser elabora il testo senza contattare il sito.",
+      "usage": [
+        "Incolla il file in «Contenuto di robots.txt» oppure scegli «Carica esempio».",
+        "In «Identificativo del crawler» inserisci un nome come Googlebot. In «URL o percorso» inserisci un URL HTTP(S) o un percorso che inizi con /.",
+        "Seleziona «Verifica regole» e controlla l’esito e la regola decisiva. Salva il rapporto JSON con «Copia» o «Scarica»."
+      ],
+      "faq": [
+        {
+          "question": "Quale gruppo viene usato?",
+          "answer": "I gruppi con lo stesso identificativo vengono uniti senza distinguere maiuscole e minuscole. Il gruppo * si applica solo in assenza di una corrispondenza esatta."
+        },
+        {
+          "question": "Quale regola ha la precedenza?",
+          "answer": "Il confronto distingue maiuscole e minuscole e include il percorso e la stringa di query. Prevale il modello normalizzato corrispondente più lungo. A parità, prevale Allow. * corrisponde a zero o più caratteri e un $ finale impone la corrispondenza fino alla fine. Si tiene conto della codifica percentuale."
+        },
+        {
+          "question": "Che cosa significa «Scansione consentita»?",
+          "answer": "Il testo incollato consente al crawler di richiedere il percorso. Il test non controlla le risposte HTTP e non verifica se un motore di ricerca indicizza la pagina."
+        }
+      ]
+    }
+  },
+  "robotsTester": {
+    "text": "Contenuto di robots.txt",
+    "textHint": "Incolla fino a 512 KiB di testo UTF-8. Un file vuoto è valido e non contiene regole.",
+    "agent": "Identificativo del crawler",
+    "target": "URL o percorso",
+    "targetHint": "Inserisci un URL HTTP(S) o un percorso che inizi con /. La query è inclusa e il frammento è ignorato.",
+    "test": "Verifica regole",
+    "empty": "Inserisci l’identificativo del crawler e il percorso da verificare per vedere l’esito.",
+    "decision": "Esito della scansione",
+    "checkedPath": "Percorso verificato",
+    "group": "Gruppo del crawler",
+    "winningRule": "Regola decisiva (riga {line})",
+    "matchCount": "Regole corrispondenti: {count}",
+    "report": "Rapporto del test di scansione (JSON)",
+    "warningsTitle": "Righe ignorate ({count})",
+    "warningLine": "Riga {line}: {message}",
+    "moreWarnings": "Sono elencate solo le prime cinque righe ignorate.",
+    "decisions": {
+      "allow": "Scansione consentita",
+      "disallow": "Scansione vietata"
+    },
+    "groups": {
+      "specific": "Identificativo corrispondente",
+      "wildcard": "Gruppo con carattere jolly (*)",
+      "none": "Nessun gruppo applicabile"
+    },
+    "reasons": {
+      "noMatch": "Nessuna regola del gruppo selezionato corrisponde.",
+      "noGroup": "Nessun gruppo si applica a questo crawler.",
+      "robotsFile": "Il percorso /robots.txt è sempre consentito."
+    },
+    "errors": {
+      "size": "Il contenuto di robots.txt non può superare 512 KiB.",
+      "encoding": "Incolla testo Unicode valido.",
+      "agent": "Inserisci un identificativo come Googlebot. Sono ammessi fino a 128 caratteri tra lettere da A a Z, trattini e trattini bassi.",
+      "target": "Inserisci un URL HTTP(S) valido o un percorso che inizi con /. Il limite è di 4096 caratteri. Ogni % deve essere seguito da due cifre esadecimali."
+    },
+    "warnings": {
+      "syntax": "È prevista una direttiva seguita da due punti.",
+      "agent": "Identificativo User-agent non valido.",
+      "pattern": "La regola richiede un percorso valido che inizi con /.",
+      "outsideGroup": "La regola non appartiene a un gruppo User-agent."
+    }
+  }
+}

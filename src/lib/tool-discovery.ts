@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'robots-txt-tester': 'robots.txt tester robots validator robots exclusion protocol crawler access Googlebot crawl rules URL blocking RFC 9309 爬虫规则 抓取规则 搜索引擎抓取 抓取权限 爬虫协议 规则验证',
   'running-pace-calculator': 'running jogging marathon race finish time average speed even split pace chart minutes per mile split times 跑步 跑速 配速表 马拉松 每公里 分段用时 完赛时间',
   'paper-sheet-layout-calculator': 'paper imposition print yield labels stickers business cards cuts A4 pieces per sheet 纸张拼版 印刷拼版 每张纸排几个 标签排版 名片排版 裁切 张数',
   'graphql-formatter': 'GraphQL pretty print beautifier Schema Definition Language SDL query mutation subscription fragment GraphQL 美化 查询排版 模式定义 语法检查',
@@ -223,6 +224,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['robots-txt-tester', 'xml-sitemap-inspector', 'url-query-inspector', 'url-parser'],
   ['xml-sitemap-inspector', 'xml-formatter', 'url-parser'],
   ['rc-time-constant-calculator', 'voltage-divider-calculator', 'resistor-color-code-calculator'],
   ['jsonl-schema-generator', 'json-schema-validator', 'json-formatter', 'json-to-types'],

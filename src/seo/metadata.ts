@@ -35,6 +35,7 @@ const socialPreviewTools = new Set([
   'graphql-formatter',
   'paper-sheet-layout-calculator',
   'running-pace-calculator',
+  'robots-txt-tester',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
