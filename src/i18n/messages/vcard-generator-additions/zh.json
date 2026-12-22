@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "vCard 联系人生成器",
+      "description": "将联系人资料导出为可供通讯录导入的 vCard 4.0 文件。",
+      "meta": {
+        "title": "vCard 联系人生成器 · 创建 .vcf 文件",
+        "description": "填写姓名、邮箱、电话、网站和备注，在浏览器中预览、复制或下载 UTF-8 编码的 vCard 4.0 联系人文件。",
+        "keywords": "vCard 生成器, VCF 文件, 电子名片, 通讯录导入, 联系人名片, vCard 4.0"
+      },
+      "introduction": "整理会议讲者的联系方式、向同事转交客户资料，或生成一张用于测试导入的名片。收件人可将文件导入支持 vCard 4.0 的通讯录。",
+      "usage": [
+        "填写显示名称和需要分享的资料，也可以点击「载入示例」填写表单并预览示例名片。",
+        "点击「生成 vCard」，预览当前资料对应的名片。",
+        "点击「下载」保存 contact.vcf，点击「复制」取用名片文本，或点击「清空」重新填写。"
+      ],
+      "faq": [
+        {
+          "question": "文件里包含什么？",
+          "answer": "UTF-8 文件包含一条 vCard 4.0 联系人记录。可在支持该版本的通讯录中导入 contact.vcf。"
+        },
+        {
+          "question": "必须把姓名拆开填写吗？",
+          "answer": "只需填写显示名称。填写名和姓后，文件会额外保存结构化姓名，供部分通讯录排序使用。"
+        },
+        {
+          "question": "为什么预览中的长行会缩进？",
+          "answer": "vCard 将长行折成每行最多 75 字节，且不会截断多字节字符。导入程序会合并续行，并还原备注中的换行。"
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "显示名称",
+      "givenName": "名",
+      "familyName": "姓",
+      "organization": "机构",
+      "title": "职位",
+      "email": "邮箱",
+      "phone": "电话",
+      "website": "网站",
+      "note": "备注"
+    },
+    "hint": "只有显示名称必填。",
+    "generate": "生成 vCard",
+    "empty": "生成 vCard 后即可预览联系人文件。",
+    "ready": "联系人文件已生成，可以复制或下载。",
+    "output": "vCard 文件内容",
+    "example": {
+      "displayName": "林晓雨",
+      "givenName": "晓雨",
+      "familyName": "林",
+      "organization": "远风设计工作室",
+      "title": "设计负责人",
+      "note": "会务联系人\n周一至周四可以联系。"
+    },
+    "errors": {
+      "required": "请填写显示名称。",
+      "invalidText": "请输入有效的 Unicode 文本。只有备注可以换行。",
+      "length": "最多可输入 {limit} 个 UTF-16 码元。",
+      "email": "请输入一个不带显示名称的邮箱地址，例如 alex@example.com。",
+      "phone": "请输入至少含一位数字的电话号码。",
+      "website": "请输入完整的 HTTP 或 HTTPS 网址，网址不能含空格或登录凭据。"
+    }
+  }
+}

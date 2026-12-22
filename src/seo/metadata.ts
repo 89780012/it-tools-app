@@ -37,6 +37,7 @@ const socialPreviewTools = new Set([
   'running-pace-calculator',
   'robots-txt-tester',
   'gpx-track-statistics',
+  'vcard-generator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

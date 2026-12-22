@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "vCard Generator",
+      "description": "Turn contact details into a vCard 4.0 file for your address book.",
+      "meta": {
+        "title": "vCard Generator – Create a .vcf Contact File",
+        "description": "Create a vCard 4.0 contact with a name, email, phone, website and notes. Preview, copy or download the UTF-8 .vcf file in your browser.",
+        "keywords": "vCard generator, create VCF file, contact card, address book import, vCard 4.0, electronic business card"
+      },
+      "introduction": "Share a conference speaker’s details, pass on a new colleague’s contact information or create a sample contact for an import test. The recipient can import the file into an address book that supports vCard 4.0.",
+      "usage": [
+        "Enter a Display name and any additional contact details. Choose Load example to fill the form and preview a sample card.",
+        "Choose Generate vCard to preview the current details.",
+        "Choose Download to save contact.vcf, Copy to reuse the vCard text, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "What does the file contain?",
+          "answer": "The UTF-8 file contains one vCard 4.0 contact. Import contact.vcf using an address book that supports that version."
+        },
+        {
+          "question": "Do I need to split the name?",
+          "answer": "Only Display name is required. Given name and Family name populate the structured name that some address books use for sorting."
+        },
+        {
+          "question": "Why are long lines indented in the preview?",
+          "answer": "The vCard format folds long lines at up to 75 bytes without splitting a multibyte character. The importer joins the continued lines and restores any line breaks in Notes."
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "Display name",
+      "givenName": "Given name",
+      "familyName": "Family name",
+      "organization": "Organization",
+      "title": "Job title",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "note": "Notes"
+    },
+    "hint": "Only Display name is required.",
+    "generate": "Generate vCard",
+    "empty": "Generate a vCard to preview the contact file.",
+    "ready": "The contact is ready to copy or download.",
+    "output": "vCard file contents",
+    "example": {
+      "displayName": "Alex Rivera",
+      "givenName": "Alex",
+      "familyName": "Rivera",
+      "organization": "Northwind Studio",
+      "title": "Design lead",
+      "note": "Conference contact\nAvailable Monday through Thursday."
+    },
+    "errors": {
+      "required": "Enter a display name.",
+      "invalidText": "Use valid Unicode text. Line breaks are only allowed in Notes.",
+      "length": "Enter at most {limit} UTF-16 code units.",
+      "email": "Enter one plain email address such as alex@example.com.",
+      "phone": "Enter a phone number containing at least one digit.",
+      "website": "Enter a complete HTTP or HTTPS address without spaces or login details."
+    }
+  }
+}

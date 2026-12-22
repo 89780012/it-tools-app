@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "Gerador de vCard",
+      "description": "Transforme os dados de um contacto num ficheiro vCard 4.0 para a agenda.",
+      "meta": {
+        "title": "Gerador de vCard para criar ficheiros de contacto .vcf",
+        "description": "Crie um contacto vCard 4.0 com nome, e-mail, telefone, site e notas. Pré-visualize, copie ou transfira o ficheiro .vcf em UTF-8 no navegador.",
+        "keywords": "gerador de vCard, criar ficheiro VCF, cartão de contacto, importação de contactos, agenda, vCard 4.0"
+      },
+      "introduction": "Partilhe os dados de uma oradora, envie o contacto de um novo colega ou prepare um cartão para testar uma importação. Quem receber o ficheiro pode importá-lo numa agenda compatível com vCard 4.0.",
+      "usage": [
+        "Preencha o Nome a apresentar e os dados que quer partilhar. Selecione Carregar exemplo para preencher o formulário e ver um cartão de demonstração.",
+        "Selecione Gerar vCard para pré-visualizar o cartão com os dados atuais.",
+        "Selecione Transferir para guardar contact.vcf, Copiar para reutilizar o texto ou Limpar para começar de novo."
+      ],
+      "faq": [
+        {
+          "question": "O que contém o ficheiro?",
+          "answer": "O ficheiro UTF-8 contém um contacto em formato vCard 4.0. Importe contact.vcf numa agenda que suporte esta versão."
+        },
+        {
+          "question": "Tenho de separar o nome do apelido?",
+          "answer": "Só o Nome a apresentar é obrigatório. Os campos Nome próprio e Apelido formam o nome estruturado que algumas agendas usam para ordenar os contactos."
+        },
+        {
+          "question": "Porque é que há linhas recuadas na pré-visualização?",
+          "answer": "O formato vCard divide as linhas longas em segmentos de até 75 bytes sem cortar caracteres multibyte. Na importação, os segmentos são unidos e as quebras de linha das Notas são recuperadas."
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "Nome a apresentar",
+      "givenName": "Nome próprio",
+      "familyName": "Apelido",
+      "organization": "Organização",
+      "title": "Cargo",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "website": "Site",
+      "note": "Notas"
+    },
+    "hint": "Só o Nome a apresentar é obrigatório.",
+    "generate": "Gerar vCard",
+    "empty": "Gere uma vCard para pré-visualizar o ficheiro de contacto.",
+    "ready": "O contacto está pronto para copiar ou transferir.",
+    "output": "Conteúdo do ficheiro vCard",
+    "example": {
+      "displayName": "Inês Rocha",
+      "givenName": "Inês",
+      "familyName": "Rocha",
+      "organization": "Estúdio Maré",
+      "title": "Responsável de design",
+      "note": "Contacto da conferência\nDisponível de segunda a quinta-feira."
+    },
+    "errors": {
+      "required": "Preencha o nome a apresentar.",
+      "invalidText": "Use texto Unicode válido. Só as Notas permitem quebras de linha.",
+      "length": "Introduza até {limit} unidades de código UTF-16.",
+      "email": "Introduza um único endereço de e-mail sem nome, como alex@example.com.",
+      "phone": "Introduza um número de telefone com pelo menos um algarismo.",
+      "website": "Introduza um endereço HTTP ou HTTPS completo, sem espaços nem credenciais."
+    }
+  }
+}

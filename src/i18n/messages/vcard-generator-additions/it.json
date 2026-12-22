@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "Generatore di vCard",
+      "description": "Trasforma i dati di un contatto in un file vCard 4.0 per la rubrica.",
+      "meta": {
+        "title": "Generatore di vCard per creare un contatto .vcf",
+        "description": "Crea una vCard 4.0 con nome, email, telefono, sito e note. Visualizza, copia o scarica il file .vcf in UTF-8 dal browser.",
+        "keywords": "generatore di vCard, creare file VCF, scheda contatto, biglietto da visita digitale, importare contatti, vCard 4.0"
+      },
+      "introduction": "Condividi i recapiti di una relatrice o di un nuovo collega, oppure prepara un contatto di prova. Chi riceve il file può importarlo in una rubrica compatibile con vCard 4.0.",
+      "usage": [
+        "Inserisci il Nome visualizzato e i recapiti da condividere. Scegli Carica esempio per compilare il modulo e vedere una scheda di prova.",
+        "Scegli Genera vCard per visualizzare la scheda con i dati inseriti.",
+        "Scegli Scarica per salvare contact.vcf, Copia per riutilizzare il testo o Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa contiene il file?",
+          "answer": "Il file UTF-8 contiene un solo contatto in formato vCard 4.0. Importa contact.vcf in una rubrica compatibile con questa versione."
+        },
+        {
+          "question": "Devo separare nome e cognome?",
+          "answer": "È obbligatorio solo il Nome visualizzato. I campi Nome e Cognome compongono il nome strutturato che alcune rubriche usano per ordinare i contatti."
+        },
+        {
+          "question": "Perché nell’anteprima alcune righe sono rientrate?",
+          "answer": "Il formato vCard divide le righe lunghe in segmenti di massimo 75 byte senza spezzare i caratteri multibyte. L’importazione riunisce i segmenti e ripristina le interruzioni di riga nelle Note."
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "Nome visualizzato",
+      "givenName": "Nome",
+      "familyName": "Cognome",
+      "organization": "Organizzazione",
+      "title": "Ruolo",
+      "email": "Email",
+      "phone": "Telefono",
+      "website": "Sito web",
+      "note": "Note"
+    },
+    "hint": "È obbligatorio solo il Nome visualizzato.",
+    "generate": "Genera vCard",
+    "empty": "Genera una vCard per vedere l’anteprima del file di contatto.",
+    "ready": "Il contatto è pronto per essere copiato o scaricato.",
+    "output": "Contenuto del file vCard",
+    "example": {
+      "displayName": "Giulia Conti",
+      "givenName": "Giulia",
+      "familyName": "Conti",
+      "organization": "Studio Tramontana",
+      "title": "Responsabile del design",
+      "note": "Contatto per il convegno\nDisponibile da lunedì a giovedì."
+    },
+    "errors": {
+      "required": "Inserisci un nome visualizzato.",
+      "invalidText": "Usa testo Unicode valido. Puoi andare a capo solo nelle Note.",
+      "length": "Inserisci al massimo {limit} unità di codice UTF-16.",
+      "email": "Inserisci un solo indirizzo email senza nome, ad esempio alex@example.com.",
+      "phone": "Inserisci un numero di telefono con almeno una cifra.",
+      "website": "Inserisci un indirizzo HTTP o HTTPS completo, senza spazi o credenziali."
+    }
+  }
+}

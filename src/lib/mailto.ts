@@ -15,15 +15,20 @@ const trim = (value: string) => value.replace(/^[ \t]+|[ \t]+$/g, '')
 function addresses(value: string, field: MailtoField): string[] {
   if (!trim(value)) return []
   return value.split(',').map(part => {
-    const address = trim(part), at = address.lastIndexOf('@')
-    const local = address.slice(0, at), domain = address.slice(at + 1)
-    if (at < 1 || address.length > 254 || local.length > 64 ||
-      !/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(local) ||
-      !domain || domain.length > 253 || !domain.split('.').every(label => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label))) {
-      throw new MailtoError('address', field)
-    }
-    return `${local}@${domain.toLowerCase()}`
+    const address = normalizeMailbox(trim(part))
+    if (!address) throw new MailtoError('address', field)
+    return address
   })
+}
+
+export function normalizeMailbox(address: string): string | undefined {
+  const at = address.lastIndexOf('@')
+  const local = address.slice(0, at)
+  const domain = address.slice(at + 1)
+  if (at < 1 || address.length > 254 || local.length > 64 ||
+    !/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(local) ||
+    !domain || domain.length > 253 || !domain.split('.').every(label => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label))) return
+  return `${local}@${domain.toLowerCase()}`
 }
 
 export function buildMailto(input: MailtoInput, linkText: string) {

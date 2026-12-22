@@ -171,6 +171,7 @@ export const toolsConfig: ToolCategory[] = [
     ['password-generator', 'key'],
     ['uuid-generator', 'fingerprint'],
     ['json-to-types', 'file-code'],
+    ['vcard-generator', 'file-text'],
   ]),
   category('docker', 'docker', 'box', [
     ['docker-run-to-compose', 'box'],

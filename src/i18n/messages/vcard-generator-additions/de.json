@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "vCard-Generator",
+      "description": "Erstelle aus Kontaktdaten eine vCard-4.0-Datei für dein Adressbuch.",
+      "meta": {
+        "title": "vCard-Generator zum Erstellen von .vcf-Kontaktdateien",
+        "description": "Erstelle eine vCard 4.0 mit Name, E-Mail, Telefonnummer, Website und Notizen. Sieh die UTF-8-Datei im Browser an, kopiere sie oder lade sie als .vcf herunter.",
+        "keywords": "vCard-Generator, VCF-Datei erstellen, Kontaktdatei, digitale Visitenkarte, Adressbuch-Import, vCard 4.0"
+      },
+      "introduction": "Gib die Kontaktdaten einer Referentin weiter, teile den Kontakt eines neuen Kollegen oder lege einen Testkontakt für einen Import an. Die Empfänger können die Datei in ein Adressbuch mit vCard-4.0-Unterstützung importieren.",
+      "usage": [
+        "Gib einen Anzeigenamen und die gewünschten Kontaktdaten ein. Mit Beispiel laden füllst du das Formular und siehst eine Musterkarte.",
+        "Wähle vCard erstellen, um die Vorschau mit den aktuellen Angaben anzuzeigen.",
+        "Wähle Herunterladen, um contact.vcf zu speichern, Kopieren, um den Text zu übernehmen, oder Leeren, um neu anzufangen."
+      ],
+      "faq": [
+        {
+          "question": "Was steht in der Datei?",
+          "answer": "Die UTF-8-Datei enthält einen einzelnen Kontakt im Format vCard 4.0. Importiere contact.vcf in ein Adressbuch, das diese Version unterstützt."
+        },
+        {
+          "question": "Muss ich Vor- und Nachnamen getrennt angeben?",
+          "answer": "Nur der Anzeigename ist erforderlich. Vorname und Nachname ergeben den strukturierten Namen, den manche Adressbücher zum Sortieren verwenden."
+        },
+        {
+          "question": "Warum sind Fortsetzungszeilen in der Vorschau eingerückt?",
+          "answer": "vCard faltet lange Zeilen auf höchstens 75 Byte, ohne Mehrbytezeichen zu teilen. Beim Import werden die Zeilen zusammengefügt und die Zeilenumbrüche in den Notizen wiederhergestellt."
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "Anzeigename",
+      "givenName": "Vorname",
+      "familyName": "Nachname",
+      "organization": "Organisation",
+      "title": "Position",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "website": "Website",
+      "note": "Notizen"
+    },
+    "hint": "Nur der Anzeigename ist erforderlich.",
+    "generate": "vCard erstellen",
+    "empty": "Erstelle eine vCard, um die Kontaktdatei in der Vorschau zu sehen.",
+    "ready": "Der Kontakt kann kopiert oder heruntergeladen werden.",
+    "output": "Inhalt der vCard-Datei",
+    "example": {
+      "displayName": "Mara König",
+      "givenName": "Mara",
+      "familyName": "König",
+      "organization": "Studio Nordwind",
+      "title": "Designleitung",
+      "note": "Kontakt für die Tagung\nMontag bis Donnerstag erreichbar."
+    },
+    "errors": {
+      "required": "Gib einen Anzeigenamen ein.",
+      "invalidText": "Verwende gültigen Unicode-Text. Zeilenumbrüche sind nur in den Notizen zulässig.",
+      "length": "Gib höchstens {limit} UTF-16-Codeeinheiten ein.",
+      "email": "Gib eine einzelne E-Mail-Adresse ohne Namen ein, etwa alex@example.com.",
+      "phone": "Gib eine Telefonnummer mit mindestens einer Ziffer ein.",
+      "website": "Gib eine vollständige HTTP- oder HTTPS-Adresse ohne Leerzeichen oder Zugangsdaten ein."
+    }
+  }
+}

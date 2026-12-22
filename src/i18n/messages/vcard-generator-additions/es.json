@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "Generador de vCard",
+      "description": "Convierte los datos de un contacto en un archivo vCard 4.0 para tu agenda.",
+      "meta": {
+        "title": "Generador de vCard para crear archivos de contacto .vcf",
+        "description": "Crea un contacto vCard 4.0 con nombre, correo, teléfono, sitio web y notas. Previsualiza, copia o descarga el archivo .vcf en UTF-8 desde el navegador.",
+        "keywords": "generador de vCard, crear archivo VCF, tarjeta de contacto, importar contactos, agenda, vCard 4.0"
+      },
+      "introduction": "Comparte los datos de una ponente, pasa el contacto de un compañero nuevo o prepara una tarjeta para probar una importación. La persona que reciba el archivo podrá importarlo a una agenda compatible con vCard 4.0.",
+      "usage": [
+        "Escribe el Nombre para mostrar y los datos que quieras compartir. Con Cargar ejemplo puedes rellenar el formulario y ver una tarjeta de muestra.",
+        "Pulsa Generar vCard para previsualizar la tarjeta con los datos actuales.",
+        "Pulsa Descargar para guardar contact.vcf, Copiar para reutilizar el texto o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué contiene el archivo?",
+          "answer": "El archivo UTF-8 contiene un contacto en formato vCard 4.0. Importa contact.vcf desde una agenda compatible con esa versión."
+        },
+        {
+          "question": "¿Tengo que separar el nombre y los apellidos?",
+          "answer": "Solo se requiere el Nombre para mostrar. Los campos Nombre y Apellidos componen el nombre estructurado que algunas agendas usan para ordenar los contactos."
+        },
+        {
+          "question": "¿Por qué aparecen líneas largas con sangría?",
+          "answer": "vCard pliega las líneas largas en tramos de hasta 75 bytes sin partir caracteres multibyte. Al importar, la aplicación une las líneas y recupera los saltos de línea de las Notas."
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "Nombre para mostrar",
+      "givenName": "Nombre",
+      "familyName": "Apellidos",
+      "organization": "Organización",
+      "title": "Cargo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "website": "Sitio web",
+      "note": "Notas"
+    },
+    "hint": "Solo el Nombre para mostrar es obligatorio.",
+    "generate": "Generar vCard",
+    "empty": "Genera una vCard para previsualizar el archivo de contacto.",
+    "ready": "Puedes copiar o descargar el contacto.",
+    "output": "Contenido del archivo vCard",
+    "example": {
+      "displayName": "Lucía Torres",
+      "givenName": "Lucía",
+      "familyName": "Torres",
+      "organization": "Estudio Brújula",
+      "title": "Directora de diseño",
+      "note": "Contacto del congreso\nDisponible de lunes a jueves."
+    },
+    "errors": {
+      "required": "Escribe un nombre para mostrar.",
+      "invalidText": "Usa texto Unicode válido. Los saltos de línea solo se permiten en Notas.",
+      "length": "Introduce hasta {limit} unidades de código UTF-16.",
+      "email": "Escribe una sola dirección de correo sin nombre, como alex@example.com.",
+      "phone": "Escribe un número de teléfono con al menos un dígito.",
+      "website": "Escribe una dirección HTTP o HTTPS completa, sin espacios ni datos de acceso."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "vcard-generator": {
+      "name": "Générateur de vCard",
+      "description": "Transformez des coordonnées en fichier vCard 4.0 pour votre carnet d’adresses.",
+      "meta": {
+        "title": "Générateur de vCard pour créer un fichier de contact .vcf",
+        "description": "Créez une vCard 4.0 avec nom, e-mail, téléphone, site web et notes. Affichez, copiez ou téléchargez le fichier .vcf en UTF-8 depuis le navigateur.",
+        "keywords": "générateur de vCard, créer un fichier VCF, fiche de contact, carte de visite numérique, import de contacts, vCard 4.0"
+      },
+      "introduction": "Transmettez les coordonnées d’une intervenante ou d’un nouveau collègue, ou préparez une fiche pour tester un import. Le destinataire pourra ouvrir le fichier dans un carnet d’adresses compatible avec vCard 4.0.",
+      "usage": [
+        "Renseignez le Nom affiché et les coordonnées à partager. Choisissez Charger un exemple pour remplir le formulaire et voir une fiche de démonstration.",
+        "Choisissez Générer la vCard pour prévisualiser la fiche avec les données saisies.",
+        "Choisissez Télécharger pour enregistrer contact.vcf, Copier pour réutiliser le texte ou Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Que contient le fichier ?",
+          "answer": "Le fichier UTF-8 contient une seule fiche au format vCard 4.0. Importez contact.vcf dans un carnet d’adresses compatible avec cette version."
+        },
+        {
+          "question": "Faut-il séparer le prénom du nom ?",
+          "answer": "Seul le Nom affiché est obligatoire. Les champs Prénom et Nom de famille composent le nom structuré que certains carnets d’adresses utilisent pour le tri."
+        },
+        {
+          "question": "Pourquoi certaines lignes sont-elles en retrait dans l’aperçu ?",
+          "answer": "Les longues lignes sont repliées sur 75 octets au maximum sans couper les caractères multioctets. À l’import, les lignes sont réunies et les sauts de ligne des Notes sont rétablis."
+        }
+      ]
+    }
+  },
+  "vcardGenerator": {
+    "fields": {
+      "displayName": "Nom affiché",
+      "givenName": "Prénom",
+      "familyName": "Nom de famille",
+      "organization": "Organisation",
+      "title": "Fonction",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "website": "Site web",
+      "note": "Notes"
+    },
+    "hint": "Seul le Nom affiché est obligatoire.",
+    "generate": "Générer la vCard",
+    "empty": "Générez une vCard pour afficher un aperçu du fichier de contact.",
+    "ready": "La fiche peut être copiée ou téléchargée.",
+    "output": "Contenu du fichier vCard",
+    "example": {
+      "displayName": "Camille Renaud",
+      "givenName": "Camille",
+      "familyName": "Renaud",
+      "organization": "Atelier Boréal",
+      "title": "Responsable du design",
+      "note": "Contact du colloque\nDisponible du lundi au jeudi."
+    },
+    "errors": {
+      "required": "Saisissez un nom affiché.",
+      "invalidText": "Saisissez du texte Unicode valide. Les sauts de ligne sont autorisés uniquement dans les Notes.",
+      "length": "Saisissez au maximum {limit} unités de code UTF-16.",
+      "email": "Saisissez une seule adresse e-mail sans nom, par exemple alex@example.com.",
+      "phone": "Saisissez un numéro de téléphone comportant au moins un chiffre.",
+      "website": "Saisissez une adresse HTTP ou HTTPS complète, sans espace ni identifiants."
+    }
+  }
+}

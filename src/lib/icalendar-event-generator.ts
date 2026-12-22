@@ -1,3 +1,5 @@
+import { escapeContentText, serializeContentLines } from './content-lines'
+
 export interface CalendarEventInput {
   mode: 'timed' | 'allDay'
   title: string
@@ -12,7 +14,6 @@ const textFields = ['title', 'location', 'description'] as const
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
 const dateTimePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/
 const forbiddenText = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uD800-\uDFFF]/u
-const CRLF = '\r\n'
 
 type EventError =
   | { field: 'title'; code: 'titleRequired' }
@@ -33,29 +34,6 @@ function parseDate(value: string, allDay: boolean): Date | undefined {
 function formatUtc(date: Date, allDay: boolean): string {
   const iso = date.toISOString()
   return allDay ? iso.slice(0, 10).replaceAll('-', '') : iso.slice(0, 19).replace(/[-:]/g, '') + 'Z'
-}
-
-function escapeText(value: string): string {
-  return value
-    .replaceAll('\\', '\\\\')
-    .replace(/\r\n|\r|\n/g, '\\n')
-    .replaceAll(',', '\\,')
-    .replaceAll(';', '\\;')
-}
-
-function foldLine(line: string, encoder: TextEncoder): string {
-  let folded = ''
-  let lineBytes = 0
-  for (const character of line) {
-    const bytes = encoder.encode(character).length
-    if (lineBytes + bytes > 75) {
-      folded += CRLF + ' '
-      lineBytes = 1
-    }
-    folded += character
-    lineBytes += bytes
-  }
-  return folded
 }
 
 function createUid(): string {
@@ -102,12 +80,11 @@ export function generateCalendarEvent(
     'DTSTAMP:' + formatUtc(now(), false),
     'DTSTART' + dateParameter + ':' + formatUtc(start, allDay),
     'DTEND' + dateParameter + ':' + formatUtc(end, allDay),
-    'SUMMARY:' + escapeText(title),
+    'SUMMARY:' + escapeContentText(title),
   ]
   const location = input.location.trim()
-  if (location) lines.push('LOCATION:' + escapeText(location))
-  if (input.description) lines.push('DESCRIPTION:' + escapeText(input.description))
+  if (location) lines.push('LOCATION:' + escapeContentText(location))
+  if (input.description) lines.push('DESCRIPTION:' + escapeContentText(input.description))
   lines.push('END:VEVENT', 'END:VCALENDAR')
-  const encoder = new TextEncoder()
-  return { ok: true, value: lines.map(line => foldLine(line, encoder)).join(CRLF) + CRLF }
+  return { ok: true, value: serializeContentLines(lines) }
 }
