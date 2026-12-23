@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bounding-box-iou-calculator": {
+      "name": "IoU-Rechner für Begrenzungsrahmen",
+      "description": "Miss die Überlappung zweier achsenparalleler Begrenzungsrahmen und sieh dir ihre Schnittfläche an.",
+      "meta": {
+        "title": "IoU-Rechner für Begrenzungsrahmen – Schnittmenge über Vereinigungsmenge",
+        "description": "Berechne IoU, Schnittfläche und Vereinigungsfläche zweier Markierungs- oder Erkennungsrahmen. Zeige die Überlappung an und exportiere den Bericht als JSON.",
+        "keywords": "IoU-Rechner, Intersection over Union, Begrenzungsrahmen, Objekterkennung, xyxy-Koordinaten, Bildannotation"
+      },
+      "introduction": "Vergleiche einen erkannten Objektrahmen mit einer Referenzmarkierung oder prüfe, wie weit sich ein Rahmen zwischen zwei Versionen eines Datensatzes verschoben hat. Die IoU ist die gemeinsame Fläche geteilt durch die gesamte von beiden Rahmen abgedeckte Fläche.",
+      "usage": [
+        "Gib die Eckkoordinaten in Rahmen A und Rahmen B ein oder wähle Beispiel laden, um eine teilweise Überlappung zu sehen.",
+        "Wähle IoU berechnen, um das Diagramm, die Flächen und den IoU-Wert anzuzeigen.",
+        "Exportiere den JSON-Bericht mit Kopieren oder Herunterladen. Über Leeren setzt du beide Rahmen zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welche Koordinaten kann ich eingeben?",
+          "answer": "Verwende für beide Rahmen Pixel oder normierte Werte im selben Koordinatensystem. Zulässig sind −1.000.000 bis 1.000.000 mit bis zu sechs Nachkommastellen. Im Diagramm steigt Y nach unten."
+        },
+        {
+          "question": "Was passiert, wenn sich die Rahmen nur berühren?",
+          "answer": "Bei einer gemeinsamen Kante oder Ecke sind die Schnittfläche und die IoU gleich 0. Identische Rahmen haben eine IoU von 1."
+        },
+        {
+          "question": "Wie werden die Flächen berechnet und exportiert?",
+          "answer": "Die Fläche ergibt sich aus Breite mal Höhe in kontinuierlichen Koordinaten ohne zusätzliche Randpixel. Die JSON-Datei enthält exakte Flächen als Dezimalzeichenketten und die IoU als Näherungswert."
+        }
+      ]
+    }
+  },
+  "boundingBoxIou": {
+    "boxA": "Rahmen A",
+    "boxB": "Rahmen B",
+    "hint": "Trenne die vier Koordinaten je Rahmen in dieser Reihenfolge mit Leerzeichen oder Kommas. Verwende einen Dezimalpunkt.",
+    "calculate": "IoU berechnen",
+    "empty": "Gib zwei Rahmen ein und berechne ihre Überlappung.",
+    "iou": "Schnittfläche geteilt durch Vereinigungsfläche",
+    "diagram": "Diagramm zur Rahmenüberlappung",
+    "overlap": "Überlappung",
+    "areaA": "Fläche von Rahmen A",
+    "areaB": "Fläche von Rahmen B",
+    "intersectionArea": "Schnittfläche",
+    "unionArea": "Vereinigungsfläche",
+    "report": "JSON-Bericht",
+    "errors": {
+      "length": "Gib je Rahmen höchstens {limit} Zeichen ein.",
+      "format": "Gib vier Koordinaten mit bis zu sechs Nachkommastellen ein, getrennt durch Leerzeichen oder Kommas.",
+      "range": "Jede Koordinate muss zwischen −1.000.000 und 1.000.000 liegen.",
+      "edges": "xMax muss größer als xMin und yMax größer als yMin sein."
+    }
+  }
+}

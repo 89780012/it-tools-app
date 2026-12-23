@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bounding-box-iou-calculator": {
+      "name": "Calculateur d’IoU de boîtes englobantes",
+      "description": "Mesurez le recouvrement de deux boîtes alignées sur les axes et visualisez leur intersection.",
+      "meta": {
+        "title": "Calculateur d’IoU de boîtes englobantes – Intersection sur union",
+        "description": "Saisissez deux boîtes d’annotation ou de détection pour calculer l’IoU, les aires d’intersection et d’union. Visualisez le recouvrement et exportez le rapport JSON.",
+        "keywords": "calculateur IoU, intersection sur union, boîte englobante, détection d’objets, coordonnées xyxy, annotation d’images"
+      },
+      "introduction": "Comparez la sortie d’un détecteur d’objets à une annotation de référence ou vérifiez le déplacement d’une boîte entre deux versions d’un jeu de données. L’IoU est l’aire commune divisée par l’aire totale couverte par les deux boîtes.",
+      "usage": [
+        "Saisissez les coins dans Boîte A et Boîte B, ou choisissez Charger un exemple pour voir un recouvrement partiel.",
+        "Sélectionnez Calculer l’IoU pour afficher le schéma, les aires et le score d’IoU.",
+        "Utilisez Copier ou Télécharger pour exporter le rapport JSON. Sélectionnez Vider pour réinitialiser les deux boîtes."
+      ],
+      "faq": [
+        {
+          "question": "Quelles coordonnées puis-je saisir ?",
+          "answer": "Utilisez des pixels ou des valeurs normalisées dans le même repère pour les deux boîtes. Les valeurs vont de −1 000 000 à 1 000 000 avec au plus six décimales. Dans le schéma, Y augmente vers le bas."
+        },
+        {
+          "question": "Et si les boîtes se touchent seulement ?",
+          "answer": "Si elles ne partagent qu’un bord ou un sommet, l’aire d’intersection et l’IoU valent 0. Deux boîtes identiques ont une IoU de 1."
+        },
+        {
+          "question": "Comment les aires sont-elles calculées et exportées ?",
+          "answer": "L’aire correspond au produit de la largeur et de la hauteur en coordonnées continues, sans ajout d’un pixel aux bords. Le JSON contient les aires exactes sous forme de chaînes décimales et l’IoU sous forme de nombre approximatif."
+        }
+      ]
+    }
+  },
+  "boundingBoxIou": {
+    "boxA": "Boîte A",
+    "boxB": "Boîte B",
+    "hint": "Séparez les quatre coordonnées de chaque boîte dans cet ordre par des espaces ou des virgules. Utilisez un point décimal.",
+    "calculate": "Calculer l’IoU",
+    "empty": "Saisissez deux boîtes et lancez le calcul pour voir leur recouvrement.",
+    "iou": "Intersection sur union",
+    "diagram": "Schéma de recouvrement des boîtes",
+    "overlap": "Recouvrement",
+    "areaA": "Aire de la boîte A",
+    "areaB": "Aire de la boîte B",
+    "intersectionArea": "Aire d’intersection",
+    "unionArea": "Aire d’union",
+    "report": "Rapport JSON",
+    "errors": {
+      "length": "Saisissez au plus {limit} caractères par boîte.",
+      "format": "Saisissez quatre coordonnées avec au plus six décimales, séparées par des espaces ou des virgules.",
+      "range": "Chaque coordonnée doit être comprise entre −1 000 000 et 1 000 000.",
+      "edges": "xMax doit être supérieur à xMin et yMax supérieur à yMin."
+    }
+  }
+}

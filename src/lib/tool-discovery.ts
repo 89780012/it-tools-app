@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'bounding-box-iou-calculator': 'IoU intersection over union Jaccard index detection box overlap image annotation xyxy 交并比 检测框重叠 标注框重叠 矩形重叠率',
   'vcard-generator': 'contact card digital business card address book import VCF RFC 6350 电子名片 联系人名片 通讯录导入 联系人文件',
   'gpx-track-statistics': 'GPS track distance hiking cycling Garmin total climb elevation gain loss cumulative ascent 徒步里程 GPS 轨迹长度 爬升统计 累计爬升 骑行',
   'robots-txt-tester': 'robots.txt tester robots validator robots exclusion protocol crawler access Googlebot crawl rules URL blocking RFC 9309 爬虫规则 抓取规则 搜索引擎抓取 抓取权限 爬虫协议 规则验证',

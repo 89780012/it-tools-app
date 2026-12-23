@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bounding-box-iou-calculator": {
+      "name": "Bounding Box IoU Calculator",
+      "description": "Measure the overlap of two axis-aligned bounding boxes and preview their intersection.",
+      "meta": {
+        "title": "Bounding Box IoU Calculator – Intersection over Union",
+        "description": "Enter two image annotation or detection boxes to calculate IoU, intersection area and union area. Preview the overlap and export the result as JSON.",
+        "keywords": "bounding box IoU calculator, intersection over union, detection box overlap, object detection, xyxy coordinates, image annotations"
+      },
+      "introduction": "Compare an object detector’s output with a reference annotation, or check how far a box moved between two versions of a dataset. IoU divides the shared area by the total area covered by either box.",
+      "usage": [
+        "Enter the corners in Box A and Box B, or choose Load example to see a partial overlap.",
+        "Select Calculate IoU to view the diagram, areas and IoU score.",
+        "Use Copy or Download to export the JSON report. Select Clear to reset both boxes."
+      ],
+      "faq": [
+        {
+          "question": "What coordinates can I enter?",
+          "answer": "Use pixels or normalized values in the same coordinate system for both boxes. Enter values from −1,000,000 to 1,000,000 with up to six decimal places. The diagram draws Y increasing downward."
+        },
+        {
+          "question": "What if the boxes only touch?",
+          "answer": "Boxes that share only an edge or corner have zero intersection area and an IoU of 0. Identical boxes have an IoU of 1."
+        },
+        {
+          "question": "How are areas calculated and exported?",
+          "answer": "Area uses continuous coordinates: width times height, without adding a pixel at the edges. JSON stores exact areas as decimal strings and IoU as an approximate number."
+        }
+      ]
+    }
+  },
+  "boundingBoxIou": {
+    "boxA": "Box A",
+    "boxB": "Box B",
+    "hint": "In each box, separate the four coordinates in this order with spaces or commas. Use a period for decimals.",
+    "calculate": "Calculate IoU",
+    "empty": "Enter two boxes and calculate to see the overlap.",
+    "iou": "Intersection over union",
+    "diagram": "Box overlap diagram",
+    "overlap": "Overlap",
+    "areaA": "Area of box A",
+    "areaB": "Area of box B",
+    "intersectionArea": "Intersection area",
+    "unionArea": "Union area",
+    "report": "JSON report",
+    "errors": {
+      "length": "Enter at most {limit} characters per box.",
+      "format": "Enter four decimal coordinates with up to six decimal places, separated by spaces or commas.",
+      "range": "Each coordinate must be between −1,000,000 and 1,000,000.",
+      "edges": "xMax must be greater than xMin and yMax greater than yMin."
+    }
+  }
+}

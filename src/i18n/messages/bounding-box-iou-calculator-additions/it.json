@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bounding-box-iou-calculator": {
+      "name": "Calcolatore IoU per riquadri di delimitazione",
+      "description": "Misura la sovrapposizione di due riquadri allineati agli assi e visualizza la loro intersezione.",
+      "meta": {
+        "title": "Calcolatore IoU per riquadri – Intersezione su unione",
+        "description": "Inserisci due riquadri di annotazione o rilevamento per calcolare l’IoU e le aree di intersezione e unione. Visualizza la sovrapposizione ed esporta il report JSON.",
+        "keywords": "calcolatore IoU, intersezione su unione, riquadro di delimitazione, rilevamento oggetti, coordinate xyxy, annotazione immagini"
+      },
+      "introduction": "Confronta il risultato di un rilevatore di oggetti con un’annotazione di riferimento o verifica quanto si è spostato un riquadro tra due versioni di un set di dati. L’IoU è il rapporto tra l’area comune e l’area totale coperta dai due riquadri.",
+      "usage": [
+        "Inserisci i vertici in Riquadro A e Riquadro B oppure scegli Carica esempio per vedere una sovrapposizione parziale.",
+        "Seleziona Calcola IoU per vedere lo schema, le aree e il valore di IoU.",
+        "Usa Copia o Scarica per esportare il report JSON. Seleziona Svuota per azzerare entrambi i riquadri."
+      ],
+      "faq": [
+        {
+          "question": "Quali coordinate posso inserire?",
+          "answer": "Usa pixel o valori normalizzati nello stesso sistema di coordinate per entrambi i riquadri. Sono ammessi valori da −1.000.000 a 1.000.000 con al massimo sei decimali. Nello schema, Y aumenta verso il basso."
+        },
+        {
+          "question": "Cosa succede se i riquadri si toccano soltanto?",
+          "answer": "Se condividono solo un bordo o un vertice, l’area di intersezione e l’IoU valgono 0. Due riquadri identici hanno un’IoU di 1."
+        },
+        {
+          "question": "Come si calcolano e si esportano le aree?",
+          "answer": "L’area è il prodotto di larghezza e altezza in coordinate continue, senza aggiungere pixel ai bordi. Il JSON contiene le aree esatte come stringhe decimali e l’IoU come numero approssimato."
+        }
+      ]
+    }
+  },
+  "boundingBoxIou": {
+    "boxA": "Riquadro A",
+    "boxB": "Riquadro B",
+    "hint": "In ogni riquadro, separa le quattro coordinate in quest’ordine con spazi o virgole. Usa un punto decimale.",
+    "calculate": "Calcola IoU",
+    "empty": "Inserisci due riquadri e avvia il calcolo per vedere la sovrapposizione.",
+    "iou": "Intersezione su unione",
+    "diagram": "Schema di sovrapposizione dei riquadri",
+    "overlap": "Sovrapposizione",
+    "areaA": "Area del riquadro A",
+    "areaB": "Area del riquadro B",
+    "intersectionArea": "Area di intersezione",
+    "unionArea": "Area di unione",
+    "report": "Report JSON",
+    "errors": {
+      "length": "Inserisci al massimo {limit} caratteri per riquadro.",
+      "format": "Inserisci quattro coordinate con al massimo sei decimali, separate da spazi o virgole.",
+      "range": "Ogni coordinata deve essere compresa tra −1.000.000 e 1.000.000.",
+      "edges": "xMax deve essere maggiore di xMin e yMax maggiore di yMin."
+    }
+  }
+}

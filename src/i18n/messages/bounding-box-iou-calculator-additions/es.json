@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bounding-box-iou-calculator": {
+      "name": "Calculadora de IoU de cuadros delimitadores",
+      "description": "Mide el solapamiento de dos cuadros alineados con los ejes y visualiza su intersección.",
+      "meta": {
+        "title": "Calculadora de IoU de cuadros delimitadores – Intersección sobre unión",
+        "description": "Introduce dos cuadros de anotación o detección para calcular IoU y las áreas de intersección y unión. Visualiza el solapamiento y exporta un informe JSON.",
+        "keywords": "calculadora IoU, intersección sobre unión, cuadros delimitadores, detección de objetos, coordenadas xyxy, anotación de imágenes"
+      },
+      "introduction": "Compara la salida de un detector de objetos con una anotación de referencia o comprueba cuánto se desplazó un cuadro entre dos versiones de un conjunto de datos. IoU divide el área compartida entre el área total que cubren ambos cuadros.",
+      "usage": [
+        "Introduce las esquinas en Cuadro A y Cuadro B o pulsa Cargar ejemplo para ver un solapamiento parcial.",
+        "Pulsa Calcular IoU para ver el diagrama, las áreas y el valor de IoU.",
+        "Usa Copiar o Descargar para exportar el informe JSON. Pulsa Vaciar para reiniciar ambos cuadros."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué coordenadas puedo introducir?",
+          "answer": "Usa píxeles o valores normalizados dentro del mismo sistema de coordenadas para ambos cuadros. Se admiten valores de −1 000 000 a 1 000 000 con hasta seis decimales. En el diagrama, Y aumenta hacia abajo."
+        },
+        {
+          "question": "¿Qué pasa si los cuadros solo se tocan?",
+          "answer": "Si solo comparten un borde o una esquina, el área de intersección y la IoU son 0. Dos cuadros idénticos tienen una IoU de 1."
+        },
+        {
+          "question": "¿Cómo se calculan y exportan las áreas?",
+          "answer": "El área se calcula multiplicando el ancho por la altura en coordenadas continuas, sin sumar un píxel en los bordes. JSON guarda las áreas exactas como cadenas decimales y la IoU como un número aproximado."
+        }
+      ]
+    }
+  },
+  "boundingBoxIou": {
+    "boxA": "Cuadro A",
+    "boxB": "Cuadro B",
+    "hint": "En cada cuadro, separa las cuatro coordenadas en este orden con espacios o comas. Usa un punto decimal.",
+    "calculate": "Calcular IoU",
+    "empty": "Introduce dos cuadros y calcula para ver su solapamiento.",
+    "iou": "Intersección sobre unión",
+    "diagram": "Diagrama de solapamiento de los cuadros",
+    "overlap": "Solapamiento",
+    "areaA": "Área del cuadro A",
+    "areaB": "Área del cuadro B",
+    "intersectionArea": "Área de intersección",
+    "unionArea": "Área de unión",
+    "report": "Informe JSON",
+    "errors": {
+      "length": "Introduce como máximo {limit} caracteres por cuadro.",
+      "format": "Introduce cuatro coordenadas con hasta seis decimales, separadas por espacios o comas.",
+      "range": "Cada coordenada debe estar entre −1 000 000 y 1 000 000.",
+      "edges": "xMax debe ser mayor que xMin e yMax mayor que yMin."
+    }
+  }
+}

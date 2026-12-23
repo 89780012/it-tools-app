@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "bounding-box-iou-calculator": {
+      "name": "Calculadora de IoU de caixas delimitadoras",
+      "description": "Meça a sobreposição de duas caixas alinhadas com os eixos e visualize a interseção.",
+      "meta": {
+        "title": "Calculadora de IoU de caixas delimitadoras – Interseção sobre união",
+        "description": "Introduza duas caixas de anotação ou deteção para calcular IoU e as áreas de interseção e de união. Visualize a sobreposição e exporte o relatório JSON.",
+        "keywords": "calculadora IoU, interseção sobre união, caixas delimitadoras, deteção de objetos, coordenadas xyxy, anotação de imagens"
+      },
+      "introduction": "Compare a saída de um detetor de objetos com uma anotação de referência ou verifique quanto uma caixa se deslocou entre duas versões de um conjunto de dados. A IoU divide a área comum pela área total abrangida pelas duas caixas.",
+      "usage": [
+        "Introduza os cantos em Caixa A e Caixa B ou selecione Carregar exemplo para ver uma sobreposição parcial.",
+        "Selecione Calcular IoU para ver o diagrama, as áreas e o valor da IoU.",
+        "Utilize Copiar ou Transferir para exportar o relatório JSON. Selecione Limpar para repor ambas as caixas."
+      ],
+      "faq": [
+        {
+          "question": "Que coordenadas posso introduzir?",
+          "answer": "Utilize píxeis ou valores normalizados no mesmo sistema de coordenadas para ambas as caixas. São aceites valores de −1 000 000 a 1 000 000 com até seis casas decimais. No diagrama, Y aumenta para baixo."
+        },
+        {
+          "question": "E se as caixas apenas se tocarem?",
+          "answer": "Se partilharem apenas uma aresta ou um vértice, a área de interseção e a IoU são iguais a 0. Duas caixas idênticas têm uma IoU de 1."
+        },
+        {
+          "question": "Como são calculadas e exportadas as áreas?",
+          "answer": "A área é o produto da largura pela altura em coordenadas contínuas, sem acrescentar um píxel nos limites. O JSON guarda as áreas exatas como cadeias decimais e a IoU como um número aproximado."
+        }
+      ]
+    }
+  },
+  "boundingBoxIou": {
+    "boxA": "Caixa A",
+    "boxB": "Caixa B",
+    "hint": "Em cada caixa, separe as quatro coordenadas nesta ordem com espaços ou vírgulas. Utilize o ponto decimal.",
+    "calculate": "Calcular IoU",
+    "empty": "Introduza duas caixas e calcule para ver a sobreposição.",
+    "iou": "Interseção sobre união",
+    "diagram": "Diagrama de sobreposição das caixas",
+    "overlap": "Sobreposição",
+    "areaA": "Área da caixa A",
+    "areaB": "Área da caixa B",
+    "intersectionArea": "Área de interseção",
+    "unionArea": "Área de união",
+    "report": "Relatório JSON",
+    "errors": {
+      "length": "Introduza até {limit} caracteres por caixa.",
+      "format": "Introduza quatro coordenadas com até seis casas decimais, separadas por espaços ou vírgulas.",
+      "range": "Cada coordenada tem de estar entre −1 000 000 e 1 000 000.",
+      "edges": "xMax tem de ser maior do que xMin e yMax maior do que yMin."
+    }
+  }
+}
