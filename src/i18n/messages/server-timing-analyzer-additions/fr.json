@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Analyseur Server-Timing",
+      "description": "Analysez les en-têtes HTTP Server-Timing et comparez les durées mesurées par votre application, votre base de données ou votre cache.",
+      "meta": {
+        "title": "Analyseur HTTP Server-Timing pour comparer les durées côté serveur",
+        "description": "Consultez les noms, durées et descriptions des métriques Server-Timing. Comparez les mesures et exportez le rapport complet au format JSON.",
+        "keywords": "analyseur Server-Timing, en-tête de réponse HTTP, durée côté serveur, latence de la base de données, métriques de cache, diagnostic de performance"
+      },
+      "introduction": "Lorsqu’une API répond plus lentement, ses métriques Server-Timing permettent de repérer l’opération mesurée la plus longue. Vous pouvez aussi vérifier que les noms, valeurs et descriptions transmis correspondent à ce que vous attendez.",
+      "usage": [
+        "Collez une valeur ou des lignes complètes dans « En-tête Server-Timing », ou choisissez « Charger un exemple ».",
+        "Choisissez « Analyser » pour comparer les durées. Ouvrez « Paramètres de l’en-tête » sous une métrique pour consulter les noms d’origine et les valeurs décodées.",
+        "Choisissez « Copier » ou « Télécharger » pour exporter toutes les métriques en JSON. Utilisez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Que puis-je coller depuis l’onglet Réseau ?",
+          "answer": "Collez la valeur seule, ou collez chaque en-tête Server-Timing: complet sur sa propre ligne. La saisie est limitée à 100 métriques de 20 paramètres chacune et à 16 384 unités de code UTF-16. Utilisez un point comme séparateur décimal dans dur."
+        },
+        {
+          "question": "La somme des barres correspond-elle au temps de réponse ?",
+          "answer": "Chaque barre compare une durée à la plus longue. Certaines opérations se chevauchent et l’en-tête peut omettre une partie du traitement. L’outil interprète dur en millisecondes et distingue une durée absente d’un zéro explicite."
+        },
+        {
+          "question": "Comment sont traités les noms répétés et les paramètres inconnus ?",
+          "answer": "Les métriques de même nom gardent leur ordre de saisie. Le premier paramètre nommé exactement dur ou desc en minuscules détermine la valeur correspondante. Le JSON conserve tous les paramètres, y compris les répétitions et les extensions. Une durée ou une description absente est exportée sous la forme null."
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "En-tête Server-Timing",
+    "hint": "Collez une valeur telle que db;dur=12.5 ou des lignes commençant chacune par Server-Timing:.",
+    "analyze": "Analyser",
+    "empty": "Saisissez une valeur Server-Timing et choisissez « Analyser » pour afficher les métriques.",
+    "summary": "Métriques ({metrics}) · Avec une durée ({timed})",
+    "metricList": "Métriques Server-Timing",
+    "scale": "La longueur de chaque barre est proportionnelle à la durée maximale.",
+    "missing": "Durée absente",
+    "parameters": "Paramètres de l’en-tête",
+    "page": "Page {page} sur {pages}",
+    "export": "Rapport JSON",
+    "copyError": "La copie a échoué. Choisissez « Télécharger » pour enregistrer le rapport JSON.",
+    "errors": {
+      "required": "Saisissez au moins une métrique Server-Timing.",
+      "length": "Saisissez au maximum {characters} unités de code UTF-16.",
+      "header": "Si vous saisissez plusieurs lignes, la ligne {line} doit commencer par Server-Timing:.",
+      "syntax": "Vérifiez la syntaxe de l’en-tête à la ligne {line}, colonne {column}.",
+      "duration": "À la ligne {line}, colonne {column}, la durée doit être finie et positive ou nulle. Utilisez un point comme séparateur décimal.",
+      "metrics": "La métrique à la ligne {line}, colonne {column}, dépasse la limite de {metrics} métriques.",
+      "parameters": "La ligne {line}, colonne {column}, dépasse la limite de {parameters} paramètres par métrique."
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Analisador de Server-Timing",
+      "description": "Analise os cabeçalhos HTTP Server-Timing e compare as durações registadas pela aplicação, pela base de dados ou pela cache.",
+      "meta": {
+        "title": "Analisador HTTP Server-Timing para comparar tempos do servidor",
+        "description": "Consulte os nomes, durações e descrições das métricas Server-Timing. Compare os tempos e exporte o relatório completo em JSON.",
+        "keywords": "analisador Server-Timing, cabeçalho de resposta HTTP, tempo do servidor, latência da base de dados, métricas de cache, análise de desempenho"
+      },
+      "introduction": "Quando uma API fica mais lenta, as métricas de Server-Timing permitem identificar a operação medida que demorou mais tempo. Também pode confirmar se a instrumentação apresenta os nomes, valores e descrições esperados.",
+      "usage": [
+        "Cole um valor ou linhas completas em «Cabeçalho Server-Timing», ou selecione «Carregar exemplo».",
+        "Selecione «Analisar» para comparar os tempos. Abra «Parâmetros do cabeçalho» numa métrica para ver os nomes originais e os valores descodificados.",
+        "Selecione «Copiar» ou «Transferir» para exportar todas as métricas em JSON. Use «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "O que posso colar do painel Rede?",
+          "answer": "Cole só o valor do campo ou coloque cada cabeçalho completo Server-Timing: numa linha separada. São aceites até 100 métricas com 20 parâmetros cada, num total de 16 384 unidades de código UTF-16. Use um ponto para os decimais em dur."
+        },
+        {
+          "question": "A soma das barras corresponde ao tempo de resposta?",
+          "answer": "Cada barra mostra uma duração em relação à maior. As operações podem sobrepor-se e o cabeçalho pode omitir partes do processamento. A ferramenta interpreta dur em milissegundos e distingue uma duração ausente de um zero explícito."
+        },
+        {
+          "question": "Como são tratados os nomes repetidos e os parâmetros desconhecidos?",
+          "answer": "As métricas com o mesmo nome mantêm a ordem de entrada. Para dur e desc é usado o primeiro parâmetro com o nome exato em minúsculas. O JSON mantém todos os parâmetros, incluindo repetições e extensões. Uma duração ou descrição ausente é exportada como null."
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "Cabeçalho Server-Timing",
+    "hint": "Cole um valor como db;dur=12.5 ou várias linhas que comecem por Server-Timing:.",
+    "analyze": "Analisar",
+    "empty": "Introduza um valor de Server-Timing e selecione «Analisar» para ver as métricas.",
+    "summary": "Métricas ({metrics}) · Com duração ({timed})",
+    "metricList": "Métricas Server-Timing",
+    "scale": "O comprimento de cada barra é proporcional à maior duração indicada.",
+    "missing": "Sem duração",
+    "parameters": "Parâmetros do cabeçalho",
+    "page": "Página {page} de {pages}",
+    "export": "Relatório JSON",
+    "copyError": "Não foi possível copiar. Selecione «Transferir» para guardar o relatório JSON.",
+    "errors": {
+      "required": "Introduza pelo menos uma métrica Server-Timing.",
+      "length": "Introduza no máximo {characters} unidades de código UTF-16.",
+      "header": "Ao introduzir várias linhas, a linha {line} tem de começar por Server-Timing:.",
+      "syntax": "Verifique a sintaxe do cabeçalho na linha {line}, coluna {column}.",
+      "duration": "Na linha {line}, coluna {column}, a duração tem de ser finita e não negativa. Use um ponto decimal.",
+      "metrics": "A métrica na linha {line}, coluna {column}, excede o limite de {metrics} métricas.",
+      "parameters": "A linha {line}, coluna {column}, excede o limite de {parameters} parâmetros por métrica."
+    }
+  }
+}

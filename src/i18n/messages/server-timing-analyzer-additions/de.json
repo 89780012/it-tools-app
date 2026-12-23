@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Server-Timing-Analyse",
+      "description": "Die HTTP-Kopfzeile Server-Timing auswerten und die von Anwendung, Datenbank oder Cache gemessenen Zeiten vergleichen.",
+      "meta": {
+        "title": "HTTP-Server-Timing analysieren und Backend-Zeiten vergleichen",
+        "description": "Metriknamen, Dauer und Beschreibungen aus eingefügten Server-Timing-Kopfzeilen lesen, Messwerte vergleichen und den vollständigen Bericht als JSON exportieren.",
+        "keywords": "Server-Timing-Analyse, HTTP-Antwortkopfzeile, Backend-Laufzeit, Datenbanklatenz, Cache-Metriken, Leistungsanalyse"
+      },
+      "introduction": "Wenn eine API langsamer antwortet, zeigen ihre Server-Timing-Metriken, welcher gemessene Vorgang am längsten gedauert hat. Du kannst auch prüfen, ob die Instrumentierung die erwarteten Namen, Werte und Beschreibungen ausgibt.",
+      "usage": [
+        "Füge unter „Server-Timing-Kopfzeile“ einen Feldwert oder vollständige Kopfzeilen ein oder wähle „Beispiel laden“.",
+        "Wähle „Analysieren“, um die gemeldeten Zeiten zu vergleichen. Klappe bei einer Metrik „Kopfzeilenparameter“ auf, um die ursprünglichen Namen und dekodierten Werte zu sehen.",
+        "Wähle „Kopieren“ oder „Herunterladen“, um alle Metriken als JSON zu exportieren. Mit „Leeren“ setzt du die Eingabe zurück."
+      ],
+      "faq": [
+        {
+          "question": "Was kann ich aus der Netzwerkansicht einfügen?",
+          "answer": "Füge entweder nur den Feldwert ein oder schreibe jede vollständige Server-Timing:-Kopfzeile in eine eigene Zeile. Möglich sind bis zu 100 Metriken mit jeweils 20 Parametern und insgesamt 16.384 UTF-16-Codeeinheiten. Bei dur dient ein Punkt als Dezimaltrennzeichen."
+        },
+        {
+          "question": "Ergibt die Summe der Balken die Antwortzeit?",
+          "answer": "Jeder Balken zeigt eine gemeldete Dauer im Verhältnis zur längsten. Vorgänge können sich überlappen, und Teile der Anfrage können in der Kopfzeile fehlen. Das Werkzeug interpretiert dur als Millisekunden und unterscheidet fehlende Werte von expliziten Nullen."
+        },
+        {
+          "question": "Wie werden wiederholte Namen und unbekannte Parameter behandelt?",
+          "answer": "Gleichnamige Metriken bleiben in der Eingabereihenfolge erhalten. Für dur und desc zählt jeweils der erste Parameter, dessen Name genau der Kleinschreibung entspricht. JSON enthält alle Parameter einschließlich Wiederholungen und Erweiterungen. Fehlende Dauer oder Beschreibung erscheint als null."
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "Server-Timing-Kopfzeile",
+    "hint": "Füge einen Feldwert wie db;dur=12.5 ein oder mehrere Zeilen, die jeweils mit Server-Timing: beginnen.",
+    "analyze": "Analysieren",
+    "empty": "Gib einen Server-Timing-Wert ein und wähle „Analysieren“, um die Metriken anzuzeigen.",
+    "summary": "Metriken ({metrics}) · Mit Zeitangabe ({timed})",
+    "metricList": "Server-Timing-Metriken",
+    "scale": "Die Balkenlängen richten sich nach der längsten gemeldeten Dauer.",
+    "missing": "Keine Zeitangabe",
+    "parameters": "Kopfzeilenparameter",
+    "page": "Seite {page} von {pages}",
+    "export": "JSON-Bericht",
+    "copyError": "Kopieren fehlgeschlagen. Wähle „Herunterladen“, um den JSON-Bericht zu speichern.",
+    "errors": {
+      "required": "Gib mindestens eine Server-Timing-Metrik ein.",
+      "length": "Gib höchstens {characters} UTF-16-Codeeinheiten ein.",
+      "header": "Bei mehrzeiliger Eingabe muss Zeile {line} mit Server-Timing: beginnen.",
+      "syntax": "Prüfe die Syntax der Kopfzeile in Zeile {line}, Spalte {column}.",
+      "duration": "In Zeile {line}, Spalte {column}, muss eine endliche, nicht negative Dauer stehen. Verwende einen Dezimalpunkt.",
+      "metrics": "Die Metrik in Zeile {line}, Spalte {column}, überschreitet die Grenze von {metrics} Metriken.",
+      "parameters": "Zeile {line}, Spalte {column}, überschreitet die Grenze von {parameters} Parametern pro Metrik."
+    }
+  }
+}

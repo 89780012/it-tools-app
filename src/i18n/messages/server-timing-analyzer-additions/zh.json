@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Server-Timing 响应头分析器",
+      "description": "解析 HTTP Server-Timing 响应头，对比应用、数据库或缓存上报的耗时。",
+      "meta": {
+        "title": "HTTP Server-Timing 响应头分析器｜对比后端耗时",
+        "description": "解析粘贴的 Server-Timing 响应头，查看指标名称、耗时和说明，对比各项耗时并导出完整的 JSON 报告。",
+        "keywords": "Server-Timing 分析器, HTTP 响应头, 后端耗时, 数据库查询耗时, 缓存指标, 性能排查"
+      },
+      "introduction": "当 API 响应变慢时，可以借助 Server-Timing 指标找出已测量的操作中最耗时的一项，也可以检查埋点上报的名称、数值和说明是否符合预期。",
+      "usage": [
+        "将单个字段值或完整的 Server-Timing 头行粘贴到「Server-Timing 响应头」，也可以选择「载入示例」。",
+        "选择「分析」对比各项耗时，展开某项的「响应头参数」可查看原始参数名和解码后的值。",
+        "选择「复制」或「下载」可导出包含全部指标的 JSON。选择「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "可以从浏览器的网络面板粘贴什么？",
+          "answer": "可以单独复制字段值，也可以将每个完整的 Server-Timing: 头行各占一行粘贴。输入最多 16,384 个 UTF-16 代码单元，最多读取 100 项指标，每项最多 20 个参数。dur 中的小数用半角句点。"
+        },
+        {
+          "question": "各项耗时相加就是响应时间吗？",
+          "answer": "每条柱形表示单个指标相对于最长一项的耗时。操作可能重叠，响应头也可能省略部分处理过程。工具将 dur 视为毫秒，并区分缺失的耗时和明确填写的零值。"
+        },
+        {
+          "question": "如何处理重名指标和未知参数？",
+          "answer": "重名指标按输入顺序保留。dur 和 desc 各自采用名称完全匹配的小写参数中最先出现的一项。包括重复参数和扩展参数在内的所有参数都会保留在 JSON 中，缺失的耗时或说明用 null 表示。"
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "Server-Timing 响应头",
+    "hint": "粘贴字段值，例如 db;dur=12.5，或粘贴多行各自以 Server-Timing: 开头的响应头。",
+    "analyze": "分析",
+    "empty": "输入 Server-Timing 字段值，再选择「分析」查看指标。",
+    "summary": "指标（{metrics}） · 有耗时记录（{timed}）",
+    "metricList": "Server-Timing 指标",
+    "scale": "柱形长度以最长一项耗时为基准。",
+    "missing": "无耗时记录",
+    "parameters": "响应头参数",
+    "page": "第 {page} 页，共 {pages} 页",
+    "export": "JSON 报告",
+    "copyError": "复制失败。请选择「下载」保存 JSON 报告。",
+    "errors": {
+      "required": "请至少输入一项 Server-Timing 指标。",
+      "length": "输入不得超过 {characters} 个 UTF-16 代码单元。",
+      "header": "输入多行时，第 {line} 行须以 Server-Timing: 开头。",
+      "syntax": "请检查第 {line} 行第 {column} 列的响应头语法。",
+      "duration": "第 {line} 行第 {column} 列的耗时须为有限的非负数，小数使用半角句点。",
+      "metrics": "第 {line} 行第 {column} 列的指标超出了 {metrics} 项的总数限制。",
+      "parameters": "第 {line} 行第 {column} 列超出了每项指标 {parameters} 个参数的限制。"
+    }
+  }
+}

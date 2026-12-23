@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Analizador de Server-Timing",
+      "description": "Analiza la cabecera HTTP Server-Timing y compara los tiempos que registran la aplicación, la base de datos o la caché.",
+      "meta": {
+        "title": "Analizador HTTP Server-Timing para comparar tiempos del servidor",
+        "description": "Consulta los nombres, las duraciones y las descripciones de las métricas de Server-Timing. Compara los tiempos y exporta el informe completo en JSON.",
+        "keywords": "analizador Server-Timing, cabecera de respuesta HTTP, tiempo del servidor, latencia de base de datos, métricas de caché, diagnóstico de rendimiento"
+      },
+      "introduction": "Si una API empieza a responder más despacio, usa sus métricas Server-Timing para averiguar cuál de las operaciones medidas tardó más. También puedes comprobar que la instrumentación envía los nombres, valores y descripciones esperados.",
+      "usage": [
+        "Pega un valor o varias líneas completas en «Cabecera Server-Timing», o selecciona «Cargar ejemplo».",
+        "Selecciona «Analizar» para comparar los tiempos. Abre «Parámetros de la cabecera» en una métrica para ver los nombres originales y los valores decodificados.",
+        "Selecciona «Copiar» o «Descargar» para exportar todas las métricas en JSON. Usa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué puedo pegar desde el panel de red?",
+          "answer": "Pega solo el valor del campo o coloca cada cabecera completa Server-Timing: en una línea independiente. Se admiten hasta 100 métricas, con 20 parámetros por métrica, en un máximo de 16.384 unidades de código UTF-16. Usa un punto para los decimales de dur."
+        },
+        {
+          "question": "¿La suma de las barras es el tiempo de respuesta?",
+          "answer": "Cada barra muestra una duración en relación con la mayor. Las operaciones pueden solaparse y la cabecera puede omitir partes de la solicitud. La herramienta interpreta dur en milisegundos y distingue entre una duración ausente y un cero explícito."
+        },
+        {
+          "question": "¿Cómo se tratan los nombres repetidos y los parámetros desconocidos?",
+          "answer": "Las métricas con el mismo nombre conservan el orden de entrada. Para dur y desc se usa el primer parámetro cuyo nombre coincide exactamente en minúsculas. El JSON conserva todos los parámetros, incluidas las repeticiones y extensiones. Si falta la duración o la descripción, se exporta como null."
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "Cabecera Server-Timing",
+    "hint": "Pega un valor como db;dur=12.5 o varias líneas que comiencen por Server-Timing:.",
+    "analyze": "Analizar",
+    "empty": "Introduce un valor de Server-Timing y selecciona «Analizar» para ver las métricas.",
+    "summary": "Métricas ({metrics}) · Con duración ({timed})",
+    "metricList": "Métricas de Server-Timing",
+    "scale": "La longitud de cada barra es proporcional a la mayor duración registrada.",
+    "missing": "Sin duración",
+    "parameters": "Parámetros de la cabecera",
+    "page": "Página {page} de {pages}",
+    "export": "Informe JSON",
+    "copyError": "No se pudo copiar. Selecciona «Descargar» para guardar el informe JSON.",
+    "errors": {
+      "required": "Introduce al menos una métrica Server-Timing.",
+      "length": "Introduce como máximo {characters} unidades de código UTF-16.",
+      "header": "Si pegas varias líneas, la línea {line} debe comenzar por Server-Timing:.",
+      "syntax": "Revisa la sintaxis de la cabecera en la línea {line}, columna {column}.",
+      "duration": "En la línea {line}, columna {column}, introduce una duración finita y no negativa. Usa el punto decimal.",
+      "metrics": "La métrica de la línea {line}, columna {column}, supera el límite de {metrics} métricas.",
+      "parameters": "La línea {line}, columna {column}, supera el límite de {parameters} parámetros por métrica."
+    }
+  }
+}

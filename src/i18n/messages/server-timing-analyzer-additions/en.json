@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Server-Timing Analyzer",
+      "description": "Parse HTTP Server-Timing headers and compare the durations reported by your application, database or cache.",
+      "meta": {
+        "title": "HTTP Server-Timing Analyzer – Compare Backend Durations",
+        "description": "Inspect metric names, durations and descriptions from pasted Server-Timing headers. Compare individual timings and export the complete report as JSON.",
+        "keywords": "Server-Timing analyzer, HTTP response header, backend duration, database timing, cache metrics, performance debugging"
+      },
+      "introduction": "When an API response slows down, use its Server-Timing metrics to see which measured operation took longest. The same view also lets you check that instrumentation reports the expected names, values and descriptions.",
+      "usage": [
+        "Paste one value or complete Server-Timing lines into Server-Timing header, or select Load example.",
+        "Select Analyze. Compare the reported durations and open Header parameters on a metric to see the original parameter names and decoded values.",
+        "Select Copy or Download to export all metrics as JSON. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "What can I paste from the Network panel?",
+          "answer": "Copy the field value by itself, or paste each complete Server-Timing: line on a separate line. The tool reads up to 100 metrics with 20 parameters each, within 16,384 UTF-16 code units. Use a period for decimals in dur."
+        },
+        {
+          "question": "Do the bars add up to the response time?",
+          "answer": "Each bar represents one reported duration relative to the longest one. Operations can overlap, and the header can omit parts of the request. The tool assumes dur is in milliseconds and shows missing durations separately from explicit zeroes."
+        },
+        {
+          "question": "What happens to repeated names and unknown parameters?",
+          "answer": "Metrics with the same name stay in input order. For dur and desc, the first parameter with that exact lowercase name is used. All parameters, including duplicates and extensions, are preserved in the JSON. A missing duration or description is exported as null."
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "Server-Timing header",
+    "hint": "Paste a value such as db;dur=12.5 or separate lines that each begin with Server-Timing:.",
+    "analyze": "Analyze",
+    "empty": "Enter a Server-Timing value and select Analyze to see the metrics.",
+    "summary": "Metrics ({metrics}) · With duration ({timed})",
+    "metricList": "Server-Timing metrics",
+    "scale": "Bar lengths are relative to the longest reported duration.",
+    "missing": "No duration",
+    "parameters": "Header parameters",
+    "page": "Page {page} of {pages}",
+    "export": "JSON report",
+    "copyError": "Copy failed. Select Download to save the JSON report.",
+    "errors": {
+      "required": "Enter at least one Server-Timing metric.",
+      "length": "Enter at most {characters} UTF-16 code units.",
+      "header": "Line {line} must begin with Server-Timing: when entering multiple lines.",
+      "syntax": "Check the header syntax on line {line}, column {column}.",
+      "duration": "Line {line}, column {column} needs a finite, nonnegative duration. Use a period as the decimal separator.",
+      "metrics": "The metric on line {line}, column {column} exceeds the limit of {metrics} metrics.",
+      "parameters": "Line {line}, column {column} exceeds the limit of {parameters} parameters per metric."
+    }
+  }
+}

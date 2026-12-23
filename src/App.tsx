@@ -12,10 +12,10 @@ import { LoadingBar } from '@/components/loading-bar'
 import { NavigationEvents } from '@/components/navigation-events'
 import { NewArrivals } from '@/components/new-arrivals'
 import Home from '@/app/[locale]/page'
-import Changelog from '@/app/[locale]/changelog/page'
 import { toolsConfig } from '@/lib/tools-config'
 import { recordRecentTool } from '@/lib/tool-preferences'
 
+const Changelog = lazy(() => import('@/app/[locale]/changelog/page'))
 const toolPageModules = import.meta.glob('./app/[locale]/tools/*/page.tsx')
 const toolPages = Object.fromEntries(Object.entries(toolPageModules).map(([modulePath, loader]) => {
   const toolId = modulePath.split('/').at(-2)!
@@ -44,11 +44,17 @@ function ToolLoading() {
   return <p role="status" className="p-8 text-muted-foreground">{t('loadingTool')}</p>
 }
 
-export function LocalizedApp({ initialMessages, toolComponent }: { initialMessages?: Record<string, unknown>; toolComponent?: React.ComponentType } = {}) {
+function ChangelogHeading() {
+  const t = useTranslations('changelog')
+  return <h1 className="p-8 text-center text-4xl font-bold">{t('title')}</h1>
+}
+
+export function LocalizedApp({ initialMessages, pageComponent }: { initialMessages?: Record<string, unknown>; pageComponent?: React.ComponentType } = {}) {
   const location = useLocation()
   const navigate = useNavigate()
   const route = useMemo(() => routeContext(location.pathname), [location.pathname])
-  const ToolPage = toolComponent ?? (route.toolId ? toolPages[route.toolId] : undefined)
+  const ToolPage = pageComponent ?? (route.toolId ? toolPages[route.toolId] : undefined)
+  const ChangelogPage = pageComponent ?? Changelog
   const validTool = !!route.toolId && toolIds.has(route.toolId) && !!ToolPage
   const showArrivalsOnEntry = route.page === 'changelog' ||
     (route.page === 'home' && new URLSearchParams(location.search).get('view') === 'all')
@@ -58,7 +64,7 @@ export function LocalizedApp({ initialMessages, toolComponent }: { initialMessag
   const content = route.page === 'home'
     ? <Home />
     : route.page === 'changelog'
-      ? <Changelog />
+      ? <Suspense fallback={<ChangelogHeading />}><ChangelogPage /></Suspense>
       : validTool
         ? <Suspense fallback={<ToolLoading />}><ToolPage /></Suspense>
         : <NotFound onHome={() => navigate('/')} />

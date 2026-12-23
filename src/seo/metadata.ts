@@ -40,6 +40,7 @@ const socialPreviewTools = new Set([
   'vcard-generator',
   'bounding-box-iou-calculator',
   'time-series-aggregator',
+  'server-timing-analyzer',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

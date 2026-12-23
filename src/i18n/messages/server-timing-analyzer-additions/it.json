@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "server-timing-analyzer": {
+      "name": "Analizzatore Server-Timing",
+      "description": "Analizza le intestazioni HTTP Server-Timing e confronta i tempi rilevati dall’applicazione, dal database o dalla cache.",
+      "meta": {
+        "title": "Analizzatore HTTP Server-Timing per confrontare i tempi del server",
+        "description": "Esamina i nomi, le durate e le descrizioni delle metriche Server-Timing. Confronta i tempi ed esporta il rapporto completo in JSON.",
+        "keywords": "analizzatore Server-Timing, intestazione di risposta HTTP, tempi del server, latenza del database, metriche della cache, analisi delle prestazioni"
+      },
+      "introduction": "Quando un’API rallenta, le metriche di Server-Timing permettono di individuare l’operazione misurata che ha impiegato più tempo. Puoi anche verificare che il sistema di misurazione riporti i nomi, i valori e le descrizioni attesi.",
+      "usage": [
+        "Incolla un valore o le righe complete in «Intestazione Server-Timing» oppure scegli «Carica esempio».",
+        "Scegli «Analizza» per confrontare le durate. Espandi «Parametri dell’intestazione» in una metrica per visualizzare i nomi originali e i valori decodificati.",
+        "Scegli «Copia» o «Scarica» per esportare tutte le metriche in JSON. Usa «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Cosa posso incollare dal pannello Rete?",
+          "answer": "Incolla il solo valore del campo o ogni intestazione completa Server-Timing: su una riga separata. Puoi inserire fino a 100 metriche con 20 parametri ciascuna, per un massimo di 16.384 unità di codice UTF-16. Usa il punto per i decimali in dur."
+        },
+        {
+          "question": "La somma delle barre corrisponde al tempo di risposta?",
+          "answer": "Ogni barra mostra una durata in proporzione a quella più lunga. Le operazioni possono sovrapporsi e l’intestazione può omettere parti della richiesta. Lo strumento interpreta dur in millisecondi e distingue una durata assente da uno zero esplicito."
+        },
+        {
+          "question": "Come vengono trattati i nomi ripetuti e i parametri sconosciuti?",
+          "answer": "Le metriche con lo stesso nome mantengono l’ordine di inserimento. Per dur e desc vale il primo parametro con il rispettivo nome esatto in minuscolo. Il JSON conserva tutti i parametri, incluse le ripetizioni e le estensioni. Se una durata o una descrizione manca, viene esportata come null."
+        }
+      ]
+    }
+  },
+  "serverTimingAnalyzer": {
+    "source": "Intestazione Server-Timing",
+    "hint": "Incolla un valore come db;dur=12.5 oppure più righe che iniziano ciascuna con Server-Timing:.",
+    "analyze": "Analizza",
+    "empty": "Inserisci un valore Server-Timing e scegli «Analizza» per visualizzare le metriche.",
+    "summary": "Metriche ({metrics}) · Con durata ({timed})",
+    "metricList": "Metriche Server-Timing",
+    "scale": "La lunghezza di ciascuna barra è proporzionale alla durata massima riportata.",
+    "missing": "Durata assente",
+    "parameters": "Parametri dell’intestazione",
+    "page": "Pagina {page} di {pages}",
+    "export": "Rapporto JSON",
+    "copyError": "Copia non riuscita. Scegli «Scarica» per salvare il rapporto JSON.",
+    "errors": {
+      "required": "Inserisci almeno una metrica Server-Timing.",
+      "length": "Inserisci al massimo {characters} unità di codice UTF-16.",
+      "header": "Se inserisci più righe, la riga {line} deve iniziare con Server-Timing:.",
+      "syntax": "Controlla la sintassi dell’intestazione alla riga {line}, colonna {column}.",
+      "duration": "Alla riga {line}, colonna {column}, la durata deve essere finita e non negativa. Usa il punto come separatore decimale.",
+      "metrics": "La metrica alla riga {line}, colonna {column}, supera il limite di {metrics} metriche.",
+      "parameters": "Alla riga {line}, colonna {column}, è stato superato il limite di {parameters} parametri per metrica."
+    }
+  }
+}

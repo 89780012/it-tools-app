@@ -75,12 +75,16 @@ test('cat peeks and jumps in from the right before showing the noticeboard', asy
 
   await page.locator('header a[href="/zh/changelog"]').click()
   await expect(page).toHaveURL(/\/zh\/changelog$/)
+  await expect(page.locator('main').getByText('v1.0.0', { exact: true }).first()).toBeVisible()
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.toolkitpub.com/zh/changelog')
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   expect(await cat.boundingBox()).toEqual(dock)
 
   await page.getByRole('button', { name: 'Toggle language' }).click()
   await page.getByRole('menuitem', { name: 'English' }).click()
   await expect(page).toHaveURL(/\/changelog$/)
+  await expect(page.locator('main').getByText('Internationalization Expansion with i18n Translator', { exact: true })).toBeVisible()
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.toolkitpub.com/changelog')
   await expect(pet).toHaveAttribute('data-phase', 'resting')
   await expect(cat).toHaveAccessibleName('Show new tools')
 
