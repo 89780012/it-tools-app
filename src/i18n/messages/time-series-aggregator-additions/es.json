@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-series-aggregator": {
+      "name": "Agregador de series temporales",
+      "description": "Agrupa lecturas CSV en intervalos fijos de UTC y calcula recuentos, sumas, medias y extremos.",
+      "meta": {
+        "title": "Agregador de series temporales – Agrupar datos CSV",
+        "description": "Agrupa lecturas timestamp,value en intervalos de 1 a 1440 minutos. Revisa los recuentos, las sumas, las medias y los huecos y exporta el CSV.",
+        "keywords": "agregador de series temporales, agrupación por fecha y hora, agrupar CSV, remuestreo temporal, intervalos UTC, datos de sensores"
+      },
+      "introduction": "Convierte lecturas irregulares de sensores, muestras de monitorización o mediciones de eventos en una serie regular para informes y gráficos. Cada lectura se tiene en cuenta, aunque varias compartan la misma marca temporal.",
+      "usage": [
+        "Pega una tabla en «Datos CSV» o pulsa «Cargar ejemplo» para probar una serie con un hueco.",
+        "Indica la «Duración del intervalo (minutos)» y decide si quieres «Incluir intervalos vacíos». Pulsa «Agrupar» para ver el resumen y la vista previa.",
+        "Usa «Copiar» o «Descargar» para exportar todos los intervalos en CSV. Pulsa «Vaciar» para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué formatos se admiten para las fechas y los valores?",
+          "answer": "La cabecera debe ser timestamp,value. Escribe marcas como 2026-01-12T09:00:00Z o 2026-01-12T10:00:00+01:00, con hasta tres decimales en los segundos. El año en UTC debe estar entre 1970 y 9999. Usa un punto decimal en los valores, con hasta seis decimales y un valor absoluto máximo de mil millones."
+        },
+        {
+          "question": "¿Cómo se alinean los intervalos y qué pasa con los huecos?",
+          "answer": "Los intervalos se alinean con el 1 de enero de 1970 a las 00:00 UTC. Cada intervalo incluye el instante inicial y deja el instante final al siguiente. «Incluir intervalos vacíos» rellena solo los huecos entre el primer intervalo con lecturas y el último, con recuento cero y los demás campos vacíos."
+        },
+        {
+          "question": "¿Cómo se calculan las estadísticas?",
+          "answer": "La suma decimal es exacta. Cada lectura tiene el mismo peso en la media, que se redondea a seis decimales si hace falta. Los empates se redondean alejándose de cero. El CSV incluye todos los intervalos en orden cronológico."
+        }
+      ]
+    }
+  },
+  "timeSeriesAggregator": {
+    "source": "Datos CSV",
+    "hint": "Usa la cabecera timestamp,value y escribe una lectura por fila. Por ejemplo, 2026-01-12T09:00:00Z,2.5",
+    "interval": "Duración del intervalo (minutos)",
+    "includeEmpty": "Incluir intervalos vacíos",
+    "aggregate": "Agrupar",
+    "empty": "Introduce los datos CSV y pulsa «Agrupar» para ver el resultado.",
+    "summary": "Lecturas ({samples}) · Intervalos ({windows}) · Intervalos vacíos ({empty})",
+    "export": "Exportación CSV",
+    "copyError": "No se pudo copiar. Pulsa «Descargar» para guardar el CSV.",
+    "preview": "Vista previa de los intervalos",
+    "page": "Página {page} de {pages}",
+    "columns": {
+      "start_utc": "Inicio del intervalo (UTC)",
+      "count": "Recuento",
+      "sum": "Suma",
+      "mean": "Media",
+      "min": "Mínimo",
+      "max": "Máximo"
+    },
+    "errors": {
+      "interval": "Introduce un número entero de 1 a 1440 minutos.",
+      "length": "Introduce como máximo {characters} caracteres.",
+      "header": "Usa exactamente dos columnas con la cabecera timestamp,value.",
+      "csv": "Comprueba que el CSV use comas, que las comillas sean válidas y que todas las filas tengan el mismo número de columnas.",
+      "required": "Introduce la cabecera y al menos una lectura.",
+      "sampleLimit": "Introduce como máximo {samples} lecturas.",
+      "timestamp": "Fecha u hora no válida en la fila de datos {row}. Usa una fecha ISO con hora, segundos y un desfase o Z, dentro de los años 1970 a 9999 en UTC.",
+      "value": "La fila de datos {row} requiere un valor entre −1000 millones y 1000 millones, con un máximo de seis decimales. Usa un punto decimal.",
+      "bucketLimit": "El resultado supera los {windows} intervalos. Alarga los intervalos, omite los vacíos o acorta la serie."
+    }
+  }
+}

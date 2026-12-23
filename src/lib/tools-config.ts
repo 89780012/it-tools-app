@@ -104,6 +104,7 @@ export const toolsConfig: ToolCategory[] = [
     ['paper-sheet-layout-calculator', 'grid-3x3'],
     ['running-pace-calculator', 'clock-8'],
     ['gpx-track-statistics', 'map-pin'],
+    ['time-series-aggregator', 'table'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

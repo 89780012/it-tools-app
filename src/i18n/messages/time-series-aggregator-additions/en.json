@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-series-aggregator": {
+      "name": "Time Series Aggregator",
+      "description": "Group timestamped CSV readings into fixed UTC windows and calculate counts, sums, averages and extremes.",
+      "meta": {
+        "title": "Time Series Aggregator – Group CSV Readings by Time",
+        "description": "Resample a timestamp,value CSV into fixed windows of 1 to 1,440 minutes. Inspect counts, sums, averages and gaps, then export the grouped CSV.",
+        "keywords": "time series aggregator, CSV time buckets, timestamp aggregation, resample time series, UTC intervals, aggregate sensor readings"
+      },
+      "introduction": "Turn unevenly spaced sensor readings, monitoring samples or event measurements into a regular time series for reporting or charting. Each reading contributes once, even when multiple readings share a timestamp.",
+      "usage": [
+        "Paste a table into CSV data, or select Load example to try a short series with a gap.",
+        "Set Window size (minutes) and choose whether to Include empty windows. Select Aggregate to see the summary and preview.",
+        "Select Copy or Download to export every window as CSV. Select Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "Which timestamp and value formats are accepted?",
+          "answer": "The header is timestamp,value. Use timestamps like 2026-01-12T09:00:00Z or 2026-01-12T10:00:00+01:00, optionally with up to three fractional second digits. The resulting UTC instant must be in 1970–9999. Values use a decimal point, with up to six fractional digits and a magnitude of at most one billion."
+        },
+        {
+          "question": "How are windows aligned, and what happens when there are gaps?",
+          "answer": "Windows are aligned to 1970-01-01 00:00 UTC. Each start is inclusive and its end belongs to the next window. Include empty windows adds only gaps between the first and last occupied windows, with a count of zero and blank statistics."
+        },
+        {
+          "question": "How are the statistics calculated?",
+          "answer": "The sum is exact. The mean gives each reading equal weight and is rounded to six decimal places when needed, with ties rounded away from zero. The CSV contains every window in chronological order."
+        }
+      ]
+    }
+  },
+  "timeSeriesAggregator": {
+    "source": "CSV data",
+    "hint": "Use the header timestamp,value and put one reading on each row. For example, 2026-01-12T09:00:00Z,2.5",
+    "interval": "Window size (minutes)",
+    "includeEmpty": "Include empty windows",
+    "aggregate": "Aggregate",
+    "empty": "Enter CSV data and select Aggregate to see the results.",
+    "summary": "Samples ({samples}) · Windows ({windows}) · Empty windows ({empty})",
+    "export": "CSV export",
+    "copyError": "Copy failed. Select Download to save the CSV.",
+    "preview": "Window preview",
+    "page": "Page {page} of {pages}",
+    "columns": {
+      "start_utc": "Window start (UTC)",
+      "count": "Count",
+      "sum": "Sum",
+      "mean": "Mean",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "errors": {
+      "interval": "Enter a whole number from 1 to 1,440 minutes.",
+      "length": "Enter at most {characters} characters.",
+      "header": "Use exactly two columns with the header timestamp,value.",
+      "csv": "Check that the CSV uses commas, valid quotes and the same number of columns on each row.",
+      "required": "Enter the header and at least one reading.",
+      "sampleLimit": "Enter at most {samples} readings.",
+      "timestamp": "Data row {row} has an invalid timestamp. Use an ISO date and time with seconds and an explicit offset or Z, within UTC years 1970–9999.",
+      "value": "Data row {row} needs a decimal from −1,000,000,000 to 1,000,000,000 with up to six fractional digits. Use a period as the decimal separator.",
+      "bucketLimit": "The result exceeds {windows} windows. Increase the window size, omit empty windows or shorten the series."
+    }
+  }
+}

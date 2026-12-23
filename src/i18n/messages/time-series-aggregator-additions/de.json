@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-series-aggregator": {
+      "name": "Zeitreihen-Aggregator",
+      "description": "Gruppiere CSV-Messwerte in feste UTC-Zeitfenster und berechne Anzahl, Summe, Mittelwert und Extremwerte.",
+      "meta": {
+        "title": "Zeitreihen-Aggregator – CSV-Messwerte nach Zeit gruppieren",
+        "description": "Fasse CSV-Messwerte mit Zeitstempel in Fenstern von 1 bis 1.440 Minuten zusammen. Prüfe Statistikwerte und Lücken und exportiere das Ergebnis als CSV.",
+        "keywords": "Zeitreihen-Aggregator, Zeitreihe aggregieren, CSV gruppieren, Resampling, UTC-Zeitfenster, Messwerte auswerten"
+      },
+      "introduction": "Bereite unregelmäßige Sensorwerte, Monitoring-Daten oder Ereignismessungen für Berichte und Diagramme auf. Auch bei identischem Zeitstempel geht jeder Messwert einzeln in die Auswertung ein.",
+      "usage": [
+        "Füge eine Tabelle in „CSV-Daten“ ein oder wähle „Beispiel laden“, um eine Reihe mit einer Lücke zu testen.",
+        "Stelle die „Fenstergröße (Minuten)“ ein und wähle bei Bedarf „Leere Fenster einschließen“. Mit „Aggregieren“ öffnest du die Zusammenfassung und Vorschau.",
+        "Wähle „Kopieren“ oder „Herunterladen“, um alle Fenster als CSV zu exportieren. Mit „Leeren“ setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate sind bei Zeitstempeln und Werten erlaubt?",
+          "answer": "Verwende die Kopfzeile timestamp,value. Zeitstempel lauten etwa 2026-01-12T09:00:00Z oder 2026-01-12T10:00:00+01:00, optional mit bis zu drei Nachkommastellen bei den Sekunden. In UTC muss das Jahr zwischen 1970 und 9999 liegen. Werte dürfen bis zu sechs Nachkommastellen mit Dezimalpunkt und einen Betrag von höchstens einer Milliarde haben."
+        },
+        {
+          "question": "Wie sind die Fenster ausgerichtet und wie werden Lücken behandelt?",
+          "answer": "Die Fenster beginnen im Raster ab dem 1. Januar 1970 um 00:00 UTC. Der Start gehört zum jeweiligen Fenster, das Ende zum nächsten. „Leere Fenster einschließen“ ergänzt nur Lücken zwischen dem ersten und letzten belegten Fenster. Die Anzahl ist dann null, die übrigen Statistikfelder bleiben leer."
+        },
+        {
+          "question": "Wie werden die Statistiken berechnet?",
+          "answer": "Die Dezimalsumme ist exakt. Für den Mittelwert zählt jeder Messwert gleich. Bei Bedarf wird auf sechs Nachkommastellen gerundet, bei einem exakten Gleichstand von null weg. Die CSV-Datei enthält alle Fenster in chronologischer Reihenfolge."
+        }
+      ]
+    }
+  },
+  "timeSeriesAggregator": {
+    "source": "CSV-Daten",
+    "hint": "Verwende die Kopfzeile timestamp,value und trage je Zeile einen Messwert ein, etwa 2026-01-12T09:00:00Z,2.5.",
+    "interval": "Fenstergröße (Minuten)",
+    "includeEmpty": "Leere Fenster einschließen",
+    "aggregate": "Aggregieren",
+    "empty": "Gib CSV-Daten ein und wähle „Aggregieren“, um das Ergebnis zu sehen.",
+    "summary": "Messwerte ({samples}) · Zeitfenster ({windows}) · Leere Fenster ({empty})",
+    "export": "CSV-Export",
+    "copyError": "Kopieren fehlgeschlagen. Speichere die CSV über „Herunterladen“.",
+    "preview": "Vorschau der Zeitfenster",
+    "page": "Seite {page} von {pages}",
+    "columns": {
+      "start_utc": "Fensterbeginn (UTC)",
+      "count": "Anzahl",
+      "sum": "Summe",
+      "mean": "Mittelwert",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "errors": {
+      "interval": "Gib eine ganze Minutenzahl zwischen 1 und 1.440 ein.",
+      "length": "Gib höchstens {characters} Zeichen ein.",
+      "header": "Verwende genau zwei Spalten mit der Kopfzeile timestamp,value.",
+      "csv": "Prüfe, ob die CSV Kommas und gültige Anführungszeichen verwendet und alle Zeilen gleich viele Spalten haben.",
+      "required": "Gib die Kopfzeile und mindestens einen Messwert ein.",
+      "sampleLimit": "Gib höchstens {samples} Messwerte ein.",
+      "timestamp": "Ungültiger Zeitstempel in Datenzeile {row}. Gib Datum und Uhrzeit im ISO-Format mit Sekunden und UTC-Offset oder Z an. In UTC ist der Jahresbereich 1970–9999 zulässig.",
+      "value": "Datenzeile {row} benötigt einen Wert von −1.000.000.000 bis 1.000.000.000 mit maximal sechs Nachkommastellen. Verwende einen Dezimalpunkt.",
+      "bucketLimit": "Das Ergebnis enthält mehr als {windows} Zeitfenster. Wähle größere Fenster, lass leere Fenster weg oder kürze die Messreihe."
+    }
+  }
+}

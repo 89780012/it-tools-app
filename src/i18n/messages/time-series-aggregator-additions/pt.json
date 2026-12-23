@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-series-aggregator": {
+      "name": "Agregador de séries temporais",
+      "description": "Agrupe medições CSV em janelas UTC fixas e calcule contagens, somas, médias e extremos.",
+      "meta": {
+        "title": "Agregador de séries temporais – Agrupar medições CSV",
+        "description": "Agrupe medições CSV com data e hora em janelas de 1 a 1.440 minutos. Confira as contagens, somas, médias e lacunas e exporte o CSV.",
+        "keywords": "agregador de séries temporais, agrupar CSV por data e hora, reamostragem, janelas UTC, medições de sensores, agregação temporal"
+      },
+      "introduction": "Transforme leituras irregulares de sensores, amostras de monitorização ou medições de eventos numa série regular para relatórios e gráficos. Cada leitura é contabilizada, mesmo quando várias registam o mesmo instante.",
+      "usage": [
+        "Cole a tabela em «Dados CSV» ou escolha «Carregar exemplo» para testar uma série com uma lacuna.",
+        "Defina o «Tamanho da janela (minutos)» e, se necessário, marque «Incluir janelas vazias». Selecione «Agregar» para consultar o resumo e a pré-visualização.",
+        "Selecione «Copiar» ou «Transferir» para exportar todas as janelas em CSV. Use «Limpar» para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Que formatos são aceites para datas, horas e valores?",
+          "answer": "O cabeçalho deve ser timestamp,value. Use datas e horas como 2026-01-12T09:00:00Z ou 2026-01-12T10:00:00+01:00, com até três casas decimais nos segundos. Após a conversão para UTC, o ano deve estar entre 1970 e 9999. Use ponto decimal nos valores, com até seis casas decimais e valor absoluto máximo de mil milhões."
+        },
+        {
+          "question": "Como são alinhadas as janelas e o que acontece com as lacunas?",
+          "answer": "As janelas são alinhadas a 1 de janeiro de 1970 às 00:00 UTC. O instante inicial pertence à janela e o final pertence à janela seguinte. «Incluir janelas vazias» preenche apenas as lacunas entre a primeira e a última janela com medições. A contagem fica a zero e as outras estatísticas ficam em branco."
+        },
+        {
+          "question": "Como são calculadas as estatísticas?",
+          "answer": "A soma decimal é exata. Todas as medições têm o mesmo peso na média, que é arredondada para seis casas decimais quando necessário. Um empate é arredondado no sentido contrário a zero. O CSV inclui todas as janelas por ordem cronológica."
+        }
+      ]
+    }
+  },
+  "timeSeriesAggregator": {
+    "source": "Dados CSV",
+    "hint": "Use o cabeçalho timestamp,value e insira uma medição por linha. Por exemplo, 2026-01-12T09:00:00Z,2.5.",
+    "interval": "Tamanho da janela (minutos)",
+    "includeEmpty": "Incluir janelas vazias",
+    "aggregate": "Agregar",
+    "empty": "Introduza os dados CSV e selecione «Agregar» para ver o resultado.",
+    "summary": "Medições ({samples}) · Janelas ({windows}) · Janelas vazias ({empty})",
+    "export": "Exportação CSV",
+    "copyError": "Não foi possível copiar. Use «Transferir» para guardar o CSV.",
+    "preview": "Pré-visualização das janelas",
+    "page": "Página {page} de {pages}",
+    "columns": {
+      "start_utc": "Início da janela (UTC)",
+      "count": "Contagem",
+      "sum": "Soma",
+      "mean": "Média",
+      "min": "Mínimo",
+      "max": "Máximo"
+    },
+    "errors": {
+      "interval": "Introduza um número inteiro de 1 a 1440 minutos.",
+      "length": "Introduza até {characters} caracteres.",
+      "header": "Use exatamente duas colunas com o cabeçalho timestamp,value.",
+      "csv": "Verifique se o CSV usa vírgulas, aspas válidas e o mesmo número de colunas em cada linha.",
+      "required": "Introduza o cabeçalho e pelo menos uma medição.",
+      "sampleLimit": "Introduza até {samples} medições.",
+      "timestamp": "Data ou hora inválida na linha de dados {row}. Use o formato ISO com segundos e um desvio UTC explícito ou Z, entre 1970 e 9999 em UTC.",
+      "value": "A linha de dados {row} requer um número de −1 000 000 000 a 1 000 000 000 com até seis casas decimais. Use ponto decimal.",
+      "bucketLimit": "O resultado ultrapassa {windows} janelas. Aumente a duração, exclua as janelas vazias ou encurte a série."
+    }
+  }
+}

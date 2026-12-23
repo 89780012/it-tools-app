@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-series-aggregator": {
+      "name": "Aggregatore di serie temporali",
+      "description": "Raggruppa le misure CSV in intervalli UTC fissi e calcola conteggi, somme, medie e valori estremi.",
+      "meta": {
+        "title": "Aggregatore di serie temporali – Raggruppa i dati CSV",
+        "description": "Raggruppa i dati CSV con data e ora in intervalli da 1 a 1440 minuti. Controlla conteggi, somme, medie e intervalli vuoti, poi esporta il CSV.",
+        "keywords": "aggregatore di serie temporali, raggruppare CSV per orario, ricampionamento, intervalli UTC, misure sensori, somme per intervallo"
+      },
+      "introduction": "Trasforma letture irregolari di sensori, campioni di monitoraggio o misure di eventi in una serie regolare per grafici e resoconti. Ogni misura viene contata una volta, anche se più misure hanno lo stesso orario.",
+      "usage": [
+        "Incolla la tabella in «Dati CSV» oppure scegli «Carica esempio» per provare una serie con un intervallo vuoto.",
+        "Imposta «Durata dell’intervallo (minuti)» e scegli se attivare «Includi intervalli vuoti». Premi «Aggrega» per vedere il riepilogo e l’anteprima.",
+        "Usa «Copia» o «Scarica» per esportare tutti gli intervalli in CSV. Scegli «Svuota» per ripristinare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati sono ammessi per orari e valori?",
+          "answer": "L’intestazione deve essere timestamp,value. Usa orari come 2026-01-12T09:00:00Z o 2026-01-12T10:00:00+01:00, con un massimo di tre decimali per i secondi. L’anno in UTC deve essere compreso tra 1970 e 9999. Scrivi i valori con il punto decimale, fino a sei decimali e con valore assoluto massimo di un miliardo."
+        },
+        {
+          "question": "Come sono allineati gli intervalli e come vengono trattati i vuoti?",
+          "answer": "La griglia parte dal 1° gennaio 1970 alle 00:00 UTC. L’istante iniziale è incluso, quello finale appartiene all’intervallo successivo. «Includi intervalli vuoti» aggiunge solo gli intervalli vuoti compresi tra il primo e l’ultimo con misure. Il conteggio vale zero e gli altri campi restano vuoti."
+        },
+        {
+          "question": "Come si calcolano le statistiche?",
+          "answer": "La somma decimale è esatta. Ogni misura ha lo stesso peso nella media. Se necessario, la media viene arrotondata a sei decimali, allontanandosi da zero in caso di parità. Il CSV contiene tutti gli intervalli in ordine cronologico."
+        }
+      ]
+    }
+  },
+  "timeSeriesAggregator": {
+    "source": "Dati CSV",
+    "hint": "Usa l’intestazione timestamp,value e inserisci una misura per riga, per esempio 2026-01-12T09:00:00Z,2.5.",
+    "interval": "Durata dell’intervallo (minuti)",
+    "includeEmpty": "Includi intervalli vuoti",
+    "aggregate": "Aggrega",
+    "empty": "Inserisci i dati CSV e premi «Aggrega» per vedere il risultato.",
+    "summary": "Misure ({samples}) · Intervalli ({windows}) · Intervalli vuoti ({empty})",
+    "export": "Esportazione CSV",
+    "copyError": "Copia non riuscita. Usa «Scarica» per salvare il CSV.",
+    "preview": "Anteprima degli intervalli",
+    "page": "Pagina {page} di {pages}",
+    "columns": {
+      "start_utc": "Inizio intervallo (UTC)",
+      "count": "Conteggio",
+      "sum": "Somma",
+      "mean": "Media",
+      "min": "Minimo",
+      "max": "Massimo"
+    },
+    "errors": {
+      "interval": "Inserisci un numero intero da 1 a 1440 minuti.",
+      "length": "Inserisci al massimo {characters} caratteri.",
+      "header": "Utilizza esattamente due colonne con l’intestazione timestamp,value.",
+      "csv": "Controlla che il CSV usi virgole e virgolette valide e che ogni riga abbia lo stesso numero di colonne.",
+      "required": "Inserisci l’intestazione e almeno una misura.",
+      "sampleLimit": "Inserisci al massimo {samples} misure.",
+      "timestamp": "Data o ora non valida nella riga di dati {row}. Usa il formato ISO con secondi e scostamento da UTC oppure Z, tra gli anni 1970 e 9999 in UTC.",
+      "value": "La riga di dati {row} richiede un valore da −1.000.000.000 a 1.000.000.000 con un massimo di sei decimali. Usa il punto decimale.",
+      "bucketLimit": "Il risultato supera {windows} intervalli. Aumenta la durata, escludi gli intervalli vuoti o riduci la serie."
+    }
+  }
+}

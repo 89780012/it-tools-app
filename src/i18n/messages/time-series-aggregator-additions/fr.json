@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "time-series-aggregator": {
+      "name": "Agrégateur de séries temporelles",
+      "description": "Regroupez des mesures CSV par intervalles UTC fixes pour calculer les effectifs, sommes, moyennes et extrêmes.",
+      "meta": {
+        "title": "Agrégateur de séries temporelles – Regrouper des mesures CSV",
+        "description": "Regroupez vos mesures CSV par tranches de 1 à 1 440 minutes. Examinez les effectifs, les sommes, les moyennes et les lacunes, puis exportez le CSV.",
+        "keywords": "agrégateur de séries temporelles, regrouper CSV par date, agrégation temporelle, rééchantillonnage, intervalles UTC, mesures de capteurs"
+      },
+      "introduction": "Transformez des relevés irréguliers de capteurs, des échantillons de supervision ou des mesures liées à des événements en série régulière pour vos rapports et graphiques. Chaque mesure compte, même si plusieurs portent le même horodatage.",
+      "usage": [
+        "Collez votre tableau dans « Données CSV » ou choisissez « Charger un exemple » pour tester une série comportant une lacune.",
+        "Réglez la « Durée de l’intervalle (minutes) » et cochez au besoin « Inclure les intervalles vides ». Sélectionnez « Agréger » pour consulter la synthèse et l’aperçu.",
+        "Choisissez « Copier » ou « Télécharger » pour exporter tous les intervalles en CSV. Sélectionnez « Vider » pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Quels formats de date et de valeur sont acceptés ?",
+          "answer": "L’en-tête doit être timestamp,value. Saisissez par exemple 2026-01-12T09:00:00Z ou 2026-01-12T10:00:00+01:00, avec jusqu’à trois décimales pour les secondes. L’année en UTC doit être comprise entre 1970 et 9999. Les valeurs utilisent un point décimal, avec six décimales au plus et une valeur absolue limitée à un milliard."
+        },
+        {
+          "question": "Comment les intervalles sont-ils alignés et que deviennent les lacunes ?",
+          "answer": "Le découpage part du 1er janvier 1970 à 00:00 UTC. Le début est inclus, tandis qu’une mesure exactement à la fin passe dans l’intervalle suivant. L’option « Inclure les intervalles vides » comble uniquement les lacunes entre le premier et le dernier intervalle occupés. L’effectif vaut zéro et les autres statistiques restent vides."
+        },
+        {
+          "question": "Comment les statistiques sont-elles calculées ?",
+          "answer": "La somme décimale est exacte. Toutes les mesures ont le même poids dans la moyenne. Elle est arrondie au besoin à six décimales, en s’éloignant de zéro en cas d’égalité. Le CSV contient tous les intervalles dans l’ordre chronologique."
+        }
+      ]
+    }
+  },
+  "timeSeriesAggregator": {
+    "source": "Données CSV",
+    "hint": "Utilisez l’en-tête timestamp,value et indiquez une mesure par ligne. Par exemple, 2026-01-12T09:00:00Z,2.5.",
+    "interval": "Durée de l’intervalle (minutes)",
+    "includeEmpty": "Inclure les intervalles vides",
+    "aggregate": "Agréger",
+    "empty": "Saisissez des données CSV et sélectionnez « Agréger » pour obtenir le résultat.",
+    "summary": "Mesures ({samples}) · Intervalles ({windows}) · Intervalles vides ({empty})",
+    "export": "Export CSV",
+    "copyError": "La copie a échoué. Sélectionnez « Télécharger » pour enregistrer le CSV.",
+    "preview": "Aperçu des intervalles",
+    "page": "Page {page} sur {pages}",
+    "columns": {
+      "start_utc": "Début de l’intervalle (UTC)",
+      "count": "Effectif",
+      "sum": "Somme",
+      "mean": "Moyenne",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "errors": {
+      "interval": "Saisissez un nombre entier de minutes entre 1 et 1 440.",
+      "length": "Saisissez au maximum {characters} caractères.",
+      "header": "Utilisez exactement deux colonnes avec l’en-tête timestamp,value.",
+      "csv": "Vérifiez que le CSV utilise des virgules, des guillemets valides et le même nombre de colonnes sur chaque ligne.",
+      "required": "Saisissez l’en-tête et au moins une mesure.",
+      "sampleLimit": "Saisissez au maximum {samples} mesures.",
+      "timestamp": "Horodatage invalide à la ligne de données {row}. Utilisez la date et l’heure ISO avec les secondes et un décalage horaire ou Z, entre 1970 et 9999 en UTC.",
+      "value": "À la ligne de données {row}, saisissez un nombre entre −1 000 000 000 et 1 000 000 000 avec six décimales au plus. Utilisez un point décimal.",
+      "bucketLimit": "Le résultat dépasse {windows} intervalles. Augmentez leur durée, ignorez les intervalles vides ou raccourcissez la série."
+    }
+  }
+}

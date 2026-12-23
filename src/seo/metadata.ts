@@ -39,6 +39,7 @@ const socialPreviewTools = new Set([
   'gpx-track-statistics',
   'vcard-generator',
   'bounding-box-iou-calculator',
+  'time-series-aggregator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
