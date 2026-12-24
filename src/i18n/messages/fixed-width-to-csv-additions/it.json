@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "fixed-width-to-csv": {
+      "name": "Testo a larghezza fissa in CSV",
+      "description": "Suddividi le righe di testo in colonne di larghezza nota ed esportale in CSV.",
+      "meta": {
+        "title": "Convertitore da testo a larghezza fissa a CSV",
+        "description": "Converti nel browser i record con campi in posizioni fisse. Definisci nomi e larghezze delle colonne e individua le righe che non rispettano il tracciato.",
+        "keywords": "testo a larghezza fissa in CSV, record a lunghezza fissa, tracciato posizionale, conversione file a campi fissi, esportazioni da gestionali"
+      },
+      "introduction": "I report di magazzino e le esportazioni contabili dei sistemi meno recenti spesso collocano i campi in posizioni fisse, senza separatori. Usa le larghezze riportate nella specifica del tracciato per ottenere dati facili da filtrare o importare.",
+      "usage": [
+        "In Tracciato delle colonne, inserisci un nome, due punti e una larghezza positiva su ogni riga.",
+        "Incolla un record per riga in Testo a larghezza fissa, mantenendo gli spazi di riempimento. Scegli se attivare Rimuovi gli spazi finali dai campi, poi seleziona Converti in CSV.",
+        "Controlla il Risultato CSV e seleziona Copia o Scarica. Usa Svuota per ricominciare o Carica esempio per fare una prova."
+      ],
+      "faq": [
+        {
+          "question": "Come si misura la larghezza delle colonne?",
+          "answer": "Ogni punto di codice Unicode occupa una posizione. Ad esempio, 漢 e 😀 occupano una posizione ciascuno, mentre un accento codificato come carattere combinante occupa una posizione in più. Converti prima in punti di codice le larghezze espresse in byte o in celle dello schermo."
+        },
+        {
+          "question": "Come si gestiscono le righe corte e il riempimento?",
+          "answer": "Ogni record deve avere la larghezza totale prevista. Viene indicato il numero della prima riga troppo corta o lunga, comprese le righe vuote all’interno del testo. È ammesso un solo ritorno a capo finale. Rimuovi gli spazi finali dai campi elimina solo gli spazi ASCII alla fine di ciascun campo estratto."
+        },
+        {
+          "question": "Che cosa contiene il CSV?",
+          "answer": "I nomi delle colonne formano l’intestazione. Tutti i campi sono racchiusi tra virgolette, le virgolette interne sono raddoppiate e i record sono separati da CRLF. Il CSV conserva valori come 0012. Per mantenere gli zeri iniziali in un foglio di calcolo, importa le colonne interessate come testo."
+        }
+      ]
+    }
+  },
+  "fixedWidthToCsv": {
+    "layout": "Tracciato delle colonne",
+    "source": "Testo a larghezza fissa",
+    "layoutHint": "Inserisci una definizione per riga, ad esempio SKU: 12. Usa nomi univoci e larghezze in punti di codice Unicode.",
+    "sourceHint": "Incolla i record senza intestazione e mantieni gli spazi che riempiono ogni colonna.",
+    "trimPadding": "Rimuovi gli spazi finali dai campi",
+    "convert": "Converti in CSV",
+    "empty": "Il risultato in CSV sarà visualizzato qui.",
+    "summary": "Record: {rows} · Colonne: {columns}",
+    "csv": "Risultato CSV",
+    "errors": {
+      "layout": {
+        "required": "Inserisci almeno una definizione di colonna.",
+        "length": "Il tracciato delle colonne può contenere fino a {limit} unità di codice UTF-16.",
+        "definition": "La riga {line} richiede un nome di colonna, due punti e una larghezza intera positiva.",
+        "duplicate": "La riga {line} ripete un nome di colonna già usato.",
+        "columns": "La riga {line} supera il limite di {limit} colonne.",
+        "width": "Alla riga {line}, la larghezza totale supera {limit} punti di codice."
+      },
+      "source": {
+        "required": "Incolla almeno un record a larghezza fissa.",
+        "length": "Il testo a larghezza fissa può contenere fino a {limit} unità di codice UTF-16.",
+        "rows": "Incolla al massimo {limit} record.",
+        "width": "La riga {line} contiene {actual} punti di codice. Il tracciato ne richiede {expected}."
+      }
+    }
+  }
+}

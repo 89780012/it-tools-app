@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "fixed-width-to-csv": {
+      "name": "Fixed-Width Text to CSV",
+      "description": "Split aligned text records into columns of known widths and export them as CSV.",
+      "meta": {
+        "title": "Fixed-Width Text to CSV Converter",
+        "description": "Convert positional text records to CSV in your browser. Name each column, set its width and check for lines that do not match the layout.",
+        "keywords": "fixed-width text to CSV, fixed length records, positional file converter, split text by column width, legacy report"
+      },
+      "introduction": "Inventory reports, billing exports and older systems often store fields at fixed positions without using commas or tabs as separators. Use the field widths from the report specification to turn those lines into data you can filter or import.",
+      "usage": [
+        "In Column layout, enter a column name followed by a colon and a positive width on each line.",
+        "Paste one record per line into Fixed-width text, keeping the original padding. Choose whether to Remove trailing spaces from fields, then select Convert to CSV.",
+        "Check the CSV output and select Copy or Download. Use Clear to reset the form or Load example to try the sample."
+      ],
+      "faq": [
+        {
+          "question": "How are column widths measured?",
+          "answer": "Each Unicode code point counts as one position. For example, 漢 and 😀 each use one position, while an accent written as a separate combining character uses another position. Widths measured in bytes or screen cells need to be converted to code points first."
+        },
+        {
+          "question": "How are short lines and padding handled?",
+          "answer": "Every record must match the total width. The first short or long record is reported by line number, including blank lines inside the input. A single final line ending is allowed. When Remove trailing spaces from fields is selected, only trailing ASCII spaces in each extracted field are removed."
+        },
+        {
+          "question": "What does the CSV contain?",
+          "answer": "The column names form the header row. All fields are quoted, embedded quotes are doubled and records are separated by CRLF. Values such as 0012 are preserved in the CSV. To keep leading zeros in a spreadsheet, import those columns as text."
+        }
+      ]
+    }
+  },
+  "fixedWidthToCsv": {
+    "layout": "Column layout",
+    "source": "Fixed-width text",
+    "layoutHint": "Enter one definition per line, for example SKU: 12. Use unique names and widths in Unicode code points.",
+    "sourceHint": "Paste records with no header row. Keep the spaces that fill each column.",
+    "trimPadding": "Remove trailing spaces from fields",
+    "convert": "Convert to CSV",
+    "empty": "The CSV output will appear here.",
+    "summary": "Records: {rows} · Columns: {columns}",
+    "csv": "CSV output",
+    "errors": {
+      "layout": {
+        "required": "Enter at least one column definition.",
+        "length": "Limit the column layout to {limit} UTF-16 code units.",
+        "definition": "Line {line} needs a column name, a colon and a positive whole-number width.",
+        "duplicate": "Line {line} repeats an earlier column name.",
+        "columns": "Line {line} exceeds the limit of {limit} columns.",
+        "width": "By line {line}, the total width exceeds {limit} code points."
+      },
+      "source": {
+        "required": "Paste at least one fixed-width record.",
+        "length": "Limit the fixed-width text to {limit} UTF-16 code units.",
+        "rows": "Paste at most {limit} records.",
+        "width": "Line {line} has {actual} code points. The layout requires {expected}."
+      }
+    }
+  }
+}

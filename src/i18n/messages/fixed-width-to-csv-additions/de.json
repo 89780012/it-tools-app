@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "fixed-width-to-csv": {
+      "name": "Festbreitentext in CSV umwandeln",
+      "description": "Teile ausgerichtete Textdatensätze in Spalten mit festen Breiten auf und exportiere sie als CSV.",
+      "meta": {
+        "title": "Konverter für Festbreitentext in CSV",
+        "description": "Wandle Datensätze mit festen Feldpositionen im Browser in CSV um. Lege Namen und Breiten fest und finde Zeilen, die vom Spaltenschema abweichen.",
+        "keywords": "Festbreitentext in CSV, feste Feldlänge, Textdatei mit festen Spalten, Feldbreite, Berichte aus Altsystemen"
+      },
+      "introduction": "Bestandslisten und Abrechnungsexporte aus älteren Systemen nutzen oft feste Feldpositionen ohne Trennzeichen. Übernimm die Feldbreiten aus der Formatspezifikation, um die Datensätze filtern oder importieren zu können.",
+      "usage": [
+        "Gib unter Spaltenschema pro Zeile einen Namen, einen Doppelpunkt und eine positive Breite ein.",
+        "Füge unter Festbreitentext einen Datensatz pro Zeile mit den ursprünglichen Füllzeichen ein. Wähle bei Bedarf Leerzeichen am Feldende entfernen und klicke auf In CSV umwandeln.",
+        "Prüfe die CSV-Ausgabe und wähle Kopieren oder Herunterladen. Mit Leeren setzt du das Formular zurück. Mit Beispiel laden kannst du es ausprobieren."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird die Spaltenbreite gemessen?",
+          "answer": "Jeder Unicode-Codepoint belegt eine Position. 漢 und 😀 zählen jeweils als eine Position. Ein separat codierter kombinierender Akzent zählt zusätzlich. Rechne Breiten in Bytes oder Bildschirmzellen zuerst in Codepoints um."
+        },
+        {
+          "question": "Wie werden kurze Zeilen und Füllzeichen behandelt?",
+          "answer": "Jeder Datensatz muss genau die Gesamtbreite haben. Die erste zu kurze oder zu lange Zeile wird mit ihrer Nummer gemeldet. Das gilt auch für Leerzeilen innerhalb der Eingabe. Ein abschließender Zeilenumbruch ist erlaubt. Leerzeichen am Feldende entfernen entfernt nur ASCII-Leerzeichen am Ende der ausgeschnittenen Felder."
+        },
+        {
+          "question": "Was enthält die CSV-Datei?",
+          "answer": "Die Spaltennamen bilden die Kopfzeile. Alle Felder stehen in Anführungszeichen. Anführungszeichen im Feld werden verdoppelt, und CRLF trennt die Datensätze. Werte wie 0012 bleiben erhalten. Importiere die betreffenden Spalten in einer Tabellenkalkulation als Text, um führende Nullen zu behalten."
+        }
+      ]
+    }
+  },
+  "fixedWidthToCsv": {
+    "layout": "Spaltenschema",
+    "source": "Festbreitentext",
+    "layoutHint": "Gib pro Zeile eine Definition ein, zum Beispiel SKU: 12. Verwende eindeutige Namen und Breiten in Unicode-Codepoints.",
+    "sourceHint": "Füge die Datensätze ohne Kopfzeile ein. Lass die Leerzeichen zum Auffüllen der Spalten stehen.",
+    "trimPadding": "Leerzeichen am Feldende entfernen",
+    "convert": "In CSV umwandeln",
+    "empty": "Die CSV-Ausgabe erscheint hier.",
+    "summary": "Datensätze: {rows} · Spalten: {columns}",
+    "csv": "CSV-Ausgabe",
+    "errors": {
+      "layout": {
+        "required": "Gib mindestens eine Spaltendefinition ein.",
+        "length": "Das Spaltenschema darf höchstens {limit} UTF-16-Codeeinheiten enthalten.",
+        "definition": "In Zeile {line} werden ein Spaltenname, ein Doppelpunkt und eine positive ganze Breite erwartet.",
+        "duplicate": "Zeile {line} wiederholt einen bereits verwendeten Spaltennamen.",
+        "columns": "Zeile {line} überschreitet die Grenze von {limit} Spalten.",
+        "width": "Mit Zeile {line} überschreitet die Gesamtbreite {limit} Codepoints."
+      },
+      "source": {
+        "required": "Füge mindestens einen Datensatz mit fester Breite ein.",
+        "length": "Der Festbreitentext darf höchstens {limit} UTF-16-Codeeinheiten enthalten.",
+        "rows": "Füge höchstens {limit} Datensätze ein.",
+        "width": "Zeile {line} hat {actual} Codepoints. Das Schema erfordert {expected}."
+      }
+    }
+  }
+}

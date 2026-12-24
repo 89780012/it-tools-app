@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "fixed-width-to-csv": {
+      "name": "Texto de largura fixa para CSV",
+      "description": "Separe linhas de texto alinhado em colunas de largura conhecida e exporte-as para CSV.",
+      "meta": {
+        "title": "Conversor de texto de largura fixa para CSV",
+        "description": "Converta registos posicionais em CSV no navegador. Defina o nome e a largura de cada coluna e identifique as linhas que não correspondem ao esquema.",
+        "keywords": "texto de largura fixa para CSV, registos de tamanho fixo, ficheiro posicional, separar texto por colunas, relatórios de sistemas antigos"
+      },
+      "introduction": "Os relatórios de inventário e as exportações de faturação de sistemas antigos costumam colocar os campos em posições fixas, sem separadores. Utilize as larguras da especificação do relatório para obter dados que possa filtrar ou importar.",
+      "usage": [
+        "Em Esquema das colunas, indique um nome, dois pontos e uma largura positiva por linha.",
+        "Cole um registo por linha em Texto de largura fixa e mantenha os espaços de preenchimento. Escolha se pretende Remover espaços no fim dos campos e selecione Converter para CSV.",
+        "Verifique o Resultado em CSV e selecione Copiar ou Transferir. Use Limpar para recomeçar ou Carregar exemplo para experimentar."
+      ],
+      "faq": [
+        {
+          "question": "Como se mede a largura das colunas?",
+          "answer": "Cada ponto de código Unicode ocupa uma posição. Por exemplo, 漢 e 😀 ocupam uma posição cada um, enquanto um acento codificado como carácter combinante ocupa mais uma posição. Converta primeiro para pontos de código as larguras definidas em bytes ou em células do ecrã."
+        },
+        {
+          "question": "Como são tratadas as linhas curtas e os espaços de preenchimento?",
+          "answer": "Cada registo deve ter a largura total. A ferramenta indica o número da primeira linha demasiado curta ou longa, incluindo linhas vazias no interior do texto. É permitida uma quebra de linha final. A opção Remover espaços no fim dos campos elimina apenas os espaços ASCII no fim de cada campo extraído."
+        },
+        {
+          "question": "O que contém o CSV?",
+          "answer": "Os nomes das colunas formam o cabeçalho. Todos os campos são delimitados por aspas, as aspas internas são duplicadas e os registos são separados por CRLF. Valores como 0012 são preservados. Para manter os zeros iniciais numa folha de cálculo, importe as colunas respetivas como texto."
+        }
+      ]
+    }
+  },
+  "fixedWidthToCsv": {
+    "layout": "Esquema das colunas",
+    "source": "Texto de largura fixa",
+    "layoutHint": "Introduza uma definição por linha, por exemplo SKU: 12. Use nomes únicos e larguras em pontos de código Unicode.",
+    "sourceHint": "Cole os registos sem linha de cabeçalho. Mantenha os espaços que preenchem as colunas.",
+    "trimPadding": "Remover espaços no fim dos campos",
+    "convert": "Converter para CSV",
+    "empty": "O resultado em CSV será apresentado aqui.",
+    "summary": "Registos: {rows} · Colunas: {columns}",
+    "csv": "Resultado em CSV",
+    "errors": {
+      "layout": {
+        "required": "Introduza pelo menos uma definição de coluna.",
+        "length": "O esquema das colunas pode conter até {limit} unidades de código UTF-16.",
+        "definition": "A linha {line} deve ter um nome de coluna, dois pontos e uma largura inteira positiva.",
+        "duplicate": "A linha {line} repete um nome de coluna já utilizado.",
+        "columns": "A linha {line} excede o limite de {limit} colunas.",
+        "width": "Na linha {line}, a largura total ultrapassa {limit} pontos de código."
+      },
+      "source": {
+        "required": "Cole pelo menos um registo de largura fixa.",
+        "length": "O texto de largura fixa pode conter até {limit} unidades de código UTF-16.",
+        "rows": "Cole, no máximo, {limit} registos.",
+        "width": "A linha {line} tem {actual} pontos de código. O esquema exige {expected}."
+      }
+    }
+  }
+}

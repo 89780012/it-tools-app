@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "fixed-width-to-csv": {
+      "name": "Texte à largeur fixe vers CSV",
+      "description": "Découpez des lignes de texte en colonnes de largeur connue et exportez-les en CSV.",
+      "meta": {
+        "title": "Convertisseur de texte à largeur fixe vers CSV",
+        "description": "Convertissez des enregistrements à positions fixes en CSV dans votre navigateur. Définissez les noms et largeurs des colonnes et repérez les lignes hors format.",
+        "keywords": "texte à largeur fixe vers CSV, fichier à champs fixes, colonnes de largeur fixe, conversion de fichier positionnel, export ancien système"
+      },
+      "introduction": "Les rapports d’inventaire et de facturation issus d’anciens systèmes placent souvent les champs à des positions fixes, sans séparateur. Reprenez les largeurs indiquées dans la spécification du rapport pour obtenir des données faciles à filtrer ou à importer.",
+      "usage": [
+        "Dans Structure des colonnes, saisissez sur chaque ligne un nom, deux-points puis une largeur entière positive.",
+        "Collez un enregistrement par ligne dans Texte à largeur fixe en conservant les espaces de remplissage. Décidez si vous voulez Supprimer les espaces en fin de champ, puis sélectionnez Convertir en CSV.",
+        "Vérifiez le Résultat CSV, puis sélectionnez Copier ou Télécharger. Utilisez Vider pour recommencer ou Charger un exemple pour faire un essai."
+      ],
+      "faq": [
+        {
+          "question": "Comment la largeur des colonnes est-elle mesurée ?",
+          "answer": "Chaque point de code Unicode occupe une position. Par exemple, 漢 et 😀 occupent une position chacun. Un accent codé sous forme de caractère combinatoire occupe une position supplémentaire. Convertissez d’abord les largeurs exprimées en octets ou en cellules d’écran."
+        },
+        {
+          "question": "Que se passe-t-il si une ligne est courte ou contient du remplissage ?",
+          "answer": "Chaque enregistrement doit avoir la largeur totale. La première ligne trop courte ou trop longue est signalée par son numéro, y compris les lignes vides à l’intérieur du texte. Un saut de ligne final est accepté. L’option Supprimer les espaces en fin de champ retire seulement les espaces ASCII à la fin de chaque champ extrait."
+        },
+        {
+          "question": "Que contient le CSV ?",
+          "answer": "Les noms des colonnes forment la ligne d’en-tête. Tous les champs sont entre guillemets, les guillemets internes sont doublés et les enregistrements sont séparés par CRLF. Les valeurs comme 0012 sont conservées. Pour garder les zéros initiaux dans un tableur, importez les colonnes concernées en tant que texte."
+        }
+      ]
+    }
+  },
+  "fixedWidthToCsv": {
+    "layout": "Structure des colonnes",
+    "source": "Texte à largeur fixe",
+    "layoutHint": "Saisissez une définition par ligne, par exemple SKU: 12. Utilisez des noms uniques et des largeurs en points de code Unicode.",
+    "sourceHint": "Collez les enregistrements sans ligne d’en-tête en conservant les espaces de remplissage.",
+    "trimPadding": "Supprimer les espaces en fin de champ",
+    "convert": "Convertir en CSV",
+    "empty": "Le résultat CSV s’affichera ici.",
+    "summary": "Enregistrements : {rows} · Colonnes : {columns}",
+    "csv": "Résultat CSV",
+    "errors": {
+      "layout": {
+        "required": "Saisissez au moins une définition de colonne.",
+        "length": "Limitez la structure à {limit} unités de code UTF-16.",
+        "definition": "La ligne {line} doit contenir un nom de colonne, deux-points et une largeur entière positive.",
+        "duplicate": "La ligne {line} reprend un nom de colonne déjà défini.",
+        "columns": "La ligne {line} dépasse la limite de {limit} colonnes.",
+        "width": "À la ligne {line}, la largeur totale dépasse {limit} points de code."
+      },
+      "source": {
+        "required": "Collez au moins un enregistrement à largeur fixe.",
+        "length": "Limitez le texte à largeur fixe à {limit} unités de code UTF-16.",
+        "rows": "Collez au maximum {limit} enregistrements.",
+        "width": "La ligne {line} compte {actual} points de code. La structure en exige {expected}."
+      }
+    }
+  }
+}

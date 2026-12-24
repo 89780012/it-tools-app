@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "fixed-width-to-csv": {
+      "name": "Texto de ancho fijo a CSV",
+      "description": "Divide registros de texto alineado en columnas de ancho conocido y expórtalos a CSV.",
+      "meta": {
+        "title": "Conversor de texto de ancho fijo a CSV",
+        "description": "Convierte registros posicionales a CSV desde el navegador. Asigna un nombre y un ancho a cada columna y detecta las líneas que no encajan.",
+        "keywords": "texto de ancho fijo a CSV, registros de longitud fija, archivo posicional, dividir texto por columnas, informes de sistemas antiguos"
+      },
+      "introduction": "Los informes de inventario y facturación de sistemas antiguos suelen colocar los campos en posiciones fijas, sin separadores. Usa los anchos de la especificación del informe para obtener datos que puedas filtrar o importar.",
+      "usage": [
+        "En Diseño de columnas, escribe un nombre, dos puntos y un ancho positivo por línea.",
+        "Pega un registro por línea en Texto de ancho fijo y conserva el relleno. Decide si quieres Quitar los espacios finales de los campos y pulsa Convertir a CSV.",
+        "Revisa la Salida CSV y pulsa Copiar o Descargar. Usa Vaciar para reiniciar el formulario o Cargar ejemplo para probarlo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se mide el ancho?",
+          "answer": "Cada punto de código Unicode ocupa una posición. Por ejemplo, 漢 y 😀 ocupan una posición cada uno, y un acento codificado como carácter combinante ocupa una posición adicional. Si el ancho está expresado en bytes o celdas de pantalla, conviértelo primero a puntos de código."
+        },
+        {
+          "question": "¿Qué ocurre con las líneas cortas y el relleno?",
+          "answer": "Cada registro debe tener el ancho total. Se indica el número de la primera línea demasiado corta o larga, incluidas las líneas vacías dentro del texto. Se admite un salto de línea final. La opción Quitar los espacios finales de los campos solo elimina los espacios ASCII al final de cada campo extraído."
+        },
+        {
+          "question": "¿Qué contiene el CSV?",
+          "answer": "Los nombres de columna forman la cabecera. Todos los campos se encierran entre comillas, las comillas internas se duplican y los registros se separan con CRLF. El CSV conserva valores como 0012. Para mantener los ceros iniciales en una hoja de cálculo, importa esas columnas como texto."
+        }
+      ]
+    }
+  },
+  "fixedWidthToCsv": {
+    "layout": "Diseño de columnas",
+    "source": "Texto de ancho fijo",
+    "layoutHint": "Escribe una definición por línea, por ejemplo SKU: 12. Usa nombres únicos y anchos en puntos de código Unicode.",
+    "sourceHint": "Pega los registros sin cabecera. Conserva los espacios que rellenan cada columna.",
+    "trimPadding": "Quitar los espacios finales de los campos",
+    "convert": "Convertir a CSV",
+    "empty": "El resultado en CSV aparecerá aquí.",
+    "summary": "Registros: {rows} · Columnas: {columns}",
+    "csv": "Salida CSV",
+    "errors": {
+      "layout": {
+        "required": "Escribe al menos una definición de columna.",
+        "length": "El diseño de columnas admite hasta {limit} unidades de código UTF-16.",
+        "definition": "En la línea {line} se necesita un nombre de columna, dos puntos y un ancho entero positivo.",
+        "duplicate": "La línea {line} repite un nombre de columna anterior.",
+        "columns": "La línea {line} supera el límite de {limit} columnas.",
+        "width": "En la línea {line}, el ancho total supera los {limit} puntos de código."
+      },
+      "source": {
+        "required": "Pega al menos un registro de ancho fijo.",
+        "length": "El texto de ancho fijo admite hasta {limit} unidades de código UTF-16.",
+        "rows": "Pega como máximo {limit} registros.",
+        "width": "La línea {line} tiene {actual} puntos de código. El diseño requiere {expected}."
+      }
+    }
+  }
+}
