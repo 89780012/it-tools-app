@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "pairwise-test-generator": {
+      "name": "Pairwise Test Case Generator",
+      "description": "Build a test matrix that covers every pair of values from different parameters.",
+      "meta": {
+        "title": "Pairwise Test Case Generator for Test Matrices",
+        "description": "Turn lists of parameter values into reusable pairwise test cases. Compare the matrix with exhaustive testing and export every case as JSON.",
+        "keywords": "pairwise test generator, all-pairs testing, test case matrix, combinatorial testing, two-way coverage"
+      },
+      "introduction": "Regression suites often need to exercise several browser, device or account settings at once. Pairwise testing gives you a starting set of cases that exercises every interaction between two parameters, even when testing every combination would take too long.",
+      "usage": [
+        "In Parameters and values, enter one parameter per line. Put a colon after its name and separate values with a vertical bar (|).",
+        "Select Generate test cases to compare the case count with the number of exhaustive combinations. Review the Test matrix, using Previous and Next if there are several pages.",
+        "Select Copy or Download under Full JSON export. Load example fills in sample settings, and Clear resets the form and result."
+      ],
+      "faq": [
+        {
+          "question": "What does pairwise coverage guarantee?",
+          "answer": "For any two different parameters, every combination of their values appears together in at least one case. Each case contains one value for every parameter. Combinations of three or more values may be absent."
+        },
+        {
+          "question": "Can I exclude incompatible combinations?",
+          "answer": "The generator treats all choices as compatible and has no rules for excluding cases. The same input produces the same cases. The generator does not guarantee the smallest possible matrix."
+        },
+        {
+          "question": "What input and output formats are used?",
+          "answer": "Enter 2–12 unique parameter names and 2–12 distinct values per parameter. Blank lines are ignored, surrounding whitespace is trimmed and case is preserved. A vertical bar separates values, so it cannot appear inside a value. The export is a JSON array with one object per case and all values stored as strings."
+        }
+      ]
+    }
+  },
+  "pairwiseTestGenerator": {
+    "source": "Parameters and values",
+    "hint": "Use one line per parameter, for example Browser: Chrome | Firefox. Use the ASCII colon and vertical bar as separators.",
+    "generate": "Generate test cases",
+    "empty": "The test matrix will appear here.",
+    "summary": "Test cases: {cases} · Value pairs covered: {pairs} · Exhaustive combinations: {full}",
+    "export": "Full JSON export",
+    "copyError": "Copy failed. Use Download to save the JSON.",
+    "matrix": "Test matrix",
+    "case": "Case",
+    "page": "Page {page} of {pages}",
+    "errors": {
+      "inputLimit": "Limit the input to {input} UTF-16 code units.",
+      "parameterCount": "Enter {min} to {max} parameters on separate lines.",
+      "definition": "Line {line} needs a parameter name followed by a colon (:).",
+      "duplicateParameter": "Line {line} repeats an earlier parameter name.",
+      "valueCount": "Line {line} needs {min} to {max} values separated by |.",
+      "emptyValue": "Line {line} contains an empty value. Fill it in or remove its separator.",
+      "duplicateValue": "Line {line} repeats a value for the same parameter.",
+      "labelLimit": "On line {line}, limit each name and value to {label} UTF-16 code units."
+    }
+  }
+}

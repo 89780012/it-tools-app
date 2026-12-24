@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "pairwise-test-generator": {
+      "name": "Gerador de casos de teste por pares",
+      "description": "Monte uma matriz de testes que cubra todos os pares de valores de parâmetros diferentes.",
+      "meta": {
+        "title": "Gerador de matriz de testes por pares",
+        "description": "Gere casos de teste por pares a partir de listas de valores. Compare o total com o de um teste exaustivo e exporte todos os casos em JSON.",
+        "keywords": "testes por pares, gerador de casos de teste, matriz de testes, testes combinatórios, cobertura por pares"
+      },
+      "introduction": "Em testes de regressão, é comum combinar navegadores, dispositivos ou configurações de conta. Uma matriz por pares ajuda a verificar as interações entre dois parâmetros quando testar todas as configurações levaria muito tempo.",
+      "usage": [
+        "Em Parâmetros e valores, digite um parâmetro por linha. Coloque dois-pontos após o nome e separe os valores com uma barra vertical (|).",
+        "Selecione Gerar casos de teste e compare a quantidade de casos com o total de combinações. Navegue pela Matriz de testes com Anterior e Seguinte, se houver várias páginas.",
+        "Selecione Copiar ou Transferir em Exportação completa em JSON. Carregar exemplo preenche a entrada, e Limpar apaga a entrada e o resultado."
+      ],
+      "faq": [
+        {
+          "question": "O que a cobertura por pares garante?",
+          "answer": "Para dois parâmetros diferentes quaisquer, cada combinação de seus valores aparece em pelo menos um caso. Cada caso atribui um valor a todos os parâmetros. Algumas combinações de três ou mais valores podem ficar de fora."
+        },
+        {
+          "question": "Posso excluir combinações incompatíveis?",
+          "answer": "O gerador considera todos os valores compatíveis e não oferece regras de exclusão. A mesma entrada gera os mesmos casos. A matriz pode conter mais casos que o mínimo possível."
+        },
+        {
+          "question": "Quais são os formatos de entrada e exportação?",
+          "answer": "Informe de 2 a 12 parâmetros com nomes exclusivos, cada um com 2 a 12 valores distintos. Linhas em branco são ignoradas, espaços nas extremidades são removidos e maiúsculas e minúsculas são preservadas. A barra vertical separa os valores e não pode fazer parte de um valor. A exportação contém um array JSON com um objeto por caso e valores como strings."
+        }
+      ]
+    }
+  },
+  "pairwiseTestGenerator": {
+    "source": "Parâmetros e valores",
+    "hint": "Digite um parâmetro por linha, por exemplo Navegador: Chrome | Firefox. Use os caracteres ASCII de dois-pontos e barra vertical.",
+    "generate": "Gerar casos de teste",
+    "empty": "A matriz de testes aparecerá aqui.",
+    "summary": "Casos de teste: {cases} · Pares de valores cobertos: {pairs} · Combinações totais: {full}",
+    "export": "Exportação completa em JSON",
+    "copyError": "Não foi possível copiar. Selecione Baixar para salvar o JSON.",
+    "matrix": "Matriz de testes",
+    "case": "Caso",
+    "page": "Página {page} de {pages}",
+    "errors": {
+      "inputLimit": "Limite a entrada a {input} unidades de código UTF-16.",
+      "parameterCount": "Digite de {min} a {max} parâmetros em linhas separadas.",
+      "definition": "Na linha {line}, informe o nome do parâmetro seguido de dois-pontos (:).",
+      "duplicateParameter": "A linha {line} repete um nome de parâmetro já usado.",
+      "valueCount": "A linha {line} precisa de {min} a {max} valores separados por |.",
+      "emptyValue": "A linha {line} contém um valor vazio. Preencha-o ou remova o separador.",
+      "duplicateValue": "A linha {line} repete um valor para o mesmo parâmetro.",
+      "labelLimit": "Na linha {line}, limite cada nome e valor a {label} unidades de código UTF-16."
+    }
+  }
+}

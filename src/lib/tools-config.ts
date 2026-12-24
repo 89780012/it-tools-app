@@ -105,6 +105,7 @@ export const toolsConfig: ToolCategory[] = [
     ['running-pace-calculator', 'clock-8'],
     ['gpx-track-statistics', 'map-pin'],
     ['time-series-aggregator', 'table'],
+    ['pairwise-test-generator', 'table'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

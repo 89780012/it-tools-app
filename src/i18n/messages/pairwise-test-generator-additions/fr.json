@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "pairwise-test-generator": {
+      "name": "Générateur de cas de test par paires",
+      "description": "Créez une matrice de tests qui couvre chaque paire de valeurs de paramètres différents.",
+      "meta": {
+        "title": "Générateur de matrice de tests par paires",
+        "description": "Générez des cas de test par paires à partir de listes de valeurs. Comparez leur nombre à celui d’un test exhaustif et exportez tous les cas en JSON.",
+        "keywords": "tests par paires, générateur de cas de test, matrice de tests, tests combinatoires, couverture par paires"
+      },
+      "introduction": "Les tests de régression combinent souvent plusieurs navigateurs, appareils ou types de compte. Une matrice par paires permet de vérifier les interactions entre deux paramètres à la fois quand il serait trop long d’essayer toutes les configurations.",
+      "usage": [
+        "Dans Paramètres et valeurs, saisissez un paramètre par ligne. Ajoutez deux-points après son nom et séparez les valeurs par une barre verticale (|).",
+        "Cliquez sur Générer les cas de test et comparez leur nombre au total des combinaisons. Parcourez la Matrice de tests avec Précédent et Suivant si nécessaire.",
+        "Cliquez sur Copier ou Télécharger sous Export JSON complet. Charger un exemple remplit la saisie. Vider réinitialise la saisie et le résultat."
+      ],
+      "faq": [
+        {
+          "question": "Que garantit la couverture par paires ?",
+          "answer": "Pour deux paramètres différents quelconques, chaque combinaison de leurs valeurs figure dans au moins un cas. Chaque cas attribue une valeur à tous les paramètres. Certaines combinaisons de trois valeurs ou plus peuvent manquer."
+        },
+        {
+          "question": "Peut-on exclure les combinaisons incompatibles ?",
+          "answer": "Le générateur suppose que toutes les valeurs sont compatibles. Il ne propose pas de règles d’exclusion. Une saisie identique produit les mêmes cas. Le nombre de cas n’est pas forcément minimal."
+        },
+        {
+          "question": "Quels sont les formats de saisie et d’export ?",
+          "answer": "Saisissez 2 à 12 paramètres avec des noms distincts et 2 à 12 valeurs distinctes par paramètre. Les lignes vides et les espaces en début et fin de champ sont ignorés. La casse est conservée. La barre verticale sépare les valeurs et ne peut pas faire partie d’une valeur. L’export est un tableau JSON contenant un objet par cas et des valeurs sous forme de chaînes."
+        }
+      ]
+    }
+  },
+  "pairwiseTestGenerator": {
+    "source": "Paramètres et valeurs",
+    "hint": "Saisissez un paramètre par ligne, par exemple Navigateur: Chrome | Firefox. Utilisez les caractères ASCII pour les deux-points et la barre verticale.",
+    "generate": "Générer les cas de test",
+    "empty": "La matrice de tests s’affichera ici.",
+    "summary": "Cas de test : {cases} · Paires de valeurs couvertes : {pairs} · Combinaisons totales : {full}",
+    "export": "Export JSON complet",
+    "copyError": "La copie a échoué. Cliquez sur Télécharger pour enregistrer le JSON.",
+    "matrix": "Matrice de tests",
+    "case": "Cas",
+    "page": "Page {page} sur {pages}",
+    "errors": {
+      "inputLimit": "Limitez la saisie à {input} unités de code UTF-16.",
+      "parameterCount": "Saisissez {min} à {max} paramètres sur des lignes séparées.",
+      "definition": "À la ligne {line}, saisissez un nom de paramètre suivi de deux-points (:).",
+      "duplicateParameter": "La ligne {line} reprend un nom de paramètre déjà utilisé.",
+      "valueCount": "La ligne {line} doit contenir {min} à {max} valeurs séparées par |.",
+      "emptyValue": "La ligne {line} contient une valeur vide. Renseignez-la ou retirez le séparateur.",
+      "duplicateValue": "La ligne {line} répète une valeur pour le même paramètre.",
+      "labelLimit": "À la ligne {line}, limitez chaque nom et chaque valeur à {label} unités de code UTF-16."
+    }
+  }
+}

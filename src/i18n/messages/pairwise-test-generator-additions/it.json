@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "pairwise-test-generator": {
+      "name": "Generatore di casi di test a coppie",
+      "description": "Crea una matrice di test che copre ogni coppia di valori di parametri diversi.",
+      "meta": {
+        "title": "Generatore di matrici per test a coppie",
+        "description": "Genera casi di test a coppie da elenchi di valori. Confronta il loro numero con tutte le combinazioni possibili ed esportali in JSON.",
+        "keywords": "test a coppie, generatore di casi di test, matrice di test, test combinatori, copertura a coppie"
+      },
+      "introduction": "Nei test di regressione capita di dover combinare browser, dispositivi e tipi di account. Una matrice di test a coppie aiuta a verificare le interazioni tra due parametri quando provare tutte le configurazioni richiederebbe troppo tempo.",
+      "usage": [
+        "In Parametri e valori, inserisci un parametro per riga. Aggiungi i due punti dopo il nome e separa i valori con una barra verticale (|).",
+        "Seleziona Genera casi di test e confronta il numero di casi con il totale delle combinazioni. Sfoglia la Matrice di test con Precedente e Successiva, se necessario.",
+        "Seleziona Copia o Scarica in Esportazione JSON completa. Carica esempio inserisce dati di prova e Svuota azzera l’input e il risultato."
+      ],
+      "faq": [
+        {
+          "question": "Che cosa garantisce la copertura a coppie?",
+          "answer": "Per due parametri diversi qualsiasi, ogni combinazione dei loro valori compare in almeno un caso. Ogni caso assegna un valore a tutti i parametri. Alcune combinazioni di tre o più valori possono restare escluse."
+        },
+        {
+          "question": "Posso escludere combinazioni incompatibili?",
+          "answer": "Il generatore considera compatibili tutti i valori e non prevede regole di esclusione. Lo stesso input genera gli stessi casi. La matrice può contenere più casi del minimo possibile."
+        },
+        {
+          "question": "Quali formati usano l’input e l’esportazione?",
+          "answer": "Inserisci da 2 a 12 parametri con nomi univoci e da 2 a 12 valori distinti per parametro. Le righe vuote vengono ignorate, gli spazi ai bordi rimossi e le maiuscole conservate. La barra verticale separa i valori e non può far parte di un valore. L’esportazione è un array JSON con un oggetto per caso e valori di tipo stringa."
+        }
+      ]
+    }
+  },
+  "pairwiseTestGenerator": {
+    "source": "Parametri e valori",
+    "hint": "Inserisci un parametro per riga, ad esempio Browser: Chrome | Firefox. Usa i caratteri ASCII per i due punti e la barra verticale.",
+    "generate": "Genera casi di test",
+    "empty": "La matrice di test apparirà qui.",
+    "summary": "Casi di test: {cases} · Coppie di valori coperte: {pairs} · Combinazioni totali: {full}",
+    "export": "Esportazione JSON completa",
+    "copyError": "Copia non riuscita. Seleziona Scarica per salvare il JSON.",
+    "matrix": "Matrice di test",
+    "case": "Caso",
+    "page": "Pagina {page} di {pages}",
+    "errors": {
+      "inputLimit": "Usa al massimo {input} unità di codice UTF-16.",
+      "parameterCount": "Inserisci da {min} a {max} parametri su righe separate.",
+      "definition": "Alla riga {line} serve un nome di parametro seguito da due punti (:).",
+      "duplicateParameter": "La riga {line} ripete un nome di parametro già usato.",
+      "valueCount": "Alla riga {line} servono da {min} a {max} valori separati da |.",
+      "emptyValue": "La riga {line} contiene un valore vuoto. Inserisci il valore o rimuovi il separatore.",
+      "duplicateValue": "La riga {line} ripete un valore per lo stesso parametro.",
+      "labelLimit": "Alla riga {line}, limita ogni nome e valore a {label} unità di codice UTF-16."
+    }
+  }
+}

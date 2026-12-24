@@ -43,6 +43,7 @@ const socialPreviewTools = new Set([
   'server-timing-analyzer',
   'http-access-log-analyzer',
   'fixed-width-to-csv',
+  'pairwise-test-generator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

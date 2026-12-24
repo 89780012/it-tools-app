@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "pairwise-test-generator": {
+      "name": "Generator für paarweise Testfälle",
+      "description": "Erstelle eine Testmatrix, die jedes Wertepaar aus verschiedenen Parametern abdeckt.",
+      "meta": {
+        "title": "Testmatrix-Generator für paarweise Tests",
+        "description": "Erzeuge paarweise Testfälle aus Parameterwerten. Vergleiche die Anzahl mit einem vollständigen Test aller Kombinationen und exportiere die Fälle als JSON.",
+        "keywords": "paarweises Testen, Pairwise-Testgenerator, Testfallmatrix, kombinatorisches Testen, Paarabdeckung"
+      },
+      "introduction": "Bei Regressionstests sollen oft mehrere Browser, Geräte oder Kontoeinstellungen zusammenspielen. Eine paarweise Testmatrix deckt die Wechselwirkungen zwischen je zwei Parametern ab und bietet einen Einstieg, wenn ein vollständiger Test zu lange dauern würde.",
+      "usage": [
+        "Gib unter Parameter und Werte pro Zeile einen Parameter ein. Setze einen Doppelpunkt hinter den Namen und trenne die Werte mit einem senkrechten Strich (|).",
+        "Wähle Testfälle erzeugen und vergleiche die Fallzahl mit der Gesamtzahl der Kombinationen. Blättere bei Bedarf mit Zurück und Weiter durch die Testmatrix.",
+        "Wähle Kopieren oder Herunterladen unter Vollständiger JSON-Export. Beispiel laden füllt die Eingabe mit Beispieldaten. Leeren setzt Eingabe und Ergebnis zurück."
+      ],
+      "faq": [
+        {
+          "question": "Was garantiert die paarweise Abdeckung?",
+          "answer": "Für je zwei verschiedene Parameter kommt jede Kombination ihrer Werte in mindestens einem Testfall vor. Jeder Testfall setzt einen Wert für jeden Parameter. Einige Kombinationen aus drei oder mehr Werten können fehlen."
+        },
+        {
+          "question": "Lassen sich unzulässige Kombinationen ausschließen?",
+          "answer": "Der Generator geht davon aus, dass alle Werte miteinander kombinierbar sind. Ausschlussregeln sind nicht verfügbar. Die gleiche Eingabe liefert die gleichen Fälle. Eine kleinstmögliche Matrix ist nicht garantiert."
+        },
+        {
+          "question": "Welches Format haben Eingabe und Export?",
+          "answer": "Gib 2–12 Parameter mit eindeutigen Namen und je 2–12 verschiedenen Werten ein. Leerzeilen werden übersprungen. Führende und nachgestellte Leerzeichen werden entfernt. Groß- und Kleinschreibung bleiben erhalten. Der senkrechte Strich trennt Werte und kann daher nicht Teil eines Werts sein. Der Export ist ein JSON-Array mit einem Objekt pro Testfall und Werten als Zeichenketten."
+        }
+      ]
+    }
+  },
+  "pairwiseTestGenerator": {
+    "source": "Parameter und Werte",
+    "hint": "Gib einen Parameter pro Zeile ein, zum Beispiel Browser: Chrome | Firefox. Verwende die ASCII-Zeichen für Doppelpunkt und senkrechten Strich.",
+    "generate": "Testfälle erzeugen",
+    "empty": "Die Testmatrix erscheint hier.",
+    "summary": "Testfälle: {cases} · Abgedeckte Wertepaare: {pairs} · Kombinationen insgesamt: {full}",
+    "export": "Vollständiger JSON-Export",
+    "copyError": "Kopieren fehlgeschlagen. Wähle Herunterladen, um die JSON-Datei zu speichern.",
+    "matrix": "Testmatrix",
+    "case": "Fall",
+    "page": "Seite {page} von {pages}",
+    "errors": {
+      "inputLimit": "Die Eingabe darf höchstens {input} UTF-16-Codeeinheiten umfassen.",
+      "parameterCount": "Gib {min} bis {max} Parameter in einzelnen Zeilen ein.",
+      "definition": "In Zeile {line} muss auf den Parameternamen ein Doppelpunkt (:) folgen.",
+      "duplicateParameter": "Zeile {line} wiederholt einen bereits verwendeten Parameternamen.",
+      "valueCount": "Zeile {line} benötigt {min} bis {max} Werte, getrennt durch |.",
+      "emptyValue": "Zeile {line} enthält einen leeren Wert. Ergänze den Wert oder entferne das Trennzeichen.",
+      "duplicateValue": "Zeile {line} enthält einen Wert mehrfach für denselben Parameter.",
+      "labelLimit": "Namen und Werte in Zeile {line} dürfen jeweils höchstens {label} UTF-16-Codeeinheiten umfassen."
+    }
+  }
+}
