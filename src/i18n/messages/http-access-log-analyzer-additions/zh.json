@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "HTTP 访问日志分析器",
+      "description": "按 HTTP 状态码、响应字节和请求路径汇总 Apache 或 Nginx 的访问日志。",
+      "meta": {
+        "title": "HTTP 访问日志分析器｜Apache 和 Nginx 日志统计",
+        "description": "在浏览器中分析 Common 和 Combined 访问日志，查找高频请求路径，统计 HTTP 状态码，并导出完整的 JSON 报告。",
+        "keywords": "HTTP 访问日志分析, Apache 访问日志, Nginx 访问日志, Common 日志格式, Combined 日志格式, 状态码统计, 响应字节"
+      },
+      "introduction": "发布后可以截取一段访问日志，查看哪些路由有流量，以及有多少请求返回了 4xx 或 5xx。也可以分别导出两个时段的汇总，方便后续对照。",
+      "usage": [
+        "将日志逐行粘贴到「访问日志」，或点击「载入示例」。",
+        "点击「分析日志」，查看时间范围和高频请求路径，再展开「状态码」查看各状态码的请求次数。",
+        "点击「复制」或「下载」导出完整的 JSON 报告，点击「清空」重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "可以粘贴哪些格式的访问日志？",
+          "answer": "支持标准 Common 和 Combined 格式，需包含方括号内的时间戳和引号内的请求。可以混合两种格式，空行会被忽略，出错时会指出第一条不符合格式的记录。最多接受 5,000 条非空记录和 500,000 个 UTF-16 码元。"
+        },
+        {
+          "question": "请求路径怎样归类？",
+          "answer": "报告去掉查询字符串和片段，再合并完全相同的路径。大小写、末尾斜杠和转义字符保持原样。OPTIONS *、格式无效的请求等无法提取路径的记录仍计入请求总数和状态码统计。JSON 会完整保留排名中的所有路径。"
+        },
+        {
+          "question": "响应字节总数包含哪些值？",
+          "answer": "总数为日志中响应大小字段的数字之和。短横线单独统计，与明确记录的 0 区分。JSON 用十进制字符串保存总数，避免丢失精度。起止时间根据各条记录的偏移量换算为 UTC。"
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "访问日志",
+    "hint": "粘贴 Apache 或 Nginx 的 Common 或 Combined 日志，每行一条。",
+    "analyze": "分析日志",
+    "empty": "分析访问日志后会在这里显示请求统计。",
+    "summary": "已分析的请求数：{entries}",
+    "clientErrors": "客户端错误（4xx）",
+    "serverErrors": "服务端错误（5xx）",
+    "knownBytes": "已知响应字节数",
+    "missingBytes": "未记录数字大小的请求",
+    "first": "最早记录（UTC）",
+    "last": "最晚记录（UTC）",
+    "statusCodes": "状态码",
+    "topPaths": "高频请求路径",
+    "pathSummary": "不同路径：{paths} · 无路径的请求：{missing}",
+    "path": "路径",
+    "count": "请求数",
+    "noPaths": "没有找到请求路径。",
+    "preview": "此处显示排名前 {limit} 的路径。完整列表可下载 JSON 报告查看。",
+    "export": "JSON 报告",
+    "errors": {
+      "required": "请粘贴至少一条访问日志。",
+      "length": "输入不得超过 {characters} 个 UTF-16 码元。",
+      "entries": "第 {line} 行超出 {entries} 条非空记录的上限。",
+      "format": "第 {line} 行不符合 Common 或 Combined 日志格式。",
+      "timestamp": "第 {line} 行需要有效的日志时间戳，并带有数字形式的 UTC 偏移量。",
+      "status": "第 {line} 行的状态码必须介于 100 和 599 之间。",
+      "bytes": "第 {line} 行的响应字节数应为 1 至 20 位数字或一个短横线。"
+    }
+  }
+}

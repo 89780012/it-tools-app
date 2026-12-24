@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "Analizzatore dei log di accesso HTTP",
+      "description": "Riepiloga i log di accesso di Apache o Nginx per stato HTTP, byte di risposta e percorso richiesto.",
+      "meta": {
+        "title": "Analizzatore dei log di accesso HTTP di Apache e Nginx",
+        "description": "Analizza i log di accesso in formato Common e Combined nel browser. Individua i percorsi più richiesti, conta i codici di stato HTTP ed esporta il rapporto JSON completo.",
+        "keywords": "analisi log di accesso, log Apache, log Nginx, Common Log Format, Combined Log Format, codice HTTP, byte di risposta"
+      },
+      "introduction": "Dopo un rilascio, esamina un estratto del log di accesso per capire quali percorsi hanno ricevuto traffico e quante richieste hanno restituito 4xx o 5xx. Esporta i riepiloghi di due intervalli per confrontarli in seguito.",
+      "usage": [
+        "Incolla una voce per riga in «Log di accesso» oppure seleziona «Carica esempio».",
+        "Seleziona «Analizza log». Controlla l’intervallo di tempo e i percorsi più richiesti, quindi apri «Codici di stato» per vedere il conteggio di ciascun codice.",
+        "Seleziona «Copia» o «Scarica» per esportare il rapporto JSON completo. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati di log posso incollare?",
+          "answer": "Usa voci standard Common o Combined, con la data tra parentesi quadre e la richiesta tra virgolette. Puoi mescolare i due formati. Le righe vuote vengono ignorate e viene indicata la prima riga non valida. Il limite è di 5.000 voci non vuote e 500.000 unità di codice UTF-16."
+        },
+        {
+          "question": "Come vengono raggruppati i percorsi richiesti?",
+          "answer": "L’analisi raggruppa percorsi identici dopo aver rimosso la stringa di query e il frammento. Mantiene maiuscole, minuscole, barre finali e caratteri codificati. Le richieste senza percorso, come OPTIONS * o quelle malformate, rientrano comunque nei conteggi complessivi e per stato. Il JSON include tutti i percorsi per intero."
+        },
+        {
+          "question": "Che cosa include il totale dei byte?",
+          "answer": "Somma i valori numerici del campo relativo alla dimensione della risposta. Un trattino viene contato separatamente da uno zero esplicito. Il JSON salva il totale come stringa decimale per conservare la precisione. Gli estremi temporali vengono convertiti in UTC in base allo scostamento di ogni voce."
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "Log di accesso",
+    "hint": "Incolla una voce Apache o Nginx per riga in formato Common o Combined.",
+    "analyze": "Analizza log",
+    "empty": "Analizza un log di accesso per vedere le statistiche delle richieste.",
+    "summary": "Richieste analizzate: {entries}",
+    "clientErrors": "Errori del client (4xx)",
+    "serverErrors": "Errori del server (5xx)",
+    "knownBytes": "Byte di risposta noti",
+    "missingBytes": "Richieste senza dimensione numerica",
+    "first": "Prima voce (UTC)",
+    "last": "Ultima voce (UTC)",
+    "statusCodes": "Codici di stato",
+    "topPaths": "Percorsi più richiesti",
+    "pathSummary": "Percorsi distinti: {paths} · Richieste senza percorso: {missing}",
+    "path": "Percorso",
+    "count": "Richieste",
+    "noPaths": "Nessun percorso di richiesta trovato.",
+    "preview": "Sono mostrati i primi {limit} percorsi. Scarica il rapporto JSON per l’elenco completo.",
+    "export": "Rapporto JSON",
+    "errors": {
+      "required": "Incolla almeno una voce del log di accesso.",
+      "length": "Usa al massimo {characters} unità di codice UTF-16.",
+      "entries": "La riga {line} supera il limite di {entries} voci non vuote.",
+      "format": "La riga {line} non corrisponde al formato Common o Combined.",
+      "timestamp": "La riga {line} deve avere una data e un’ora valide con uno scostamento UTC numerico.",
+      "status": "La riga {line} deve contenere un codice di stato tra 100 e 599.",
+      "bytes": "La riga {line} deve contenere un numero di byte da 1 a 20 cifre o un trattino."
+    }
+  }
+}

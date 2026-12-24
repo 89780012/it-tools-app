@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "Analyseur de journaux d’accès HTTP",
+      "description": "Résumez les journaux d’accès Apache ou Nginx par code HTTP, taille de réponse et chemin demandé.",
+      "meta": {
+        "title": "Analyse des journaux d’accès HTTP Apache et Nginx",
+        "description": "Analysez les journaux d’accès aux formats Common et Combined dans votre navigateur. Repérez les chemins les plus fréquents, comptez les codes HTTP et exportez le rapport JSON complet.",
+        "keywords": "analyse de journal d’accès, journal Apache, journal Nginx, Common Log Format, Combined Log Format, code HTTP, taille de réponse"
+      },
+      "introduction": "Après un déploiement, examinez un extrait du journal d’accès pour voir quels chemins ont reçu du trafic et combien de requêtes ont donné lieu à une réponse 4xx ou 5xx. Exportez les récapitulatifs de deux périodes pour les comparer ensuite.",
+      "usage": [
+        "Collez une entrée par ligne dans « Journal d’accès » ou sélectionnez « Charger un exemple ».",
+        "Sélectionnez « Analyser le journal ». Vérifiez la période et les chemins les plus demandés, puis ouvrez « Codes de statut » pour voir le détail.",
+        "Sélectionnez « Copier » ou « Télécharger » pour exporter le rapport JSON complet. Sélectionnez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quels formats de journaux puis-je coller ?",
+          "answer": "Collez des entrées standard au format Common ou Combined, avec l’horodatage entre crochets et la requête entre guillemets. Les deux formats peuvent être mélangés. L’outil ignore les lignes vides et indique la première ligne invalide. Limites : 5 000 entrées non vides et 500 000 unités de code UTF-16."
+        },
+        {
+          "question": "Comment les chemins demandés sont-ils regroupés ?",
+          "answer": "L’outil regroupe les chemins identiques après suppression de la chaîne de requête et du fragment. Il conserve la casse, les barres obliques finales et les caractères encodés. Les requêtes sans chemin, comme OPTIONS * ou les requêtes mal formées, comptent dans le total et par statut. Le JSON contient tous les chemins en entier."
+        },
+        {
+          "question": "Que comprend le total d’octets ?",
+          "answer": "Il additionne les valeurs numériques du champ de taille de la réponse. Un tiret est compté séparément d’une valeur zéro. Le total est enregistré comme chaîne décimale dans le JSON pour garder sa précision. Les bornes de la période sont converties en UTC selon le décalage de chaque entrée."
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "Journal d’accès",
+    "hint": "Collez des entrées Apache ou Nginx au format Common ou Combined, une par ligne.",
+    "analyze": "Analyser le journal",
+    "empty": "Analysez un journal d’accès pour afficher les statistiques des requêtes.",
+    "summary": "Requêtes analysées : {entries}",
+    "clientErrors": "Erreurs client (4xx)",
+    "serverErrors": "Erreurs serveur (5xx)",
+    "knownBytes": "Octets de réponse connus",
+    "missingBytes": "Requêtes sans taille numérique",
+    "first": "Première entrée (UTC)",
+    "last": "Dernière entrée (UTC)",
+    "statusCodes": "Codes de statut",
+    "topPaths": "Chemins les plus demandés",
+    "pathSummary": "Chemins distincts : {paths} · Requêtes sans chemin : {missing}",
+    "path": "Chemin",
+    "count": "Requêtes",
+    "noPaths": "Aucun chemin de requête trouvé.",
+    "preview": "Les {limit} premiers chemins sont affichés. Téléchargez le rapport JSON pour obtenir la liste complète.",
+    "export": "Rapport JSON",
+    "errors": {
+      "required": "Collez au moins une entrée de journal d’accès.",
+      "length": "Utilisez au maximum {characters} unités de code UTF-16.",
+      "entries": "La ligne {line} dépasse la limite de {entries} entrées non vides.",
+      "format": "La ligne {line} ne correspond ni au format Common ni au format Combined.",
+      "timestamp": "La ligne {line} doit comporter un horodatage valide avec un décalage UTC numérique.",
+      "status": "La ligne {line} doit comporter un code de statut compris entre 100 et 599.",
+      "bytes": "La ligne {line} doit comporter un nombre d’octets de 1 à 20 chiffres ou un tiret."
+    }
+  }
+}

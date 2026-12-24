@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "Analizador de registros de acceso HTTP",
+      "description": "Resume los registros de acceso de Apache o Nginx por estado HTTP, bytes de respuesta y ruta solicitada.",
+      "meta": {
+        "title": "Analizador de registros de acceso HTTP de Apache y Nginx",
+        "description": "Analiza registros de acceso en formato Common y Combined desde el navegador. Consulta las rutas más frecuentes, cuenta los códigos de estado HTTP y exporta el informe JSON completo.",
+        "keywords": "analizar registro de acceso, registro de Apache, registro de Nginx, formato Common Log, formato Combined Log, estado HTTP, bytes de respuesta"
+      },
+      "introduction": "Tras un despliegue, revisa un tramo del registro de acceso para ver qué rutas recibieron tráfico y cuántas solicitudes devolvieron un estado 4xx o 5xx. También puedes exportar dos resúmenes para comparar posteriormente distintos intervalos.",
+      "usage": [
+        "Pega una entrada por línea en «Registro de acceso» o selecciona «Cargar ejemplo».",
+        "Selecciona «Analizar registro». Revisa el intervalo y las rutas más solicitadas. Abre «Códigos de estado» para ver el recuento de cada código.",
+        "Selecciona «Copiar» o «Descargar» para exportar todo el informe JSON. Selecciona «Vaciar» para volver a empezar."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué formatos de registro puedo pegar?",
+          "answer": "Admite las entradas estándar Common y Combined, con la fecha y hora entre corchetes y la solicitud entre comillas. Se pueden mezclar ambos formatos. Se ignoran las líneas vacías y se indica la primera línea inválida. El límite es de 5000 entradas no vacías y 500 000 unidades de código UTF-16."
+        },
+        {
+          "question": "¿Cómo se agrupan las rutas solicitadas?",
+          "answer": "Se agrupan las rutas idénticas tras quitar la consulta y el fragmento. Se conservan las mayúsculas, las minúsculas, las barras finales y los caracteres codificados. Las solicitudes sin ruta, como OPTIONS * o las solicitudes mal formadas, cuentan en el total y en la distribución de estados. El JSON incluye todas las rutas completas."
+        },
+        {
+          "question": "¿Qué incluye el total de bytes?",
+          "answer": "Suma los valores numéricos del campo de tamaño de la respuesta. Un guion se contabiliza por separado de un cero explícito. En el JSON, el total se guarda como una cadena decimal para conservar la precisión. Los extremos del intervalo se convierten a UTC con el desfase de cada entrada."
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "Registro de acceso",
+    "hint": "Pega entradas de Apache o Nginx en formato Common o Combined, una por línea.",
+    "analyze": "Analizar registro",
+    "empty": "Analiza un registro de acceso para ver las estadísticas de solicitudes.",
+    "summary": "Solicitudes analizadas: {entries}",
+    "clientErrors": "Errores del cliente (4xx)",
+    "serverErrors": "Errores del servidor (5xx)",
+    "knownBytes": "Bytes de respuesta conocidos",
+    "missingBytes": "Solicitudes sin tamaño numérico",
+    "first": "Primera entrada (UTC)",
+    "last": "Última entrada (UTC)",
+    "statusCodes": "Códigos de estado",
+    "topPaths": "Rutas más solicitadas",
+    "pathSummary": "Rutas distintas: {paths} · Solicitudes sin ruta: {missing}",
+    "path": "Ruta",
+    "count": "Solicitudes",
+    "noPaths": "No se encontraron rutas en las solicitudes.",
+    "preview": "Se muestran las primeras {limit} rutas. Descarga el informe JSON para ver la lista completa.",
+    "export": "Informe JSON",
+    "errors": {
+      "required": "Pega al menos una entrada del registro de acceso.",
+      "length": "Usa como máximo {characters} unidades de código UTF-16.",
+      "entries": "La línea {line} supera el límite de {entries} entradas no vacías.",
+      "format": "La línea {line} no sigue el formato Common ni Combined.",
+      "timestamp": "La línea {line} debe incluir una fecha y hora válidas con un desfase UTC numérico.",
+      "status": "La línea {line} debe incluir un código de estado entre 100 y 599.",
+      "bytes": "La línea {line} debe incluir un tamaño de respuesta de 1 a 20 dígitos o un guion."
+    }
+  }
+}

@@ -268,6 +268,7 @@ export const toolsConfig: ToolCategory[] = [
     ['uri-template-expander', 'link'],
     ['graphql-formatter', 'code'],
     ['server-timing-analyzer', 'clock-8'],
+    ['http-access-log-analyzer', 'file-text'],
   ]),
   category('frontend', 'frontend', 'palette', [
     ['color-converter', 'palette'],

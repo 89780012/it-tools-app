@@ -1,6 +1,7 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
   'server-timing-analyzer': 'server timing parser backend latency response header database query cache hit performance metrics 服务端计时 后端耗时 响应头性能 数据库查询耗时',
+  'http-access-log-analyzer': 'access log parser apache nginx common combined status code response bytes web server 流量统计 访问日志 状态码 响应字节',
   'time-series-aggregator': 'resample time series downsample CSV time buckets aggregate sensor readings 时间序列重采样 监控采样汇总 按时间分组',
   'bounding-box-iou-calculator': 'IoU intersection over union Jaccard index detection box overlap image annotation xyxy 交并比 检测框重叠 标注框重叠 矩形重叠率',
   'vcard-generator': 'contact card digital business card address book import VCF RFC 6350 电子名片 联系人名片 通讯录导入 联系人文件',
@@ -371,6 +372,7 @@ const workflows = [
   ['markdown-link-extractor', 'markdown-preview', 'xml-sitemap-inspector', 'url-parser'],
   ['time-series-aggregator', 'csv-table-editor', 'csv-column-profiler', 'descriptive-statistics', 'linear-regression-calculator', 'time-converter', 'csv-pivot-table'],
   ['server-timing-analyzer', 'http-header-parser', 'har-analyzer', 'cache-control-analyzer'],
+  ['http-access-log-analyzer', 'linux-log-helper', 'nginx-cheatsheet', 'har-analyzer'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

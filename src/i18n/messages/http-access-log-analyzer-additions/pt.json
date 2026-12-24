@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "Analisador de registos de acesso HTTP",
+      "description": "Resuma os registos de acesso do Apache ou Nginx por estado HTTP, bytes de resposta e caminho pedido.",
+      "meta": {
+        "title": "Analisador de registos de acesso HTTP do Apache e Nginx",
+        "description": "Analise registos de acesso nos formatos Common e Combined no navegador. Consulte os caminhos mais frequentes, conte os códigos de estado e exporte o relatório JSON completo.",
+        "keywords": "análise de registos de acesso, registo Apache, registo Nginx, Common Log Format, Combined Log Format, código HTTP, bytes de resposta"
+      },
+      "introduction": "Após uma publicação, examine um excerto do registo de acesso para ver que rotas receberam tráfego e quantos pedidos devolveram respostas 4xx ou 5xx. Exporte os resumos de dois períodos para os comparar mais tarde.",
+      "usage": [
+        "Cole uma linha por entrada em «Registo de acesso» ou selecione «Carregar exemplo».",
+        "Selecione «Analisar registo». Consulte o intervalo e os caminhos mais pedidos. Abra «Códigos de estado» para ver a contagem de cada código.",
+        "Selecione «Copiar» ou «Transferir» para exportar o relatório JSON completo. Selecione «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Que formatos posso colar?",
+          "answer": "Use entradas comuns no formato Common ou Combined, com data e hora entre parênteses retos e pedido entre aspas. Pode misturar ambos os formatos. As linhas vazias são ignoradas e é indicada a primeira linha inválida. Os limites são 5 000 entradas não vazias e 500 000 unidades de código UTF-16."
+        },
+        {
+          "question": "Como são agrupados os caminhos dos pedidos?",
+          "answer": "Os caminhos iguais são agrupados depois de retirar a consulta e o fragmento. Mantêm-se as maiúsculas, as barras finais e os caracteres codificados. Os pedidos sem caminho, como OPTIONS * ou os pedidos malformados, contam para o total e para os códigos de estado. O JSON inclui todos os caminhos completos."
+        },
+        {
+          "question": "O que inclui o total de bytes?",
+          "answer": "É a soma dos valores numéricos do campo de tamanho da resposta. Um hífen é contado separadamente de um zero explícito. O JSON guarda o total como texto decimal para preservar a precisão. Os extremos do intervalo são convertidos para UTC com o desvio de cada entrada."
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "Registo de acesso",
+    "hint": "Cole entradas do Apache ou Nginx no formato Common ou Combined, uma por linha.",
+    "analyze": "Analisar registo",
+    "empty": "Analise um registo de acesso para ver as estatísticas dos pedidos.",
+    "summary": "Pedidos analisados: {entries}",
+    "clientErrors": "Erros do cliente (4xx)",
+    "serverErrors": "Erros do servidor (5xx)",
+    "knownBytes": "Bytes de resposta conhecidos",
+    "missingBytes": "Pedidos sem tamanho numérico",
+    "first": "Primeira entrada (UTC)",
+    "last": "Última entrada (UTC)",
+    "statusCodes": "Códigos de estado",
+    "topPaths": "Caminhos mais pedidos",
+    "pathSummary": "Caminhos distintos: {paths} · Pedidos sem caminho: {missing}",
+    "path": "Caminho",
+    "count": "Pedidos",
+    "noPaths": "Não foram encontrados caminhos nos pedidos.",
+    "preview": "São apresentados os primeiros {limit} caminhos. Transfira o relatório JSON para obter a lista completa.",
+    "export": "Relatório JSON",
+    "errors": {
+      "required": "Cole pelo menos uma entrada do registo de acesso.",
+      "length": "Use no máximo {characters} unidades de código UTF-16.",
+      "entries": "A linha {line} excede o limite de {entries} entradas não vazias.",
+      "format": "A linha {line} não corresponde ao formato Common ou Combined.",
+      "timestamp": "A linha {line} necessita de uma data e hora válidas com um desvio UTC numérico.",
+      "status": "A linha {line} necessita de um código de estado entre 100 e 599.",
+      "bytes": "A linha {line} necessita de uma contagem de bytes de 1 a 20 algarismos ou de um hífen."
+    }
+  }
+}

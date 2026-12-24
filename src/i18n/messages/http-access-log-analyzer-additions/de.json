@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "HTTP-Zugriffslog-Analyse",
+      "description": "Fasse Apache- oder Nginx-Zugriffslogs nach HTTP-Status, Antwortgröße und angefragtem Pfad zusammen.",
+      "meta": {
+        "title": "HTTP-Zugriffslogs auswerten – Apache- und Nginx-Statistiken",
+        "description": "Analysiere Zugriffslogs im Common- und Combined-Format im Browser. Finde häufige Pfade, zähle HTTP-Statuscodes und exportiere den vollständigen JSON-Bericht.",
+        "keywords": "Zugriffslog auswerten, Apache-Zugriffslog, Nginx-Zugriffslog, Common Log Format, Combined Log Format, HTTP-Statuscode, Antwortgröße"
+      },
+      "introduction": "Untersuche nach einer Veröffentlichung einen Ausschnitt des Zugriffslogs. So erkennst du, welche Routen aufgerufen wurden und wie oft der Server mit 4xx oder 5xx geantwortet hat. Exportiere die Auswertung für zwei Zeitfenster, um sie später zu vergleichen.",
+      "usage": [
+        "Füge unter „Zugriffslog“ pro Zeile einen Eintrag ein oder wähle „Beispiel laden“.",
+        "Wähle „Log auswerten“. Prüfe den Zeitraum und die häufigsten Pfade. Klappe dann „Statuscodes“ auf, um die einzelnen Anzahlen zu sehen.",
+        "Mit „Kopieren“ oder „Herunterladen“ exportierst du den vollständigen JSON-Bericht. Mit „Leeren“ beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Welche Logformate kann ich einfügen?",
+          "answer": "Verwende das Standardformat Common oder Combined mit dem Zeitstempel in eckigen Klammern und der Anfrage in Anführungszeichen. Du kannst beide Formate mischen. Leere Zeilen werden übersprungen. Die erste fehlerhafte Zeile wird gemeldet. Die Grenzen sind 5.000 nicht leere Einträge und 500.000 UTF-16-Codeeinheiten."
+        },
+        {
+          "question": "Wie werden Anfragepfade zusammengefasst?",
+          "answer": "Identische Pfade werden nach dem Entfernen von Abfrageparametern und Fragmenten zusammengezählt. Groß- und Kleinschreibung, abschließende Schrägstriche und kodierte Zeichen bleiben erhalten. Anfragen ohne Pfad wie OPTIONS * oder fehlerhaft aufgezeichnete Anfragen zählen weiterhin zur Gesamtzahl und zur Statusstatistik. Der JSON-Bericht enthält alle Pfade in voller Länge."
+        },
+        {
+          "question": "Was umfasst die Summe der Antwortbytes?",
+          "answer": "Sie addiert die numerischen Werte aus dem Größenfeld im Log. Ein Bindestrich wird getrennt von einer ausdrücklichen Null gezählt. In JSON steht die Summe als Dezimalzeichenkette, damit die Genauigkeit erhalten bleibt. Die Zeitgrenzen werden anhand des jeweiligen Offsets in UTC umgerechnet."
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "Zugriffslog",
+    "hint": "Füge Apache- oder Nginx-Einträge im Common- oder Combined-Format ein, einen pro Zeile.",
+    "analyze": "Log auswerten",
+    "empty": "Werte ein Zugriffslog aus, um die Anfragestatistik zu sehen.",
+    "summary": "Ausgewertete Anfragen: {entries}",
+    "clientErrors": "Clientfehler (4xx)",
+    "serverErrors": "Serverfehler (5xx)",
+    "knownBytes": "Bekannte Antwortbytes",
+    "missingBytes": "Anfragen ohne numerische Größenangabe",
+    "first": "Frühester Eintrag (UTC)",
+    "last": "Spätester Eintrag (UTC)",
+    "statusCodes": "Statuscodes",
+    "topPaths": "Häufigste Anfragepfade",
+    "pathSummary": "Verschiedene Pfade: {paths} · Anfragen ohne Pfad: {missing}",
+    "path": "Pfad",
+    "count": "Anfragen",
+    "noPaths": "Keine Anfragepfade gefunden.",
+    "preview": "Hier siehst du die ersten {limit} Pfade. Die vollständige Liste steht im JSON-Bericht zum Download.",
+    "export": "JSON-Bericht",
+    "errors": {
+      "required": "Füge mindestens einen Zugriffslog-Eintrag ein.",
+      "length": "Verwende höchstens {characters} UTF-16-Codeeinheiten.",
+      "entries": "Zeile {line} überschreitet die Grenze von {entries} nicht leeren Einträgen.",
+      "format": "Zeile {line} entspricht weder dem Common- noch dem Combined-Logformat.",
+      "timestamp": "Zeile {line} benötigt einen gültigen Log-Zeitstempel mit numerischem UTC-Offset.",
+      "status": "Zeile {line} benötigt einen Statuscode zwischen 100 und 599.",
+      "bytes": "Zeile {line} benötigt eine Antwortgröße mit 1 bis 20 Ziffern oder einen Bindestrich."
+    }
+  }
+}

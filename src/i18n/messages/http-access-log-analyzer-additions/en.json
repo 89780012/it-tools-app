@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "http-access-log-analyzer": {
+      "name": "HTTP Access Log Analyzer",
+      "description": "Summarize Apache or Nginx access logs by HTTP status, response bytes and requested path.",
+      "meta": {
+        "title": "HTTP Access Log Analyzer – Apache and Nginx Log Statistics",
+        "description": "Analyze Common and Combined access logs in your browser. Find frequent paths, count HTTP status codes and export the complete JSON report.",
+        "keywords": "access log analyzer, Apache access log, Nginx access log, Common Log Format, Combined Log Format, HTTP status, response bytes"
+      },
+      "introduction": "After a deployment, review a slice of your access log to see which routes received traffic and how many requests returned 4xx or 5xx responses. You can also compare traffic from two time windows by exporting each summary for later use.",
+      "usage": [
+        "Paste one entry per line into Access log, or select Load example.",
+        "Select Analyze log. Check the time range and most requested paths, then open Status codes to see individual counts.",
+        "Select Copy or Download to export the full JSON report. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which log formats can I paste?",
+          "answer": "Paste standard Common or Combined entries, including the bracketed timestamp and quoted request. You can mix the formats. Blank lines are ignored. The first invalid line is reported. The limits are 5,000 nonempty entries and 500,000 UTF-16 code units."
+        },
+        {
+          "question": "How are request paths grouped?",
+          "answer": "The report groups identical paths after removing query strings and fragments. Case, trailing slashes and encoded characters are kept as written. Requests without a path, such as OPTIONS * or malformed requests, still count toward the request and status totals. The JSON includes every ranked path in full."
+        },
+        {
+          "question": "What does the total byte count include?",
+          "answer": "It sums numeric values from the log’s response size field. A dash is counted separately from an explicit zero. JSON stores the total as a decimal string to preserve precision. Time bounds are converted to UTC using each entry’s offset."
+        }
+      ]
+    }
+  },
+  "httpAccessLogAnalyzer": {
+    "source": "Access log",
+    "hint": "Paste Apache or Nginx Common or Combined entries, one per line.",
+    "analyze": "Analyze log",
+    "empty": "Analyze an access log to see the request statistics.",
+    "summary": "Requests analyzed: {entries}",
+    "clientErrors": "Client errors (4xx)",
+    "serverErrors": "Server errors (5xx)",
+    "knownBytes": "Known response bytes",
+    "missingBytes": "Requests without a numeric size",
+    "first": "Earliest entry (UTC)",
+    "last": "Latest entry (UTC)",
+    "statusCodes": "Status codes",
+    "topPaths": "Most requested paths",
+    "pathSummary": "Distinct paths: {paths} · Requests without a path: {missing}",
+    "path": "Path",
+    "count": "Requests",
+    "noPaths": "No request paths found.",
+    "preview": "Showing the first {limit} paths. Download the JSON report for the complete list.",
+    "export": "JSON report",
+    "errors": {
+      "required": "Paste at least one access log entry.",
+      "length": "Use at most {characters} UTF-16 code units.",
+      "entries": "Line {line} exceeds the limit of {entries} nonempty entries.",
+      "format": "Line {line} does not match Common or Combined Log Format.",
+      "timestamp": "Line {line} needs a valid log timestamp with a numeric UTC offset.",
+      "status": "Line {line} needs a status code between 100 and 599.",
+      "bytes": "Line {line} needs a response byte count of 1 to 20 digits or a dash."
+    }
+  }
+}

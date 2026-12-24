@@ -41,6 +41,7 @@ const socialPreviewTools = new Set([
   'bounding-box-iou-calculator',
   'time-series-aggregator',
   'server-timing-analyzer',
+  'http-access-log-analyzer',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
