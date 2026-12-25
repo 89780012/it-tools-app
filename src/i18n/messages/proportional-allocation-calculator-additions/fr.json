@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "proportional-allocation-calculator": {
+      "name": "Calculateur de répartition proportionnelle",
+      "description": "Répartissez un nombre entier d’unités entre des postes pondérés en attribuant chaque unité.",
+      "meta": {
+        "title": "Calculateur de répartition proportionnelle par la méthode des plus forts restes",
+        "description": "Répartissez un stock, des quotas ou un budget en centimes selon des poids. La méthode des plus forts restes conserve le total exact. Exportez le résultat en JSON.",
+        "keywords": "répartition proportionnelle, méthode des plus forts restes, méthode de Hamilton, répartition pondérée, partage de budget, calcul de quotas"
+      },
+      "introduction": "Divisez une quantité fixe entre des équipes, des commandes ou des postes budgétaires. Exprimez le total dans la plus petite unité indivisible, par exemple une pièce ou un centime. Pondérez ensuite selon la demande, les effectifs ou un autre critère.",
+      "usage": [
+        "Saisissez la quantité à répartir dans Nombre total d’unités. Cliquez sur Charger un exemple pour partager 100 unités entre trois postes de même poids.",
+        "Dans Postes et poids, saisissez un poste par ligne au format nom = poids. Cliquez sur Répartir les unités et vérifiez la Répartition par poste.",
+        "Dans Répartition en JSON, utilisez Copier ou Télécharger pour exporter le résultat. Cliquez sur Vider pour effacer les deux champs."
+      ],
+      "faq": [
+        {
+          "question": "Qui reçoit les unités restantes après l’arrondi à l’entier inférieur ?",
+          "answer": "Le calculateur arrondit chaque part exacte à l’entier inférieur. Il attribue ensuite une unité supplémentaire aux postes dont le reste décimal est le plus grand. L’ordre de saisie départage les restes égaux. Un poste de poids nul reçoit toujours zéro unité."
+        },
+        {
+          "question": "Quels poids puis-je saisir ?",
+          "answer": "Saisissez jusqu’à 100 noms uniques. Les majuscules et les minuscules sont distinguées. Le dernier signe égal de chaque ligne sépare le nom du poids. Saisissez des poids positifs ou nuls avec au plus six décimales, dont au moins un poids strictement positif. Utilisez un point ou une virgule pour les décimales et omettez les séparateurs de milliers. Les lignes vides sont ignorées."
+        },
+        {
+          "question": "Que contient le fichier JSON ?",
+          "answer": "Le fichier contient le total et tous les postes dans l’ordre de saisie. Le poids est enregistré sous forme de chaîne décimale normalisée pour conserver sa précision. Le nombre d’unités attribuées est un entier."
+        }
+      ]
+    }
+  },
+  "allocation": {
+    "total": "Nombre total d’unités",
+    "totalHint": "Pour un montant, saisissez le total en centimes ou dans la plus petite unité de la devise.",
+    "weights": "Postes et poids",
+    "weightsHint": "Saisissez un poste par ligne et séparez le nom du poids par un signe égal.",
+    "calculate": "Répartir les unités",
+    "empty": "Lancez le calcul pour voir la part attribuée à chaque poste.",
+    "summary": "Total attribué {total} · Nombre de postes {count}",
+    "shares": "Répartition par poste",
+    "item": "Poste",
+    "weight": "Poids",
+    "units": "Unités",
+    "export": "Répartition en JSON",
+    "copyError": "La copie a échoué. Utilisez Télécharger pour enregistrer le fichier JSON.",
+    "errors": {
+      "total": "Saisissez un entier de 0 à {total} sans séparateur de milliers.",
+      "empty": "Saisissez au moins un poste et son poids.",
+      "inputLimit": "La liste est limitée à {units} unités de code UTF-16.",
+      "itemLimit": "Saisissez au maximum {items} postes.",
+      "zeroWeight": "Attribuez un poids strictement positif à au moins un poste.",
+      "format": "À la ligne {line}, saisissez un nom suivi de = et d’un poids.",
+      "weight": "À la ligne {line}, saisissez un poids de 0 à {weight} avec au plus six décimales et sans séparateur de milliers.",
+      "duplicate": "Le nom de la ligne {line} est déjà utilisé."
+    }
+  }
+}

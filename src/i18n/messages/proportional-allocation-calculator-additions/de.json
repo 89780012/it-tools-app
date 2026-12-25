@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "proportional-allocation-calculator": {
+      "name": "Rechner für proportionale Verteilung",
+      "description": "Verteile eine ganze Anzahl anhand von Gewichten und weise jede Einheit zu.",
+      "meta": {
+        "title": "Proportionale Verteilung berechnen – Verfahren der größten Reste",
+        "description": "Verteile Bestände, Kontingente oder Budgetbeträge in Cent nach Gewicht. Das Verfahren der größten Reste wahrt die Gesamtsumme. Exportiere das Ergebnis als JSON.",
+        "keywords": "proportionale Verteilung, größte Reste, Hare-Niemeyer-Verfahren, Hamilton-Verfahren, gewichtete Aufteilung, Budget aufteilen"
+      },
+      "introduction": "Teile eine feste Menge auf Teams, Bestellungen oder Budgetposten auf. Rechne in der kleinsten unteilbaren Einheit, etwa in Stück oder Cent. Als Gewicht eignet sich beispielsweise der Bedarf oder die Anzahl der Personen.",
+      "usage": [
+        "Gib unter Gesamteinheiten die zu verteilende Menge ein. Mit Beispiel laden kannst du 100 Einheiten auf drei gleich gewichtete Posten aufteilen.",
+        "Trage unter Posten und Gewichte je Zeile einen Eintrag im Format Name = Gewicht ein. Wähle Einheiten verteilen und prüfe die Zuteilung je Posten.",
+        "Wähle unter Zuteilung als JSON die Option Kopieren oder Herunterladen. Mit Leeren setzt du beide Eingabefelder zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wer erhält die nach dem Abrunden übrigen Einheiten?",
+          "answer": "Der Rechner rundet jeden exakten Anteil ab. Die übrigen Einheiten gehen einzeln an die Posten mit den größten Nachkommaresten. Bei Gleichstand gilt die Eingabereihenfolge. Posten mit Gewicht null erhalten keine Einheiten."
+        },
+        {
+          "question": "Welche Gewichte sind zulässig?",
+          "answer": "Gib bis zu 100 eindeutige Namen ein. Groß- und Kleinschreibung werden unterschieden. Das letzte Gleichheitszeichen trennt den Namen vom Gewicht. Gewichte dürfen null sein und bis zu sechs Nachkommastellen haben. Mindestens ein Gewicht muss positiv sein. Als Dezimaltrennzeichen sind Punkt und Komma erlaubt. Lass Tausendertrennzeichen weg. Leerzeilen werden übersprungen."
+        },
+        {
+          "question": "Was steht in der JSON-Datei?",
+          "answer": "Sie enthält die Gesamtsumme und alle Posten in Eingabereihenfolge. Das Gewicht steht als normalisierte Dezimalzeichenfolge in der Datei, damit die Genauigkeit erhalten bleibt. Die zugeteilten Einheiten sind ganze Zahlen."
+        }
+      ]
+    }
+  },
+  "allocation": {
+    "total": "Gesamteinheiten",
+    "totalHint": "Gib Geldbeträge in Cent oder in der kleinsten Einheit deiner Währung ein.",
+    "weights": "Posten und Gewichte",
+    "weightsHint": "Schreibe einen Posten pro Zeile. Trenne Namen und Gewicht durch ein Gleichheitszeichen.",
+    "calculate": "Einheiten verteilen",
+    "empty": "Berechne die Verteilung, um die Zuteilung je Posten anzuzeigen.",
+    "summary": "Verteilte Einheiten {total} · Anzahl der Posten {count}",
+    "shares": "Zuteilung je Posten",
+    "item": "Posten",
+    "weight": "Gewicht",
+    "units": "Einheiten",
+    "export": "Zuteilung als JSON",
+    "copyError": "Kopieren fehlgeschlagen. Verwende Herunterladen, um die JSON-Datei zu speichern.",
+    "errors": {
+      "total": "Gib eine ganze Zahl von 0 bis {total} ohne Tausendertrennzeichen ein.",
+      "empty": "Gib mindestens einen Posten mit Gewicht ein.",
+      "inputLimit": "Die Liste darf höchstens {units} UTF-16-Codeeinheiten lang sein.",
+      "itemLimit": "Gib höchstens {items} Posten ein.",
+      "zeroWeight": "Mindestens ein Posten braucht ein positives Gewicht.",
+      "format": "Gib in Zeile {line} einen Namen gefolgt von = und einem Gewicht ein.",
+      "weight": "Gib in Zeile {line} ein Gewicht von 0 bis {weight} mit höchstens sechs Nachkommastellen und ohne Tausendertrennzeichen ein.",
+      "duplicate": "Der Name in Zeile {line} wurde bereits verwendet."
+    }
+  }
+}

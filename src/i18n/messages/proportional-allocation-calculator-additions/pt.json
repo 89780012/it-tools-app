@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "proportional-allocation-calculator": {
+      "name": "Calculadora de distribuição proporcional",
+      "description": "Distribua um total inteiro pelo peso de cada item e atribua todas as unidades.",
+      "meta": {
+        "title": "Calculadora de distribuição proporcional pelo método dos maiores restos",
+        "description": "Distribua stock, quotas ou um orçamento em cêntimos de acordo com os pesos. Preserve o total com o método dos maiores restos e exporte o resultado em JSON.",
+        "keywords": "distribuição proporcional, método dos maiores restos, método de Hamilton, divisão ponderada, divisão de orçamento, cálculo de quotas"
+      },
+      "introduction": "Divida uma quantidade fixa por equipas, encomendas ou rubricas orçamentais. Use a menor unidade indivisível, como uma peça ou um cêntimo, e defina os pesos pela procura, pelo número de pessoas ou por outro critério.",
+      "usage": [
+        "Indique a quantidade a distribuir no campo Total de unidades. Selecione Carregar exemplo para dividir 100 unidades por três itens com o mesmo peso.",
+        "Em Itens e pesos, introduza um item por linha no formato nome = peso. Selecione Distribuir unidades e confira a Distribuição por item.",
+        "Em Distribuição em JSON, use Copiar ou Transferir para exportar o resultado. Selecione Limpar para apagar os dois campos."
+      ],
+      "faq": [
+        {
+          "question": "Quem recebe as unidades que sobram depois de arredondar para baixo?",
+          "answer": "A calculadora arredonda cada parcela exata para baixo. Depois atribui uma unidade adicional aos itens com os maiores restos decimais até esgotar o total. Em caso de empate, prevalece a ordem de introdução. Os itens de peso zero recebem zero unidades."
+        },
+        {
+          "question": "Que pesos posso introduzir?",
+          "answer": "Introduza até 100 nomes distintos. São distinguidas maiúsculas de minúsculas. O último sinal de igual separa o nome do peso. São permitidos pesos não negativos com até seis casas decimais e é necessário pelo menos um peso positivo. Use ponto ou vírgula para os decimais e omita separadores de milhares. As linhas em branco são ignoradas."
+        },
+        {
+          "question": "O que contém o JSON?",
+          "answer": "O JSON contém o total e todos os itens pela ordem de introdução. O peso é guardado como texto decimal normalizado para manter a precisão. As unidades atribuídas são guardadas como números inteiros."
+        }
+      ]
+    }
+  },
+  "allocation": {
+    "total": "Total de unidades",
+    "totalHint": "Para montantes, indique o total em cêntimos ou na menor unidade da moeda.",
+    "weights": "Itens e pesos",
+    "weightsHint": "Introduza um item por linha e separe o nome do peso com um sinal de igual.",
+    "calculate": "Distribuir unidades",
+    "empty": "Calcule a distribuição para ver quantas unidades cabem a cada item.",
+    "summary": "Total atribuído {total} · Número de itens {count}",
+    "shares": "Distribuição por item",
+    "item": "Item",
+    "weight": "Peso",
+    "units": "Unidades",
+    "export": "Distribuição em JSON",
+    "copyError": "Não foi possível copiar. Use Transferir para guardar o ficheiro JSON.",
+    "errors": {
+      "total": "Introduza um número inteiro de 0 a {total} sem separadores de milhares.",
+      "empty": "Introduza pelo menos um item com o respetivo peso.",
+      "inputLimit": "A lista tem um limite de {units} unidades de código UTF-16.",
+      "itemLimit": "Introduza no máximo {items} itens.",
+      "zeroWeight": "Atribua um peso positivo a pelo menos um item.",
+      "format": "Na linha {line}, introduza um nome seguido de = e um peso.",
+      "weight": "Na linha {line}, indique um peso de 0 a {weight} com até seis casas decimais e sem separadores de milhares.",
+      "duplicate": "O nome da linha {line} já está a ser utilizado."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'proportional-allocation-calculator': 'largest remainder hamilton method integer split budget cents allocate units apportionment quota weighted distribution 最大余数法 预算分摊 分摊金额 分配整数 按比例分配 配额分配',
   'timesheet-calculator': 'time card timecard work hours calculator timesheet shift hours overnight shift unpaid breaks clock in clock out 工时计算 打卡记录 考勤表 夜班工时 班次 时数',
   'resistor-network-calculator': 'series parallel resistors equivalent resistance resistor network ohm circuit 电阻串并联 串联电阻 并联电阻 等效电阻 总阻值',
   'pairwise-test-generator': 'all pairs testing pairwise test case generator combinatorial test matrix 2-way coverage QA regression 两两组合 成对组合 参数组合 测试矩阵',
@@ -381,6 +382,7 @@ const workflows = [
   ['pairwise-test-generator', 'combinations-permutations', 'json-generator', 'json-to-csv'],
   ['resistor-network-calculator', 'resistor-color-code-calculator', 'voltage-divider-calculator', 'rc-time-constant-calculator'],
   ['timesheet-calculator', 'date-duration-calculator', 'csv-table-editor'],
+  ['proportional-allocation-calculator', 'weighted-average-calculator', 'fraction-calculator', 'json-to-csv'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

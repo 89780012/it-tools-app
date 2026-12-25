@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "proportional-allocation-calculator": {
+      "name": "Proportional Allocation Calculator",
+      "description": "Split a whole-number total among weighted items and assign every unit.",
+      "meta": {
+        "title": "Proportional Allocation Calculator – Largest Remainder Method",
+        "description": "Allocate stock, quotas or budget cents by weight. Use the largest remainder method to keep the total exact and export the allocation to JSON.",
+        "keywords": "proportional allocation, largest remainder method, Hamilton method, weighted budget split, integer allocation, quota calculator"
+      },
+      "introduction": "Divide a fixed quantity among teams, orders or budget categories. Use the smallest indivisible unit, such as one item or one cent, and assign weights based on demand, headcount or another measure.",
+      "usage": [
+        "Enter the amount to distribute in Total units. To try an equal split of 100 units across three items, select Load example.",
+        "In Items and weights, enter one item on each line as name = weight. Select Allocate units and check Allocation by item.",
+        "In JSON allocation, use Copy or Download to export the results. Select Clear to reset both inputs."
+      ],
+      "faq": [
+        {
+          "question": "Who gets the units left over after rounding down?",
+          "answer": "The calculator rounds each exact share down, then gives one additional unit at a time to the items with the largest fractional remainders. Items with equal remainders are ranked in input order. Zero-weight items always receive zero units."
+        },
+        {
+          "question": "Which weights can I enter?",
+          "answer": "Enter up to 100 items with unique, case-sensitive names. The final equals sign on each row separates the name and weight. Use nonnegative weights with up to six decimal places and at least one positive weight. A period or comma marks the decimal part. Omit thousands separators. Blank lines are ignored."
+        },
+        {
+          "question": "What does the JSON contain?",
+          "answer": "The JSON contains the total and every item in input order. It stores the normalized decimal weight as a string to preserve its precision and the allocated units as a whole number."
+        }
+      ]
+    }
+  },
+  "allocation": {
+    "total": "Total units",
+    "totalHint": "For money, enter the total in cents or your smallest currency unit.",
+    "weights": "Items and weights",
+    "weightsHint": "Enter one item per line using an equals sign between the name and weight.",
+    "calculate": "Allocate units",
+    "empty": "Calculate the allocation to see the share for each item.",
+    "summary": "Total allocated {total} · Item count {count}",
+    "shares": "Allocation by item",
+    "item": "Item",
+    "weight": "Weight",
+    "units": "Units",
+    "export": "JSON allocation",
+    "copyError": "Copy failed. Use Download to save the JSON file.",
+    "errors": {
+      "total": "Enter a whole number from 0 to {total} with no grouping separators.",
+      "empty": "Enter at least one weighted item.",
+      "inputLimit": "Keep the item list within {units} UTF-16 code units.",
+      "itemLimit": "Enter at most {items} items.",
+      "zeroWeight": "Give at least one item a positive weight.",
+      "format": "Line {line} needs an item name followed by = and a weight.",
+      "weight": "On line {line}, enter a weight from 0 to {weight} with up to six decimal places and no grouping separators.",
+      "duplicate": "The item name on line {line} has already been used."
+    }
+  }
+}

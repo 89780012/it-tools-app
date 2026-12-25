@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "proportional-allocation-calculator": {
+      "name": "Calcolatore di ripartizione proporzionale",
+      "description": "Distribuisci tutte le unità di un totale intero in base al peso di ogni voce.",
+      "meta": {
+        "title": "Calcolatore di ripartizione proporzionale con il metodo dei maggiori resti",
+        "description": "Ripartisci scorte, quote o centesimi di un budget per peso. Mantieni il totale esatto con il metodo dei maggiori resti ed esporta il risultato in JSON.",
+        "keywords": "ripartizione proporzionale, metodo dei maggiori resti, metodo di Hamilton, ripartizione ponderata, ripartizione del budget, calcolo quote"
+      },
+      "introduction": "Dividi una quantità fissa tra squadre, ordini o voci di bilancio. Indica il totale nella più piccola unità indivisibile, come un pezzo o un centesimo, e assegna i pesi in base alla domanda, al numero di persone o a un altro criterio.",
+      "usage": [
+        "Indica la quantità da ripartire nel campo Totale unità. Seleziona Carica esempio per dividere 100 unità tra tre voci di pari peso.",
+        "In Voci e pesi, inserisci una voce per riga nel formato nome = peso. Seleziona Ripartisci le unità e controlla la Ripartizione per voce.",
+        "In Ripartizione in JSON, usa Copia o Scarica per esportare il risultato. Seleziona Svuota per azzerare entrambi i campi."
+      ],
+      "faq": [
+        {
+          "question": "A chi vanno le unità rimaste dopo l’arrotondamento per difetto?",
+          "answer": "Il calcolatore arrotonda ciascuna quota esatta per difetto. Poi assegna un’unità in più alle voci con i resti decimali maggiori fino a esaurire il totale. A parità di resto vale l’ordine di inserimento. Le voci con peso zero ricevono zero unità."
+        },
+        {
+          "question": "Quali pesi posso inserire?",
+          "answer": "Inserisci fino a 100 nomi univoci, distinguendo maiuscole e minuscole. L’ultimo segno di uguale separa il nome dal peso. Sono ammessi pesi non negativi con un massimo di sei cifre decimali. Almeno un peso deve essere positivo. Usa un punto o una virgola per i decimali e ometti i separatori delle migliaia. Le righe vuote vengono ignorate."
+        },
+        {
+          "question": "Che cosa contiene il JSON?",
+          "answer": "Contiene il totale e tutte le voci nell’ordine di inserimento. Il peso viene salvato come stringa decimale normalizzata per conservarne la precisione. Le unità assegnate sono numeri interi."
+        }
+      ]
+    }
+  },
+  "allocation": {
+    "total": "Totale unità",
+    "totalHint": "Per gli importi di denaro, indica il totale in centesimi o nell’unità minima della valuta.",
+    "weights": "Voci e pesi",
+    "weightsHint": "Inserisci una voce per riga e separa il nome dal peso con un segno di uguale.",
+    "calculate": "Ripartisci le unità",
+    "empty": "Calcola la ripartizione per vedere la quota di ciascuna voce.",
+    "summary": "Totale assegnato {total} · Numero di voci {count}",
+    "shares": "Ripartizione per voce",
+    "item": "Voce",
+    "weight": "Peso",
+    "units": "Unità",
+    "export": "Ripartizione in JSON",
+    "copyError": "Impossibile copiare. Usa Scarica per salvare il file JSON.",
+    "errors": {
+      "total": "Inserisci un intero da 0 a {total} senza separatori delle migliaia.",
+      "empty": "Inserisci almeno una voce con il suo peso.",
+      "inputLimit": "La lista non può superare {units} unità di codice UTF-16.",
+      "itemLimit": "Inserisci al massimo {items} voci.",
+      "zeroWeight": "Assegna un peso positivo ad almeno una voce.",
+      "format": "Nella riga {line}, inserisci un nome seguito da = e un peso.",
+      "weight": "Nella riga {line}, indica un peso da 0 a {weight} con al massimo sei decimali e senza separatori delle migliaia.",
+      "duplicate": "Il nome della riga {line} è già in uso."
+    }
+  }
+}
