@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "resistor-network-calculator": {
+      "name": "Series and Parallel Resistor Calculator",
+      "description": "Calculate equivalent resistance for parallel branches containing resistors in series.",
+      "meta": {
+        "title": "Series and Parallel Resistor Calculator – Equivalent Resistance",
+        "description": "Add resistors within each series branch, calculate the parallel equivalent in ohms, and export the branch totals as JSON.",
+        "keywords": "series resistors, parallel resistors, equivalent resistance calculator, resistor network, total ohms"
+      },
+      "introduction": "When prototyping a circuit, you can combine standard resistor values to get closer to a target resistance. This calculator lets you check each branch total before finding the resistance across the two terminals shared by all branches.",
+      "usage": [
+        "In Resistors by branch, enter one parallel branch per line. Separate the series resistors on that line with commas. Load example fills in a sample network.",
+        "Select Calculate resistance and check Equivalent resistance and Branch totals.",
+        "Under JSON report, select Copy or Download. Select Clear to reset the calculator."
+      ],
+      "faq": [
+        {
+          "question": "How do the lines combine?",
+          "answer": "Resistances on the same line are added in series. The lines themselves are in parallel, so the equivalent is the reciprocal of the sum of the reciprocal branch totals. Use a single line for a series circuit or one value per line for a parallel circuit. Bridge networks are outside this model."
+        },
+        {
+          "question": "What units and limits apply to the input?",
+          "answer": "Use ASCII digits and a period as the decimal point, with a digit before it and up to six decimal places. The default is Ω. The suffixes k and M stand for kΩ and MΩ, and are case-sensitive. Each value can be 0–100 MΩ. You can enter up to 12 nonempty lines and up to 12 resistors per line. A branch totaling 0 Ω makes the ideal network a short circuit."
+        },
+        {
+          "question": "Why can the JSON and displayed values look different?",
+          "answer": "Series sums are calculated in whole micro-ohms, and the parallel result uses floating-point arithmetic. The display scales the unit and shows up to eight significant digits. The JSON uses numeric values in ohms for each resistor, each branch and the equivalent."
+        }
+      ]
+    }
+  },
+  "resistorNetwork": {
+    "source": "Resistors by branch",
+    "hint": "Enter one parallel branch per line. Within a line, separate series resistors with commas, for example 100 Ω, 2.2 kΩ.",
+    "calculate": "Calculate resistance",
+    "equivalent": "Equivalent resistance",
+    "branchTotals": "Branch totals",
+    "branch": "Branch on line {line}",
+    "export": "JSON report",
+    "empty": "Calculate resistance to see the equivalent and branch totals.",
+    "errors": {
+      "empty": "Enter at least one resistor.",
+      "inputLimit": "Keep the input within {input} UTF-16 code units.",
+      "branchLimit": "Enter at most {branches} nonempty lines.",
+      "seriesLimit": "Line {line} can contain at most {series} resistors.",
+      "invalidValue": "Check value {position} on line {line}. Use a number such as 220, 2.2 kΩ or 1 MΩ, with up to six decimal places.",
+      "valueLimit": "Value {position} on line {line} exceeds 100 MΩ."
+    }
+  }
+}

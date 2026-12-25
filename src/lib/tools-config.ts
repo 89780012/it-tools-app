@@ -106,6 +106,7 @@ export const toolsConfig: ToolCategory[] = [
     ['gpx-track-statistics', 'map-pin'],
     ['time-series-aggregator', 'table'],
     ['pairwise-test-generator', 'table'],
+    ['resistor-network-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

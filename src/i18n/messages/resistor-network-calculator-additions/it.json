@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "resistor-network-calculator": {
+      "name": "Calcolatore di resistenze in serie e in parallelo",
+      "description": "Calcola la resistenza equivalente di rami in parallelo con resistori in serie.",
+      "meta": {
+        "title": "Calcolatore di resistenze in serie e in parallelo",
+        "description": "Somma le resistenze in serie di ogni ramo, calcola l’equivalente in parallelo in ohm ed esporta tutti i valori in JSON.",
+        "keywords": "resistori in serie, resistori in parallelo, resistenza equivalente, rete di resistori, ohm"
+      },
+      "introduction": "Per avvicinarti alla resistenza desiderata in un prototipo puoi combinare più resistori di valore standard. Controlla la resistenza totale di ogni ramo e il valore che si ottiene ai due terminali comuni.",
+      "usage": [
+        "In Resistenze per ramo, inserisci un ramo in parallelo per riga. Separa con virgole i resistori in serie sulla stessa riga. Con Carica esempio puoi provare una rete di esempio.",
+        "Seleziona Calcola resistenza e controlla Resistenza equivalente e Totali dei rami.",
+        "Sotto Resoconto JSON, seleziona Copia o Scarica. Usa Svuota per azzerare il calcolatore."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono combinate le righe?",
+          "answer": "I resistori sulla stessa riga sono in serie, quindi le resistenze si sommano. Le righe rappresentano rami in parallelo, perciò l’equivalente è il reciproco della somma dei reciproci dei totali dei rami. Usa una riga per una rete in serie e un valore per riga per una rete in parallelo. I circuiti a ponte esulano da questo modello."
+        },
+        {
+          "question": "Quali unità e limiti di inserimento si applicano?",
+          "answer": "Usa cifre ASCII e il punto decimale, con almeno una cifra prima del punto e al massimo sei dopo. L’unità predefinita è Ω. k e M indicano kΩ e MΩ e distinguono maiuscole e minuscole. Ogni resistenza può andare da 0 a 100 MΩ. Puoi inserire al massimo 12 righe non vuote e 12 resistori per riga. Un ramo da 0 Ω produce un cortocircuito ideale."
+        },
+        {
+          "question": "Perché i valori a schermo e nel JSON possono differire?",
+          "answer": "Le somme in serie vengono calcolate in microohm interi e l’equivalente in parallelo in virgola mobile. La visualizzazione adatta l’unità e mostra fino a otto cifre significative. Il JSON contiene valori numerici in ohm per ogni resistore, ogni ramo e l’equivalente."
+        }
+      ]
+    }
+  },
+  "resistorNetwork": {
+    "source": "Resistenze per ramo",
+    "hint": "Inserisci un ramo in parallelo per riga. Separa con virgole i resistori in serie, ad esempio 100 Ω, 2.2 kΩ.",
+    "calculate": "Calcola resistenza",
+    "equivalent": "Resistenza equivalente",
+    "branchTotals": "Totali dei rami",
+    "branch": "Ramo della riga {line}",
+    "export": "Resoconto JSON",
+    "empty": "Calcola la resistenza per visualizzare l’equivalente e i totali dei rami.",
+    "errors": {
+      "empty": "Inserisci almeno un resistore.",
+      "inputLimit": "Limita l’input a {input} unità di codice UTF-16.",
+      "branchLimit": "Inserisci al massimo {branches} righe non vuote.",
+      "seriesLimit": "La riga {line} può contenere fino a {series} resistori.",
+      "invalidValue": "Controlla il valore {position} alla riga {line}. Usa un numero come 220, 2.2 kΩ o 1 MΩ, con al massimo sei decimali.",
+      "valueLimit": "Il valore {position} alla riga {line} supera 100 MΩ."
+    }
+  }
+}

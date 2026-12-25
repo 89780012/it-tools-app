@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'resistor-network-calculator': 'series parallel resistors equivalent resistance resistor network ohm circuit 电阻串并联 串联电阻 并联电阻 等效电阻 总阻值',
   'pairwise-test-generator': 'all pairs testing pairwise test case generator combinatorial test matrix 2-way coverage QA regression 两两组合 成对组合 参数组合 测试矩阵',
   'server-timing-analyzer': 'server timing parser backend latency response header database query cache hit performance metrics 服务端计时 后端耗时 响应头性能 数据库查询耗时',
   'http-access-log-analyzer': 'access log parser apache nginx common combined status code response bytes web server 流量统计 访问日志 状态码 响应字节',
@@ -377,6 +378,7 @@ const workflows = [
   ['http-access-log-analyzer', 'linux-log-helper', 'nginx-cheatsheet', 'har-analyzer'],
   ['fixed-width-to-csv', 'csv-table-editor', 'csv-column-profiler', 'csv-to-json'],
   ['pairwise-test-generator', 'combinations-permutations', 'json-generator', 'json-to-csv'],
+  ['resistor-network-calculator', 'resistor-color-code-calculator', 'voltage-divider-calculator', 'rc-time-constant-calculator'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

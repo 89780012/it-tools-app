@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "resistor-network-calculator": {
+      "name": "Calculadora de resistencias en serie y en paralelo",
+      "description": "Calcula la resistencia equivalente de ramas en paralelo con resistencias en serie.",
+      "meta": {
+        "title": "Calculadora de resistencias en serie y en paralelo",
+        "description": "Suma las resistencias de cada rama en serie, calcula la resistencia equivalente en ohmios y exporta los totales en JSON.",
+        "keywords": "resistencias en serie, resistencias en paralelo, resistencia equivalente, red de resistencias, ohmios"
+      },
+      "introduction": "Al montar un prototipo, puedes combinar resistencias de valores comerciales para aproximarte a un valor objetivo. Revisa el total de cada rama y la resistencia entre los dos terminales que todas comparten.",
+      "usage": [
+        "En Resistencias por rama, escribe una rama en paralelo por línea. Separa las resistencias en serie de cada línea con comas. Usa Cargar ejemplo para ver una red de muestra.",
+        "Pulsa Calcular resistencia y revisa Resistencia equivalente y Totales por rama.",
+        "En Informe JSON, pulsa Copiar o Descargar. Para reiniciar la calculadora, pulsa Vaciar."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se combinan las líneas?",
+          "answer": "Las resistencias de una línea se suman en serie. Cada línea representa una rama en paralelo. La resistencia equivalente es el inverso de la suma de los inversos de los totales por rama. Usa una sola línea para un circuito en serie o un valor por línea para uno en paralelo. Los circuitos en puente quedan fuera del modelo."
+        },
+        {
+          "question": "¿Qué unidades y límites admite la entrada?",
+          "answer": "Usa dígitos ASCII y punto decimal, con al menos un dígito antes del punto y hasta seis decimales. La unidad predeterminada es Ω. Las abreviaturas k y M representan kΩ y MΩ y distinguen mayúsculas de minúsculas. Cada resistencia puede estar entre 0 y 100 MΩ. Se admiten hasta 12 líneas no vacías y 12 resistencias por línea. Una rama con un total de 0 Ω provoca un cortocircuito ideal."
+        },
+        {
+          "question": "¿Por qué las cifras del JSON pueden diferir de las mostradas?",
+          "answer": "Las sumas en serie se calculan en microohmios enteros y el equivalente en paralelo se obtiene mediante aritmética de coma flotante. La pantalla adapta la unidad y muestra hasta ocho cifras significativas. El JSON usa valores numéricos en ohmios para cada resistencia, cada rama y el equivalente."
+        }
+      ]
+    }
+  },
+  "resistorNetwork": {
+    "source": "Resistencias por rama",
+    "hint": "Escribe una rama en paralelo por línea. Separa con comas las resistencias en serie, por ejemplo 100 Ω, 2.2 kΩ.",
+    "calculate": "Calcular resistencia",
+    "equivalent": "Resistencia equivalente",
+    "branchTotals": "Totales por rama",
+    "branch": "Rama de la línea {line}",
+    "export": "Informe JSON",
+    "empty": "Calcula la resistencia para ver el equivalente y los totales por rama.",
+    "errors": {
+      "empty": "Introduce al menos una resistencia.",
+      "inputLimit": "La entrada admite hasta {input} unidades de código UTF-16.",
+      "branchLimit": "Introduce hasta {branches} líneas no vacías.",
+      "seriesLimit": "La línea {line} admite hasta {series} resistencias.",
+      "invalidValue": "Revisa el valor {position} de la línea {line}. Usa un número como 220, 2.2 kΩ o 1 MΩ, con hasta seis decimales.",
+      "valueLimit": "El valor {position} de la línea {line} supera los 100 MΩ."
+    }
+  }
+}

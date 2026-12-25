@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "resistor-network-calculator": {
+      "name": "Calculateur de résistances en série et en parallèle",
+      "description": "Calculez la résistance équivalente de branches en parallèle contenant des résistances en série.",
+      "meta": {
+        "title": "Calculateur de résistances en série et en parallèle",
+        "description": "Additionnez les résistances en série de chaque branche, calculez l’équivalent en parallèle en ohms et exportez les totaux au format JSON.",
+        "keywords": "résistances en série, résistances en parallèle, résistance équivalente, réseau de résistances, ohms"
+      },
+      "introduction": "Lors du prototypage d’un circuit, associer plusieurs valeurs normalisées permet de se rapprocher de la résistance souhaitée. Vérifiez la valeur de chaque branche, puis celle que l’on obtiendrait aux deux bornes communes.",
+      "usage": [
+        "Dans Résistances par branche, saisissez une branche parallèle par ligne. Séparez les résistances en série d’une même ligne par des virgules. Charger un exemple remplit le champ avec un réseau de démonstration.",
+        "Sélectionnez Calculer la résistance, puis consultez Résistance équivalente et Totaux par branche.",
+        "Sous Rapport JSON, choisissez Copier ou Télécharger. Sélectionnez Vider pour réinitialiser le calculateur."
+      ],
+      "faq": [
+        {
+          "question": "Comment les lignes sont-elles associées ?",
+          "answer": "Les résistances d’une ligne sont en série et s’additionnent. Chaque ligne représente une branche en parallèle. La résistance équivalente est l’inverse de la somme des inverses des résistances de branche. Pour un montage en série, saisissez une seule ligne. Pour un montage en parallèle, saisissez une valeur par ligne. Les montages en pont sortent de ce modèle."
+        },
+        {
+          "question": "Quelles unités et limites s’appliquent à la saisie ?",
+          "answer": "Utilisez des chiffres ASCII et un point décimal, avec au moins un chiffre avant le point et au plus six après. L’unité par défaut est Ω. k et M abrègent kΩ et MΩ et se distinguent par leur casse. Chaque valeur peut aller de 0 à 100 MΩ. La saisie accepte jusqu’à 12 lignes non vides et 12 résistances par ligne. Une branche de 0 Ω constitue un court-circuit idéal."
+        },
+        {
+          "question": "Pourquoi les valeurs affichées et le JSON peuvent-ils différer ?",
+          "answer": "Les sommes en série sont calculées en micro-ohms entiers, et l’équivalent en parallèle en virgule flottante. L’affichage adapte l’unité et retient jusqu’à huit chiffres significatifs. Le JSON exprime numériquement en ohms les résistances individuelles, les totaux de branche et l’équivalent."
+        }
+      ]
+    }
+  },
+  "resistorNetwork": {
+    "source": "Résistances par branche",
+    "hint": "Saisissez une branche parallèle par ligne. Séparez les résistances en série par des virgules, par exemple 100 Ω, 2.2 kΩ.",
+    "calculate": "Calculer la résistance",
+    "equivalent": "Résistance équivalente",
+    "branchTotals": "Totaux par branche",
+    "branch": "Branche de la ligne {line}",
+    "export": "Rapport JSON",
+    "empty": "Calculez la résistance pour voir l’équivalent et les totaux par branche.",
+    "errors": {
+      "empty": "Saisissez au moins une résistance.",
+      "inputLimit": "Limitez la saisie à {input} unités de code UTF-16.",
+      "branchLimit": "Saisissez au maximum {branches} lignes non vides.",
+      "seriesLimit": "La ligne {line} peut contenir jusqu’à {series} résistances.",
+      "invalidValue": "Vérifiez la valeur {position} de la ligne {line}. Saisissez par exemple 220, 2.2 kΩ ou 1 MΩ, avec au plus six décimales.",
+      "valueLimit": "La valeur {position} de la ligne {line} dépasse 100 MΩ."
+    }
+  }
+}

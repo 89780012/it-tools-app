@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "resistor-network-calculator": {
+      "name": "Widerstandsrechner für Reihen- und Parallelschaltungen",
+      "description": "Berechne den Ersatzwiderstand paralleler Zweige mit in Reihe geschalteten Widerständen.",
+      "meta": {
+        "title": "Widerstandsrechner für Reihen- und Parallelschaltungen",
+        "description": "Addiere die Widerstände in jedem Zweig, berechne den Ersatzwiderstand der Parallelschaltung in Ohm und exportiere die Ergebnisse als JSON.",
+        "keywords": "Widerstandsrechner, Reihenschaltung, Parallelschaltung, Ersatzwiderstand, Gesamtwiderstand, Ohm"
+      },
+      "introduction": "Beim Aufbau einer Testschaltung lassen sich Standardwiderstände kombinieren, um einen gewünschten Widerstandswert besser zu treffen. Prüfe den Gesamtwert jedes Zweigs und den Widerstand zwischen den beiden gemeinsamen Anschlüssen.",
+      "usage": [
+        "Gib unter Widerstände je Zweig pro Zeile einen parallelen Zweig ein. Trenne die in Reihe geschalteten Widerstände einer Zeile mit Kommas. Mit Beispiel laden kannst du eine Beispielschaltung einsetzen.",
+        "Wähle Widerstand berechnen und prüfe Ersatzwiderstand und Zweigwiderstände.",
+        "Wähle unter JSON-Bericht Kopieren oder Herunterladen. Mit Leeren setzt du den Rechner zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden die Zeilen miteinander verschaltet?",
+          "answer": "Die Widerstände in einer Zeile liegen in Reihe und werden addiert. Die Zeilen bilden parallele Zweige. Der Ersatzwiderstand ist der Kehrwert der Summe der Kehrwerte der Zweigwiderstände. Gib für eine Reihenschaltung eine Zeile ein und für eine Parallelschaltung einen Wert je Zeile. Brückenschaltungen liegen außerhalb des Modells."
+        },
+        {
+          "question": "Welche Einheiten und Eingabegrenzen gelten?",
+          "answer": "Verwende ASCII-Ziffern und einen Dezimalpunkt mit mindestens einer Ziffer davor und höchstens sechs Nachkommastellen. Ohne Einheit gilt Ω. k und M stehen für kΩ und MΩ. Die Groß- und Kleinschreibung ist dabei maßgeblich. Pro Widerstand sind 0 bis 100 MΩ zulässig. Erlaubt sind bis zu 12 nicht leere Zeilen und 12 Widerstände pro Zeile. Ein Zweig mit 0 Ω entspricht einem idealen Kurzschluss."
+        },
+        {
+          "question": "Warum können sich JSON-Werte und Anzeige unterscheiden?",
+          "answer": "Reihensummen werden in ganzen Mikroohm berechnet, der parallele Ersatzwiderstand mit Gleitkommaarithmetik. Die Anzeige passt die Einheit an und zeigt bis zu acht signifikante Stellen. Im JSON stehen alle Einzel-, Zweig- und Ersatzwiderstände als Zahlen in Ohm."
+        }
+      ]
+    }
+  },
+  "resistorNetwork": {
+    "source": "Widerstände je Zweig",
+    "hint": "Gib einen parallelen Zweig je Zeile ein. Trenne die Widerstände in Reihe mit Kommas, zum Beispiel 100 Ω, 2.2 kΩ.",
+    "calculate": "Widerstand berechnen",
+    "equivalent": "Ersatzwiderstand",
+    "branchTotals": "Zweigwiderstände",
+    "branch": "Zweig aus Zeile {line}",
+    "export": "JSON-Bericht",
+    "empty": "Nach der Berechnung erscheinen der Ersatzwiderstand und die Zweigwiderstände.",
+    "errors": {
+      "empty": "Gib mindestens einen Widerstand ein.",
+      "inputLimit": "Die Eingabe darf höchstens {input} UTF-16-Codeeinheiten umfassen.",
+      "branchLimit": "Gib höchstens {branches} nicht leere Zeilen ein.",
+      "seriesLimit": "Zeile {line} darf höchstens {series} Widerstände enthalten.",
+      "invalidValue": "Prüfe in Zeile {line} den Wert an Position {position}. Verwende beispielsweise 220, 2.2 kΩ oder 1 MΩ mit bis zu sechs Nachkommastellen.",
+      "valueLimit": "Der Wert an Position {position} in Zeile {line} überschreitet 100 MΩ."
+    }
+  }
+}
