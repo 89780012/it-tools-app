@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "timesheet-calculator": {
+      "name": "Calcolatore delle ore lavorate",
+      "description": "Calcola il tempo di lavoro netto di più turni, compresi i turni notturni e le pause non retribuite.",
+      "meta": {
+        "title": "Calcolatore delle ore lavorate con pause ed esportazione CSV",
+        "description": "Incolla i turni con data e orari per sommare il lavoro netto, individuare sovrapposizioni e scaricare il foglio ore con minuti e ore decimali.",
+        "keywords": "calcolatore ore lavorate, foglio ore, timbrature, pause non retribuite, turni notturni, registro orario CSV"
+      },
+      "introduction": "Controlla le timbrature di una persona o prepara il riepilogo delle ore per una fattura. Raccogli i turni del periodo che ti interessa e verifica il tempo effettivamente lavorato dopo aver detratto le pause.",
+      "usage": [
+        "In «Registro dei turni», incolla un turno per riga con la data di inizio, l’ora di inizio, l’ora di fine e i minuti di pausa non retribuita. Usa «Carica esempio» per inserire dei turni di prova.",
+        "Seleziona «Calcola ore» e controlla il «Tempo di lavoro netto» e le date dei turni a cavallo della mezzanotte.",
+        "Sotto «Foglio ore CSV», seleziona «Copia» o «Scarica» per esportare i turni. Seleziona «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono gestiti i turni notturni e le sovrapposizioni?",
+          "answer": "Se l’ora di fine precede l’ora di inizio, il turno termina il giorno dopo. Gli orari identici non sono validi. È possibile avere più turni nello stesso giorno. Se due turni si sovrappongono, vengono indicate entrambe le righe, anche se si passa la mezzanotte. Il calcolo usa gli orari indicati senza correzioni per il fuso orario o l’ora legale."
+        },
+        {
+          "question": "Come si calcolano le pause e le ore decimali?",
+          "answer": "Dopo aver detratto le pause non retribuite, si sommano i minuti netti esatti. Il totale viene visualizzato in ore decimali arrotondate a due cifre. Il CSV riporta minuti netti esatti e ore arrotondate per ogni turno, nell’ordine di inserimento. La somma delle ore arrotondate può differire dal totale visualizzato."
+        },
+        {
+          "question": "Quale formato devo usare?",
+          "answer": "Usa YYYY-MM-DD per la data e HH:MM nel formato a 24 ore. Separa i campi con virgole e indica la pausa in minuti interi. Inserisci 0 se non è prevista una pausa non retribuita. Puoi incollare fino a 100 turni e 10.000 unità di codice UTF-16, senza intestazione. Le righe vuote vengono ignorate."
+        }
+      ]
+    }
+  },
+  "timesheet": {
+    "source": "Registro dei turni",
+    "hint": "Inserisci un turno per riga. Separa con virgole data di inizio, ora di inizio, ora di fine e minuti di pausa.",
+    "calculate": "Calcola ore",
+    "empty": "Calcola le ore per vedere il totale e il dettaglio dei turni.",
+    "total": "Tempo di lavoro netto",
+    "decimalHours": "{hours} ore in formato decimale",
+    "shifts": "Dettaglio dei turni ({count})",
+    "start": "Inizio",
+    "end": "Fine",
+    "breakMinutes": "Pausa (min)",
+    "net": "Tempo netto",
+    "export": "Foglio ore CSV",
+    "copyError": "Impossibile copiare. Seleziona «Scarica» per salvare il CSV.",
+    "errors": {
+      "empty": "Inserisci almeno un turno.",
+      "inputLimit": "Non superare {units} unità di codice UTF-16.",
+      "shiftLimit": "Inserisci al massimo {shifts} turni.",
+      "columns": "La riga {line} deve contenere quattro campi separati da virgole.",
+      "date": "Alla riga {line}, inserisci una data di inizio valida nel formato YYYY-MM-DD (anni 0001–9999).",
+      "time": "Alla riga {line}, inserisci due orari di 24 ore in formato HH:MM, da 00:00 a 23:59.",
+      "sameTime": "Gli orari di inizio e fine della riga {line} coincidono. Inserisci un turno di meno di 24 ore.",
+      "breakMinutes": "Alla riga {line}, indica un numero intero di minuti di pausa compreso tra zero e la durata del turno.",
+      "endDate": "Il turno notturno della riga {line} terminerebbe dopo il 31/12/9999.",
+      "overlap": "I turni delle righe {line} e {other} si sovrappongono."
+    }
+  }
+}

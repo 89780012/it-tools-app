@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "timesheet-calculator": {
+      "name": "Timesheet Calculator",
+      "description": "Calculate net work time from a list of shifts, including overnight shifts and unpaid breaks.",
+      "meta": {
+        "title": "Timesheet Calculator – Work Hours and Breaks",
+        "description": "Paste dated shifts to total hours worked, catch overlapping clock times and download a timesheet CSV with minutes and decimal hours.",
+        "keywords": "timesheet calculator, work hours calculator, time card, unpaid breaks, overnight shift, timesheet CSV"
+      },
+      "introduction": "Use this calculator to reconcile clock-in records for one person or prepare shift totals for an invoice. Enter shifts from the period you want to review and check how much work time remains after breaks.",
+      "usage": [
+        "In Shift records, paste one row per shift using the start date, start time, end time and unpaid break minutes. Load example fills in sample shifts.",
+        "Select Calculate hours. Check Net work time and review the start and end dates for shifts that cross midnight.",
+        "Under CSV timesheet, select Copy or Download to export the shifts. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How are overnight and overlapping shifts handled?",
+          "answer": "An end time earlier than the start time falls on the following date. Identical times are rejected. Split shifts on the same day are allowed. If two shifts overlap, the calculator reports both line numbers, even if one of the shifts crosses midnight. Shifts use wall-clock time without time zone or daylight-saving adjustments."
+        },
+        {
+          "question": "How are breaks and decimal hours calculated?",
+          "answer": "The total adds exact net minutes after subtracting each unpaid break. The display converts the total to decimal hours rounded to two places. The CSV has one row per shift in input order, with exact net minutes and separately rounded net hours. Summing the rounded rows can differ from the displayed total."
+        },
+        {
+          "question": "What input format is accepted?",
+          "answer": "Use YYYY-MM-DD and 24-hour HH:MM with comma separators. Enter a whole number of break minutes, including 0 when there is no unpaid break. Paste up to 100 shifts and 10,000 UTF-16 code units without a header. Blank lines are ignored."
+        }
+      ]
+    }
+  },
+  "timesheet": {
+    "source": "Shift records",
+    "hint": "Use one shift per line. Separate the start date, start time, end time and break minutes with commas.",
+    "calculate": "Calculate hours",
+    "empty": "Calculate hours to see the total and each shift.",
+    "total": "Net work time",
+    "decimalHours": "{hours} hours in decimal form",
+    "shifts": "Shift details ({count})",
+    "start": "Start",
+    "end": "End",
+    "breakMinutes": "Break (min)",
+    "net": "Net time",
+    "export": "CSV timesheet",
+    "copyError": "Copy failed. Use Download to save the CSV.",
+    "errors": {
+      "empty": "Enter at least one shift.",
+      "inputLimit": "Keep the input within {units} UTF-16 code units.",
+      "shiftLimit": "Enter at most {shifts} shifts.",
+      "columns": "Line {line} needs four comma-separated fields.",
+      "date": "Line {line} needs a valid start date in YYYY-MM-DD format (years 0001–9999).",
+      "time": "Line {line} needs two 24-hour times in HH:MM format, from 00:00 through 23:59.",
+      "sameTime": "Line {line} has identical start and end times. Enter a shift shorter than 24 hours.",
+      "breakMinutes": "Line {line} needs a whole number of break minutes from zero to the shift length.",
+      "endDate": "The overnight shift on line {line} would end after 9999-12-31.",
+      "overlap": "The shifts on lines {line} and {other} overlap."
+    }
+  }
+}

@@ -44,6 +44,7 @@ const socialPreviewTools = new Set([
   'http-access-log-analyzer',
   'fixed-width-to-csv',
   'pairwise-test-generator',
+  'timesheet-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

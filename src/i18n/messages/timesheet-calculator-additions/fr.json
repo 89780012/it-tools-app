@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "timesheet-calculator": {
+      "name": "Calculateur des heures de travail",
+      "description": "Calculez le temps de travail net de plusieurs services, avec les pauses non rémunérées et le travail de nuit.",
+      "meta": {
+        "title": "Calculateur des heures de travail avec pauses et export CSV",
+        "description": "Collez vos relevés horaires pour additionner les heures travaillées, repérer les chevauchements et télécharger les minutes et heures décimales en CSV.",
+        "keywords": "calcul des heures de travail, feuille de temps, pointage, service de nuit, pauses non rémunérées, relevé horaire CSV"
+      },
+      "introduction": "Vérifiez les pointages d’une personne ou préparez le détail des heures pour une facture. Rassemblez les services effectués sur la période souhaitée pour connaître le temps effectivement travaillé après déduction des pauses.",
+      "usage": [
+        "Dans « Relevé des services », collez une ligne par service avec la date de début, l’heure de début, l’heure de fin et les minutes de pause non rémunérée. Choisissez « Charger un exemple » pour remplir le formulaire avec des données d’essai.",
+        "Sélectionnez « Calculer les heures ». Vérifiez le « Temps de travail net » et les dates de début et de fin des services qui passent minuit.",
+        "Sous « Feuille de temps CSV », sélectionnez « Copier » ou « Télécharger ». Choisissez « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment sont traités les services de nuit et les chevauchements ?",
+          "answer": "Une heure de fin antérieure à l’heure de début indique une fin le lendemain. Les heures identiques sont refusées. Plusieurs services peuvent commencer le même jour. En cas de chevauchement, les deux numéros de ligne sont indiqués, même après minuit. Les heures saisies sont utilisées sans ajustement de fuseau horaire ou d’heure d’été."
+        },
+        {
+          "question": "Comment sont calculées les pauses et les heures décimales ?",
+          "answer": "Le total additionne les minutes nettes exactes après déduction de chaque pause non rémunérée. L’affichage convertit ce total en heures décimales arrondies à deux chiffres après la virgule. Le CSV contient les minutes exactes et les heures arrondies par service, dans l’ordre de saisie. La somme des heures arrondies peut différer du total affiché."
+        },
+        {
+          "question": "Quel format de saisie est accepté ?",
+          "answer": "Utilisez le format YYYY-MM-DD pour la date et HH:MM sur 24 heures pour les heures. Séparez les champs par des virgules. Saisissez un nombre entier de minutes de pause, y compris 0 si le service n’en comporte pas. Saisissez jusqu’à 100 services et 10 000 unités de code UTF-16 sans en-tête. Les lignes vides sont ignorées."
+        }
+      ]
+    }
+  },
+  "timesheet": {
+    "source": "Relevé des services",
+    "hint": "Saisissez un service par ligne. Séparez la date de début, l’heure de début, l’heure de fin et les minutes de pause par des virgules.",
+    "calculate": "Calculer les heures",
+    "empty": "Calculez les heures pour afficher le total et le détail des services.",
+    "total": "Temps de travail net",
+    "decimalHours": "{hours} heures en notation décimale",
+    "shifts": "Détail des services ({count})",
+    "start": "Début",
+    "end": "Fin",
+    "breakMinutes": "Pause (min)",
+    "net": "Temps net",
+    "export": "Feuille de temps CSV",
+    "copyError": "La copie a échoué. Choisissez « Télécharger » pour enregistrer le CSV.",
+    "errors": {
+      "empty": "Saisissez au moins un service.",
+      "inputLimit": "La saisie est limitée à {units} unités de code UTF-16.",
+      "shiftLimit": "Saisissez au maximum {shifts} services.",
+      "columns": "La ligne {line} doit comporter quatre champs séparés par des virgules.",
+      "date": "La ligne {line} doit contenir une date de début valide au format YYYY-MM-DD (années 0001–9999).",
+      "time": "La ligne {line} doit contenir deux heures au format HH:MM sur 24 heures, de 00:00 à 23:59.",
+      "sameTime": "Les heures de début et de fin de la ligne {line} sont identiques. Saisissez un service de moins de 24 heures.",
+      "breakMinutes": "À la ligne {line}, saisissez un nombre entier de minutes de pause compris entre zéro et la durée du service.",
+      "endDate": "Le service de nuit indiqué à la ligne {line} se terminerait après le 31/12/9999.",
+      "overlap": "Les services des lignes {line} et {other} se chevauchent."
+    }
+  }
+}

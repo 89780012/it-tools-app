@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "timesheet-calculator": {
+      "name": "Calculadora de horas trabajadas",
+      "description": "Calcula las horas netas de varios turnos, con descansos no remunerados y turnos nocturnos.",
+      "meta": {
+        "title": "Calculadora de horas trabajadas, turnos y descansos",
+        "description": "Pega tus fichajes para sumar las horas trabajadas, detectar turnos solapados y descargar un registro CSV con minutos y horas decimales.",
+        "keywords": "calculadora de horas trabajadas, registro horario, fichajes, turno nocturno, descansos no remunerados, exportar horas CSV"
+      },
+      "introduction": "Usa esta herramienta para comprobar los fichajes de una persona o preparar el detalle de horas para una factura. Reúne los turnos del periodo que quieras revisar y calcula el tiempo efectivo una vez descontados los descansos.",
+      "usage": [
+        "En «Registro de turnos», pega una línea por turno con la fecha de inicio, la hora de inicio, la hora de fin y los minutos de descanso no remunerado. «Cargar ejemplo» rellena el formulario con varios turnos.",
+        "Pulsa «Calcular horas». Comprueba el «Tiempo neto trabajado» y revisa las fechas de inicio y fin de los turnos que pasan de medianoche.",
+        "En «Registro CSV», pulsa «Copiar» o «Descargar» para exportar los turnos. Pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se tratan los turnos nocturnos y los solapamientos?",
+          "answer": "Si la hora de fin es anterior a la de inicio, el turno termina al día siguiente. Las horas iguales se rechazan. Puedes introducir varios turnos en un mismo día. Si se solapan, se indican ambas líneas, aunque uno cruce la medianoche. El cálculo usa las horas de reloj sin ajustes de huso horario ni de horario de verano."
+        },
+        {
+          "question": "¿Cómo se descuentan los descansos y se calculan las horas decimales?",
+          "answer": "Se descuentan los descansos no remunerados y se suman los minutos netos exactos. El total se muestra en horas decimales redondeadas a dos cifras. El CSV mantiene el orden de entrada y contiene los minutos exactos y las horas redondeadas de cada turno. La suma de las horas redondeadas puede diferir del total mostrado."
+        },
+        {
+          "question": "¿Qué formato debe tener el registro?",
+          "answer": "Usa fechas YYYY-MM-DD y horas HH:MM en formato de 24 horas. Separa los campos con comas. Indica los minutos de descanso como un entero, con 0 si no hay descanso no remunerado. Se admiten hasta 100 turnos y 10.000 unidades de código UTF-16, sin cabecera. Se omiten las líneas vacías."
+        }
+      ]
+    }
+  },
+  "timesheet": {
+    "source": "Registro de turnos",
+    "hint": "Introduce un turno por línea. Separa con comas la fecha de inicio, la hora de inicio, la hora de fin y los minutos de descanso.",
+    "calculate": "Calcular horas",
+    "empty": "Calcula las horas para ver el total y los turnos.",
+    "total": "Tiempo neto trabajado",
+    "decimalHours": "{hours} horas en formato decimal",
+    "shifts": "Detalle de turnos ({count})",
+    "start": "Inicio",
+    "end": "Fin",
+    "breakMinutes": "Descanso (min)",
+    "net": "Tiempo neto",
+    "export": "Registro CSV",
+    "copyError": "No se pudo copiar. Usa «Descargar» para guardar el CSV.",
+    "errors": {
+      "empty": "Introduce al menos un turno.",
+      "inputLimit": "El límite es de {units} unidades de código UTF-16.",
+      "shiftLimit": "Introduce como máximo {shifts} turnos.",
+      "columns": "La línea {line} debe contener cuatro campos separados por comas.",
+      "date": "La línea {line} debe tener una fecha de inicio válida en formato YYYY-MM-DD (años 0001–9999).",
+      "time": "En la línea {line}, escribe ambas horas en formato HH:MM de 24 horas, entre 00:00 y 23:59.",
+      "sameTime": "Las horas de inicio y fin de la línea {line} coinciden. Introduce un turno de menos de 24 horas.",
+      "breakMinutes": "En la línea {line}, indica un número entero de minutos de descanso entre cero y la duración del turno.",
+      "endDate": "El turno nocturno de la línea {line} terminaría después de 9999-12-31.",
+      "overlap": "Los turnos de las líneas {line} y {other} se solapan."
+    }
+  }
+}

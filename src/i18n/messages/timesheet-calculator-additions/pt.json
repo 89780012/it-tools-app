@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "timesheet-calculator": {
+      "name": "Calculadora de horas de trabalho",
+      "description": "Calcule o tempo líquido de trabalho de vários turnos, incluindo pausas não remuneradas e turnos noturnos.",
+      "meta": {
+        "title": "Calculadora de horas de trabalho com pausas e exportação CSV",
+        "description": "Cole os registos dos turnos para somar as horas trabalhadas, identificar sobreposições e transferir um mapa de horas com minutos e horas decimais.",
+        "keywords": "calculadora de horas de trabalho, registo de ponto, folha de horas, pausas não remuneradas, turno noturno, mapa de horas CSV"
+      },
+      "introduction": "Confira os registos de ponto de uma pessoa ou prepare o total de horas para uma fatura. Reúna os turnos do período que pretende consultar e veja quanto tempo foi efetivamente trabalhado após descontar as pausas.",
+      "usage": [
+        "Em «Registo de turnos», cole uma linha por turno com a data de início, a hora de entrada, a hora de saída e os minutos de pausa não remunerada. Use «Carregar exemplo» para preencher com dados de teste.",
+        "Selecione «Calcular horas». Confira o «Tempo líquido de trabalho» e as datas de entrada e saída dos turnos que atravessam a meia-noite.",
+        "Em «Mapa de horas em CSV», selecione «Copiar» ou «Transferir». Selecione «Limpar» para começar de novo."
+      ],
+      "faq": [
+        {
+          "question": "Como são tratados os turnos noturnos e as sobreposições?",
+          "answer": "Se a hora de saída for anterior à de entrada, o turno termina no dia seguinte. Horas iguais são inválidas. Pode registar vários turnos no mesmo dia. Em caso de sobreposição, são indicadas as duas linhas, mesmo que haja um turno a atravessar a meia-noite. O cálculo usa as horas indicadas sem ajustes de fuso horário ou de hora de verão."
+        },
+        {
+          "question": "Como se calculam as pausas e as horas decimais?",
+          "answer": "O total soma os minutos líquidos exatos após descontar as pausas não remuneradas. A página converte esse total em horas decimais arredondadas a duas casas. O CSV contém os minutos exatos e as horas arredondadas de cada turno, na ordem de entrada. A soma das horas arredondadas pode diferir do total apresentado."
+        },
+        {
+          "question": "Qual é o formato de entrada?",
+          "answer": "Indique a data como YYYY-MM-DD e as horas como HH:MM no formato de 24 horas. Separe os campos com vírgulas. Introduza as pausas em minutos inteiros, com 0 quando não houver pausa não remunerada. Pode colar até 100 turnos e 10 000 unidades de código UTF-16 sem cabeçalho. As linhas vazias são ignoradas."
+        }
+      ]
+    }
+  },
+  "timesheet": {
+    "source": "Registo de turnos",
+    "hint": "Introduza um turno por linha. Separe com vírgulas a data de início, a hora de entrada, a hora de saída e os minutos de pausa.",
+    "calculate": "Calcular horas",
+    "empty": "Calcule as horas para ver o total e os detalhes de cada turno.",
+    "total": "Tempo líquido de trabalho",
+    "decimalHours": "{hours} horas em formato decimal",
+    "shifts": "Detalhes dos turnos ({count})",
+    "start": "Entrada",
+    "end": "Saída",
+    "breakMinutes": "Pausa (min)",
+    "net": "Tempo líquido",
+    "export": "Mapa de horas em CSV",
+    "copyError": "Não foi possível copiar. Selecione «Transferir» para guardar o CSV.",
+    "errors": {
+      "empty": "Introduza pelo menos um turno.",
+      "inputLimit": "A entrada está limitada a {units} unidades de código UTF-16.",
+      "shiftLimit": "Introduza no máximo {shifts} turnos.",
+      "columns": "Na linha {line}, introduza quatro campos separados por vírgulas.",
+      "date": "Na linha {line}, indique uma data de início válida no formato YYYY-MM-DD (anos 0001–9999).",
+      "time": "Na linha {line}, indique duas horas no formato HH:MM de 24 horas, entre 00:00 e 23:59.",
+      "sameTime": "As horas de entrada e saída da linha {line} coincidem. Introduza um turno com menos de 24 horas.",
+      "breakMinutes": "Na linha {line}, indique um número inteiro de minutos de pausa entre zero e a duração do turno.",
+      "endDate": "O turno noturno da linha {line} terminaria depois de 31/12/9999.",
+      "overlap": "Os turnos das linhas {line} e {other} sobrepõem-se."
+    }
+  }
+}

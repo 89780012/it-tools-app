@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "timesheet-calculator": {
+      "name": "Arbeitszeitrechner",
+      "description": "Berechne die Nettoarbeitszeit mehrerer Schichten mit unbezahlten Pausen und Schichten über Mitternacht.",
+      "meta": {
+        "title": "Arbeitszeitrechner für Schichten und Pausen mit CSV-Export",
+        "description": "Füge datierte Schichten ein, erkenne Überschneidungen und exportiere die Arbeitszeiten als CSV mit Minuten und Dezimalstunden.",
+        "keywords": "Arbeitszeitrechner, Stundenzettel, Schichtzeiten, Pausen abziehen, Nachtschicht, Zeiterfassung CSV"
+      },
+      "introduction": "Gleiche die Zeiterfassung einer Person ab oder bereite die Arbeitsstunden für eine Rechnung vor. Gib alle Schichten des gewünschten Zeitraums ein, um die tatsächliche Arbeitszeit nach Abzug der Pausen zu prüfen.",
+      "usage": [
+        "Füge unter „Schichteinträge“ je Schicht eine Zeile mit Startdatum, Beginn, Ende und unbezahlten Pausenminuten ein. Mit „Beispiel laden“ kannst du Testdaten einfügen.",
+        "Wähle „Arbeitszeit berechnen“. Prüfe die „Nettoarbeitszeit“ sowie Start- und Enddatum bei Schichten über Mitternacht.",
+        "Wähle unter „Stundenzettel als CSV“ die Option „Kopieren“ oder „Herunterladen“. Mit „Leeren“ setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Nachtschichten und Überschneidungen behandelt?",
+          "answer": "Liegt die Endzeit vor der Startzeit, endet die Schicht am Folgetag. Identische Uhrzeiten sind ungültig. Mehrere Schichten am selben Tag sind möglich. Bei einer Überschneidung werden beide Zeilennummern angegeben, auch über Mitternacht hinweg. Die Berechnung verwendet die angegebenen Uhrzeiten ohne Anpassung an Zeitzonen oder Sommerzeit."
+        },
+        {
+          "question": "Wie werden Pausen und Dezimalstunden berechnet?",
+          "answer": "Nach Abzug der unbezahlten Pausen werden die Nettominuten exakt addiert. Die Anzeige rechnet die Summe in Dezimalstunden mit zwei Nachkommastellen um. Die CSV enthält pro Schicht die exakten Nettominuten und separat gerundete Stunden in Eingabereihenfolge. Daher kann die Summe der gerundeten Zeilen von der angezeigten Gesamtsumme abweichen."
+        },
+        {
+          "question": "Welches Eingabeformat wird unterstützt?",
+          "answer": "Verwende YYYY-MM-DD für das Datum und HH:MM im 24-Stunden-Format. Trenne die Felder mit Kommas. Pausen werden in ganzen Minuten angegeben. Gib 0 ein, wenn es keine unbezahlte Pause gibt. Es sind bis zu 100 Schichten und 10.000 UTF-16-Codeeinheiten ohne Kopfzeile erlaubt. Leerzeilen werden übersprungen."
+        }
+      ]
+    }
+  },
+  "timesheet": {
+    "source": "Schichteinträge",
+    "hint": "Gib pro Zeile eine Schicht ein. Trenne Startdatum, Beginn, Ende und Pausenminuten mit Kommas.",
+    "calculate": "Arbeitszeit berechnen",
+    "empty": "Berechne die Arbeitszeit, um Summe und Schichtdetails anzuzeigen.",
+    "total": "Nettoarbeitszeit",
+    "decimalHours": "{hours} Stunden (dezimal)",
+    "shifts": "Schichtdetails ({count})",
+    "start": "Beginn",
+    "end": "Ende",
+    "breakMinutes": "Pause (Min.)",
+    "net": "Nettozeit",
+    "export": "Stundenzettel als CSV",
+    "copyError": "Kopieren fehlgeschlagen. Wähle „Herunterladen“, um die CSV zu speichern.",
+    "errors": {
+      "empty": "Gib mindestens eine Schicht ein.",
+      "inputLimit": "Die Eingabe darf höchstens {units} UTF-16-Codeeinheiten enthalten.",
+      "shiftLimit": "Gib höchstens {shifts} Schichten ein.",
+      "columns": "Zeile {line} muss vier durch Kommas getrennte Felder enthalten.",
+      "date": "Zeile {line} benötigt ein gültiges Startdatum im Format YYYY-MM-DD (Jahre 0001–9999).",
+      "time": "Zeile {line} benötigt zwei Uhrzeiten im 24-Stunden-Format HH:MM, von 00:00 bis 23:59.",
+      "sameTime": "Beginn und Ende in Zeile {line} sind gleich. Gib eine Schicht unter 24 Stunden ein.",
+      "breakMinutes": "Gib in Zeile {line} eine ganze Zahl an Pausenminuten zwischen 0 und der Schichtdauer ein.",
+      "endDate": "Die Nachtschicht in Zeile {line} würde nach dem 31.12.9999 enden.",
+      "overlap": "Die Schichten in den Zeilen {line} und {other} überschneiden sich."
+    }
+  }
+}

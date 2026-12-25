@@ -64,12 +64,14 @@ export function Field({
 export function Panel({
   title,
   children,
+  className,
 }: {
   title: string
   children: ReactNode
+  className?: string
 }) {
   return (
-    <Card className="min-w-0">
+    <Card className={cn('min-w-0', className)}>
       <CardHeader className="pb-3">
         <CardTitle className="text-base">{title}</CardTitle>
       </CardHeader>

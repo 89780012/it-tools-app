@@ -249,6 +249,7 @@ export const toolsConfig: ToolCategory[] = [
     ['iso-duration-converter', 'clock-8'],
     ['icalendar-event-generator', 'clock-8'],
     ['time-zone-meeting-planner', 'clock-8'],
+    ['timesheet-calculator', 'clock-8'],
   ]),
   category('api', 'api', 'terminal', [
     ['curl-converter', 'terminal'],
