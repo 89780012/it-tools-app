@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "CSS Selector Tester",
+      "description": "Test a CSS selector against an HTML fragment and inspect the matching elements.",
+      "meta": {
+        "title": "CSS Selector Tester for HTML Fragments",
+        "description": "Paste HTML and a CSS selector to see which elements match. Inspect tags, IDs, classes and text in document order, then copy or download the JSON report.",
+        "keywords": "CSS selector tester, HTML selector matcher, querySelectorAll, CSS selector list, DOM query"
+      },
+      "introduction": "Check which nodes a selector will pick up before using it in a stylesheet or a DOM query. Try a small fragment from a component to verify child combinators, attribute filters and exclusions.",
+      "usage": [
+        "Paste the markup into HTML fragment, or choose Load example to try the sample list.",
+        "Enter a CSS selector or a comma-separated selector list and select Test selector.",
+        "Review Matching elements in document order. Use Copy or Download under JSON report to save the result."
+      ],
+      "faq": [
+        {
+          "question": "Why does a valid selector return zero matches?",
+          "answer": "The tool searches the parsed fragment. Check that it contains the expected elements and their ancestors. Browser state such as focus and hover is unavailable in the fragment, and pseudo-elements such as ::before are not DOM elements."
+        },
+        {
+          "question": "How is the HTML handled?",
+          "answer": "The browser parses it as an inert template and can repair incomplete markup, for example by adding a tbody inside a table. Scripts do not run and embedded resources do not load."
+        },
+        {
+          "question": "What is included in the JSON report?",
+          "answer": "It includes the entered selector, the total match count and details for the first 500 matches in document order. Long IDs, class attributes and text are shortened. Elements matched by multiple selectors are counted once."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "HTML fragment",
+    "selector": "CSS selector",
+    "htmlHint": "Paste up to {htmlLimit} UTF-16 code units of markup.",
+    "selectorHint": "Enter a selector such as .tasks > li or a comma-separated list, up to {selectorLimit} UTF-16 code units.",
+    "test": "Test selector",
+    "waiting": "Run a test to see which elements match.",
+    "summary": "Matches found: {count}",
+    "matches": "Matching elements",
+    "truncated": "Showing details for the first {limit} matches. The total includes all matches.",
+    "report": "JSON report",
+    "errors": {
+      "htmlRequired": "Enter an HTML fragment.",
+      "htmlTooLong": "The HTML fragment exceeds {htmlLimit} UTF-16 code units.",
+      "selectorRequired": "Enter a CSS selector.",
+      "selectorTooLong": "The selector exceeds {selectorLimit} UTF-16 code units.",
+      "invalidSelector": "The browser could not parse this selector. Check the syntax and browser support."
+    }
+  }
+}

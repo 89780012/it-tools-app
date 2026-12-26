@@ -295,6 +295,7 @@ export const toolsConfig: ToolCategory[] = [
     ['svg-viewbox-calculator', 'square-dashed'],
     ['markdown-link-extractor', 'link'],
     ['markdown-toc-generator', 'file-text'],
+    ['css-selector-tester', 'code'],
   ]),
 ]
 

@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "Testador de seletores CSS",
+      "description": "Teste um seletor CSS num fragmento HTML e consulte os elementos encontrados.",
+      "meta": {
+        "title": "Testador de seletores CSS para fragmentos HTML",
+        "description": "Cole HTML e um seletor CSS para ver as etiquetas, os IDs, as classes e o texto pela ordem do documento. Copie ou transfira o relatório JSON.",
+        "keywords": "testador de seletores CSS, seletor HTML, correspondências CSS, querySelectorAll, consulta DOM"
+      },
+      "introduction": "Veja que nós um seletor encontra antes de o utilizar numa folha de estilos ou numa consulta ao DOM. Experimente um excerto de um componente para verificar relações entre elementos, filtros de atributos e exclusões.",
+      "usage": [
+        "Cole o código em Fragmento HTML ou selecione Carregar exemplo para experimentar a lista de exemplo.",
+        "Introduza um Seletor CSS ou uma lista separada por vírgulas e selecione Testar seletor.",
+        "Consulte os Elementos correspondentes pela ordem do documento. Em Relatório JSON, use Copiar ou Transferir para guardar o resultado."
+      ],
+      "faq": [
+        {
+          "question": "Por que motivo um seletor válido não encontra elementos?",
+          "answer": "A pesquisa é feita no fragmento analisado. Verifique se contém os elementos esperados e os seus antepassados. Estados como foco e passagem do ponteiro não existem no fragmento. Pseudoelementos como ::before não fazem parte do DOM."
+        },
+        {
+          "question": "Como é processado o HTML?",
+          "answer": "O navegador analisa o HTML num modelo inerte e pode completar o código, por exemplo adicionando um tbody a uma tabela. Os scripts não são executados e os recursos incorporados não são carregados."
+        },
+        {
+          "question": "O que contém o relatório JSON?",
+          "answer": "Inclui o seletor introduzido, o total de correspondências e os detalhes das primeiras 500, pela ordem do documento. Os IDs, os atributos class e os textos longos são abreviados. Cada elemento é contado uma vez, mesmo que corresponda a vários seletores."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "Fragmento HTML",
+    "selector": "Seletor CSS",
+    "htmlHint": "Cole até {htmlLimit} unidades de código UTF-16 de HTML.",
+    "selectorHint": "Introduza um seletor como .tasks > li ou uma lista separada por vírgulas, até {selectorLimit} unidades de código UTF-16.",
+    "test": "Testar seletor",
+    "waiting": "Execute um teste para ver os elementos correspondentes.",
+    "summary": "Correspondências: {count}",
+    "matches": "Elementos correspondentes",
+    "truncated": "São apresentados os detalhes das primeiras {limit} correspondências. O total inclui todas.",
+    "report": "Relatório JSON",
+    "errors": {
+      "htmlRequired": "Introduza um fragmento HTML.",
+      "htmlTooLong": "O fragmento HTML excede {htmlLimit} unidades de código UTF-16.",
+      "selectorRequired": "Introduza um seletor CSS.",
+      "selectorTooLong": "O seletor excede {selectorLimit} unidades de código UTF-16.",
+      "invalidSelector": "O navegador não conseguiu interpretar este seletor. Verifique a sintaxe e a compatibilidade."
+    }
+  }
+}

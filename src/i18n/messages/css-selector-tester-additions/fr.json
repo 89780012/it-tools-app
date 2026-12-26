@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "Testeur de sélecteurs CSS",
+      "description": "Testez un sélecteur CSS sur un fragment HTML et examinez les éléments trouvés.",
+      "meta": {
+        "title": "Testeur de sélecteurs CSS pour fragments HTML",
+        "description": "Collez du HTML et un sélecteur CSS. Vérifiez les balises, identifiants, classes et textes dans l’ordre du document, puis exportez le rapport JSON.",
+        "keywords": "testeur de sélecteurs CSS, sélecteur HTML, correspondances CSS, querySelectorAll, requête DOM"
+      },
+      "introduction": "Vérifiez les nœuds ciblés par un sélecteur avant de l’utiliser dans une feuille de style ou une requête DOM. Un extrait de composant suffit pour vérifier les relations parent-enfant, les filtres d’attribut et les exclusions.",
+      "usage": [
+        "Collez le balisage dans Fragment HTML ou choisissez Charger un exemple pour essayer la liste fournie.",
+        "Dans Sélecteur CSS, saisissez un sélecteur ou une liste séparée par des virgules, puis choisissez Tester le sélecteur.",
+        "Parcourez les Éléments correspondants dans l’ordre du document. Dans Rapport JSON, utilisez Copier ou Télécharger pour enregistrer le résultat."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi un sélecteur valide ne trouve-t-il aucun élément ?",
+          "answer": "La recherche porte sur le fragment analysé. Vérifiez qu’il contient les éléments attendus et leurs ancêtres. Le focus et le survol ne sont pas disponibles dans le fragment. Les pseudo-éléments comme ::before ne font pas partie du DOM."
+        },
+        {
+          "question": "Comment le HTML est-il traité ?",
+          "answer": "Le navigateur l’analyse dans un modèle inerte et peut compléter le balisage, par exemple en insérant un tbody dans un tableau. Les scripts ne s’exécutent pas et les ressources intégrées ne se chargent pas."
+        },
+        {
+          "question": "Que contient le rapport JSON ?",
+          "answer": "Il comprend le sélecteur saisi, le nombre total de correspondances et les détails des 500 premières, dans l’ordre du document. Les identifiants, attributs class et textes longs sont raccourcis. Un élément correspondant à plusieurs sélecteurs n’est compté qu’une fois."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "Fragment HTML",
+    "selector": "Sélecteur CSS",
+    "htmlHint": "Collez jusqu’à {htmlLimit} unités de code UTF-16 de HTML.",
+    "selectorHint": "Saisissez un sélecteur comme .tasks > li ou une liste séparée par des virgules, dans la limite de {selectorLimit} unités de code UTF-16.",
+    "test": "Tester le sélecteur",
+    "waiting": "Lancez un test pour voir les éléments correspondants.",
+    "summary": "Nombre de correspondances : {count}",
+    "matches": "Éléments correspondants",
+    "truncated": "Seules les {limit} premières correspondances sont détaillées. Le total les comprend toutes.",
+    "report": "Rapport JSON",
+    "errors": {
+      "htmlRequired": "Saisissez un fragment HTML.",
+      "htmlTooLong": "Le fragment HTML dépasse {htmlLimit} unités de code UTF-16.",
+      "selectorRequired": "Saisissez un sélecteur CSS.",
+      "selectorTooLong": "Le sélecteur dépasse {selectorLimit} unités de code UTF-16.",
+      "invalidSelector": "Le navigateur n’a pas pu analyser ce sélecteur. Vérifiez sa syntaxe et sa compatibilité."
+    }
+  }
+}

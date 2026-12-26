@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "CSS 选择器测试器",
+      "description": "在 HTML 片段中测试 CSS 选择器，查看匹配到的元素。",
+      "meta": {
+        "title": "CSS 选择器测试器｜检查 HTML 元素匹配",
+        "description": "粘贴 HTML 片段和 CSS 选择器，按文档顺序查看匹配元素的标签、ID、类名和文本，并复制或下载 JSON 报告。",
+        "keywords": "CSS 选择器测试, HTML 元素匹配, querySelectorAll, CSS 选择器列表, DOM 查询"
+      },
+      "introduction": "在把选择器用于样式表或 DOM 查询前，先确认它会选中哪些节点。可以从组件中截取一小段 HTML，检查子级关系、属性条件和排除条件。",
+      "usage": [
+        "把标记粘贴到「HTML 片段」，或点击「载入示例」试用示例列表。",
+        "在「CSS 选择器」中输入单个选择器或逗号分隔的列表，再点击「测试选择器」。",
+        "在「匹配元素」中按文档顺序查看结果，通过「JSON 报告」下方的「复制」或「下载」保存结果。"
+      ],
+      "faq": [
+        {
+          "question": "为什么有效的选择器会返回零个匹配？",
+          "answer": "工具只搜索解析后的片段。请确认其中包含预期的元素及其祖先元素。片段中没有焦点、悬停等交互状态，::before 等伪元素也不是 DOM 元素。"
+        },
+        {
+          "question": "工具如何处理 HTML？",
+          "answer": "浏览器将内容解析为惰性模板，并可能补全不完整的标记，例如为表格添加 tbody。脚本不会执行，片段引用的资源也不会加载。"
+        },
+        {
+          "question": "JSON 报告包含哪些内容？",
+          "answer": "报告包含输入的选择器、匹配总数，以及按文档顺序排列的前 500 个匹配元素的详情。较长的 ID、class 属性和文本会截短。同一个元素即使匹配多个选择器也只计一次。"
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "HTML 片段",
+    "selector": "CSS 选择器",
+    "htmlHint": "可粘贴最多 {htmlLimit} 个 UTF-16 代码单元的标记。",
+    "selectorHint": "输入 .tasks > li 之类的选择器，或输入逗号分隔的列表，最多 {selectorLimit} 个 UTF-16 代码单元。",
+    "test": "测试选择器",
+    "waiting": "运行测试后即可查看匹配元素。",
+    "summary": "匹配元素数：{count}",
+    "matches": "匹配元素",
+    "truncated": "仅列出前 {limit} 个匹配元素的详情，总数包含全部匹配。",
+    "report": "JSON 报告",
+    "errors": {
+      "htmlRequired": "请输入 HTML 片段。",
+      "htmlTooLong": "HTML 片段超过 {htmlLimit} 个 UTF-16 代码单元。",
+      "selectorRequired": "请输入 CSS 选择器。",
+      "selectorTooLong": "选择器超过 {selectorLimit} 个 UTF-16 代码单元。",
+      "invalidSelector": "浏览器无法解析此选择器。请检查语法以及浏览器是否支持。"
+    }
+  }
+}

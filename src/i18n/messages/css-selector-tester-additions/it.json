@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "Tester di selettori CSS",
+      "description": "Prova un selettore CSS su un frammento HTML e controlla gli elementi corrispondenti.",
+      "meta": {
+        "title": "Tester di selettori CSS per frammenti HTML",
+        "description": "Incolla HTML e un selettore CSS. Esamina tag, ID, classi e testo nell’ordine del documento, poi copia o scarica il rapporto JSON.",
+        "keywords": "tester di selettori CSS, selettore HTML, corrispondenze CSS, querySelectorAll, ricerca nel DOM"
+      },
+      "introduction": "Verifica quali nodi seleziona una regola prima di usarla in un foglio di stile o in una ricerca nel DOM. Prova con un estratto di un componente per controllare le relazioni tra elementi, i filtri sugli attributi e le esclusioni.",
+      "usage": [
+        "Incolla il codice in Frammento HTML o scegli Carica esempio per provare l’elenco di esempio.",
+        "In Selettore CSS, inserisci un selettore o un elenco separato da virgole e scegli Prova selettore.",
+        "Controlla gli Elementi corrispondenti nell’ordine del documento. In Rapporto JSON, usa Copia o Scarica per salvare il risultato."
+      ],
+      "faq": [
+        {
+          "question": "Perché un selettore valido non trova alcun elemento?",
+          "answer": "La ricerca riguarda il frammento analizzato. Verifica che contenga gli elementi attesi e i relativi antenati. Nel frammento non ci sono stati come il focus o il passaggio del puntatore. Gli pseudo-elementi come ::before non fanno parte del DOM."
+        },
+        {
+          "question": "Come viene elaborato l’HTML?",
+          "answer": "Il browser lo analizza in un modello inerte e può completare il codice, ad esempio aggiungendo un tbody a una tabella. Gli script non vengono eseguiti e le risorse incorporate non vengono caricate."
+        },
+        {
+          "question": "Che cosa contiene il rapporto JSON?",
+          "answer": "Include il selettore inserito, il numero totale di corrispondenze e i dettagli delle prime 500, nell’ordine del documento. Gli ID, gli attributi class e i testi lunghi vengono abbreviati. Un elemento che soddisfa più selettori viene contato una sola volta."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "Frammento HTML",
+    "selector": "Selettore CSS",
+    "htmlHint": "Incolla fino a {htmlLimit} unità di codice UTF-16 di HTML.",
+    "selectorHint": "Inserisci un selettore come .tasks > li o un elenco separato da virgole, fino a {selectorLimit} unità di codice UTF-16.",
+    "test": "Prova selettore",
+    "waiting": "Esegui una prova per vedere quali elementi corrispondono.",
+    "summary": "Corrispondenze: {count}",
+    "matches": "Elementi corrispondenti",
+    "truncated": "Sono mostrati i dettagli delle prime {limit} corrispondenze. Il totale le include tutte.",
+    "report": "Rapporto JSON",
+    "errors": {
+      "htmlRequired": "Inserisci un frammento HTML.",
+      "htmlTooLong": "Il frammento HTML supera {htmlLimit} unità di codice UTF-16.",
+      "selectorRequired": "Inserisci un selettore CSS.",
+      "selectorTooLong": "Il selettore supera {selectorLimit} unità di codice UTF-16.",
+      "invalidSelector": "Il browser non riesce a interpretare questo selettore. Controlla la sintassi e la compatibilità."
+    }
+  }
+}

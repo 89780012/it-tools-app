@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "CSS 선택자 테스터",
+      "description": "HTML 조각에 CSS 선택자를 적용하고 일치하는 요소를 확인합니다.",
+      "meta": {
+        "title": "CSS 선택자 테스터 | HTML 조각 검사",
+        "description": "HTML과 CSS 선택자를 붙여 넣고 일치하는 태그, ID, 클래스, 텍스트를 문서 순서대로 확인하세요. JSON 보고서를 복사하거나 다운로드할 수 있습니다.",
+        "keywords": "CSS 선택자 테스트, HTML 요소 찾기, 선택자 목록, querySelectorAll, DOM 검색"
+      },
+      "introduction": "스타일시트나 DOM 검색에 적용하기 전에 선택자가 어떤 노드를 찾는지 확인할 수 있습니다. 컴포넌트의 짧은 HTML 조각으로 자식 관계, 속성 필터, 제외 조건을 점검하세요.",
+      "usage": [
+        "‘HTML 조각’에 마크업을 붙여 넣거나 ‘예제 불러오기’를 선택해 예제 목록을 사용하세요.",
+        "‘CSS 선택자’에 선택자 하나 또는 쉼표로 구분한 목록을 입력한 후 ‘선택자 테스트’를 선택하세요.",
+        "‘일치하는 요소’를 문서 순서대로 확인하세요. ‘JSON 보고서’ 아래의 ‘복사’ 또는 ‘다운로드’로 결과를 저장할 수 있습니다."
+      ],
+      "faq": [
+        {
+          "question": "유효한 선택자인데 결과가 0개인 이유는 무엇인가요?",
+          "answer": "검색 범위는 파싱된 HTML 조각입니다. 원하는 요소와 그 조상 요소가 조각에 들어 있는지 확인하세요. 조각에는 포커스나 마우스 오버 상태가 없고, ::before 같은 가상 요소는 DOM 요소가 아닙니다."
+        },
+        {
+          "question": "HTML은 어떻게 처리하나요?",
+          "answer": "브라우저는 HTML을 비활성 템플릿으로 파싱합니다. 표에 tbody를 추가하는 등 불완전한 마크업을 보완할 수 있습니다. 스크립트는 실행하지 않으며 포함된 리소스도 불러오지 않습니다."
+        },
+        {
+          "question": "JSON 보고서에는 무엇이 들어 있나요?",
+          "answer": "입력한 선택자, 전체 일치 개수, 문서 순서로 처음 500개 요소의 상세 정보가 포함됩니다. 긴 ID, class 속성, 텍스트는 줄여 표시합니다. 여러 선택자와 일치하는 요소도 한 번만 집계합니다."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "HTML 조각",
+    "selector": "CSS 선택자",
+    "htmlHint": "UTF-16 코드 단위로 최대 {htmlLimit}개까지 붙여 넣을 수 있습니다.",
+    "selectorHint": ".tasks > li와 같은 선택자나 쉼표로 구분한 목록을 입력하세요. 최대 {selectorLimit} UTF-16 코드 단위까지 입력할 수 있습니다.",
+    "test": "선택자 테스트",
+    "waiting": "테스트를 실행하면 일치하는 요소가 표시됩니다.",
+    "summary": "일치 개수: {count}",
+    "matches": "일치하는 요소",
+    "truncated": "처음 {limit}개의 상세 정보를 표시합니다. 전체 개수에는 모든 일치 항목이 포함됩니다.",
+    "report": "JSON 보고서",
+    "errors": {
+      "htmlRequired": "HTML 조각을 입력하세요.",
+      "htmlTooLong": "HTML 조각이 {htmlLimit} UTF-16 코드 단위를 초과합니다.",
+      "selectorRequired": "CSS 선택자를 입력하세요.",
+      "selectorTooLong": "선택자가 {selectorLimit} UTF-16 코드 단위를 초과합니다.",
+      "invalidSelector": "브라우저가 이 선택자를 해석하지 못했습니다. 문법과 브라우저 지원 여부를 확인하세요."
+    }
+  }
+}

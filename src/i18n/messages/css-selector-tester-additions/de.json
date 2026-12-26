@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "CSS-Selektor-Tester",
+      "description": "CSS-Selektoren an einem HTML-Fragment testen und die gefundenen Elemente prüfen.",
+      "meta": {
+        "title": "CSS-Selektor-Tester für HTML-Fragmente",
+        "description": "HTML und einen CSS-Selektor eingeben. Tag-Namen, IDs, Klassen und Text der Treffer in Dokumentreihenfolge ansehen und den JSON-Bericht exportieren.",
+        "keywords": "CSS-Selektor testen, Selektorprüfung, HTML-Elemente finden, querySelectorAll, DOM-Abfrage"
+      },
+      "introduction": "Prüfen Sie vor dem Einsatz in einem Stylesheet oder einer DOM-Abfrage, welche Knoten ein Selektor auswählt. Testen Sie Kindkombinatoren, Attributfilter und Ausschlüsse an einem Ausschnitt Ihrer Komponente.",
+      "usage": [
+        "Fügen Sie das Markup unter HTML-Fragment ein oder wählen Sie Beispiel laden, um eine Liste auszuprobieren.",
+        "Geben Sie unter CSS-Selektor einen Selektor oder eine kommagetrennte Liste ein und wählen Sie Selektor testen.",
+        "Prüfen Sie die Passenden Elemente in Dokumentreihenfolge. Speichern Sie das Ergebnis unter JSON-Bericht mit Kopieren oder Herunterladen."
+      ],
+      "faq": [
+        {
+          "question": "Warum findet ein gültiger Selektor keine Treffer?",
+          "answer": "Die Suche beschränkt sich auf das geparste Fragment. Es muss die gesuchten Elemente und ihre Vorfahren enthalten. Zustände wie Fokus oder Mauszeigerkontakt fehlen dort. Pseudoelemente wie ::before gehören nicht zum DOM."
+        },
+        {
+          "question": "Wie wird das HTML verarbeitet?",
+          "answer": "Der Browser parst es in einer inaktiven Vorlage und kann unvollständiges Markup ergänzen, etwa ein tbody in einer Tabelle. Skripte werden nicht ausgeführt und eingebettete Ressourcen werden nicht geladen."
+        },
+        {
+          "question": "Was enthält der JSON-Bericht?",
+          "answer": "Er enthält den eingegebenen Selektor, die Gesamtzahl der Treffer und Details zu den ersten 500 in Dokumentreihenfolge. Lange IDs, class-Attribute und Texte werden gekürzt. Jedes Element zählt einmal, auch wenn mehrere Selektoren passen."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "HTML-Fragment",
+    "selector": "CSS-Selektor",
+    "htmlHint": "Fügen Sie bis zu {htmlLimit} UTF-16-Codeeinheiten HTML ein.",
+    "selectorHint": "Geben Sie einen Selektor wie .tasks > li oder eine kommagetrennte Liste mit bis zu {selectorLimit} UTF-16-Codeeinheiten ein.",
+    "test": "Selektor testen",
+    "waiting": "Starten Sie einen Test, um die passenden Elemente zu sehen.",
+    "summary": "Anzahl der Treffer: {count}",
+    "matches": "Passende Elemente",
+    "truncated": "Es werden Details zu den ersten {limit} Treffern angezeigt. Die Gesamtzahl umfasst alle Treffer.",
+    "report": "JSON-Bericht",
+    "errors": {
+      "htmlRequired": "Geben Sie ein HTML-Fragment ein.",
+      "htmlTooLong": "Das HTML-Fragment überschreitet {htmlLimit} UTF-16-Codeeinheiten.",
+      "selectorRequired": "Geben Sie einen CSS-Selektor ein.",
+      "selectorTooLong": "Der Selektor überschreitet {selectorLimit} UTF-16-Codeeinheiten.",
+      "invalidSelector": "Der Browser konnte diesen Selektor nicht parsen. Prüfen Sie die Syntax und die Browserunterstützung."
+    }
+  }
+}

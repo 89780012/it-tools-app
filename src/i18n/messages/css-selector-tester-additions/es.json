@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "css-selector-tester": {
+      "name": "Probador de selectores CSS",
+      "description": "Prueba un selector CSS en un fragmento HTML y revisa los elementos que coinciden.",
+      "meta": {
+        "title": "Probador de selectores CSS para fragmentos HTML",
+        "description": "Pega HTML y un selector CSS. Consulta las etiquetas, los ID, las clases y el texto en orden de aparición y descarga o copia el informe JSON.",
+        "keywords": "probador de selectores CSS, selectores HTML, coincidencias CSS, querySelectorAll, consulta DOM"
+      },
+      "introduction": "Comprueba qué nodos selecciona una regla antes de usarla en una hoja de estilos o en una consulta al DOM. Prueba un fragmento de un componente para verificar relaciones entre elementos, filtros de atributos y exclusiones.",
+      "usage": [
+        "Pega el código en Fragmento HTML o selecciona Cargar ejemplo para probar con una lista.",
+        "Introduce un Selector CSS o una lista separada por comas y pulsa Probar selector.",
+        "Revisa Elementos coincidentes en el orden del documento. Usa Copiar o Descargar en Informe JSON para guardar el resultado."
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué un selector válido no encuentra ningún elemento?",
+          "answer": "La búsqueda se limita al fragmento analizado. Comprueba que incluya los elementos esperados y sus antecesores. El fragmento carece de estados como el foco o el paso del puntero. Los pseudoelementos como ::before no forman parte del DOM."
+        },
+        {
+          "question": "¿Cómo se procesa el HTML?",
+          "answer": "El navegador lo analiza en una plantilla inerte y puede corregir el marcado incompleto, por ejemplo añadiendo un tbody dentro de una tabla. Los scripts no se ejecutan y los recursos incrustados no se cargan."
+        },
+        {
+          "question": "¿Qué contiene el informe JSON?",
+          "answer": "Incluye el selector introducido, el total de coincidencias y los detalles de las primeras 500 en el orden del documento. Los ID, los atributos class y el texto largos se acortan. Cada elemento se cuenta una sola vez aunque coincida con varios selectores."
+        }
+      ]
+    }
+  },
+  "cssSelectorTester": {
+    "html": "Fragmento HTML",
+    "selector": "Selector CSS",
+    "htmlHint": "Pega hasta {htmlLimit} unidades de código UTF-16 de HTML.",
+    "selectorHint": "Escribe un selector como .tasks > li o una lista separada por comas, con un máximo de {selectorLimit} unidades de código UTF-16.",
+    "test": "Probar selector",
+    "waiting": "Ejecuta una prueba para ver qué elementos coinciden.",
+    "summary": "Coincidencias: {count}",
+    "matches": "Elementos coincidentes",
+    "truncated": "Se muestran los detalles de las primeras {limit} coincidencias. El total incluye todas.",
+    "report": "Informe JSON",
+    "errors": {
+      "htmlRequired": "Introduce un fragmento HTML.",
+      "htmlTooLong": "El fragmento HTML supera las {htmlLimit} unidades de código UTF-16.",
+      "selectorRequired": "Introduce un selector CSS.",
+      "selectorTooLong": "El selector supera las {selectorLimit} unidades de código UTF-16.",
+      "invalidSelector": "El navegador no ha podido interpretar el selector. Revisa la sintaxis y la compatibilidad."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'css-selector-tester': 'CSS selector tester querySelectorAll DOM selector matcher HTML snippets 选择器匹配 元素匹配 测试 CSS 选择器',
   'proportion-confidence-interval-calculator': 'binomial proportion Wilson score conversion rate pass rate 二项比例 转化率 合格率 置信区间',
   'markdown-toc-generator': 'markdown toc README toc table of contents heading anchors section navigation Markdown 目录 文档目录 标题锚点 章节导航',
   'proportional-allocation-calculator': 'largest remainder hamilton method integer split budget cents allocate units apportionment quota weighted distribution 最大余数法 预算分摊 分摊金额 分配整数 按比例分配 配额分配',
@@ -237,6 +238,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['css-selector-tester', 'css-formatter', 'css-grid-areas-generator', 'css-flexbox-generator'],
   ['proportion-confidence-interval-calculator', 'ab-test-sample-size-calculator', 'descriptive-statistics', 'confusion-matrix-calculator'],
   ['robots-txt-tester', 'xml-sitemap-inspector', 'url-query-inspector', 'url-parser'],
   ['xml-sitemap-inspector', 'xml-formatter', 'url-parser'],
