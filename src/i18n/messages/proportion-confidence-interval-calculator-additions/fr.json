@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "proportion-confidence-interval-calculator": {
+      "name": "Calculateur d’intervalle de confiance pour une proportion",
+      "description": "Estimez un intervalle de confiance de Wilson à partir du nombre de succès et du nombre total d’essais.",
+      "meta": {
+        "title": "Intervalle de confiance d’une proportion | Méthode de Wilson",
+        "description": "Calculez l’intervalle bilatéral de Wilson au niveau de confiance de 90 %, 95 % ou 99 %. Consultez les bornes et exportez le résultat au format JSON.",
+        "keywords": "intervalle de confiance d’une proportion, proportion binomiale, intervalle de Wilson, taux de conversion, taux de réussite"
+      },
+      "introduction": "Évaluez l’incertitude d’échantillonnage d’un taux de conversion, d’un taux de conformité en contrôle qualité ou de la part des réponses à un sondage. Utilisez les effectifs d’un seul échantillon, où chaque observation correspond à l’un de deux résultats possibles.",
+      "usage": [
+        "Renseignez Nombre de succès et Nombre total d’essais ou choisissez Charger un exemple pour essayer avec 42 succès sur 100 essais.",
+        "Choisissez le Niveau de confiance, puis sélectionnez Calculer l’intervalle. Consultez la proportion observée et les bornes inférieure et supérieure.",
+        "Sous Rapport JSON, choisissez Copier ou Télécharger pour exporter les effectifs, le niveau de confiance et les bornes."
+      ],
+      "faq": [
+        {
+          "question": "Peut-on calculer un intervalle avec zéro succès ou uniquement des succès ?",
+          "answer": "Oui. Avec zéro succès, la borne inférieure vaut 0 %. Si tous les essais réussissent, la borne supérieure vaut 100 %. L’autre borne reflète l’incertitude qui subsiste dans un échantillon fini."
+        },
+        {
+          "question": "Comment interpréter un niveau de confiance de 95 % ?",
+          "answer": "Si l’on prélevait plusieurs fois des échantillons indépendants dans les mêmes conditions, environ 95 % des intervalles ainsi calculés contiendraient la proportion réelle. La méthode suppose des essais indépendants avec une probabilité de succès constante."
+        },
+        {
+          "question": "Pourquoi le rapport JSON affiche-t-il 0.42 pour 42 % ?",
+          "answer": "Dans le rapport JSON, la proportion observée et les deux bornes sont exprimées sur une échelle de 0 à 1 pour être utilisées directement dans les calculs. Le niveau de confiance est enregistré en pourcentage, par exemple 95."
+        }
+      ]
+    }
+  },
+  "proportionInterval": {
+    "successes": "Nombre de succès",
+    "trials": "Nombre total d’essais",
+    "confidence": "Niveau de confiance",
+    "hint": "Saisissez des nombres entiers sans séparateur de milliers. Le nombre total d’essais peut atteindre {limit}.",
+    "calculate": "Calculer l’intervalle",
+    "waiting": "Calculez un intervalle pour afficher la proportion observée et ses bornes.",
+    "summary": "Intervalle bilatéral de Wilson au niveau de confiance de {confidence}",
+    "observed": "Proportion observée",
+    "lowerBound": "Borne inférieure",
+    "upperBound": "Borne supérieure",
+    "report": "Rapport JSON",
+    "errors": {
+      "invalidSuccesses": "Saisissez un nombre entier de succès compris entre 0 et {limit}.",
+      "invalidTrials": "Saisissez un nombre entier d’essais compris entre 1 et {limit}.",
+      "tooManySuccesses": "Le nombre de succès ne peut pas dépasser le nombre total d’essais."
+    }
+  }
+}

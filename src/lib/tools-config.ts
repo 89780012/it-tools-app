@@ -108,6 +108,7 @@ export const toolsConfig: ToolCategory[] = [
     ['pairwise-test-generator', 'table'],
     ['resistor-network-calculator', 'hash'],
     ['proportional-allocation-calculator', 'table'],
+    ['proportion-confidence-interval-calculator', 'table'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

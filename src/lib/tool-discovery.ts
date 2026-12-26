@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'proportion-confidence-interval-calculator': 'binomial proportion Wilson score conversion rate pass rate 二项比例 转化率 合格率 置信区间',
   'markdown-toc-generator': 'markdown toc README toc table of contents heading anchors section navigation Markdown 目录 文档目录 标题锚点 章节导航',
   'proportional-allocation-calculator': 'largest remainder hamilton method integer split budget cents allocate units apportionment quota weighted distribution 最大余数法 预算分摊 分摊金额 分配整数 按比例分配 配额分配',
   'timesheet-calculator': 'time card timecard work hours calculator timesheet shift hours overnight shift unpaid breaks clock in clock out 工时计算 打卡记录 考勤表 夜班工时 班次 时数',
@@ -236,6 +237,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['proportion-confidence-interval-calculator', 'ab-test-sample-size-calculator', 'descriptive-statistics', 'confusion-matrix-calculator'],
   ['robots-txt-tester', 'xml-sitemap-inspector', 'url-query-inspector', 'url-parser'],
   ['xml-sitemap-inspector', 'xml-formatter', 'url-parser'],
   ['rc-time-constant-calculator', 'voltage-divider-calculator', 'resistor-color-code-calculator'],

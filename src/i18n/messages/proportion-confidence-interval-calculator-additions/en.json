@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "proportion-confidence-interval-calculator": {
+      "name": "Proportion Confidence Interval Calculator",
+      "description": "Estimate a Wilson confidence interval for a proportion from the number of successes and total trials.",
+      "meta": {
+        "title": "Proportion Confidence Interval Calculator | Wilson Score",
+        "description": "Calculate a two-sided Wilson score interval from observed counts at 90%, 95% or 99% confidence. View the bounds and export the calculation as JSON.",
+        "keywords": "proportion confidence interval, binomial proportion, Wilson score interval, conversion rate confidence interval, success rate"
+      },
+      "introduction": "Quantify sampling uncertainty around a conversion rate, a quality inspection pass rate or a survey response share. Use counts from one sample in which each observation has one of two outcomes.",
+      "usage": [
+        "Enter the Number of successes and Total trials, or select Load example to try 42 successes in 100 trials.",
+        "Choose a Confidence level and select Calculate interval. Review the observed proportion and the lower and upper bounds.",
+        "Under JSON report, use Copy or Download to export the counts, confidence level and bounds."
+      ],
+      "faq": [
+        {
+          "question": "Can I calculate an interval with zero or all successes?",
+          "answer": "Yes. With zero successes the lower bound is 0%. When every trial succeeds the upper bound is 100%. In both cases the other bound shows the uncertainty still present in a finite sample."
+        },
+        {
+          "question": "What does 95% confidence mean?",
+          "answer": "If you repeatedly took comparable independent samples and calculated an interval each time, approximately 95% of those intervals would contain the true proportion. The method assumes independent trials with the same underlying success probability."
+        },
+        {
+          "question": "Why does the JSON report show 0.42 for 42%?",
+          "answer": "The observed proportion and both bounds use a 0–1 scale in JSON so you can use them directly in calculations. The confidence level is stored as a percentage, such as 95."
+        }
+      ]
+    }
+  },
+  "proportionInterval": {
+    "successes": "Number of successes",
+    "trials": "Total trials",
+    "confidence": "Confidence level",
+    "hint": "Enter whole numbers without digit separators. Total trials can be at most {limit}.",
+    "calculate": "Calculate interval",
+    "waiting": "Calculate an interval to see the observed proportion and its bounds.",
+    "summary": "Two-sided Wilson score interval at {confidence} confidence",
+    "observed": "Observed proportion",
+    "lowerBound": "Lower bound",
+    "upperBound": "Upper bound",
+    "report": "JSON report",
+    "errors": {
+      "invalidSuccesses": "Enter a whole number of successes from 0 to {limit}.",
+      "invalidTrials": "Enter a whole number of trials from 1 to {limit}.",
+      "tooManySuccesses": "The number of successes must be at most the total number of trials."
+    }
+  }
+}

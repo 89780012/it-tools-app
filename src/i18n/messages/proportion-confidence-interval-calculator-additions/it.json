@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "proportion-confidence-interval-calculator": {
+      "name": "Calcolatore dell’intervallo di confidenza per una proporzione",
+      "description": "Stima l’intervallo di confidenza di Wilson dal numero di successi e dal totale delle prove.",
+      "meta": {
+        "title": "Intervallo di confidenza di una proporzione | Metodo di Wilson",
+        "description": "Calcola l’intervallo bilaterale di Wilson con un livello di confidenza del 90%, 95% o 99%. Visualizza i limiti ed esporta il risultato in JSON.",
+        "keywords": "intervallo di confidenza per una proporzione, proporzione binomiale, intervallo di Wilson, tasso di conversione, tasso di successo"
+      },
+      "introduction": "Misura l’incertezza campionaria di un tasso di conversione, della quota di prodotti che superano un controllo qualità o di una percentuale di risposte a un sondaggio. Usa i conteggi di un unico campione in cui ogni osservazione ha uno di due esiti possibili.",
+      "usage": [
+        "Compila Numero di successi e Totale delle prove oppure seleziona Carica esempio per provare con 42 successi su 100 prove.",
+        "Scegli il Livello di confidenza e seleziona Calcola intervallo. Controlla la proporzione osservata e i limiti inferiore e superiore.",
+        "In Rapporto JSON, usa Copia o Scarica per esportare i conteggi, il livello di confidenza e i limiti."
+      ],
+      "faq": [
+        {
+          "question": "Posso calcolare l’intervallo se nessuna prova o tutte le prove hanno successo?",
+          "answer": "Sì. Con zero successi, il limite inferiore è 0%. Se tutte le prove hanno successo, il limite superiore è 100%. L’altro limite riflette l’incertezza residua in un campione finito."
+        },
+        {
+          "question": "Cosa significa un livello di confidenza del 95%?",
+          "answer": "Se si ripetesse il calcolo su campioni indipendenti raccolti nelle stesse condizioni, circa il 95% degli intervalli conterrebbe la proporzione reale. Il metodo presuppone prove indipendenti con la stessa probabilità di successo."
+        },
+        {
+          "question": "Perché il rapporto JSON mostra 0.42 per il 42%?",
+          "answer": "In JSON, la proporzione osservata e i due limiti sono espressi su una scala da 0 a 1, per poterli usare direttamente nei calcoli. Il livello di confidenza è salvato come percentuale, ad esempio 95."
+        }
+      ]
+    }
+  },
+  "proportionInterval": {
+    "successes": "Numero di successi",
+    "trials": "Totale delle prove",
+    "confidence": "Livello di confidenza",
+    "hint": "Inserisci numeri interi senza separatori delle migliaia. Il totale può arrivare a {limit} prove.",
+    "calculate": "Calcola intervallo",
+    "waiting": "Calcola l’intervallo per visualizzare la proporzione osservata e i suoi limiti.",
+    "summary": "Intervallo bilaterale di Wilson con livello di confidenza del {confidence}",
+    "observed": "Proporzione osservata",
+    "lowerBound": "Limite inferiore",
+    "upperBound": "Limite superiore",
+    "report": "Rapporto JSON",
+    "errors": {
+      "invalidSuccesses": "Inserisci un numero intero di successi da 0 a {limit}.",
+      "invalidTrials": "Inserisci un numero intero di prove da 1 a {limit}.",
+      "tooManySuccesses": "Il numero di successi non può superare il totale delle prove."
+    }
+  }
+}

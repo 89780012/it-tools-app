@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "proportion-confidence-interval-calculator": {
+      "name": "Calculadora de intervalos de confianza para proporciones",
+      "description": "Estima un intervalo de confianza de Wilson a partir del número de éxitos y del total de ensayos.",
+      "meta": {
+        "title": "Intervalo de confianza para una proporción | Método de Wilson",
+        "description": "Calcula el intervalo bilateral de Wilson con un nivel de confianza del 90 %, 95 % o 99 %. Consulta los límites y exporta el cálculo en JSON.",
+        "keywords": "intervalo de confianza para una proporción, proporción binomial, intervalo de Wilson, tasa de conversión, tasa de éxito"
+      },
+      "introduction": "Mide la incertidumbre muestral de una tasa de conversión, del porcentaje de productos que pasan un control o de la proporción de respuestas a una encuesta. Usa los recuentos de una sola muestra en la que cada observación tenga uno de dos resultados posibles.",
+      "usage": [
+        "Introduce el Número de éxitos y el Total de ensayos, o pulsa Cargar ejemplo para probar con 42 éxitos de 100 ensayos.",
+        "Elige el Nivel de confianza y pulsa Calcular intervalo. Consulta la proporción observada y los límites inferior y superior.",
+        "En Informe JSON, usa Copiar o Descargar para exportar los recuentos, el nivel de confianza y los límites."
+      ],
+      "faq": [
+        {
+          "question": "¿Se puede calcular el intervalo si no hay ningún éxito o si todos los ensayos son exitosos?",
+          "answer": "Sí. Con cero éxitos, el límite inferior es del 0 %. Si todos los ensayos tienen éxito, el límite superior es del 100 %. El otro límite sigue reflejando la incertidumbre de una muestra finita."
+        },
+        {
+          "question": "¿Qué significa un nivel de confianza del 95 %?",
+          "answer": "Si se tomaran repetidamente muestras independientes en condiciones comparables, aproximadamente el 95 % de los intervalos calculados contendrían la proporción real. El método supone que los ensayos son independientes y que la probabilidad de éxito es la misma en todos."
+        },
+        {
+          "question": "¿Por qué el informe JSON muestra 0.42 cuando la página indica 42 %?",
+          "answer": "En JSON, la proporción observada y ambos límites se expresan en una escala de 0 a 1 para facilitar su uso en cálculos. El nivel de confianza se guarda como porcentaje, por ejemplo 95."
+        }
+      ]
+    }
+  },
+  "proportionInterval": {
+    "successes": "Número de éxitos",
+    "trials": "Total de ensayos",
+    "confidence": "Nivel de confianza",
+    "hint": "Introduce números enteros sin separadores de miles. El total de ensayos admite hasta {limit}.",
+    "calculate": "Calcular intervalo",
+    "waiting": "Calcula el intervalo para ver la proporción observada y sus límites.",
+    "summary": "Intervalo bilateral de Wilson con un nivel de confianza del {confidence}",
+    "observed": "Proporción observada",
+    "lowerBound": "Límite inferior",
+    "upperBound": "Límite superior",
+    "report": "Informe JSON",
+    "errors": {
+      "invalidSuccesses": "Introduce un número entero de éxitos entre 0 y {limit}.",
+      "invalidTrials": "Introduce un total de ensayos entero entre 1 y {limit}.",
+      "tooManySuccesses": "El número de éxitos no puede superar el total de ensayos."
+    }
+  }
+}

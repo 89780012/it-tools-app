@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "proportion-confidence-interval-calculator": {
+      "name": "Konfidenzintervall-Rechner für Anteilswerte",
+      "description": "Berechne ein Wilson-Konfidenzintervall aus der Zahl der Erfolge und der Gesamtzahl der Versuche.",
+      "meta": {
+        "title": "Konfidenzintervall für Anteilswerte berechnen | Wilson-Methode",
+        "description": "Berechne aus beobachteten Häufigkeiten ein zweiseitiges Wilson-Intervall mit 90 %, 95 % oder 99 % Konfidenz. Prüfe die Grenzen und exportiere den JSON-Bericht.",
+        "keywords": "Konfidenzintervall für Anteile, binomialer Anteilswert, Wilson-Intervall, Konversionsrate, Erfolgsquote"
+      },
+      "introduction": "Schätze die Stichprobenunsicherheit einer Konversionsrate, einer Bestehensquote bei der Qualitätskontrolle oder eines Antwortanteils in einer Umfrage. Verwende eine einzelne Stichprobe, bei der jede Beobachtung eindeutig einem von zwei Ergebnissen zugeordnet wird.",
+      "usage": [
+        "Gib Anzahl der Erfolge und Gesamtzahl der Versuche ein oder wähle Beispiel laden für 42 Erfolge bei 100 Versuchen.",
+        "Wähle das Konfidenzniveau und klicke auf Intervall berechnen. Prüfe den beobachteten Anteil sowie die Unter- und Obergrenze.",
+        "Wähle unter JSON-Bericht die Option Kopieren oder Herunterladen, um Anzahlen, Konfidenzniveau und Grenzen zu exportieren."
+      ],
+      "faq": [
+        {
+          "question": "Kann ich das Intervall bei null oder ausschließlich erfolgreichen Versuchen berechnen?",
+          "answer": "Ja. Bei null Erfolgen liegt die Untergrenze bei 0 %. Sind alle Versuche erfolgreich, liegt die Obergrenze bei 100 %. Die jeweils andere Grenze zeigt die verbleibende Unsicherheit bei einer endlichen Stichprobe."
+        },
+        {
+          "question": "Was bedeutet ein Konfidenzniveau von 95 %?",
+          "answer": "Wenn du unter vergleichbaren Bedingungen wiederholt unabhängige Stichproben ziehst, enthalten etwa 95 % der so berechneten Intervalle den wahren Anteil. Die Methode setzt unabhängige Versuche mit gleicher Erfolgswahrscheinlichkeit voraus."
+        },
+        {
+          "question": "Warum steht im JSON-Bericht 0.42 für 42 %?",
+          "answer": "Der beobachtete Anteil und beide Intervallgrenzen stehen in JSON auf einer Skala von 0 bis 1 und können direkt für Berechnungen verwendet werden. Das Konfidenzniveau wird als Prozentzahl gespeichert, zum Beispiel 95."
+        }
+      ]
+    }
+  },
+  "proportionInterval": {
+    "successes": "Anzahl der Erfolge",
+    "trials": "Gesamtzahl der Versuche",
+    "confidence": "Konfidenzniveau",
+    "hint": "Gib ganze Zahlen ohne Tausendertrennzeichen ein. Bis zu {limit} Versuche sind möglich.",
+    "calculate": "Intervall berechnen",
+    "waiting": "Berechne ein Intervall, um den beobachteten Anteil und seine Grenzen anzuzeigen.",
+    "summary": "Zweiseitiges Wilson-Intervall bei {confidence} Konfidenz",
+    "observed": "Beobachteter Anteil",
+    "lowerBound": "Untergrenze",
+    "upperBound": "Obergrenze",
+    "report": "JSON-Bericht",
+    "errors": {
+      "invalidSuccesses": "Gib für die Erfolge eine ganze Zahl von 0 bis {limit} ein.",
+      "invalidTrials": "Gib für die Versuche eine ganze Zahl von 1 bis {limit} ein.",
+      "tooManySuccesses": "Die Anzahl der Erfolge darf die Gesamtzahl der Versuche nicht überschreiten."
+    }
+  }
+}

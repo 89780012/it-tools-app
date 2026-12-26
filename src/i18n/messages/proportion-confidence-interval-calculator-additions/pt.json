@@ -1,0 +1,51 @@
+{
+  "tools": {
+    "proportion-confidence-interval-calculator": {
+      "name": "Calculadora de intervalo de confiança para uma proporção",
+      "description": "Estime um intervalo de confiança de Wilson a partir do número de sucessos e do total de ensaios.",
+      "meta": {
+        "title": "Intervalo de confiança para proporções | Método de Wilson",
+        "description": "Calcule o intervalo bilateral de Wilson com 90%, 95% ou 99% de confiança. Consulte os limites e exporte o cálculo em JSON.",
+        "keywords": "intervalo de confiança para proporções, proporção binomial, intervalo de Wilson, taxa de conversão, taxa de sucesso"
+      },
+      "introduction": "Meça a incerteza amostral de uma taxa de conversão, da proporção de produtos aprovados numa inspeção ou da frequência de uma resposta num inquérito. Use as contagens de uma única amostra em que cada observação tem um de dois resultados possíveis.",
+      "usage": [
+        "Preencha Número de sucessos e Total de ensaios, ou selecione Carregar exemplo para testar com 42 sucessos em 100 ensaios.",
+        "Escolha o Nível de confiança e selecione Calcular intervalo. Consulte a proporção observada e os limites inferior e superior.",
+        "Em Relatório JSON, utilize Copiar ou Transferir para exportar as contagens, o nível de confiança e os limites."
+      ],
+      "faq": [
+        {
+          "question": "É possível calcular um intervalo com zero sucessos ou quando todos os ensaios têm sucesso?",
+          "answer": "Sim. Com zero sucessos, o limite inferior é 0%. Se todos os ensaios tiverem sucesso, o limite superior é 100%. O outro limite mostra a incerteza que permanece numa amostra finita."
+        },
+        {
+          "question": "O que significa um nível de confiança de 95%?",
+          "answer": "Se recolhesse repetidamente amostras independentes em condições semelhantes, cerca de 95% dos intervalos calculados conteriam a proporção verdadeira. O método pressupõe ensaios independentes com a mesma probabilidade de sucesso."
+        },
+        {
+          "question": "Porque é que o relatório JSON mostra 0.42 quando a página mostra 42%?",
+          "answer": "A proporção observada e os dois limites usam uma escala de 0 a 1 no JSON, para utilização direta em cálculos. O nível de confiança é guardado como percentagem, por exemplo 95."
+        }
+      ]
+    }
+  },
+  "proportionInterval": {
+    "successes": "Número de sucessos",
+    "trials": "Total de ensaios",
+    "confidence": "Nível de confiança",
+    "hint": "Introduza números inteiros sem separadores de milhares. O total pode chegar a {limit} ensaios.",
+    "calculate": "Calcular intervalo",
+    "waiting": "Calcule um intervalo para ver a proporção observada e os respetivos limites.",
+    "summary": "Intervalo bilateral de Wilson com {confidence} de confiança",
+    "observed": "Proporção observada",
+    "lowerBound": "Limite inferior",
+    "upperBound": "Limite superior",
+    "report": "Relatório JSON",
+    "errors": {
+      "invalidSuccesses": "Introduza um número inteiro de sucessos entre 0 e {limit}.",
+      "invalidTrials": "Introduza um número inteiro de ensaios entre 1 e {limit}.",
+      "tooManySuccesses": "O número de sucessos não pode exceder o total de ensaios."
+    }
+  }
+}
