@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Générateur de sommaire Markdown",
+      "description": "Crée une liste imbriquée de liens vers les titres d’un document Markdown.",
+      "meta": {
+        "title": "Générateur de sommaire Markdown pour README et documentation",
+        "description": "Collez votre Markdown, choisissez les niveaux de titre et créez un sommaire avec des ancres de style GitHub. Copiez le résultat ou téléchargez-le.",
+        "keywords": "sommaire Markdown, générateur de table des matières, sommaire README, ancres GitHub, liens de section"
+      },
+      "introduction": "Facilitez la navigation dans un long README, un guide de projet ou des notes de version. Choisissez les niveaux utiles au lecteur et insérez la liste de liens au début du même document.",
+      "usage": [
+        "Collez le document complet dans Texte Markdown ou sélectionnez Charger un exemple.",
+        "Réglez Premier niveau de titre et Dernier niveau de titre, puis sélectionnez Générer le sommaire. La plage H2–H4 exclut le titre principal par défaut.",
+        "Vérifiez le Sommaire en Markdown. Sélectionnez Copier pour coller la liste dans votre document ou Télécharger pour l’enregistrer dans un fichier Markdown."
+      ],
+      "faq": [
+        {
+          "question": "Comment les titres répétés sont-ils liés ?",
+          "answer": "L’ancre est formée à partir du titre. Les lettres passent en minuscules, les espaces deviennent des traits d’union et la ponctuation est supprimée sauf les traits d’union et les tirets bas. Les ancres répétées reçoivent un suffixe numérique dans l’ordre du document, même pour les titres hors de la plage choisie."
+        },
+        {
+          "question": "Quels titres figurent dans le sommaire ?",
+          "answer": "L’outil lit les titres Markdown introduits par des dièses ou soulignés par des signes égal ou des traits d’union. Il ignore les blocs de code, les titres HTML et les titres à ancre vide. Les titres de niveau inférieur s’imbriquent sous le titre précédent de niveau supérieur le plus proche."
+        },
+        {
+          "question": "Pourquoi une ancre peut-elle être différente sur mon site ?",
+          "answer": "Les titres Markdown ordinaires suivent le style d’ancre de GitHub. Les identifiants personnalisés, les codes courts d’emojis et les conventions du moteur de rendu peuvent changer la cible du lien. Conservez les titres d’origine et vérifiez les liens dans le moteur de rendu avant de publier."
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Texte Markdown",
+    "hint": "Collez le document complet pour numéroter les titres répétés dans l’ordre. Limites de {units} unités de code UTF-16 et de {headings} titres.",
+    "first": "Premier niveau de titre",
+    "last": "Dernier niveau de titre",
+    "generate": "Générer le sommaire",
+    "waiting": "Générez le sommaire pour voir la liste de liens ici.",
+    "summary": "Nombre de titres dans le sommaire : {count}",
+    "output": "Sommaire en Markdown",
+    "exampleSource": "# Guide du projet\n\n## Installation\n\n### Prérequis\n\n#### Plateformes compatibles\n\n## Installation\n",
+    "errors": {
+      "required": "Collez un document Markdown ou chargez l’exemple.",
+      "sourceLimit": "Limitez le texte à {units} unités de code UTF-16.",
+      "levelRange": "Le dernier niveau de titre doit être identique au premier ou plus profond.",
+      "headingLimit": "Le document complet peut contenir au maximum {headings} titres.",
+      "noHeadings": "Aucun titre pouvant recevoir un lien dans cette plage. Vérifiez les titres Markdown ou élargissez la plage.",
+      "parse": "Le texte Markdown n’a pas pu être lu. Essayez un document plus court ou plus simple."
+    }
+  }
+}

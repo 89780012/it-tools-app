@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Markdown Table of Contents Generator",
+      "description": "Build a nested list of section links from Markdown headings.",
+      "meta": {
+        "title": "Markdown Table of Contents Generator for README Files and Docs",
+        "description": "Paste Markdown, choose heading levels and generate a nested table of contents with GitHub-style anchors. Copy the Markdown or download the file.",
+        "keywords": "Markdown table of contents, Markdown TOC generator, README contents, GitHub heading anchors, section links"
+      },
+      "introduction": "Add navigation to a long README, project guide or set of release notes. Choose the levels readers need to see and paste the linked list near the beginning of the same document.",
+      "usage": [
+        "Paste the complete document in Markdown source or choose Load example.",
+        "Set First heading level and Last heading level, then select Generate contents. The default H2–H4 range leaves out the document title.",
+        "Review Markdown contents. Use Copy to paste the list into your document or Download to save it as a Markdown file."
+      ],
+      "faq": [
+        {
+          "question": "How are repeated headings linked?",
+          "answer": "Anchors are based on heading text. Letters are lowercased, spaces become hyphens, and punctuation is removed except for hyphens and underscores. Repeated anchors receive numeric suffixes in document order, including headings outside the selected range."
+        },
+        {
+          "question": "Which headings appear in the list?",
+          "answer": "The tool reads Markdown headings written with hash signs or underlined with equals signs or hyphens. It skips code blocks, raw HTML headings and headings that produce an empty anchor. Deeper headings indent under the nearest preceding, shallower heading in the list."
+        },
+        {
+          "question": "Why might an anchor differ on my site?",
+          "answer": "The output follows GitHub-style anchors for ordinary Markdown headings. Custom IDs, emoji shortcodes and renderer-specific anchor rules can change the destination. Keep the original headings in place and check the links in your renderer before publishing."
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Markdown source",
+    "hint": "Paste the full document so repeated headings can be numbered in order. Limits: {units} UTF-16 code units and {headings} headings.",
+    "first": "First heading level",
+    "last": "Last heading level",
+    "generate": "Generate contents",
+    "waiting": "Generate contents to preview the linked list here.",
+    "summary": "Headings in contents: {count}",
+    "output": "Markdown contents",
+    "exampleSource": "# Project guide\n\n## Installation\n\n### Requirements\n\n#### Supported platforms\n\n## Installation\n",
+    "errors": {
+      "required": "Paste a Markdown document or load the example.",
+      "sourceLimit": "Shorten the source to {units} UTF-16 code units or fewer.",
+      "levelRange": "Choose a last heading level equal to or deeper than the first heading level.",
+      "headingLimit": "Use no more than {headings} headings in the full document.",
+      "noHeadings": "No linkable headings in this range. Check the Markdown headings or choose a wider range.",
+      "parse": "Could not read the Markdown. Try a shorter or simpler document."
+    }
+  }
+}

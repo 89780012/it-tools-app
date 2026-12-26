@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Gerador de índice para Markdown",
+      "description": "Crie uma lista hierárquica de ligações a partir dos títulos de um documento Markdown.",
+      "meta": {
+        "title": "Gerador de índice Markdown para ficheiros README e documentação",
+        "description": "Cole o Markdown, escolha os níveis de título e gere um índice com âncoras ao estilo do GitHub. Copie ou transfira o resultado.",
+        "keywords": "índice Markdown, gerador de índice, índice README, âncoras GitHub, ligações para secções"
+      },
+      "introduction": "Facilite a navegação num README extenso, num guia do projeto ou em notas de lançamento. Escolha os níveis relevantes para o leitor e insira a lista de ligações perto do início do mesmo documento.",
+      "usage": [
+        "Cole o documento completo em Texto Markdown ou selecione Carregar exemplo.",
+        "Defina Primeiro nível de título e Último nível de título e selecione Gerar índice. O intervalo predefinido H2–H4 deixa de fora o título principal.",
+        "Verifique Índice em Markdown. Use Copiar para colar a lista no seu documento ou Transferir para a guardar num ficheiro Markdown."
+      ],
+      "faq": [
+        {
+          "question": "Como são criadas as ligações para títulos repetidos?",
+          "answer": "A âncora deriva do título. As letras passam a minúsculas, os espaços tornam-se hífenes e retira-se a pontuação, com exceção de hífenes e sublinhados. As âncoras repetidas recebem sufixos numéricos pela ordem do documento, tendo em conta também os títulos fora do intervalo."
+        },
+        {
+          "question": "Que títulos entram no índice?",
+          "answer": "São lidos títulos Markdown com cardinais ou sublinhados com sinais de igual ou hífenes. São ignorados os blocos de código, os títulos HTML e os títulos sem âncora. Os títulos de nível mais profundo ficam indentados sob o título anterior de nível superior mais próximo."
+        },
+        {
+          "question": "Porque pode uma âncora ser diferente no meu site?",
+          "answer": "Os títulos Markdown comuns seguem o estilo de âncoras do GitHub. IDs personalizados, códigos curtos de emojis e regras do motor de renderização podem mudar o destino. Mantenha os títulos originais e verifique as ligações no seu motor de renderização antes de publicar."
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Texto Markdown",
+    "hint": "Cole o documento completo para numerar os títulos repetidos pela ordem em que aparecem. Limites de {units} unidades de código UTF-16 e {headings} títulos.",
+    "first": "Primeiro nível de título",
+    "last": "Último nível de título",
+    "generate": "Gerar índice",
+    "waiting": "Gere o índice para ver aqui a lista de ligações.",
+    "summary": "Títulos no índice: {count}",
+    "output": "Índice em Markdown",
+    "exampleSource": "# Guia do projeto\n\n## Instalação\n\n### Requisitos\n\n#### Plataformas compatíveis\n\n## Instalação\n",
+    "errors": {
+      "required": "Cole um documento Markdown ou carregue o exemplo.",
+      "sourceLimit": "Reduza o texto para um máximo de {units} unidades de código UTF-16.",
+      "levelRange": "O último nível de título tem de ser igual ao primeiro ou mais profundo.",
+      "headingLimit": "O documento completo pode ter até {headings} títulos.",
+      "noHeadings": "Não há títulos com ligações neste intervalo. Verifique os títulos Markdown ou alargue o intervalo.",
+      "parse": "Não foi possível ler o Markdown. Experimente um documento mais curto ou mais simples."
+    }
+  }
+}

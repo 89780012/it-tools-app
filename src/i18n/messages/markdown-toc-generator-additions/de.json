@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Markdown-Inhaltsverzeichnis-Generator",
+      "description": "Erstellt eine verschachtelte Linkliste aus Markdown-Überschriften.",
+      "meta": {
+        "title": "Markdown-Inhaltsverzeichnis für README und Dokumentation erstellen",
+        "description": "Markdown einfügen, Überschriftsebenen wählen und ein verschachteltes Inhaltsverzeichnis mit Ankern im GitHub-Stil erstellen. Ergebnis kopieren oder herunterladen.",
+        "keywords": "Markdown Inhaltsverzeichnis, Markdown TOC erstellen, README Inhaltsverzeichnis, GitHub Überschriftenanker, Abschnittslinks"
+      },
+      "introduction": "Ergänze eine lange README-Datei, einen Projektleitfaden oder Versionshinweise um eine Navigation. Wähle die Ebenen für deine Leser und füge die verlinkte Liste möglichst weit oben im selben Dokument ein.",
+      "usage": [
+        "Füge das ganze Dokument unter Markdown-Quelltext ein oder wähle Beispiel laden.",
+        "Lege Erste Überschriftsebene und Letzte Überschriftsebene fest. Wähle Inhaltsverzeichnis erstellen. Die Voreinstellung H2–H4 lässt den Haupttitel aus.",
+        "Prüfe Inhaltsverzeichnis in Markdown. Wähle Kopieren zum Einfügen ins Dokument oder Herunterladen zum Speichern als Markdown-Datei."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden wiederholte Überschriften verlinkt?",
+          "answer": "Der Anker entsteht aus dem Überschriftstext. Buchstaben werden kleingeschrieben, Leerzeichen durch Bindestriche ersetzt und Satzzeichen bis auf Binde- und Unterstriche entfernt. Wiederholte Anker erhalten in Dokumentreihenfolge einen Zahlenzusatz. Überschriften außerhalb des gewählten Bereichs zählen mit."
+        },
+        {
+          "question": "Welche Überschriften stehen im Verzeichnis?",
+          "answer": "Verarbeitet werden mit Rauten markierte und mit Gleichheitszeichen oder Bindestrichen unterstrichene Markdown-Überschriften. Codeblöcke, HTML-Überschriften und Überschriften mit leerem Anker werden ausgelassen. Tiefere Ebenen werden unter der nächstgelegenen vorhergehenden Überschrift einer höheren Ebene eingerückt."
+        },
+        {
+          "question": "Warum kann der Anker auf meiner Website anders lauten?",
+          "answer": "Bei gewöhnlichen Markdown-Überschriften folgt die Ausgabe dem GitHub-Stil. Eigene IDs, Emoji-Kurzcodes oder abweichende Regeln des Markdown-Renderers können das Linkziel ändern. Belasse die Originalüberschriften und prüfe die Links vor der Veröffentlichung in deinem Renderer."
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Markdown-Quelltext",
+    "hint": "Füge das ganze Dokument ein, damit wiederholte Überschriften der Reihe nach nummeriert werden. Höchstens {units} UTF-16-Codeeinheiten und {headings} Überschriften.",
+    "first": "Erste Überschriftsebene",
+    "last": "Letzte Überschriftsebene",
+    "generate": "Inhaltsverzeichnis erstellen",
+    "waiting": "Nach dem Erstellen erscheint hier die verlinkte Liste.",
+    "summary": "Überschriften im Verzeichnis: {count}",
+    "output": "Inhaltsverzeichnis in Markdown",
+    "exampleSource": "# Projektleitfaden\n\n## Installation\n\n### Voraussetzungen\n\n#### Unterstützte Plattformen\n\n## Installation\n",
+    "errors": {
+      "required": "Füge ein Markdown-Dokument ein oder lade das Beispiel.",
+      "sourceLimit": "Kürze den Quelltext auf höchstens {units} UTF-16-Codeeinheiten.",
+      "levelRange": "Die letzte Überschriftsebene muss der ersten entsprechen oder tiefer liegen.",
+      "headingLimit": "Verwende im gesamten Dokument höchstens {headings} Überschriften.",
+      "noHeadings": "In diesem Bereich gibt es keine verlinkbaren Überschriften. Prüfe die Markdown-Überschriften oder erweitere den Bereich.",
+      "parse": "Der Markdown-Text konnte nicht gelesen werden. Versuche es mit einem kürzeren oder einfacheren Dokument."
+    }
+  }
+}

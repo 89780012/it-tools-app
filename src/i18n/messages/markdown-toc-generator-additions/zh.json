@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Markdown 目录生成器",
+      "description": "从 Markdown 标题生成带章节链接的嵌套目录。",
+      "meta": {
+        "title": "Markdown 目录生成器｜为 README 和文档生成章节链接",
+        "description": "粘贴 Markdown，选择标题级别，生成使用 GitHub 风格锚点的嵌套目录，并复制 Markdown 或下载文件。",
+        "keywords": "Markdown 目录生成器, Markdown TOC, README 目录, GitHub 标题锚点, 章节链接"
+      },
+      "introduction": "为较长的 README、项目指南或发布说明添加导航。选出读者需要查看的标题级别，把生成的链接列表放在原文开头附近，就能快速跳到各个章节。",
+      "usage": [
+        "将完整文档粘贴到「Markdown 原文」，或点击「载入示例」。",
+        "设置「起始标题级别」和「结束标题级别」，然后点击「生成目录」。默认选中 H2 至 H4，可跳过文档主标题。",
+        "检查「Markdown 目录」，点击「复制」将列表粘贴到原文，或点击「下载」将其保存为 Markdown 文件。"
+      ],
+      "faq": [
+        {
+          "question": "遇到重复标题时，链接会指向哪里？",
+          "answer": "锚点由标题文字生成：字母转为小写，空格替换为连字符，标点仅保留连字符和下划线。锚点重复时，按原文顺序添加数字后缀，所选范围之外的标题也参与编号。"
+        },
+        {
+          "question": "哪些标题会进入目录？",
+          "answer": "支持以井号开头，以及用等号或连字符作下划线的 Markdown 标题。代码块、原始 HTML 标题和锚点为空的标题会跳过。较深的标题缩进到目录中最近的前一个较浅标题之下。"
+        },
+        {
+          "question": "为什么生成的锚点可能与我的网站不同？",
+          "answer": "普通 Markdown 标题采用 GitHub 风格的锚点。自定义 ID、表情短代码和渲染器自己的锚点规则可能改变链接目标。请保留原来的标题，并在发布前用实际渲染器检查链接。"
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Markdown 原文",
+    "hint": "粘贴完整文档才能按原文顺序为重复标题编号。上限为 {units} 个 UTF-16 代码单元和 {headings} 个标题。",
+    "first": "起始标题级别",
+    "last": "结束标题级别",
+    "generate": "生成目录",
+    "waiting": "生成目录后，此处会显示章节链接列表。",
+    "summary": "目录包含 {count} 个标题",
+    "output": "Markdown 目录",
+    "exampleSource": "# 项目指南\n\n## 安装\n\n### 环境要求\n\n#### 支持的平台\n\n## 安装\n",
+    "errors": {
+      "required": "请粘贴 Markdown 文档或载入示例。",
+      "sourceLimit": "请将原文缩短到 {units} 个 UTF-16 代码单元以内。",
+      "levelRange": "结束标题级别须与起始级别相同或比它更深。",
+      "headingLimit": "整份文档最多可包含 {headings} 个标题。",
+      "noHeadings": "所选范围内没有可生成链接的标题。请检查 Markdown 标题或扩大范围。",
+      "parse": "无法读取这段 Markdown。请尝试较短或结构较简单的文档。"
+    }
+  }
+}

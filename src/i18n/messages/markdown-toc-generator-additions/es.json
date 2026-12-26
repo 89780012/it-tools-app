@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Generador de índice para Markdown",
+      "description": "Crea una lista anidada de enlaces a partir de los encabezados de Markdown.",
+      "meta": {
+        "title": "Generador de índice Markdown para README y documentación",
+        "description": "Pega Markdown, elige los niveles de encabezado y genera un índice con anclas al estilo de GitHub. Copia el resultado o descárgalo.",
+        "keywords": "índice Markdown, generador de índice, tabla de contenidos README, anclas GitHub, enlaces de sección"
+      },
+      "introduction": "Añade navegación a un README largo, una guía de proyecto o unas notas de versión. Elige qué niveles conviene mostrar y pega la lista de enlaces cerca del inicio del mismo documento.",
+      "usage": [
+        "Pega el documento completo en Texto Markdown o pulsa Cargar ejemplo.",
+        "Ajusta Primer nivel de encabezado y Último nivel de encabezado. Pulsa Generar índice. El intervalo predeterminado H2–H4 deja fuera el título principal.",
+        "Revisa Índice en Markdown. Pulsa Copiar para pegar la lista en tu documento o Descargar para guardarla en un archivo Markdown."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo enlaza los encabezados repetidos?",
+          "answer": "El ancla se forma a partir del texto del encabezado. Las letras se pasan a minúsculas, los espacios se sustituyen por guiones y se quita la puntuación salvo los guiones y los guiones bajos. Las anclas repetidas reciben sufijos numéricos según el orden del documento, incluso fuera del intervalo elegido."
+        },
+        {
+          "question": "¿Qué encabezados aparecen en el índice?",
+          "answer": "Se leen los encabezados de Markdown marcados con almohadillas o subrayados con signos de igual o guiones. Se omiten los bloques de código, los encabezados HTML y los que generan un ancla vacía. Cada encabezado de nivel más profundo se anida bajo el encabezado anterior de nivel superior más cercano."
+        },
+        {
+          "question": "¿Por qué puede ser distinta un ancla en mi sitio?",
+          "answer": "El resultado sigue el estilo de GitHub para encabezados Markdown habituales. Los ID personalizados, los códigos cortos de emojis y las reglas del renderizador pueden cambiar el destino. Mantén los encabezados originales y comprueba los enlaces en tu renderizador antes de publicar."
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Texto Markdown",
+    "hint": "Pega el documento completo para numerar los encabezados repetidos en orden. Máximo: {units} unidades de código UTF-16 y {headings} encabezados.",
+    "first": "Primer nivel de encabezado",
+    "last": "Último nivel de encabezado",
+    "generate": "Generar índice",
+    "waiting": "Genera el índice para ver aquí la lista de enlaces.",
+    "summary": "Encabezados en el índice: {count}",
+    "output": "Índice en Markdown",
+    "exampleSource": "# Guía del proyecto\n\n## Instalación\n\n### Requisitos\n\n#### Plataformas compatibles\n\n## Instalación\n",
+    "errors": {
+      "required": "Pega un documento Markdown o carga el ejemplo.",
+      "sourceLimit": "Reduce el texto a {units} unidades de código UTF-16 como máximo.",
+      "levelRange": "El último nivel de encabezado debe ser igual al primero o más profundo.",
+      "headingLimit": "El documento completo puede tener hasta {headings} encabezados.",
+      "noHeadings": "No hay encabezados enlazables en este intervalo. Revisa los encabezados Markdown o amplía el intervalo.",
+      "parse": "No se ha podido leer el Markdown. Prueba con un documento más corto o más sencillo."
+    }
+  }
+}

@@ -293,6 +293,7 @@ export const toolsConfig: ToolCategory[] = [
     ['css-flexbox-generator', 'grid-3x3'],
     ['svg-viewbox-calculator', 'square-dashed'],
     ['markdown-link-extractor', 'link'],
+    ['markdown-toc-generator', 'file-text'],
   ]),
 ]
 

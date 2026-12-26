@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "markdown-toc-generator": {
+      "name": "Generatore di indice per Markdown",
+      "description": "Crea un elenco annidato di collegamenti dai titoli di un documento Markdown.",
+      "meta": {
+        "title": "Generatore di indice Markdown per README e documentazione",
+        "description": "Incolla il Markdown, scegli i livelli dei titoli e genera un indice con ancore in stile GitHub. Copia o scarica il risultato.",
+        "keywords": "indice Markdown, generatore sommario, indice README, ancore GitHub, collegamenti a sezioni"
+      },
+      "introduction": "Rendi più semplice orientarsi in un README lungo, in una guida di progetto o nelle note di rilascio. Scegli i livelli da mostrare e inserisci l’elenco di collegamenti all’inizio dello stesso documento.",
+      "usage": [
+        "Incolla l’intero documento in Testo Markdown oppure seleziona Carica esempio.",
+        "Imposta Primo livello dei titoli e Ultimo livello dei titoli, quindi seleziona Genera indice. L’intervallo predefinito H2–H4 esclude il titolo principale.",
+        "Controlla Indice in Markdown. Usa Copia per incollare l’elenco nel tuo documento o Scarica per salvarlo come file Markdown."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono collegati i titoli ripetuti?",
+          "answer": "L’ancora deriva dal testo del titolo. Le lettere diventano minuscole, gli spazi diventano trattini e la punteggiatura viene rimossa tranne trattini e trattini bassi. Le ancore ripetute ricevono suffissi numerici nell’ordine del documento, tenendo conto anche dei titoli fuori intervallo."
+        },
+        {
+          "question": "Quali titoli compaiono nell’indice?",
+          "answer": "Vengono letti i titoli Markdown introdotti da cancelletti o sottolineati con segni di uguale o trattini. Sono esclusi blocchi di codice, titoli HTML e titoli che producono un’ancora vuota. I titoli di livello più profondo rientrano sotto il titolo precedente di livello superiore più vicino."
+        },
+        {
+          "question": "Perché un’ancora può cambiare sul mio sito?",
+          "answer": "Per i titoli Markdown comuni l’output segue lo stile di GitHub. ID personalizzati, codici brevi delle emoji e regole del motore di rendering possono cambiare la destinazione. Conserva i titoli originali e verifica i collegamenti nel tuo motore di rendering prima di pubblicare."
+        }
+      ]
+    }
+  },
+  "markdownToc": {
+    "source": "Testo Markdown",
+    "hint": "Incolla tutto il documento per numerare i titoli ripetuti in ordine. Limiti di {units} unità di codice UTF-16 e {headings} titoli.",
+    "first": "Primo livello dei titoli",
+    "last": "Ultimo livello dei titoli",
+    "generate": "Genera indice",
+    "waiting": "Genera l’indice per vedere qui l’elenco dei collegamenti.",
+    "summary": "Titoli nell’indice: {count}",
+    "output": "Indice in Markdown",
+    "exampleSource": "# Guida al progetto\n\n## Installazione\n\n### Requisiti\n\n#### Piattaforme supportate\n\n## Installazione\n",
+    "errors": {
+      "required": "Incolla un documento Markdown o carica l’esempio.",
+      "sourceLimit": "Riduci il testo a un massimo di {units} unità di codice UTF-16.",
+      "levelRange": "L’ultimo livello dei titoli deve essere uguale al primo o più profondo.",
+      "headingLimit": "Il documento completo può contenere fino a {headings} titoli.",
+      "noHeadings": "Nessun titolo collegabile in questo intervallo. Controlla i titoli Markdown o amplia l’intervallo.",
+      "parse": "Impossibile leggere il Markdown. Prova con un documento più breve o più semplice."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'markdown-toc-generator': 'markdown toc README toc table of contents heading anchors section navigation Markdown 目录 文档目录 标题锚点 章节导航',
   'proportional-allocation-calculator': 'largest remainder hamilton method integer split budget cents allocate units apportionment quota weighted distribution 最大余数法 预算分摊 分摊金额 分配整数 按比例分配 配额分配',
   'timesheet-calculator': 'time card timecard work hours calculator timesheet shift hours overnight shift unpaid breaks clock in clock out 工时计算 打卡记录 考勤表 夜班工时 班次 时数',
   'resistor-network-calculator': 'series parallel resistors equivalent resistance resistor network ohm circuit 电阻串并联 串联电阻 并联电阻 等效电阻 总阻值',
