@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "html-table-to-csv": {
+      "name": "Tableau HTML vers CSV",
+      "description": "Extrayez un tableau à partir du code HTML collé et exportez ses cellules en CSV, y compris les cellules fusionnées.",
+      "meta": {
+        "title": "Convertisseur de tableau HTML en CSV",
+        "description": "Convertissez un tableau HTML en CSV dans votre navigateur. Choisissez le tableau, conservez ses en-têtes et la disposition des cellules fusionnées, puis exportez le CSV.",
+        "keywords": "tableau HTML vers CSV, exporter un tableau web, convertisseur HTML CSV, cellules fusionnées, rowspan colspan"
+      },
+      "introduction": "Préparez un catalogue de produits, un rapport archivé ou un autre tableau web pour le trier ou l’importer. Collez le code source HTML et choisissez le tableau à exporter. Le navigateur traite ce code localement, sans charger la page ni ses ressources.",
+      "usage": [
+        "Collez le code avec les balises d’ouverture et de fermeture du tableau dans Source HTML. Sélectionnez Charger un exemple pour essayer deux tableaux.",
+        "Dans Numéro du tableau, indiquez sa position à partir de 1. Pour importer le résultat dans un tableur, laissez cochée l’option Ajouter une apostrophe devant les cellules qui ressemblent à des formules, sauf si vous avez besoin des valeurs d’origine. Sélectionnez Convertir en CSV.",
+        "Vérifiez le Résultat CSV, puis sélectionnez Copier ou Télécharger. Sélectionnez Vider pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Comment les cellules fusionnées sont-elles exportées ?",
+          "answer": "Le texte occupe la case supérieure gauche de la fusion. Les autres cases restent vides et les lignes courtes sont complétées jusqu’à la même largeur. Une fusion verticale s’arrête au plus tard à la fin de son groupe de lignes. Un chevauchement de cellules provoque une erreur."
+        },
+        {
+          "question": "Quels tableaux et quels textes sont inclus ?",
+          "answer": "Seuls les tableaux non imbriqués sont numérotés, dans l’ordre du code source. Le texte des tableaux imbriqués est ignoré. Les en-têtes deviennent des lignes ordinaires et les pieds de tableau sont placés à la fin. Les entités HTML sont décodées et les suites d’espaces ordinaires et de sauts de ligne sont réduites."
+        },
+        {
+          "question": "Que fait l’option d’ajout d’une apostrophe ?",
+          "answer": "Elle ajoute une apostrophe devant les valeurs qui ressemblent à des formules, telles que =1+2 ou -4, pour aider le tableur à les traiter comme du texte. Cela modifie la valeur exportée. Désactivez l’option pour conserver la valeur initiale. Choisissez le type Texte à l’import pour garder les zéros initiaux."
+        }
+      ]
+    }
+  },
+  "htmlTableToCsv": {
+    "html": "Source HTML",
+    "htmlHint": "Collez du code HTML contenant au moins un tableau. Maximum : {html} unités de code UTF-16.",
+    "table": "Numéro du tableau",
+    "tableHint": "Saisissez un entier avec les chiffres de 0 à 9. Le premier tableau non imbriqué porte le numéro 1.",
+    "protect": "Ajouter une apostrophe devant les cellules qui ressemblent à des formules",
+    "convert": "Convertir en CSV",
+    "waiting": "Le CSV converti apparaîtra ici.",
+    "summary": "Tableau {table} sur {count} · Lignes : {rows} · Colonnes : {columns}",
+    "csv": "Résultat CSV",
+    "errors": {
+      "required": "Saisissez la source HTML.",
+      "length": "Le HTML dépasse la limite de {html} unités de code UTF-16.",
+      "noTable": "Aucun tableau HTML trouvé. Collez un code contenant un élément <table>.",
+      "tableNumber": "Choisissez un numéro de tableau entier entre 1 et {count}.",
+      "empty": "Le tableau sélectionné ne contient aucune cellule.",
+      "rows": "Le tableau sélectionné dépasse {rows} lignes.",
+      "columns": "La ligne {row} dépasse {columns} colonnes après décomposition des cellules fusionnées.",
+      "overlap": "Une cellule fusionnée de la ligne {row} chevauche une autre cellule. Vérifiez rowspan et colspan."
+    }
+  }
+}

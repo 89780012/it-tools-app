@@ -296,6 +296,7 @@ export const toolsConfig: ToolCategory[] = [
     ['markdown-link-extractor', 'link'],
     ['markdown-toc-generator', 'file-text'],
     ['css-selector-tester', 'code'],
+    ['html-table-to-csv', 'table'],
   ]),
 ]
 

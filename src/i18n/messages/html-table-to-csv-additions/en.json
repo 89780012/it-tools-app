@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "html-table-to-csv": {
+      "name": "HTML Table to CSV",
+      "description": "Extract a table from pasted HTML and export its cells as CSV, including tables with merged cells.",
+      "meta": {
+        "title": "HTML Table to CSV Converter",
+        "description": "Convert a table from HTML to CSV in your browser. Choose the table, preserve header rows and merged-cell alignment, then copy or download the CSV.",
+        "keywords": "HTML table to CSV, convert webpage table to CSV, export HTML table, rowspan colspan, spreadsheet import"
+      },
+      "introduction": "Turn a product list, archived report or other web table into data you can sort or import. Paste the HTML source around the table and select which table to export. The browser processes the source locally without loading the page or its resources.",
+      "usage": [
+        "Paste the source into HTML source, including the opening and closing table tags. Select Load example to try two tables with sample data.",
+        "Set Table number to the table’s position, starting at 1. Keep Prefix formula-like cells with an apostrophe selected for spreadsheet imports unless you need the original values. Select Convert to CSV.",
+        "Check CSV output and select Copy or Download. Select Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "How are merged cells exported?",
+          "answer": "Text appears in the top-left slot of the merged cell. The other slots are empty, and short rows are padded to the same width. Row spans stop at the end of their row group. Overlapping spans that occupy the same slot are reported as an error."
+        },
+        {
+          "question": "Which tables and text are included?",
+          "answer": "Only outermost tables get a number, in their source order. Nested tables are excluded from cell text. Headers become ordinary CSV rows and table footers appear last. HTML entities are decoded and runs of ordinary spaces and line breaks are condensed."
+        },
+        {
+          "question": "What does the apostrophe option change?",
+          "answer": "It prefixes values that look like formulas, such as =1+2 or -4, with an apostrophe. This helps spreadsheet apps import them as text and changes the exported value. Turn it off to keep the original value. For leading zeros, set the spreadsheet column type to text during import."
+        }
+      ]
+    }
+  },
+  "htmlTableToCsv": {
+    "html": "HTML source",
+    "htmlHint": "Paste HTML containing at least one table. Maximum: {html} UTF-16 code units.",
+    "table": "Table number",
+    "tableHint": "Enter a whole number using digits 0–9. The first outermost table is 1.",
+    "protect": "Prefix formula-like cells with an apostrophe",
+    "convert": "Convert to CSV",
+    "waiting": "The converted CSV will appear here.",
+    "summary": "Table {table} of {count} · Rows: {rows} · Columns: {columns}",
+    "csv": "CSV output",
+    "errors": {
+      "required": "Enter HTML source.",
+      "length": "HTML exceeds the {html} UTF-16 code unit limit.",
+      "noTable": "No HTML table was found. Paste the source containing a <table> element.",
+      "tableNumber": "Choose a whole table number from 1 to {count}.",
+      "empty": "The selected table has no cells.",
+      "rows": "The selected table has more than {rows} rows.",
+      "columns": "Row {row} exceeds {columns} columns after expanding merged cells.",
+      "overlap": "A merged cell in row {row} overlaps another cell. Check the rowspan and colspan values."
+    }
+  }
+}

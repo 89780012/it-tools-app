@@ -49,6 +49,7 @@ const socialPreviewTools = new Set([
   'markdown-toc-generator',
   'proportion-confidence-interval-calculator',
   'css-selector-tester',
+  'html-table-to-csv',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

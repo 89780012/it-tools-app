@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "html-table-to-csv": {
+      "name": "Tabella HTML in CSV",
+      "description": "Estrai una tabella dal codice HTML incollato ed esporta le celle in CSV, anche se sono unite.",
+      "meta": {
+        "title": "Convertitore di tabelle HTML in CSV",
+        "description": "Converti tabelle HTML in CSV nel browser. Scegli la tabella, mantieni le intestazioni e la disposizione delle celle unite ed esporta il risultato.",
+        "keywords": "tabella HTML in CSV, esportare tabella web, convertitore HTML CSV, celle unite, rowspan colspan"
+      },
+      "introduction": "Prepara elenchi di prodotti, report archiviati o altre tabelle web per ordinarli o importarli. Incolla il codice sorgente HTML e scegli la tabella da esportare. Il browser elabora il codice in locale senza caricare la pagina o le sue risorse.",
+      "usage": [
+        "Incolla il codice completo dei tag di apertura e chiusura della tabella in Sorgente HTML. Scegli Carica esempio per provare due tabelle di esempio.",
+        "Indica la posizione in Numero della tabella a partire da 1. Per l’importazione in un foglio di calcolo lascia selezionata l’opzione Anteponi un apostrofo alle celle che sembrano formule, a meno che non ti servano i valori originali. Scegli Converti in CSV.",
+        "Controlla il Risultato CSV, quindi scegli Copia o Scarica. Scegli Svuota per ripristinare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono esportate le celle unite?",
+          "answer": "Il testo si trova nella posizione in alto a sinistra. Le altre posizioni della cella unita restano vuote e le righe corte vengono completate fino ad avere la stessa larghezza. Le unioni verticali terminano entro il gruppo di righe corrente. Se due celle occupano la stessa posizione, viene mostrato un errore."
+        },
+        {
+          "question": "Quali tabelle e quali testi sono inclusi?",
+          "answer": "Si numerano solo le tabelle non annidate, nell’ordine del sorgente. Il testo delle tabelle annidate viene ignorato. Le intestazioni diventano righe CSV normali e il piè di tabella compare alla fine. Le entità HTML vengono decodificate e le sequenze di spazi ordinari e ritorni a capo sono ridotte."
+        },
+        {
+          "question": "Che cosa cambia con l’opzione dell’apostrofo?",
+          "answer": "Aggiunge un apostrofo davanti a valori come =1+2 o -4 per favorirne l’importazione come testo nei fogli di calcolo. Il valore esportato cambia. Disattiva l’opzione per tenere i valori originali. Per mantenere gli zeri iniziali, imposta il tipo della colonna su testo durante l’importazione."
+        }
+      ]
+    }
+  },
+  "htmlTableToCsv": {
+    "html": "Sorgente HTML",
+    "htmlHint": "Incolla HTML con almeno una tabella. Massimo {html} unità di codice UTF-16.",
+    "table": "Numero della tabella",
+    "tableHint": "Inserisci un intero con cifre da 0 a 9. La prima tabella non annidata è la numero 1.",
+    "protect": "Anteponi un apostrofo alle celle che sembrano formule",
+    "convert": "Converti in CSV",
+    "waiting": "Qui apparirà il CSV convertito.",
+    "summary": "Tabella {table} di {count} · Righe: {rows} · Colonne: {columns}",
+    "csv": "Risultato CSV",
+    "errors": {
+      "required": "Inserisci il sorgente HTML.",
+      "length": "Il codice supera il limite di {html} unità di codice UTF-16.",
+      "noTable": "Nessuna tabella HTML trovata. Incolla codice che contenga un elemento <table>.",
+      "tableNumber": "Scegli un numero intero di tabella tra 1 e {count}.",
+      "empty": "La tabella selezionata non contiene celle.",
+      "rows": "La tabella selezionata ha più di {rows} righe.",
+      "columns": "La riga {row} supera le {columns} colonne dopo l’espansione delle celle unite.",
+      "overlap": "Una cella unita nella riga {row} si sovrappone a un’altra. Controlla rowspan e colspan."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "html-table-to-csv": {
+      "name": "HTML-Tabelle in CSV umwandeln",
+      "description": "Lies eine Tabelle aus eingefügtem HTML aus und exportiere ihre Zellen als CSV, auch bei verbundenen Zellen.",
+      "meta": {
+        "title": "Konverter für HTML-Tabellen in CSV",
+        "description": "Wandle HTML-Tabellen im Browser in CSV um. Wähle eine Tabelle aus, behalte Kopfzeilen und die Anordnung verbundener Zellen bei und exportiere die Datei.",
+        "keywords": "HTML-Tabelle in CSV, Webtabelle exportieren, HTML-Tabellenkonverter, verbundene Zellen, rowspan colspan"
+      },
+      "introduction": "Bereite Produktlisten, archivierte Berichte und andere Webtabellen zum Sortieren oder Importieren auf. Füge den HTML-Quelltext der Tabelle ein und wähle die gewünschte Tabelle aus. Der Browser verarbeitet den Quelltext lokal, ohne die Webseite oder ihre Ressourcen zu laden.",
+      "usage": [
+        "Füge den Code einschließlich der öffnenden und schließenden Tabellentags in HTML-Quelltext ein. Mit Beispiel laden kannst du zwei Mustertabellen ausprobieren.",
+        "Wähle über Tabellennummer die gewünschte Tabelle aus. Die Zählung beginnt bei 1. Lass für den Import in eine Tabellenkalkulation die Option Formelartigem Zellinhalt ein Apostroph voranstellen aktiviert, wenn du keine unveränderten Werte brauchst. Wähle In CSV umwandeln.",
+        "Prüfe die CSV-Ausgabe und wähle Kopieren oder Herunterladen. Mit Leeren setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden verbundene Zellen exportiert?",
+          "answer": "Der Text steht im Feld links oben. Alle anderen Felder der verbundenen Zelle bleiben leer. Kurze Zeilen werden aufgefüllt. Eine vertikale Verbindung endet spätestens am Ende ihrer Zeilengruppe. Belegen verbundene Zellen dasselbe Feld, meldet das Tool einen Fehler."
+        },
+        {
+          "question": "Welche Tabellen und Texte werden übernommen?",
+          "answer": "Nur die äußersten Tabellen erhalten Nummern, und zwar in der Reihenfolge im Quelltext. Verschachtelte Tabellen gehen nicht in den Zelltext ein. Kopfzeilen werden normale CSV-Zeilen, Fußzeilen stehen am Schluss. HTML-Entitäten werden aufgelöst und aufeinanderfolgende einfache Leerzeichen und Zeilenumbrüche zusammengefasst."
+        },
+        {
+          "question": "Was bewirkt die Apostroph-Option?",
+          "answer": "Werten wie =1+2 oder -4 wird ein Apostroph vorangestellt. So können Tabellenprogramme sie als Text importieren. Der exportierte Wert ändert sich dabei. Deaktiviere die Option für Originalwerte. Für führende Nullen stelle den Spaltentyp beim Import auf Text."
+        }
+      ]
+    }
+  },
+  "htmlTableToCsv": {
+    "html": "HTML-Quelltext",
+    "htmlHint": "Füge HTML mit mindestens einer Tabelle ein. Höchstens {html} UTF-16-Codeeinheiten.",
+    "table": "Tabellennummer",
+    "tableHint": "Gib eine ganze Zahl mit den Ziffern 0–9 ein. Die erste äußerste Tabelle hat die Nummer 1.",
+    "protect": "Formelartigem Zellinhalt ein Apostroph voranstellen",
+    "convert": "In CSV umwandeln",
+    "waiting": "Hier erscheint die erzeugte CSV.",
+    "summary": "Tabelle {table} von {count} · Zeilen: {rows} · Spalten: {columns}",
+    "csv": "CSV-Ausgabe",
+    "errors": {
+      "required": "Gib HTML-Quelltext ein.",
+      "length": "Das HTML überschreitet das Limit von {html} UTF-16-Codeeinheiten.",
+      "noTable": "Keine HTML-Tabelle gefunden. Füge Quelltext mit einem <table>-Element ein.",
+      "tableNumber": "Wähle eine ganze Tabellennummer zwischen 1 und {count}.",
+      "empty": "Die ausgewählte Tabelle enthält keine Zellen.",
+      "rows": "Die ausgewählte Tabelle hat mehr als {rows} Zeilen.",
+      "columns": "Zeile {row} hat nach dem Auflösen verbundener Zellen mehr als {columns} Spalten.",
+      "overlap": "Eine verbundene Zelle in Zeile {row} überlappt eine andere Zelle. Prüfe rowspan und colspan."
+    }
+  }
+}

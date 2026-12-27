@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'html-table-to-csv': 'HTML table to CSV webpage table export rowspan colspan spreadsheet 网页表格导出 HTML表格转CSV 合并单元格',
   'css-selector-tester': 'CSS selector tester querySelectorAll DOM selector matcher HTML snippets 选择器匹配 元素匹配 测试 CSS 选择器',
   'proportion-confidence-interval-calculator': 'binomial proportion Wilson score conversion rate pass rate 二项比例 转化率 合格率 置信区间',
   'markdown-toc-generator': 'markdown toc README toc table of contents heading anchors section navigation Markdown 目录 文档目录 标题锚点 章节导航',
@@ -238,6 +239,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['html-table-to-csv', 'csv-table-editor', 'csv-to-json', 'css-selector-tester'],
   ['css-selector-tester', 'css-formatter', 'css-grid-areas-generator', 'css-flexbox-generator'],
   ['proportion-confidence-interval-calculator', 'ab-test-sample-size-calculator', 'descriptive-statistics', 'confusion-matrix-calculator'],
   ['robots-txt-tester', 'xml-sitemap-inspector', 'url-query-inspector', 'url-parser'],

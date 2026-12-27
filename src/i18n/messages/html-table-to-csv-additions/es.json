@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "html-table-to-csv": {
+      "name": "Tabla HTML a CSV",
+      "description": "Extrae una tabla del HTML que pegues y exporta sus celdas a CSV, incluidas las celdas combinadas.",
+      "meta": {
+        "title": "Conversor de tablas HTML a CSV",
+        "description": "Convierte una tabla HTML en CSV en el navegador. Elige la tabla, conserva los encabezados y la alineación de las celdas combinadas y exporta el resultado.",
+        "keywords": "tabla HTML a CSV, exportar tabla web, convertir HTML a CSV, celdas combinadas, rowspan colspan"
+      },
+      "introduction": "Prepara listados de productos, informes archivados u otras tablas web para ordenarlos o importarlos. Pega el código HTML y elige la tabla que quieras exportar. El navegador procesa el código de forma local sin cargar la página ni sus recursos.",
+      "usage": [
+        "Pega el código con las etiquetas de apertura y cierre de la tabla en Código HTML. Pulsa Cargar ejemplo para probar con dos tablas.",
+        "En Número de tabla, indica su posición a partir de 1. Para importar el CSV en una hoja de cálculo, deja marcada Anteponer un apóstrofo a las celdas que parezcan fórmulas, salvo que necesites los valores originales. Pulsa Convertir a CSV.",
+        "Revisa el campo Resultado CSV y pulsa Copiar o Descargar. Pulsa Vaciar para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se exportan las celdas combinadas?",
+          "answer": "El texto ocupa la posición superior izquierda de la celda combinada. Las demás posiciones quedan vacías y las filas cortas se rellenan hasta alcanzar el mismo ancho. Las celdas que abarcan varias filas se limitan a su grupo de filas. Si dos combinaciones ocupan una misma posición, se muestra un error."
+        },
+        {
+          "question": "¿Qué tablas y qué texto se incluyen?",
+          "answer": "Solo se numeran las tablas no anidadas, según el orden del código. Se excluye el texto de las tablas anidadas. Las cabeceras se exportan como filas normales y los pies de tabla van al final. Se decodifican las entidades HTML y se compactan las secuencias de espacios normales y saltos de línea."
+        },
+        {
+          "question": "¿Qué cambia la opción del apóstrofo?",
+          "answer": "Añade un apóstrofo delante de valores que parecen fórmulas, como =1+2 o -4, para facilitar que la hoja de cálculo los importe como texto. Esto cambia el valor exportado. Desmarca la opción para conservar el valor original. Elige el tipo texto al importar columnas con ceros iniciales."
+        }
+      ]
+    }
+  },
+  "htmlTableToCsv": {
+    "html": "Código HTML",
+    "htmlHint": "Pega HTML con al menos una tabla. Máximo: {html} unidades de código UTF-16.",
+    "table": "Número de tabla",
+    "tableHint": "Introduce un entero con dígitos del 0 al 9. La primera tabla no anidada tiene el número 1.",
+    "protect": "Anteponer un apóstrofo a las celdas que parezcan fórmulas",
+    "convert": "Convertir a CSV",
+    "waiting": "El CSV convertido aparecerá aquí.",
+    "summary": "Tabla {table} de {count} · Filas: {rows} · Columnas: {columns}",
+    "csv": "Resultado CSV",
+    "errors": {
+      "required": "Introduce el código HTML.",
+      "length": "El HTML supera el límite de {html} unidades de código UTF-16.",
+      "noTable": "No se encontró ninguna tabla HTML. Pega código que contenga un elemento <table>.",
+      "tableNumber": "Elige un número entero de tabla entre 1 y {count}.",
+      "empty": "La tabla seleccionada no contiene celdas.",
+      "rows": "La tabla seleccionada tiene más de {rows} filas.",
+      "columns": "La fila {row} supera las {columns} columnas al expandir las celdas combinadas.",
+      "overlap": "Una celda combinada de la fila {row} se solapa con otra. Revisa los atributos rowspan y colspan."
+    }
+  }
+}

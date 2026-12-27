@@ -1,0 +1,54 @@
+{
+  "tools": {
+    "html-table-to-csv": {
+      "name": "Tabela HTML para CSV",
+      "description": "Extraia uma tabela a partir do HTML colado e exporte as suas células, incluindo células unidas, para CSV.",
+      "meta": {
+        "title": "Conversor de tabelas HTML para CSV",
+        "description": "Converta tabelas HTML em CSV no navegador. Escolha a tabela, mantenha os cabeçalhos e a posição das células unidas e exporte o ficheiro.",
+        "keywords": "tabela HTML para CSV, exportar tabela web, conversor HTML CSV, células unidas, rowspan colspan"
+      },
+      "introduction": "Prepare listas de produtos, relatórios arquivados ou outras tabelas da web para as ordenar ou importar. Cole o código-fonte HTML e escolha a tabela a exportar. O navegador trata o código localmente sem carregar a página nem os seus recursos.",
+      "usage": [
+        "Em Código HTML, cole o código com as etiquetas de abertura e fecho da tabela. Selecione Carregar exemplo para experimentar duas tabelas.",
+        "Em Número da tabela, indique a posição a partir de 1. Para importar numa folha de cálculo, mantenha a opção Antepor um apóstrofo às células que pareçam fórmulas ativa, salvo se precisar dos valores originais. Selecione Converter para CSV.",
+        "Verifique o Resultado CSV e selecione Copiar ou Transferir. Selecione Limpar para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Como são exportadas as células unidas?",
+          "answer": "O texto fica na posição superior esquerda. As restantes posições da célula ficam vazias e as linhas curtas são preenchidas até terem a mesma largura. As uniões verticais terminam no fim do grupo de linhas. Se as células unidas ocuparem a mesma posição, é apresentado um erro."
+        },
+        {
+          "question": "Que tabelas e que texto são incluídos?",
+          "answer": "Só as tabelas não aninhadas são numeradas, pela ordem no código. O texto das tabelas aninhadas é excluído. Os cabeçalhos tornam-se linhas normais de CSV e os rodapés ficam no fim. As entidades HTML são descodificadas e as sequências de espaços comuns e quebras de linha são reduzidas."
+        },
+        {
+          "question": "O que altera a opção do apóstrofo?",
+          "answer": "Antecede valores como =1+2 ou -4 com um apóstrofo, para facilitar a sua importação como texto. O valor exportado é alterado. Desative a opção para manter os valores originais. Para conservar zeros iniciais, defina o tipo da coluna como texto na importação."
+        }
+      ]
+    }
+  },
+  "htmlTableToCsv": {
+    "html": "Código HTML",
+    "htmlHint": "Cole HTML com pelo menos uma tabela. Máximo: {html} unidades de código UTF-16.",
+    "table": "Número da tabela",
+    "tableHint": "Introduza um número inteiro com algarismos de 0 a 9. A primeira tabela não aninhada é a número 1.",
+    "protect": "Antepor um apóstrofo às células que pareçam fórmulas",
+    "convert": "Converter para CSV",
+    "waiting": "O CSV convertido será apresentado aqui.",
+    "summary": "Tabela {table} de {count} · Linhas: {rows} · Colunas: {columns}",
+    "csv": "Resultado CSV",
+    "errors": {
+      "required": "Introduza o código HTML.",
+      "length": "O HTML ultrapassa o limite de {html} unidades de código UTF-16.",
+      "noTable": "Não foi encontrada uma tabela HTML. Cole código que contenha um elemento <table>.",
+      "tableNumber": "Escolha um número inteiro de tabela entre 1 e {count}.",
+      "empty": "A tabela selecionada não contém células.",
+      "rows": "A tabela selecionada tem mais de {rows} linhas.",
+      "columns": "A linha {row} ultrapassa {columns} colunas depois de expandidas as células unidas.",
+      "overlap": "Uma célula unida na linha {row} sobrepõe-se a outra. Verifique rowspan e colspan."
+    }
+  }
+}
