@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "bandwidth-delay-product-calculator": {
+      "name": "Calculadora do produto largura de banda-atraso",
+      "description": "Calcule quantos dados podem estar em trânsito numa rota de rede e estime o limite de débito para uma determinada janela.",
+      "meta": {
+        "title": "Calculadora do produto largura de banda-atraso (BDP) e da janela TCP",
+        "description": "Calcule o BDP e a janela mínima em bytes inteiros a partir do débito da ligação e do tempo de ida e volta. Avalie o efeito de uma janela TCP mais pequena.",
+        "keywords": "produto largura de banda atraso, calculadora BDP, janela TCP, tempo de ida e volta, dados em trânsito, débito de rede"
+      },
+      "introduction": "O produto largura de banda-atraso ajuda a comparar uma rede local rápida com um percurso de latência mais elevada, por exemplo entre centros de dados. Estima a quantidade de dados por confirmar que um fluxo precisa de manter em trânsito para tirar partido do débito disponível.",
+      "usage": [
+        "Preencha Débito da ligação e Tempo de ida e volta (ms). Escolha Mbps ou Gbps. Selecione Carregar exemplo para experimentar uma ligação de 100 Mbps com um RTT de 80 ms.",
+        "Para avaliar uma janela, preencha Tamanho da janela (opcional) e escolha B, KiB ou MiB. Selecione Calcular.",
+        "Confira o resultado e selecione Copiar ou Transferir para guardar o cálculo em texto. Selecione Limpar para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Como se calcula o tamanho mínimo da janela?",
+          "answer": "Multiplica-se o débito em bits por segundo pelo tempo de ida e volta em segundos e divide-se por oito para obter bytes. Quando o resultado tem uma fração de byte, arredonda-se o mínimo para o inteiro seguinte. Na janela, 1 KiB equivale a 1024 bytes e 1 MiB a 1 048 576 bytes."
+        },
+        {
+          "question": "A estimativa prevê o débito real do TCP?",
+          "answer": "O modelo usa o menor valor entre o débito da ligação e o tamanho da janela dividido pelo RTT. Introduza o número de bytes que um único fluxo consegue efetivamente manter em trânsito. A perda de pacotes, o controlo de congestão e a sobrecarga do protocolo podem reduzir o débito real."
+        }
+      ]
+    }
+  },
+  "bandwidthDelayProduct": {
+    "format": "Use ponto ou vírgula para os decimais e omita os separadores de milhares.",
+    "rate": "Débito da ligação",
+    "rateUnit": "Unidade do débito da ligação",
+    "rateHint": "Use o débito do troço mais lento no sentido em análise.",
+    "rtt": "Tempo de ida e volta (ms)",
+    "rttHint": "Indique o tempo total desde o emissor até ao recetor e de volta.",
+    "window": "Tamanho da janela (opcional)",
+    "windowUnit": "Unidade do tamanho da janela",
+    "windowHint": "Introduza um número inteiro na unidade escolhida para comparar com o BDP.",
+    "calculate": "Calcular",
+    "waiting": "Preencha o débito da ligação e o tempo de ida e volta para calcular o resultado.",
+    "summary": "Janela mínima para o débito indicado: {bytes} bytes.",
+    "inFlight": "Dados em trânsito (BDP)",
+    "minimum": "Janela mínima em bytes inteiros",
+    "throughput": "Limite de débito estimado",
+    "utilization": "Percentagem do débito da ligação",
+    "estimate": "A estimativa pressupõe um RTT constante e ignora perdas e sobrecarga do protocolo.",
+    "report": "Relatório do produto largura de banda-atraso",
+    "copyError": "Não foi possível copiar. Pode transferir o relatório.",
+    "errors": {
+      "required": "Introduza um valor.",
+      "decimal": "Introduza um número com um algarismo antes do separador e até seis casas decimais.",
+      "integer": "Introduza um número inteiro sem separadores de milhares.",
+      "range": "Introduza um valor superior a zero e não superior a {max}."
+    }
+  }
+}

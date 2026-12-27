@@ -50,6 +50,7 @@ const socialPreviewTools = new Set([
   'proportion-confidence-interval-calculator',
   'css-selector-tester',
   'html-table-to-csv',
+  'bandwidth-delay-product-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

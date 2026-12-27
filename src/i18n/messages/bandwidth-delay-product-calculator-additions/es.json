@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "bandwidth-delay-product-calculator": {
+      "name": "Calculadora del producto ancho de banda-retardo",
+      "description": "Calcula cuántos datos pueden estar en tránsito en una ruta de red y estima el límite de rendimiento para una ventana dada.",
+      "meta": {
+        "title": "Calculadora BDP y tamaño de ventana TCP",
+        "description": "Calcula el producto ancho de banda-retardo y la ventana mínima en bytes enteros a partir de la velocidad del enlace y el tiempo de ida y vuelta. Estima el efecto de una ventana TCP más pequeña.",
+        "keywords": "producto ancho de banda retardo, calculadora BDP, ventana TCP, tiempo de ida y vuelta, datos en tránsito, rendimiento de red"
+      },
+      "introduction": "El producto ancho de banda-retardo resulta útil al comparar una red local rápida con una ruta de mayor latencia, como un enlace entre centros de datos. Indica aproximadamente cuántos datos sin confirmar debe mantener en tránsito un flujo para aprovechar la velocidad disponible.",
+      "usage": [
+        "Introduce la Velocidad del enlace y el Tiempo de ida y vuelta (ms). Elige Mbps o Gbps. Pulsa Cargar ejemplo para probar una ruta de 100 Mbps con un RTT de 80 ms.",
+        "Para evaluar una ventana concreta, completa Tamaño de ventana (opcional) y elige B, KiB o MiB. Pulsa Calcular.",
+        "Revisa el resultado y pulsa Copiar o Descargar para guardar el cálculo como texto. Pulsa Vaciar para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se calcula la ventana mínima?",
+          "answer": "Se multiplica la velocidad en bits por segundo por el tiempo de ida y vuelta en segundos y se divide por ocho para obtener bytes. Si hay una fracción, el tamaño mínimo se redondea al entero superior. Para la ventana, 1 KiB equivale a 1024 bytes y 1 MiB, a 1 048 576 bytes."
+        },
+        {
+          "question": "¿La estimación predice la velocidad real de TCP?",
+          "answer": "El modelo toma el menor de dos valores, la velocidad del enlace y el tamaño de ventana dividido entre el RTT. Introduce la cantidad efectiva de bytes que puede mantener en tránsito un solo flujo. Las pérdidas, el control de congestión y la sobrecarga del protocolo pueden reducir el rendimiento real."
+        }
+      ]
+    }
+  },
+  "bandwidthDelayProduct": {
+    "format": "Usa un punto o una coma para los decimales y omite los separadores de miles.",
+    "rate": "Velocidad del enlace",
+    "rateUnit": "Unidad de velocidad del enlace",
+    "rateHint": "Usa la velocidad del tramo más lento en la dirección que quieres evaluar.",
+    "rtt": "Tiempo de ida y vuelta (ms)",
+    "rttHint": "Usa el tiempo completo desde el emisor hasta el receptor y de vuelta.",
+    "window": "Tamaño de ventana (opcional)",
+    "windowUnit": "Unidad del tamaño de ventana",
+    "windowHint": "Introduce un número entero en la unidad elegida para compararlo con el BDP.",
+    "calculate": "Calcular",
+    "waiting": "Introduce la velocidad del enlace y el tiempo de ida y vuelta para calcular el resultado.",
+    "summary": "Ventana mínima para la velocidad indicada: {bytes} bytes.",
+    "inFlight": "Datos en tránsito (BDP)",
+    "minimum": "Ventana mínima en bytes enteros",
+    "throughput": "Límite de rendimiento estimado",
+    "utilization": "Proporción de la velocidad del enlace",
+    "estimate": "La estimación supone un RTT constante y omite las pérdidas y la sobrecarga del protocolo.",
+    "report": "Informe del producto ancho de banda-retardo",
+    "copyError": "No se pudo copiar el informe. Puedes descargarlo.",
+    "errors": {
+      "required": "Introduce un valor.",
+      "decimal": "Introduce un número con una cifra antes del separador y hasta seis decimales.",
+      "integer": "Introduce un número entero sin separadores de miles.",
+      "range": "Introduce un valor mayor que cero y de hasta {max}."
+    }
+  }
+}

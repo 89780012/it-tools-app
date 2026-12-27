@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "bandwidth-delay-product-calculator": {
+      "name": "Calcolatore del prodotto banda-ritardo",
+      "description": "Calcola quanti dati possono essere in transito su un percorso di rete e stima il limite di velocità per una data finestra.",
+      "meta": {
+        "title": "Calcolatore BDP e dimensione della finestra TCP",
+        "description": "Calcola il prodotto banda-ritardo e la finestra minima in byte interi dalla velocità del collegamento e dal tempo di andata e ritorno. Valuta l’effetto di una finestra TCP più piccola.",
+        "keywords": "prodotto banda ritardo, calcolatore BDP, finestra TCP, tempo di andata e ritorno, dati in transito, velocità di rete"
+      },
+      "introduction": "Il prodotto banda-ritardo è utile per confrontare una rete locale veloce con un percorso a latenza maggiore, ad esempio tra due data center. Stima quanti dati senza conferma un flusso deve tenere in transito per sfruttare la velocità disponibile.",
+      "usage": [
+        "Inserisci Velocità del collegamento e Tempo di andata e ritorno (ms). Scegli Mbps o Gbps. Usa Carica esempio per provare una linea da 100 Mbps con RTT di 80 ms.",
+        "Per valutare una finestra specifica, compila Dimensione della finestra (facoltativa) e scegli B, KiB o MiB. Seleziona Calcola.",
+        "Controlla il risultato e scegli Copia o Scarica per salvare il calcolo come testo. Usa Svuota per ripristinare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Come si calcola la finestra minima?",
+          "answer": "Si moltiplica la velocità in bit al secondo per il tempo di andata e ritorno in secondi e si divide per otto per ottenere i byte. Se il risultato contiene una frazione di byte, la finestra minima viene arrotondata all’intero superiore. Per la finestra, 1 KiB equivale a 1024 byte e 1 MiB a 1.048.576 byte."
+        },
+        {
+          "question": "La stima prevede la velocità effettiva di TCP?",
+          "answer": "Il modello prende il valore più basso tra la velocità del collegamento e la dimensione della finestra divisa per l’RTT. Inserisci il numero di byte che un flusso può effettivamente mantenere in transito. La perdita di pacchetti, il controllo della congestione e il carico aggiuntivo del protocollo possono ridurre la velocità effettiva."
+        }
+      ]
+    }
+  },
+  "bandwidthDelayProduct": {
+    "format": "Usa il punto o la virgola per i decimali e ometti i separatori delle migliaia.",
+    "rate": "Velocità del collegamento",
+    "rateUnit": "Unità della velocità del collegamento",
+    "rateHint": "Usa la velocità del tratto più lento nella direzione che vuoi esaminare.",
+    "rtt": "Tempo di andata e ritorno (ms)",
+    "rttHint": "Indica l’intero tempo dal mittente al destinatario e ritorno.",
+    "window": "Dimensione della finestra (facoltativa)",
+    "windowUnit": "Unità della dimensione della finestra",
+    "windowHint": "Inserisci un intero nell’unità scelta per confrontarlo con il BDP.",
+    "calculate": "Calcola",
+    "waiting": "Inserisci la velocità del collegamento e il tempo di andata e ritorno per ottenere il risultato.",
+    "summary": "Finestra minima alla velocità indicata: {bytes} byte.",
+    "inFlight": "Dati in transito (BDP)",
+    "minimum": "Finestra minima in byte interi",
+    "throughput": "Limite di velocità stimato",
+    "utilization": "Percentuale della velocità del collegamento",
+    "estimate": "La stima presuppone un RTT costante e ignora perdite e carico aggiuntivo del protocollo.",
+    "report": "Rapporto del prodotto banda-ritardo",
+    "copyError": "Copia non riuscita. Puoi scaricare il rapporto.",
+    "errors": {
+      "required": "Inserisci un valore.",
+      "decimal": "Inserisci un numero con una cifra prima del separatore e al massimo sei decimali.",
+      "integer": "Inserisci un numero intero senza separatori delle migliaia.",
+      "range": "Inserisci un valore maggiore di zero e non superiore a {max}."
+    }
+  }
+}

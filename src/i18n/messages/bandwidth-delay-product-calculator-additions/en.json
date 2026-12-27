@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "bandwidth-delay-product-calculator": {
+      "name": "Bandwidth-Delay Product Calculator",
+      "description": "Find how much data can be in flight on a network path and estimate the throughput limit for a given window.",
+      "meta": {
+        "title": "Bandwidth-Delay Product (BDP) Calculator",
+        "description": "Calculate BDP and the minimum whole-byte window from a link rate and round-trip time. Check how a smaller TCP window could limit throughput.",
+        "keywords": "bandwidth delay product, BDP calculator, TCP window size, round-trip time, in-flight bytes, window-limited throughput"
+      },
+      "introduction": "Use the bandwidth-delay product when comparing a fast local link with a higher-latency path, such as a link between data centers. It estimates how much unacknowledged data a stream must keep in flight to use the available rate.",
+      "usage": [
+        "Enter Link rate and Round-trip time (ms). Choose Mbps or Gbps for the rate. Select Load example to try a 100 Mbps path with an 80 ms RTT.",
+        "To compare a specific window, enter Window size (optional) and choose B, KiB or MiB. Select Calculate.",
+        "Review the result, then use Copy or Download to save the calculation as text. Select Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "How is the minimum window calculated?",
+          "answer": "The bandwidth in bits per second is multiplied by the round-trip time in seconds and divided by eight to get bytes. The minimum window rounds that quantity up to the next whole byte when it has a fraction. For the window input, 1 KiB is 1,024 bytes and 1 MiB is 1,048,576 bytes."
+        },
+        {
+          "question": "Does the throughput estimate predict actual TCP speed?",
+          "answer": "The model takes the smaller of the link rate and the window divided by RTT. Enter the effective number of bytes that one stream can keep in flight. Packet loss, congestion control and protocol overhead can lower actual throughput. The tool uses the values you enter."
+        }
+      ]
+    }
+  },
+  "bandwidthDelayProduct": {
+    "format": "Use a decimal point or comma and omit grouping separators.",
+    "rate": "Link rate",
+    "rateUnit": "Link rate unit",
+    "rateHint": "Use the bottleneck rate in the direction you are evaluating.",
+    "rtt": "Round-trip time (ms)",
+    "rttHint": "Use the full round trip from the sender to the receiver and back.",
+    "window": "Window size (optional)",
+    "windowUnit": "Window size unit",
+    "windowHint": "Enter a whole number in the selected unit to compare it with the BDP.",
+    "calculate": "Calculate",
+    "waiting": "Enter the link rate and round-trip time to calculate the result.",
+    "summary": "Minimum window at the entered link rate: {bytes} bytes.",
+    "inFlight": "Data in flight (BDP)",
+    "minimum": "Minimum whole-byte window",
+    "throughput": "Estimated throughput limit",
+    "utilization": "Share of link rate",
+    "estimate": "This estimate assumes a constant RTT and ignores loss and protocol overhead.",
+    "report": "Bandwidth-delay product report",
+    "copyError": "Copy failed. Download the report instead.",
+    "errors": {
+      "required": "Enter a value.",
+      "decimal": "Enter a decimal with a digit before the separator and up to six decimal places.",
+      "integer": "Enter a whole number without grouping separators.",
+      "range": "Enter a value greater than zero and at most {max}."
+    }
+  }
+}

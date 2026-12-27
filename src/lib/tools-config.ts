@@ -242,6 +242,7 @@ export const toolsConfig: ToolCategory[] = [
     ['reverse-dns-converter', 'server'],
     ['spf-record-analyzer', 'shield-check'],
     ['robots-txt-tester', 'file-text'],
+    ['bandwidth-delay-product-calculator', 'server'],
   ]),
   category('time', 'time', 'clock-8', [
     ['time-converter', 'history'],

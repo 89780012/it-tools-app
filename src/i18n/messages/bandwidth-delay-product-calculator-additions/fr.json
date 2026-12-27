@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "bandwidth-delay-product-calculator": {
+      "name": "Calculateur de produit débit-délai",
+      "description": "Calculez le volume de données en transit sur un trajet réseau et estimez le débit maximal pour une taille de fenêtre donnée.",
+      "meta": {
+        "title": "Calcul du produit débit-délai (BDP) et de la fenêtre TCP",
+        "description": "Calculez le BDP et la taille minimale de fenêtre en octets entiers à partir du débit de la liaison et du temps aller-retour. Évaluez l’effet d’une fenêtre TCP plus petite.",
+        "keywords": "produit débit délai, calcul BDP, taille de fenêtre TCP, temps aller-retour, données en transit, débit réseau"
+      },
+      "introduction": "Le produit débit-délai aide à comparer un réseau local rapide à un trajet où la latence est plus élevée, par exemple entre deux centres de données. Il estime la quantité de données qu’un flux doit maintenir en transit sans accusé de réception pour exploiter le débit disponible.",
+      "usage": [
+        "Renseignez Débit de la liaison et Temps aller-retour (ms). Choisissez Mbps ou Gbps. Sélectionnez Charger un exemple pour essayer une liaison de 100 Mbps avec un RTT de 80 ms.",
+        "Pour évaluer une fenêtre, renseignez Taille de fenêtre (facultatif) et choisissez B, KiB ou MiB. Sélectionnez Calculer.",
+        "Vérifiez le résultat, puis utilisez Copier ou Télécharger pour conserver le calcul au format texte. Sélectionnez Vider pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Comment calcule-t-on la taille minimale de fenêtre ?",
+          "answer": "Le débit en bits par seconde est multiplié par le temps aller-retour en secondes, puis divisé par huit pour obtenir des octets. Si ce résultat comporte une fraction d’octet, la taille minimale est arrondie à l’entier supérieur. Pour la taille de fenêtre, 1 KiB vaut 1 024 octets et 1 MiB vaut 1 048 576 octets."
+        },
+        {
+          "question": "L’estimation correspond-elle au débit TCP réel ?",
+          "answer": "Le modèle retient la plus petite valeur entre le débit de la liaison et la taille de fenêtre divisée par le RTT. Indiquez le nombre d’octets qu’un même flux peut effectivement maintenir en transit. Les pertes de paquets, le contrôle de congestion et la surcharge du protocole peuvent réduire le débit réel."
+        }
+      ]
+    }
+  },
+  "bandwidthDelayProduct": {
+    "format": "Utilisez un point ou une virgule pour les décimales et omettez les séparateurs de milliers.",
+    "rate": "Débit de la liaison",
+    "rateUnit": "Unité de débit de la liaison",
+    "rateHint": "Utilisez le débit du maillon le plus lent dans le sens étudié.",
+    "rtt": "Temps aller-retour (ms)",
+    "rttHint": "Indiquez le temps complet de l’émetteur au récepteur et retour.",
+    "window": "Taille de fenêtre (facultatif)",
+    "windowUnit": "Unité de taille de fenêtre",
+    "windowHint": "Saisissez un entier dans l’unité choisie pour le comparer au BDP.",
+    "calculate": "Calculer",
+    "waiting": "Indiquez le débit de la liaison et le temps aller-retour pour calculer le résultat.",
+    "summary": "Fenêtre minimale au débit indiqué : {bytes} octets.",
+    "inFlight": "Données en transit (BDP)",
+    "minimum": "Fenêtre minimale en octets entiers",
+    "throughput": "Limite de débit estimée",
+    "utilization": "Part du débit de la liaison",
+    "estimate": "L’estimation suppose un RTT constant et ignore les pertes et la surcharge du protocole.",
+    "report": "Rapport du produit débit-délai",
+    "copyError": "La copie a échoué. Vous pouvez télécharger le rapport.",
+    "errors": {
+      "required": "Saisissez une valeur.",
+      "decimal": "Saisissez un nombre avec un chiffre avant le séparateur et six décimales au maximum.",
+      "integer": "Saisissez un nombre entier sans séparateurs de milliers.",
+      "range": "Saisissez une valeur supérieure à zéro et inférieure ou égale à {max}."
+    }
+  }
+}

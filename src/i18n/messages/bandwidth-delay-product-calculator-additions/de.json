@@ -1,0 +1,56 @@
+{
+  "tools": {
+    "bandwidth-delay-product-calculator": {
+      "name": "Rechner für das Bandbreiten-Latenz-Produkt",
+      "description": "Berechne die gleichzeitig übertragenen Daten und schätze die Durchsatzgrenze für eine gegebene Fenstergröße.",
+      "meta": {
+        "title": "Bandbreiten-Latenz-Produkt (BDP) und TCP-Fenster berechnen",
+        "description": "Berechne das Bandbreiten-Latenz-Produkt und die minimale Fenstergröße in ganzen Bytes aus Datenrate und Umlaufzeit. Prüfe den Einfluss eines kleineren TCP-Fensters.",
+        "keywords": "Bandbreiten-Latenz-Produkt, BDP-Rechner, TCP-Fenstergröße, Round-Trip Time, Umlaufzeit, Durchsatz"
+      },
+      "introduction": "Das Bandbreiten-Latenz-Produkt hilft beim Vergleich eines schnellen lokalen Netzes mit einer Verbindung höherer Latenz, etwa zwischen Rechenzentren. Es gibt an, wie viele noch unbestätigte Daten ein Datenstrom gleichzeitig übertragen muss, um die verfügbare Rate auszunutzen.",
+      "usage": [
+        "Gib Datenrate und Umlaufzeit (ms) ein. Wähle für die Rate Mbps oder Gbps. Mit Beispiel laden kannst du eine Verbindung mit 100 Mbps und 80 ms Umlaufzeit ausprobieren.",
+        "Wenn du eine bestimmte Fenstergröße prüfen möchtest, fülle Fenstergröße (optional) aus und wähle B, KiB oder MiB. Klicke auf Berechnen.",
+        "Prüfe das Ergebnis und speichere die Berechnung über Kopieren oder Herunterladen als Text. Mit Leeren setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird die minimale Fenstergröße berechnet?",
+          "answer": "Die Datenrate in Bit pro Sekunde wird mit der Umlaufzeit in Sekunden multipliziert und durch acht geteilt. Enthält das Ergebnis einen Bruchteil eines Bytes, wird die Fenstergröße auf das nächste ganze Byte aufgerundet. Bei der Eingabe entsprechen 1 KiB genau 1.024 Byte und 1 MiB genau 1.048.576 Byte."
+        },
+        {
+          "question": "Sagt die Schätzung die tatsächliche TCP-Geschwindigkeit voraus?",
+          "answer": "Das Modell verwendet den kleineren Wert aus Datenrate und Fenstergröße geteilt durch die Umlaufzeit. Gib an, wie viele Bytes ein Datenstrom tatsächlich ohne Bestätigung gleichzeitig übertragen kann. Paketverluste, Staukontrolle und Protokoll-Overhead können den realen Durchsatz senken."
+        }
+      ]
+    }
+  },
+  "bandwidthDelayProduct": {
+    "format": "Verwende Punkt oder Komma als Dezimaltrennzeichen und lasse Tausendertrennzeichen weg.",
+    "rate": "Datenrate",
+    "rateUnit": "Einheit der Datenrate",
+    "rateHint": "Verwende die Rate des langsamsten Teilstücks in der untersuchten Richtung.",
+    "rtt": "Umlaufzeit (ms)",
+    "rttHint": "Gib die gesamte Zeit vom Sender zum Empfänger und zurück ein.",
+    "window": "Fenstergröße (optional)",
+    "windowUnit": "Einheit der Fenstergröße",
+    "windowHint": "Gib eine ganze Zahl in der ausgewählten Einheit ein, um sie mit dem BDP zu vergleichen.",
+    "calculate": "Berechnen",
+    "waiting": "Gib Datenrate und Umlaufzeit ein, um das Ergebnis zu berechnen.",
+    "summary": "Minimale Fenstergröße bei der angegebenen Datenrate: {bytes} Byte.",
+    "inFlight": "Daten in Übertragung (BDP)",
+    "minimum": "Minimale Fenstergröße in ganzen Bytes",
+    "throughput": "Geschätzte Durchsatzgrenze",
+    "utilization": "Anteil der Datenrate",
+    "estimate": "Die Schätzung setzt eine konstante Umlaufzeit voraus und lässt Verluste sowie Protokoll-Overhead außer Acht.",
+    "report": "Bericht zum Bandbreiten-Latenz-Produkt",
+    "copyError": "Kopieren fehlgeschlagen. Du kannst den Bericht herunterladen.",
+    "errors": {
+      "required": "Gib einen Wert ein.",
+      "decimal": "Gib eine Zahl mit einer Ziffer vor dem Dezimaltrennzeichen und höchstens sechs Nachkommastellen ein.",
+      "integer": "Gib eine ganze Zahl ohne Tausendertrennzeichen ein.",
+      "range": "Gib einen Wert größer als null und höchstens {max} ein."
+    }
+  }
+}

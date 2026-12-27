@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'bandwidth-delay-product-calculator': 'BDP TCP receive window in-flight data bandwidth latency throughput 时延带宽积 带宽时延积 接收窗口 往返时延 链路吞吐量',
   'html-table-to-csv': 'HTML table to CSV webpage table export rowspan colspan spreadsheet 网页表格导出 HTML表格转CSV 合并单元格',
   'css-selector-tester': 'CSS selector tester querySelectorAll DOM selector matcher HTML snippets 选择器匹配 元素匹配 测试 CSS 选择器',
   'proportion-confidence-interval-calculator': 'binomial proportion Wilson score conversion rate pass rate 二项比例 转化率 合格率 置信区间',
@@ -262,6 +263,7 @@ const workflows = [
   ['exponential-backoff-calculator', 'retry-after-calculator', 'http-header-parser', 'sla-availability-calculator'],
   ['retry-after-calculator', 'http-header-parser', 'curl-converter', 'time-converter', 'cache-control-analyzer'],
   ['transfer-time-calculator', 'number-base-converter', 'file-hash', 'image-compressor'],
+  ['bandwidth-delay-product-calculator', 'transfer-time-calculator', 'har-analyzer'],
   ['crc-calculator', 'file-hash', 'hex-encoder-decoder', 'sri-generator'],
   ['bitwise-calculator', 'number-base-converter', 'floating-point-converter', 'binary-encoder-decoder'],
   ['idn-converter', 'url-parser', 'dns-lookup', 'tls-checker', 'unicode-normalizer'],
