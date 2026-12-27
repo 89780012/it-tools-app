@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "Probador de XPath para XML",
+      "description": "Ejecuta XPath 1.0 sobre el XML que pegues para extraer nodos y comprobar resultados de texto, numéricos o booleanos.",
+      "meta": {
+        "title": "Probador y evaluador de XPath 1.0 para XML",
+        "description": "Prueba expresiones XPath sobre XML en el navegador. Asigna prefijos a espacios de nombres, inspecciona los resultados y expórtalos en JSON.",
+        "keywords": "probador de XPath, consulta XML, evaluador XPath 1.0, espacios de nombres XML, selección de nodos XML"
+      },
+      "introduction": "Comprueba reglas de extracción con un ejemplo de fuente de datos, respuesta SOAP o configuración XML. Así puedes verificar condiciones, atributos y espacios de nombres antes de integrar la consulta.",
+      "usage": [
+        "Pega un documento completo en Documento XML o selecciona Cargar ejemplo para rellenar los tres campos.",
+        "Escribe la Expresión XPath. Si utiliza prefijos, añade una asociación por línea en Asignaciones de espacios de nombres (opcional). Pulsa Ejecutar XPath.",
+        "Revisa el Resultado y selecciona Copiar o Descargar para guardar el informe JSON. Pulsa Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo consulto XML con un espacio de nombres predeterminado?",
+          "answer": "Asocia un prefijo al URI del espacio de nombres predeterminado y úsalo en la expresión. Por ejemplo, añade c=urn:example:catalog y consulta //c:book. Los nombres de elementos sin prefijo de la consulta solo coinciden con los que carecen de espacio de nombres. Un atributo sin prefijo, como @id, sigue sin pertenecer a un espacio de nombres."
+        },
+        {
+          "question": "¿Qué contiene el informe JSON?",
+          "answer": "El resultado de nodos cuenta todas las coincidencias e incluye las primeras 100 en orden de documento. Cada entrada contiene el nombre del nodo y su XML serializado o valor. Los resultados escalares indican tipo y valor. Las cadenas de más de 2.000 unidades de código UTF-16 se acortan y se marcan. NaN y los infinitos se escriben como cadenas."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "Documento XML",
+    "xmlHint": "Pega un documento XML completo sin declaración DOCTYPE y con un máximo de {xmlLimit} unidades de código UTF-16.",
+    "expression": "Expresión XPath",
+    "expressionHint": "Introduce una expresión XPath 1.0 de hasta {expressionLimit} unidades de código UTF-16. Prueba count(//item) con un documento que tenga elementos item.",
+    "namespaces": "Asignaciones de espacios de nombres (opcional)",
+    "namespacesHint": "Añade una asociación prefijo=URI por línea, hasta {namespaceLimit} unidades de código UTF-16 en total. Empieza cada prefijo con una letra ASCII o un guion bajo. El prefijo xml está predefinido.",
+    "run": "Ejecutar XPath",
+    "waiting": "Pega el XML y ejecuta una expresión XPath para ver su resultado.",
+    "nodeCount": "Nodos coincidentes ({count})",
+    "scalarType": "Tipo de resultado ({type})",
+    "nodeLimit": "El informe incluye las primeras {limit} coincidencias.",
+    "valueLimit": "Se han acortado los valores que superan las {limit} unidades de código UTF-16.",
+    "report": "Resultado de XPath (JSON)",
+    "types": {
+      "string": "cadena",
+      "number": "número",
+      "boolean": "booleano"
+    },
+    "errors": {
+      "xmlRequired": "Pega un documento XML.",
+      "xmlTooLong": "El XML supera las {xmlLimit} unidades de código UTF-16.",
+      "xml": "Introduce XML bien formado con un único elemento raíz.",
+      "doctype": "Quita la declaración DOCTYPE y las referencias a las entidades que define.",
+      "expressionRequired": "Introduce una expresión XPath.",
+      "expressionTooLong": "La expresión supera las {expressionLimit} unidades de código UTF-16.",
+      "invalidExpression": "Introduce una expresión XPath 1.0 válida. Las variables y las funciones personalizadas no están disponibles.",
+      "unboundPrefix": "Añade una asociación para cada prefijo de espacio de nombres usado en la expresión XPath.",
+      "namespacesTooLong": "Las asociaciones superan las {namespaceLimit} unidades de código UTF-16.",
+      "invalidMapping": "La línea {line} debe contener una asociación prefijo=URI. El prefijo admite letras ASCII, números, guiones bajos, guiones y puntos. Los prefijos xml y xmlns están reservados.",
+      "duplicatePrefix": "La línea {line} repite un prefijo de espacio de nombres."
+    }
+  }
+}

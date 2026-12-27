@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'xpath-tester': 'XPath 1.0 XML query XML node selector XML namespace SOAP XML 节点查询 XML 路径查询 命名空间 节点提取',
   'bandwidth-delay-product-calculator': 'BDP TCP receive window in-flight data bandwidth latency throughput 时延带宽积 带宽时延积 接收窗口 往返时延 链路吞吐量',
   'html-table-to-csv': 'HTML table to CSV webpage table export rowspan colspan spreadsheet 网页表格导出 HTML表格转CSV 合并单元格',
   'css-selector-tester': 'CSS selector tester querySelectorAll DOM selector matcher HTML snippets 选择器匹配 元素匹配 测试 CSS 选择器',
@@ -240,6 +241,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['xpath-tester', 'xml-formatter', 'xml-to-json', 'xml-sitemap-inspector', 'jsonpath-query'],
   ['html-table-to-csv', 'csv-table-editor', 'csv-to-json', 'css-selector-tester'],
   ['css-selector-tester', 'css-formatter', 'css-grid-areas-generator', 'css-flexbox-generator'],
   ['proportion-confidence-interval-calculator', 'ab-test-sample-size-calculator', 'descriptive-statistics', 'confusion-matrix-calculator'],

@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "XML XPath 测试器",
+      "description": "对粘贴的 XML 执行 XPath 1.0 查询，提取节点或检查字符串、数字和布尔结果。",
+      "meta": {
+        "title": "XML XPath 1.0 查询测试与求值",
+        "description": "在浏览器里测试 XML 的 XPath 表达式。绑定命名空间前缀，查看匹配节点或求值结果，并导出 JSON。",
+        "keywords": "XPath 测试器, XPath 1.0 求值, XML 节点查询, XML 路径查询, XML 命名空间, 节点提取"
+      },
+      "introduction": "可用数据订阅源、SOAP 响应或配置文件的 XML 样本调试提取规则。先在样本中核对筛选条件、属性和命名空间，再将表达式放入正式集成流程。",
+      "usage": [
+        "在「XML 文档」粘贴完整文档，或点击「载入示例」填写三个字段。",
+        "填写「XPath 表达式」。表达式用到命名空间前缀时，在「命名空间绑定（可选）」中逐行填写，再点击「运行 XPath」。",
+        "查看「结果」，点击「复制」或「下载」保存 JSON 报告。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "如何查询带有默认命名空间的 XML？",
+          "answer": "为默认命名空间的 URI 绑定一个前缀，然后在表达式中使用该前缀。例如添加 c=urn:example:catalog，再查询 //c:book。查询中无前缀的元素名只匹配不在任何命名空间中的元素。@id 这类无前缀的属性仍不属于任何命名空间。"
+        },
+        {
+          "question": "JSON 报告包含什么？",
+          "answer": "节点结果统计所有匹配项，按文档顺序列出前 100 项。每项包含节点名称和序列化的 XML 或节点值。标量结果包含类型和值。超过 2,000 个 UTF-16 代码单元的字符串会截短并标记，NaN 和正负无穷以字符串表示。"
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "XML 文档",
+    "xmlHint": "粘贴一份不含 DOCTYPE 声明的完整 XML 文档，最多 {xmlLimit} 个 UTF-16 代码单元。",
+    "expression": "XPath 表达式",
+    "expressionHint": "填写 XPath 1.0 表达式，最多 {expressionLimit} 个 UTF-16 代码单元。如果文档含有 item 元素，可以试试 count(//item)。",
+    "namespaces": "命名空间绑定（可选）",
+    "namespacesHint": "每行填写一组 prefix=URI，共计最多 {namespaceLimit} 个 UTF-16 代码单元。前缀须以英文字母或下划线开头。xml 前缀已内置。",
+    "run": "运行 XPath",
+    "waiting": "粘贴 XML 后运行 XPath 表达式，即可查看结果。",
+    "nodeCount": "匹配节点（{count}）",
+    "scalarType": "结果类型（{type}）",
+    "nodeLimit": "报告列出前 {limit} 个匹配项。",
+    "valueLimit": "超过 {limit} 个 UTF-16 代码单元的值已截短。",
+    "report": "XPath 结果（JSON）",
+    "types": {
+      "string": "字符串",
+      "number": "数字",
+      "boolean": "布尔值"
+    },
+    "errors": {
+      "xmlRequired": "请粘贴 XML 文档。",
+      "xmlTooLong": "XML 超过 {xmlLimit} 个 UTF-16 代码单元。",
+      "xml": "请输入格式正确且只有一个根元素的 XML 文档。",
+      "doctype": "请移除 DOCTYPE 声明和对其中定义的实体的引用。",
+      "expressionRequired": "请输入 XPath 表达式。",
+      "expressionTooLong": "XPath 表达式超过 {expressionLimit} 个 UTF-16 代码单元。",
+      "invalidExpression": "请输入有效的 XPath 1.0 表达式。此处无法使用变量或自定义函数。",
+      "unboundPrefix": "请为 XPath 表达式中用到的每个命名空间前缀添加绑定。",
+      "namespacesTooLong": "命名空间绑定超过 {namespaceLimit} 个 UTF-16 代码单元。",
+      "invalidMapping": "第 {line} 行应填写 prefix=URI。前缀可包含英文字母、数字、下划线、连字符或点。xml 和 xmlns 是保留前缀。",
+      "duplicatePrefix": "第 {line} 行的命名空间前缀已使用。"
+    }
+  }
+}

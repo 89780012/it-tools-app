@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "Testador de XPath para XML",
+      "description": "Execute XPath 1.0 no XML colado para extrair nós e conferir resultados de texto, numéricos ou booleanos.",
+      "meta": {
+        "title": "Testador e avaliador de XPath 1.0 para XML",
+        "description": "Teste expressões XPath em XML no navegador. Associe prefixos a namespaces, confira os resultados e exporte o relatório em JSON.",
+        "keywords": "testador de XPath, consulta XML, avaliador XPath 1.0, namespace XML, seleção de nós"
+      },
+      "introduction": "Confira regras de extração em uma amostra de feed, resposta SOAP ou configuração XML. Assim você pode testar predicados, atributos e namespaces antes de usar a consulta em uma integração.",
+      "usage": [
+        "Cole um documento completo em Documento XML ou selecione Carregar exemplo para preencher os três campos.",
+        "Preencha Expressão XPath. Se houver prefixos de namespace, adicione uma associação por linha em Associações de namespaces (opcional). Selecione Executar XPath.",
+        "Confira o Resultado e selecione Copiar ou Transferir para salvar o relatório JSON. Use Limpar para começar de novo."
+      ],
+      "faq": [
+        {
+          "question": "Como consultar XML com um namespace padrão?",
+          "answer": "Associe um prefixo ao URI do namespace padrão e use-o na expressão. Por exemplo, adicione c=urn:example:catalog e consulte //c:book. Na expressão, nomes de elementos sem prefixo correspondem apenas a elementos sem namespace. Um atributo sem prefixo, como @id, continua sem namespace."
+        },
+        {
+          "question": "O que o relatório JSON contém?",
+          "answer": "Um resultado de nós conta todas as correspondências e inclui as primeiras 100 na ordem do documento. Cada item tem o nome do nó e seu XML serializado ou valor. Um resultado escalar inclui o tipo e o valor. Textos com mais de 2.000 unidades de código UTF-16 são truncados e sinalizados. NaN e os infinitos são registrados como strings."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "Documento XML",
+    "xmlHint": "Cole um documento XML completo sem declaração DOCTYPE e com até {xmlLimit} unidades de código UTF-16.",
+    "expression": "Expressão XPath",
+    "expressionHint": "Insira uma expressão XPath 1.0 com até {expressionLimit} unidades de código UTF-16. Experimente count(//item) em um documento com elementos item.",
+    "namespaces": "Associações de namespaces (opcional)",
+    "namespacesHint": "Use uma associação prefixo=URI por linha, com até {namespaceLimit} unidades de código UTF-16 ao todo. Comece o prefixo com uma letra ASCII ou sublinhado. O prefixo xml já está definido.",
+    "run": "Executar XPath",
+    "waiting": "Cole o XML e execute uma expressão XPath para ver o resultado.",
+    "nodeCount": "Nós encontrados ({count})",
+    "scalarType": "Tipo de resultado ({type})",
+    "nodeLimit": "O relatório inclui as primeiras {limit} correspondências.",
+    "valueLimit": "Valores com mais de {limit} unidades de código UTF-16 foram truncados.",
+    "report": "Resultado XPath (JSON)",
+    "types": {
+      "string": "texto",
+      "number": "número",
+      "boolean": "booleano"
+    },
+    "errors": {
+      "xmlRequired": "Cole um documento XML.",
+      "xmlTooLong": "O XML excede {xmlLimit} unidades de código UTF-16.",
+      "xml": "Insira um XML bem formado com um único elemento raiz.",
+      "doctype": "Remova a declaração DOCTYPE e as referências às entidades definidas por ela.",
+      "expressionRequired": "Insira uma expressão XPath.",
+      "expressionTooLong": "A expressão excede {expressionLimit} unidades de código UTF-16.",
+      "invalidExpression": "Insira uma expressão XPath 1.0 válida. Variáveis e funções personalizadas não estão disponíveis.",
+      "unboundPrefix": "Adicione uma associação para cada prefixo de namespace usado na expressão XPath.",
+      "namespacesTooLong": "As associações excedem {namespaceLimit} unidades de código UTF-16.",
+      "invalidMapping": "A linha {line} precisa conter uma associação prefixo=URI. O prefixo aceita letras ASCII, dígitos, sublinhados, hífens e pontos. Os prefixos xml e xmlns são reservados.",
+      "duplicatePrefix": "A linha {line} repete um prefixo de namespace."
+    }
+  }
+}

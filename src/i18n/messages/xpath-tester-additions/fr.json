@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "Testeur XPath pour XML",
+      "description": "Exécutez des expressions XPath 1.0 sur le XML collé pour extraire des nœuds et vérifier des résultats textuels, numériques ou booléens.",
+      "meta": {
+        "title": "Tester et évaluer des expressions XPath 1.0 sur du XML",
+        "description": "Testez vos requêtes XPath dans le navigateur. Associez des préfixes à des espaces de noms, examinez les résultats et exportez-les en JSON.",
+        "keywords": "testeur XPath, requête XML, évaluation XPath 1.0, espace de noms XML, sélection de nœuds"
+      },
+      "introduction": "Vérifiez une règle d’extraction sur un exemple de flux, de réponse SOAP ou de configuration XML. Vous pouvez ainsi contrôler les prédicats, les attributs et les espaces de noms avant d’intégrer la requête.",
+      "usage": [
+        "Collez un document complet dans Document XML ou sélectionnez Charger un exemple pour remplir les trois champs.",
+        "Renseignez Expression XPath. Si l’expression utilise des préfixes, indiquez une association par ligne dans Associations d’espaces de noms (facultatif). Cliquez sur Exécuter XPath.",
+        "Consultez le Résultat, puis utilisez Copier ou Télécharger pour enregistrer le rapport JSON. Sélectionnez Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment interroger du XML avec un espace de noms par défaut ?",
+          "answer": "Associez un préfixe à l’URI de l’espace de noms par défaut et utilisez-le dans l’expression. Ajoutez par exemple c=urn:example:catalog et utilisez //c:book. Un nom d’élément sans préfixe dans l’expression ne correspond qu’aux éléments sans espace de noms. Un attribut sans préfixe, comme @id, demeure sans espace de noms."
+        },
+        {
+          "question": "Que contient le rapport JSON ?",
+          "answer": "Pour un résultat de type nœuds, le rapport compte toutes les correspondances et contient les 100 premières dans l’ordre du document. Chaque entrée indique le nom du nœud et son XML sérialisé ou sa valeur. Un résultat scalaire indique son type et sa valeur. Les chaînes de plus de 2 000 unités de code UTF-16 sont tronquées et signalées. NaN et les infinis sont écrits sous forme de chaînes."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "Document XML",
+    "xmlHint": "Collez un document XML complet sans déclaration DOCTYPE, dans la limite de {xmlLimit} unités de code UTF-16.",
+    "expression": "Expression XPath",
+    "expressionHint": "Saisissez une expression XPath 1.0 de {expressionLimit} unités de code UTF-16 au maximum. Essayez count(//item) sur un document contenant des éléments item.",
+    "namespaces": "Associations d’espaces de noms (facultatif)",
+    "namespacesHint": "Saisissez une association préfixe=URI par ligne, dans la limite de {namespaceLimit} unités de code UTF-16 au total. Commencez chaque préfixe par une lettre ASCII ou un tiret bas. Le préfixe xml est prédéfini.",
+    "run": "Exécuter XPath",
+    "waiting": "Collez du XML et exécutez une expression XPath pour afficher son résultat.",
+    "nodeCount": "Nœuds trouvés ({count})",
+    "scalarType": "Type de résultat ({type})",
+    "nodeLimit": "Le rapport contient les {limit} premières correspondances.",
+    "valueLimit": "Les valeurs de plus de {limit} unités de code UTF-16 ont été tronquées.",
+    "report": "Résultat XPath (JSON)",
+    "types": {
+      "string": "chaîne",
+      "number": "nombre",
+      "boolean": "booléen"
+    },
+    "errors": {
+      "xmlRequired": "Collez un document XML.",
+      "xmlTooLong": "Le XML dépasse {xmlLimit} unités de code UTF-16.",
+      "xml": "Saisissez du XML bien formé comportant un seul élément racine.",
+      "doctype": "Retirez la déclaration DOCTYPE et les références aux entités qu’elle définit.",
+      "expressionRequired": "Saisissez une expression XPath.",
+      "expressionTooLong": "L’expression dépasse {expressionLimit} unités de code UTF-16.",
+      "invalidExpression": "Saisissez une expression XPath 1.0 valide. Les variables et les fonctions personnalisées ne sont pas disponibles.",
+      "unboundPrefix": "Ajoutez une association pour chaque préfixe d’espace de noms utilisé dans l’expression XPath.",
+      "namespacesTooLong": "Les associations d’espaces de noms dépassent {namespaceLimit} unités de code UTF-16.",
+      "invalidMapping": "La ligne {line} doit contenir une association préfixe=URI. Un préfixe peut contenir des lettres ASCII, des chiffres, des tirets bas, des traits d’union et des points. Les préfixes xml et xmlns sont réservés.",
+      "duplicatePrefix": "La ligne {line} répète un préfixe d’espace de noms."
+    }
+  }
+}

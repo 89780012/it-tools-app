@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "XML XPath 테스터",
+      "description": "붙여넣은 XML에 XPath 1.0을 실행해 노드를 추출하고 문자열, 숫자, 불리언 결과를 확인합니다.",
+      "meta": {
+        "title": "XML XPath 1.0 테스트 및 계산 도구",
+        "description": "브라우저에서 XPath 식을 테스트하세요. 네임스페이스 접두사를 지정하고 결과를 확인한 뒤 JSON으로 내보낼 수 있습니다.",
+        "keywords": "XPath 테스터, XML 쿼리, XPath 1.0 계산, XML 네임스페이스, 노드 선택"
+      },
+      "introduction": "피드, SOAP 응답 또는 설정 파일의 XML 예제로 추출 규칙을 확인할 수 있습니다. 연동 작업에 쿼리를 사용하기 전에 조건식, 속성, 네임스페이스가 의도대로 동작하는지 확인하세요.",
+      "usage": [
+        "XML 문서에 완전한 문서를 붙여넣거나 예제 불러오기를 눌러 세 필드를 채우세요.",
+        "XPath 식을 입력하세요. 네임스페이스 접두사를 쓰는 경우 네임스페이스 연결(선택)에 한 줄씩 추가한 뒤 XPath 실행을 선택하세요.",
+        "결과를 확인하고 복사 또는 다운로드로 JSON 보고서를 저장하세요. 다시 시작하려면 비우기를 선택하세요."
+      ],
+      "faq": [
+        {
+          "question": "기본 네임스페이스가 있는 XML은 어떻게 조회하나요?",
+          "answer": "기본 네임스페이스 URI를 접두사에 연결하고 식에서 그 접두사를 사용하세요. 예를 들어 c=urn:example:catalog를 추가한 뒤 //c:book으로 조회할 수 있습니다. 식에서 접두사가 없는 요소 이름은 네임스페이스가 없는 요소에만 일치합니다. @id처럼 접두사가 없는 속성은 네임스페이스에 속하지 않습니다."
+        },
+        {
+          "question": "JSON 보고서에는 무엇이 포함되나요?",
+          "answer": "노드 결과에는 전체 일치 개수와 문서 순서의 처음 100개 항목이 포함됩니다. 각 항목에는 노드 이름과 XML로 직렬화한 내용 또는 노드 값이 표시됩니다. 스칼라 결과에는 유형과 값이 들어갑니다. UTF-16 코드 단위로 2,000을 넘는 문자열은 잘라내고 표시합니다. NaN과 양·음의 무한대는 문자열로 저장합니다."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "XML 문서",
+    "xmlHint": "DOCTYPE 선언이 없는 완전한 XML 문서를 붙여넣으세요. UTF-16 코드 단위로 {xmlLimit}까지 입력할 수 있습니다.",
+    "expression": "XPath 식",
+    "expressionHint": "XPath 1.0 식을 UTF-16 코드 단위로 {expressionLimit}까지 입력하세요. item 요소가 있는 문서에서 count(//item)을 사용해 보세요.",
+    "namespaces": "네임스페이스 연결(선택)",
+    "namespacesHint": "한 줄에 접두사=URI를 한 건씩 입력하세요. 전체 길이는 UTF-16 코드 단위로 {namespaceLimit}까지입니다. 접두사는 ASCII 영문자나 밑줄로 시작하세요. xml 접두사는 이미 정의되어 있습니다.",
+    "run": "XPath 실행",
+    "waiting": "XML을 붙여넣고 XPath 식을 실행하면 결과를 볼 수 있습니다.",
+    "nodeCount": "일치하는 노드({count}개)",
+    "scalarType": "결과 유형({type})",
+    "nodeLimit": "보고서에는 처음 {limit}개의 일치 항목이 포함됩니다.",
+    "valueLimit": "UTF-16 코드 단위로 {limit}을 넘는 값은 잘렸습니다.",
+    "report": "XPath 결과(JSON)",
+    "types": {
+      "string": "문자열",
+      "number": "숫자",
+      "boolean": "불리언"
+    },
+    "errors": {
+      "xmlRequired": "XML 문서를 붙여넣으세요.",
+      "xmlTooLong": "XML이 UTF-16 코드 단위로 {xmlLimit}을 초과합니다.",
+      "xml": "루트 요소가 하나인 올바른 형식의 XML을 입력하세요.",
+      "doctype": "DOCTYPE 선언과 그 안에 정의된 엔티티에 대한 참조를 제거하세요.",
+      "expressionRequired": "XPath 식을 입력하세요.",
+      "expressionTooLong": "식이 UTF-16 코드 단위로 {expressionLimit}을 초과합니다.",
+      "invalidExpression": "유효한 XPath 1.0 식을 입력하세요. 변수와 사용자 정의 함수는 사용할 수 없습니다.",
+      "unboundPrefix": "XPath 식에서 사용한 각 네임스페이스 접두사에 연결을 추가하세요.",
+      "namespacesTooLong": "네임스페이스 연결이 UTF-16 코드 단위로 {namespaceLimit}을 초과합니다.",
+      "invalidMapping": "{line}번째 줄에 접두사=URI 형식으로 입력하세요. 접두사에는 ASCII 영문자, 숫자, 밑줄, 하이픈, 점을 쓸 수 있습니다. xml과 xmlns는 예약된 접두사입니다.",
+      "duplicatePrefix": "{line}번째 줄의 네임스페이스 접두사가 중복됩니다."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "XPath-Tester für XML",
+      "description": "Führe XPath 1.0 für eingefügtes XML aus, um Knoten auszuwählen und Zeichenketten, Zahlen oder Wahrheitswerte zu prüfen.",
+      "meta": {
+        "title": "XPath 1.0 für XML testen und auswerten",
+        "description": "Teste XPath-Ausdrücke für XML im Browser. Ordne Namensraumpräfixe zu, prüfe Knoten oder berechnete Werte und exportiere das Ergebnis als JSON.",
+        "keywords": "XPath-Tester, XML-Abfrage, XPath 1.0 auswerten, XML-Namensraum, Knotenauswahl"
+      },
+      "introduction": "Prüfe Extraktionsregeln anhand eines Beispielfeeds, einer SOAP-Antwort oder einer XML-Konfiguration. So kannst du Prädikate, Attribute und Namensräume kontrollieren, bevor du die Abfrage in eine Integration einbaust.",
+      "usage": [
+        "Füge unter XML-Dokument ein vollständiges Dokument ein oder fülle mit Beispiel laden alle drei Felder aus.",
+        "Gib einen XPath-Ausdruck ein. Wenn er Namensraumpräfixe verwendet, füge unter Namensraumzuordnungen (optional) eine Zuordnung pro Zeile hinzu. Wähle XPath ausführen.",
+        "Prüfe das Ergebnis und speichere den JSON-Bericht mit Kopieren oder Herunterladen. Mit Leeren kannst du neu beginnen."
+      ],
+      "faq": [
+        {
+          "question": "Wie frage ich XML mit einem Standardnamensraum ab?",
+          "answer": "Ordne der URI des Standardnamensraums ein Präfix zu und verwende es im Ausdruck. Gib zum Beispiel c=urn:example:catalog ein und suche mit //c:book. Elementnamen ohne Präfix finden nur Elemente ohne Namensraum. Ein Attribut ohne Präfix wie @id bleibt ohne Namensraum."
+        },
+        {
+          "question": "Was steht im JSON-Bericht?",
+          "answer": "Bei einem Knotenergebnis zählt der Bericht alle Treffer und enthält die ersten 100 in Dokumentreihenfolge. Jeder Eintrag enthält den Knotennamen und entweder das serialisierte XML oder den Knotenwert. Bei Einzelwerten enthält der Bericht Typ und Wert. Zeichenketten mit mehr als 2.000 UTF-16-Codeeinheiten werden gekürzt und markiert. NaN und positive oder negative Unendlichkeit erscheinen als Zeichenketten."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "XML-Dokument",
+    "xmlHint": "Füge ein vollständiges XML-Dokument ohne DOCTYPE-Deklaration mit höchstens {xmlLimit} UTF-16-Codeeinheiten ein.",
+    "expression": "XPath-Ausdruck",
+    "expressionHint": "Gib einen XPath-1.0-Ausdruck mit höchstens {expressionLimit} UTF-16-Codeeinheiten ein. Probiere count(//item) für ein Dokument mit item-Elementen.",
+    "namespaces": "Namensraumzuordnungen (optional)",
+    "namespacesHint": "Verwende eine Zuordnung Präfix=URI pro Zeile und insgesamt höchstens {namespaceLimit} UTF-16-Codeeinheiten. Jedes Präfix beginnt mit einem ASCII-Buchstaben oder Unterstrich. Das Präfix xml ist bereits definiert.",
+    "run": "XPath ausführen",
+    "waiting": "Füge XML ein und führe einen XPath-Ausdruck aus, um das Ergebnis zu sehen.",
+    "nodeCount": "Gefundene Knoten ({count})",
+    "scalarType": "Ergebnistyp ({type})",
+    "nodeLimit": "Der Bericht enthält die ersten {limit} Treffer.",
+    "valueLimit": "Werte mit mehr als {limit} UTF-16-Codeeinheiten wurden gekürzt.",
+    "report": "XPath-Ergebnis (JSON)",
+    "types": {
+      "string": "Zeichenkette",
+      "number": "Zahl",
+      "boolean": "Wahrheitswert"
+    },
+    "errors": {
+      "xmlRequired": "Füge ein XML-Dokument ein.",
+      "xmlTooLong": "Das XML überschreitet {xmlLimit} UTF-16-Codeeinheiten.",
+      "xml": "Gib wohlgeformtes XML mit genau einem Wurzelelement ein.",
+      "doctype": "Entferne die DOCTYPE-Deklaration und alle Verweise auf die darin definierten Entitäten.",
+      "expressionRequired": "Gib einen XPath-Ausdruck ein.",
+      "expressionTooLong": "Der Ausdruck überschreitet {expressionLimit} UTF-16-Codeeinheiten.",
+      "invalidExpression": "Gib einen gültigen XPath-1.0-Ausdruck ein. Variablen und benutzerdefinierte Funktionen sind nicht verfügbar.",
+      "unboundPrefix": "Füge für jedes Namensraumpräfix im XPath-Ausdruck eine Zuordnung hinzu.",
+      "namespacesTooLong": "Die Namensraumzuordnungen überschreiten {namespaceLimit} UTF-16-Codeeinheiten.",
+      "invalidMapping": "Zeile {line} benötigt eine Zuordnung Präfix=URI. Ein Präfix darf ASCII-Buchstaben, Ziffern, Unterstriche, Bindestriche oder Punkte enthalten. Die Präfixe xml und xmlns sind reserviert.",
+      "duplicatePrefix": "Zeile {line} wiederholt ein Namensraumpräfix."
+    }
+  }
+}

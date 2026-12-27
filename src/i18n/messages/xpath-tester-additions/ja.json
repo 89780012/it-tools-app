@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "XML XPath テスター",
+      "description": "貼り付けた XML に XPath 1.0 を実行し、ノードを抽出したり、文字列・数値・真偽値を確認したりできます。",
+      "meta": {
+        "title": "XML 用 XPath 1.0 テスター・評価ツール",
+        "description": "ブラウザーで XML の XPath 式をテストできます。名前空間接頭辞を設定して結果を確認し、JSON で保存できます。",
+        "keywords": "XPath テスター, XML クエリ, XPath 1.0 評価, XML 名前空間, ノード抽出"
+      },
+      "introduction": "フィード、SOAP レスポンス、設定ファイルなどの XML サンプルで抽出ルールを確認できます。システムに組み込む前に、述語、属性、名前空間の指定が意図どおりに動くか試せます。",
+      "usage": [
+        "「XML 文書」に完全な文書を貼り付けます。「サンプルを読み込む」を選ぶと、3 つの欄が入力されます。",
+        "「XPath 式」を入力します。接頭辞を使う場合は「名前空間の割り当て（任意）」に 1 行につき 1 件の割り当てを入力します。「XPath を実行」を選びます。",
+        "「結果」を確認し、「コピー」または「ダウンロード」で JSON レポートを保存します。「クリア」を選ぶと最初からやり直せます。"
+      ],
+      "faq": [
+        {
+          "question": "既定の名前空間がある XML はどう検索しますか？",
+          "answer": "既定の名前空間の URI に接頭辞を割り当て、その接頭辞を式で使います。たとえば c=urn:example:catalog を追加して //c:book を実行します。式の中で接頭辞のない要素名は、名前空間に属さない要素だけに一致します。@id のような接頭辞のない属性は名前空間に属しません。"
+        },
+        {
+          "question": "JSON レポートには何が含まれますか？",
+          "answer": "ノードの結果では一致した件数の合計と、文書順で先頭 100 件が含まれます。各項目にはノード名と、シリアライズした XML またはノード値が含まれます。スカラー値の結果には型と値が含まれます。UTF-16 コード単位で 2,000 を超える文字列は切り詰めて印を付けます。NaN と正負の無限大は文字列で表します。"
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "XML 文書",
+    "xmlHint": "DOCTYPE 宣言を含まない完全な XML 文書を貼り付けてください。上限は UTF-16 コード単位で {xmlLimit} です。",
+    "expression": "XPath 式",
+    "expressionHint": "XPath 1.0 の式を UTF-16 コード単位で {expressionLimit} 以内で入力してください。item 要素のある文書では count(//item) を試せます。",
+    "namespaces": "名前空間の割り当て（任意）",
+    "namespacesHint": "1 行につき接頭辞=URI を 1 件入力してください。上限は合計で UTF-16 コード単位の {namespaceLimit} です。接頭辞は ASCII 英字かアンダースコアで始めます。xml は定義済みです。",
+    "run": "XPath を実行",
+    "waiting": "XML を貼り付けて XPath 式を実行すると、結果を確認できます。",
+    "nodeCount": "一致したノード（{count} 件）",
+    "scalarType": "結果の型（{type}）",
+    "nodeLimit": "レポートには先頭 {limit} 件の一致が含まれます。",
+    "valueLimit": "UTF-16 コード単位で {limit} を超える値は切り詰められています。",
+    "report": "XPath の結果（JSON）",
+    "types": {
+      "string": "文字列",
+      "number": "数値",
+      "boolean": "真偽値"
+    },
+    "errors": {
+      "xmlRequired": "XML 文書を貼り付けてください。",
+      "xmlTooLong": "XML が UTF-16 コード単位で {xmlLimit} を超えています。",
+      "xml": "ルート要素が 1 つの整形式 XML を入力してください。",
+      "doctype": "DOCTYPE 宣言と、そこで定義された実体への参照を削除してください。",
+      "expressionRequired": "XPath 式を入力してください。",
+      "expressionTooLong": "式が UTF-16 コード単位で {expressionLimit} を超えています。",
+      "invalidExpression": "有効な XPath 1.0 の式を入力してください。変数と独自の関数は使用できません。",
+      "unboundPrefix": "XPath 式で使用する名前空間接頭辞をすべて割り当ててください。",
+      "namespacesTooLong": "名前空間の割り当てが UTF-16 コード単位で {namespaceLimit} を超えています。",
+      "invalidMapping": "{line} 行目に接頭辞=URI の形式で入力してください。接頭辞には ASCII 英字、数字、アンダースコア、ハイフン、ピリオドを使えます。xml と xmlns は予約済みです。",
+      "duplicatePrefix": "{line} 行目に重複する名前空間接頭辞があります。"
+    }
+  }
+}

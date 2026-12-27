@@ -8,7 +8,7 @@ export function parseLocalXml(source: string): { root: Element } | { error: 'doc
   }
   const document = new DOMParser().parseFromString(source, 'application/xml')
   const root = document.documentElement
-  if (!root || root.localName === 'parsererror' ||
+  if (!root ||
     document.getElementsByTagNameNS('http://www.mozilla.org/newlayout/xml/parsererror.xml', 'parsererror').length ||
     document.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'parsererror').length) return { error: 'xml' }
   if (document.doctype) return { error: 'doctype' }

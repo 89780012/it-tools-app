@@ -133,6 +133,7 @@ export const toolsConfig: ToolCategory[] = [
     ['csv-column-profiler', 'table'],
     ['csv-diff', 'file-diff'],
     ['fixed-width-to-csv', 'table'],
+    ['xpath-tester', 'file-code'],
   ]),
   category('json-tools', 'json_tools', 'file-json', [
     ['json-formatter', 'code'],

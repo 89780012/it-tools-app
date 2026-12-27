@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "XML XPath Tester",
+      "description": "Run XPath 1.0 on pasted XML to extract nodes and check string, number, or boolean results.",
+      "meta": {
+        "title": "XML XPath 1.0 Tester and Evaluator",
+        "description": "Test XPath expressions against XML in your browser. Bind namespace prefixes, inspect matched nodes or calculated values, and export JSON.",
+        "keywords": "XPath tester, XML query, XPath 1.0 evaluator, namespace prefix, XML node selection"
+      },
+      "introduction": "Check extraction rules against a sample feed, SOAP response, or XML configuration. A small fixture lets you verify predicates, attributes, and namespaces before using the query in an integration.",
+      "usage": [
+        "Paste a complete document in XML document, or select Load example to fill all three fields.",
+        "Enter an XPath expression. If it uses namespace prefixes, add one binding per line in Namespace bindings (optional). Select Run XPath.",
+        "Review the Result and select Copy or Download to save the JSON report. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How do I query XML with a default namespace?",
+          "answer": "Bind a prefix to the default namespace URI and use that prefix in the expression. For example, add c=urn:example:catalog and query //c:book. Unprefixed element names in the query match elements with no namespace. An unprefixed attribute such as @id is still in no namespace."
+        },
+        {
+          "question": "What does the JSON report contain?",
+          "answer": "A node result counts all matches and includes the first 100 in document order. Each entry includes the node name and either serialized XML or the node value. A scalar result includes its type and value. String values over 2,000 UTF-16 code units are shortened and marked; the non-finite numbers NaN and ±Infinity are written as strings."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "XML document",
+    "xmlHint": "Paste one complete XML document without a DOCTYPE declaration. Maximum {xmlLimit} UTF-16 code units.",
+    "expression": "XPath expression",
+    "expressionHint": "Enter an XPath 1.0 expression of up to {expressionLimit} UTF-16 code units. Try count(//item) on a document with item elements.",
+    "namespaces": "Namespace bindings (optional)",
+    "namespacesHint": "Use one prefix=URI binding per line, up to {namespaceLimit} UTF-16 code units in total. Use ASCII letters or underscores to start each prefix. The xml prefix is built in.",
+    "run": "Run XPath",
+    "waiting": "Paste XML and run an XPath expression to see its result.",
+    "nodeCount": "Matching nodes ({count})",
+    "scalarType": "Result type ({type})",
+    "nodeLimit": "The report includes the first {limit} matches.",
+    "valueLimit": "Values over {limit} UTF-16 code units have been shortened.",
+    "report": "XPath result (JSON)",
+    "types": {
+      "string": "string",
+      "number": "number",
+      "boolean": "boolean"
+    },
+    "errors": {
+      "xmlRequired": "Paste an XML document.",
+      "xmlTooLong": "The XML exceeds {xmlLimit} UTF-16 code units.",
+      "xml": "Enter well-formed XML with one root element.",
+      "doctype": "Remove the DOCTYPE declaration and any references to entities it defines.",
+      "expressionRequired": "Enter an XPath expression.",
+      "expressionTooLong": "The expression exceeds {expressionLimit} UTF-16 code units.",
+      "invalidExpression": "Enter a valid XPath 1.0 expression. Variables and custom functions are unavailable.",
+      "unboundPrefix": "Add a binding for each namespace prefix used in the XPath expression.",
+      "namespacesTooLong": "The namespace bindings exceed {namespaceLimit} UTF-16 code units.",
+      "invalidMapping": "Line {line} needs a prefix=URI binding. A prefix may contain ASCII letters, digits, underscores, hyphens, or dots. The prefixes xml and xmlns are reserved.",
+      "duplicatePrefix": "Line {line} repeats a namespace prefix."
+    }
+  }
+}

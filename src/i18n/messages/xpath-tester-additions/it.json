@@ -1,0 +1,62 @@
+{
+  "tools": {
+    "xpath-tester": {
+      "name": "Tester XPath per XML",
+      "description": "Esegui espressioni XPath 1.0 su un documento XML incollato per estrarre nodi e verificare risultati testuali, numerici o booleani.",
+      "meta": {
+        "title": "Tester e valutatore XPath 1.0 per XML",
+        "description": "Prova le espressioni XPath su XML nel browser. Associa i prefissi agli spazi dei nomi, esamina i risultati ed esportali in JSON.",
+        "keywords": "tester XPath, interrogazione XML, valutazione XPath 1.0, spazi dei nomi XML, selezione dei nodi"
+      },
+      "introduction": "Verifica le regole di estrazione su un feed di esempio, una risposta SOAP o una configurazione XML. Puoi controllare predicati, attributi e spazi dei nomi prima di integrare la query.",
+      "usage": [
+        "Incolla un documento completo in Documento XML oppure seleziona Carica esempio per compilare i tre campi.",
+        "Inserisci l’Espressione XPath. Se usa prefissi, aggiungi un’associazione per riga in Associazioni degli spazi dei nomi (facoltative). Seleziona Esegui XPath.",
+        "Controlla il Risultato, poi usa Copia o Scarica per salvare il rapporto JSON. Seleziona Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come interrogo un XML con uno spazio dei nomi predefinito?",
+          "answer": "Associa un prefisso all’URI dello spazio dei nomi predefinito e usalo nell’espressione. Per esempio, aggiungi c=urn:example:catalog e usa //c:book. I nomi degli elementi senza prefisso nell’espressione corrispondono solo a elementi senza spazio dei nomi. Un attributo senza prefisso come @id rimane privo di spazio dei nomi."
+        },
+        {
+          "question": "Che cosa contiene il rapporto JSON?",
+          "answer": "Per i risultati di tipo nodo il rapporto conta tutte le corrispondenze e include le prime 100 nell’ordine del documento. Ogni voce contiene il nome del nodo e il suo XML serializzato o il suo valore. Un risultato scalare riporta tipo e valore. Le stringhe che superano 2.000 unità di codice UTF-16 vengono troncate e contrassegnate. NaN e gli infiniti sono rappresentati come stringhe."
+        }
+      ]
+    }
+  },
+  "xpathTester": {
+    "xml": "Documento XML",
+    "xmlHint": "Incolla un documento XML completo senza dichiarazione DOCTYPE, fino a {xmlLimit} unità di codice UTF-16.",
+    "expression": "Espressione XPath",
+    "expressionHint": "Inserisci un’espressione XPath 1.0 di massimo {expressionLimit} unità di codice UTF-16. Prova count(//item) su un documento con elementi item.",
+    "namespaces": "Associazioni degli spazi dei nomi (facoltative)",
+    "namespacesHint": "Usa un’associazione prefisso=URI per riga, fino a {namespaceLimit} unità di codice UTF-16 in totale. Inizia ogni prefisso con una lettera ASCII o un trattino basso. Il prefisso xml è già definito.",
+    "run": "Esegui XPath",
+    "waiting": "Incolla l’XML ed esegui un’espressione XPath per visualizzarne il risultato.",
+    "nodeCount": "Nodi corrispondenti ({count})",
+    "scalarType": "Tipo di risultato ({type})",
+    "nodeLimit": "Il rapporto include le prime {limit} corrispondenze.",
+    "valueLimit": "I valori che superano {limit} unità di codice UTF-16 sono stati troncati.",
+    "report": "Risultato XPath (JSON)",
+    "types": {
+      "string": "stringa",
+      "number": "numero",
+      "boolean": "booleano"
+    },
+    "errors": {
+      "xmlRequired": "Incolla un documento XML.",
+      "xmlTooLong": "L’XML supera {xmlLimit} unità di codice UTF-16.",
+      "xml": "Inserisci XML ben formato con un solo elemento radice.",
+      "doctype": "Rimuovi la dichiarazione DOCTYPE e i riferimenti alle entità che definisce.",
+      "expressionRequired": "Inserisci un’espressione XPath.",
+      "expressionTooLong": "L’espressione supera {expressionLimit} unità di codice UTF-16.",
+      "invalidExpression": "Inserisci un’espressione XPath 1.0 valida. Le variabili e le funzioni personalizzate non sono disponibili.",
+      "unboundPrefix": "Aggiungi un’associazione per ogni prefisso di spazio dei nomi usato nell’espressione XPath.",
+      "namespacesTooLong": "Le associazioni superano {namespaceLimit} unità di codice UTF-16.",
+      "invalidMapping": "La riga {line} richiede un’associazione prefisso=URI. Il prefisso può contenere lettere ASCII, cifre, trattini bassi, trattini e punti. I prefissi xml e xmlns sono riservati.",
+      "duplicatePrefix": "La riga {line} ripete un prefisso dello spazio dei nomi."
+    }
+  }
+}
