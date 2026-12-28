@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "Aplicador de parches unified diff",
+      "description": "Aplica un diff unificado al texto original de un archivo y comprueba que los cambios coincidan con las líneas indicadas.",
+      "meta": {
+        "title": "Aplicar un parche unified diff a un texto",
+        "description": "Pega el texto original y un diff unificado. Comprueba en el navegador la posición y el contexto de cada bloque y exporta el texto modificado.",
+        "keywords": "aplicar diff unificado, parche de texto, aplicar parche Git, cambios en texto, contexto diff"
+      },
+      "introduction": "Usa un parche compartido en una revisión de código o en una incidencia para probar cambios en un archivo de configuración, un script o un documento. La herramienta verifica el texto pegado y muestra cuántos bloques se aplicaron y cuántas líneas se añadieron o eliminaron.",
+      "usage": [
+        "Pega el contenido del archivo en «Texto original» y el diff unificado en «Parche». Selecciona «Cargar ejemplo» para ver el formato.",
+        "Selecciona «Aplicar parche». Si la posición o el contenido no coincide, comprueba las líneas indicadas en la versión para la que se creó el parche.",
+        "Revisa el «Texto modificado» y el recuento de cambios. Selecciona «Copiar» o «Descargar» para guardarlo, o «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué parches puedo aplicar?",
+          "answer": "Usa un diff unificado para un solo archivo de texto, como el generado por LC_ALL=C git diff --no-color o por la herramienta de comparación de textos. Incluye las cabeceras de archivo --- y +++ y las de bloque @@. La herramienta trabaja con el texto pegado. La creación, eliminación y renombrado de archivos, así como los parches binarios, quedan fuera de su alcance."
+        },
+        {
+          "question": "¿Qué ocurre con los espacios y los saltos de línea?",
+          "answer": "Las líneas de contexto y las que se van a eliminar deben coincidir exactamente con las posiciones declaradas, incluidos los espacios y tabuladores. Los saltos se normalizan a LF y se admite el marcador estándar de ausencia de salto al final del archivo."
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "Texto original",
+    "sourceHint": "Pega el texto exacto a partir del que se creó el diff. Límite de {limit} unidades de código UTF-16.",
+    "patch": "Parche",
+    "patchHint": "Pega un diff unificado y conserva los espacios iniciales. Límite de {limit} unidades de código UTF-16.",
+    "apply": "Aplicar parche",
+    "waiting": "Aplica un parche para ver aquí el resultado.",
+    "applied": "Parche aplicado.",
+    "hunks": "Bloques aplicados",
+    "added": "Líneas añadidas",
+    "removed": "Líneas eliminadas",
+    "output": "Texto modificado",
+    "errors": {
+      "sourceLimit": "El texto original no puede superar {limit} unidades de código UTF-16.",
+      "patchLimit": "El parche no puede superar {limit} unidades de código UTF-16.",
+      "empty": "Pega un diff unificado en «Parche».",
+      "headers": "Se esperaba la cabecera de un único archivo de texto en la línea {line} del parche.",
+      "format": "Revisa la sintaxis del diff unificado y el número de líneas del bloque en la línea {line} del parche.",
+      "range": "El intervalo del bloque en la línea {line} del parche no encaja en el original o en el resultado.",
+      "newline": "Revisa el marcador de salto de línea final cerca de la línea {line} del parche. Solo la última línea puede quedar sin salto.",
+      "mismatch": "La línea {line} del parche no coincide con la línea {sourceLine} del texto original. Comprueba el contenido, los espacios y el salto final."
+    }
+  }
+}

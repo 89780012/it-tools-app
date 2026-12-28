@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "Application de patch unified diff",
+      "description": "Appliquez un diff unifié au texte original d’un fichier et vérifiez que les changements correspondent aux lignes indiquées.",
+      "meta": {
+        "title": "Appliquer un patch unified diff à un texte",
+        "description": "Collez un texte original et un diff unifié. Vérifiez dans le navigateur la position et le contexte des blocs, puis exportez le texte modifié.",
+        "keywords": "appliquer un diff unifié, appliquer un patch, patch Git, modifier un texte, contexte diff"
+      },
+      "introduction": "Essayez un patch partagé lors d’une revue de code ou dans un ticket sur un fichier de configuration, un script ou un document. L’outil vérifie le texte collé avant d’afficher le résultat et de compter les blocs appliqués ainsi que les lignes ajoutées et supprimées.",
+      "usage": [
+        "Collez le contenu du fichier dans « Texte original » et le diff unifié dans « Patch ». Sélectionnez « Charger un exemple » pour voir le format.",
+        "Sélectionnez « Appliquer le patch ». En cas de décalage ou de différence, vérifiez les lignes signalées dans la version ayant servi à créer le patch.",
+        "Consultez le « Texte modifié » et le nombre de modifications. Sélectionnez « Copier » ou « Télécharger » pour conserver le résultat, ou « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quels patchs puis-je appliquer ?",
+          "answer": "Utilisez un diff unifié pour un seul fichier texte, par exemple la sortie de LC_ALL=C git diff --no-color ou de l’outil de comparaison de textes. Gardez les en-têtes de fichier --- et +++ ainsi que les en-têtes de bloc @@. L’outil traite le texte collé. Il ne crée, ne supprime ni ne renomme de fichiers et ne traite pas les patchs binaires."
+        },
+        {
+          "question": "Comment les espaces et les fins de ligne sont-ils traités ?",
+          "answer": "Les lignes de contexte et les lignes supprimées doivent correspondre exactement aux positions indiquées, y compris les espaces et les tabulations. Les fins de ligne sont converties en LF. Le marqueur standard signalant l’absence de saut de ligne final est pris en charge."
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "Texte original",
+    "sourceHint": "Collez le texte exact à partir duquel le diff a été créé. Limite de {limit} unités de code UTF-16.",
+    "patch": "Patch",
+    "patchHint": "Collez un diff unifié en conservant les espaces en début de ligne. Limite de {limit} unités de code UTF-16.",
+    "apply": "Appliquer le patch",
+    "waiting": "Appliquez un patch pour afficher le résultat ici.",
+    "applied": "Patch appliqué.",
+    "hunks": "Blocs appliqués",
+    "added": "Lignes ajoutées",
+    "removed": "Lignes supprimées",
+    "output": "Texte modifié",
+    "errors": {
+      "sourceLimit": "Le texte original est limité à {limit} unités de code UTF-16.",
+      "patchLimit": "Le patch est limité à {limit} unités de code UTF-16.",
+      "empty": "Collez un diff unifié dans « Patch ».",
+      "headers": "La ligne {line} du patch doit contenir un en-tête pour un seul fichier texte.",
+      "format": "Vérifiez la syntaxe du diff unifié et le nombre de lignes du bloc à la ligne {line} du patch.",
+      "range": "La plage du bloc à la ligne {line} du patch ne correspond pas au texte original ou au résultat.",
+      "newline": "Vérifiez le marqueur de saut de ligne final près de la ligne {line} du patch. Seule la dernière ligne peut se terminer sans saut de ligne.",
+      "mismatch": "La ligne {line} du patch ne correspond pas à la ligne {sourceLine} du texte original. Vérifiez le contenu, les espaces et le saut de ligne final."
+    }
+  }
+}

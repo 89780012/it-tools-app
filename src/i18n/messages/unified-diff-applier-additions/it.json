@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "Applicatore di patch unified diff",
+      "description": "Applica un diff unificato al testo originale di un file e verifica che le modifiche corrispondano alle righe indicate.",
+      "meta": {
+        "title": "Applica una patch unified diff a un testo online",
+        "description": "Incolla il testo originale e un diff unificato. Controlla dal browser posizione e contesto dei blocchi, quindi esporta il testo modificato.",
+        "keywords": "applicare diff unificato, patch di testo, patch Git, modificare testo, contesto diff"
+      },
+      "introduction": "Prova su una configurazione, uno script o un documento una patch condivisa in una revisione del codice o in una segnalazione. Lo strumento verifica il testo incollato e mostra il risultato con il numero di blocchi applicati e di righe aggiunte o rimosse.",
+      "usage": [
+        "Incolla il contenuto del file in «Testo originale» e il diff unificato in «Patch». Seleziona «Carica esempio» per vedere il formato.",
+        "Seleziona «Applica patch». Se la posizione o il contenuto non coincide, controlla le righe indicate nella versione per cui è stata creata la patch.",
+        "Controlla il «Testo modificato» e il conteggio delle modifiche. Seleziona «Copia» o «Scarica» per salvare il risultato, oppure «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quali patch posso applicare?",
+          "answer": "Usa un diff unificato per un solo file di testo, ad esempio l’output di LC_ALL=C git diff --no-color o dello strumento di confronto testi. Includi le intestazioni --- e +++ del file e le intestazioni @@ dei blocchi. Lo strumento lavora sul testo incollato. La creazione, l’eliminazione e la rinomina di file e le patch binarie non sono supportate."
+        },
+        {
+          "question": "Come vengono trattati gli spazi e i fine riga?",
+          "answer": "Le righe di contesto e quelle rimosse devono corrispondere esattamente nelle posizioni dichiarate, inclusi spazi e tabulazioni. I fine riga vengono convertiti in LF e il marcatore standard consente di indicare l’assenza del fine riga finale."
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "Testo originale",
+    "sourceHint": "Incolla il testo esatto da cui è stato creato il diff. Limite di {limit} unità di codice UTF-16.",
+    "patch": "Patch",
+    "patchHint": "Incolla un diff unificato mantenendo gli spazi iniziali. Limite di {limit} unità di codice UTF-16.",
+    "apply": "Applica patch",
+    "waiting": "Applica una patch per vedere qui il risultato.",
+    "applied": "Patch applicata.",
+    "hunks": "Blocchi applicati",
+    "added": "Righe aggiunte",
+    "removed": "Righe rimosse",
+    "output": "Testo modificato",
+    "errors": {
+      "sourceLimit": "Il testo originale può contenere al massimo {limit} unità di codice UTF-16.",
+      "patchLimit": "La patch può contenere al massimo {limit} unità di codice UTF-16.",
+      "empty": "Incolla un diff unificato in «Patch».",
+      "headers": "Alla riga {line} della patch serve un’intestazione per un singolo file di testo.",
+      "format": "Controlla la sintassi del diff unificato e il numero di righe del blocco alla riga {line} della patch.",
+      "range": "L’intervallo del blocco alla riga {line} della patch non corrisponde al testo originale o al risultato.",
+      "newline": "Controlla il marcatore del fine riga finale vicino alla riga {line} della patch. Solo l’ultima riga può non avere un fine riga.",
+      "mismatch": "La riga {line} della patch non coincide con la riga {sourceLine} del testo originale. Controlla il contenuto, gli spazi e il fine riga finale."
+    }
+  }
+}

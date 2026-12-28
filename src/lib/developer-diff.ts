@@ -11,7 +11,10 @@ export function normalizeDiffText(text: string, ignoreWhitespace: boolean) {
         .join('\n')
     : normalized
 }
-function lines(text: string) {
+export const unifiedHunkHeader = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?$/
+export const noFinalNewlineMarker = '\\ No newline at end of file'
+
+export function splitDiffLines(text: string) {
   return text.match(/[^\n]*\n|[^\n]+$/g) ?? []
 }
 
@@ -22,8 +25,8 @@ export function compareTexts(
 ) {
   left = normalizeDiffText(left, ignoreWhitespace)
   right = normalizeDiffText(right, ignoreWhitespace)
-  const a = lines(left),
-    b = lines(right)
+  const a = splitDiffLines(left),
+    b = splitDiffLines(right)
   if (
     left.length + right.length > 100_000 ||
     (a.length + 1) * (b.length + 1) > 2_000_000
@@ -60,7 +63,7 @@ export function compareTexts(
       changes
         .map(
           (change) =>
-            `${change.kind}${change.text.endsWith('\n') ? change.text : `${change.text}\n\\ No newline at end of file\n`}`,
+            `${change.kind}${change.text.endsWith('\n') ? change.text : `${change.text}\n${noFinalNewlineMarker}\n`}`,
         )
         .join('')
   return { left, right, equal, changes, unified }

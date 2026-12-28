@@ -1,3 +1,5 @@
+import { unifiedHunkHeader } from './developer-diff'
+
 export const patchTextLimit = 500_000
 export const patchFileLimit = 1_000
 
@@ -74,7 +76,6 @@ function readPatchPath(raw: string, prefix: string, index: number) {
   return path.slice(prefix.length)
 }
 
-const hunkHeader = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?$/
 function countHunks(lines: string[], first: number, end: number) {
   let additions = 0
   let deletions = 0
@@ -83,7 +84,7 @@ function countHunks(lines: string[], first: number, end: number) {
 
   while (cursor < end) {
     const headerIndex = cursor++
-    const header = hunkHeader.exec(lines[headerIndex])
+    const header = unifiedHunkHeader.exec(lines[headerIndex])
     if (!header || !header.slice(1).every(part => part === undefined || Number.isSafeInteger(Number(part)))) {
       fail('hunk', headerIndex)
     }

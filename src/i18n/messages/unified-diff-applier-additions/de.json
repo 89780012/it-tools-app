@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "Unified-Diff-Patch anwenden",
+      "description": "Wenden Sie einen Unified Diff auf den Originaltext einer Datei an und prüfen Sie die Änderungen an den angegebenen Zeilen.",
+      "meta": {
+        "title": "Unified Diff online auf Text anwenden",
+        "description": "Fügen Sie den Originaltext und einen Unified Diff ein. Prüfen Sie Position und Kontext der Änderungsblöcke im Browser und exportieren Sie den geänderten Text.",
+        "keywords": "Unified Diff anwenden, Textpatch anwenden, Git-Patch, Änderungen übernehmen, Diff-Kontext"
+      },
+      "introduction": "Probieren Sie einen Patch aus einem Code-Review oder Ticket an einer Konfigurationsdatei, einem Skript oder einem Dokument aus. Das Tool prüft den eingefügten Text, bevor es das Ergebnis und die Anzahl der Blöcke sowie der hinzugefügten und entfernten Zeilen anzeigt.",
+      "usage": [
+        "Fügen Sie den Dateiinhalt unter „Originaltext“ und den Unified Diff unter „Patch“ ein. Wählen Sie „Beispiel laden“, um das Format zu sehen.",
+        "Wählen Sie „Patch anwenden“. Stimmen Position oder Inhalt nicht überein, vergleichen Sie die angegebenen Zeilen mit der Version, für die der Patch erstellt wurde.",
+        "Prüfen Sie das Feld „Geänderter Text“ und die Anzahl der Änderungen. Speichern Sie das Ergebnis mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnen Sie erneut."
+      ],
+      "faq": [
+        {
+          "question": "Welche Patches werden unterstützt?",
+          "answer": "Verwenden Sie einen Unified Diff für eine Textdatei, etwa die Ausgabe von LC_ALL=C git diff --no-color oder vom Textvergleich. Behalten Sie die Dateikopfzeilen --- und +++ sowie die Blockkopfzeilen @@ bei. Dateipfade lösen keine Dateioperationen aus. Anlegen, Löschen oder Umbenennen von Dateien und binäre Patches werden nicht unterstützt."
+        },
+        {
+          "question": "Wie werden Leerzeichen und Zeilenumbrüche behandelt?",
+          "answer": "Kontextzeilen und entfernte Zeilen müssen an den angegebenen Positionen exakt übereinstimmen, einschließlich Leerzeichen und Tabulatoren. Zeilenumbrüche werden zu LF vereinheitlicht. Die Standardmarkierung für einen fehlenden abschließenden Zeilenumbruch wird berücksichtigt."
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "Originaltext",
+    "sourceHint": "Fügen Sie genau den Text ein, für den der Diff erstellt wurde. Maximal {limit} UTF-16-Codeeinheiten.",
+    "patch": "Patch",
+    "patchHint": "Fügen Sie einen Unified Diff mit führenden Leerzeichen ein. Maximal {limit} UTF-16-Codeeinheiten.",
+    "apply": "Patch anwenden",
+    "waiting": "Nach dem Anwenden erscheint hier das Ergebnis.",
+    "applied": "Der Patch wurde angewendet.",
+    "hunks": "Angewendete Blöcke",
+    "added": "Hinzugefügte Zeilen",
+    "removed": "Entfernte Zeilen",
+    "output": "Geänderter Text",
+    "errors": {
+      "sourceLimit": "Der Originaltext darf höchstens {limit} UTF-16-Codeeinheiten enthalten.",
+      "patchLimit": "Der Patch darf höchstens {limit} UTF-16-Codeeinheiten enthalten.",
+      "empty": "Fügen Sie unter „Patch“ einen Unified Diff ein.",
+      "headers": "In Patch-Zeile {line} wird eine Kopfzeile für eine einzelne Textdatei erwartet.",
+      "format": "Prüfen Sie die Syntax des Unified Diff und die Zeilenanzahl des Blocks bei Patch-Zeile {line}.",
+      "range": "Der Block in Patch-Zeile {line} gibt einen Bereich an, der nicht zum Original oder Ergebnis passt.",
+      "newline": "Prüfen Sie die Markierung für den abschließenden Zeilenumbruch bei Patch-Zeile {line}. Nur die letzte Zeile darf ohne Umbruch enden.",
+      "mismatch": "Patch-Zeile {line} stimmt nicht mit Zeile {sourceLine} im Originaltext überein. Prüfen Sie Inhalt, Leerzeichen und den abschließenden Zeilenumbruch."
+    }
+  }
+}

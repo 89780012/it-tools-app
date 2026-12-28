@@ -1,6 +1,7 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
   'electricity-cost-calculator': 'power bill energy usage kilowatt hours watts to kwh appliance electricity cost 用电成本 家电耗电 电量电费 度电',
+  'unified-diff-applier': 'apply git patch text apply unified diff patch file merge changes 补丁应用 应用补丁 合并差异 文本打补丁',
   'xpath-tester': 'XPath 1.0 XML query XML node selector XML namespace SOAP XML 节点查询 XML 路径查询 命名空间 节点提取',
   'bandwidth-delay-product-calculator': 'BDP TCP receive window in-flight data bandwidth latency throughput 时延带宽积 带宽时延积 接收窗口 往返时延 链路吞吐量',
   'html-table-to-csv': 'HTML table to CSV webpage table export rowspan colspan spreadsheet 网页表格导出 HTML表格转CSV 合并单元格',
@@ -384,7 +385,7 @@ const workflows = [
   ['markup-margin-calculator', 'break-even-calculator', 'unit-price-comparator', 'loan-amortization-calculator', 'sla-availability-calculator'],
   ['uri-template-expander', 'url-query-inspector', 'url-parser', 'url-encoder-decoder', 'http-link-parser'],
   ['bloom-filter-calculator', 'descriptive-statistics', 'bitwise-calculator', 'file-hash'],
-  ['git-patch-stats', 'git-cheatsheet', 'text-diff'],
+  ['git-patch-stats', 'unified-diff-applier', 'git-cheatsheet', 'text-diff'],
   ['compound-interest-calculator', 'loan-amortization-calculator', 'markup-margin-calculator'],
   ['markdown-link-extractor', 'markdown-preview', 'xml-sitemap-inspector', 'url-parser'],
   ['time-series-aggregator', 'csv-table-editor', 'csv-column-profiler', 'descriptive-statistics', 'linear-regression-calculator', 'time-converter', 'csv-pivot-table'],

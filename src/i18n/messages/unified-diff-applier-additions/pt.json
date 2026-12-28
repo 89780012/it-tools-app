@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "Aplicador de patches unified diff",
+      "description": "Aplique um diff unificado ao texto original de um ficheiro e confirme que as alterações correspondem às linhas indicadas.",
+      "meta": {
+        "title": "Aplicar um patch unified diff a um texto online",
+        "description": "Cole o texto original e um diff unificado. Verifique a posição e o contexto dos blocos no navegador e exporte o texto alterado.",
+        "keywords": "aplicar diff unificado, patch de texto, aplicar patch Git, alterar texto, contexto do diff"
+      },
+      "introduction": "Experimente num ficheiro de configuração, num script ou num documento um patch recebido numa revisão de código ou num pedido. A ferramenta valida o texto colado e apresenta o resultado com a contagem de blocos aplicados e de linhas adicionadas e removidas.",
+      "usage": [
+        "Cole o conteúdo do ficheiro em «Texto original» e o diff unificado em «Patch». Selecione «Carregar exemplo» para ver o formato.",
+        "Selecione «Aplicar patch». Se a posição ou o conteúdo não corresponder, confira as linhas indicadas na versão usada para criar o patch.",
+        "Veja o «Texto alterado» e a contagem das alterações. Selecione «Copiar» ou «Transferir» para guardar o resultado, ou «Limpar» para começar de novo."
+      ],
+      "faq": [
+        {
+          "question": "Que patches posso aplicar?",
+          "answer": "Use um diff unificado de um único ficheiro de texto, como o resultado de LC_ALL=C git diff --no-color ou da ferramenta de comparação de texto. Inclua os cabeçalhos --- e +++ do ficheiro e os cabeçalhos @@ dos blocos. A ferramenta trabalha com o texto colado. A criação, eliminação e mudança de nome de ficheiros e os patches binários estão fora do âmbito."
+        },
+        {
+          "question": "O que acontece aos espaços e às quebras de linha?",
+          "answer": "As linhas de contexto e as removidas têm de corresponder exatamente nas posições indicadas, incluindo espaços e tabulações. As quebras de linha são convertidas para LF e é aceite o marcador padrão de ausência de quebra no fim do ficheiro."
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "Texto original",
+    "sourceHint": "Cole o texto exato que deu origem ao diff. Limite de {limit} unidades de código UTF-16.",
+    "patch": "Patch",
+    "patchHint": "Cole um diff unificado e mantenha os espaços no início das linhas. Limite de {limit} unidades de código UTF-16.",
+    "apply": "Aplicar patch",
+    "waiting": "Aplique um patch para ver aqui o resultado.",
+    "applied": "Patch aplicado.",
+    "hunks": "Blocos aplicados",
+    "added": "Linhas adicionadas",
+    "removed": "Linhas removidas",
+    "output": "Texto alterado",
+    "errors": {
+      "sourceLimit": "O texto original não pode ultrapassar {limit} unidades de código UTF-16.",
+      "patchLimit": "O patch não pode ultrapassar {limit} unidades de código UTF-16.",
+      "empty": "Cole um diff unificado em «Patch».",
+      "headers": "Esperava-se um cabeçalho para um único ficheiro de texto na linha {line} do patch.",
+      "format": "Verifique a sintaxe do diff unificado e o número de linhas do bloco junto à linha {line} do patch.",
+      "range": "O intervalo do bloco na linha {line} do patch não corresponde ao texto original ou ao resultado.",
+      "newline": "Verifique o marcador de quebra final perto da linha {line} do patch. Apenas a última linha pode terminar sem quebra.",
+      "mismatch": "A linha {line} do patch não corresponde à linha {sourceLine} do texto original. Confira o conteúdo, os espaços e a quebra final."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "统一差异补丁应用器",
+      "description": "把 unified diff 应用到单个文件的原始文本，检查每处改动与声明的行号是否一致。",
+      "meta": {
+        "title": "在线应用 unified diff 文本补丁",
+        "description": "粘贴原始文本和 unified diff，在浏览器中核对差异块位置及上下文，复制或下载修改后的文本。",
+        "keywords": "unified diff, 应用补丁, Git 补丁, 文本打补丁, 差异块"
+      },
+      "introduction": "收到代码评审或工单中的补丁时，可用此工具试改配置文件、脚本或文档。通过校验后，工具会生成修改后的文本，并统计已应用的差异块及增删行数。",
+      "usage": [
+        "在「原始文本」中粘贴文件内容，在「补丁」中粘贴 unified diff。选择「载入示例」查看格式。",
+        "选择「应用补丁」。如果位置或内容不匹配，请根据提示中的行号核对生成补丁时使用的原始版本。",
+        "查看「修改后的文本」及变更统计，选择「复制」或「下载」保留结果，也可选择「清空」重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "可以应用哪些补丁？",
+          "answer": "可应用针对单个文本文件的 unified diff，例如 LC_ALL=C git diff --no-color 或文本对比工具的输出。请保留 ---、+++ 文件头和 @@ 差异块头。工具只处理粘贴的文本，文件路径、创建、删除、重命名和二进制补丁不在处理范围内。"
+        },
+        {
+          "question": "空格和换行符如何处理？",
+          "answer": "上下文行和删除行必须与声明位置的原文完全一致，包括空格和制表符。换行符统一为 LF，差异中可使用标准的文件末尾无换行标记，表示最后一行没有换行符。"
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "原始文本",
+    "sourceHint": "粘贴生成差异时使用的原始文本。上限为 {limit} 个 UTF-16 代码单元。",
+    "patch": "补丁",
+    "patchHint": "粘贴一份 unified diff，保留行首空格。上限为 {limit} 个 UTF-16 代码单元。",
+    "apply": "应用补丁",
+    "waiting": "应用补丁后可在此查看结果。",
+    "applied": "已应用补丁。",
+    "hunks": "已应用差异块",
+    "added": "新增行数",
+    "removed": "删除行数",
+    "output": "修改后的文本",
+    "errors": {
+      "sourceLimit": "原始文本不得超过 {limit} 个 UTF-16 代码单元。",
+      "patchLimit": "补丁不得超过 {limit} 个 UTF-16 代码单元。",
+      "empty": "请在「补丁」中粘贴 unified diff。",
+      "headers": "补丁第 {line} 行应为单个文本文件的文件头。",
+      "format": "请检查补丁第 {line} 行附近的 unified diff 语法和差异块行数。",
+      "range": "补丁第 {line} 行的差异块范围与原文或结果不符。",
+      "newline": "请检查补丁第 {line} 行附近的文件末尾无换行标记。只有最后一行可以没有换行符。",
+      "mismatch": "补丁第 {line} 行与原始文本第 {sourceLine} 行不一致。请检查内容、空格及末尾换行。"
+    }
+  }
+}

@@ -53,6 +53,7 @@ const socialPreviewTools = new Set([
   'bandwidth-delay-product-calculator',
   'xpath-tester',
   'electricity-cost-calculator',
+  'unified-diff-applier',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

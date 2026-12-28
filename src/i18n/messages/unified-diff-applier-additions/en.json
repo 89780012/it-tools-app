@@ -1,0 +1,52 @@
+{
+  "tools": {
+    "unified-diff-applier": {
+      "name": "Unified Diff Applier",
+      "description": "Apply a unified diff to the original text of one file and check that each change matches its declared lines.",
+      "meta": {
+        "title": "Apply a Unified Diff to Text Online",
+        "description": "Paste an original text and a unified diff. Check exact hunk positions and context in your browser, then copy or download the patched text.",
+        "keywords": "apply unified diff, apply text patch, git diff applier, patch text online, diff context"
+      },
+      "introduction": "Use a patch shared in a code review or issue to try a change to a configuration file, script or document. The tool checks the pasted text before producing a result and shows how many hunks, additions and removals were applied.",
+      "usage": [
+        "Paste the file contents into Original text and the unified diff into Patch. Select Load example to see the required format.",
+        "Select Apply patch. If a location or line does not match, check the referenced lines against the version the patch was made from.",
+        "Review Patched text and the change counts. Select Copy or Download to keep the result, or Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which patches can I apply?",
+          "answer": "Use a unified diff for one text file, such as the output of LC_ALL=C git diff --no-color or the Text Diff tool. Include the --- and +++ file headers and the @@ hunk headers. File paths, file creation and deletion, renames and binary patches are outside this text workflow."
+        },
+        {
+          "question": "What happens to whitespace and line endings?",
+          "answer": "Context and removed lines must match exactly at the declared positions, including spaces and tabs. Line endings are normalized to LF, and the standard no-final-newline marker can indicate an unterminated last line."
+        }
+      ]
+    }
+  },
+  "unifiedDiffApplier": {
+    "source": "Original text",
+    "sourceHint": "Paste the exact text the diff was made from. Limit {limit} UTF-16 code units.",
+    "patch": "Patch",
+    "patchHint": "Paste one unified diff, keeping leading spaces. Limit {limit} UTF-16 code units.",
+    "apply": "Apply patch",
+    "waiting": "Apply a patch to see the result here.",
+    "applied": "Patch applied.",
+    "hunks": "Hunks applied",
+    "added": "Lines added",
+    "removed": "Lines removed",
+    "output": "Patched text",
+    "errors": {
+      "sourceLimit": "Keep the original text within {limit} UTF-16 code units.",
+      "patchLimit": "Keep the patch within {limit} UTF-16 code units.",
+      "empty": "Paste a unified diff in Patch.",
+      "headers": "At patch line {line}, expected a file header for a single text file.",
+      "format": "Check the unified diff syntax and hunk line counts at patch line {line}.",
+      "range": "The hunk at patch line {line} has a range that does not fit the source or result.",
+      "newline": "Check the final-newline marker at or near patch line {line}. Only the last line may lack a line break.",
+      "mismatch": "Patch line {line} does not match original text line {sourceLine}. Check the content, spaces and final line break."
+    }
+  }
+}
