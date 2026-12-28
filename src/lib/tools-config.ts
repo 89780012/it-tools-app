@@ -109,6 +109,7 @@ export const toolsConfig: ToolCategory[] = [
     ['resistor-network-calculator', 'hash'],
     ['proportional-allocation-calculator', 'table'],
     ['proportion-confidence-interval-calculator', 'table'],
+    ['electricity-cost-calculator', 'hash'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

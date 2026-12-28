@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'electricity-cost-calculator': 'power bill energy usage kilowatt hours watts to kwh appliance electricity cost 用电成本 家电耗电 电量电费 度电',
   'xpath-tester': 'XPath 1.0 XML query XML node selector XML namespace SOAP XML 节点查询 XML 路径查询 命名空间 节点提取',
   'bandwidth-delay-product-calculator': 'BDP TCP receive window in-flight data bandwidth latency throughput 时延带宽积 带宽时延积 接收窗口 往返时延 链路吞吐量',
   'html-table-to-csv': 'HTML table to CSV webpage table export rowspan colspan spreadsheet 网页表格导出 HTML表格转CSV 合并单元格',
@@ -392,6 +393,7 @@ const workflows = [
   ['fixed-width-to-csv', 'csv-table-editor', 'csv-column-profiler', 'csv-to-json'],
   ['pairwise-test-generator', 'combinations-permutations', 'json-generator', 'json-to-csv'],
   ['resistor-network-calculator', 'resistor-color-code-calculator', 'voltage-divider-calculator', 'rc-time-constant-calculator'],
+  ['electricity-cost-calculator', 'unit-price-comparator', 'date-duration-calculator'],
   ['timesheet-calculator', 'date-duration-calculator', 'csv-table-editor'],
   ['proportional-allocation-calculator', 'weighted-average-calculator', 'fraction-calculator', 'json-to-csv'],
 ]

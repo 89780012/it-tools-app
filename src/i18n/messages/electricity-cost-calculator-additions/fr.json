@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "electricity-cost-calculator": {
+      "name": "Calculateur de coût de l’électricité",
+      "description": "Estimez la consommation en kWh et le coût de plusieurs appareils à partir de leur puissance, de leur durée d’utilisation quotidienne et d’un tarif fixe.",
+      "meta": {
+        "title": "Calculateur de consommation et de coût électrique par appareil",
+        "description": "Calculez la consommation quotidienne et celle de la période de facturation à partir de la puissance et du temps d’utilisation. Appliquez votre tarif au kWh et exportez le détail en JSON.",
+        "keywords": "calcul coût électricité, consommation électrique, watts en kWh, consommation des appareils, prix du kWh"
+      },
+      "introduction": "Relevez la puissance sur un wattmètre ou sur la plaque signalétique pour établir le budget de l’électroménager, d’un poste de travail ou de matériel allumé en permanence. Pour comparer deux usages, enregistrez le premier calcul, puis modifiez les minutes quotidiennes et recalculez.",
+      "usage": [
+        "Dans Liste des appareils, saisissez une ligne par groupe avec le nom, les watts, la quantité et les minutes par jour, séparés par des barres verticales. Utilisez Charger un exemple pour voir le format.",
+        "Saisissez les Jours facturés et le Tarif par kWh indiqué sur votre facture. Sélectionnez Calculer le coût.",
+        "Consultez les totaux et le rapport JSON par appareil. Sélectionnez Copier ou Télécharger pour conserver l’estimation, ou Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quels éléments de la facture le calcul prend-il en compte ?",
+          "answer": "L’estimation multiplie la consommation par un prix fixe au kWh. Le coût est exprimé dans la devise du tarif saisi. Calculez séparément les frais fixes, les taxes et les plages horaires ayant un autre tarif."
+        },
+        {
+          "question": "Pourquoi la somme des valeurs affichées peut-elle différer du total ?",
+          "answer": "Le total est calculé avant l’arrondi. Le rapport JSON stocke le tarif, la puissance, l’énergie et le coût sous forme de chaînes décimales. L’énergie est arrondie à six décimales et le coût à quatre."
+        }
+      ]
+    }
+  },
+  "electricityCost": {
+    "devices": "Liste des appareils",
+    "devicesHint": "Saisissez une ligne par groupe. Séparez le nom, les watts, la quantité et les minutes par jour avec |. Vous pouvez saisir jusqu’à {rows} groupes.",
+    "days": "Jours facturés",
+    "daysHint": "Saisissez un nombre entier de 1 à {days}.",
+    "rate": "Tarif par kWh",
+    "rateHint": "Saisissez votre tarif fixe avec quatre décimales au plus, sans séparateur de milliers.",
+    "calculate": "Calculer le coût",
+    "waiting": "Saisissez les appareils, les jours facturés et le tarif pour obtenir une estimation.",
+    "ready": "Le coût est exprimé dans la même devise que le tarif saisi.",
+    "dailyKWh": "Consommation quotidienne (kWh)",
+    "periodKWh": "Consommation sur la période (kWh)",
+    "periodCost": "Coût sur la période",
+    "report": "Estimation (JSON)",
+    "exampleFridge": "Réfrigérateur",
+    "exampleLamps": "Lampe de bureau",
+    "errors": {
+      "required": "Saisissez au moins un groupe d’appareils.",
+      "tooLong": "La liste est limitée à {characters} unités de code UTF-16.",
+      "tooManyRows": "Saisissez au plus {rows} lignes non vides.",
+      "days": "Le nombre de jours facturés doit être un entier compris entre 1 et {days}.",
+      "rate": "Saisissez un tarif de 0 à {rate}, avec quatre décimales au plus.",
+      "rowFormat": "À la ligne {line}, séparez le nom, les watts, la quantité et les minutes par jour avec |.",
+      "watts": "À la ligne {line}, saisissez de 0 à {watts} watts, avec trois décimales au plus.",
+      "quantity": "À la ligne {line}, saisissez une quantité entière comprise entre 1 et {quantity}.",
+      "minutes": "À la ligne {line}, saisissez un nombre entier de minutes compris entre 0 et {minutes}."
+    },
+    "breakdown": "Détail par appareil"
+  }
+}

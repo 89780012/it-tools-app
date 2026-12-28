@@ -52,6 +52,7 @@ const socialPreviewTools = new Set([
   'html-table-to-csv',
   'bandwidth-delay-product-calculator',
   'xpath-tester',
+  'electricity-cost-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

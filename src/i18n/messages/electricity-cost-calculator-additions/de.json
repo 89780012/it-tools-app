@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "electricity-cost-calculator": {
+      "name": "Stromkostenrechner",
+      "description": "Schätze Stromverbrauch in kWh und Stromkosten mehrerer Geräte anhand von Leistung, täglicher Laufzeit und einem einheitlichen Arbeitspreis.",
+      "meta": {
+        "title": "Stromkostenrechner für mehrere Geräte",
+        "description": "Berechne den täglichen Verbrauch und den Verbrauch im Abrechnungszeitraum. Gib deinen Preis pro kWh an und exportiere die Aufschlüsselung als JSON.",
+        "keywords": "Stromkostenrechner, Stromverbrauch berechnen, Watt in kWh, Geräteverbrauch, Strompreis"
+      },
+      "introduction": "Nutze die Leistung vom Messgerät oder Typenschild, um das Strombudget für Haushaltsgeräte, Arbeitsplatzrechner oder dauerhaft laufende Geräte zu planen. Speichere für einen Vergleich die erste Schätzung und rechne mit einer anderen täglichen Laufzeit erneut.",
+      "usage": [
+        "Trage unter Geräteliste je Gruppe eine Zeile mit Name, Leistung in Watt, Anzahl und Minuten pro Tag ein. Trenne die Angaben mit senkrechten Strichen. Beispiel laden zeigt das Eingabeformat.",
+        "Gib die Abrechnungstage und den Preis pro kWh aus deiner Abrechnung ein. Wähle Kosten berechnen.",
+        "Prüfe die Gesamtsummen und die Gerätedaten im JSON-Bericht. Sichere die Schätzung mit Kopieren oder Herunterladen. Mit Leeren beginnst du neu."
+      ],
+      "faq": [
+        {
+          "question": "Welche Bestandteile meiner Stromrechnung fließen ein?",
+          "answer": "Die Schätzung multipliziert die verbrauchte Energie mit einem einheitlichen Preis pro kWh. Die Kosten stehen in der Währung des eingegebenen Preises. Berechne Grundgebühren, Steuern und abweichend bepreiste Zeitabschnitte separat."
+        },
+        {
+          "question": "Warum kann die Summe der angezeigten Einzelwerte von der Gesamtsumme abweichen?",
+          "answer": "Die Gesamtsumme entsteht aus den ungerundeten Werten. Der JSON-Bericht speichert Preis, Leistung, Energie und Kosten als Dezimalzeichenfolgen. Energie wird auf sechs und Kosten auf vier Nachkommastellen gerundet."
+        }
+      ]
+    }
+  },
+  "electricityCost": {
+    "devices": "Geräteliste",
+    "devicesHint": "Gib je Gruppe eine Zeile ein. Trenne Name, Watt, Anzahl und Minuten pro Tag mit |. Bis zu {rows} Gruppen sind möglich.",
+    "days": "Abrechnungstage",
+    "daysHint": "Gib eine ganze Zahl von 1 bis {days} ein.",
+    "rate": "Preis pro kWh",
+    "rateHint": "Gib den Arbeitspreis mit bis zu vier Nachkommastellen ohne Tausendertrennzeichen ein.",
+    "calculate": "Kosten berechnen",
+    "waiting": "Gib Geräte, Abrechnungstage und Preis für eine Schätzung ein.",
+    "ready": "Für die Kosten gilt dieselbe Währung wie für den eingegebenen Preis.",
+    "dailyKWh": "Tagesverbrauch (kWh)",
+    "periodKWh": "Verbrauch im Abrechnungszeitraum (kWh)",
+    "periodCost": "Kosten im Abrechnungszeitraum",
+    "report": "Schätzung (JSON)",
+    "exampleFridge": "Kühlschrank",
+    "exampleLamps": "Schreibtischlampe",
+    "errors": {
+      "required": "Gib mindestens eine Gerätegruppe ein.",
+      "tooLong": "Die Geräteliste darf höchstens {characters} UTF-16-Codeeinheiten enthalten.",
+      "tooManyRows": "Verwende höchstens {rows} nicht leere Zeilen.",
+      "days": "Die Abrechnungstage müssen eine ganze Zahl von 1 bis {days} sein.",
+      "rate": "Gib einen Preis von 0 bis {rate} mit bis zu vier Nachkommastellen ein.",
+      "rowFormat": "Trenne in Zeile {line} Name, Watt, Anzahl und Minuten pro Tag mit |.",
+      "watts": "Gib in Zeile {line} 0 bis {watts} Watt mit bis zu drei Nachkommastellen ein.",
+      "quantity": "Gib in Zeile {line} eine ganze Anzahl von 1 bis {quantity} ein.",
+      "minutes": "Gib in Zeile {line} eine ganze Minutenzahl von 0 bis {minutes} ein."
+    },
+    "breakdown": "Aufschlüsselung nach Gerät"
+  }
+}

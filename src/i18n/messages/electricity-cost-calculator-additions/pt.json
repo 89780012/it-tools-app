@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "electricity-cost-calculator": {
+      "name": "Calculadora de custo de energia elétrica",
+      "description": "Estime o consumo em kWh e o custo de vários aparelhos com base na potência, no tempo de uso diário e numa tarifa única.",
+      "meta": {
+        "title": "Calculadora de consumo e custo de energia por aparelho",
+        "description": "Calcule o consumo diário e do período de faturamento pela potência e pelo tempo de uso. Aplique a tarifa por kWh e exporte os dados por aparelho em JSON.",
+        "keywords": "calculadora de energia elétrica, consumo em kWh, watts para kWh, custo de eletricidade, tarifa por kWh"
+      },
+      "introduction": "Use a potência indicada por um medidor ou pela placa do aparelho para planejar gastos com eletrodomésticos, estações de trabalho ou equipamentos ligados o tempo todo. Para comparar dois hábitos de uso, salve a primeira estimativa e refaça o cálculo com outros minutos diários.",
+      "usage": [
+        "Em Lista de aparelhos, digite uma linha por grupo com nome, watts, quantidade e minutos por dia, separados por barras verticais. Use Carregar exemplo para ver o formato.",
+        "Informe os Dias de faturamento e a Tarifa por kWh da sua conta. Selecione Calcular custo.",
+        "Confira os totais e o relatório por aparelho em JSON. Selecione Copiar ou Transferir para guardar a estimativa, ou Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Quais itens da conta de luz entram no cálculo?",
+          "answer": "A estimativa multiplica o consumo por um único preço por kWh. O custo fica na mesma moeda da tarifa informada. Calcule à parte as taxas fixas, os impostos e os horários com outro preço."
+        },
+        {
+          "question": "Por que a soma dos valores exibidos pode ser diferente do total?",
+          "answer": "O total é calculado com os valores sem arredondamento. No JSON, tarifa, potência, energia e custo são textos decimais. O consumo é arredondado a seis casas decimais e o custo a quatro."
+        }
+      ]
+    }
+  },
+  "electricityCost": {
+    "devices": "Lista de aparelhos",
+    "devicesHint": "Digite uma linha por grupo. Separe nome, watts, quantidade e minutos por dia com |. É possível incluir até {rows} grupos.",
+    "days": "Dias de faturamento",
+    "daysHint": "Informe um número inteiro entre 1 e {days}.",
+    "rate": "Tarifa por kWh",
+    "rateHint": "Informe a tarifa única com até quatro casas decimais, sem separador de milhar.",
+    "calculate": "Calcular custo",
+    "waiting": "Informe os aparelhos, os dias de faturamento e a tarifa para obter uma estimativa.",
+    "ready": "O custo fica na mesma moeda da tarifa informada.",
+    "dailyKWh": "Consumo por dia (kWh)",
+    "periodKWh": "Consumo no período (kWh)",
+    "periodCost": "Custo no período",
+    "report": "Estimativa (JSON)",
+    "exampleFridge": "Geladeira",
+    "exampleLamps": "Luminária de mesa",
+    "errors": {
+      "required": "Informe pelo menos um grupo de aparelhos.",
+      "tooLong": "A lista admite até {characters} unidades de código UTF-16.",
+      "tooManyRows": "Informe no máximo {rows} linhas não vazias.",
+      "days": "Os dias de faturamento devem ser um número inteiro entre 1 e {days}.",
+      "rate": "Informe uma tarifa de 0 a {rate} com até quatro casas decimais.",
+      "rowFormat": "Na linha {line}, separe nome, watts, quantidade e minutos por dia com |.",
+      "watts": "Na linha {line}, informe de 0 a {watts} watts com até três casas decimais.",
+      "quantity": "Na linha {line}, informe uma quantidade inteira entre 1 e {quantity}.",
+      "minutes": "Na linha {line}, informe um número inteiro de minutos entre 0 e {minutes}."
+    },
+    "breakdown": "Detalhamento por aparelho"
+  }
+}

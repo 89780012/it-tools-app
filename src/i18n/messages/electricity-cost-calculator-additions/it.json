@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "electricity-cost-calculator": {
+      "name": "Calcolatore del costo dell’elettricità",
+      "description": "Stima il consumo in kWh e il costo di più apparecchi in base alla potenza, alla durata d’uso giornaliera e a una tariffa unica.",
+      "meta": {
+        "title": "Calcolatore di consumo e costo elettrico per apparecchio",
+        "description": "Calcola i kWh giornalieri e del periodo di fatturazione da potenza e tempo di utilizzo. Applica la tariffa al kWh ed esporta il dettaglio in JSON.",
+        "keywords": "calcolo costo elettricità, consumo elettrico, watt in kWh, consumo elettrodomestici, tariffa elettrica"
+      },
+      "introduction": "Usa la potenza riportata da un misuratore o sulla targhetta per stimare le spese di elettrodomestici, postazioni di lavoro o dispositivi sempre accesi. Per confrontare due abitudini di utilizzo, salva la prima stima e ripeti il calcolo cambiando i minuti giornalieri.",
+      "usage": [
+        "In Elenco apparecchi, inserisci una riga per gruppo con nome, watt, quantità e minuti al giorno separati da barre verticali. Seleziona Carica esempio per vedere il formato.",
+        "Inserisci i Giorni di fatturazione e la Tariffa al kWh riportata in bolletta. Seleziona Calcola costo.",
+        "Consulta i totali e il rapporto JSON per apparecchio. Usa Copia o Scarica per conservare la stima, oppure Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quali voci della bolletta sono incluse?",
+          "answer": "La stima moltiplica il consumo per un prezzo unico al kWh. Il costo è espresso nella stessa valuta della tariffa inserita. Calcola a parte i costi fissi, le imposte e le fasce con prezzi diversi."
+        },
+        {
+          "question": "Perché la somma dei valori mostrati può differire dal totale?",
+          "answer": "Il calcolo somma i valori prima dell’arrotondamento. Nel rapporto JSON, tariffa, potenza, energia e costo sono stringhe decimali. L’energia è arrotondata a sei decimali e il costo a quattro."
+        }
+      ]
+    }
+  },
+  "electricityCost": {
+    "devices": "Elenco apparecchi",
+    "devicesHint": "Inserisci una riga per gruppo. Separa nome, watt, quantità e minuti al giorno con |. Puoi inserire fino a {rows} gruppi.",
+    "days": "Giorni di fatturazione",
+    "daysHint": "Inserisci un numero intero da 1 a {days}.",
+    "rate": "Tariffa al kWh",
+    "rateHint": "Inserisci la tariffa unica con un massimo di quattro decimali e senza separatori delle migliaia.",
+    "calculate": "Calcola costo",
+    "waiting": "Per ottenere una stima, inserisci gli apparecchi, i giorni di fatturazione e la tariffa.",
+    "ready": "Il costo è espresso nella valuta della tariffa inserita.",
+    "dailyKWh": "Consumo giornaliero (kWh)",
+    "periodKWh": "Consumo del periodo (kWh)",
+    "periodCost": "Costo del periodo",
+    "report": "Stima (JSON)",
+    "exampleFridge": "Frigorifero",
+    "exampleLamps": "Lampada da scrivania",
+    "errors": {
+      "required": "Inserisci almeno un gruppo di apparecchi.",
+      "tooLong": "L’elenco può contenere fino a {characters} unità di codice UTF-16.",
+      "tooManyRows": "Inserisci al massimo {rows} righe non vuote.",
+      "days": "I giorni di fatturazione devono essere un numero intero da 1 a {days}.",
+      "rate": "Inserisci una tariffa da 0 a {rate} con un massimo di quattro decimali.",
+      "rowFormat": "Nella riga {line}, separa nome, watt, quantità e minuti al giorno con |.",
+      "watts": "Nella riga {line}, inserisci da 0 a {watts} watt con un massimo di tre decimali.",
+      "quantity": "Nella riga {line}, inserisci una quantità intera da 1 a {quantity}.",
+      "minutes": "Nella riga {line}, inserisci un numero intero di minuti da 0 a {minutes}."
+    },
+    "breakdown": "Dettaglio per apparecchio"
+  }
+}

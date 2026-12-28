@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "electricity-cost-calculator": {
+      "name": "Calculadora de costo de electricidad",
+      "description": "Estima el consumo en kWh y el costo de varios aparatos a partir de su potencia, sus minutos de uso diario y una tarifa fija.",
+      "meta": {
+        "title": "Calculadora de consumo y costo eléctrico por aparato",
+        "description": "Calcula los kWh diarios y del periodo de facturación según la potencia y el uso. Aplica tu tarifa por kWh y exporta el desglose en JSON.",
+        "keywords": "calculadora de electricidad, consumo eléctrico, vatios a kWh, consumo de electrodomésticos, tarifa eléctrica"
+      },
+      "introduction": "Usa la potencia que indica un medidor o la placa del equipo para hacer un presupuesto de electrodomésticos, estaciones de trabajo o equipos siempre encendidos. Para comparar dos rutinas, guarda la primera estimación y vuelve a calcular con otros minutos diarios.",
+      "usage": [
+        "En Lista de equipos, escribe una línea por grupo con el nombre, los vatios, la cantidad y los minutos diarios separados por barras verticales. Usa Cargar ejemplo para ver el formato.",
+        "Indica los Días de facturación y la Tarifa por kWh de tu factura. Pulsa Calcular costo.",
+        "Revisa los totales y el informe por equipo en JSON. Pulsa Copiar o Descargar para guardar la estimación, o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué conceptos de la factura se incluyen?",
+          "answer": "La estimación multiplica el consumo por un único precio por kWh. El costo se expresa en la moneda de la tarifa indicada. Calcula por separado los cargos fijos, los impuestos y los tramos con otros precios."
+        },
+        {
+          "question": "¿Por qué la suma de los valores mostrados puede diferir del total?",
+          "answer": "El total se calcula antes de redondear. El informe JSON guarda la tarifa, la potencia, la energía y el costo como cadenas decimales. La energía se redondea a seis decimales y el costo a cuatro."
+        }
+      ]
+    }
+  },
+  "electricityCost": {
+    "devices": "Lista de equipos",
+    "devicesHint": "Escribe una línea por grupo. Separa el nombre, los vatios, la cantidad y los minutos diarios con |. Admite hasta {rows} grupos.",
+    "days": "Días de facturación",
+    "daysHint": "Introduce un número entero del 1 al {days}.",
+    "rate": "Tarifa por kWh",
+    "rateHint": "Introduce tu tarifa fija con hasta cuatro decimales y sin separador de miles.",
+    "calculate": "Calcular costo",
+    "waiting": "Introduce los equipos, los días de facturación y la tarifa para estimar el costo.",
+    "ready": "El costo se expresa en la misma moneda que la tarifa indicada.",
+    "dailyKWh": "Consumo diario (kWh)",
+    "periodKWh": "Consumo del periodo (kWh)",
+    "periodCost": "Costo del periodo",
+    "report": "Estimación (JSON)",
+    "exampleFridge": "Refrigerador",
+    "exampleLamps": "Lámpara de escritorio",
+    "errors": {
+      "required": "Introduce al menos un grupo de equipos.",
+      "tooLong": "La lista admite hasta {characters} unidades de código UTF-16.",
+      "tooManyRows": "Introduce como máximo {rows} líneas no vacías.",
+      "days": "Los días de facturación deben ser un entero del 1 al {days}.",
+      "rate": "Introduce una tarifa entre 0 y {rate} con hasta cuatro decimales.",
+      "rowFormat": "En la línea {line}, separa el nombre, los vatios, la cantidad y los minutos diarios con |.",
+      "watts": "En la línea {line}, introduce de 0 a {watts} vatios con hasta tres decimales.",
+      "quantity": "En la línea {line}, la cantidad debe ser un entero del 1 al {quantity}.",
+      "minutes": "En la línea {line}, introduce un número entero de minutos entre 0 y {minutes}."
+    },
+    "breakdown": "Desglose por equipo"
+  }
+}

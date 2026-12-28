@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "electricity-cost-calculator": {
+      "name": "Electricity Cost Calculator",
+      "description": "Estimate electricity use in kWh and energy charges for several devices using their power, daily runtime and a flat tariff.",
+      "meta": {
+        "title": "Electricity Cost Calculator for Multiple Devices",
+        "description": "Calculate daily and billing-period electricity use from watts and runtime. Apply your rate per kWh and export a per-device JSON report.",
+        "keywords": "electricity cost calculator, energy consumption, watts to kWh, appliance electricity usage, electricity tariff"
+      },
+      "introduction": "Use the wattage from a power meter or equipment label to budget for home appliances, a workstation or always-on equipment. To compare two operating schedules, save one estimate, change the daily minutes and calculate again.",
+      "usage": [
+        "In Equipment list, enter one device group per line with its name, watts, quantity and minutes per day, separated by vertical bars. Select Load example to see the format.",
+        "Enter Billing days and the Rate per kWh from your bill. Select Calculate cost.",
+        "Review the totals and per-device JSON report. Select Copy or Download to keep the estimate, or Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "Which parts of my electricity bill are included?",
+          "answer": "The estimate multiplies energy use by one flat price per kWh. The cost uses the same currency as the rate you enter. Add fixed fees, taxes or separately priced time periods outside this calculation."
+        },
+        {
+          "question": "Why can the displayed device values differ from the total when added?",
+          "answer": "The calculator adds the unrounded values first. The JSON report uses decimal strings for the rate, wattage, energy and cost. Energy is rounded to six decimal places and cost to four."
+        }
+      ]
+    }
+  },
+  "electricityCost": {
+    "devices": "Equipment list",
+    "devicesHint": "Use one line per group. Separate the name, watts, quantity and minutes per day with |. Enter up to {rows} groups.",
+    "days": "Billing days",
+    "daysHint": "Enter a whole number from 1 to {days}.",
+    "rate": "Rate per kWh",
+    "rateHint": "Enter your flat energy rate with up to four decimal places and no thousands separators.",
+    "calculate": "Calculate cost",
+    "waiting": "Add your equipment, billing days and rate to see an estimate.",
+    "ready": "The cost uses the same currency as the rate you entered.",
+    "dailyKWh": "Energy per day (kWh)",
+    "periodKWh": "Billing period energy (kWh)",
+    "periodCost": "Billing period cost",
+    "report": "Estimate (JSON)",
+    "exampleFridge": "Refrigerator",
+    "exampleLamps": "Desk lamp",
+    "errors": {
+      "required": "Enter at least one equipment group.",
+      "tooLong": "Keep the equipment list within {characters} UTF-16 code units.",
+      "tooManyRows": "Enter at most {rows} nonempty lines.",
+      "days": "Enter between 1 and {days} billing days as a whole number.",
+      "rate": "Enter a rate from 0 to {rate} with up to four decimal places.",
+      "rowFormat": "Line {line} needs a name, watts, quantity and minutes per day, separated by |.",
+      "watts": "On line {line}, enter 0 to {watts} watts with up to three decimal places.",
+      "quantity": "On line {line}, enter a whole quantity from 1 to {quantity}.",
+      "minutes": "On line {line}, enter a whole number of minutes from 0 to {minutes}."
+    },
+    "breakdown": "Breakdown by device"
+  }
+}
