@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "token-bucket-simulator": {
+      "name": "Simulateur de seau à jetons",
+      "description": "Rejouez une série de requêtes pour voir lesquelles passent la limite de débit, combien de jetons restent et le délai à prévoir après un refus.",
+      "meta": {
+        "title": "Simulateur en ligne de limitation par seau à jetons",
+        "description": "Testez la limite de débit de votre API à partir des temps et des coûts de requêtes. Vérifiez la gestion des rafales, le solde et les délais, puis exportez les résultats en JSON.",
+        "keywords": "simulateur de seau à jetons, limitation de débit API, capacité de rafale, recharge de jetons, simulation de requêtes"
+      },
+      "introduction": "Avant de configurer une passerelle d’API ou un service en arrière-plan, essayez vos réglages avec une trace de test ou un exemple de rafale. Un seul seau se remplit en continu dès le début de la simulation. Seules les requêtes acceptées consomment des jetons.",
+      "usage": [
+        "Renseignez Capacité du seau, Taux de recharge et Jetons au départ. Sélectionnez Charger un exemple pour essayer une rafale de requêtes de coûts différents.",
+        "Dans Requêtes, saisissez sur chaque ligne le temps écoulé en millisecondes et le coût en jetons, séparés par une virgule. Gardez les temps dans un ordre croissant ou égal, puis sélectionnez Simuler.",
+        "Consultez le résultat et le solde pour chaque requête. Utilisez Copier ou Télécharger pour conserver le rapport JSON complet, ou Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Que se passe-t-il lorsque des requêtes ont le même temps ?",
+          "answer": "Elles sont traitées dans l’ordre de saisie, sans recharge entre elles. Un refus ne modifie pas le solde. Les lignes vides sont ignorées et les numéros de ligne d’origine sont conservés."
+        },
+        {
+          "question": "Comment le délai estimé est-il calculé ?",
+          "answer": "C’est le délai de recharge nécessaire en l’absence d’autres requêtes, arrondi à la milliseconde supérieure. La simulation ne planifie aucune nouvelle tentative. Si le coût dépasse la capacité, aucun délai ne suffit et waitMs vaut null dans le JSON."
+        }
+      ]
+    }
+  },
+  "tokenBucketSimulator": {
+    "capacity": "Capacité du seau",
+    "rate": "Taux de recharge (jetons/s)",
+    "initial": "Jetons au départ",
+    "settingHint": "Utilisez un point comme séparateur décimal et au plus trois décimales. Le solde de départ peut être nul.",
+    "requests": "Requêtes",
+    "requestHint": "Une requête par ligne au format millisecondes,coût en jetons. Les temps partent du début de la simulation et peuvent se répéter. Limite de {rows} requêtes et de {chars} unités de code UTF-16.",
+    "simulate": "Simuler",
+    "waiting": "Lancez la simulation pour voir le résultat des requêtes.",
+    "summary": "Acceptées : {allowed} · Refusées : {rejected}",
+    "report": "Rapport JSON complet",
+    "outcomes": "Résultats des requêtes",
+    "line": "Ligne saisie",
+    "outcome": "Résultat",
+    "elapsed": "Temps écoulé (ms)",
+    "cost": "Coût (jetons)",
+    "remaining": "Jetons restants",
+    "wait": "Attente estimée (ms)",
+    "noFiniteWait": "Délai illimité",
+    "statuses": {
+      "allowed": "Acceptée",
+      "insufficient": "Jetons insuffisants",
+      "overCapacity": "Capacité dépassée"
+    },
+    "errors": {
+      "capacity": "Saisissez une capacité supérieure à zéro et inférieure ou égale à {tokens}, avec trois décimales au maximum.",
+      "rate": "Saisissez un taux supérieur à zéro et inférieur ou égal à {tokens} jetons/s, avec trois décimales au maximum.",
+      "initial": "Saisissez un solde de départ compris entre zéro et la capacité du seau, avec trois décimales au maximum.",
+      "empty": "Saisissez au moins une requête.",
+      "inputLimit": "Limitez Requêtes à {chars} unités de code UTF-16.",
+      "rowLimit": "La ligne {line} dépasse la limite de {rows} requêtes.",
+      "format": "La ligne {line} doit contenir exactement deux champs séparés par une virgule.",
+      "time": "À la ligne {line}, saisissez un temps entier entre 0 et {time} millisecondes.",
+      "cost": "À la ligne {line}, saisissez un coût supérieur à zéro et inférieur ou égal à {tokens}, avec trois décimales au maximum.",
+      "order": "Le temps de la ligne {line} précède celui de la requête précédente."
+    },
+    "copyError": "La copie a échoué. Téléchargez le rapport JSON."
+  }
+}

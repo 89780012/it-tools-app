@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "token-bucket-simulator": {
+      "name": "Simulador de balde de tokens",
+      "description": "Reproduza uma sequência de pedidos para descobrir quais passam pelo limite, quantos tokens sobram e quanto teria de esperar um pedido recusado.",
+      "meta": {
+        "title": "Simulador online de limitação por balde de tokens",
+        "description": "Teste o limite de uma API com os tempos e custos dos pedidos. Analise picos, saldo de tokens e tempos de espera e exporte os resultados em JSON.",
+        "keywords": "simulador de balde de tokens, limite de pedidos API, controlo de tráfego, reposição de tokens, simulação de pedidos"
+      },
+      "introduction": "Experimente as definições com um registo de testes ou um pico de tráfego antes de configurar um gateway de API ou um processo em segundo plano. Um único balde recebe tokens continuamente desde o instante zero. Só os pedidos aceites consomem tokens.",
+      "usage": [
+        "Defina Capacidade do balde, Taxa de reposição e Tokens iniciais. Selecione Carregar exemplo para experimentar pedidos com custos diferentes.",
+        "Em Pedidos, indique em cada linha os milissegundos decorridos e o custo em tokens, separados por uma vírgula. Use tempos em ordem não decrescente e selecione Simular.",
+        "Veja o resultado e o saldo de cada pedido. Selecione Copiar ou Transferir para guardar o relatório JSON completo, ou Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "O que acontece se vários pedidos tiverem o mesmo tempo?",
+          "answer": "São processados pela ordem de entrada, sem reposição de tokens entre eles. Um pedido recusado não altera o saldo. As linhas em branco são ignoradas e os números de linha originais são mantidos."
+        },
+        {
+          "question": "Como é calculado o tempo de espera estimado?",
+          "answer": "É o tempo necessário para repor os tokens em falta, arredondado para o milissegundo seguinte, supondo que não chegam outros pedidos. A simulação não agenda novas tentativas. Se o custo ultrapassar a capacidade, a espera não tem fim e waitMs é null no JSON."
+        }
+      ]
+    }
+  },
+  "tokenBucketSimulator": {
+    "capacity": "Capacidade do balde",
+    "rate": "Taxa de reposição (tokens/s)",
+    "initial": "Tokens iniciais",
+    "settingHint": "Use um ponto como separador decimal e até três casas decimais. O saldo inicial pode ser zero.",
+    "requests": "Pedidos",
+    "requestHint": "Um pedido por linha no formato milissegundos,custo em tokens. Os tempos são relativos ao início e podem repetir-se. Limite de {rows} pedidos e {chars} unidades de código UTF-16.",
+    "simulate": "Simular",
+    "waiting": "Execute a simulação para ver o resultado dos pedidos.",
+    "summary": "Aceites: {allowed} · Recusados: {rejected}",
+    "report": "Relatório JSON completo",
+    "outcomes": "Resultados dos pedidos",
+    "line": "Linha de entrada",
+    "outcome": "Resultado",
+    "elapsed": "Tempo decorrido (ms)",
+    "cost": "Custo (tokens)",
+    "remaining": "Tokens restantes",
+    "wait": "Espera estimada (ms)",
+    "noFiniteWait": "Não há espera finita",
+    "statuses": {
+      "allowed": "Aceite",
+      "insufficient": "Tokens insuficientes",
+      "overCapacity": "Acima da capacidade"
+    },
+    "errors": {
+      "capacity": "Introduza uma capacidade maior que zero e até {tokens}, com até três casas decimais.",
+      "rate": "Introduza uma taxa de reposição maior que zero e até {tokens} tokens/s, com até três casas decimais.",
+      "initial": "Introduza um saldo inicial entre zero e a capacidade, com até três casas decimais.",
+      "empty": "Introduza pelo menos um pedido.",
+      "inputLimit": "Limite Pedidos a {chars} unidades de código UTF-16.",
+      "rowLimit": "A linha {line} ultrapassa o limite de {rows} pedidos.",
+      "format": "A linha {line} tem de conter exatamente dois campos, separados por uma vírgula.",
+      "time": "Na linha {line}, indique um tempo inteiro entre 0 e {time} milissegundos.",
+      "cost": "Na linha {line}, indique um custo maior que zero e até {tokens} tokens, com até três casas decimais.",
+      "order": "O tempo na linha {line} é anterior ao do pedido precedente."
+    },
+    "copyError": "Não foi possível copiar. Transfira o relatório JSON."
+  }
+}

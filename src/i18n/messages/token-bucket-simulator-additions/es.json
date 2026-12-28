@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "token-bucket-simulator": {
+      "name": "Simulador de cubo de tokens",
+      "description": "Reproduce una secuencia de solicitudes para ver cuáles admite el limitador, cuántos tokens quedan y cuánto tendría que esperar una solicitud rechazada.",
+      "meta": {
+        "title": "Simulador en línea de limitación por cubo de tokens",
+        "description": "Prueba el límite de una API con los tiempos y costes de tus solicitudes. Revisa la gestión de ráfagas, el saldo y las esperas y exporta los resultados a JSON.",
+        "keywords": "simulador de cubo de tokens, limitación de API, capacidad de ráfaga, recarga de tokens, simulación de solicitudes"
+      },
+      "introduction": "Antes de configurar una puerta de enlace de API o un proceso en segundo plano, prueba el límite con un registro de prueba o una ráfaga de ejemplo. Un solo cubo se rellena continuamente desde el instante cero y solo las solicitudes admitidas consumen tokens.",
+      "usage": [
+        "Define la Capacidad del cubo, la Tasa de recarga y los Tokens iniciales. Selecciona Cargar ejemplo para probar solicitudes de distintos costes.",
+        "En Solicitudes, escribe por línea los milisegundos transcurridos y el coste en tokens, separados por una coma. Los tiempos no deben decrecer. Pulsa Simular.",
+        "Revisa el resultado y el saldo de cada solicitud. Usa Copiar o Descargar para guardar el informe JSON completo, o Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué ocurre si varias solicitudes tienen el mismo tiempo?",
+          "answer": "Se procesan en el orden de entrada y sin recarga entre ellas. Las solicitudes rechazadas dejan intacto el saldo. Se omiten las líneas vacías y se conservan los números de línea originales."
+        },
+        {
+          "question": "¿Cómo se estima el tiempo de espera?",
+          "answer": "Es el tiempo necesario para reponer los tokens que faltan si no llega otra solicitud, redondeado hacia arriba al milisegundo. La simulación no programa reintentos. Si el coste supera la capacidad, la espera no tiene fin y waitMs vale null en el JSON."
+        }
+      ]
+    }
+  },
+  "tokenBucketSimulator": {
+    "capacity": "Capacidad del cubo",
+    "rate": "Tasa de recarga (tokens/s)",
+    "initial": "Tokens iniciales",
+    "settingHint": "Usa un punto decimal y hasta tres decimales. El saldo inicial puede ser cero.",
+    "requests": "Solicitudes",
+    "requestHint": "Una solicitud por línea con el formato milisegundos,coste en tokens. Los tiempos se cuentan desde el inicio y pueden repetirse. Máximo de {rows} solicitudes y {chars} unidades de código UTF-16.",
+    "simulate": "Simular",
+    "waiting": "Ejecuta la simulación para ver el resultado de las solicitudes.",
+    "summary": "Admitidas: {allowed} · Rechazadas: {rejected}",
+    "report": "Informe JSON completo",
+    "outcomes": "Resultados de las solicitudes",
+    "line": "Línea de entrada",
+    "outcome": "Resultado",
+    "elapsed": "Tiempo transcurrido (ms)",
+    "cost": "Coste (tokens)",
+    "remaining": "Tokens restantes",
+    "wait": "Espera estimada (ms)",
+    "noFiniteWait": "Sin espera finita",
+    "statuses": {
+      "allowed": "Admitida",
+      "insufficient": "Tokens insuficientes",
+      "overCapacity": "Supera la capacidad"
+    },
+    "errors": {
+      "capacity": "Indica una capacidad mayor que cero y de hasta {tokens}, con tres decimales como máximo.",
+      "rate": "Indica una tasa mayor que cero y de hasta {tokens} tokens/s, con tres decimales como máximo.",
+      "initial": "Indica un saldo inicial entre cero y la capacidad del cubo, con tres decimales como máximo.",
+      "empty": "Introduce al menos una solicitud.",
+      "inputLimit": "Limita Solicitudes a {chars} unidades de código UTF-16.",
+      "rowLimit": "La línea {line} supera el límite de {rows} solicitudes.",
+      "format": "La línea {line} debe tener dos campos separados por una coma.",
+      "time": "En la línea {line}, indica un tiempo entero entre 0 y {time} milisegundos.",
+      "cost": "En la línea {line}, indica un coste mayor que cero y de hasta {tokens} tokens, con tres decimales como máximo.",
+      "order": "El tiempo de la línea {line} es anterior al de la solicitud previa."
+    },
+    "copyError": "No se pudo copiar. Descarga el informe JSON."
+  }
+}

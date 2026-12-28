@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "token-bucket-simulator": {
+      "name": "Simulatore token bucket",
+      "description": "Riproduci una sequenza di richieste per verificare quali superano il limite, quanti token restano e quanto dovrebbe attendere una richiesta respinta.",
+      "meta": {
+        "title": "Simulatore online di rate limiting con token bucket",
+        "description": "Verifica i limiti di un’API con i tempi e i costi delle richieste. Esamina i picchi di traffico, il saldo dei token e i tempi di attesa, quindi esporta i risultati in JSON.",
+        "keywords": "simulatore token bucket, limite richieste API, traffico a raffica, ricarica dei token, simulazione richieste"
+      },
+      "introduction": "Prima di configurare un gateway API o un processo in background, prova le impostazioni con una traccia di test o un picco di esempio. Un unico bucket si ricarica continuamente dall’istante zero e i token vengono scalati solo per le richieste ammesse.",
+      "usage": [
+        "Imposta Capacità del bucket, Velocità di ricarica e Token iniziali. Seleziona Carica esempio per provare richieste con costi diversi.",
+        "In Richieste, inserisci in ogni riga i millisecondi trascorsi e il costo in token, separati da una virgola. Mantieni i tempi in ordine non decrescente e seleziona Simula.",
+        "Verifica l’esito e il saldo per ogni richiesta. Usa Copia o Scarica per conservare il report JSON completo oppure Svuota per ripartire."
+      ],
+      "faq": [
+        {
+          "question": "Cosa succede se più richieste hanno lo stesso orario?",
+          "answer": "Vengono elaborate nell’ordine di inserimento, senza ricariche nel mezzo. Le richieste respinte lasciano invariato il saldo. Le righe vuote vengono ignorate e il report conserva i numeri di riga originali."
+        },
+        {
+          "question": "Come si calcola l’attesa stimata?",
+          "answer": "È il tempo necessario per accumulare i token mancanti in assenza di altre richieste, arrotondato per eccesso al millisecondo. La simulazione non pianifica nuovi tentativi. Se il costo supera la capacità, non esiste un’attesa finita e waitMs vale null nel JSON."
+        }
+      ]
+    }
+  },
+  "tokenBucketSimulator": {
+    "capacity": "Capacità del bucket",
+    "rate": "Velocità di ricarica (token/s)",
+    "initial": "Token iniziali",
+    "settingHint": "Usa un punto come separatore decimale e fino a tre decimali. Il saldo iniziale può essere zero.",
+    "requests": "Richieste",
+    "requestHint": "Una richiesta per riga nel formato millisecondi,costo in token. I tempi partono dall’inizio e possono essere uguali. Massimo {rows} richieste e {chars} unità di codice UTF-16.",
+    "simulate": "Simula",
+    "waiting": "Avvia la simulazione per vedere gli esiti.",
+    "summary": "Ammesse: {allowed} · Respinte: {rejected}",
+    "report": "Report JSON completo",
+    "outcomes": "Esiti delle richieste",
+    "line": "Riga di input",
+    "outcome": "Esito",
+    "elapsed": "Tempo trascorso (ms)",
+    "cost": "Costo (token)",
+    "remaining": "Token residui",
+    "wait": "Attesa stimata (ms)",
+    "noFiniteWait": "Nessuna attesa finita",
+    "statuses": {
+      "allowed": "Ammessa",
+      "insufficient": "Token insufficienti",
+      "overCapacity": "Capacità superata"
+    },
+    "errors": {
+      "capacity": "Inserisci una capacità superiore a zero e fino a {tokens}, con al massimo tre decimali.",
+      "rate": "Inserisci una velocità di ricarica superiore a zero e fino a {tokens} token/s, con al massimo tre decimali.",
+      "initial": "Inserisci una quantità iniziale compresa tra zero e la capacità, con al massimo tre decimali.",
+      "empty": "Inserisci almeno una richiesta.",
+      "inputLimit": "Limita Richieste a {chars} unità di codice UTF-16.",
+      "rowLimit": "La riga {line} supera il limite di {rows} richieste.",
+      "format": "La riga {line} richiede esattamente due campi separati da una virgola.",
+      "time": "Nella riga {line}, inserisci un tempo intero tra 0 e {time} millisecondi.",
+      "cost": "Nella riga {line}, inserisci un costo superiore a zero e fino a {tokens} token, con al massimo tre decimali.",
+      "order": "Il tempo della riga {line} precede quello della richiesta precedente."
+    },
+    "copyError": "Copia non riuscita. Scarica il report JSON."
+  }
+}

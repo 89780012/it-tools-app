@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "token-bucket-simulator": {
+      "name": "Token Bucket Simulator",
+      "description": "Replay a request trace to see which requests pass a token bucket rate limiter, how many tokens remain and how long a rejected request would need to wait.",
+      "meta": {
+        "title": "Token Bucket Rate Limiter Simulator Online",
+        "description": "Test API rate-limiting settings against request times and costs. Inspect burst handling, remaining tokens and estimated waits, then export every outcome as JSON.",
+        "keywords": "token bucket simulator, API rate limiting, burst capacity, token refill, request replay, rate limiter"
+      },
+      "introduction": "Use a timestamped trace from a test or a sample burst to try rate-limit settings before configuring an API gateway or worker. The simulator replenishes one bucket continuously from time zero and charges tokens only for allowed requests.",
+      "usage": [
+        "Set Bucket capacity, Refill rate and Starting tokens. Select Load example to try a burst with requests of different costs.",
+        "In Requests, enter one line per request as elapsed milliseconds,token cost. Keep times in ascending order and select Simulate.",
+        "Review the outcome and balance for each request. Use Copy or Download for the full JSON report, or Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "What happens when requests share a timestamp?",
+          "answer": "They run in input order with no refill between them. A rejected request leaves the balance intact. Blank lines are skipped, and the report keeps the original line numbers."
+        },
+        {
+          "question": "How is the estimated wait calculated?",
+          "answer": "It is the time until enough tokens refill, rounded up to a whole millisecond and assuming no intervening requests. The simulator never inserts retries. A cost above the bucket capacity has no finite wait and uses null for waitMs in the JSON."
+        }
+      ]
+    }
+  },
+  "tokenBucketSimulator": {
+    "capacity": "Bucket capacity",
+    "rate": "Refill rate (tokens/s)",
+    "initial": "Starting tokens",
+    "settingHint": "Use a period for decimal values and up to three decimal places. The starting balance can be zero.",
+    "requests": "Requests",
+    "requestHint": "One request per line in the form milliseconds,token cost. Times are relative to the start, and equal times are allowed. Limit {rows} requests and {chars} UTF-16 code units.",
+    "simulate": "Simulate",
+    "waiting": "Run the simulation to see request outcomes.",
+    "summary": "Allowed: {allowed} · Rejected: {rejected}",
+    "report": "Full JSON report",
+    "outcomes": "Request outcomes",
+    "line": "Input line",
+    "outcome": "Outcome",
+    "elapsed": "Elapsed (ms)",
+    "cost": "Cost (tokens)",
+    "remaining": "Remaining tokens",
+    "wait": "Estimated wait (ms)",
+    "noFiniteWait": "No finite wait",
+    "statuses": {
+      "allowed": "Allowed",
+      "insufficient": "Insufficient tokens",
+      "overCapacity": "Above capacity"
+    },
+    "errors": {
+      "capacity": "Enter a bucket capacity greater than zero and no higher than {tokens}, with at most three decimal places.",
+      "rate": "Enter a refill rate greater than zero and no higher than {tokens} tokens/s, with at most three decimal places.",
+      "initial": "Enter starting tokens from zero up to the bucket capacity, with at most three decimal places.",
+      "empty": "Enter at least one request.",
+      "inputLimit": "Keep Requests within {chars} UTF-16 code units.",
+      "rowLimit": "Line {line} exceeds the limit of {rows} requests.",
+      "format": "Line {line} needs exactly two fields separated by a comma.",
+      "time": "On line {line}, enter a whole elapsed time from 0 to {time} milliseconds.",
+      "cost": "On line {line}, use a token cost greater than zero and no higher than {tokens}, with at most three decimal places.",
+      "order": "On line {line}, the time is earlier than the previous request."
+    },
+    "copyError": "Copy failed. Download the JSON report instead."
+  }
+}

@@ -279,6 +279,7 @@ export const toolsConfig: ToolCategory[] = [
     ['graphql-formatter', 'code'],
     ['server-timing-analyzer', 'clock-8'],
     ['http-access-log-analyzer', 'file-text'],
+    ['token-bucket-simulator', 'clock-8'],
   ]),
   category('frontend', 'frontend', 'palette', [
     ['color-converter', 'palette'],

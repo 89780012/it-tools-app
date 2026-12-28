@@ -1,0 +1,67 @@
+{
+  "tools": {
+    "token-bucket-simulator": {
+      "name": "Token-Bucket-Simulator",
+      "description": "Spiele eine Anfragenfolge ab und prüfe, welche Anfragen das Ratenlimit passieren, wie viele Tokens übrig bleiben und welche Wartezeiten entstehen.",
+      "meta": {
+        "title": "Online-Simulator für Token-Bucket-Ratenlimits",
+        "description": "Teste dein API-Ratenlimit mit Anfragezeitpunkten und Token-Kosten. Prüfe Lastspitzen, Token-Bestand und Wartezeiten und exportiere die Ergebnisse als JSON.",
+        "keywords": "Token-Bucket-Simulator, API-Ratenlimit, Burst-Kapazität, Token-Nachfüllrate, Anfragen simulieren"
+      },
+      "introduction": "Teste die Einstellungen für ein API-Gateway oder einen Hintergrunddienst mit einem Lasttestprotokoll oder einer kurzen Anfragespitze. Ein einzelner Bucket füllt sich ab Zeitpunkt null kontinuierlich. Nur zugelassene Anfragen verbrauchen Tokens.",
+      "usage": [
+        "Gib Bucket-Kapazität, Nachfüllrate und Anfangsbestand ein. Wähle Beispiel laden, um Anfragen mit unterschiedlichen Kosten auszuprobieren.",
+        "Trage unter Anfragen pro Zeile die verstrichenen Millisekunden und die Token-Kosten ein, getrennt durch ein Komma. Lass die Zeiten nie abnehmen und wähle Simulieren.",
+        "Prüfe das Ergebnis und den Bestand je Anfrage. Über Kopieren oder Herunterladen erhältst du den vollständigen JSON-Bericht. Mit Leeren setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Anfragen mit gleichem Zeitpunkt behandelt?",
+          "answer": "Sie werden in Eingabereihenfolge verarbeitet. Dazwischen wird nichts nachgefüllt. Abgelehnte Anfragen verändern den Bestand nicht. Leere Zeilen werden übersprungen. Die ursprünglichen Zeilennummern bleiben erhalten."
+        },
+        {
+          "question": "Wie wird die geschätzte Wartezeit berechnet?",
+          "answer": "Sie gibt an, wann ohne weitere Anfragen wieder genug Tokens verfügbar sind, auf ganze Millisekunden aufgerundet. Wiederholungsversuche werden nicht eingeplant. Übersteigen die Kosten die Kapazität, ist keine endliche Wartezeit möglich. Im JSON steht dann null für waitMs."
+        }
+      ]
+    }
+  },
+  "tokenBucketSimulator": {
+    "capacity": "Bucket-Kapazität",
+    "rate": "Nachfüllrate (Tokens/s)",
+    "initial": "Anfangsbestand",
+    "settingHint": "Verwende den Punkt als Dezimaltrennzeichen und höchstens drei Nachkommastellen. Der Anfangsbestand darf null sein.",
+    "requests": "Anfragen",
+    "requestHint": "Eine Anfrage pro Zeile im Format Millisekunden,Token-Kosten. Zeiten zählen ab Start und dürfen sich wiederholen. Höchstens {rows} Anfragen und {chars} UTF-16-Codeeinheiten.",
+    "simulate": "Simulieren",
+    "waiting": "Starte die Simulation, um die Ergebnisse zu sehen.",
+    "summary": "Zugelassen: {allowed} · Abgelehnt: {rejected}",
+    "report": "Vollständiger JSON-Bericht",
+    "outcomes": "Ergebnisse der Anfragen",
+    "line": "Eingabezeile",
+    "outcome": "Ergebnis",
+    "elapsed": "Verstrichen (ms)",
+    "cost": "Kosten (Tokens)",
+    "remaining": "Verbleibende Tokens",
+    "wait": "Geschätzte Wartezeit (ms)",
+    "noFiniteWait": "Keine endliche Wartezeit",
+    "statuses": {
+      "allowed": "Zugelassen",
+      "insufficient": "Zu wenige Tokens",
+      "overCapacity": "Über der Kapazität"
+    },
+    "errors": {
+      "capacity": "Gib eine Kapazität über null bis {tokens} ein, mit höchstens drei Nachkommastellen.",
+      "rate": "Gib eine Nachfüllrate über null bis {tokens} Tokens/s ein, mit höchstens drei Nachkommastellen.",
+      "initial": "Gib einen Anfangsbestand von null bis zur Kapazität ein, mit höchstens drei Nachkommastellen.",
+      "empty": "Gib mindestens eine Anfrage ein.",
+      "inputLimit": "Begrenze Anfragen auf {chars} UTF-16-Codeeinheiten.",
+      "rowLimit": "Zeile {line} überschreitet das Limit von {rows} Anfragen.",
+      "format": "Zeile {line} braucht genau zwei durch ein Komma getrennte Felder.",
+      "time": "Gib in Zeile {line} eine ganze Millisekundenzahl zwischen 0 und {time} ein.",
+      "cost": "Gib in Zeile {line} Kosten über null bis {tokens} Tokens ein, mit höchstens drei Nachkommastellen.",
+      "order": "Die Zeit in Zeile {line} liegt vor der Zeit der vorherigen Anfrage."
+    },
+    "copyError": "Kopieren fehlgeschlagen. Lade den JSON-Bericht herunter."
+  }
+}

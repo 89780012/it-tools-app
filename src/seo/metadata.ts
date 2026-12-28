@@ -54,6 +54,7 @@ const socialPreviewTools = new Set([
   'xpath-tester',
   'electricity-cost-calculator',
   'unified-diff-applier',
+  'token-bucket-simulator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
