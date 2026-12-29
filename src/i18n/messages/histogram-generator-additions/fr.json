@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "histogram-generator": {
+      "name": "Générateur d’histogrammes",
+      "description": "Regroupez des nombres en classes de même largeur et consultez l’effectif de chaque intervalle.",
+      "meta": {
+        "title": "Générateur d’histogrammes avec tableau d’effectifs et export CSV",
+        "description": "Collez des temps de réponse, des notes ou d’autres mesures pour tracer un histogramme. Utilisez des classes automatiques ou une plage fixe et exportez les effectifs en CSV.",
+        "keywords": "générateur d’histogrammes, distribution statistique, largeur de classe, tableau d’effectifs, distribution de latence"
+      },
+      "introduction": "L’histogramme permet de repérer les plages où se concentrent les temps de réponse, les notes d’un examen ou les relevés d’un capteur, ainsi que les plages vides. Gardez les mêmes classes fixes pour comparer plusieurs séries.",
+      "usage": [
+        "Collez vos nombres dans « Valeurs » ou sélectionnez « Charger un exemple » pour essayer avec des mesures de latence.",
+        "Dans « Découpage en classes », choisissez « Automatique » ou « Classes fixes ». Pour les classes fixes, indiquez le « Début », la « Largeur de classe » et le « Nombre de classes ».",
+        "Sélectionnez « Générer l’histogramme », puis consultez le graphique, le tableau d’effectifs et les effectifs hors plage.",
+        "Sélectionnez « Copier » ou « Télécharger » pour exporter le tableau complet en CSV, ou « Vider » pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Dans quelle classe va une valeur située pile sur une borne ?",
+          "answer": "Chaque classe inclut sa borne inférieure. Une valeur située à la limite de deux classes va dans celle de droite. Seule la dernière classe inclut aussi sa borne supérieure. Les valeurs hors de la plage fixe sont comptées séparément."
+        },
+        {
+          "question": "Comment sont choisies les classes automatiques ?",
+          "answer": "La première classe commence à la plus petite valeur. Le nombre de classes visé est la racine carrée du nombre de valeurs, arrondie à l’entier supérieur et limitée à 50. La largeur est arrondie au multiple supérieur de 0.000001 et seules les classes nécessaires sont créées. Si toutes les valeurs sont identiques, elles sont regroupées dans une seule classe."
+        },
+        {
+          "question": "Que contient le CSV ?",
+          "answer": "Le fichier CSV utilise des en-têtes en anglais et un point décimal. Il contient les bornes exactes et l’effectif de chaque classe, y compris les classes vides et celles des autres pages. Une ligne compte les valeurs en dessous de la plage, une autre celles au-dessus."
+        }
+      ]
+    }
+  },
+  "histogram": {
+    "source": "Valeurs",
+    "hint": "Séparez jusqu’à {samples} nombres par des espaces, des sauts de ligne, des virgules ou des points-virgules. Utilisez un point décimal et jusqu’à {places} décimales.",
+    "mode": "Découpage en classes",
+    "auto": "Automatique",
+    "fixed": "Classes fixes",
+    "start": "Début",
+    "width": "Largeur de classe",
+    "count": "Nombre de classes",
+    "generate": "Générer l’histogramme",
+    "waiting": "Générez un histogramme pour voir la distribution et les effectifs.",
+    "summary": "Valeurs : {samples} · Classes : {bins}",
+    "chart": "Histogramme · Effectif maximal : {count}",
+    "below": "Sous la plage",
+    "above": "Au-dessus de la plage",
+    "table": "Tableau d’effectifs",
+    "interval": "Intervalle",
+    "frequency": "Effectif",
+    "page": "Page {page} sur {pages}",
+    "export": "Tableau d’effectifs en CSV",
+    "copyError": "Impossible de copier le CSV. Sélectionnez « Télécharger » pour l’enregistrer.",
+    "errors": {
+      "textLimit": "Saisissez au maximum {characters} unités de code UTF-16.",
+      "sampleLimit": "Saisissez au maximum {samples} valeurs.",
+      "empty": "Saisissez au moins un nombre.",
+      "sample": "La valeur {index} doit être comprise entre −{magnitude} et {magnitude} et comporter au maximum {places} décimales.",
+      "start": "Saisissez un début compris entre −{magnitude} et {magnitude}, avec au maximum {places} décimales.",
+      "width": "Saisissez une largeur strictement positive et inférieure ou égale à {magnitude}, avec au maximum {places} décimales.",
+      "count": "Saisissez un nombre entier de 1 à {bins}."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "histogram-generator": {
+      "name": "Generador de histogramas",
+      "description": "Agrupa números en intervalos de igual amplitud y consulta la frecuencia de cada intervalo.",
+      "meta": {
+        "title": "Generador de histogramas con tabla de frecuencias y exportación CSV",
+        "description": "Pega datos de latencia, puntuaciones u otras mediciones para crear un histograma. Usa intervalos automáticos o un rango fijo y exporta la tabla a CSV.",
+        "keywords": "generador de histogramas, distribución de frecuencias, amplitud de intervalo, tabla de frecuencias, distribución de latencia"
+      },
+      "introduction": "Usa un histograma para ver en qué rangos se concentran los tiempos de respuesta, las notas de un examen o las lecturas de un sensor, y dónde hay huecos. Para comparar conjuntos de datos, conserva los mismos intervalos fijos.",
+      "usage": [
+        "Pega tus números en «Valores» o selecciona «Cargar ejemplo» para probar con datos de latencia.",
+        "En «Agrupación», elige «Automática» o «Intervalos fijos». Si usas intervalos fijos, indica el «Inicio», la «Amplitud del intervalo» y el «Número de intervalos».",
+        "Selecciona «Generar histograma» y revisa el gráfico, la tabla de frecuencias y los recuentos fuera del rango.",
+        "Selecciona «Copiar» o «Descargar» para exportar la tabla completa a CSV, o «Vaciar» para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿En qué intervalo cae un valor que coincide con un límite?",
+          "answer": "Cada intervalo incluye su límite inferior. Un valor situado en el límite común se cuenta en el intervalo de la derecha. Solo el último incluye también su límite superior. Los valores fuera del rango fijo se cuentan por separado."
+        },
+        {
+          "question": "¿Cómo se calculan los intervalos automáticos?",
+          "answer": "El rango empieza en el valor más pequeño. Se toma como objetivo la raíz cuadrada del número de datos, redondeada hacia arriba y con un máximo de 50 intervalos. La amplitud se redondea hacia arriba a un múltiplo de 0.000001 y se crean solo los intervalos necesarios. Si todos los valores son iguales, se agrupan en un intervalo."
+        },
+        {
+          "question": "¿Qué incluye el CSV?",
+          "answer": "El CSV usa encabezados en inglés y punto decimal. Contiene los límites exactos y la frecuencia de cada intervalo, incluidos los vacíos y los de otras páginas, además de una fila para los valores por debajo del rango y otra para los que lo superan."
+        }
+      ]
+    }
+  },
+  "histogram": {
+    "source": "Valores",
+    "hint": "Separa hasta {samples} números con espacios, saltos de línea, comas o punto y coma. Usa punto decimal y hasta {places} cifras decimales.",
+    "mode": "Agrupación",
+    "auto": "Automática",
+    "fixed": "Intervalos fijos",
+    "start": "Inicio",
+    "width": "Amplitud del intervalo",
+    "count": "Número de intervalos",
+    "generate": "Generar histograma",
+    "waiting": "Genera un histograma para ver la distribución y las frecuencias.",
+    "summary": "Valores: {samples} · Intervalos: {bins}",
+    "chart": "Histograma · Frecuencia máxima: {count}",
+    "below": "Por debajo del rango",
+    "above": "Por encima del rango",
+    "table": "Tabla de frecuencias",
+    "interval": "Intervalo",
+    "frequency": "Frecuencia",
+    "page": "Página {page} de {pages}",
+    "export": "Tabla de frecuencias en CSV",
+    "copyError": "No se pudo copiar el CSV. Selecciona «Descargar» para guardarlo.",
+    "errors": {
+      "textLimit": "Introduce como máximo {characters} unidades de código UTF-16.",
+      "sampleLimit": "Introduce como máximo {samples} valores.",
+      "empty": "Introduce al menos un número.",
+      "sample": "El valor {index} debe estar entre −{magnitude} y {magnitude} y tener hasta {places} cifras decimales.",
+      "start": "Indica un inicio entre −{magnitude} y {magnitude}, con hasta {places} cifras decimales.",
+      "width": "Indica una amplitud mayor que cero y menor o igual a {magnitude}, con hasta {places} cifras decimales.",
+      "count": "Introduce un número entero del 1 al {bins}."
+    }
+  }
+}

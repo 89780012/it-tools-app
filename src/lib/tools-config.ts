@@ -112,6 +112,7 @@ export const toolsConfig: ToolCategory[] = [
     ['electricity-cost-calculator', 'hash'],
     ['unified-diff-applier', 'file-diff'],
     ['polygon-area-calculator', 'map-pin'],
+    ['histogram-generator', 'table'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

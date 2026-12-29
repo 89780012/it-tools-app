@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "histogram-generator": {
+      "name": "Histogramm-Generator",
+      "description": "Gruppiere Zahlen in gleich breite Klassen und sieh, wie viele Werte in jedes Intervall fallen.",
+      "meta": {
+        "title": "Histogramm erstellen mit Häufigkeitstabelle und CSV-Export",
+        "description": "Füge Latenzen, Punktzahlen oder andere Messwerte ein, um ein Histogramm zu zeichnen. Wähle automatische Klassen oder einen festen Bereich und exportiere die Häufigkeiten als CSV.",
+        "keywords": "Histogramm erstellen, Häufigkeitsverteilung, Klassenbreite, Häufigkeitstabelle, Latenzverteilung"
+      },
+      "introduction": "Ein Histogramm zeigt, in welchen Bereichen Antwortzeiten, Prüfungsergebnisse oder Sensorwerte gehäuft auftreten und wo Lücken liegen. Verwende dieselben festen Klassen für mehrere Datensätze, um deren Verteilungen zu vergleichen.",
+      "usage": [
+        "Füge Zahlen in „Werte“ ein oder wähle „Beispiel laden“, um Latenzmesswerte auszuprobieren.",
+        "Wähle unter „Klasseneinteilung“ die Option „Automatisch“ oder „Feste Klassen“. Gib für feste Klassen „Startwert“, „Klassenbreite“ und „Anzahl der Klassen“ ein.",
+        "Wähle „Histogramm erstellen“ und prüfe das Diagramm, die Häufigkeitstabelle und die Anzahl der Werte außerhalb des Bereichs.",
+        "Mit „Kopieren“ oder „Herunterladen“ exportierst du die vollständige Tabelle als CSV. Mit „Leeren“ setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "In welche Klasse fällt ein Wert genau auf der Grenze?",
+          "answer": "Jede Klasse schließt ihre Untergrenze ein. Liegt ein Wert auf der gemeinsamen Grenze zweier Klassen, gehört er zur rechten Klasse. Nur die letzte Klasse schließt auch ihre Obergrenze ein. Werte außerhalb des festen Bereichs werden getrennt gezählt."
+        },
+        {
+          "question": "Wie entstehen die automatischen Klassen?",
+          "answer": "Die erste Klasse beginnt beim kleinsten Wert. Als Richtwert dient die aufgerundete Quadratwurzel der Anzahl der Werte, begrenzt auf 50 Klassen. Die Klassenbreite wird auf ein Vielfaches von 0.000001 aufgerundet. Es werden nur so viele Klassen erzeugt, wie zur Abdeckung der Werte nötig sind. Identische Werte landen in einer einzigen Klasse."
+        },
+        {
+          "question": "Was enthält die CSV-Datei?",
+          "answer": "Die CSV-Datei verwendet englische Spaltenüberschriften und einen Dezimalpunkt. Sie enthält die exakten Grenzen und Häufigkeiten aller Klassen, auch leerer Klassen und Klassen auf anderen Tabellenseiten. Werte unterhalb und oberhalb des Bereichs stehen in je einer eigenen Zeile."
+        }
+      ]
+    }
+  },
+  "histogram": {
+    "source": "Werte",
+    "hint": "Trenne bis zu {samples} Zahlen durch Leerzeichen, Zeilenumbrüche, Kommas oder Strichpunkte. Verwende einen Dezimalpunkt und bis zu {places} Nachkommastellen.",
+    "mode": "Klasseneinteilung",
+    "auto": "Automatisch",
+    "fixed": "Feste Klassen",
+    "start": "Startwert",
+    "width": "Klassenbreite",
+    "count": "Anzahl der Klassen",
+    "generate": "Histogramm erstellen",
+    "waiting": "Erstelle ein Histogramm, um die Verteilung und die Häufigkeiten zu sehen.",
+    "summary": "Werte: {samples} · Klassen: {bins}",
+    "chart": "Histogramm · Größte Häufigkeit: {count}",
+    "below": "Unter dem Bereich",
+    "above": "Über dem Bereich",
+    "table": "Häufigkeitstabelle",
+    "interval": "Intervall",
+    "frequency": "Anzahl",
+    "page": "Seite {page} von {pages}",
+    "export": "Häufigkeitstabelle als CSV",
+    "copyError": "Die CSV-Daten konnten nicht kopiert werden. Wähle „Herunterladen“, um sie zu speichern.",
+    "errors": {
+      "textLimit": "Gib höchstens {characters} UTF-16-Codeeinheiten ein.",
+      "sampleLimit": "Gib höchstens {samples} Werte ein.",
+      "empty": "Gib mindestens eine Zahl ein.",
+      "sample": "Wert {index} muss zwischen −{magnitude} und {magnitude} liegen und darf bis zu {places} Nachkommastellen haben.",
+      "start": "Gib einen Startwert zwischen −{magnitude} und {magnitude} mit bis zu {places} Nachkommastellen ein.",
+      "width": "Gib eine Klassenbreite größer als null und höchstens {magnitude} mit bis zu {places} Nachkommastellen ein.",
+      "count": "Gib eine ganze Zahl von 1 bis {bins} ein."
+    }
+  }
+}

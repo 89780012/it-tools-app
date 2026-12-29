@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'histogram-generator': 'histogram bin count frequency distribution latency distribution bucket width 直方图 频数分布 分箱统计 延迟分布',
   'polygon-area-calculator': 'shoelace formula planar polygon area perimeter centroid Cartesian vertices CAD coordinates 鞋带公式 多边形面积 坐标求面积 平面多边形 顶点 面积质心 周长',
   'cors-response-checker': 'CORS cross origin cross-origin Fetch OPTIONS preflight ACAO Access-Control-Allow-Origin Access-Control-Allow-Credentials 跨域请求 跨源资源共享 预检响应 跨域错误',
   'token-bucket-simulator': 'token bucket rate limiting simulate API traffic request burst quota refill 令牌桶 限流模拟 接口限流 突发流量 令牌补充',
@@ -246,6 +247,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['histogram-generator', 'descriptive-statistics', 'time-series-aggregator', 'csv-table-editor'],
   ['xpath-tester', 'xml-formatter', 'xml-to-json', 'xml-sitemap-inspector', 'jsonpath-query'],
   ['html-table-to-csv', 'csv-table-editor', 'csv-to-json', 'css-selector-tester'],
   ['css-selector-tester', 'css-formatter', 'css-grid-areas-generator', 'css-flexbox-generator'],

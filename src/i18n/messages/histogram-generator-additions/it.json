@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "histogram-generator": {
+      "name": "Generatore di istogrammi",
+      "description": "Raggruppa i valori numerici in classi di uguale ampiezza e consulta la frequenza di ogni intervallo.",
+      "meta": {
+        "title": "Generatore di istogrammi con tabella delle frequenze ed esportazione CSV",
+        "description": "Incolla misure di latenza, punteggi o altri dati per tracciare un istogramma. Usa classi automatiche o un intervallo fisso ed esporta le frequenze in CSV.",
+        "keywords": "generatore di istogrammi, distribuzione di frequenza, ampiezza delle classi, tabella delle frequenze, distribuzione della latenza"
+      },
+      "introduction": "Con un istogramma puoi vedere dove si concentrano i tempi di risposta, i voti di un esame o i dati di un sensore e dove mancano osservazioni. Mantieni le stesse classi fisse per confrontare più serie di dati.",
+      "usage": [
+        "Incolla i numeri in «Valori» o seleziona «Carica esempio» per provare con una serie di misure di latenza.",
+        "In «Suddivisione in classi», scegli «Automatica» o «Classi fisse». Per le classi fisse, specifica «Inizio», «Ampiezza della classe» e «Numero di classi».",
+        "Seleziona «Genera istogramma» e controlla il grafico, la tabella delle frequenze e i conteggi fuori intervallo.",
+        "Seleziona «Copia» o «Scarica» per esportare l’intera tabella in CSV, oppure «Svuota» per azzerare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "In quale classe cade un valore sul confine tra due classi?",
+          "answer": "Ogni classe include il limite inferiore. Un valore sul confine tra due classi appartiene a quella a destra. Solo l’ultima classe include anche il limite superiore. I valori fuori dall’intervallo fisso sono contati separatamente."
+        },
+        {
+          "question": "Come vengono definite le classi automatiche?",
+          "answer": "La prima classe inizia al valore più piccolo. Il numero di classi desiderato è la radice quadrata del numero di valori, arrotondata all’intero superiore e limitata a 50. L’ampiezza viene arrotondata per eccesso a un multiplo di 0.000001 e si creano solo le classi necessarie. Se i valori sono tutti uguali, vengono riuniti in una sola classe."
+        },
+        {
+          "question": "Che cosa contiene il CSV?",
+          "answer": "Il CSV usa intestazioni in inglese e un punto decimale. Contiene i limiti esatti e la frequenza di ogni classe, anche di quelle vuote o in altre pagine. Una riga indica il numero di valori sotto l’intervallo e un’altra quelli sopra."
+        }
+      ]
+    }
+  },
+  "histogram": {
+    "source": "Valori",
+    "hint": "Separa fino a {samples} numeri con spazi, a capo, virgole o punti e virgola. Usa un punto decimale e fino a {places} cifre decimali.",
+    "mode": "Suddivisione in classi",
+    "auto": "Automatica",
+    "fixed": "Classi fisse",
+    "start": "Inizio",
+    "width": "Ampiezza della classe",
+    "count": "Numero di classi",
+    "generate": "Genera istogramma",
+    "waiting": "Genera un istogramma per visualizzare la distribuzione e le frequenze.",
+    "summary": "Valori: {samples} · Classi: {bins}",
+    "chart": "Istogramma · Frequenza massima: {count}",
+    "below": "Sotto l’intervallo",
+    "above": "Sopra l’intervallo",
+    "table": "Tabella delle frequenze",
+    "interval": "Intervallo",
+    "frequency": "Frequenza",
+    "page": "Pagina {page} di {pages}",
+    "export": "Tabella delle frequenze in CSV",
+    "copyError": "Impossibile copiare il CSV. Seleziona «Scarica» per salvarlo.",
+    "errors": {
+      "textLimit": "Inserisci al massimo {characters} unità di codice UTF-16.",
+      "sampleLimit": "Inserisci al massimo {samples} valori.",
+      "empty": "Inserisci almeno un numero.",
+      "sample": "Il valore {index} deve essere compreso tra −{magnitude} e {magnitude} e avere al massimo {places} cifre decimali.",
+      "start": "Inserisci un inizio compreso tra −{magnitude} e {magnitude}, con al massimo {places} cifre decimali.",
+      "width": "Inserisci un’ampiezza maggiore di zero e non superiore a {magnitude}, con al massimo {places} cifre decimali.",
+      "count": "Inserisci un numero intero da 1 a {bins}."
+    }
+  }
+}

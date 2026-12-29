@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "histogram-generator": {
+      "name": "Gerador de histogramas",
+      "description": "Agrupe números em classes de igual amplitude e veja a frequência de cada intervalo.",
+      "meta": {
+        "title": "Gerador de histogramas com tabela de frequências e exportação CSV",
+        "description": "Cole medições de latência, pontuações ou outros valores para traçar um histograma. Use classes automáticas ou um intervalo fixo e exporte a tabela em CSV.",
+        "keywords": "gerador de histogramas, distribuição de frequências, amplitude de classe, tabela de frequências, distribuição de latência"
+      },
+      "introduction": "Use um histograma para perceber em que intervalos se concentram os tempos de resposta, as notas de um exame ou os dados de um sensor e onde existem lacunas. Mantenha as mesmas classes fixas ao comparar conjuntos de dados.",
+      "usage": [
+        "Cole os números em «Valores» ou selecione «Carregar exemplo» para experimentar com medições de latência.",
+        "Em «Agrupamento em classes», escolha «Automático» ou «Classes fixas». Para classes fixas, indique «Início», «Amplitude da classe» e «Número de classes».",
+        "Selecione «Gerar histograma» e consulte o gráfico, a tabela de frequências e as contagens fora do intervalo.",
+        "Selecione «Copiar» ou «Transferir» para exportar a tabela completa em CSV, ou «Limpar» para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Em que classe fica um valor que coincide com um limite?",
+          "answer": "Cada classe inclui o seu limite inferior. Um valor no limite comum a duas classes fica na classe à direita. Só a última classe inclui também o limite superior. Os valores fora do intervalo fixo são contados à parte."
+        },
+        {
+          "question": "Como são escolhidas as classes automáticas?",
+          "answer": "A primeira classe começa no menor valor. O número de classes pretendido é a raiz quadrada do número de valores, arredondada para cima e limitada a 50. A amplitude é arredondada para cima para um múltiplo de 0.000001 e só são criadas as classes necessárias. Quando todos os valores são iguais, ficam numa única classe."
+        },
+        {
+          "question": "O que inclui o CSV?",
+          "answer": "O CSV usa cabeçalhos em inglês e um ponto decimal. Inclui os limites exatos e a frequência de todas as classes, mesmo as vazias ou noutras páginas. As contagens abaixo e acima do intervalo aparecem em linhas separadas."
+        }
+      ]
+    }
+  },
+  "histogram": {
+    "source": "Valores",
+    "hint": "Separe até {samples} números com espaços, quebras de linha, vírgulas ou pontos e vírgulas. Use um ponto decimal e até {places} casas decimais.",
+    "mode": "Agrupamento em classes",
+    "auto": "Automático",
+    "fixed": "Classes fixas",
+    "start": "Início",
+    "width": "Amplitude da classe",
+    "count": "Número de classes",
+    "generate": "Gerar histograma",
+    "waiting": "Gere um histograma para ver a distribuição e as frequências.",
+    "summary": "Valores: {samples} · Classes: {bins}",
+    "chart": "Histograma · Frequência máxima: {count}",
+    "below": "Abaixo do intervalo",
+    "above": "Acima do intervalo",
+    "table": "Tabela de frequências",
+    "interval": "Intervalo",
+    "frequency": "Frequência",
+    "page": "Página {page} de {pages}",
+    "export": "Tabela de frequências em CSV",
+    "copyError": "Não foi possível copiar o CSV. Selecione «Transferir» para o guardar.",
+    "errors": {
+      "textLimit": "Introduza até {characters} unidades de código UTF-16.",
+      "sampleLimit": "Introduza até {samples} valores.",
+      "empty": "Introduza pelo menos um número.",
+      "sample": "O valor {index} tem de estar entre −{magnitude} e {magnitude} e ter até {places} casas decimais.",
+      "start": "Introduza um início entre −{magnitude} e {magnitude}, com até {places} casas decimais.",
+      "width": "Introduza uma amplitude superior a zero e até {magnitude}, com até {places} casas decimais.",
+      "count": "Introduza um número inteiro entre 1 e {bins}."
+    }
+  }
+}

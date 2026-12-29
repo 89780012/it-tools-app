@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "histogram-generator": {
+      "name": "Histogram Generator",
+      "description": "Group numbers into equal-width bins and see how often values fall in each interval.",
+      "meta": {
+        "title": "Histogram Generator with Frequency Table and CSV Export",
+        "description": "Paste latency readings, scores or other measurements to plot a histogram. Use automatic bins or set a fixed range and export the frequency table as CSV.",
+        "keywords": "histogram generator, frequency distribution, bin width, frequency table, latency distribution"
+      },
+      "introduction": "Use a histogram to spot common ranges and gaps in latency measurements, exam scores or readings from a sensor. Keep the same fixed bins across datasets to compare their distributions.",
+      "usage": [
+        "Paste your numbers into Values, or select Load example to fill in sample latency readings.",
+        "Choose Automatic or Fixed bins in Binning. For fixed bins, enter Start, Bin width and Number of bins.",
+        "Select Generate histogram. Check the chart, frequency table and counts outside the range.",
+        "Select Copy or Download to export the entire table as CSV, or Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "Which bin gets a value exactly on a boundary?",
+          "answer": "Every bin includes its lower bound. When a value sits on a shared boundary it goes into the bin on the right. Only the last bin also includes its upper bound. Values beyond the fixed range are counted separately."
+        },
+        {
+          "question": "How are automatic bins chosen?",
+          "answer": "The bins start at the smallest value. The tool targets the square root of the sample count, rounded up and capped at 50 bins. It rounds the width up to a multiple of 0.000001 and adds only as many bins as needed. Identical values are grouped into one bin."
+        },
+        {
+          "question": "What is included in the CSV?",
+          "answer": "The CSV uses English column headers and a decimal point. It includes the exact bounds and frequency of every bin, including empty bins and those on other table pages, plus separate rows for values below and above the range."
+        }
+      ]
+    }
+  },
+  "histogram": {
+    "source": "Values",
+    "hint": "Separate up to {samples} numbers with spaces, newlines, commas or semicolons. Use a decimal point and up to {places} decimal places.",
+    "mode": "Binning",
+    "auto": "Automatic",
+    "fixed": "Fixed bins",
+    "start": "Start",
+    "width": "Bin width",
+    "count": "Number of bins",
+    "generate": "Generate histogram",
+    "waiting": "Generate a histogram to see the distribution and frequencies.",
+    "summary": "Values: {samples} · Bins: {bins}",
+    "chart": "Histogram · Highest bin count: {count}",
+    "below": "Below range",
+    "above": "Above range",
+    "table": "Frequency table",
+    "interval": "Interval",
+    "frequency": "Count",
+    "page": "Page {page} of {pages}",
+    "export": "Frequency table CSV",
+    "copyError": "Could not copy the CSV. Select Download to save it.",
+    "errors": {
+      "textLimit": "Enter at most {characters} UTF-16 code units.",
+      "sampleLimit": "Enter at most {samples} values.",
+      "empty": "Enter at least one number.",
+      "sample": "Value {index} must be a decimal number between −{magnitude} and {magnitude}, with up to {places} decimal places.",
+      "start": "Enter a start between −{magnitude} and {magnitude}, with up to {places} decimal places.",
+      "width": "Enter a bin width greater than zero and at most {magnitude}, with up to {places} decimal places.",
+      "count": "Enter a whole number from 1 to {bins}."
+    }
+  }
+}
