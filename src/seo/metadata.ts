@@ -55,6 +55,7 @@ const socialPreviewTools = new Set([
   'electricity-cost-calculator',
   'unified-diff-applier',
   'token-bucket-simulator',
+  'cors-response-checker',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

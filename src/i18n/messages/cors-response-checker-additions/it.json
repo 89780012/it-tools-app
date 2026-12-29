@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "Verifica risposte CORS",
+      "description": "Incolla le intestazioni di una risposta HTTP per controllare l’origine richiesta, le credenziali o la risposta al preflight OPTIONS.",
+      "meta": {
+        "title": "Verifica intestazioni CORS e preflight OPTIONS",
+        "description": "Individua gli errori tra origini nelle chiamate API. Controlla nel browser origine consentita, credenziali, stato del preflight, metodi e intestazioni richieste.",
+        "keywords": "verifica CORS, richieste tra origini, intestazioni di risposta, preflight OPTIONS, credenziali Fetch, Access-Control-Allow-Origin"
+      },
+      "introduction": "Quando una pagina chiama un’API su un’altra origine, copia la risposta dal pannello Rete del browser. Esamina separatamente la risposta a OPTIONS e la risposta alla richiesta effettiva per isolare il controllo CORS che non va a buon fine.",
+      "usage": [
+        "Incolla il valore di Origin in Origine della richiesta. Scegli Risposta effettiva o Preflight OPTIONS nel Tipo di risposta. Se la richiesta effettiva usa la modalità include, seleziona Includi credenziali.",
+        "Per il preflight, ricava dalla richiesta OPTIONS il Metodo richiesto e gli eventuali Nomi delle intestazioni richieste. Incolla un blocco in Intestazioni di risposta, iniziando dalla riga di stato per OPTIONS. Seleziona Verifica CORS oppure prova prima Carica esempio.",
+        "Esamina i singoli controlli. Usa Copia o Scarica per conservare il rapporto JSON. Svuota ripristina i campi."
+      ],
+      "faq": [
+        {
+          "question": "Come cambiano i controlli sull’origine con le credenziali?",
+          "answer": "Con Includi credenziali attivo, Access-Control-Allow-Origin deve coincidere esattamente con Origin. Access-Control-Allow-Credentials deve comparire una sola volta con il valore true in minuscolo. L’origine jolly è ammessa per le richieste senza credenziali."
+        },
+        {
+          "question": "Se il preflight passa, passerà anche la risposta effettiva?",
+          "answer": "Il preflight controlla lo stato 2xx, il metodo e i nomi delle intestazioni richieste. Authorization deve essere indicata esplicitamente in Access-Control-Allow-Headers anche in presenza di un jolly. Controlla a parte la risposta effettiva. Da un blocco di intestazioni non si ricavano i reindirizzamenti o gli effetti della cache del preflight."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "Origine della richiesta",
+    "originHint": "Incolla il valore di Origin inviato dal browser, senza la barra finale. È ammesso anche il valore letterale null.",
+    "type": "Tipo di risposta",
+    "actual": "Risposta effettiva",
+    "preflight": "Preflight OPTIONS",
+    "credentials": "Includi credenziali",
+    "credentialsHint": "Seleziona se Fetch usa la modalità include o XMLHttpRequest ha withCredentials attivo.",
+    "method": "Metodo richiesto",
+    "methodHint": "Copia il valore di Access-Control-Request-Method.",
+    "requestHeaders": "Nomi delle intestazioni richieste",
+    "requestHeadersHint": "Copia il valore di Access-Control-Request-Headers, separato da virgole. Lascia vuoto se manca.",
+    "response": "Intestazioni di risposta",
+    "responseHint": "Incolla un blocco di intestazioni. Per OPTIONS, metti in testa la riga di stato, ad esempio HTTP/2 204.",
+    "check": "Verifica CORS",
+    "waiting": "Verifica una risposta per vedere quali requisiti CORS soddisfa.",
+    "success": "Tutti i controlli CORS applicabili sono stati superati.",
+    "failure": "Uno o più controlli CORS non sono stati superati.",
+    "checksLabel": "Dettaglio dei controlli CORS",
+    "passed": "Superato",
+    "failed": "Fallito",
+    "report": "Rapporto JSON",
+    "copyError": "Copia non riuscita. Usa Scarica per salvare il rapporto JSON.",
+    "errors": {
+      "requestLimit": "Questo campo accetta al massimo {limit} unità di codice UTF-16.",
+      "origin": "Inserisci un’origine HTTP o HTTPS serializzata come https://app.example oppure il valore letterale null.",
+      "method": "Inserisci un metodo HTTP, ad esempio PATCH.",
+      "requestHeaders": "Inserisci nomi di intestazioni HTTP separati da virgole.",
+      "requestLine": "Incolla le intestazioni di risposta. La prima riga inserita è una riga di richiesta HTTP.",
+      "statusLine": "Aggiungi all’inizio la riga di stato della risposta al preflight, ad esempio HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin consente l’origine della richiesta.",
+      "originMissing": "Nella risposta manca Access-Control-Allow-Origin.",
+      "originMultiple": "Access-Control-Allow-Origin deve contenere un solo valore. Intestazioni ripetute ed elenchi di origini fanno fallire il controllo.",
+      "originMismatch": "In questo caso Access-Control-Allow-Origin deve coincidere esattamente con l’origine della richiesta.",
+      "originWildcard": "Con le credenziali occorre specificare l’origine in Access-Control-Allow-Origin.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials contiene il valore richiesto true.",
+      "credentialsDenied": "Access-Control-Allow-Credentials deve comparire una sola volta con il valore esatto true.",
+      "statusAllowed": "La risposta al preflight ha un codice di stato 2xx.",
+      "statusDenied": "La risposta al preflight richiede un codice di stato 2xx.",
+      "methodAllowed": "Il metodo è consentito da CORS per impostazione predefinita o da Access-Control-Allow-Methods.",
+      "methodDenied": "Access-Control-Allow-Methods deve consentire il metodo richiesto.",
+      "methodListInvalid": "Access-Control-Allow-Methods contiene un metodo HTTP con formato non valido.",
+      "headersAllowed": "Sono ammessi tutti i nomi delle intestazioni richieste.",
+      "headersDenied": "Le seguenti intestazioni della richiesta non sono tra quelle consentite.",
+      "headerListInvalid": "Access-Control-Allow-Headers contiene un nome di campo HTTP non valido."
+    }
+  }
+}

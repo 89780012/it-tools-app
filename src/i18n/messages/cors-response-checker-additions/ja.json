@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "CORS レスポンスチェッカー",
+      "description": "HTTP レスポンスヘッダーを貼り付け、指定したオリジンや認証情報モード、OPTIONS プリフライトの条件で CORS を確認します。",
+      "meta": {
+        "title": "CORS レスポンスヘッダーと OPTIONS プリフライトの確認",
+        "description": "ブラウザー上で API のクロスオリジンエラーを調べます。許可オリジン、認証情報、プリフライトのステータス、メソッド、リクエストヘッダーを確認できます。",
+        "keywords": "CORS チェック, クロスオリジン, レスポンスヘッダー, OPTIONS プリフライト, Fetch 認証情報, Access-Control-Allow-Origin"
+      },
+      "introduction": "ページが別オリジンの API を呼び出すときは、ブラウザーの開発者ツールにあるネットワークパネルからレスポンスをコピーできます。OPTIONS と実際のリクエストに対するレスポンスを別々に確認して、CORS エラーが発生する箇所を特定します。",
+      "usage": [
+        "Origin の値を「リクエストのオリジン」に貼り付け、「レスポンスの種類」で「実際のレスポンス」または「OPTIONS プリフライト」を選択します。実際のリクエストが include モードの場合は「認証情報を含める」にチェックを入れます。",
+        "プリフライトの場合は OPTIONS リクエストから「要求されたメソッド」と、存在する場合は「要求されたヘッダー名」を入力します。「レスポンスヘッダー」に 1 ブロックを貼り付け、プリフライトのときは先頭にステータス行を置きます。「CORS を確認」で実行できます。最初に「サンプルを読み込む」で試すこともできます。",
+        "項目別の結果を確認し、「コピー」または「ダウンロード」で JSON レポートを保存します。「クリア」で入力を初期化します。"
+      ],
+      "faq": [
+        {
+          "question": "認証情報を含めるとオリジンの確認はどう変わりますか？",
+          "answer": "「認証情報を含める」が有効な場合、Access-Control-Allow-Origin は Origin の値と完全に一致する必要があります。Access-Control-Allow-Credentials は 1 回だけ指定し、値は小文字の true にします。オリジンのワイルドカードは認証情報を含めないリクエストで使えます。"
+        },
+        {
+          "question": "OPTIONS が成功すれば実際のレスポンスも通りますか？",
+          "answer": "プリフライトでは 2xx ステータスと要求されたメソッド、ヘッダー名を確認します。Access-Control-Allow-Headers にワイルドカードがあっても Authorization は明示する必要があります。実際のレスポンスは別に確認してください。貼り付けたヘッダーだけではリダイレクトやプリフライトキャッシュの挙動は分かりません。"
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "リクエストのオリジン",
+    "originHint": "ブラウザーが送信した Origin の値を末尾のスラッシュなしで貼り付けます。文字列 null も使えます。",
+    "type": "レスポンスの種類",
+    "actual": "実際のレスポンス",
+    "preflight": "OPTIONS プリフライト",
+    "credentials": "認証情報を含める",
+    "credentialsHint": "Fetch の認証情報モードが include の場合、または XMLHttpRequest で withCredentials が有効な場合に選択します。",
+    "method": "要求されたメソッド",
+    "methodHint": "Access-Control-Request-Method の値をコピーします。",
+    "requestHeaders": "要求されたヘッダー名",
+    "requestHeadersHint": "Access-Control-Request-Headers の値をカンマ区切りのままコピーします。このヘッダーがない場合は空欄にします。",
+    "response": "レスポンスヘッダー",
+    "responseHint": "ヘッダーを 1 ブロック貼り付けます。プリフライトの場合は先頭に HTTP/2 204 などのステータス行を置きます。",
+    "check": "CORS を確認",
+    "waiting": "レスポンスを確認すると、どの CORS 条件を満たすか表示されます。",
+    "success": "該当する CORS チェックをすべて通過しました。",
+    "failure": "通過しなかった CORS チェックがあります。",
+    "checksLabel": "CORS チェックの内訳",
+    "passed": "通過",
+    "failed": "失敗",
+    "report": "JSON レポート",
+    "copyError": "コピーできませんでした。「ダウンロード」で JSON レポートを保存してください。",
+    "errors": {
+      "requestLimit": "このリクエスト項目には UTF-16 コード単位で {limit} まで入力できます。",
+      "origin": "https://app.example のようにシリアライズされた HTTP または HTTPS のオリジンか、文字列 null を入力してください。",
+      "method": "PATCH などの HTTP メソッドを 1 つ入力してください。",
+      "requestHeaders": "カンマで区切った HTTP ヘッダー名を入力してください。",
+      "requestLine": "レスポンスヘッダーを貼り付けてください。現在の入力の先頭行は HTTP リクエスト行です。",
+      "statusLine": "HTTP/2 204 などのプリフライトのステータス行を先頭に追加してください。"
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin がリクエストのオリジンを許可しています。",
+      "originMissing": "レスポンスに Access-Control-Allow-Origin がありません。",
+      "originMultiple": "Access-Control-Allow-Origin の値は 1 つにしてください。ヘッダーの重複やオリジンの列挙はエラーになります。",
+      "originMismatch": "このリクエストでは Access-Control-Allow-Origin がリクエストのオリジンと完全に一致する必要があります。",
+      "originWildcard": "認証情報を含める場合は、Access-Control-Allow-Origin にオリジンを明示する必要があります。",
+      "credentialsAllowed": "Access-Control-Allow-Credentials に必要な値 true が設定されています。",
+      "credentialsDenied": "Access-Control-Allow-Credentials を 1 回指定し、値を正確に true にしてください。",
+      "statusAllowed": "プリフライトのステータスは 2xx です。",
+      "statusDenied": "プリフライトには 2xx ステータスが必要です。",
+      "methodAllowed": "メソッドは CORS セーフリストに含まれるか、Access-Control-Allow-Methods で許可されています。",
+      "methodDenied": "Access-Control-Allow-Methods で要求されたメソッドを許可する必要があります。",
+      "methodListInvalid": "Access-Control-Allow-Methods に無効な形式の HTTP メソッドが含まれています。",
+      "headersAllowed": "要求されたヘッダー名はすべて許可されています。",
+      "headersDenied": "次のリクエストヘッダーは許可されていません。",
+      "headerListInvalid": "Access-Control-Allow-Headers に無効な HTTP ヘッダー名が含まれています。"
+    }
+  }
+}

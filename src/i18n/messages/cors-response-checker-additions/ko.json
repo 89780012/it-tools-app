@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "CORS 응답 검사기",
+      "description": "HTTP 응답 헤더를 붙여넣고 요청 출처, 인증 정보 모드, OPTIONS 사전 요청 조건에 맞는지 확인합니다.",
+      "meta": {
+        "title": "CORS 응답 헤더 및 OPTIONS 사전 요청 검사기",
+        "description": "브라우저에서 교차 출처 API 호출 오류를 진단합니다. 허용 출처와 인증 정보, 사전 요청 상태 코드, 메서드와 헤더를 검사하세요.",
+        "keywords": "CORS 검사, 교차 출처 요청, HTTP 응답 헤더, OPTIONS 사전 요청, Fetch 인증 정보, Access-Control-Allow-Origin"
+      },
+      "introduction": "웹 페이지가 다른 출처의 API를 호출할 때 개발자 도구의 네트워크 탭에서 응답을 복사할 수 있습니다. OPTIONS 사전 요청에 대한 응답과 실제 요청에 대한 응답을 각각 검사하면 어느 단계에서 CORS 오류가 발생하는지 파악할 수 있습니다.",
+      "usage": [
+        "Origin 값을 ‘요청 출처’에 붙여넣고 ‘응답 유형’에서 ‘실제 응답’ 또는 ‘OPTIONS 사전 요청 응답’을 선택합니다. 실제 요청에 include 모드를 사용하면 ‘인증 정보 포함’을 선택합니다.",
+        "사전 요청을 검사할 때는 OPTIONS 요청의 ‘요청 메서드’와 필요한 경우 ‘요청 헤더 이름’을 입력합니다. ‘응답 헤더’에 헤더 블록 하나를 붙여넣고 사전 요청 응답은 첫 줄에 상태 줄을 넣습니다. ‘CORS 검사’를 누르거나 ‘예제 불러오기’로 먼저 시험해 보세요.",
+        "항목별 결과를 확인한 뒤 ‘복사’ 또는 ‘다운로드’로 JSON 보고서를 저장합니다. ‘비우기’를 누르면 입력 양식이 초기화됩니다."
+      ],
+      "faq": [
+        {
+          "question": "인증 정보를 포함하면 출처 검사 조건이 어떻게 바뀌나요?",
+          "answer": "‘인증 정보 포함’을 선택하면 Access-Control-Allow-Origin이 Origin 값과 정확히 일치해야 합니다. Access-Control-Allow-Credentials는 한 번만 있어야 하며 값은 소문자 true여야 합니다. 출처 와일드카드는 인증 정보를 포함하지 않는 요청에서 허용됩니다."
+        },
+        {
+          "question": "OPTIONS 응답이 통과하면 실제 응답도 통과하나요?",
+          "answer": "사전 요청 검사는 2xx 상태와 요청 메서드, 헤더 이름을 확인합니다. Access-Control-Allow-Headers에 와일드카드가 있더라도 Authorization은 명시해야 합니다. 실제 응답은 별도로 검사하세요. 붙여넣은 헤더만으로는 리디렉션이나 사전 요청 캐시의 영향을 확인할 수 없습니다."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "요청 출처",
+    "originHint": "브라우저가 보낸 Origin 값을 끝에 슬래시 없이 붙여넣으세요. 문자열 null도 입력할 수 있습니다.",
+    "type": "응답 유형",
+    "actual": "실제 응답",
+    "preflight": "OPTIONS 사전 요청 응답",
+    "credentials": "인증 정보 포함",
+    "credentialsHint": "Fetch의 인증 정보 모드가 include이거나 XMLHttpRequest에서 withCredentials가 켜져 있으면 선택하세요.",
+    "method": "요청 메서드",
+    "methodHint": "Access-Control-Request-Method 값을 복사하세요.",
+    "requestHeaders": "요청 헤더 이름",
+    "requestHeadersHint": "쉼표로 구분된 Access-Control-Request-Headers 값을 복사하세요. 해당 헤더가 없으면 비워 두세요.",
+    "response": "응답 헤더",
+    "responseHint": "헤더 블록을 하나 붙여넣으세요. 사전 요청 응답은 HTTP/2 204와 같은 상태 줄로 시작해야 합니다.",
+    "check": "CORS 검사",
+    "waiting": "응답을 검사하면 어떤 CORS 요구 사항을 충족하는지 표시됩니다.",
+    "success": "해당하는 CORS 검사를 모두 통과했습니다.",
+    "failure": "통과하지 못한 CORS 검사 항목이 있습니다.",
+    "checksLabel": "CORS 검사 세부 결과",
+    "passed": "통과",
+    "failed": "실패",
+    "report": "JSON 보고서",
+    "copyError": "복사하지 못했습니다. ‘다운로드’로 JSON 보고서를 저장하세요.",
+    "errors": {
+      "requestLimit": "이 요청 필드는 UTF-16 코드 단위로 최대 {limit}개까지 입력할 수 있습니다.",
+      "origin": "https://app.example처럼 직렬화된 HTTP 또는 HTTPS 출처나 문자열 null을 입력하세요.",
+      "method": "PATCH와 같은 HTTP 메서드를 하나 입력하세요.",
+      "requestHeaders": "HTTP 헤더 이름을 쉼표로 구분해 입력하세요.",
+      "requestLine": "응답 헤더를 붙여넣으세요. 현재 입력의 첫 줄은 HTTP 요청 줄입니다.",
+      "statusLine": "HTTP/2 204와 같은 사전 요청 응답의 상태 줄을 맨 앞에 추가하세요."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin에서 요청 출처를 허용합니다.",
+      "originMissing": "응답에 Access-Control-Allow-Origin이 없습니다.",
+      "originMultiple": "Access-Control-Allow-Origin에는 값 하나만 사용할 수 있습니다. 헤더를 반복하거나 출처 목록을 넣으면 검사에 실패합니다.",
+      "originMismatch": "이 요청의 Access-Control-Allow-Origin은 요청 출처와 정확히 일치해야 합니다.",
+      "originWildcard": "인증 정보를 포함하는 요청은 Access-Control-Allow-Origin에 출처를 명시해야 합니다.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials 값이 요구 사항에 맞게 true로 설정되어 있습니다.",
+      "credentialsDenied": "Access-Control-Allow-Credentials는 값이 정확히 true인 헤더 하나여야 합니다.",
+      "statusAllowed": "사전 요청에 대한 응답의 상태 코드가 2xx입니다.",
+      "statusDenied": "사전 요청에 대한 응답에는 2xx 상태 코드가 필요합니다.",
+      "methodAllowed": "메서드가 CORS 안전 목록에 속하거나 Access-Control-Allow-Methods에서 허용됩니다.",
+      "methodDenied": "Access-Control-Allow-Methods에서 이 요청 메서드를 허용해야 합니다.",
+      "methodListInvalid": "Access-Control-Allow-Methods에 형식이 잘못된 HTTP 메서드가 있습니다.",
+      "headersAllowed": "요청된 헤더 이름이 모두 허용됩니다.",
+      "headersDenied": "다음 요청 헤더는 허용 목록에 없습니다.",
+      "headerListInvalid": "Access-Control-Allow-Headers에 올바르지 않은 HTTP 헤더 이름이 있습니다."
+    }
+  }
+}

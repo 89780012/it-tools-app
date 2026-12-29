@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "فاحص استجابات CORS",
+      "description": "ألصق ترويسات استجابة HTTP للتحقق من السماح بأصل الطلب وبيانات الاعتماد أو لفحص استجابة طلب OPTIONS التمهيدي.",
+      "meta": {
+        "title": "فحص ترويسات CORS واستجابات OPTIONS التمهيدية",
+        "description": "شخّص أخطاء طلبات API عبر الأصول من متصفحك. افحص الأصل المسموح به وبيانات الاعتماد ورمز حالة الطلب التمهيدي وطرق الطلب وترويساته.",
+        "keywords": "فحص CORS, مشاركة الموارد عبر الأصول, ترويسات استجابة HTTP, طلب OPTIONS تمهيدي, بيانات اعتماد Fetch, Access-Control-Allow-Origin"
+      },
+      "introduction": "عندما تستدعي صفحة واجهة API على أصل مختلف، انسخ الاستجابة من لوحة الشبكة في أدوات المطوّر. افحص استجابة OPTIONS واستجابة الطلب الفعلي كلًا على حدة لتحديد المرحلة التي أعاقت فيها قواعد CORS مشاركة الاستجابة.",
+      "usage": [
+        "ألصق قيمة Origin في حقل «أصل الطلب». اختر «الاستجابة الفعلية» أو «استجابة OPTIONS التمهيدية» من «نوع الاستجابة». فعّل «تضمين بيانات الاعتماد» إذا كان الطلب الفعلي يستخدم وضع include.",
+        "عند فحص الطلب التمهيدي، خذ «الطريقة المطلوبة» و«أسماء الترويسات المطلوبة» إن وُجدت من طلب OPTIONS. ألصق كتلة واحدة في «ترويسات الاستجابة»، وابدأ بسطر الحالة في الاستجابة التمهيدية. اضغط «فحص CORS» أو جرّب «تحميل مثال» أولًا.",
+        "راجع نتيجة كل فحص. استخدم «نسخ» أو «تنزيل» لحفظ تقرير JSON، واضغط «مسح» لإعادة ضبط الحقول."
+      ],
+      "faq": [
+        {
+          "question": "كيف يؤثر تضمين بيانات الاعتماد في فحص الأصل؟",
+          "answer": "عند تفعيل «تضمين بيانات الاعتماد»، يجب أن تطابق قيمة Access-Control-Allow-Origin قيمة Origin تمامًا، ويجب إدراج Access-Control-Allow-Credentials مرة واحدة بالقيمة true بأحرف صغيرة. يُقبل رمز البدل للأصل في الطلبات التي لا تتضمن بيانات اعتماد."
+        },
+        {
+          "question": "هل يضمن نجاح فحص OPTIONS اجتياز الاستجابة الفعلية للفحص؟",
+          "answer": "يفحص الطلب التمهيدي رمز الحالة 2xx والطريقة وأسماء الترويسات المطلوبة. يجب ذكر Authorization صراحةً في Access-Control-Allow-Headers حتى مع وجود رمز بدل. افحص الاستجابة الفعلية على حدة. الترويسات الملصقة وحدها لا تكشف عمليات إعادة التوجيه أو أثر ذاكرة الطلبات التمهيدية المؤقتة."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "أصل الطلب",
+    "originHint": "ألصق قيمة Origin التي أرسلها المتصفح بلا شرطة مائلة في النهاية. تُقبل أيضًا القيمة الحرفية null.",
+    "type": "نوع الاستجابة",
+    "actual": "الاستجابة الفعلية",
+    "preflight": "استجابة OPTIONS التمهيدية",
+    "credentials": "تضمين بيانات الاعتماد",
+    "credentialsHint": "فعّل الخيار إذا كان وضع بيانات الاعتماد في Fetch هو include أو كان withCredentials مفعّلًا في XMLHttpRequest.",
+    "method": "الطريقة المطلوبة",
+    "methodHint": "انسخ قيمة Access-Control-Request-Method.",
+    "requestHeaders": "أسماء الترويسات المطلوبة",
+    "requestHeadersHint": "انسخ قيمة Access-Control-Request-Headers المفصولة بفواصل. اترك الحقل فارغًا عند غياب الترويسة.",
+    "response": "ترويسات الاستجابة",
+    "responseHint": "ألصق كتلة ترويسات واحدة. للاستجابة التمهيدية ضع سطر الحالة أولًا، مثل HTTP/2 204.",
+    "check": "فحص CORS",
+    "waiting": "افحص الاستجابة لمعرفة متطلبات CORS التي تستوفيها.",
+    "success": "اجتازت الاستجابة جميع فحوص CORS المنطبقة.",
+    "failure": "أخفقت الاستجابة في فحص واحد أو أكثر من فحوص CORS.",
+    "checksLabel": "تفاصيل فحوص CORS",
+    "passed": "نجح",
+    "failed": "أخفق",
+    "report": "تقرير JSON",
+    "copyError": "تعذّر النسخ. استخدم «تنزيل» لحفظ تقرير JSON.",
+    "errors": {
+      "requestLimit": "يقبل حقل الطلب هذا حتى {limit} وحدة ترميز UTF-16.",
+      "origin": "أدخل القيمة المتسلسلة لأصل HTTP أو HTTPS مثل https://app.example، أو القيمة الحرفية null.",
+      "method": "أدخل طريقة HTTP واحدة، مثل PATCH.",
+      "requestHeaders": "أدخل أسماء ترويسات HTTP مفصولة بفواصل.",
+      "requestLine": "ألصق ترويسات استجابة. السطر الأول المدخَل هو سطر طلب HTTP.",
+      "statusLine": "أضف سطر حالة الاستجابة التمهيدية في البداية، مثل HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "تسمح Access-Control-Allow-Origin بأصل الطلب.",
+      "originMissing": "تفتقر الاستجابة إلى ترويسة Access-Control-Allow-Origin.",
+      "originMultiple": "يجب أن تحتوي Access-Control-Allow-Origin على قيمة واحدة. تكرار الترويسة أو سرد عدة أصول يؤدي إلى إخفاق الفحص.",
+      "originMismatch": "يجب أن تطابق Access-Control-Allow-Origin أصل الطلب تمامًا في هذه الحالة.",
+      "originWildcard": "تتطلب الطلبات التي تتضمن بيانات اعتماد تحديد الأصل صراحةً في Access-Control-Allow-Origin.",
+      "credentialsAllowed": "تحتوي Access-Control-Allow-Credentials على القيمة المطلوبة true.",
+      "credentialsDenied": "يجب إدراج Access-Control-Allow-Credentials مرة واحدة بالقيمة المطابقة تمامًا لـ true.",
+      "statusAllowed": "رمز حالة الاستجابة التمهيدية من فئة 2xx.",
+      "statusDenied": "تحتاج الاستجابة التمهيدية إلى رمز حالة من فئة 2xx.",
+      "methodAllowed": "طريقة الطلب من الطرق الآمنة في CORS أو تسمح بها Access-Control-Allow-Methods.",
+      "methodDenied": "يجب أن تسمح Access-Control-Allow-Methods بالطريقة المطلوبة.",
+      "methodListInvalid": "تحتوي Access-Control-Allow-Methods على طريقة HTTP بصيغة غير صالحة.",
+      "headersAllowed": "جميع أسماء الترويسات المطلوبة مسموح بها.",
+      "headersDenied": "ترويسات الطلب التالية غير مدرجة ضمن الترويسات المسموح بها.",
+      "headerListInvalid": "تحتوي Access-Control-Allow-Headers على اسم ترويسة HTTP غير صالح."
+    }
+  }
+}

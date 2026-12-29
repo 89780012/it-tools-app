@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "CORS-Antwort prüfen",
+      "description": "Prüfe eingefügte HTTP-Antwortheader für einen bestimmten Ursprung, den Anmeldedatenmodus und einen OPTIONS-Preflight.",
+      "meta": {
+        "title": "CORS-Antwortheader und OPTIONS-Preflight prüfen",
+        "description": "Untersuche ursprungsübergreifende API-Aufrufe im Browser. Prüfe den erlaubten Ursprung, Anmeldedaten, den Preflight-Statuscode sowie Methoden und Anfrageheader.",
+        "keywords": "CORS prüfen, ursprungsübergreifende Anfrage, Antwortheader, OPTIONS-Preflight, Anmeldedaten, Access-Control-Allow-Origin"
+      },
+      "introduction": "Wenn deine Webseite eine API unter einem anderen Ursprung aufruft, kopiere die Antwort aus dem Netzwerk-Tab der Entwicklertools. Prüfe die OPTIONS-Antwort und die Antwort auf die eigentliche Anfrage einzeln, um die Ursache eines CORS-Fehlers einzugrenzen.",
+      "usage": [
+        "Füge den Wert von Origin in Anfrageursprung ein. Wähle unter Antworttyp Eigentliche Antwort oder OPTIONS-Preflight. Aktiviere Anmeldedaten einbeziehen, wenn die eigentliche Anfrage den Modus include verwendet.",
+        "Übernimm beim Preflight die Werte aus der OPTIONS-Anfrage in Angefragte Methode und gegebenenfalls Angefragte Headernamen. Füge einen Block in Antwortheader ein, beim Preflight mit vorangestellter Statuszeile. Klicke auf CORS prüfen oder probiere zuerst Beispiel laden.",
+        "Kontrolliere die Ergebnisse. Mit Kopieren oder Herunterladen sicherst du den JSON-Bericht. Leeren setzt das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Was ändert sich bei einer Anfrage mit Anmeldedaten?",
+          "answer": "Bei aktivierter Option Anmeldedaten einbeziehen muss Access-Control-Allow-Origin genau dem Origin-Wert entsprechen. Access-Control-Allow-Credentials muss genau einmal mit dem kleingeschriebenen Wert true vorkommen. Der Platzhalter für den Ursprung gilt für Anfragen ohne Anmeldedaten."
+        },
+        {
+          "question": "Ist nach einem erfolgreichen Preflight auch die eigentliche Antwort freigegeben?",
+          "answer": "Der Preflight prüft den 2xx-Statuscode, die Methode und die angefragten Headernamen. Authorization muss in Access-Control-Allow-Headers auch bei vorhandenem Platzhalter ausdrücklich aufgeführt sein. Prüfe die eigentliche Antwort separat. Umleitungen und Auswirkungen des Preflight-Caches sind aus einem eingefügten Headerblock nicht ersichtlich."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "Anfrageursprung",
+    "originHint": "Füge den Origin-Wert des Browsers ohne abschließenden Schrägstrich ein. Der literale Wert null ist ebenfalls zulässig.",
+    "type": "Antworttyp",
+    "actual": "Eigentliche Antwort",
+    "preflight": "OPTIONS-Preflight",
+    "credentials": "Anmeldedaten einbeziehen",
+    "credentialsHint": "Aktiviere dies, wenn Fetch den Modus include nutzt oder in XMLHttpRequest withCredentials gesetzt ist.",
+    "method": "Angefragte Methode",
+    "methodHint": "Kopiere den Wert von Access-Control-Request-Method.",
+    "requestHeaders": "Angefragte Headernamen",
+    "requestHeadersHint": "Kopiere den kommagetrennten Wert von Access-Control-Request-Headers. Fehlt der Header, lass das Feld leer.",
+    "response": "Antwortheader",
+    "responseHint": "Füge einen Headerblock ein. Beim Preflight steht die Statuszeile am Anfang, etwa HTTP/2 204.",
+    "check": "CORS prüfen",
+    "waiting": "Prüfe eine Antwort, um zu sehen, welche CORS-Anforderungen sie erfüllt.",
+    "success": "Alle zutreffenden CORS-Prüfungen sind bestanden.",
+    "failure": "Mindestens eine CORS-Prüfung ist fehlgeschlagen.",
+    "checksLabel": "Einzelne CORS-Prüfungen",
+    "passed": "Bestanden",
+    "failed": "Fehlgeschlagen",
+    "report": "JSON-Bericht",
+    "copyError": "Kopieren fehlgeschlagen. Speichere den JSON-Bericht mit Herunterladen.",
+    "errors": {
+      "requestLimit": "Dieses Feld darf höchstens {limit} UTF-16-Codeeinheiten enthalten.",
+      "origin": "Gib einen serialisierten HTTP- oder HTTPS-Ursprung wie https://app.example oder den literalen Wert null ein.",
+      "method": "Gib eine HTTP-Methode ein, etwa PATCH.",
+      "requestHeaders": "Gib HTTP-Headernamen mit Kommas als Trennzeichen ein.",
+      "requestLine": "Füge einen Antwortheaderblock ein. Die erste Zeile der Eingabe ist eine HTTP-Anfragezeile.",
+      "statusLine": "Stelle die Statuszeile der Preflight-Antwort voran, etwa HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin lässt den Anfrageursprung zu.",
+      "originMissing": "In der Antwort fehlt Access-Control-Allow-Origin.",
+      "originMultiple": "Access-Control-Allow-Origin muss genau einen Wert enthalten. Wiederholte Header und Listen von Ursprüngen führen zum Fehlschlag.",
+      "originMismatch": "Access-Control-Allow-Origin muss hier exakt dem Anfrageursprung entsprechen.",
+      "originWildcard": "Für Anfragen mit Anmeldedaten muss Access-Control-Allow-Origin den Ursprung ausdrücklich angeben.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials hat den erforderlichen Wert true.",
+      "credentialsDenied": "Access-Control-Allow-Credentials muss genau einmal mit dem Wert true vorkommen.",
+      "statusAllowed": "Die Preflight-Antwort hat einen 2xx-Statuscode.",
+      "statusDenied": "Die Preflight-Antwort braucht einen 2xx-Statuscode.",
+      "methodAllowed": "CORS erlaubt die Methode standardmäßig oder Access-Control-Allow-Methods gibt sie frei.",
+      "methodDenied": "Access-Control-Allow-Methods muss die angefragte Methode freigeben.",
+      "methodListInvalid": "Access-Control-Allow-Methods enthält eine ungültige HTTP-Methode.",
+      "headersAllowed": "Alle angefragten Headernamen sind erlaubt.",
+      "headersDenied": "Für die folgenden Anfrageheader fehlt die Freigabe.",
+      "headerListInvalid": "Access-Control-Allow-Headers enthält einen ungültigen HTTP-Headernamen."
+    }
+  }
+}

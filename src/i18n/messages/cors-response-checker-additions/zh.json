@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "CORS 响应检查器",
+      "description": "粘贴 HTTP 响应头，按请求来源和凭据模式检查跨域响应，也可检查 OPTIONS 预检。",
+      "meta": {
+        "title": "CORS 跨域响应头与 OPTIONS 预检检查器",
+        "description": "在浏览器本地排查接口跨域错误。检查粘贴的响应是否允许指定来源和凭据，并核对预检状态码、方法和请求头。",
+        "keywords": "CORS 检查, 跨域错误, 跨源资源共享, OPTIONS 预检, HTTP 响应头, Access-Control-Allow-Origin"
+      },
+      "introduction": "网页调用不同源的 API 时，可从浏览器开发者工具的网络面板复制响应。分别检查 OPTIONS 预检响应和实际请求的响应，就能定位是哪一步的跨域检查失败。",
+      "usage": [
+        "把请求的 Origin 值粘贴到「请求来源」，在「响应类型」选择「实际响应」或「OPTIONS 预检」。实际请求的凭据模式为 include 时，勾选「包含凭据」。",
+        "检查预检时，从 OPTIONS 请求填写「请求方法」和「请求头名称」，请求头名单可留空。把一段响应头粘贴到「响应头」，预检响应首行需包含 HTTP 状态。点击「检查 CORS」，也可以先「载入示例」。",
+        "查看各项检查结果，通过「复制」或「下载」保存 JSON 报告。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "携带凭据时如何匹配来源？",
+          "answer": "勾选「包含凭据」后，Access-Control-Allow-Origin 必须与 Origin 值完全一致，Access-Control-Allow-Credentials 必须恰好出现一次，值为小写 true。通配来源适用于不含凭据的请求。"
+        },
+        {
+          "question": "OPTIONS 预检通过后，还需要检查实际响应吗？",
+          "answer": "需要。预检核对 2xx 状态码、请求方法及请求头。即使 Access-Control-Allow-Headers 包含通配符，也必须显式列出 Authorization。应单独检查实际响应。响应文本也无法反映浏览器经历的重定向或预检缓存。"
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "请求来源",
+    "originHint": "粘贴浏览器发送的 Origin 值，末尾不要加斜杠。也接受字面值 null。",
+    "type": "响应类型",
+    "actual": "实际响应",
+    "preflight": "OPTIONS 预检",
+    "credentials": "包含凭据",
+    "credentialsHint": "Fetch 凭据模式为 include，或 XMLHttpRequest 启用 withCredentials 时勾选。",
+    "method": "请求方法",
+    "methodHint": "复制 Access-Control-Request-Method 的值。",
+    "requestHeaders": "请求头名称",
+    "requestHeadersHint": "复制 Access-Control-Request-Headers 的逗号分隔值。没有该请求头时留空。",
+    "response": "响应头",
+    "responseHint": "粘贴一段响应头。检查预检时，首行应为状态行，例如 HTTP/2 204。",
+    "check": "检查 CORS",
+    "waiting": "检查响应后，这里会显示各项 CORS 规则的结果。",
+    "success": "适用的 CORS 检查全部通过。",
+    "failure": "至少一项 CORS 检查未通过。",
+    "checksLabel": "CORS 检查明细",
+    "passed": "通过",
+    "failed": "未通过",
+    "report": "JSON 报告",
+    "copyError": "复制失败。可用「下载」保存 JSON 报告。",
+    "errors": {
+      "requestLimit": "此请求字段最多接受 {limit} 个 UTF-16 代码单元。",
+      "origin": "请输入浏览器序列化后的 HTTP 或 HTTPS 来源，如 https://app.example，或输入字面值 null。",
+      "method": "请输入一个 HTTP 方法，例如 PATCH。",
+      "requestHeaders": "请输入用逗号分隔的 HTTP 请求头名称。",
+      "requestLine": "请粘贴响应头。当前输入的首行是 HTTP 请求行。",
+      "statusLine": "请在首行补上预检响应的状态行，例如 HTTP/2 204。"
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin 允许此请求来源。",
+      "originMissing": "响应缺少 Access-Control-Allow-Origin。",
+      "originMultiple": "Access-Control-Allow-Origin 只能有一个值。重复的响应头和来源列表会导致检查失败。",
+      "originMismatch": "此处的 Access-Control-Allow-Origin 必须与请求来源完全一致。",
+      "originWildcard": "包含凭据的请求需要 Access-Control-Allow-Origin 明确指定来源。",
+      "credentialsAllowed": "Access-Control-Allow-Credentials 的值符合要求，为 true。",
+      "credentialsDenied": "Access-Control-Allow-Credentials 必须恰好出现一次，且值为小写 true。",
+      "statusAllowed": "预检响应状态码为 2xx。",
+      "statusDenied": "预检响应需要 2xx 状态码。",
+      "methodAllowed": "请求方法在 CORS 安全列表中，或已获 Access-Control-Allow-Methods 允许。",
+      "methodDenied": "此请求方法需要由 Access-Control-Allow-Methods 放行。",
+      "methodListInvalid": "Access-Control-Allow-Methods 中有格式无效的 HTTP 方法。",
+      "headersAllowed": "所有请求头名称均获允许。",
+      "headersDenied": "以下请求头未获允许。",
+      "headerListInvalid": "Access-Control-Allow-Headers 中有格式无效的 HTTP 头字段名称。"
+    }
+  }
+}

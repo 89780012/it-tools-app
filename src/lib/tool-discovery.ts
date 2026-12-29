@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'cors-response-checker': 'CORS cross origin cross-origin Fetch OPTIONS preflight ACAO Access-Control-Allow-Origin Access-Control-Allow-Credentials 跨域请求 跨源资源共享 预检响应 跨域错误',
   'token-bucket-simulator': 'token bucket rate limiting simulate API traffic request burst quota refill 令牌桶 限流模拟 接口限流 突发流量 令牌补充',
   'electricity-cost-calculator': 'power bill energy usage kilowatt hours watts to kwh appliance electricity cost 用电成本 家电耗电 电量电费 度电',
   'unified-diff-applier': 'apply git patch text apply unified diff patch file merge changes 补丁应用 应用补丁 合并差异 文本打补丁',
@@ -267,6 +268,7 @@ const workflows = [
   ['mailto-link-builder', 'url-parser', 'url-encoder-decoder', 'idn-converter', 'string-escape'],
   ['exponential-backoff-calculator', 'retry-after-calculator', 'http-header-parser', 'sla-availability-calculator'],
   ['token-bucket-simulator', 'exponential-backoff-calculator', 'retry-after-calculator', 'http-access-log-analyzer'],
+  ['cors-response-checker', 'http-header-parser', 'content-type-parser', 'curl-converter'],
   ['retry-after-calculator', 'http-header-parser', 'curl-converter', 'time-converter', 'cache-control-analyzer'],
   ['transfer-time-calculator', 'number-base-converter', 'file-hash', 'image-compressor'],
   ['bandwidth-delay-product-calculator', 'transfer-time-calculator', 'har-analyzer'],

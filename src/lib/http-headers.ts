@@ -41,6 +41,19 @@ const version = "HTTP/(?:1\\.[01]|[23](?:\\.0)?)";
 const responseLine = new RegExp(`^${version} [1-5][0-9]{2}(?: [^\\r\\n]*)?$`);
 const requestLine = new RegExp(`^([^ ]+) ([^\\x00-\\x20\\x7f]+) ${version}$`);
 
+export function isHttpToken(value: string): boolean {
+  return token.test(value);
+}
+
+export function trimHttpWhitespace(value: string): string {
+  // Scan each edge once, even when an internal whitespace run is very long.
+  let from = 0;
+  let to = value.length;
+  while (from < to && (value[from] === " " || value[from] === "\t")) from++;
+  while (to > from && (value[to - 1] === " " || value[to - 1] === "\t")) to--;
+  return value.slice(from, to);
+}
+
 /** Parse a single pasted header block, without interpreting field semantics. */
 export function parseHttpHeaders(input: string): ParsedHttpHeaders {
   if (input.length > HTTP_HEADERS_MAX_INPUT)
@@ -65,26 +78,20 @@ export function parseHttpHeaders(input: string): ParsedHttpHeaders {
     if (/^[ \t]/.test(text)) throw new HttpHeadersError("folded", line);
     if (i === 0) {
       const request = text.match(requestLine);
-      if (responseLine.test(text) || (request && token.test(request[1]))) {
+      if (responseLine.test(text) || (request && isHttpToken(request[1]))) {
         startLine = text;
         continue;
       }
     }
     const colon = text.indexOf(":");
     const name = text.slice(0, colon);
-    if (colon <= 0 || !token.test(name))
+    if (colon <= 0 || !isHttpToken(name))
       throw new HttpHeadersError("syntax", line);
     if (headers.length === HTTP_HEADERS_MAX_FIELDS)
       throw new HttpHeadersError("fieldLimit", line);
-    // Scan the edges once; a trailing-whitespace regex can backtrack
-    // quadratically on a long internal whitespace run followed by text.
-    let from = colon + 1;
-    let to = text.length;
-    while (from < to && (text[from] === " " || text[from] === "\t")) from++;
-    while (to > from && (text[to - 1] === " " || text[to - 1] === "\t")) to--;
     headers.push({
       name,
-      value: text.slice(from, to),
+      value: trimHttpWhitespace(text.slice(colon + 1)),
     });
     names.add(name.toLowerCase());
   }

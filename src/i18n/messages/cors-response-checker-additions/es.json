@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "Comprobador de respuestas CORS",
+      "description": "Pega los encabezados HTTP de una respuesta para comprobar un origen concreto, las credenciales o la verificación previa con OPTIONS.",
+      "meta": {
+        "title": "Comprobador de encabezados CORS y solicitudes previas OPTIONS",
+        "description": "Diagnostica errores de origen cruzado en tu API desde el navegador. Comprueba el origen permitido, las credenciales, el estado, los métodos y los encabezados de la solicitud previa.",
+        "keywords": "comprobar CORS, origen cruzado, encabezados de respuesta, solicitud previa OPTIONS, credenciales Fetch, Access-Control-Allow-Origin"
+      },
+      "introduction": "Si una página llama a una API en otro origen, copia la respuesta desde el panel Red del navegador. Revisar por separado la respuesta a OPTIONS y la respuesta a la solicitud principal permite localizar el paso que falla.",
+      "usage": [
+        "Pega el valor de Origin en Origen de la solicitud y elige Respuesta principal o Verificación previa OPTIONS en Tipo de respuesta. Marca Incluir credenciales si la solicitud principal usa el modo include.",
+        "Para OPTIONS, completa Método solicitado y, si corresponde, Nombres de encabezado solicitados a partir de esa petición. Pega un bloque en Encabezados de respuesta y coloca la línea de estado al principio si es una respuesta a OPTIONS. Pulsa Comprobar CORS o usa primero Cargar ejemplo.",
+        "Revisa cada comprobación. Usa Copiar o Descargar para guardar el informe JSON y Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo afectan las credenciales a la comprobación del origen?",
+          "answer": "Con Incluir credenciales activado, Access-Control-Allow-Origin debe coincidir exactamente con Origin y Access-Control-Allow-Credentials debe aparecer una sola vez con el valor true en minúsculas. Se admite un origen comodín en solicitudes sin credenciales."
+        },
+        {
+          "question": "Si OPTIONS pasa, ¿también pasará la respuesta principal?",
+          "answer": "La verificación previa comprueba el estado 2xx, el método y los nombres de encabezado solicitados. Authorization debe figurar expresamente en Access-Control-Allow-Headers aunque haya un comodín. Comprueba aparte la respuesta principal. El texto pegado no permite saber si hubo redirecciones o si se usó la caché de preflight."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "Origen de la solicitud",
+    "originHint": "Pega el valor de Origin que envió el navegador, sin barra final. También se admite el valor literal null.",
+    "type": "Tipo de respuesta",
+    "actual": "Respuesta principal",
+    "preflight": "Verificación previa OPTIONS",
+    "credentials": "Incluir credenciales",
+    "credentialsHint": "Marca esta opción cuando Fetch use el modo include o XMLHttpRequest tenga withCredentials activado.",
+    "method": "Método solicitado",
+    "methodHint": "Copia el valor de Access-Control-Request-Method.",
+    "requestHeaders": "Nombres de encabezado solicitados",
+    "requestHeadersHint": "Copia el valor de Access-Control-Request-Headers, separado por comas. Si no aparece, deja el campo en blanco.",
+    "response": "Encabezados de respuesta",
+    "responseHint": "Pega un bloque de encabezados. Para OPTIONS, pon primero la línea de estado, por ejemplo HTTP/2 204.",
+    "check": "Comprobar CORS",
+    "waiting": "Comprueba una respuesta para ver qué requisitos de CORS cumple.",
+    "success": "La respuesta supera todas las comprobaciones de CORS aplicables.",
+    "failure": "La respuesta falla en una o más comprobaciones de CORS.",
+    "checksLabel": "Comprobaciones de CORS",
+    "passed": "Correcto",
+    "failed": "Fallo",
+    "report": "Informe JSON",
+    "copyError": "No se pudo copiar. Usa Descargar para guardar el informe JSON.",
+    "errors": {
+      "requestLimit": "Usa como máximo {limit} unidades UTF-16 en este campo.",
+      "origin": "Introduce un origen HTTP o HTTPS serializado, como https://app.example, o el valor literal null.",
+      "method": "Introduce un método HTTP, por ejemplo PATCH.",
+      "requestHeaders": "Introduce nombres de campos HTTP separados por comas.",
+      "requestLine": "Pega un bloque de encabezados de respuesta. La primera línea introducida corresponde a una solicitud HTTP.",
+      "statusLine": "Añade al principio la línea de estado de la respuesta a OPTIONS, por ejemplo HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin admite el origen de la solicitud.",
+      "originMissing": "Falta Access-Control-Allow-Origin en la respuesta.",
+      "originMultiple": "Access-Control-Allow-Origin debe tener un único valor. Las listas de orígenes y los campos repetidos provocan un fallo.",
+      "originMismatch": "En este caso, Access-Control-Allow-Origin debe coincidir exactamente con el origen de la solicitud.",
+      "originWildcard": "Las solicitudes con credenciales necesitan un origen explícito en Access-Control-Allow-Origin.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials tiene el valor requerido true.",
+      "credentialsDenied": "Access-Control-Allow-Credentials debe aparecer una sola vez con el valor exacto true.",
+      "statusAllowed": "La respuesta a OPTIONS tiene un estado 2xx.",
+      "statusDenied": "La respuesta a OPTIONS necesita un estado 2xx.",
+      "methodAllowed": "CORS permite el método de forma predeterminada o Access-Control-Allow-Methods lo autoriza.",
+      "methodDenied": "Access-Control-Allow-Methods debe permitir el método solicitado.",
+      "methodListInvalid": "Access-Control-Allow-Methods contiene un método HTTP con un formato no válido.",
+      "headersAllowed": "Se permiten todos los nombres de encabezado solicitados.",
+      "headersDenied": "Falta autorización para los siguientes encabezados de solicitud.",
+      "headerListInvalid": "Access-Control-Allow-Headers contiene un nombre de campo HTTP no válido."
+    }
+  }
+}

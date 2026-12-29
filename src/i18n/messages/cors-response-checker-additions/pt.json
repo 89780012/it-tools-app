@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "Verificador de respostas CORS",
+      "description": "Cole cabeçalhos de uma resposta HTTP para verificar se a origem e as credenciais são permitidas ou se a resposta ao pedido OPTIONS passa na verificação prévia.",
+      "meta": {
+        "title": "Verificador de cabeçalhos CORS e respostas a OPTIONS",
+        "description": "Diagnostique chamadas de API entre origens no navegador. Confira a origem permitida, as credenciais, o estado da verificação prévia, os métodos e os cabeçalhos.",
+        "keywords": "verificar CORS, pedidos entre origens, cabeçalhos HTTP, verificação prévia OPTIONS, credenciais Fetch, Access-Control-Allow-Origin"
+      },
+      "introduction": "Quando uma página chama uma API noutra origem, copie a resposta no painel Rede das ferramentas de programador. Analise separadamente a resposta a OPTIONS e a resposta ao pedido principal para descobrir em que passo falha a verificação de CORS.",
+      "usage": [
+        "Cole o valor de Origin no campo Origem do pedido. Em Tipo de resposta, escolha Resposta principal ou Verificação prévia OPTIONS. Ative Incluir credenciais se o pedido principal usar o modo include.",
+        "Para OPTIONS, preencha Método solicitado e, se aplicável, Nomes dos cabeçalhos solicitados a partir do pedido prévio. Cole um bloco em Cabeçalhos de resposta, com a linha de estado no início para OPTIONS. Selecione Verificar CORS ou experimente primeiro Carregar exemplo.",
+        "Consulte as verificações individuais e use Copiar ou Transferir para guardar o relatório JSON. Selecione Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Como é verificada a origem quando o pedido inclui credenciais?",
+          "answer": "Com Incluir credenciais ativo, Access-Control-Allow-Origin tem de corresponder exatamente a Origin e Access-Control-Allow-Credentials tem de aparecer uma única vez com o valor true em minúsculas. O carácter universal para a origem é aceite em pedidos sem credenciais."
+        },
+        {
+          "question": "Uma resposta a OPTIONS válida garante que a resposta principal também é válida?",
+          "answer": "A verificação prévia verifica o estado 2xx, o método e os nomes de cabeçalho pedidos. Authorization tem de constar explicitamente de Access-Control-Allow-Headers, mesmo quando esse cabeçalho inclui um carácter universal. Verifique a resposta principal separadamente. Um bloco colado não revela redirecionamentos nem o comportamento da cache de preflight."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "Origem do pedido",
+    "originHint": "Cole o valor de Origin enviado pelo navegador, sem barra final. Também é aceite o valor literal null.",
+    "type": "Tipo de resposta",
+    "actual": "Resposta principal",
+    "preflight": "Verificação prévia OPTIONS",
+    "credentials": "Incluir credenciais",
+    "credentialsHint": "Ative se Fetch usar o modo include ou se XMLHttpRequest tiver withCredentials ativo.",
+    "method": "Método solicitado",
+    "methodHint": "Copie o valor de Access-Control-Request-Method.",
+    "requestHeaders": "Nomes dos cabeçalhos solicitados",
+    "requestHeadersHint": "Copie o valor de Access-Control-Request-Headers, separado por vírgulas. Deixe em branco se estiver ausente.",
+    "response": "Cabeçalhos de resposta",
+    "responseHint": "Cole um bloco de cabeçalhos. Para OPTIONS, comece pela linha de estado, por exemplo HTTP/2 204.",
+    "check": "Verificar CORS",
+    "waiting": "Verifique uma resposta para ver os requisitos CORS que cumpre.",
+    "success": "A resposta passou em todas as verificações CORS aplicáveis.",
+    "failure": "A resposta falhou em uma ou mais verificações CORS.",
+    "checksLabel": "Detalhes das verificações CORS",
+    "passed": "Passou",
+    "failed": "Falhou",
+    "report": "Relatório JSON",
+    "copyError": "Não foi possível copiar. Use Transferir para guardar o relatório JSON.",
+    "errors": {
+      "requestLimit": "Este campo aceita até {limit} unidades de código UTF-16.",
+      "origin": "Introduza uma origem HTTP ou HTTPS serializada, como https://app.example, ou o valor literal null.",
+      "method": "Introduza um método HTTP, por exemplo PATCH.",
+      "requestHeaders": "Introduza nomes de campos HTTP separados por vírgulas.",
+      "requestLine": "Cole cabeçalhos de resposta. A primeira linha introduzida é a linha de um pedido HTTP.",
+      "statusLine": "Coloque a linha de estado da resposta a OPTIONS no início, por exemplo HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin permite a origem do pedido.",
+      "originMissing": "Falta Access-Control-Allow-Origin na resposta.",
+      "originMultiple": "Access-Control-Allow-Origin tem de conter um único valor. A repetição do cabeçalho e as listas de origens provocam uma falha.",
+      "originMismatch": "Neste caso, Access-Control-Allow-Origin tem de corresponder exatamente à origem do pedido.",
+      "originWildcard": "Pedidos com credenciais exigem uma origem explícita em Access-Control-Allow-Origin.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials contém o valor exigido true.",
+      "credentialsDenied": "Access-Control-Allow-Credentials tem de aparecer uma única vez com o valor exato true.",
+      "statusAllowed": "A resposta a OPTIONS tem um código de estado 2xx.",
+      "statusDenied": "A resposta a OPTIONS precisa de um código de estado 2xx.",
+      "methodAllowed": "O método é permitido por CORS por predefinição ou por Access-Control-Allow-Methods.",
+      "methodDenied": "Access-Control-Allow-Methods tem de permitir o método solicitado.",
+      "methodListInvalid": "Access-Control-Allow-Methods contém um método HTTP mal formatado.",
+      "headersAllowed": "Todos os nomes de cabeçalho pedidos são permitidos.",
+      "headersDenied": "Falta autorização para os seguintes cabeçalhos do pedido.",
+      "headerListInvalid": "Access-Control-Allow-Headers contém um nome de campo HTTP inválido."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "Vérificateur de réponses CORS",
+      "description": "Collez les en-têtes d’une réponse HTTP pour vérifier une origine, le mode d’envoi des identifiants ou une requête préliminaire OPTIONS.",
+      "meta": {
+        "title": "Vérifier les en-têtes CORS et les réponses préliminaires OPTIONS",
+        "description": "Diagnostiquez un appel d’API entre origines dans votre navigateur. Vérifiez l’origine autorisée, les identifiants, le code de statut, les méthodes et les en-têtes de la requête préliminaire.",
+        "keywords": "vérification CORS, requête entre origines, en-têtes de réponse, requête préliminaire OPTIONS, identifiants Fetch, Access-Control-Allow-Origin"
+      },
+      "introduction": "Lorsqu’une page appelle une API d’une autre origine, copiez sa réponse depuis l’onglet Réseau des outils de développement. Analysez séparément la réponse à OPTIONS et la réponse à la requête principale pour repérer à quelle étape le contrôle CORS échoue.",
+      "usage": [
+        "Collez le contenu d’Origin dans Origine de la requête. Dans Type de réponse, choisissez Réponse principale ou Réponse préliminaire OPTIONS. Cochez Inclure les identifiants si la requête principale utilise le mode include.",
+        "Pour OPTIONS, renseignez Méthode demandée et, le cas échéant, Noms d’en-têtes demandés à partir de la requête. Collez un bloc dans En-têtes de réponse, avec la ligne de statut en premier pour OPTIONS. Cliquez sur Vérifier CORS ou essayez d’abord Charger un exemple.",
+        "Consultez les contrôles individuels. Utilisez Copier ou Télécharger pour conserver le rapport JSON. Vider réinitialise le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Comment les identifiants influent-ils sur le contrôle de l’origine ?",
+          "answer": "Lorsque l’option Inclure les identifiants est cochée, Access-Control-Allow-Origin doit correspondre exactement à Origin et Access-Control-Allow-Credentials doit apparaître une seule fois avec la valeur true en minuscules. L’origine générique est acceptée pour les requêtes sans identifiants."
+        },
+        {
+          "question": "Une réponse OPTIONS valide garantit-elle la réussite de la requête principale ?",
+          "answer": "Le contrôle préliminaire porte sur le statut 2xx, la méthode et les noms d’en-têtes demandés. Authorization doit figurer explicitement dans Access-Control-Allow-Headers même si un joker est présent. Vérifiez aussi la réponse principale. Un bloc d’en-têtes ne renseigne pas sur les redirections ni sur le cache de prévalidation."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "Origine de la requête",
+    "originHint": "Collez la valeur d’Origin envoyée par le navigateur, sans barre oblique finale. La valeur littérale null est aussi acceptée.",
+    "type": "Type de réponse",
+    "actual": "Réponse principale",
+    "preflight": "Réponse préliminaire OPTIONS",
+    "credentials": "Inclure les identifiants",
+    "credentialsHint": "Cochez cette option si Fetch utilise le mode include ou si XMLHttpRequest active withCredentials.",
+    "method": "Méthode demandée",
+    "methodHint": "Copiez la valeur d’Access-Control-Request-Method.",
+    "requestHeaders": "Noms d’en-têtes demandés",
+    "requestHeadersHint": "Copiez la liste séparée par des virgules d’Access-Control-Request-Headers. Laissez le champ vide si l’en-tête est absent.",
+    "response": "En-têtes de réponse",
+    "responseHint": "Collez un bloc d’en-têtes. Pour OPTIONS, placez la ligne de statut en tête, par exemple HTTP/2 204.",
+    "check": "Vérifier CORS",
+    "waiting": "Vérifiez une réponse pour voir à quelles exigences CORS elle satisfait.",
+    "success": "Tous les contrôles CORS applicables ont réussi.",
+    "failure": "Au moins un contrôle CORS a échoué.",
+    "checksLabel": "Détail des contrôles CORS",
+    "passed": "Réussi",
+    "failed": "Échec",
+    "report": "Rapport JSON",
+    "copyError": "La copie a échoué. Utilisez Télécharger pour enregistrer le rapport JSON.",
+    "errors": {
+      "requestLimit": "Ce champ de requête accepte au maximum {limit} unités de code UTF-16.",
+      "origin": "Saisissez une origine HTTP ou HTTPS sérialisée comme https://app.example, ou la valeur littérale null.",
+      "method": "Saisissez une méthode HTTP, par exemple PATCH.",
+      "requestHeaders": "Saisissez des noms d’en-têtes HTTP séparés par des virgules.",
+      "requestLine": "Collez un bloc d’en-têtes de réponse. La première ligne saisie est une ligne de requête HTTP.",
+      "statusLine": "Placez la ligne de statut de la réponse à OPTIONS en tête, par exemple HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin autorise l’origine de la requête.",
+      "originMissing": "Il manque Access-Control-Allow-Origin dans la réponse.",
+      "originMultiple": "Access-Control-Allow-Origin doit contenir une seule valeur. Les en-têtes répétés et les listes d’origines font échouer ce contrôle.",
+      "originMismatch": "Ici, Access-Control-Allow-Origin doit correspondre exactement à l’origine de la requête.",
+      "originWildcard": "Une requête avec identifiants exige une origine explicite dans Access-Control-Allow-Origin.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials contient la valeur attendue true.",
+      "credentialsDenied": "Access-Control-Allow-Credentials doit apparaître une seule fois avec la valeur exacte true.",
+      "statusAllowed": "La réponse préliminaire a un code de statut 2xx.",
+      "statusDenied": "La réponse préliminaire doit avoir un code de statut 2xx.",
+      "methodAllowed": "La méthode est autorisée par défaut par CORS ou par Access-Control-Allow-Methods.",
+      "methodDenied": "Access-Control-Allow-Methods doit autoriser cette méthode.",
+      "methodListInvalid": "Access-Control-Allow-Methods contient une méthode HTTP mal formée.",
+      "headersAllowed": "Tous les noms d’en-têtes demandés sont autorisés.",
+      "headersDenied": "Les en-têtes de requête suivants ne figurent pas parmi ceux qui sont autorisés.",
+      "headerListInvalid": "Access-Control-Allow-Headers contient un nom d’en-tête HTTP invalide."
+    }
+  }
+}

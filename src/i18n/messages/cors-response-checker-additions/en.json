@@ -1,0 +1,78 @@
+{
+  "tools": {
+    "cors-response-checker": {
+      "name": "CORS Response Checker",
+      "description": "Check pasted HTTP response headers for a specific request origin, credentials mode, or OPTIONS preflight.",
+      "meta": {
+        "title": "CORS Response Header and Preflight Checker",
+        "description": "Diagnose cross-origin API requests from a pasted response. Check allowed origins, credentials, preflight status, methods and request headers in your browser.",
+        "keywords": "CORS checker, cross-origin request, response headers, OPTIONS preflight, Fetch credentials, Access-Control-Allow-Origin"
+      },
+      "introduction": "Use a response captured in your browser’s Network panel to debug a frontend calling an API on a different origin. Inspect the OPTIONS response and the actual response separately to see where the browser’s CORS checks fail.",
+      "usage": [
+        "Paste the request’s Origin into Request origin and choose Actual response or OPTIONS preflight under Response type. Select Include credentials if the actual request uses the include credentials mode.",
+        "For OPTIONS preflight, fill in Requested method and, if present, Requested header names from the OPTIONS request. Paste one block into Response headers, starting with the HTTP status line for preflight. Select Check CORS or use Load example to try a sample first.",
+        "Review the individual checks and use Copy or Download to take the JSON report. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How do credentials change the origin check?",
+          "answer": "With Include credentials selected, Access-Control-Allow-Origin must exactly match the Origin value and Access-Control-Allow-Credentials must be a single, lowercase true. A wildcard origin is accepted for requests without credentials."
+        },
+        {
+          "question": "Does a passing OPTIONS response prove the actual response will pass?",
+          "answer": "The OPTIONS check covers the 2xx status and the requested method and header names. Authorization needs an explicit entry in Access-Control-Allow-Headers even when it contains a wildcard. Check the actual response separately. A pasted response cannot show redirects or preflight cache behavior."
+        }
+      ]
+    }
+  },
+  "corsResponseChecker": {
+    "origin": "Request origin",
+    "originHint": "Paste the browser’s Origin value without a trailing slash. The literal null is also accepted.",
+    "type": "Response type",
+    "actual": "Actual response",
+    "preflight": "OPTIONS preflight",
+    "credentials": "Include credentials",
+    "credentialsHint": "Select if Fetch uses the include credentials mode or XMLHttpRequest enables withCredentials.",
+    "method": "Requested method",
+    "methodHint": "Copy the value of Access-Control-Request-Method.",
+    "requestHeaders": "Requested header names",
+    "requestHeadersHint": "Copy the comma-separated value of Access-Control-Request-Headers. Leave blank if absent.",
+    "response": "Response headers",
+    "responseHint": "Paste one block of headers. For preflight, put the status line first, for example HTTP/2 204.",
+    "check": "Check CORS",
+    "waiting": "Check a response to see which CORS requirements it meets.",
+    "success": "All applicable CORS checks passed.",
+    "failure": "One or more CORS checks failed.",
+    "checksLabel": "Individual CORS checks",
+    "passed": "Pass",
+    "failed": "Fail",
+    "report": "JSON report",
+    "copyError": "Copy failed. Use Download to save the JSON report.",
+    "errors": {
+      "requestLimit": "Use at most {limit} UTF-16 code units in this request field.",
+      "origin": "Enter a serialized HTTP or HTTPS origin, such as https://app.example, or the literal null.",
+      "method": "Enter one HTTP method, such as PATCH.",
+      "requestHeaders": "Enter HTTP field names separated by commas.",
+      "requestLine": "Paste a response header block. The first line here is an HTTP request line.",
+      "statusLine": "Add the preflight response status line first, for example HTTP/2 204."
+    },
+    "checks": {
+      "originAllowed": "Access-Control-Allow-Origin permits the request origin.",
+      "originMissing": "The response is missing Access-Control-Allow-Origin.",
+      "originMultiple": "Access-Control-Allow-Origin must contain a single value. Repeated fields and origin lists fail this check.",
+      "originMismatch": "Access-Control-Allow-Origin must exactly match the request origin here.",
+      "originWildcard": "Requests with credentials require an explicit origin in Access-Control-Allow-Origin.",
+      "credentialsAllowed": "Access-Control-Allow-Credentials has the required value true.",
+      "credentialsDenied": "Access-Control-Allow-Credentials must be present once with the exact value true.",
+      "statusAllowed": "The preflight response has a 2xx status.",
+      "statusDenied": "The preflight response needs a 2xx status.",
+      "methodAllowed": "The requested method is CORS-safelisted or allowed by Access-Control-Allow-Methods.",
+      "methodDenied": "Access-Control-Allow-Methods must permit this method.",
+      "methodListInvalid": "Access-Control-Allow-Methods contains an invalid HTTP method token.",
+      "headersAllowed": "All requested header names are allowed.",
+      "headersDenied": "The following names are missing from the allowed request headers.",
+      "headerListInvalid": "Access-Control-Allow-Headers contains an invalid HTTP field name."
+    }
+  }
+}
