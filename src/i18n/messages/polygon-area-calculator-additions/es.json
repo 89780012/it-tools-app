@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "polygon-area-calculator": {
+      "name": "Calculadora de área de polígonos",
+      "description": "Calcula el área, el perímetro y el centroide de un polígono plano a partir de sus vértices.",
+      "meta": {
+        "title": "Calculadora de área, perímetro y centroide de polígonos",
+        "description": "Pega coordenadas x,y ordenadas para medir un polígono plano, ver su contorno y exportar los resultados como JSON desde el navegador.",
+        "keywords": "área de polígonos, fórmula del cordón, perímetro, centroide, coordenadas cartesianas"
+      },
+      "introduction": "Copia el contorno de un dibujo CAD, un plano en coordenadas proyectadas o un modelo 2D para comprobar sus medidas. La vista previa ayuda a verificar el orden de los vértices y el informe conserva las coordenadas normalizadas.",
+      "usage": [
+        "En «Coordenadas de los vértices», pega un par x,y por línea siguiendo el contorno. Usa las mismas unidades en ambos ejes. Elige «Cargar ejemplo» para probar una figura en L.",
+        "Pulsa «Calcular» para ver el área, el perímetro, el centroide y el sentido del recorrido. Si hay un error, revisa las líneas indicadas.",
+        "Usa «Copiar» o «Descargar» para guardar el informe JSON. Pulsa «Vaciar» para introducir otro polígono."
+      ],
+      "faq": [
+        {
+          "question": "¿Tengo que repetir el primer vértice?",
+          "answer": "La calculadora cierra el último lado automáticamente. Puedes repetir el vértice inicial una vez al final. Se admiten contornos cóncavos con un solo anillo, sin agujeros, vértices intermedios repetidos ni lados que se crucen o se toquen."
+        },
+        {
+          "question": "¿Puedo pegar latitud y longitud de GPS?",
+          "answer": "Usa coordenadas planas x e y, por ejemplo, coordenadas proyectadas en metros. El perímetro usa la unidad de entrada y el área su cuadrado. Las latitudes y longitudes en grados no dan superficies ni distancias en metros."
+        },
+        {
+          "question": "¿Qué precisión tienen los valores exportados?",
+          "answer": "El área en el JSON es una cadena decimal exacta calculada con la fórmula del cordón. El perímetro y el centroide son valores aproximados. El centroide corresponde a la región rellena y puede quedar fuera de un contorno cóncavo."
+        }
+      ]
+    }
+  },
+  "polygonArea": {
+    "source": "Coordenadas de los vértices",
+    "hint": "Escribe un par separado por coma en cada línea y sigue el contorno. Usa el punto decimal, con hasta {places} decimales y valores dentro de ±{coordinate}.",
+    "calculate": "Calcular",
+    "waiting": "Calcula un polígono para ver sus medidas y su contorno.",
+    "summary": "{count} vértices · {direction}",
+    "clockwise": "Sentido horario",
+    "counterclockwise": "Sentido antihorario",
+    "area": "Área (unidades al cuadrado)",
+    "perimeter": "Perímetro (unidades de entrada)",
+    "centroid": "Centroide del área",
+    "preview": "El punto marca el centroide. El eje x apunta a la derecha y el eje y hacia arriba.",
+    "report": "Informe JSON",
+    "errors": {
+      "textLimit": "Usa como máximo {characters} unidades de código UTF-16.",
+      "vertexLimit": "Introduce como máximo {vertices} vértices, con la opción de repetir el primero al final.",
+      "tooFew": "Introduce al menos 3 vértices.",
+      "collinear": "Todos los vértices están en la misma recta y no encierran un área.",
+      "format": "Línea {line}: escribe dos números separados por coma, con hasta {places} decimales cada uno.",
+      "range": "Línea {line}: ambas coordenadas deben estar dentro de ±{coordinate}.",
+      "backtracking": "En el vértice de la línea {line}, dos lados consecutivos retroceden sobre el mismo tramo.",
+      "duplicate": "El vértice de la línea {line} repite el de la línea {other}.",
+      "intersection": "Los lados que empiezan en las líneas {line} y {other} se cruzan, se tocan o se solapan."
+    }
+  }
+}

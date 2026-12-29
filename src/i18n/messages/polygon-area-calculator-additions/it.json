@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "polygon-area-calculator": {
+      "name": "Calcolatore dell’area di un poligono",
+      "description": "Calcola area, perimetro e baricentro di un poligono piano dalle coordinate dei vertici.",
+      "meta": {
+        "title": "Calcolo di area, perimetro e baricentro di un poligono",
+        "description": "Incolla coordinate x,y ordinate per misurare un poligono piano, controllarne il contorno ed esportare i risultati in JSON dal browser.",
+        "keywords": "calcolo area poligono, formula di Gauss, perimetro, baricentro, coordinate cartesiane"
+      },
+      "introduction": "Riporta i vertici di un disegno CAD, di una planimetria in coordinate proiettate o di un modello 2D per verificarne le misure. L’anteprima aiuta a controllare l’ordine dei vertici. Il rapporto conserva le coordinate normalizzate.",
+      "usage": [
+        "In «Coordinate dei vertici» incolla una coppia x,y per riga, seguendo il contorno. Usa la stessa unità sui due assi. Seleziona «Carica esempio» per provare una figura a L.",
+        "Seleziona «Calcola» per vedere area, perimetro, baricentro e verso di percorrenza. In caso di errore, verifica le righe indicate.",
+        "Usa «Copia» o «Scarica» per salvare il rapporto JSON. Seleziona «Svuota» per inserire un altro poligono."
+      ],
+      "faq": [
+        {
+          "question": "Devo ripetere il primo vertice?",
+          "answer": "Il calcolatore chiude il contorno automaticamente. Puoi ripetere il primo vertice una volta alla fine. Sono ammessi contorni concavi formati da un solo anello, senza fori, vertici intermedi ripetuti o lati che si intersecano o si toccano."
+        },
+        {
+          "question": "Posso incollare latitudine e longitudine GPS?",
+          "answer": "Usa coordinate piane x e y, ad esempio coordinate proiettate in metri. Il perimetro mantiene l’unità scelta e l’area ne usa il quadrato. Da latitudine e longitudine in gradi non si ricavano aree in metri quadrati o distanze in metri."
+        },
+        {
+          "question": "Quanto sono precisi i valori esportati?",
+          "answer": "Nel JSON l’area, calcolata con la formula di Gauss, è una stringa decimale esatta. Il perimetro e il baricentro sono valori approssimati. Il baricentro della regione piena può cadere fuori da un contorno concavo."
+        }
+      ]
+    }
+  },
+  "polygonArea": {
+    "source": "Coordinate dei vertici",
+    "hint": "Inserisci una coppia separata da virgola per riga, nell’ordine del contorno. Usa il punto decimale, con al massimo {places} decimali, nell’intervallo ±{coordinate}.",
+    "calculate": "Calcola",
+    "waiting": "Calcola un poligono per visualizzarne le misure e il contorno.",
+    "summary": "{count} vertici · {direction}",
+    "clockwise": "Senso orario",
+    "counterclockwise": "Senso antiorario",
+    "area": "Area (unità quadrate)",
+    "perimeter": "Perimetro (unità di inserimento)",
+    "centroid": "Baricentro dell’area",
+    "preview": "Il punto indica il baricentro. L’asse x punta a destra e l’asse y verso l’alto.",
+    "report": "Rapporto JSON",
+    "errors": {
+      "textLimit": "Usa al massimo {characters} unità di codice UTF-16.",
+      "vertexLimit": "Inserisci fino a {vertices} vertici. Puoi ripetere il primo punto alla fine.",
+      "tooFew": "Inserisci almeno 3 vertici.",
+      "collinear": "Tutti i vertici sono allineati e non racchiudono alcuna area.",
+      "format": "Riga {line}: inserisci due numeri separati da virgola, con al massimo {places} decimali ciascuno.",
+      "range": "Riga {line}: entrambe le coordinate devono rientrare nell’intervallo ±{coordinate}.",
+      "backtracking": "Nel vertice della riga {line}, due lati consecutivi ripercorrono lo stesso tratto in direzioni opposte.",
+      "duplicate": "Il vertice della riga {line} ripete quello della riga {other}.",
+      "intersection": "I lati che partono dalle righe {line} e {other} si incrociano, si toccano o si sovrappongono."
+    }
+  }
+}

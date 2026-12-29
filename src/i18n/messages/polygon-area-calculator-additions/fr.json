@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "polygon-area-calculator": {
+      "name": "Calculateur d’aire de polygone",
+      "description": "Calculez l’aire, le périmètre et le centre de gravité d’un polygone plan à partir de ses sommets.",
+      "meta": {
+        "title": "Calcul de l’aire, du périmètre et du centre de gravité d’un polygone",
+        "description": "Collez les coordonnées x,y dans l’ordre du contour pour mesurer un polygone plan, visualiser sa forme et exporter les résultats en JSON dans le navigateur.",
+        "keywords": "aire de polygone, formule du lacet, périmètre, centre de gravité, coordonnées cartésiennes"
+      },
+      "introduction": "Reprenez les sommets d’un dessin CAO, d’un plan en coordonnées projetées ou d’un modèle 2D pour vérifier ses dimensions. L’aperçu aide à contrôler l’ordre des sommets. Le rapport conserve les coordonnées normalisées.",
+      "usage": [
+        "Dans « Coordonnées des sommets », collez une paire x,y par ligne en suivant le contour. Utilisez la même unité sur les deux axes. Avec « Charger un exemple », essayez une forme en L.",
+        "Cliquez sur « Calculer » pour afficher l’aire, le périmètre, le centre de gravité et le sens de parcours. En cas d’erreur, vérifiez les lignes indiquées.",
+        "Utilisez « Copier » ou « Télécharger » pour enregistrer le rapport JSON. Cliquez sur « Vider » pour saisir un autre polygone."
+      ],
+      "faq": [
+        {
+          "question": "Faut-il répéter le premier sommet ?",
+          "answer": "Le calculateur ferme automatiquement le contour. Vous pouvez répéter le premier sommet une fois à la fin. Les contours concaves sont acceptés. Saisissez un seul anneau sans trou, sommet intermédiaire répété ni côtés qui se croisent ou se touchent."
+        },
+        {
+          "question": "Puis-je coller des latitudes et longitudes GPS ?",
+          "answer": "Utilisez des coordonnées planes x et y, par exemple des coordonnées projetées en mètres. Le périmètre conserve l’unité de saisie et l’aire utilise son carré. Des latitudes et longitudes en degrés ne donnent pas d’aire en mètres carrés ni de distance en mètres."
+        },
+        {
+          "question": "Quelle est la précision des valeurs exportées ?",
+          "answer": "Dans le JSON, l’aire calculée par la formule du lacet est une chaîne décimale exacte. Le périmètre et le centre de gravité sont des valeurs approchées. Le centre de gravité de la surface pleine peut se trouver en dehors d’un contour concave."
+        }
+      ]
+    }
+  },
+  "polygonArea": {
+    "source": "Coordonnées des sommets",
+    "hint": "Saisissez une paire séparée par une virgule par ligne, dans l’ordre du contour. Utilisez le point décimal et jusqu’à {places} décimales, dans la plage ±{coordinate}.",
+    "calculate": "Calculer",
+    "waiting": "Calculez un polygone pour afficher ses mesures et son contour.",
+    "summary": "{count} sommets · {direction}",
+    "clockwise": "Sens horaire",
+    "counterclockwise": "Sens antihoraire",
+    "area": "Aire (unités carrées)",
+    "perimeter": "Périmètre (unité de saisie)",
+    "centroid": "Centre de gravité",
+    "preview": "Le point marque le centre de gravité. L’axe x pointe vers la droite, l’axe y vers le haut.",
+    "report": "Rapport JSON",
+    "errors": {
+      "textLimit": "Utilisez au plus {characters} unités de code UTF-16.",
+      "vertexLimit": "Saisissez au plus {vertices} sommets. Vous pouvez répéter le premier point à la fin.",
+      "tooFew": "Saisissez au moins 3 sommets.",
+      "collinear": "Tous les sommets sont alignés et ne délimitent aucune aire.",
+      "format": "Ligne {line} : saisissez deux nombres séparés par une virgule, avec au plus {places} décimales chacun.",
+      "range": "Ligne {line} : les deux coordonnées doivent être comprises dans la plage ±{coordinate}.",
+      "backtracking": "Au sommet de la ligne {line}, deux côtés consécutifs reviennent sur le même segment.",
+      "duplicate": "Le sommet de la ligne {line} répète celui de la ligne {other}.",
+      "intersection": "Les côtés partant des lignes {line} et {other} se croisent, se touchent ou se chevauchent."
+    }
+  }
+}

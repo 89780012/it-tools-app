@@ -56,6 +56,7 @@ const socialPreviewTools = new Set([
   'unified-diff-applier',
   'token-bucket-simulator',
   'cors-response-checker',
+  'polygon-area-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

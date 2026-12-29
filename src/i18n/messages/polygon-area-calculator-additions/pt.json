@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "polygon-area-calculator": {
+      "name": "Calculadora de área de polígonos",
+      "description": "Calcule a área, o perímetro e o centroide de um polígono plano a partir das coordenadas dos vértices.",
+      "meta": {
+        "title": "Cálculo de área, perímetro e centroide de polígonos",
+        "description": "Cole coordenadas x,y pela ordem do contorno para medir um polígono plano, pré-visualizar a forma e exportar os resultados em JSON no navegador.",
+        "keywords": "área de polígonos, fórmula do cadarço, fórmula de Gauss, perímetro, centroide, coordenadas cartesianas"
+      },
+      "introduction": "Copie os vértices de um desenho CAD, de uma planta em coordenadas projetadas ou de um modelo 2D para confirmar as medidas. A pré-visualização ajuda a verificar a ordem dos vértices. O relatório conserva as coordenadas normalizadas.",
+      "usage": [
+        "Em «Coordenadas dos vértices», cole um par x,y por linha, seguindo o contorno. Use a mesma unidade nos dois eixos. Selecione «Carregar exemplo» para testar um contorno em L.",
+        "Selecione «Calcular» para ver a área, o perímetro, o centroide e o sentido do percurso. Se ocorrer um erro, verifique as linhas indicadas.",
+        "Use «Copiar» ou «Transferir» para guardar o relatório JSON. Selecione «Limpar» para introduzir outro polígono."
+      ],
+      "faq": [
+        {
+          "question": "É preciso repetir o primeiro vértice?",
+          "answer": "A calculadora fecha o contorno automaticamente. Pode repetir o primeiro vértice uma vez no fim. São aceites contornos côncavos com um único anel, sem buracos, vértices intermédios repetidos ou lados que se cruzem ou toquem."
+        },
+        {
+          "question": "Posso colar latitudes e longitudes de GPS?",
+          "answer": "Use coordenadas planas x e y, como coordenadas projetadas em metros. O perímetro mantém a unidade de entrada e a área usa o seu quadrado. As coordenadas GPS em graus não dão áreas em metros quadrados nem distâncias em metros."
+        },
+        {
+          "question": "Qual é a precisão dos valores exportados?",
+          "answer": "No JSON, a área calculada pela fórmula de Gauss é uma cadeia decimal exata. O perímetro e o centroide são valores aproximados. O centroide refere-se à região preenchida e pode ficar fora de um contorno côncavo."
+        }
+      ]
+    }
+  },
+  "polygonArea": {
+    "source": "Coordenadas dos vértices",
+    "hint": "Introduza um par separado por vírgula por linha, pela ordem do contorno. Use ponto decimal e até {places} casas decimais, no intervalo ±{coordinate}.",
+    "calculate": "Calcular",
+    "waiting": "Calcule um polígono para ver as respetivas medidas e o contorno.",
+    "summary": "{count} vértices · {direction}",
+    "clockwise": "Sentido horário",
+    "counterclockwise": "Sentido anti-horário",
+    "area": "Área (unidades quadradas)",
+    "perimeter": "Perímetro (unidade de entrada)",
+    "centroid": "Centroide da área",
+    "preview": "O ponto indica o centroide. O eixo x aponta para a direita e o eixo y para cima.",
+    "report": "Relatório JSON",
+    "errors": {
+      "textLimit": "Use no máximo {characters} unidades de código UTF-16.",
+      "vertexLimit": "Introduza até {vertices} vértices. Pode repetir o primeiro ponto no fim.",
+      "tooFew": "Introduza pelo menos 3 vértices.",
+      "collinear": "Todos os vértices estão sobre a mesma reta e não delimitam uma área.",
+      "format": "Linha {line}: introduza dois números separados por vírgula, com até {places} casas decimais cada.",
+      "range": "Linha {line}: ambas as coordenadas devem estar no intervalo ±{coordinate}.",
+      "backtracking": "No vértice da linha {line}, dois lados consecutivos percorrem o mesmo troço em sentidos opostos.",
+      "duplicate": "O vértice da linha {line} repete o da linha {other}.",
+      "intersection": "Os lados que começam nas linhas {line} e {other} cruzam-se, tocam-se ou sobrepõem-se."
+    }
+  }
+}

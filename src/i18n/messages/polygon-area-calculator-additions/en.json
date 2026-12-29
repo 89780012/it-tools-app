@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "polygon-area-calculator": {
+      "name": "Polygon Area Calculator",
+      "description": "Calculate the area, perimeter and centroid of a planar polygon from its vertex coordinates.",
+      "meta": {
+        "title": "Polygon Area, Perimeter and Centroid Calculator",
+        "description": "Paste ordered x,y coordinates to measure a planar polygon, preview its outline and export the results as JSON in your browser.",
+        "keywords": "polygon area calculator, shoelace formula, polygon perimeter, area centroid, Cartesian coordinates"
+      },
+      "introduction": "Paste an outline from a CAD drawing, a projected site plan or a 2D model to check its measurements. The preview helps verify the vertex order, and the report contains the normalized vertices for reuse.",
+      "usage": [
+        "In Vertex coordinates, paste one x,y pair per line as you trace the boundary. Use the same units on both axes. Select Load example to try an L-shaped outline.",
+        "Select Calculate to see the area, perimeter, centroid and winding direction. If the input has an error, check the indicated lines.",
+        "Use Copy or Download to save the JSON report. Select Clear to enter a new polygon."
+      ],
+      "faq": [
+        {
+          "question": "Do I need to repeat the first vertex?",
+          "answer": "The calculator closes the last edge automatically. A single repeat of the first vertex at the end is allowed. Concave outlines are supported. The input must describe one ring with no holes, repeated interior vertices or crossing or touching edges."
+        },
+        {
+          "question": "Can I paste GPS latitude and longitude?",
+          "answer": "Use planar x and y coordinates, such as projected coordinates in meters. The area is in square input units and the perimeter is in input units. Latitude and longitude in degrees do not give a surface area or a distance in meters."
+        },
+        {
+          "question": "How precise are the exported values?",
+          "answer": "The JSON area is an exact decimal string computed with the shoelace formula. Perimeter and centroid are approximate numbers. The centroid describes the filled area and can fall outside a concave outline."
+        }
+      ]
+    }
+  },
+  "polygonArea": {
+    "source": "Vertex coordinates",
+    "hint": "Enter one comma-separated pair per line in boundary order. Use a decimal point and up to {places} decimal places, within ±{coordinate}.",
+    "calculate": "Calculate",
+    "waiting": "Calculate a polygon to see its measurements and outline.",
+    "summary": "{count} vertices · {direction}",
+    "clockwise": "Clockwise",
+    "counterclockwise": "Counterclockwise",
+    "area": "Area (square units)",
+    "perimeter": "Perimeter (input units)",
+    "centroid": "Area centroid",
+    "preview": "The dot marks the centroid. The x-axis points right and the y-axis points up.",
+    "report": "JSON report",
+    "errors": {
+      "textLimit": "Use at most {characters} UTF-16 code units.",
+      "vertexLimit": "Enter no more than {vertices} vertices, plus an optional closing repeat of the first point.",
+      "tooFew": "Enter at least 3 vertices.",
+      "collinear": "All vertices lie on one line and enclose no area.",
+      "format": "Line {line}: enter two decimal numbers separated by a comma, with up to {places} decimal places each.",
+      "range": "Line {line}: both coordinates must be within ±{coordinate}.",
+      "backtracking": "At the vertex on line {line}, two consecutive edges double back over each other.",
+      "duplicate": "The vertex on line {line} repeats the vertex on line {other}.",
+      "intersection": "The edges starting on lines {line} and {other} cross, touch or overlap."
+    }
+  }
+}

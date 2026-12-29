@@ -111,6 +111,7 @@ export const toolsConfig: ToolCategory[] = [
     ['proportion-confidence-interval-calculator', 'table'],
     ['electricity-cost-calculator', 'hash'],
     ['unified-diff-applier', 'file-diff'],
+    ['polygon-area-calculator', 'map-pin'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

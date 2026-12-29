@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'polygon-area-calculator': 'shoelace formula planar polygon area perimeter centroid Cartesian vertices CAD coordinates 鞋带公式 多边形面积 坐标求面积 平面多边形 顶点 面积质心 周长',
   'cors-response-checker': 'CORS cross origin cross-origin Fetch OPTIONS preflight ACAO Access-Control-Allow-Origin Access-Control-Allow-Credentials 跨域请求 跨源资源共享 预检响应 跨域错误',
   'token-bucket-simulator': 'token bucket rate limiting simulate API traffic request burst quota refill 令牌桶 限流模拟 接口限流 突发流量 令牌补充',
   'electricity-cost-calculator': 'power bill energy usage kilowatt hours watts to kwh appliance electricity cost 用电成本 家电耗电 电量电费 度电',
@@ -401,6 +402,7 @@ const workflows = [
   ['electricity-cost-calculator', 'unit-price-comparator', 'date-duration-calculator'],
   ['timesheet-calculator', 'date-duration-calculator', 'csv-table-editor'],
   ['proportional-allocation-calculator', 'weighted-average-calculator', 'fraction-calculator', 'json-to-csv'],
+  ['polygon-area-calculator', 'bounding-box-iou-calculator', 'geojson-bbox-calculator', 'coordinate-distance-calculator', 'wkt-to-geojson', 'svg-viewbox-calculator', 'coordinate-format-converter'],
 ]
 export function relatedToolsFor(id: string, limit = 6) {
   const current = allTools.find((tool) => tool.id === id)

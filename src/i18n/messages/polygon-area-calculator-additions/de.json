@@ -1,0 +1,58 @@
+{
+  "tools": {
+    "polygon-area-calculator": {
+      "name": "Flächenrechner für Polygone",
+      "description": "Berechnet Flächeninhalt, Umfang und Flächenschwerpunkt eines ebenen Polygons aus seinen Eckpunkten.",
+      "meta": {
+        "title": "Flächeninhalt, Umfang und Schwerpunkt eines Polygons berechnen",
+        "description": "Geordnete x,y-Koordinaten eingeben, ein ebenes Polygon vermessen, seinen Umriss prüfen und die Ergebnisse im Browser als JSON exportieren.",
+        "keywords": "Polygonfläche berechnen, Gaußsche Trapezformel, Polygonumfang, Flächenschwerpunkt, kartesische Koordinaten"
+      },
+      "introduction": "Übernehmen Sie die Eckpunkte aus einer CAD-Zeichnung, einem Plan mit projizierten Koordinaten oder einem 2D-Modell, um die Maße zu prüfen. Die Vorschau hilft bei der Kontrolle der Punktreihenfolge. Der Bericht enthält die vereinheitlichten Koordinaten.",
+      "usage": [
+        "Unter „Eckpunktkoordinaten“ je ein x,y-Paar pro Zeile entlang des Umrisses einfügen. Für beide Achsen dieselbe Einheit verwenden. Mit „Beispiel laden“ lässt sich ein L-förmiger Umriss ausprobieren.",
+        "Auf „Berechnen“ klicken, um Flächeninhalt, Umfang, Schwerpunkt und Umlaufrichtung anzuzeigen. Bei einem Fehler die genannten Zeilen prüfen.",
+        "Den JSON-Bericht mit „Kopieren“ oder „Herunterladen“ sichern. Mit „Leeren“ ein neues Polygon eingeben."
+      ],
+      "faq": [
+        {
+          "question": "Muss ich den ersten Eckpunkt wiederholen?",
+          "answer": "Der Rechner schließt den Umriss automatisch. Sie können den ersten Punkt einmal am Ende wiederholen. Konkave Umrisse sind möglich. Geben Sie einen einzigen Ring ohne Löcher, wiederholte Zwischenpunkte oder sich kreuzende oder berührende Kanten ein."
+        },
+        {
+          "question": "Kann ich GPS-Koordinaten verwenden?",
+          "answer": "Verwenden Sie ebene x- und y-Koordinaten, etwa projizierte Koordinaten in Metern. Der Umfang hat die Eingabeeinheit, die Fläche deren Quadrat. Aus Längen- und Breitengraden ergeben sich keine Flächen oder Entfernungen in Metern."
+        },
+        {
+          "question": "Wie genau sind die exportierten Werte?",
+          "answer": "Im JSON steht der mit der Gaußschen Trapezformel berechnete Flächeninhalt als exakte Dezimalzeichenfolge. Umfang und Schwerpunkt sind Näherungswerte. Der Flächenschwerpunkt kann außerhalb eines konkaven Umrisses liegen."
+        }
+      ]
+    }
+  },
+  "polygonArea": {
+    "source": "Eckpunktkoordinaten",
+    "hint": "Ein kommagetrenntes Paar je Zeile in Umlaufreihenfolge eingeben. Dezimalpunkt verwenden, mit bis zu {places} Nachkommastellen im Bereich ±{coordinate}.",
+    "calculate": "Berechnen",
+    "waiting": "Nach der Berechnung erscheinen Maße und Umriss des Polygons.",
+    "summary": "{count} Eckpunkte · {direction}",
+    "clockwise": "Im Uhrzeigersinn",
+    "counterclockwise": "Gegen den Uhrzeigersinn",
+    "area": "Fläche (Quadrateinheiten)",
+    "perimeter": "Umfang (Eingabeeinheit)",
+    "centroid": "Flächenschwerpunkt",
+    "preview": "Der Punkt markiert den Schwerpunkt. Die x-Achse zeigt nach rechts, die y-Achse nach oben.",
+    "report": "JSON-Bericht",
+    "errors": {
+      "textLimit": "Höchstens {characters} UTF-16-Codeeinheiten eingeben.",
+      "vertexLimit": "Höchstens {vertices} Eckpunkte eingeben. Der erste Punkt darf am Ende einmal wiederholt werden.",
+      "tooFew": "Mindestens 3 Eckpunkte eingeben.",
+      "collinear": "Alle Eckpunkte liegen auf einer Geraden und schließen keine Fläche ein.",
+      "format": "Zeile {line}: zwei kommagetrennte Zahlen mit jeweils bis zu {places} Nachkommastellen eingeben.",
+      "range": "Zeile {line}: beide Koordinaten müssen im Bereich ±{coordinate} liegen.",
+      "backtracking": "Am Eckpunkt in Zeile {line} kehren zwei aufeinanderfolgende Kanten auf demselben Abschnitt um.",
+      "duplicate": "Der Eckpunkt in Zeile {line} wiederholt den aus Zeile {other}.",
+      "intersection": "Die Kanten ab Zeile {line} und Zeile {other} kreuzen, berühren oder überlappen sich."
+    }
+  }
+}
