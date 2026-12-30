@@ -283,6 +283,7 @@ export const toolsConfig: ToolCategory[] = [
     ['http-access-log-analyzer', 'file-text'],
     ['token-bucket-simulator', 'clock-8'],
     ['cors-response-checker', 'shield-check'],
+    ['feed-inspector', 'file-text'],
   ]),
   category('frontend', 'frontend', 'palette', [
     ['color-converter', 'palette'],

@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "feed-inspector": {
+      "name": "RSS and Atom Feed Inspector",
+      "description": "Inspect feed entries, find missing titles or links, and spot repeated identifiers.",
+      "meta": {
+        "title": "RSS and Atom Feed Inspector with JSON Export",
+        "description": "Paste RSS 2.0 or Atom 1.0 XML to inspect titles, links, dates and duplicate IDs. Copy or download a JSON report from your browser.",
+        "keywords": "RSS feed inspector, Atom feed reader, feed XML, duplicate GUID, JSON feed report"
+      },
+      "introduction": "Check what your blog, changelog or podcast feed exposes before publishing it. The report keeps entries in feed order, which lets you compare versions or review what subscribers see first.",
+      "usage": [
+        "Paste the complete document into Feed XML, or choose Load example to try an RSS feed.",
+        "Select Inspect feed. Review the feed type, missing titles and links, and repeated IDs. Use the page buttons to browse longer feeds.",
+        "Select Copy or Download to save all entries as JSON. Choose Clear to inspect another feed."
+      ],
+      "faq": [
+        {
+          "question": "Which formats can I inspect?",
+          "answer": "Paste RSS 2.0 with one channel or Atom 1.0 with the Atom namespace, whether default or prefixed. The tool checks XML and extracts selected fields. It does not perform full feed specification validation."
+        },
+        {
+          "question": "Which links and dates appear in the report?",
+          "answer": "RSS uses its link and pubDate fields. Atom uses the first link with an href and rel of alternate or no rel, plus published and updated. Relative links and date strings are kept as provided after trimming surrounding whitespace. URLs are displayed as text and never fetched."
+        },
+        {
+          "question": "How are repeated IDs counted?",
+          "answer": "The tool compares nonempty RSS guid or Atom id strings exactly after trimming whitespace. It flags each occurrence after the first. Missing fields are null in the JSON, and the report includes every entry, up to 200."
+        }
+      ]
+    }
+  },
+  "feedInspector": {
+    "source": "Feed XML",
+    "inspect": "Inspect feed",
+    "hint": "Paste RSS 2.0 or Atom 1.0 XML. Limits: {characters} UTF-16 code units and {entries} entries.",
+    "waiting": "Inspect a feed to see its entries and diagnostics.",
+    "summary": "{format} · Entries: {count}",
+    "feedLink": "Feed link",
+    "untitledFeed": "Untitled feed",
+    "entries": "Feed entries",
+    "untitledEntry": "Untitled entry",
+    "link": "Link",
+    "id": "Identifier",
+    "published": "Published",
+    "updated": "Updated",
+    "missingTitles": "Missing titles",
+    "missingLinks": "Missing links",
+    "duplicateIds": "Repeated IDs",
+    "duplicateId": "Identifier already used",
+    "report": "Feed report (JSON)",
+    "copyError": "Copy failed. Use Download to save the report.",
+    "errors": {
+      "empty": "Paste the feed XML.",
+      "tooLong": "The XML exceeds {characters} UTF-16 code units.",
+      "doctype": "Remove the DOCTYPE declaration and any entities it defines.",
+      "xml": "Enter well-formed XML with a single root element.",
+      "format": "Use an RSS 2.0 document or an Atom 1.0 feed with its namespace.",
+      "channel": "An RSS 2.0 document must contain exactly one channel directly inside rss.",
+      "tooMany": "The feed exceeds {entries} entries. Reduce the number of entries and try again."
+    }
+  }
+}

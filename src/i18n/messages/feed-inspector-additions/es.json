@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "feed-inspector": {
+      "name": "Inspector de fuentes RSS y Atom",
+      "description": "Revisa las entradas de una fuente y detecta títulos o enlaces ausentes e identificadores repetidos.",
+      "meta": {
+        "title": "Inspector de fuentes RSS y Atom con exportación JSON",
+        "description": "Pega XML de RSS 2.0 o Atom 1.0, revisa títulos, enlaces, fechas e identificadores duplicados, y exporta el informe JSON desde tu navegador.",
+        "keywords": "inspector RSS, fuente Atom, XML de sindicación, GUID duplicado, informe JSON"
+      },
+      "introduction": "Comprueba qué entradas ofrece la fuente de tu blog, registro de cambios o pódcast antes de publicarla. El informe conserva el orden original para que puedas comparar versiones y ver qué encontrarán primero tus suscriptores.",
+      "usage": [
+        "Pega el documento completo en XML de la fuente o selecciona «Cargar ejemplo» para probar con RSS.",
+        "Selecciona «Inspeccionar fuente». Revisa el formato, los títulos y enlaces que faltan y los identificadores repetidos. Usa los botones de página si hay muchas entradas.",
+        "Selecciona «Copiar» o «Descargar» para guardar todas las entradas en JSON. Pulsa «Vaciar» para revisar otra fuente."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué formatos puedo inspeccionar?",
+          "answer": "Puedes pegar RSS 2.0 con un solo channel o Atom 1.0 con el espacio de nombres de Atom, ya sea predeterminado o con prefijo. La herramienta comprueba la sintaxis XML y extrae campos concretos. La validación completa de la especificación se realiza por separado."
+        },
+        {
+          "question": "¿Qué enlaces y fechas aparecen en el informe?",
+          "answer": "RSS usa link y pubDate. Atom usa el primer enlace con href cuyo rel sea alternate o esté omitido, además de published y updated. Los enlaces relativos y las fechas conservan su escritura al quitar espacios exteriores. Las URL se muestran como texto y nunca se solicitan."
+        },
+        {
+          "question": "¿Cómo se cuentan los identificadores repetidos?",
+          "answer": "Se comparan exactamente los valores no vacíos de guid en RSS o id en Atom tras quitar espacios exteriores. Se marca cada aparición posterior a la primera. Los campos ausentes se guardan como null y el JSON incluye todas las entradas, hasta 200."
+        }
+      ]
+    }
+  },
+  "feedInspector": {
+    "source": "XML de la fuente",
+    "inspect": "Inspeccionar fuente",
+    "hint": "Pega XML de RSS 2.0 o Atom 1.0. Hasta {characters} unidades de código UTF-16 y {entries} entradas.",
+    "waiting": "Inspecciona una fuente para ver sus entradas y los avisos.",
+    "summary": "{format} · Entradas: {count}",
+    "feedLink": "Enlace de la fuente",
+    "untitledFeed": "Fuente sin título",
+    "entries": "Entradas de la fuente",
+    "untitledEntry": "Entrada sin título",
+    "link": "Enlace",
+    "id": "Identificador",
+    "published": "Publicación",
+    "updated": "Actualización",
+    "missingTitles": "Títulos ausentes",
+    "missingLinks": "Enlaces ausentes",
+    "duplicateIds": "ID repetidos",
+    "duplicateId": "Identificador ya utilizado",
+    "report": "Informe de la fuente (JSON)",
+    "copyError": "No se pudo copiar. Usa «Descargar» para guardar el informe.",
+    "errors": {
+      "empty": "Pega el XML de la fuente.",
+      "tooLong": "El XML supera {characters} unidades de código UTF-16.",
+      "doctype": "Quita la declaración DOCTYPE y las referencias a las entidades que define.",
+      "xml": "Introduce XML bien formado con un único elemento raíz.",
+      "format": "Usa RSS 2.0 o una fuente Atom 1.0 con su espacio de nombres.",
+      "channel": "RSS 2.0 debe contener exactamente un elemento channel directamente dentro de rss.",
+      "tooMany": "La fuente supera {entries} entradas. Reduce el número de entradas y vuelve a intentarlo."
+    }
+  }
+}

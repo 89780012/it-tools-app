@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "feed-inspector": {
+      "name": "RSS- und Atom-Feed-Inspektor",
+      "description": "Feed-Einträge prüfen und fehlende Titel, fehlende Links oder wiederholte Kennungen finden.",
+      "meta": {
+        "title": "RSS- und Atom-Feed prüfen und als JSON exportieren",
+        "description": "RSS-2.0- oder Atom-1.0-XML einfügen, Titel, Links, Datumsangaben und doppelte IDs prüfen und den JSON-Bericht im Browser exportieren.",
+        "keywords": "RSS-Feed prüfen, Atom-Feed analysieren, Feed-XML, doppelte GUID, JSON-Bericht"
+      },
+      "introduction": "Prüfen Sie vor der Veröffentlichung, welche Einträge Ihr Blog, Ihr Änderungsprotokoll oder Ihr Podcast im Feed anbietet. Der Bericht behält die Reihenfolge bei, sodass Sie Versionen vergleichen und sehen können, was Abonnenten zuerst angezeigt wird.",
+      "usage": [
+        "Fügen Sie das vollständige Dokument in Feed-XML ein oder wählen Sie „Beispiel laden“, um einen RSS-Feed auszuprobieren.",
+        "Wählen Sie „Feed prüfen“. Prüfen Sie das Format, fehlende Titel und Links sowie wiederholte IDs. Blättern Sie bei längeren Feeds durch die Seiten.",
+        "Wählen Sie „Kopieren“ oder „Herunterladen“, um alle Einträge als JSON zu speichern. Mit „Leeren“ können Sie einen weiteren Feed prüfen."
+      ],
+      "faq": [
+        {
+          "question": "Welche Formate unterstützt das Werkzeug?",
+          "answer": "Unterstützt werden RSS 2.0 mit genau einem channel und Atom 1.0 mit dem Atom-Namensraum, als Standardnamensraum oder mit Präfix. Das Werkzeug prüft die XML-Syntax und liest ausgewählte Felder aus. Eine vollständige Prüfung nach der Feed-Spezifikation ist separat erforderlich."
+        },
+        {
+          "question": "Welche Links und Datumsangaben stehen im Bericht?",
+          "answer": "Bei RSS werden link und pubDate gelesen. Bei Atom zählen der erste Link mit href und rel=alternate oder ohne rel sowie published und updated. Relative Links und Datumsangaben behalten ihre Schreibweise nach dem Entfernen von Leerraum am Anfang und Ende. URLs werden als Text angezeigt und nie aufgerufen."
+        },
+        {
+          "question": "Wie werden wiederholte IDs gezählt?",
+          "answer": "Nicht leere RSS-guid- und Atom-id-Werte werden nach dem Entfernen des äußeren Leerraums exakt verglichen. Jeder Treffer nach dem ersten wird markiert. Fehlende Felder stehen als null im JSON. Der Bericht enthält alle Einträge, höchstens 200."
+        }
+      ]
+    }
+  },
+  "feedInspector": {
+    "source": "Feed-XML",
+    "inspect": "Feed prüfen",
+    "hint": "XML in RSS 2.0 oder Atom 1.0 einfügen. Maximal {characters} UTF-16-Codeeinheiten und {entries} Einträge.",
+    "waiting": "Nach der Prüfung erscheinen hier Einträge und Hinweise.",
+    "summary": "{format} · Einträge: {count}",
+    "feedLink": "Feed-Link",
+    "untitledFeed": "Feed ohne Titel",
+    "entries": "Feed-Einträge",
+    "untitledEntry": "Eintrag ohne Titel",
+    "link": "Link",
+    "id": "Kennung",
+    "published": "Veröffentlicht",
+    "updated": "Aktualisiert",
+    "missingTitles": "Fehlende Titel",
+    "missingLinks": "Fehlende Links",
+    "duplicateIds": "Wiederholte IDs",
+    "duplicateId": "Kennung bereits verwendet",
+    "report": "Feed-Bericht (JSON)",
+    "copyError": "Kopieren fehlgeschlagen. Speichern Sie den Bericht über „Herunterladen“.",
+    "errors": {
+      "empty": "Fügen Sie den XML-Feed ein.",
+      "tooLong": "Das XML überschreitet {characters} UTF-16-Codeeinheiten.",
+      "doctype": "Entfernen Sie die DOCTYPE-Deklaration und Verweise auf darin definierte Entitäten.",
+      "xml": "Geben Sie wohlgeformtes XML mit genau einem Wurzelelement ein.",
+      "format": "Verwenden Sie ein RSS-2.0-Dokument oder einen Atom-1.0-Feed mit Atom-Namensraum.",
+      "channel": "Ein RSS-2.0-Dokument muss genau ein channel-Element direkt unter rss enthalten.",
+      "tooMany": "Der Feed hat mehr als {entries} Einträge. Verringern Sie die Anzahl und versuchen Sie es erneut."
+    }
+  }
+}

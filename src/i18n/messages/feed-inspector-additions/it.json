@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "feed-inspector": {
+      "name": "Analizzatore di feed RSS e Atom",
+      "description": "Esamina le voci di un feed e individua titoli o link mancanti e identificativi ripetuti.",
+      "meta": {
+        "title": "Analizzatore di feed RSS e Atom con esportazione JSON",
+        "description": "Incolla XML RSS 2.0 o Atom 1.0 per controllare titoli, link, date e ID duplicati. Esporta il rapporto JSON dal browser.",
+        "keywords": "analizzatore feed RSS, feed Atom, feed XML, GUID duplicato, rapporto JSON"
+      },
+      "introduction": "Controlla quali voci contiene il feed del tuo blog, registro delle modifiche o podcast prima di pubblicarlo. Il rapporto mantiene l’ordine del feed, così puoi confrontare le versioni e vedere cosa apparirà per primo agli iscritti.",
+      "usage": [
+        "Incolla il documento completo in XML del feed oppure seleziona «Carica esempio» per provare con un feed RSS.",
+        "Seleziona «Analizza feed». Controlla il formato, i titoli e i link mancanti e gli ID ripetuti. Usa i pulsanti di paginazione per scorrere i feed più lunghi.",
+        "Seleziona «Copia» o «Scarica» per salvare tutte le voci in JSON. Premi «Svuota» per analizzare un altro feed."
+      ],
+      "faq": [
+        {
+          "question": "Quali formati posso analizzare?",
+          "answer": "Puoi incollare RSS 2.0 con un solo channel o Atom 1.0 con lo spazio dei nomi Atom, predefinito o con prefisso. Lo strumento controlla la sintassi XML ed estrae alcuni campi. La convalida completa rispetto alle specifiche del feed va svolta a parte."
+        },
+        {
+          "question": "Quali link e date compaiono nel rapporto?",
+          "answer": "RSS usa i campi link e pubDate. Atom usa il primo link con href e rel uguale ad alternate oppure senza rel, oltre a published e updated. Link relativi e date conservano la forma originale dopo il taglio degli spazi ai bordi. Gli URL sono mostrati come testo e non vengono aperti."
+        },
+        {
+          "question": "Come vengono contati gli ID ripetuti?",
+          "answer": "I valori non vuoti di guid (RSS) o id (Atom) vengono confrontati esattamente dopo aver rimosso gli spazi ai bordi. Sono segnalate tutte le occorrenze successive alla prima. Nel JSON i campi assenti valgono null e il rapporto include tutte le voci, fino a 200."
+        }
+      ]
+    }
+  },
+  "feedInspector": {
+    "source": "XML del feed",
+    "inspect": "Analizza feed",
+    "hint": "Incolla XML RSS 2.0 o Atom 1.0. Limiti: {characters} unità di codice UTF-16 e {entries} voci.",
+    "waiting": "Analizza un feed per vedere le sue voci e le anomalie rilevate.",
+    "summary": "{format} · Voci: {count}",
+    "feedLink": "Link del feed",
+    "untitledFeed": "Feed senza titolo",
+    "entries": "Voci del feed",
+    "untitledEntry": "Voce senza titolo",
+    "link": "Link",
+    "id": "Identificativo",
+    "published": "Pubblicazione",
+    "updated": "Aggiornamento",
+    "missingTitles": "Titoli mancanti",
+    "missingLinks": "Link mancanti",
+    "duplicateIds": "ID ripetuti",
+    "duplicateId": "Identificativo già usato",
+    "report": "Rapporto del feed (JSON)",
+    "copyError": "Copia non riuscita. Usa «Scarica» per salvare il rapporto.",
+    "errors": {
+      "empty": "Incolla l’XML del feed.",
+      "tooLong": "L’XML supera {characters} unità di codice UTF-16.",
+      "doctype": "Rimuovi la dichiarazione DOCTYPE e i riferimenti alle entità che definisce.",
+      "xml": "Inserisci XML ben formato con un solo elemento radice.",
+      "format": "Usa un documento RSS 2.0 o un feed Atom 1.0 con il suo spazio dei nomi.",
+      "channel": "Un documento RSS 2.0 deve contenere esattamente un elemento channel direttamente in rss.",
+      "tooMany": "Il feed supera {entries} voci. Riduci il numero di voci e riprova."
+    }
+  }
+}

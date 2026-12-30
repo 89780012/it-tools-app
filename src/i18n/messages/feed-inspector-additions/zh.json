@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "feed-inspector": {
+      "name": "RSS/Atom 订阅源检查器",
+      "description": "查看订阅条目，找出缺失的标题、链接和重复的标识符。",
+      "meta": {
+        "title": "RSS/Atom 订阅源检查器与 JSON 导出",
+        "description": "粘贴 RSS 2.0 或 Atom 1.0 XML，检查标题、链接、日期和重复 ID，在浏览器中复制或下载 JSON 报告。",
+        "keywords": "RSS 检查器, Atom 订阅源, XML 订阅源, 重复 GUID, JSON 导出"
+      },
+      "introduction": "在发布博客、更新日志或播客前，核对订阅源里有哪些条目。报告按源文件顺序列出内容，便于比较不同版本，确认订阅者会先看到什么。",
+      "usage": [
+        "将完整文档粘贴到「订阅源 XML」，或点击「载入示例」试用 RSS 订阅源。",
+        "点击「检查订阅源」，查看格式、缺失的标题和链接以及重复的 ID。条目较多时可翻页。",
+        "点击「复制」或「下载」，将全部条目保存为 JSON。点击「清空」可检查另一个订阅源。"
+      ],
+      "faq": [
+        {
+          "question": "支持哪些订阅源格式？",
+          "answer": "支持含有一个 channel 的 RSS 2.0，以及使用默认或带前缀 Atom 命名空间的 Atom 1.0。工具会检查 XML 格式并提取指定字段，完整的订阅源规范校验需另行进行。"
+        },
+        {
+          "question": "报告会显示哪些链接和日期？",
+          "answer": "RSS 读取 link 和 pubDate。Atom 读取第一个带 href 且 rel 为 alternate 或省略 rel 的链接，以及 published 和 updated。去掉首尾空白后保留相对链接和日期的原始写法。链接以纯文本显示，工具不会访问链接地址。"
+        },
+        {
+          "question": "怎样判定重复的 ID？",
+          "answer": "去掉首尾空白后，逐字比较非空的 RSS guid 或 Atom id。同一标识符从第二次出现起都会被标记。缺失字段在 JSON 中为 null，报告包含全部条目，最多 200 条。"
+        }
+      ]
+    }
+  },
+  "feedInspector": {
+    "source": "订阅源 XML",
+    "inspect": "检查订阅源",
+    "hint": "粘贴 RSS 2.0 或 Atom 1.0 XML。最多 {characters} 个 UTF-16 代码单元、{entries} 条记录。",
+    "waiting": "检查订阅源后，这里会显示条目和诊断信息。",
+    "summary": "{format} · 条目数：{count}",
+    "feedLink": "订阅源链接",
+    "untitledFeed": "无标题的订阅源",
+    "entries": "订阅条目",
+    "untitledEntry": "无标题的条目",
+    "link": "链接",
+    "id": "标识符",
+    "published": "发布日期",
+    "updated": "更新日期",
+    "missingTitles": "缺少标题",
+    "missingLinks": "缺少链接",
+    "duplicateIds": "重复 ID",
+    "duplicateId": "该标识符已出现过",
+    "report": "订阅源报告（JSON）",
+    "copyError": "复制失败。请点击「下载」保存报告。",
+    "errors": {
+      "empty": "请粘贴订阅源 XML。",
+      "tooLong": "XML 超过 {characters} 个 UTF-16 代码单元。",
+      "doctype": "请移除 DOCTYPE 声明及其定义的实体引用。",
+      "xml": "请输入格式正确且只有一个根元素的 XML。",
+      "format": "请输入 RSS 2.0 文档或带 Atom 命名空间的 Atom 1.0 订阅源。",
+      "channel": "RSS 2.0 文档的 rss 根元素下必须有且仅有一个直接子元素 channel。",
+      "tooMany": "条目数超过 {entries}。请减少条目后重试。"
+    }
+  }
+}

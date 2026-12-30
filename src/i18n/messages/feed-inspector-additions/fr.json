@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "feed-inspector": {
+      "name": "Inspecteur de flux RSS et Atom",
+      "description": "Examinez les entrées d’un flux et repérez les titres ou liens manquants et les identifiants répétés.",
+      "meta": {
+        "title": "Inspecteur de flux RSS et Atom avec export JSON",
+        "description": "Collez un flux XML RSS 2.0 ou Atom 1.0 pour vérifier ses titres, liens, dates et identifiants répétés, puis exporter le rapport JSON dans votre navigateur.",
+        "keywords": "inspection RSS, flux Atom, flux XML, GUID dupliqué, rapport JSON"
+      },
+      "introduction": "Vérifiez ce que le flux de votre blog, journal des modifications ou podcast contient avant sa publication. Le rapport suit l’ordre des entrées, ce qui facilite la comparaison de versions et permet de voir ce que vos abonnés découvriront en premier.",
+      "usage": [
+        "Collez le document complet dans XML du flux ou sélectionnez « Charger un exemple » pour essayer un flux RSS.",
+        "Sélectionnez « Inspecter le flux ». Vérifiez le format, les titres et liens manquants et les identifiants répétés. Utilisez les boutons de pagination pour parcourir les flux longs.",
+        "Sélectionnez « Copier » ou « Télécharger » pour enregistrer toutes les entrées en JSON. Sélectionnez « Vider » pour inspecter un autre flux."
+      ],
+      "faq": [
+        {
+          "question": "Quels formats puis-je inspecter ?",
+          "answer": "L’outil accepte RSS 2.0 avec un seul élément channel ou Atom 1.0 avec l’espace de noms Atom, par défaut ou avec préfixe. Il vérifie la syntaxe XML et extrait certains champs. La validation complète de la spécification du flux se fait séparément."
+        },
+        {
+          "question": "Quels liens et dates le rapport affiche-t-il ?",
+          "answer": "Pour RSS, il lit link et pubDate. Pour Atom, il lit le premier lien qui fournit href et dont rel vaut alternate ou est absent, ainsi que published et updated. Les liens relatifs et les dates gardent leur forme après suppression des espaces aux extrémités. Les URL restent du texte et ne sont jamais chargées."
+        },
+        {
+          "question": "Comment les identifiants répétés sont-ils comptés ?",
+          "answer": "Les valeurs renseignées de guid (RSS) ou d’id (Atom) sont comparées à l’identique après suppression des espaces aux extrémités. Chaque occurrence après la première est signalée. Les champs absents valent null dans le JSON, qui contient toutes les entrées, dans la limite de 200."
+        }
+      ]
+    }
+  },
+  "feedInspector": {
+    "source": "XML du flux",
+    "inspect": "Inspecter le flux",
+    "hint": "Collez un flux XML RSS 2.0 ou Atom 1.0. Limites : {characters} unités de code UTF-16 et {entries} entrées.",
+    "waiting": "Inspectez un flux pour afficher ses entrées et les anomalies relevées.",
+    "summary": "{format} · Nombre d’entrées : {count}",
+    "feedLink": "Lien du flux",
+    "untitledFeed": "Flux sans titre",
+    "entries": "Entrées du flux",
+    "untitledEntry": "Entrée sans titre",
+    "link": "Lien",
+    "id": "Identifiant",
+    "published": "Publication",
+    "updated": "Mise à jour",
+    "missingTitles": "Titres manquants",
+    "missingLinks": "Liens manquants",
+    "duplicateIds": "Identifiants répétés",
+    "duplicateId": "Identifiant déjà utilisé",
+    "report": "Rapport du flux (JSON)",
+    "copyError": "La copie a échoué. Utilisez « Télécharger » pour enregistrer le rapport.",
+    "errors": {
+      "empty": "Collez le XML du flux.",
+      "tooLong": "Le XML dépasse {characters} unités de code UTF-16.",
+      "doctype": "Retirez la déclaration DOCTYPE et les références aux entités qu’elle définit.",
+      "xml": "Saisissez un XML bien formé avec un seul élément racine.",
+      "format": "Utilisez un document RSS 2.0 ou un flux Atom 1.0 avec son espace de noms.",
+      "channel": "Un document RSS 2.0 doit contenir exactement un élément channel directement dans rss.",
+      "tooMany": "Le flux dépasse {entries} entrées. Réduisez leur nombre et réessayez."
+    }
+  }
+}

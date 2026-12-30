@@ -58,6 +58,7 @@ const socialPreviewTools = new Set([
   'cors-response-checker',
   'polygon-area-calculator',
   'histogram-generator',
+  'feed-inspector',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }
