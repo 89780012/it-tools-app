@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "critical-path-calculator": {
+      "name": "Kritischer Pfad berechnen",
+      "description": "Ermitteln Sie aus Dauer und Abhängigkeiten den frühesten Projektabschluss, den kritischen Pfad und die Pufferzeiten.",
+      "meta": {
+        "title": "Kritischer Pfad und Pufferzeiten für Projektpläne",
+        "description": "Berechnen Sie bei Ende-Anfang-Abhängigkeiten die kürzeste Projektdauer, einen kritischen Pfad und die Gesamtpufferzeit jeder Aufgabe. Exportieren Sie den Plan als JSON.",
+        "keywords": "kritischer Pfad berechnen, Methode des kritischen Pfades, CPM, Projektplanung, Aufgabenabhängigkeiten, Gesamtpufferzeit"
+      },
+      "introduction": "Prüfen Sie mit der Methode des kritischen Pfades einen Releaseplan oder schätzen Sie die Durchlaufzeit eines Projekts. Der Plan zeigt, welche Aufgaben parallel beginnen können und wie weit sie sich ohne Verzögerung des Projekts verschieben lassen.",
+      "usage": [
+        "Tragen Sie in die Aufgabenliste eine Aufgabe pro Zeile im Format Aufgabe | Dauer | Vorgänger ein. Verwenden Sie durchgehend dieselbe Zeiteinheit. Mit „Beispiel laden“ können Sie einen Releaseplan ausprobieren.",
+        "Wählen Sie „Zeitplan berechnen“. Prüfen Sie die kürzeste Projektdauer und einen kritischen Pfad. Unter „Aufgabenzeiten“ sehen Sie die frühesten und spätesten Termine sowie die Gesamtpufferzeiten.",
+        "Wählen Sie „Kopieren“ oder „Herunterladen“, um den vollständigen Plan als JSON zu speichern. Mit „Leeren“ beginnen Sie einen neuen Plan."
+      ],
+      "faq": [
+        {
+          "question": "Welche Abhängigkeiten und Zeiteinheiten kann ich eingeben?",
+          "answer": "Trennen Sie Vorgänger mit Kommas oder lassen Sie das dritte Feld leer. Eine Aufgabe beginnt frühestens, wenn alle ihre Vorgänger erledigt sind. Verwenden Sie durchgehend Stunden, Tage oder eine andere feste Einheit. Schreiben Sie Dezimalzahlen mit Punkt und bis zu zwei Nachkommastellen. Null steht für einen Meilenstein. Die Zeiten zählen ab Projektbeginn, ohne Kalender und Ressourcenbeschränkungen."
+        },
+        {
+          "question": "Was passiert bei mehreren gleich langen kritischen Pfaden?",
+          "answer": "Die Ausgabe zeigt eine Aufgabenkette, die den frühesten Projektabschluss erreicht. Auch auf anderen Pfaden werden alle Aufgaben ohne Gesamtpufferzeit als „Kritisch“ markiert. Die Gesamtpufferzeit ist der späteste abzüglich des frühesten Beginns. Für alle Endaufgaben gilt derselbe Projektabschluss."
+        }
+      ]
+    }
+  },
+  "criticalPathCalculator": {
+    "source": "Aufgabenliste",
+    "calculate": "Zeitplan berechnen",
+    "hint": "Format Aufgabe | Dauer | Vorgänger. Trennen Sie Vorgänger mit Kommas. Beachten Sie bei Namen die Groß- und Kleinschreibung und die Grenze von {name} UTF-16-Codeeinheiten. Maximal {tasks} Aufgaben.",
+    "waiting": "Berechnen Sie den Zeitplan, um den kritischen Pfad und die Aufgabenzeiten zu sehen.",
+    "summary": "Projektdauer {time} · Kritische Aufgaben {count}",
+    "path": "Ein kritischer Pfad",
+    "taskTimings": "Aufgabenzeiten",
+    "critical": "Kritisch",
+    "duration": "Dauer",
+    "earliestStart": "Frühester Beginn",
+    "earliestFinish": "Frühestes Ende",
+    "latestStart": "Spätester Beginn",
+    "latestFinish": "Spätestes Ende",
+    "totalFloat": "Gesamtpufferzeit",
+    "report": "Zeitplan (JSON)",
+    "copyError": "Kopieren fehlgeschlagen. Wählen Sie „Herunterladen“, um den Bericht zu speichern.",
+    "errors": {
+      "empty": "Geben Sie mindestens eine Aufgabe ein.",
+      "tooLong": "Die Aufgabenliste überschreitet {characters} UTF-16-Codeeinheiten.",
+      "tooManyTasks": "Geben Sie höchstens {tasks} Aufgaben ein.",
+      "row": "Prüfen Sie Zeile {line}. Verwenden Sie Aufgabe | Dauer | Vorgänger. Namen brauchen 1 bis {name} UTF-16-Codeeinheiten und dürfen keine Kommas oder Steuerzeichen enthalten.",
+      "duration": "Prüfen Sie die Dauer in Zeile {line}. Geben Sie einen Wert von 0 bis {duration} mit Dezimalpunkt und höchstens zwei Nachkommastellen ein.",
+      "tooManyDependencies": "Mit Zeile {line} wird die Grenze von {dependencies} Vorgängerverweisen überschritten.",
+      "duplicateTask": "Die Aufgabe in Zeile {line} ist mehrfach definiert.",
+      "duplicateDependency": "Zeile {line} nennt denselben Vorgänger mehrfach.",
+      "unknownDependency": "Zeile {line} verweist auf einen nicht definierten Vorgänger.",
+      "cycle": "Dieser Abhängigkeitszyklus verhindert die Zeitplanung."
+    }
+  }
+}

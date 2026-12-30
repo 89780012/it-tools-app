@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "critical-path-calculator": {
+      "name": "Critical Path Calculator",
+      "description": "Find a project’s earliest finish, critical path and task float from durations and dependencies.",
+      "meta": {
+        "title": "Critical Path Calculator for Project Schedules",
+        "description": "Calculate the minimum project duration, one critical path and total float for each task. Enter finish-to-start dependencies and export the full schedule as JSON.",
+        "keywords": "critical path calculator, critical path method, CPM, project schedule, task dependencies, total float"
+      },
+      "introduction": "Use the critical path method to check a release plan or estimate a project’s turnaround. The schedule shows which tasks can start in parallel and how much each task can slip before it delays the project.",
+      "usage": [
+        "Enter one task per line in Task list using the format Task | Duration | Prerequisites. Use the same time unit for all durations. Select Load example to try a release plan.",
+        "Select Calculate schedule to see the minimum project duration and one critical path. Review Task timings for the earliest and latest times and the total float of each task.",
+        "Select Copy or Download to save the entire schedule as JSON. Select Clear to start another plan."
+      ],
+      "faq": [
+        {
+          "question": "Which dependencies and time units can I enter?",
+          "answer": "List prerequisites separated by commas, or leave the third field blank for a task with none. A task can start once all its prerequisites finish. Use the same unit throughout, such as hours or days, and a decimal point with up to two decimal places. Zero represents a milestone. Times are measured from project start, with no calendar or resource limits."
+        },
+        {
+          "question": "What if several critical paths tie?",
+          "answer": "The result shows one chain of tasks that reaches the earliest project finish. All tasks with zero total float are marked Critical, even when they fall on another chain. Total float is the difference between a task’s latest and earliest start. Each project terminal is measured against the same project finish."
+        }
+      ]
+    }
+  },
+  "criticalPathCalculator": {
+    "source": "Task list",
+    "calculate": "Calculate schedule",
+    "hint": "Use Task | Duration | Prerequisites, with comma-separated prerequisites. Task names are case-sensitive and limited to {name} UTF-16 code units. Use up to {tasks} tasks.",
+    "waiting": "Calculate a schedule to see the critical path and task timings.",
+    "summary": "Project duration {time} · Critical tasks {count}",
+    "path": "One critical path",
+    "taskTimings": "Task timings",
+    "critical": "Critical",
+    "duration": "Duration",
+    "earliestStart": "Earliest start",
+    "earliestFinish": "Earliest finish",
+    "latestStart": "Latest start",
+    "latestFinish": "Latest finish",
+    "totalFloat": "Total float",
+    "report": "Schedule report (JSON)",
+    "copyError": "Copy failed. Select Download to save the report.",
+    "errors": {
+      "empty": "Enter at least one task.",
+      "tooLong": "The task list exceeds {characters} UTF-16 code units.",
+      "tooManyTasks": "Use at most {tasks} tasks.",
+      "row": "Check line {line}. Use Task | Duration | Prerequisites and nonempty names of up to {name} UTF-16 code units without commas or control characters.",
+      "duration": "Check the duration on line {line}. Enter a value from 0 to {duration} with up to two decimal places and a decimal point.",
+      "tooManyDependencies": "Line {line} exceeds the limit of {dependencies} prerequisite references for the list.",
+      "duplicateTask": "The task on line {line} is defined more than once.",
+      "duplicateDependency": "Line {line} lists the same prerequisite more than once.",
+      "unknownDependency": "Line {line} refers to an undefined prerequisite.",
+      "cycle": "This dependency cycle prevents scheduling."
+    }
+  }
+}

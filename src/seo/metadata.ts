@@ -59,6 +59,7 @@ const socialPreviewTools = new Set([
   'polygon-area-calculator',
   'histogram-generator',
   'feed-inspector',
+  'critical-path-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

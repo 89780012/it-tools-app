@@ -113,6 +113,7 @@ export const toolsConfig: ToolCategory[] = [
     ['unified-diff-applier', 'file-diff'],
     ['polygon-area-calculator', 'map-pin'],
     ['histogram-generator', 'table'],
+    ['critical-path-calculator', 'git-branch'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

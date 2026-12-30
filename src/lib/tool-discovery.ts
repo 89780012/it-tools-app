@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'critical-path-calculator': 'CPM critical path project schedule project planning task dependencies finish-to-start total slack total float 关键路径法 项目排程 工期计算 总时差 浮动时间',
   'feed-inspector': 'RSS Atom feed inspector syndication podcast feed XML news feed duplicate GUID RSS Atom 订阅源检查 播客订阅 重复条目',
   'histogram-generator': 'histogram bin count frequency distribution latency distribution bucket width 直方图 频数分布 分箱统计 延迟分布',
   'polygon-area-calculator': 'shoelace formula planar polygon area perimeter centroid Cartesian vertices CAD coordinates 鞋带公式 多边形面积 坐标求面积 平面多边形 顶点 面积质心 周长',
@@ -249,6 +250,7 @@ export const recommendedToolIds = [
 ]
 const workflows = [
   ['feed-inspector', 'xml-formatter', 'xpath-tester', 'xml-sitemap-inspector'],
+  ['critical-path-calculator', 'dependency-sorter', 'date-duration-calculator', 'timesheet-calculator'],
   ['histogram-generator', 'descriptive-statistics', 'time-series-aggregator', 'csv-table-editor'],
   ['xpath-tester', 'xml-formatter', 'xml-to-json', 'xml-sitemap-inspector', 'jsonpath-query'],
   ['html-table-to-csv', 'csv-table-editor', 'csv-to-json', 'css-selector-tester'],

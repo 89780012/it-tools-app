@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "critical-path-calculator": {
+      "name": "Calculadora do caminho crítico",
+      "description": "Encontre a conclusão mais cedo do projeto, o caminho crítico e a folga das tarefas a partir das durações e dependências.",
+      "meta": {
+        "title": "Calculadora do caminho crítico para planeamento de projetos",
+        "description": "Calcule a duração mínima, um caminho crítico e a folga total de cada tarefa com dependências fim-início. Exporte o cronograma completo em JSON.",
+        "keywords": "calculadora do caminho crítico, método do caminho crítico, CPM, planeamento de projetos, dependências de tarefas, folga total"
+      },
+      "introduction": "Use o método do caminho crítico para rever um plano de lançamento ou estimar o prazo de um projeto. O cronograma mostra que tarefas podem começar em paralelo e quanto se pode atrasar cada uma sem adiar o projeto.",
+      "usage": [
+        "Na Lista de tarefas, introduza uma tarefa por linha no formato Tarefa | Duração | Predecessoras. Use sempre a mesma unidade de tempo. Selecione «Carregar exemplo» para experimentar um plano de lançamento.",
+        "Selecione «Calcular cronograma» para ver a duração mínima e um caminho crítico. Em «Tempos das tarefas», consulte os inícios e fins mais cedo e mais tarde e a folga total.",
+        "Selecione «Copiar» ou «Transferir» para guardar o cronograma completo em JSON. Selecione «Limpar» para iniciar outro plano."
+      ],
+      "faq": [
+        {
+          "question": "Que dependências e unidades de tempo posso introduzir?",
+          "answer": "Separe as predecessoras com vírgulas ou deixe o terceiro campo em branco. Uma tarefa pode começar assim que todas as suas predecessoras tiverem terminado. Use a mesma unidade, como horas ou dias, e um ponto decimal com até duas casas. O zero indica um marco. Os tempos contam a partir do início do projeto, sem restrições de calendário ou de recursos."
+        },
+        {
+          "question": "O que acontece se houver vários caminhos críticos com a mesma duração?",
+          "answer": "O resultado mostra uma sequência de tarefas que atinge a conclusão mais cedo do projeto. Todas as tarefas com folga total zero são marcadas como «Crítica», mesmo noutro caminho. A folga total é a diferença entre o início mais tarde e o início mais cedo. As tarefas terminais têm a mesma referência de fim do projeto."
+        }
+      ]
+    }
+  },
+  "criticalPathCalculator": {
+    "source": "Lista de tarefas",
+    "calculate": "Calcular cronograma",
+    "hint": "Use Tarefa | Duração | Predecessoras e separe as predecessoras com vírgulas. Os nomes distinguem maiúsculas de minúsculas e admitem até {name} unidades UTF-16. Máximo de {tasks} tarefas.",
+    "waiting": "Calcule um cronograma para ver o caminho crítico e os tempos das tarefas.",
+    "summary": "Duração do projeto {time} · Tarefas críticas {count}",
+    "path": "Um caminho crítico",
+    "taskTimings": "Tempos das tarefas",
+    "critical": "Crítica",
+    "duration": "Duração",
+    "earliestStart": "Início mais cedo",
+    "earliestFinish": "Fim mais cedo",
+    "latestStart": "Início mais tarde",
+    "latestFinish": "Fim mais tarde",
+    "totalFloat": "Folga total",
+    "report": "Relatório do cronograma (JSON)",
+    "copyError": "Não foi possível copiar. Selecione «Transferir» para guardar o relatório.",
+    "errors": {
+      "empty": "Introduza pelo menos uma tarefa.",
+      "tooLong": "A lista excede {characters} unidades UTF-16.",
+      "tooManyTasks": "Introduza no máximo {tasks} tarefas.",
+      "row": "Verifique a linha {line}. Use Tarefa | Duração | Predecessoras. Os nomes devem ter de 1 a {name} unidades UTF-16, sem vírgulas ou caracteres de controlo.",
+      "duration": "Verifique a duração na linha {line}. Introduza um número entre 0 e {duration} com ponto decimal e até duas casas.",
+      "tooManyDependencies": "A linha {line} faz ultrapassar o limite de {dependencies} referências a predecessoras.",
+      "duplicateTask": "A tarefa da linha {line} foi definida mais de uma vez.",
+      "duplicateDependency": "A linha {line} indica a mesma predecessora mais de uma vez.",
+      "unknownDependency": "A linha {line} refere-se a uma predecessora por definir.",
+      "cycle": "Este ciclo de dependências impede o cálculo do cronograma."
+    }
+  }
+}

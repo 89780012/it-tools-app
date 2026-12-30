@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "critical-path-calculator": {
+      "name": "Calculadora de ruta crítica",
+      "description": "Obtén el fin más temprano del proyecto, su ruta crítica y la holgura de las tareas a partir de las duraciones y dependencias.",
+      "meta": {
+        "title": "Calculadora de ruta crítica para la planificación de proyectos",
+        "description": "Calcula la duración mínima, una ruta crítica y la holgura total de cada tarea con dependencias de fin a inicio. Exporta el cronograma completo en JSON.",
+        "keywords": "calculadora de ruta crítica, método de la ruta crítica, CPM, cronograma, dependencias de tareas, holgura total"
+      },
+      "introduction": "Aplica el método de la ruta crítica para revisar un plan de lanzamiento o estimar el plazo de un proyecto. El cronograma muestra qué tareas pueden empezar en paralelo y cuánto se puede retrasar cada una sin aplazar la entrega.",
+      "usage": [
+        "En Lista de tareas, escribe una tarea por línea con el formato Tarea | Duración | Predecesoras. Usa la misma unidad de tiempo en todas las duraciones. Pulsa «Cargar ejemplo» para probar un plan de lanzamiento.",
+        "Pulsa «Calcular cronograma» para ver la duración mínima y una ruta crítica. Consulta «Tiempos de las tareas» para ver las fechas relativas de inicio y fin más tempranas y tardías y la holgura total.",
+        "Pulsa «Copiar» o «Descargar» para guardar el cronograma completo en JSON. Pulsa «Vaciar» para iniciar otro plan."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué dependencias y unidades de tiempo puedo introducir?",
+          "answer": "Separa las tareas predecesoras con comas o deja vacío el tercer campo. Una tarea puede empezar cuando terminen todas sus predecesoras. Usa siempre la misma unidad, como horas o días, con punto decimal y hasta dos decimales. El cero representa un hito. Los tiempos se cuentan desde el inicio del proyecto, sin calendario ni límites de recursos."
+        },
+        {
+          "question": "¿Qué ocurre si hay varias rutas críticas de igual duración?",
+          "answer": "El resultado muestra una cadena de tareas que alcanza el fin más temprano del proyecto. Las tareas con holgura total cero se marcan como «Crítica» incluso si pertenecen a otra ruta. La holgura total es la diferencia entre el inicio más tardío y el más temprano. Todas las tareas terminales se calculan con el mismo fin del proyecto."
+        }
+      ]
+    }
+  },
+  "criticalPathCalculator": {
+    "source": "Lista de tareas",
+    "calculate": "Calcular cronograma",
+    "hint": "Usa Tarea | Duración | Predecesoras. Separa las predecesoras con comas. Los nombres distinguen mayúsculas y minúsculas, con un máximo de {name} unidades UTF-16. Admite hasta {tasks} tareas.",
+    "waiting": "Calcula un cronograma para ver la ruta crítica y los tiempos de las tareas.",
+    "summary": "Duración del proyecto {time} · Tareas críticas {count}",
+    "path": "Una ruta crítica",
+    "taskTimings": "Tiempos de las tareas",
+    "critical": "Crítica",
+    "duration": "Duración",
+    "earliestStart": "Inicio más temprano",
+    "earliestFinish": "Fin más temprano",
+    "latestStart": "Inicio más tardío",
+    "latestFinish": "Fin más tardío",
+    "totalFloat": "Holgura total",
+    "report": "Informe del cronograma (JSON)",
+    "copyError": "No se pudo copiar. Pulsa «Descargar» para guardar el informe.",
+    "errors": {
+      "empty": "Introduce al menos una tarea.",
+      "tooLong": "La lista supera las {characters} unidades UTF-16.",
+      "tooManyTasks": "Introduce un máximo de {tasks} tareas.",
+      "row": "Revisa la línea {line}. Usa Tarea | Duración | Predecesoras. Los nombres deben tener de 1 a {name} unidades UTF-16 y no contener comas ni caracteres de control.",
+      "duration": "Revisa la duración de la línea {line}. Introduce un número entre 0 y {duration} con punto decimal y hasta dos decimales.",
+      "tooManyDependencies": "La línea {line} hace que se supere el límite de {dependencies} referencias a predecesoras.",
+      "duplicateTask": "La tarea de la línea {line} se ha definido más de una vez.",
+      "duplicateDependency": "La línea {line} indica la misma predecesora más de una vez.",
+      "unknownDependency": "La línea {line} hace referencia a una predecesora sin definir.",
+      "cycle": "Este ciclo de dependencias impide calcular el cronograma."
+    }
+  }
+}

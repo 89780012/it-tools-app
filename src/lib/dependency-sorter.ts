@@ -53,6 +53,13 @@ export function sortDependencies(source: string): DependencyResult {
   for (const [name, deps] of graph) for (const dep of deps) {
     if (!graph.has(dep)) throw new DependencyError('missing', `${JSON.stringify(name)} → ${JSON.stringify(dep)}`);
   }
+  return orderDependencyGraph(graph);
+}
+
+/** Order a validated graph whose keys and prerequisite lists are unique.
+ * Every prerequisite must also be a key in the graph. */
+export function orderDependencyGraph(graph: ReadonlyMap<string, readonly string[]>): DependencyResult {
+  const names = [...graph.keys()].sort();
   const pending = new Map(names.map(name => [name, graph.get(name)!.length]));
   const dependents = new Map(names.map(name => [name, [] as string[]]));
   let edges = 0;

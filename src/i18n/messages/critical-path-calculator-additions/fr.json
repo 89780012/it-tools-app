@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "critical-path-calculator": {
+      "name": "Calculateur de chemin critique",
+      "description": "Trouvez la fin au plus tôt d’un projet, son chemin critique et les marges des tâches à partir de leurs durées et dépendances.",
+      "meta": {
+        "title": "Calculateur de chemin critique pour la planification de projet",
+        "description": "Calculez la durée minimale, un chemin critique et la marge totale de chaque tâche avec des dépendances fin-début. Exportez le planning complet en JSON.",
+        "keywords": "calculateur de chemin critique, méthode du chemin critique, CPM, planning de projet, dépendances des tâches, marge totale"
+      },
+      "introduction": "Appliquez la méthode du chemin critique pour vérifier un plan de mise en production ou estimer le délai d’un projet. Le planning indique quelles tâches peuvent démarrer en parallèle et de combien chacune peut être retardée sans décaler la fin du projet.",
+      "usage": [
+        "Dans « Liste des tâches », saisissez une tâche par ligne au format Tâche | Durée | Prédécesseurs. Utilisez la même unité partout. Cliquez sur « Charger un exemple » pour essayer un plan de mise en production.",
+        "Cliquez sur « Calculer le planning » pour afficher la durée minimale et un chemin critique. Consultez « Délais des tâches » pour voir les débuts et fins au plus tôt et au plus tard, ainsi que la marge totale.",
+        "Cliquez sur « Copier » ou « Télécharger » pour enregistrer le planning complet en JSON. Cliquez sur « Vider » pour préparer un autre projet."
+      ],
+      "faq": [
+        {
+          "question": "Quelles dépendances et unités de temps puis-je saisir ?",
+          "answer": "Séparez les prédécesseurs par des virgules ou laissez le troisième champ vide. Une tâche peut démarrer dès que tous ses prédécesseurs sont terminés. Choisissez une unité commune, comme l’heure ou le jour, et saisissez jusqu’à deux décimales avec un point. Zéro représente un jalon. Les temps sont comptés depuis le début du projet, sans calendrier ni contraintes de ressources."
+        },
+        {
+          "question": "Que se passe-t-il si plusieurs chemins critiques ont la même durée ?",
+          "answer": "Le résultat montre une chaîne de tâches qui atteint la fin au plus tôt du projet. Toutes les tâches dont la marge totale est nulle portent la mention « Critique », même sur un autre chemin. La marge totale est l’écart entre le début au plus tard et le début au plus tôt. Les tâches terminales partagent la même fin de projet."
+        }
+      ]
+    }
+  },
+  "criticalPathCalculator": {
+    "source": "Liste des tâches",
+    "calculate": "Calculer le planning",
+    "hint": "Format Tâche | Durée | Prédécesseurs. Séparez les prédécesseurs par des virgules. Les noms respectent la casse et sont limités à {name} unités UTF-16. Maximum de {tasks} tâches.",
+    "waiting": "Calculez un planning pour voir le chemin critique et les délais des tâches.",
+    "summary": "Durée du projet {time} · Tâches critiques {count}",
+    "path": "Un chemin critique",
+    "taskTimings": "Délais des tâches",
+    "critical": "Critique",
+    "duration": "Durée",
+    "earliestStart": "Début au plus tôt",
+    "earliestFinish": "Fin au plus tôt",
+    "latestStart": "Début au plus tard",
+    "latestFinish": "Fin au plus tard",
+    "totalFloat": "Marge totale",
+    "report": "Rapport du planning (JSON)",
+    "copyError": "Échec de la copie. Cliquez sur « Télécharger » pour enregistrer le rapport.",
+    "errors": {
+      "empty": "Saisissez au moins une tâche.",
+      "tooLong": "La liste dépasse {characters} unités UTF-16.",
+      "tooManyTasks": "Saisissez au maximum {tasks} tâches.",
+      "row": "Vérifiez la ligne {line}. Utilisez Tâche | Durée | Prédécesseurs. Un nom doit contenir de 1 à {name} unités UTF-16, sans virgule ni caractère de contrôle.",
+      "duration": "Vérifiez la durée à la ligne {line}. Saisissez un nombre de 0 à {duration}, avec un point et deux décimales au maximum.",
+      "tooManyDependencies": "La ligne {line} dépasse la limite de {dependencies} références à des prédécesseurs.",
+      "duplicateTask": "La tâche à la ligne {line} est définie plusieurs fois.",
+      "duplicateDependency": "La ligne {line} indique plusieurs fois le même prédécesseur.",
+      "unknownDependency": "La ligne {line} fait référence à un prédécesseur non défini.",
+      "cycle": "Ce cycle de dépendances empêche le calcul du planning."
+    }
+  }
+}

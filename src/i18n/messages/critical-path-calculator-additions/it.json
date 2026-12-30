@@ -1,0 +1,59 @@
+{
+  "tools": {
+    "critical-path-calculator": {
+      "name": "Calcolatore del percorso critico",
+      "description": "Trova il primo completamento possibile del progetto, il percorso critico e il margine delle attività partendo da durate e dipendenze.",
+      "meta": {
+        "title": "Calcolatore del percorso critico per la pianificazione dei progetti",
+        "description": "Calcola la durata minima, un percorso critico e il margine totale di ogni attività con dipendenze fine-inizio. Esporta la pianificazione completa in JSON.",
+        "keywords": "calcolatore del percorso critico, metodo del percorso critico, CPM, pianificazione progetti, dipendenze delle attività, margine totale"
+      },
+      "introduction": "Usa il metodo del percorso critico per verificare un piano di rilascio o stimare quanto richiede un progetto. Il prospetto mostra quali attività possono partire in parallelo e di quanto ciascuna può slittare senza ritardare il progetto.",
+      "usage": [
+        "In Elenco attività inserisci una riga per attività nel formato Attività | Durata | Predecessori. Usa sempre la stessa unità di tempo. Seleziona «Carica esempio» per provare un piano di rilascio.",
+        "Seleziona «Calcola pianificazione» per vedere la durata minima e un percorso critico. In «Tempi delle attività» puoi verificare gli inizi e le fini al più presto e al più tardi e il margine totale.",
+        "Seleziona «Copia» o «Scarica» per salvare il prospetto completo in JSON. Seleziona «Svuota» per iniziare un altro piano."
+      ],
+      "faq": [
+        {
+          "question": "Quali dipendenze e unità di tempo posso inserire?",
+          "answer": "Separa i predecessori con virgole o lascia vuoto il terzo campo. Un’attività può cominciare quando tutti i predecessori sono terminati. Usa sempre la stessa unità, per esempio ore o giorni, con il punto come separatore e non più di due decimali. Zero indica una tappa di progetto. I tempi decorrono dall’inizio del progetto, senza vincoli di calendario o risorse."
+        },
+        {
+          "question": "Cosa succede se più percorsi critici hanno la stessa durata?",
+          "answer": "Il risultato mostra una sequenza di attività che raggiunge il primo completamento possibile del progetto. Tutte le attività con margine totale nullo sono contrassegnate come «Critica», anche su un altro percorso. Il margine totale è la differenza tra l’inizio al più tardi e quello al più presto. Per tutte le attività terminali si usa la stessa fine del progetto."
+        }
+      ]
+    }
+  },
+  "criticalPathCalculator": {
+    "source": "Elenco attività",
+    "calculate": "Calcola pianificazione",
+    "hint": "Usa Attività | Durata | Predecessori. Separa i predecessori con virgole. I nomi distinguono maiuscole e minuscole e ammettono fino a {name} unità UTF-16. Massimo {tasks} attività.",
+    "waiting": "Calcola il piano per vedere il percorso critico e i tempi delle attività.",
+    "summary": "Durata del progetto {time} · Attività critiche {count}",
+    "path": "Un percorso critico",
+    "taskTimings": "Tempi delle attività",
+    "critical": "Critica",
+    "duration": "Durata",
+    "earliestStart": "Inizio al più presto",
+    "earliestFinish": "Fine al più presto",
+    "latestStart": "Inizio al più tardi",
+    "latestFinish": "Fine al più tardi",
+    "totalFloat": "Margine totale",
+    "report": "Rapporto di pianificazione (JSON)",
+    "copyError": "Copia non riuscita. Seleziona «Scarica» per salvare il rapporto.",
+    "errors": {
+      "empty": "Inserisci almeno un’attività.",
+      "tooLong": "L’elenco supera {characters} unità UTF-16.",
+      "tooManyTasks": "Inserisci al massimo {tasks} attività.",
+      "row": "Controlla la riga {line}. Usa Attività | Durata | Predecessori. I nomi devono contenere da 1 a {name} unità UTF-16, senza virgole né caratteri di controllo.",
+      "duration": "Controlla la durata alla riga {line}. Usa un valore da 0 a {duration}, con il punto e fino a due decimali.",
+      "tooManyDependencies": "La riga {line} fa superare il limite di {dependencies} riferimenti ai predecessori.",
+      "duplicateTask": "L’attività alla riga {line} è definita più di una volta.",
+      "duplicateDependency": "La riga {line} indica lo stesso predecessore più di una volta.",
+      "unknownDependency": "La riga {line} fa riferimento a un predecessore non definito.",
+      "cycle": "Questo ciclo di dipendenze impedisce il calcolo della pianificazione."
+    }
+  }
+}
