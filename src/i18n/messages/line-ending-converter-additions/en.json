@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "Line Ending Converter",
+      "description": "Count LF, CRLF and CR line endings, then convert a UTF-8 file or pasted text to one format.",
+      "meta": {
+        "title": "Line Ending Converter for LF, CRLF and CR",
+        "description": "Detect mixed line endings in a UTF-8 file and convert to LF, CRLF or CR in your browser. Choose how to handle the final newline and download the exact result.",
+        "keywords": "line ending converter, LF, CRLF, CR, Unix line endings, Windows line endings, final newline, UTF-8 BOM"
+      },
+      "introduction": "Use this converter when a script, configuration file or data export moves between operating systems. The input counts help diagnose mixed line endings before you save a consistent copy.",
+      "usage": [
+        "Select File, then Choose UTF-8 file to inspect original line endings. Use Paste text for a snippet, or Load example to try a file with mixed endings.",
+        "Choose Output format and End of file, then select Convert line endings. Check Original line endings and the Output preview to verify the result.",
+        "Select Copy to reuse the text or Download to keep the exact output bytes. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Why does pasted CRLF show up as LF?",
+          "answer": "Browsers can normalize CRLF and CR to LF in the text box. Choose File to count the actual line endings in a UTF-8 file of up to 1 MiB. The converter preserves a leading UTF-8 BOM and all characters other than CR and LF. It rejects invalid UTF-8 and NUL characters."
+        },
+        {
+          "question": "How do the end-of-file options work?",
+          "answer": "Keep as entered retains any trailing breaks and converts them to the chosen format. Add if missing appends one break only if the output has none at the end. Remove trailing breaks strips all line breaks at the end, which can remove trailing blank lines. It preserves spaces and tabs. Use Download when another app requires exact line endings."
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "Input source",
+    "modes": {
+      "text": "Paste text",
+      "file": "File"
+    },
+    "text": "Text to convert",
+    "textHint": "The text box can normalize line endings to LF. Choose File to inspect the original line endings.",
+    "choose": "Choose UTF-8 file",
+    "fileHint": "Local UTF-8 text, up to 1 MiB. The file is read with its original line endings.",
+    "target": "Output format",
+    "formats": {
+      "LF": "LF (Unix, Linux, macOS)",
+      "CRLF": "CRLF (Windows)",
+      "CR": "CR (classic Mac OS)"
+    },
+    "final": "End of file",
+    "finalOptions": {
+      "keep": "Keep as entered",
+      "add": "Add if missing",
+      "remove": "Remove trailing breaks"
+    },
+    "convert": "Convert line endings",
+    "waiting": "Convert the input to see line ending counts and a preview.",
+    "reading": "Reading the file…",
+    "summary": "Output: {count} line endings, {bytes} bytes in UTF-8.",
+    "original": "Original line endings",
+    "endsWithBreak": "The output ends with a line break.",
+    "noFinalBreak": "The output has no final line break.",
+    "bom": "The UTF-8 BOM was preserved.",
+    "preview": "Output preview",
+    "previewHint": "A marker shows each converted line ending. The preview leaves out the BOM.",
+    "truncated": "Only the beginning is shown here. Copy and Download use the complete result.",
+    "noPreview": "The output has no content to preview.",
+    "output": "Converted text",
+    "errors": {
+      "empty": "Paste text or select a nonempty UTF-8 file.",
+      "tooLarge": "The input is larger than 1 MiB.",
+      "invalidText": "Use valid UTF-8 text without NUL characters.",
+      "read": "The file could not be read. Try selecting it again."
+    }
+  }
+}

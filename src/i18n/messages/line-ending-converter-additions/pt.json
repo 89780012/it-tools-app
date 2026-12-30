@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "Conversor de fins de linha",
+      "description": "Conta os fins de linha LF, CRLF e CR e uniformiza o formato num ficheiro UTF-8 ou num texto colado.",
+      "meta": {
+        "title": "Conversor de fins de linha LF, CRLF e CR",
+        "description": "Detete fins de linha mistos num ficheiro UTF-8 e converta-os em LF, CRLF ou CR. Ajuste a quebra final e transfira o resultado exato.",
+        "keywords": "conversor de fins de linha, quebras de linha, LF, CRLF, CR, quebra final, BOM UTF-8"
+      },
+      "introduction": "Ao transferir scripts, ficheiros de configuração ou exportações entre sistemas operativos, podem misturar-se diferentes quebras de linha. Verifique as contagens do original antes de guardar uma cópia uniforme.",
+      "usage": [
+        "Selecione Ficheiro e depois Escolher ficheiro UTF-8 para verificar os fins de linha originais. Use Colar texto para um excerto ou Carregar exemplo para testar fins de linha mistos.",
+        "Defina o Formato de saída e o Fim do ficheiro. Selecione Converter fins de linha e verifique os Fins de linha originais e a Pré-visualização do resultado.",
+        "Selecione Copiar para reutilizar o texto ou Transferir para guardar os bytes exatos. Selecione Limpar para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Porque é que o CRLF colado aparece como LF?",
+          "answer": "O navegador pode uniformizar CRLF e CR como LF na caixa de texto. Selecione Ficheiro para contar os fins de linha reais de um ficheiro UTF-8 até 1 MiB. O conversor preserva a marca BOM UTF-8 no início e todos os caracteres exceto CR e LF. Rejeita UTF-8 inválido e caracteres NUL."
+        },
+        {
+          "question": "Como funcionam as opções de fim do ficheiro?",
+          "answer": "Manter preserva as quebras existentes no fim e converte-as para o formato escolhido. Adicionar se faltar acrescenta uma só quebra se o texto não terminar com nenhuma. Remover quebras finais retira todas as quebras consecutivas no fim e pode eliminar linhas vazias. Espaços e tabulações são preservados. Use Transferir para preservar os bytes exatos."
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "Origem dos dados",
+    "modes": {
+      "text": "Colar texto",
+      "file": "Ficheiro"
+    },
+    "text": "Texto a converter",
+    "textHint": "A caixa de texto pode uniformizar as quebras como LF. Selecione Ficheiro para verificar o formato original.",
+    "choose": "Escolher ficheiro UTF-8",
+    "fileHint": "Ficheiro de texto UTF-8 local até 1 MiB. A leitura preserva os fins de linha originais.",
+    "target": "Formato de saída",
+    "formats": {
+      "LF": "LF (Unix, Linux, macOS)",
+      "CRLF": "CRLF (Windows)",
+      "CR": "CR (Mac OS clássico)"
+    },
+    "final": "Fim do ficheiro",
+    "finalOptions": {
+      "keep": "Manter",
+      "add": "Adicionar se faltar",
+      "remove": "Remover quebras finais"
+    },
+    "convert": "Converter fins de linha",
+    "waiting": "Converta a entrada para ver a contagem e a pré-visualização.",
+    "reading": "A ler o ficheiro…",
+    "summary": "Resultado: {count} fins de linha, {bytes} bytes em UTF-8.",
+    "original": "Fins de linha originais",
+    "endsWithBreak": "O resultado termina com uma quebra de linha.",
+    "noFinalBreak": "O resultado não tem uma quebra de linha final.",
+    "bom": "A marca BOM UTF-8 foi preservada.",
+    "preview": "Pré-visualização do resultado",
+    "previewHint": "Cada fim de linha convertido tem um marcador. A pré-visualização omite a marca BOM.",
+    "truncated": "Só é mostrado o início. Copiar e Transferir usam o resultado completo.",
+    "noPreview": "O resultado não tem conteúdo para mostrar.",
+    "output": "Texto convertido",
+    "errors": {
+      "empty": "Cole texto ou selecione um ficheiro UTF-8 não vazio.",
+      "tooLarge": "O tamanho excede 1 MiB.",
+      "invalidText": "Use texto UTF-8 válido sem caracteres NUL.",
+      "read": "Não foi possível ler o ficheiro. Volte a selecioná-lo."
+    }
+  }
+}

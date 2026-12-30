@@ -60,6 +60,7 @@ const socialPreviewTools = new Set([
   'histogram-generator',
   'feed-inspector',
   'critical-path-calculator',
+  'line-ending-converter',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

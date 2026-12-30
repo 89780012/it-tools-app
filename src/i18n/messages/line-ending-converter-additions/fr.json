@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "Convertisseur de fins de ligne",
+      "description": "Compte les fins de ligne LF, CRLF et CR, puis uniformise celles d’un fichier UTF-8 ou d’un texte collé.",
+      "meta": {
+        "title": "Convertisseur de fins de ligne LF, CRLF et CR",
+        "description": "Repérez les fins de ligne mélangées dans un fichier UTF-8 et convertissez-les en LF, CRLF ou CR. Réglez le saut final et téléchargez le résultat exact.",
+        "keywords": "conversion de fins de ligne, saut de ligne, LF, CRLF, CR, fin de fichier, BOM UTF-8"
+      },
+      "introduction": "Les fins de ligne d’un script, d’un fichier de configuration ou d’un export peuvent se mélanger lors d’un transfert entre systèmes. Vérifiez leurs nombres dans l’original avant d’enregistrer une copie uniforme.",
+      "usage": [
+        "Sélectionnez Fichier puis Choisir un fichier UTF-8 pour examiner les fins de ligne d’origine. Utilisez Coller du texte pour un extrait ou Charger un exemple pour essayer un fichier mixte.",
+        "Réglez Format de sortie et Fin du fichier, puis sélectionnez Convertir les fins de ligne. Consultez les Fins de ligne d’origine et l’Aperçu du résultat.",
+        "Sélectionnez Copier pour réutiliser le texte ou Télécharger pour récupérer les octets exacts. Sélectionnez Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi les CRLF collés apparaissent-ils comme des LF ?",
+          "answer": "Le navigateur peut convertir les CRLF et CR en LF dans la zone de texte. Sélectionnez Fichier pour compter les fins de ligne réelles d’un fichier UTF-8 de 1 Mio maximum. Le BOM UTF-8 initial et les caractères autres que CR et LF sont conservés. Les fichiers UTF-8 invalides et les caractères NUL sont refusés."
+        },
+        {
+          "question": "À quoi servent les options de fin de fichier ?",
+          "answer": "Conserver garde les sauts de ligne finaux en les adaptant au format choisi. Ajouter si absent ajoute un saut uniquement s’il n’y en a pas à la fin. Supprimer les sauts finaux retire tous les sauts consécutifs à la fin et peut supprimer des lignes vides. Les espaces et tabulations sont conservés. Utilisez Télécharger pour préserver les octets exacts."
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "Source des données",
+    "modes": {
+      "text": "Coller du texte",
+      "file": "Fichier"
+    },
+    "text": "Texte à convertir",
+    "textHint": "La zone de texte peut uniformiser les fins de ligne en LF. Sélectionnez Fichier pour examiner les fins d’origine.",
+    "choose": "Choisir un fichier UTF-8",
+    "fileHint": "Fichier texte UTF-8 local de 1 Mio maximum, lu avec ses fins de ligne d’origine.",
+    "target": "Format de sortie",
+    "formats": {
+      "LF": "LF (Unix, Linux, macOS)",
+      "CRLF": "CRLF (Windows)",
+      "CR": "CR (Mac OS classique)"
+    },
+    "final": "Fin du fichier",
+    "finalOptions": {
+      "keep": "Conserver",
+      "add": "Ajouter si absent",
+      "remove": "Supprimer les sauts finaux"
+    },
+    "convert": "Convertir les fins de ligne",
+    "waiting": "Convertissez le contenu pour afficher le nombre de fins de ligne et un aperçu.",
+    "reading": "Lecture du fichier…",
+    "summary": "Résultat : {count} fins de ligne, {bytes} octets en UTF-8.",
+    "original": "Fins de ligne d’origine",
+    "endsWithBreak": "Le résultat se termine par un saut de ligne.",
+    "noFinalBreak": "Le résultat ne comporte pas de saut de ligne final.",
+    "bom": "Le BOM UTF-8 a été conservé.",
+    "preview": "Aperçu du résultat",
+    "previewHint": "Un repère signale chaque fin de ligne convertie. L’aperçu masque le BOM.",
+    "truncated": "Seul le début est affiché. Copier et Télécharger utilisent le résultat complet.",
+    "noPreview": "Le résultat ne contient rien à afficher.",
+    "output": "Texte converti",
+    "errors": {
+      "empty": "Collez du texte ou sélectionnez un fichier UTF-8 non vide.",
+      "tooLarge": "La taille dépasse 1 Mio.",
+      "invalidText": "Utilisez du texte UTF-8 valide sans caractères NUL.",
+      "read": "Impossible de lire le fichier. Sélectionnez-le à nouveau."
+    }
+  }
+}

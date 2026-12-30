@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "换行符转换器",
+      "description": "统计 LF、CRLF、CR，并将 UTF-8 文件或粘贴文本的换行符统一为一种格式。",
+      "meta": {
+        "title": "换行符转换器：LF、CRLF 和 CR 互转",
+        "description": "在浏览器中识别 UTF-8 文件里混用的换行符，转换为 LF、CRLF 或 CR。可设置文件末尾是否换行，并下载字节准确的结果。",
+        "keywords": "换行符转换, LF 转 CRLF, Windows 换行, Unix 换行, 混合换行符, 文件末尾换行, UTF-8 BOM"
+      },
+      "introduction": "脚本、配置文件或导出数据在不同操作系统之间传递时，可能混入不同的换行符。先统计原始换行，再保存一份格式统一的副本。",
+      "usage": [
+        "选择「文件」，点击「选择 UTF-8 文件」检查原始换行符。处理片段可选「粘贴文本」，也可点击「载入示例」试用含混合换行符的文件。",
+        "选择「输出格式」和「文件末尾」的处理方式，再点击「转换换行符」。查看「原始换行符」统计和「输出预览」。",
+        "点击「复制」取用文本，或点击「下载」保存原样输出的字节。点击「清空」开始处理下一份输入。"
+      ],
+      "faq": [
+        {
+          "question": "为什么粘贴的 CRLF 会显示为 LF？",
+          "answer": "浏览器可能将文本框里的 CRLF 和 CR 统一成 LF。选择「文件」可统计 UTF-8 文件中的实际换行符，文件最大为 1 MiB。工具保留开头的 UTF-8 BOM 以及 CR、LF 以外的字符。无效的 UTF-8 或含 NUL 字符的输入会报错。"
+        },
+        {
+          "question": "文件末尾的选项有何区别？",
+          "answer": "「保持原状」保留末尾原有的换行，并将其转换成所选格式。「缺少时添加」仅在末尾没有换行时补一个。「移除末尾换行」会删去末尾连续的换行符，因此也可能移除末尾空行。空格和制表符仍会保留。下游程序要求换行符字节准确时，请使用「下载」。"
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "输入来源",
+    "modes": {
+      "text": "粘贴文本",
+      "file": "文件"
+    },
+    "text": "待转换文本",
+    "textHint": "文本框可能将各种换行符统一成 LF。要检查原始换行符，请选「文件」。",
+    "choose": "选择 UTF-8 文件",
+    "fileHint": "支持最大 1 MiB 的本地 UTF-8 文本文件，读取时保留原始换行符。",
+    "target": "输出格式",
+    "formats": {
+      "LF": "LF（Unix、Linux、macOS）",
+      "CRLF": "CRLF（Windows）",
+      "CR": "CR（经典 Mac OS）"
+    },
+    "final": "文件末尾",
+    "finalOptions": {
+      "keep": "保持原状",
+      "add": "缺少时添加",
+      "remove": "移除末尾换行"
+    },
+    "convert": "转换换行符",
+    "waiting": "转换后可查看换行符统计和预览。",
+    "reading": "正在读取文件…",
+    "summary": "输出包含 {count} 个换行符，共 {bytes} 个 UTF-8 字节。",
+    "original": "原始换行符",
+    "endsWithBreak": "输出末尾有换行。",
+    "noFinalBreak": "输出末尾没有换行。",
+    "bom": "已保留 UTF-8 BOM。",
+    "preview": "输出预览",
+    "previewHint": "每个换行符均有格式标记。预览省略 BOM。",
+    "truncated": "这里只展示开头一段。「复制」和「下载」包含完整结果。",
+    "noPreview": "输出没有可预览的内容。",
+    "output": "转换后的文本",
+    "errors": {
+      "empty": "请粘贴文本或选择非空的 UTF-8 文件。",
+      "tooLarge": "输入超过 1 MiB。",
+      "invalidText": "请输入有效的 UTF-8 文本，并去除 NUL 字符。",
+      "read": "无法读取文件，请重新选择。"
+    }
+  }
+}

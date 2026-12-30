@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "Conversor de finales de línea",
+      "description": "Cuenta los finales de línea LF, CRLF y CR y unifica su formato en un archivo UTF-8 o en texto pegado.",
+      "meta": {
+        "title": "Conversor de finales de línea LF, CRLF y CR",
+        "description": "Detecta finales de línea mixtos en un archivo UTF-8 y conviértelos en LF, CRLF o CR. Configura el salto final y descarga el resultado exacto.",
+        "keywords": "conversor de finales de línea, saltos de línea, LF, CRLF, CR, salto final, BOM UTF-8"
+      },
+      "introduction": "Al pasar un script, un archivo de configuración o una exportación de datos de un sistema operativo a otro, pueden mezclarse varios tipos de salto. Consulta los recuentos del original antes de guardar una copia uniforme.",
+      "usage": [
+        "Selecciona Archivo y luego Elegir archivo UTF-8 para examinar los saltos originales. Usa Pegar texto para un fragmento o Cargar ejemplo para probar con saltos mixtos.",
+        "Configura el Formato de salida y el Fin del archivo. Selecciona Convertir saltos de línea y consulta los Saltos de línea originales y la Vista previa del resultado.",
+        "Selecciona Copiar para reutilizar el texto o Descargar para obtener los bytes exactos. Selecciona Vaciar para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué el CRLF pegado se muestra como LF?",
+          "answer": "El navegador puede transformar CRLF y CR en LF en el cuadro de texto. Selecciona Archivo para contar los saltos reales de un archivo UTF-8 de hasta 1 MiB. Se conservan la marca BOM UTF-8 inicial y todos los caracteres salvo CR y LF. Se rechazan el UTF-8 mal formado y los caracteres NUL."
+        },
+        {
+          "question": "¿Qué hacen las opciones de fin de archivo?",
+          "answer": "Conservar mantiene los saltos finales existentes y los adapta al formato elegido. Añadir si falta agrega un único salto si no hay ninguno al final. Quitar los saltos finales elimina todos los saltos consecutivos al final y puede suprimir líneas vacías. Los espacios y las tabulaciones se conservan. Usa Descargar si necesitas mantener los saltos exactos."
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "Origen de los datos",
+    "modes": {
+      "text": "Pegar texto",
+      "file": "Archivo"
+    },
+    "text": "Texto para convertir",
+    "textHint": "El cuadro de texto puede unificar los saltos en LF. Selecciona Archivo para examinar los saltos originales.",
+    "choose": "Elegir archivo UTF-8",
+    "fileHint": "Archivo de texto UTF-8 local de hasta 1 MiB. Se lee con sus saltos de línea originales.",
+    "target": "Formato de salida",
+    "formats": {
+      "LF": "LF (Unix, Linux, macOS)",
+      "CRLF": "CRLF (Windows)",
+      "CR": "CR (Mac OS clásico)"
+    },
+    "final": "Fin del archivo",
+    "finalOptions": {
+      "keep": "Conservar",
+      "add": "Añadir si falta",
+      "remove": "Quitar los saltos finales"
+    },
+    "convert": "Convertir saltos de línea",
+    "waiting": "Convierte la entrada para ver los recuentos de saltos y una vista previa.",
+    "reading": "Leyendo el archivo…",
+    "summary": "Resultado: {count} saltos de línea, {bytes} bytes en UTF-8.",
+    "original": "Saltos de línea originales",
+    "endsWithBreak": "El resultado termina con un salto de línea.",
+    "noFinalBreak": "El resultado no tiene salto de línea final.",
+    "bom": "Se ha conservado la marca BOM UTF-8.",
+    "preview": "Vista previa del resultado",
+    "previewHint": "Cada salto convertido lleva una marca. La vista previa omite la marca BOM.",
+    "truncated": "Solo se muestra el principio. Copiar y Descargar usan el resultado completo.",
+    "noPreview": "No hay contenido que mostrar en la vista previa.",
+    "output": "Texto convertido",
+    "errors": {
+      "empty": "Pega texto o selecciona un archivo UTF-8 no vacío.",
+      "tooLarge": "La entrada supera 1 MiB.",
+      "invalidText": "Usa texto UTF-8 válido sin caracteres NUL.",
+      "read": "No se ha podido leer el archivo. Intenta seleccionarlo de nuevo."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "Convertitore di terminatori di riga",
+      "description": "Conta i terminatori di riga LF, CRLF e CR e uniformali in un file UTF-8 o nel testo incollato.",
+      "meta": {
+        "title": "Convertitore di terminatori di riga LF, CRLF e CR",
+        "description": "Rileva i terminatori misti nei file UTF-8 e convertili in LF, CRLF o CR. Scegli come gestire l’a capo finale e scarica il risultato esatto.",
+        "keywords": "convertitore terminatori di riga, fine riga, LF, CRLF, CR, a capo finale, BOM UTF-8"
+      },
+      "introduction": "Quando sposti script, file di configurazione o dati esportati tra diversi sistemi operativi, i caratteri di fine riga possono mescolarsi. Controlla quanti ne contiene l’originale prima di salvare una copia uniforme.",
+      "usage": [
+        "Seleziona File e poi Scegli file UTF-8 per verificare i terminatori originali. Usa Incolla testo per un frammento o Carica esempio per provare un file con terminatori misti.",
+        "Imposta Formato di uscita e Fine del file, poi seleziona Converti terminatori di riga. Controlla i Terminatori di riga originali e l’Anteprima del risultato.",
+        "Seleziona Copia per riutilizzare il testo o Scarica per salvare i byte esatti. Seleziona Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Perché incollando un CRLF compare un LF?",
+          "answer": "Il browser può normalizzare CRLF e CR in LF nel campo di testo. Seleziona File per contare i terminatori effettivi di un file UTF-8 fino a 1 MiB. Il convertitore conserva il BOM UTF-8 iniziale e tutti i caratteri diversi da CR e LF. Rifiuta UTF-8 non valido e caratteri NUL."
+        },
+        {
+          "question": "Come funzionano le opzioni di fine file?",
+          "answer": "Mantieni conserva i terminatori finali esistenti nel formato scelto. Aggiungi se manca aggiunge un solo terminatore se il testo non finisce già con un a capo. Rimuovi gli a capo finali elimina quelli consecutivi alla fine, quindi può rimuovere righe vuote. Spazi e tabulazioni restano. Usa Scarica per mantenere i byte esatti."
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "Origine dei dati",
+    "modes": {
+      "text": "Incolla testo",
+      "file": "File"
+    },
+    "text": "Testo da convertire",
+    "textHint": "Il campo di testo può normalizzare i terminatori in LF. Seleziona File per esaminare gli originali.",
+    "choose": "Scegli file UTF-8",
+    "fileHint": "File di testo UTF-8 locale fino a 1 MiB. La lettura conserva i terminatori originali.",
+    "target": "Formato di uscita",
+    "formats": {
+      "LF": "LF (Unix, Linux, macOS)",
+      "CRLF": "CRLF (Windows)",
+      "CR": "CR (Mac OS classico)"
+    },
+    "final": "Fine del file",
+    "finalOptions": {
+      "keep": "Mantieni",
+      "add": "Aggiungi se manca",
+      "remove": "Rimuovi gli a capo finali"
+    },
+    "convert": "Converti terminatori di riga",
+    "waiting": "Converti il contenuto per vedere il conteggio e un’anteprima.",
+    "reading": "Lettura del file…",
+    "summary": "Risultato: {count} terminatori di riga, {bytes} byte in UTF-8.",
+    "original": "Terminatori di riga originali",
+    "endsWithBreak": "Il risultato termina con un a capo.",
+    "noFinalBreak": "Il risultato non ha un a capo finale.",
+    "bom": "Il BOM UTF-8 è stato conservato.",
+    "preview": "Anteprima del risultato",
+    "previewHint": "Un indicatore segnala ogni terminatore convertito. Il BOM è omesso dall’anteprima.",
+    "truncated": "Viene mostrato solo l’inizio. Copia e Scarica usano il risultato completo.",
+    "noPreview": "Il risultato non ha contenuto da mostrare.",
+    "output": "Testo convertito",
+    "errors": {
+      "empty": "Incolla del testo o seleziona un file UTF-8 non vuoto.",
+      "tooLarge": "I dati superano 1 MiB.",
+      "invalidText": "Usa testo UTF-8 valido senza caratteri NUL.",
+      "read": "Impossibile leggere il file. Prova a selezionarlo di nuovo."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "tools": {
+    "line-ending-converter": {
+      "name": "Zeilenenden-Konverter",
+      "description": "Zählt LF-, CRLF- und CR-Zeilenenden und vereinheitlicht sie in einer UTF-8-Datei oder in eingefügtem Text.",
+      "meta": {
+        "title": "Zeilenenden-Konverter für LF, CRLF und CR",
+        "description": "Erkenne gemischte Zeilenenden in einer UTF-8-Datei und wandle sie im Browser in LF, CRLF oder CR um. Lege fest, wie der letzte Umbruch behandelt wird.",
+        "keywords": "Zeilenenden konvertieren, Zeilenumbruch, LF, CRLF, CR, Windows-Zeilenenden, UTF-8-BOM"
+      },
+      "introduction": "Beim Austausch von Skripten, Konfigurationsdateien oder Datenexporten zwischen Betriebssystemen können verschiedene Zeilenenden zusammenkommen. Prüfe ihre Anzahl im Original und speichere eine vereinheitlichte Kopie.",
+      "usage": [
+        "Wähle Datei und dann UTF-8-Datei auswählen, um die ursprünglichen Zeilenenden zu prüfen. Nutze Text einfügen für einen Ausschnitt oder Beispiel laden für gemischte Zeilenenden.",
+        "Lege Ausgabeformat und Dateiende fest und wähle Zeilenenden umwandeln. Prüfe die ursprünglichen Zeilenenden und die Ausgabevorschau.",
+        "Wähle Kopieren, um den Text weiterzuverwenden, oder Herunterladen, um die exakten Bytes zu speichern. Mit Leeren beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Warum erscheint eingefügtes CRLF als LF?",
+          "answer": "Browser können CRLF und CR im Textfeld zu LF vereinheitlichen. Wähle Datei, um die tatsächlichen Zeilenenden einer UTF-8-Datei bis 1 MiB zu zählen. Eine UTF-8-BOM am Anfang und alle Zeichen außer CR und LF bleiben erhalten. Ungültiges UTF-8 und NUL-Zeichen werden abgelehnt."
+        },
+        {
+          "question": "Was bewirken die Einstellungen für das Dateiende?",
+          "answer": "Beibehalten übernimmt vorhandene letzte Umbrüche im gewählten Format. Bei Bedarf ergänzen fügt genau einen Umbruch an, falls am Ende keiner steht. Umbrüche am Ende entfernen löscht alle direkt aufeinanderfolgenden Umbrüche am Schluss und kann dort Leerzeilen entfernen. Leerzeichen und Tabulatoren bleiben erhalten. Nutze Herunterladen für bytegenaue Zeilenenden."
+        }
+      ]
+    }
+  },
+  "lineEndingConverter": {
+    "sourceMode": "Eingabequelle",
+    "modes": {
+      "text": "Text einfügen",
+      "file": "Datei"
+    },
+    "text": "Zu konvertierender Text",
+    "textHint": "Das Textfeld kann Zeilenenden zu LF vereinheitlichen. Wähle Datei, um die ursprünglichen Zeilenenden zu prüfen.",
+    "choose": "UTF-8-Datei auswählen",
+    "fileHint": "Lokale UTF-8-Textdatei bis 1 MiB. Die ursprünglichen Zeilenenden werden beim Lesen beibehalten.",
+    "target": "Ausgabeformat",
+    "formats": {
+      "LF": "LF (Unix, Linux, macOS)",
+      "CRLF": "CRLF (Windows)",
+      "CR": "CR (klassisches Mac OS)"
+    },
+    "final": "Dateiende",
+    "finalOptions": {
+      "keep": "Beibehalten",
+      "add": "Bei Bedarf ergänzen",
+      "remove": "Umbrüche am Ende entfernen"
+    },
+    "convert": "Zeilenenden umwandeln",
+    "waiting": "Wandle die Eingabe um, um die Anzahl der Zeilenenden und eine Vorschau zu sehen.",
+    "reading": "Datei wird gelesen …",
+    "summary": "Ausgabe: {count} Zeilenenden, {bytes} Bytes in UTF-8.",
+    "original": "Ursprüngliche Zeilenenden",
+    "endsWithBreak": "Die Ausgabe endet mit einem Zeilenumbruch.",
+    "noFinalBreak": "Die Ausgabe hat keinen abschließenden Zeilenumbruch.",
+    "bom": "Die UTF-8-BOM wurde beibehalten.",
+    "preview": "Ausgabevorschau",
+    "previewHint": "Eine Markierung zeigt jedes umgewandelte Zeilenende. Die Vorschau blendet die BOM aus.",
+    "truncated": "Hier erscheint nur der Anfang. Kopieren und Herunterladen verwenden die vollständige Ausgabe.",
+    "noPreview": "Die Ausgabe enthält keinen Text für die Vorschau.",
+    "output": "Konvertierter Text",
+    "errors": {
+      "empty": "Füge Text ein oder wähle eine nicht leere UTF-8-Datei.",
+      "tooLarge": "Die Eingabe ist größer als 1 MiB.",
+      "invalidText": "Verwende gültigen UTF-8-Text ohne NUL-Zeichen.",
+      "read": "Die Datei konnte nicht gelesen werden. Wähle sie erneut aus."
+    }
+  }
+}
