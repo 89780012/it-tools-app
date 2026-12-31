@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "fiscal-year-calculator": {
+      "name": "Calculadora de ano e trimestre fiscal",
+      "description": "Descubra a que trimestre e mês fiscal pertence uma data e consulte o início e o fim do exercício e de cada trimestre.",
+      "meta": {
+        "title": "Calcular ano, trimestre e mês fiscal",
+        "description": "Defina o mês de início do exercício e informe uma data para calcular o período fiscal. Consulte os intervalos e exporte os dados para JSON.",
+        "keywords": "calculadora de ano fiscal, trimestre fiscal, exercício financeiro, mês fiscal, calendário contábil"
+      },
+      "introduction": "Associe uma fatura ou transação ao período correto ou confira as datas trimestrais de um orçamento. Se o exercício começar em abril, fevereiro do ano seguinte faz parte do quarto trimestre.",
+      "usage": [
+        "Preencha «Data (YYYY-MM-DD)» ou use «Carregar exemplo» para testar um exercício que começa em abril.",
+        "Em «Mês de início do ano fiscal», escolha o primeiro mês usado pela sua organização e clique em «Calcular».",
+        "Confira o trimestre destacado e os intervalos. No «Relatório JSON», use «Copiar» ou «Transferir». Clique em «Limpar» para reiniciar."
+      ],
+      "faq": [
+        {
+          "question": "As datas de início e fim estão incluídas?",
+          "answer": "Sim. Se o exercício começa em abril, o primeiro trimestre vai de 1.º de abril a 30 de junho, inclusive. O segundo começa em 1.º de julho. Abril é o primeiro mês fiscal."
+        },
+        {
+          "question": "Que calendários fiscais são compatíveis?",
+          "answer": "O cálculo usa meses do calendário gregoriano e quatro trimestres de três meses. O exercício inteiro precisa estar entre os anos 0001 e 9999. Calendários por semana, como o 4-4-5, não são aceitos."
+        },
+        {
+          "question": "O que significam startYear e endYear no relatório JSON?",
+          "answer": "São os anos civis do primeiro e do último dia do exercício. Use o ano que segue a convenção da sua organização. Se o exercício começa em janeiro, os dois valores são iguais."
+        }
+      ]
+    }
+  },
+  "fiscalYear": {
+    "date": "Data (YYYY-MM-DD)",
+    "format": "Digite uma data gregoriana com quatro dígitos para o ano e dois para o mês e o dia.",
+    "startMonth": "Mês de início do ano fiscal",
+    "calculate": "Calcular",
+    "waiting": "Calcule para ver as datas do exercício e dos quatro trimestres.",
+    "summary": "Trimestre fiscal {quarter} · Mês fiscal {month}",
+    "yearRange": "Datas do ano fiscal",
+    "quarters": "Datas dos trimestres fiscais",
+    "quarter": "Trimestre {number}",
+    "report": "Relatório JSON",
+    "errors": {
+      "invalidDate": "Digite uma data gregoriana válida no formato YYYY-MM-DD, com um ano entre 0001 e 9999.",
+      "invalidMonth": "Escolha um mês de início entre janeiro e dezembro.",
+      "outsideRange": "Com esse mês de início, parte do exercício fica fora dos anos 0001 a 9999. Altere a data ou o mês de início."
+    }
+  }
+}

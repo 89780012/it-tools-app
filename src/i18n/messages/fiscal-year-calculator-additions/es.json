@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "fiscal-year-calculator": {
+      "name": "Calculadora de año y trimestre fiscal",
+      "description": "Averigua el trimestre y el mes fiscal de una fecha y consulta los límites del ejercicio y de cada trimestre.",
+      "meta": {
+        "title": "Calculadora de año y trimestre fiscal en línea",
+        "description": "Elige el mes de inicio del ejercicio e introduce una fecha para obtener su trimestre, su mes fiscal y los rangos de fechas. Exporta el resultado en JSON.",
+        "keywords": "calculadora de año fiscal, trimestre fiscal, ejercicio contable, mes fiscal, calendario contable"
+      },
+      "introduction": "Asigna una factura o un movimiento al período correcto o comprueba las fechas de cierre de un presupuesto. Si el ejercicio empieza en abril, el febrero siguiente cae en el cuarto trimestre.",
+      "usage": [
+        "Escribe una fecha en «Fecha (YYYY-MM-DD)» o pulsa «Cargar ejemplo» para probar un ejercicio que empieza en abril.",
+        "En «Mes de inicio del año fiscal», elige el primer mes del ejercicio de tu organización y pulsa «Calcular».",
+        "Revisa el trimestre resaltado y los rangos. Usa «Copiar» o «Descargar» en «Informe JSON», o pulsa «Vaciar» para empezar de nuevo."
+      ],
+      "faq": [
+        {
+          "question": "¿Se incluyen las fechas de inicio y fin?",
+          "answer": "Sí. Si el ejercicio empieza en abril, el primer trimestre abarca del 1 de abril al 30 de junio, ambos incluidos. El 1 de julio comienza el segundo trimestre. Abril es el primer mes fiscal."
+        },
+        {
+          "question": "¿Qué calendarios fiscales se admiten?",
+          "answer": "Se usan meses del calendario gregoriano y cuatro trimestres de tres meses. El ejercicio completo debe quedar entre los años 0001 y 9999. Los calendarios semanales, como el 4-4-5, quedan fuera de este cálculo."
+        },
+        {
+          "question": "¿Qué significan startYear y endYear en el informe JSON?",
+          "answer": "Son los años gregorianos en los que caen el primer y el último día del ejercicio. Usa el que corresponda al convenio de tu organización. Si el ejercicio comienza en enero, coinciden."
+        }
+      ]
+    }
+  },
+  "fiscalYear": {
+    "date": "Fecha (YYYY-MM-DD)",
+    "format": "Introduce una fecha gregoriana con cuatro cifras para el año y dos para el mes y el día.",
+    "startMonth": "Mes de inicio del año fiscal",
+    "calculate": "Calcular",
+    "waiting": "Calcula para ver las fechas del ejercicio y sus cuatro trimestres.",
+    "summary": "Trimestre fiscal {quarter} · Mes fiscal {month}",
+    "yearRange": "Fechas del año fiscal",
+    "quarters": "Fechas de los trimestres fiscales",
+    "quarter": "Trimestre {number}",
+    "report": "Informe JSON",
+    "errors": {
+      "invalidDate": "Introduce una fecha gregoriana válida con el formato YYYY-MM-DD y un año entre 0001 y 9999.",
+      "invalidMonth": "Elige un mes de inicio entre enero y diciembre.",
+      "outsideRange": "Con ese mes de inicio, parte del ejercicio queda fuera de los años 0001 a 9999. Cambia la fecha o el mes de inicio."
+    }
+  }
+}

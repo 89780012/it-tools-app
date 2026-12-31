@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "fiscal-year-calculator": {
+      "name": "Calcul des exercices et trimestres comptables",
+      "description": "Retrouvez le trimestre et le mois comptables d’une date ainsi que les dates de début et de fin de l’exercice et de chaque trimestre.",
+      "meta": {
+        "title": "Calculer les dates d’un exercice et de ses trimestres",
+        "description": "Choisissez le mois d’ouverture de l’exercice et saisissez une date pour obtenir son trimestre, son mois comptable et les périodes. Exportez le résultat en JSON.",
+        "keywords": "calcul exercice comptable, trimestre comptable, mois fiscal, dates de clôture, calendrier fiscal"
+      },
+      "introduction": "Rattachez une facture ou une opération à la bonne période comptable, ou vérifiez les dates de clôture d’un budget. Si l’exercice ouvre en avril, le mois de février suivant appartient au quatrième trimestre.",
+      "usage": [
+        "Renseignez « Date (YYYY-MM-DD) » ou cliquez sur « Charger un exemple » pour essayer un exercice qui débute en avril.",
+        "Choisissez le « Mois de début de l’exercice » utilisé par votre organisation, puis cliquez sur « Calculer ».",
+        "Vérifiez le trimestre mis en évidence et les périodes. Dans « Rapport JSON », cliquez sur « Copier » ou « Télécharger ». Cliquez sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Les dates de début et de fin sont-elles incluses ?",
+          "answer": "Oui. Si l’exercice commence en avril, le premier trimestre va du 1er avril au 30 juin inclus. Le deuxième débute le 1er juillet. Avril est le premier mois de l’exercice."
+        },
+        {
+          "question": "Quels calendriers comptables sont pris en charge ?",
+          "answer": "Le calcul utilise les mois du calendrier grégorien et quatre trimestres de trois mois. L’exercice entier doit être compris entre les années 0001 et 9999. Les calendriers en semaines, comme le 4-4-5, ne sont pas pris en charge."
+        },
+        {
+          "question": "Que signifient startYear et endYear dans le rapport JSON ?",
+          "answer": "Il s’agit des années civiles auxquelles appartiennent le premier et le dernier jour de l’exercice. Vous pouvez utiliser celle qui correspond à la convention de votre organisation. Pour un exercice qui commence en janvier, elles sont identiques."
+        }
+      ]
+    }
+  },
+  "fiscalYear": {
+    "date": "Date (YYYY-MM-DD)",
+    "format": "Saisissez une date grégorienne avec quatre chiffres pour l’année et deux pour le mois et le jour.",
+    "startMonth": "Mois de début de l’exercice",
+    "calculate": "Calculer",
+    "waiting": "Lancez le calcul pour afficher l’exercice et ses quatre trimestres.",
+    "summary": "Trimestre comptable {quarter} · Mois comptable {month}",
+    "yearRange": "Dates de l’exercice comptable",
+    "quarters": "Dates des trimestres comptables",
+    "quarter": "Trimestre {number}",
+    "report": "Rapport JSON",
+    "errors": {
+      "invalidDate": "Saisissez une date grégorienne valide au format YYYY-MM-DD, avec une année comprise entre 0001 et 9999.",
+      "invalidMonth": "Choisissez un mois de début entre janvier et décembre.",
+      "outsideRange": "Avec ce mois de début, l’exercice dépasse les années 0001 à 9999. Changez la date ou le mois de début."
+    }
+  }
+}

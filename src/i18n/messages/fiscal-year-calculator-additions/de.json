@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "fiscal-year-calculator": {
+      "name": "Rechner für Geschäftsjahr und Quartal",
+      "description": "Ordne ein Datum einem Geschäftsquartal und -monat zu und ermittle die Zeiträume des Geschäftsjahrs und seiner Quartale.",
+      "meta": {
+        "title": "Geschäftsjahr und Geschäftsquartal berechnen",
+        "description": "Gib ein Datum und den Startmonat ein, um Geschäftsmonat, Quartal und alle Stichtage zu berechnen. Der Zeitplan lässt sich als JSON exportieren.",
+        "keywords": "Geschäftsjahr berechnen, Geschäftsquartal, Wirtschaftsjahr, Geschäftsmonat, Quartalsbeginn, Quartalsende"
+      },
+      "introduction": "Ordne Rechnungen und Buchungen der richtigen Berichtsperiode zu oder prüfe die Quartalsgrenzen für die Budgetplanung. Beginnt das Geschäftsjahr im April, fällt der Februar des Folgejahrs ins vierte Quartal.",
+      "usage": [
+        "Gib ein Datum unter „Datum (YYYY-MM-DD)“ ein oder wähle „Beispiel laden“, um ein im April beginnendes Geschäftsjahr auszuprobieren.",
+        "Wähle unter „Startmonat des Geschäftsjahrs“ den ersten Monat und klicke auf „Berechnen“.",
+        "Prüfe das markierte Quartal und die Zeiträume. Wähle beim „JSON-Bericht“ die Option „Kopieren“ oder „Herunterladen“. Mit „Leeren“ setzt du die Eingaben zurück."
+      ],
+      "faq": [
+        {
+          "question": "Zählen der erste und der letzte Tag zum jeweiligen Quartal?",
+          "answer": "Ja. Bei einem Start im April umfasst das erste Quartal den 1. April bis einschließlich 30. Juni. Am 1. Juli beginnt das zweite Quartal. April ist der erste Geschäftsmonat."
+        },
+        {
+          "question": "Welche Geschäftskalender werden unterstützt?",
+          "answer": "Die Berechnung nutzt gregorianische Kalendermonate und vier Quartale mit je drei Monaten. Das gesamte Geschäftsjahr muss zwischen 0001 und 9999 liegen. Wochenbasierte Kalender wie 4-4-5 werden nicht unterstützt."
+        },
+        {
+          "question": "Was bedeuten startYear und endYear im JSON-Bericht?",
+          "answer": "Das sind die Kalenderjahre, in denen der erste und der letzte Tag des Geschäftsjahrs liegen. Verwende für die Benennung das Jahr, das der Regel deiner Organisation entspricht. Bei einem Start im Januar sind beide Werte gleich."
+        }
+      ]
+    }
+  },
+  "fiscalYear": {
+    "date": "Datum (YYYY-MM-DD)",
+    "format": "Gib ein gregorianisches Datum mit vier Stellen für das Jahr und je zwei Stellen für Monat und Tag ein.",
+    "startMonth": "Startmonat des Geschäftsjahrs",
+    "calculate": "Berechnen",
+    "waiting": "Nach der Berechnung erscheinen das Geschäftsjahr und seine vier Quartale.",
+    "summary": "Geschäftsquartal {quarter} · Geschäftsmonat {month}",
+    "yearRange": "Zeitraum des Geschäftsjahrs",
+    "quarters": "Zeiträume der Geschäftsquartale",
+    "quarter": "Quartal {number}",
+    "report": "JSON-Bericht",
+    "errors": {
+      "invalidDate": "Gib ein gültiges gregorianisches Datum im Format YYYY-MM-DD mit einem Jahr von 0001 bis 9999 ein.",
+      "invalidMonth": "Wähle einen Startmonat zwischen Januar und Dezember.",
+      "outsideRange": "Mit diesem Startmonat reicht das Geschäftsjahr über die Jahre 0001 bis 9999 hinaus. Ändere das Datum oder den Startmonat."
+    }
+  }
+}

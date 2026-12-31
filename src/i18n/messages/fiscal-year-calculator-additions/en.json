@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "fiscal-year-calculator": {
+      "name": "Fiscal Year and Quarter Calculator",
+      "description": "Find a date’s fiscal quarter and month, and see when the fiscal year and each quarter begin and end.",
+      "meta": {
+        "title": "Fiscal Year and Quarter Calculator – Find Fiscal Periods",
+        "description": "Choose a fiscal start month and enter a date to find its fiscal quarter, month and year boundaries. Copy or download the schedule as JSON.",
+        "keywords": "fiscal year calculator, fiscal quarter, financial year dates, fiscal month, reporting periods"
+      },
+      "introduction": "Use this tool to assign an invoice or transaction date to a reporting period, or to check the quarter dates for a budget. A fiscal year that begins in April, for example, places the following February in its fourth quarter.",
+      "usage": [
+        "Enter a date in Date (YYYY-MM-DD), or select Load example to try a year that starts in April.",
+        "Choose the first month of your organization’s fiscal year under Fiscal year start month, then select Calculate.",
+        "Check the highlighted quarter and date ranges. Select Copy or Download under JSON report, or select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Are the start and end dates included?",
+          "answer": "Yes. If the fiscal year starts in April, the first quarter includes April 1 through June 30, and July 1 starts the second quarter. Fiscal month 1 is April."
+        },
+        {
+          "question": "Which fiscal calendars does the calculator support?",
+          "answer": "It uses Gregorian calendar months, with four quarters of three months each. It requires the entire fiscal year to fit within years 0001–9999 and does not support week-based calendars such as 4-4-5."
+        },
+        {
+          "question": "What do startYear and endYear mean in the JSON report?",
+          "answer": "They are the Gregorian years containing the first and last dates of the fiscal year. Use the one that matches your organization’s naming convention. For a January start they are equal."
+        }
+      ]
+    }
+  },
+  "fiscalYear": {
+    "date": "Date (YYYY-MM-DD)",
+    "format": "Enter a Gregorian date with four digits for the year and two each for the month and day.",
+    "startMonth": "Fiscal year start month",
+    "calculate": "Calculate",
+    "waiting": "Calculate to see the fiscal year and all four quarters.",
+    "summary": "Fiscal quarter {quarter} · Fiscal month {month}",
+    "yearRange": "Fiscal year dates",
+    "quarters": "Fiscal quarter dates",
+    "quarter": "Quarter {number}",
+    "report": "JSON report",
+    "errors": {
+      "invalidDate": "Enter a valid Gregorian date in YYYY-MM-DD format, using a year from 0001 to 9999.",
+      "invalidMonth": "Choose a fiscal year start month from January to December.",
+      "outsideRange": "With this start month, the fiscal year extends outside 0001–9999. Choose a different date or start month."
+    }
+  }
+}

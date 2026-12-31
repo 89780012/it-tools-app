@@ -1,0 +1,50 @@
+{
+  "tools": {
+    "fiscal-year-calculator": {
+      "name": "Calcolatore di esercizio e trimestre fiscale",
+      "description": "Trova il trimestre e il mese fiscale di una data e visualizza l’inizio e la fine dell’esercizio e dei suoi trimestri.",
+      "meta": {
+        "title": "Calcolo di esercizio, trimestre e mese fiscale",
+        "description": "Imposta il mese di inizio dell’esercizio e inserisci una data per calcolare il periodo fiscale. Consulta gli intervalli ed esportali in JSON.",
+        "keywords": "calcolo anno fiscale, esercizio contabile, trimestre fiscale, mese fiscale, date di chiusura"
+      },
+      "introduction": "Individua il periodo contabile di una fattura o di un movimento oppure verifica le scadenze trimestrali di un budget. Se l’esercizio parte ad aprile, il febbraio seguente ricade nel quarto trimestre.",
+      "usage": [
+        "Inserisci una data in «Data (YYYY-MM-DD)» oppure seleziona «Carica esempio» per provare un esercizio che inizia ad aprile.",
+        "In «Mese di inizio dell’esercizio», scegli il primo mese adottato dalla tua organizzazione e seleziona «Calcola».",
+        "Controlla il trimestre evidenziato e gli intervalli. Usa «Copia» o «Scarica» in «Report JSON», oppure premi «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Le date iniziale e finale sono incluse?",
+          "answer": "Sì. Se l’esercizio inizia ad aprile, il primo trimestre va dal 1º aprile al 30 giugno compreso. Il secondo inizia il 1º luglio. Aprile è il primo mese fiscale."
+        },
+        {
+          "question": "Quali calendari fiscali posso usare?",
+          "answer": "Il calcolo usa i mesi del calendario gregoriano e quattro trimestri di tre mesi. L’intero esercizio deve ricadere fra gli anni 0001 e 9999. I calendari settimanali come il 4-4-5 non sono supportati."
+        },
+        {
+          "question": "Che cosa indicano startYear ed endYear nel report JSON?",
+          "answer": "Indicano gli anni solari del primo e dell’ultimo giorno dell’esercizio. Per denominare l’esercizio puoi usare quello previsto dalla tua organizzazione. Se l’esercizio parte a gennaio, coincidono."
+        }
+      ]
+    }
+  },
+  "fiscalYear": {
+    "date": "Data (YYYY-MM-DD)",
+    "format": "Inserisci una data gregoriana con quattro cifre per l’anno e due ciascuna per il mese e il giorno.",
+    "startMonth": "Mese di inizio dell’esercizio",
+    "calculate": "Calcola",
+    "waiting": "Avvia il calcolo per vedere l’esercizio e i quattro trimestri.",
+    "summary": "Trimestre fiscale {quarter} · Mese fiscale {month}",
+    "yearRange": "Date dell’esercizio",
+    "quarters": "Date dei trimestri fiscali",
+    "quarter": "Trimestre {number}",
+    "report": "Report JSON",
+    "errors": {
+      "invalidDate": "Inserisci una data gregoriana valida in formato YYYY-MM-DD, con un anno da 0001 a 9999.",
+      "invalidMonth": "Scegli un mese di inizio da gennaio a dicembre.",
+      "outsideRange": "Con questo mese di inizio, l’esercizio si estende oltre gli anni 0001–9999. Cambia la data o il mese di inizio."
+    }
+  }
+}
