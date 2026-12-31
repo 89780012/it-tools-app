@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "Anteprima delle ricorrenze iCalendar",
+      "description": "Espandi una RRULE per un evento di giornata intera e controlla le date in cui si ripete.",
+      "meta": {
+        "title": "Anteprima RRULE iCalendar – Elenco delle date ricorrenti",
+        "description": "Visualizza fino a 100 date di una regola iCalendar senza orario. Controlla cadenze settimanali, fine mese e date di fine, poi esporta l’elenco.",
+        "keywords": "anteprima RRULE, ricorrenza iCalendar, date ricorrenti, BYDAY, BYMONTHDAY, eventi di giornata intera"
+      },
+      "introduction": "Controlla un calendario esportato, un piano di prenotazioni o una serie di promemoria prima di condividerli. Una regola di fine mese, ad esempio, programma un avviso di fatturazione per l’ultimo giorno del mese, anche a febbraio.",
+      "usage": [
+        "Inserisci la data della prima occorrenza in «Data di inizio» oppure premi «Carica esempio» per provare una regola di fine mese.",
+        "Incolla una sola riga in «Regola di ricorrenza (RRULE)», imposta il «Limite dell’anteprima» e premi «Mostra le date».",
+        "Controlla il risultato e premi «Copia» o «Scarica» sotto «Date delle occorrenze». Premi «Svuota» per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Quali regole posso visualizzare?",
+          "answer": "Puoi inserire una sola RRULE senza orario con FREQ uguale a DAILY, WEEKLY, MONTHLY o YEARLY. Tutte le frequenze accettano INTERVAL e uno tra COUNT e UNTIL. WEEKLY accetta anche BYDAY e WKST, mentre MONTHLY accetta BYMONTHDAY. Orari, fusi orari, altri parametri e file ICS completi non sono supportati."
+        },
+        {
+          "question": "La data di inizio conta? Cosa succede nei mesi più brevi?",
+          "answer": "La data di inizio deve rispettare la regola e conta come prima occorrenza. Le date inesistenti vengono saltate senza incidere su COUNT. Una regola per il giorno 31 salta febbraio, mentre BYMONTHDAY=-1 sceglie l’ultimo giorno di febbraio."
+        },
+        {
+          "question": "Cosa contiene il file esportato?",
+          "answer": "Il file riporta le date in ordine cronologico, una per riga nel formato YYYY-MM-DD, con un a capo finale. UNTIL usa il formato YYYYMMDD e include l’ultimo giorno se coincide con un’occorrenza. L’esportazione contiene al massimo 100 date degli anni gregoriani da 0001 a 9999."
+        },
+        {
+          "question": "Come imposto un calendario a settimane alterne?",
+          "answer": "Con inizio di lunedì o mercoledì, FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8 restituisce otto date, il lunedì e il mercoledì a settimane alterne. Senza WKST, la settimana inizia il lunedì."
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "Data di inizio",
+    "startHint": "Usa YYYY-MM-DD per la prima occorrenza di giornata intera (DTSTART).",
+    "rule": "Regola di ricorrenza (RRULE)",
+    "ruleHint": "Incolla una sola riga, con o senza il prefisso RRULE:. Sono supportate le frequenze DAILY, WEEKLY, MONTHLY e YEARLY.",
+    "limit": "Limite dell’anteprima",
+    "limitHint": "Inserisci un numero intero da 1 a 100.",
+    "preview": "Mostra le date",
+    "dates": "Date delle occorrenze",
+    "summary": "Date visualizzate: {count}",
+    "waiting": "Avvia l’anteprima della regola per visualizzare le date.",
+    "end": {
+      "preview": "La regola prevede altre occorrenze. È stato raggiunto il limite dell’anteprima.",
+      "calendar": "L’elenco raggiunge la fine del calendario supportato (anno 9999)."
+    },
+    "errors": {
+      "date": "Inserisci una data di inizio gregoriana valida nel formato YYYY-MM-DD, con un anno da 0001 a 9999.",
+      "limit": "Inserisci un numero intero da 1 a 100 come limite dell’anteprima.",
+      "syntax": "Inserisci una sola RRULE di massimo 512 caratteri, con FREQ e senza parametri ripetuti.",
+      "unsupported": "Questa frequenza o questo parametro non rientra tra le regole senza orario supportate. Consulta le domande frequenti per le combinazioni ammesse.",
+      "value": "Controlla i valori. INTERVAL e COUNT richiedono interi positivi fino a 2147483647 e UNTIL richiede il formato YYYYMMDD.",
+      "endConflict": "Scegli COUNT o UNTIL. Una regola non può contenere entrambi.",
+      "beforeStart": "UNTIL deve coincidere con la data di inizio o essere successivo.",
+      "startMismatch": "La data di inizio deve rispettare BYDAY o BYMONTHDAY. Modifica la data o la regola.",
+      "weekdays": "Usa MO, TU, WE, TH, FR, SA o SU. Separa i valori di BYDAY con virgole e indica un solo giorno per WKST.",
+      "monthDays": "Per BYMONTHDAY, usa interi da -31 a -1 o da 1 a 31 separati da virgole. I valori negativi contano a ritroso dalla fine del mese."
+    }
+  }
+}

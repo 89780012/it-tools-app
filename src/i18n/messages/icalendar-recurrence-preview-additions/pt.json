@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "Pré-visualização de recorrências iCalendar",
+      "description": "Expande uma RRULE de dia inteiro e confirma em que datas se repete o evento.",
+      "meta": {
+        "title": "Pré-visualização de RRULE iCalendar – Datas das ocorrências",
+        "description": "Vê até 100 datas de uma regra iCalendar para eventos de dia inteiro. Confirma padrões semanais, fins de mês e datas de fim e exporta a lista.",
+        "keywords": "pré-visualização RRULE, recorrência iCalendar, datas de repetição, BYDAY, BYMONTHDAY, eventos de dia inteiro"
+      },
+      "introduction": "Confirma uma exportação de calendário, um plano de reservas ou uma série de lembretes antes de os partilhares. Uma regra de fim do mês, por exemplo, mantém um lembrete de faturação no último dia de cada mês, incluindo fevereiro.",
+      "usage": [
+        "Indica a primeira ocorrência em «Data de início» ou seleciona «Carregar exemplo» para experimentar uma regra de fim do mês.",
+        "Cola uma linha em «Regra de recorrência (RRULE)», define o «Limite da pré-visualização» e seleciona «Mostrar datas».",
+        "Verifica a lista e seleciona «Copiar» ou «Transferir» em «Datas das ocorrências». Seleciona «Limpar» para recomeçar."
+      ],
+      "faq": [
+        {
+          "question": "Que regras posso pré-visualizar?",
+          "answer": "Podes introduzir uma única RRULE sem hora com FREQ igual a DAILY, WEEKLY, MONTHLY ou YEARLY. As quatro aceitam INTERVAL e uma das opções COUNT ou UNTIL. WEEKLY também aceita BYDAY e WKST, e MONTHLY aceita BYMONTHDAY. A pré-visualização não inclui horas, fusos horários, outros parâmetros nem ficheiros ICS completos."
+        },
+        {
+          "question": "A data de início conta? O que acontece nos meses mais curtos?",
+          "answer": "A data de início deve cumprir a regra e conta como primeira ocorrência. Os dias inexistentes são ignorados e não contam para COUNT. Uma regra para o dia 31 salta fevereiro, enquanto BYMONTHDAY=-1 escolhe o último dia de fevereiro."
+        },
+        {
+          "question": "O que contém o ficheiro exportado?",
+          "answer": "O ficheiro contém as datas da pré-visualização por ordem cronológica, uma data YYYY-MM-DD por linha, com uma quebra de linha final. UNTIL usa YYYYMMDD e inclui a data final se esta corresponder a uma ocorrência. São exportadas até 100 datas do calendário gregoriano dos anos 0001 a 9999."
+        },
+        {
+          "question": "Como posso marcar datas de duas em duas semanas?",
+          "answer": "Com início numa segunda ou quarta-feira, FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8 devolve oito datas, às segundas e quartas-feiras de duas em duas semanas. Sem WKST, a semana começa à segunda-feira."
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "Data de início",
+    "startHint": "Usa YYYY-MM-DD para a primeira ocorrência de dia inteiro (DTSTART).",
+    "rule": "Regra de recorrência (RRULE)",
+    "ruleHint": "Cola uma única linha, com ou sem o prefixo RRULE:. As frequências aceites são DAILY, WEEKLY, MONTHLY e YEARLY.",
+    "limit": "Limite da pré-visualização",
+    "limitHint": "Introduz um número inteiro de 1 a 100.",
+    "preview": "Mostrar datas",
+    "dates": "Datas das ocorrências",
+    "summary": "Datas apresentadas: {count}",
+    "waiting": "Pré-visualiza a regra para ver as datas.",
+    "end": {
+      "preview": "A regra tem mais ocorrências. A lista atingiu o limite da pré-visualização.",
+      "calendar": "A lista chega ao fim do calendário suportado (ano 9999)."
+    },
+    "errors": {
+      "date": "Introduz uma data de início gregoriana válida no formato YYYY-MM-DD, com um ano de 0001 a 9999.",
+      "limit": "Introduz um número inteiro de 1 a 100 para o limite da pré-visualização.",
+      "syntax": "Introduz uma única RRULE de até 512 caracteres, com FREQ e sem parâmetros repetidos.",
+      "unsupported": "Esta frequência ou este parâmetro não é aceite nas regras sem hora. Consulta as perguntas frequentes para veres as combinações disponíveis.",
+      "value": "Verifica os valores. INTERVAL e COUNT exigem inteiros positivos até 2147483647 e UNTIL usa o formato YYYYMMDD.",
+      "endConflict": "Escolhe COUNT ou UNTIL. A mesma regra não pode conter ambos.",
+      "beforeStart": "UNTIL tem de ser igual ou posterior à data de início.",
+      "startMismatch": "A data de início tem de cumprir BYDAY ou BYMONTHDAY. Ajusta a data ou a regra.",
+      "weekdays": "Usa MO, TU, WE, TH, FR, SA ou SU. Separa os valores de BYDAY com vírgulas e indica um só dia em WKST.",
+      "monthDays": "Em BYMONTHDAY, usa números inteiros de -31 a -1 ou de 1 a 31 separados por vírgulas. Os negativos contam a partir do fim do mês."
+    }
+  }
+}

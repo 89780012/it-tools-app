@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "iCalendar Recurrence Preview",
+      "description": "Expand an all-day RRULE into dates and check how often an event occurs.",
+      "meta": {
+        "title": "iCalendar RRULE Preview – List Recurring Dates",
+        "description": "Preview up to 100 dates from an all-day iCalendar recurrence rule. Check weekly patterns, month ends and inclusive end dates, then copy or download the list.",
+        "keywords": "RRULE preview, iCalendar recurrence, recurring dates, BYDAY, BYMONTHDAY, all-day events"
+      },
+      "introduction": "Check a calendar export, a booking schedule or a reminder series before sharing it. For example, a month-end rule can keep a billing reminder on the final day of each month, even in February.",
+      "usage": [
+        "Enter the first occurrence in Start date, or select Load example to try a rule for the last day of each month.",
+        "Paste a single line into Recurrence rule (RRULE), set Preview limit and select Preview dates.",
+        "Review the dates, then select Copy or Download under Occurrence dates. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "Which rules can I preview?",
+          "answer": "This tool accepts a single date-only RRULE with FREQ set to DAILY, WEEKLY, MONTHLY or YEARLY. All four accept INTERVAL and either COUNT or UNTIL. WEEKLY also accepts BYDAY and WKST, and MONTHLY accepts BYMONTHDAY. Times, time zones, other rule parts and full ICS files are outside this preview."
+        },
+        {
+          "question": "Is the first date included, and what happens in a short month?",
+          "answer": "Start date must satisfy the rule and counts as the first occurrence. A day that does not exist is skipped without using up COUNT. A monthly rule on the 31st skips February, while BYMONTHDAY=-1 picks February’s last day."
+        },
+        {
+          "question": "What does the exported file contain?",
+          "answer": "The file contains the previewed dates in chronological order, one YYYY-MM-DD date per line, with a final line break. UNTIL uses YYYYMMDD and includes the end date if it is an occurrence. The export contains at most 100 dates within Gregorian years 0001–9999."
+        },
+        {
+          "question": "How do I schedule dates every other week?",
+          "answer": "With a Monday or Wednesday start, FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8 returns eight dates on Mondays and Wednesdays in alternating weeks. Weeks start on Monday unless you set WKST."
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "Start date",
+    "startHint": "Use YYYY-MM-DD for the first all-day occurrence (DTSTART).",
+    "rule": "Recurrence rule (RRULE)",
+    "ruleHint": "Paste one line, with or without the RRULE: prefix. Supported frequencies are DAILY, WEEKLY, MONTHLY and YEARLY.",
+    "limit": "Preview limit",
+    "limitHint": "Enter a whole number from 1 to 100.",
+    "preview": "Preview dates",
+    "dates": "Occurrence dates",
+    "summary": "Dates shown: {count}",
+    "waiting": "Preview the rule to see the dates.",
+    "end": {
+      "preview": "The rule has more occurrences. The list stops at the preview limit.",
+      "calendar": "The list reaches the end of the supported calendar (year 9999)."
+    },
+    "errors": {
+      "date": "Enter a valid Gregorian start date in YYYY-MM-DD format, with a year from 0001 to 9999.",
+      "limit": "Enter a whole number from 1 to 100 for the preview limit.",
+      "syntax": "Enter a single RRULE of up to 512 characters with FREQ and no repeated rule parts.",
+      "unsupported": "This frequency or rule part is outside the supported date-only rules. See the FAQ for the supported combinations.",
+      "value": "Check the rule values. Use positive integers up to 2147483647 for INTERVAL and COUNT, and YYYYMMDD for UNTIL.",
+      "endConflict": "Choose either COUNT or UNTIL. A rule cannot contain both.",
+      "beforeStart": "UNTIL must be on or after the start date.",
+      "startMismatch": "The start date must match BYDAY or BYMONTHDAY. Adjust the date or the rule.",
+      "weekdays": "Use MO, TU, WE, TH, FR, SA or SU. Separate the BYDAY values with commas and give WKST a single weekday.",
+      "monthDays": "Use comma-separated whole numbers from -31 to -1 or 1 to 31 for BYMONTHDAY. Negative values count backwards from month end."
+    }
+  }
+}

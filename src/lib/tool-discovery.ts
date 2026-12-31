@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'icalendar-recurrence-preview': 'RRULE viewer recurrence expander RFC 5545 recurring dates all-day events month end DTSTART 日历重复 周期日程 重复日期 全天事件 月末提醒',
   'fiscal-year-calculator': 'fiscal year fiscal quarter financial year budget period fiscal calendar FY Q1 Q2 Q3 Q4 财年 财季 财月 财务季度 会计年度 财年起止日期',
   'json-redactor': 'redact json mask json remove keys remove fields sanitize json hide personal data anonymize logs JSON脱敏 JSON 脱敏 隐藏敏感字段 去除敏感信息',
   'line-ending-converter': 'LF CRLF CR dos2unix unix2dos Windows Unix mixed newlines end of line EOL final newline UTF-8 BOM 换行符转换 行尾转换 统一换行 混合换行 文件末尾换行 回车换行',

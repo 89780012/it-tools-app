@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "iCalendar-Serientermin-Vorschau",
+      "description": "Wandle eine RRULE für ganztägige Termine in eine Liste der Wiederholungstermine um.",
+      "meta": {
+        "title": "iCalendar-RRULE-Vorschau – Wiederholungstermine anzeigen",
+        "description": "Zeige bis zu 100 Termine aus einer ganztägigen iCalendar-Serie an. Prüfe Wochenrhythmen, Monatsenden und Enddaten und exportiere die Liste.",
+        "keywords": "RRULE-Vorschau, iCalendar-Wiederholung, Serientermine, BYDAY, BYMONTHDAY, ganztägige Termine"
+      },
+      "introduction": "Prüfe einen Kalenderexport, einen Buchungsplan oder eine Erinnerungsserie vor der Weitergabe. Mit einer Monatsendregel bleibt beispielsweise eine Rechnungserinnerung auch im Februar auf dem letzten Tag des Monats.",
+      "usage": [
+        "Gib den ersten Termin unter „Startdatum“ ein oder wähle „Beispiel laden“, um eine Monatsendregel auszuprobieren.",
+        "Füge unter „Wiederholungsregel (RRULE)“ eine Zeile ein, setze das „Vorschaulimit“ und wähle „Termine anzeigen“.",
+        "Prüfe die Liste und wähle unter „Wiederholungstermine“ „Kopieren“ oder „Herunterladen“. Mit „Leeren“ kannst du neu beginnen."
+      ],
+      "faq": [
+        {
+          "question": "Welche Regeln unterstützt die Vorschau?",
+          "answer": "Die Vorschau akzeptiert eine einzelne RRULE ohne Uhrzeit mit DAILY, WEEKLY, MONTHLY oder YEARLY als FREQ. Alle vier unterstützen INTERVAL und entweder COUNT oder UNTIL. WEEKLY unterstützt auch BYDAY und WKST, MONTHLY auch BYMONTHDAY. Uhrzeiten, Zeitzonen, weitere Regelteile und vollständige ICS-Dateien werden nicht verarbeitet."
+        },
+        {
+          "question": "Zählt das Startdatum mit? Was passiert in kürzeren Monaten?",
+          "answer": "Das Startdatum muss zur Regel passen und zählt als erster Termin. Nicht existierende Tage werden übersprungen und nicht auf COUNT angerechnet. Eine Regel für den 31. überspringt den Februar. BYMONTHDAY=-1 wählt auch im Februar den letzten Tag."
+        },
+        {
+          "question": "Was steht in der exportierten Datei?",
+          "answer": "Die Datei enthält die Termine der Vorschau in chronologischer Reihenfolge, je ein Datum im Format YYYY-MM-DD pro Zeile, mit einem abschließenden Zeilenumbruch. UNTIL wird als YYYYMMDD angegeben und schließt den Endtag ein, wenn er ein Termin ist. Der Export enthält höchstens 100 Daten aus den gregorianischen Jahren 0001 bis 9999."
+        },
+        {
+          "question": "Wie lege ich Termine in jeder zweiten Woche fest?",
+          "answer": "Bei einem Start am Montag oder Mittwoch liefert FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8 acht Termine, jeweils montags und mittwochs in jeder zweiten Woche. Ohne WKST beginnt die Woche am Montag."
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "Startdatum",
+    "startHint": "Gib den ersten ganztägigen Termin (DTSTART) als YYYY-MM-DD ein.",
+    "rule": "Wiederholungsregel (RRULE)",
+    "ruleHint": "Füge eine Zeile mit oder ohne Präfix RRULE: ein. Unterstützt werden DAILY, WEEKLY, MONTHLY und YEARLY.",
+    "limit": "Vorschaulimit",
+    "limitHint": "Gib eine ganze Zahl von 1 bis 100 ein.",
+    "preview": "Termine anzeigen",
+    "dates": "Wiederholungstermine",
+    "summary": "Angezeigte Termine: {count}",
+    "waiting": "Starte die Vorschau, um die Termine zu sehen.",
+    "end": {
+      "preview": "Die Regel enthält weitere Termine. Das Vorschaulimit ist erreicht.",
+      "calendar": "Die Liste endet an der Grenze des unterstützten Kalenders (Jahr 9999)."
+    },
+    "errors": {
+      "date": "Gib ein gültiges gregorianisches Startdatum im Format YYYY-MM-DD mit einem Jahr von 0001 bis 9999 ein.",
+      "limit": "Gib für das Vorschaulimit eine ganze Zahl von 1 bis 100 ein.",
+      "syntax": "Gib eine einzelne RRULE mit höchstens 512 Zeichen, mit FREQ und ohne doppelte Regelteile ein.",
+      "unsupported": "Diese Häufigkeit oder dieser Regelteil wird für reine Datumsregeln nicht unterstützt. Die häufigen Fragen nennen die zulässigen Kombinationen.",
+      "value": "Prüfe die Werte. INTERVAL und COUNT müssen positive ganze Zahlen bis 2147483647 sein. UNTIL benötigt das Format YYYYMMDD.",
+      "endConflict": "Verwende entweder COUNT oder UNTIL. Eine Regel kann nicht beides enthalten.",
+      "beforeStart": "UNTIL darf nicht vor dem Startdatum liegen.",
+      "startMismatch": "Das Startdatum muss zu BYDAY oder BYMONTHDAY passen. Passe das Datum oder die Regel an.",
+      "weekdays": "Verwende MO, TU, WE, TH, FR, SA oder SU. Trenne die Werte für BYDAY durch Kommas und gib für WKST genau einen Wochentag an.",
+      "monthDays": "Verwende für BYMONTHDAY durch Kommas getrennte ganze Zahlen von -31 bis -1 oder 1 bis 31. Negative Werte zählen vom Monatsende rückwärts."
+    }
+  }
+}

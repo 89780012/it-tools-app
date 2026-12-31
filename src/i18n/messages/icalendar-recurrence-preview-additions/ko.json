@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "iCalendar 반복 규칙 미리보기",
+      "description": "종일 일정의 RRULE을 펼쳐 일정이 반복되는 날짜를 확인합니다.",
+      "meta": {
+        "title": "iCalendar RRULE 미리보기 – 반복 일정 날짜 확인",
+        "description": "종일 iCalendar 반복 규칙에서 최대 100개의 날짜를 확인하세요. 주간 패턴, 월말과 종료일을 검토하고 목록을 내보낼 수 있습니다.",
+        "keywords": "RRULE 미리보기, iCalendar 반복 규칙, 반복 날짜, BYDAY, BYMONTHDAY, 종일 일정"
+      },
+      "introduction": "내보낸 캘린더, 예약 일정이나 반복 알림을 공유하기 전에 확인할 수 있습니다. 예를 들어 월말 규칙을 쓰면 2월에도 청구 알림을 그 달의 마지막 날로 맞출 수 있습니다.",
+      "usage": [
+        "첫 일정의 날짜를 ‘시작 날짜’에 입력하거나 ‘예제 불러오기’를 눌러 월말 규칙을 시험해 보세요.",
+        "‘반복 규칙(RRULE)’에 한 줄을 붙여넣고 ‘미리보기 개수 제한’을 설정한 뒤 ‘날짜 보기’를 누르세요.",
+        "목록을 확인하고 ‘반복 날짜’ 아래의 ‘복사’ 또는 ‘다운로드’를 누르세요. 다시 시작하려면 ‘비우기’를 누르세요."
+      ],
+      "faq": [
+        {
+          "question": "어떤 규칙을 미리 볼 수 있나요?",
+          "answer": "시간을 포함하지 않는 단일 RRULE을 지원하며 FREQ는 DAILY, WEEKLY, MONTHLY 또는 YEARLY로 지정할 수 있습니다. 네 가지 빈도 모두 INTERVAL과 COUNT 또는 UNTIL 중 하나를 지원합니다. WEEKLY는 BYDAY와 WKST도 지원하고 MONTHLY는 BYMONTHDAY도 지원합니다. 시간, 시간대, 그 밖의 규칙 항목과 전체 ICS 파일은 처리하지 않습니다."
+        },
+        {
+          "question": "시작 날짜도 포함되나요? 날짜가 적은 달은 어떻게 되나요?",
+          "answer": "시작 날짜는 규칙에 맞아야 하며 첫 번째 일정으로 계산합니다. 존재하지 않는 날짜는 건너뛰고 COUNT에 포함하지 않습니다. 매월 31일 규칙은 2월을 건너뛰지만 BYMONTHDAY=-1은 2월의 마지막 날을 선택합니다."
+        },
+        {
+          "question": "내보낸 파일에는 무엇이 들어 있나요?",
+          "answer": "미리보기의 날짜가 시간순으로 YYYY-MM-DD 형식으로 한 줄에 하나씩 들어가며 마지막에도 줄바꿈이 있습니다. UNTIL은 YYYYMMDD 형식으로 쓰며 그 날짜가 규칙에 맞으면 포함됩니다. 그레고리력 0001년부터 9999년 사이에서 최대 100개의 날짜를 내보냅니다."
+        },
+        {
+          "question": "격주 일정은 어떻게 설정하나요?",
+          "answer": "월요일이나 수요일에 시작하고 FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8을 사용하면 격주 월요일과 수요일의 날짜가 총 8개 나옵니다. WKST를 생략하면 한 주는 월요일부터 시작합니다."
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "시작 날짜",
+    "startHint": "첫 종일 일정의 날짜(DTSTART)를 YYYY-MM-DD 형식으로 입력하세요.",
+    "rule": "반복 규칙(RRULE)",
+    "ruleHint": "규칙 한 줄을 붙여넣으세요. RRULE: 접두어는 생략할 수 있습니다. DAILY, WEEKLY, MONTHLY, YEARLY를 지원합니다.",
+    "limit": "미리보기 개수 제한",
+    "limitHint": "1에서 100 사이의 정수를 입력하세요.",
+    "preview": "날짜 보기",
+    "dates": "반복 날짜",
+    "summary": "표시된 날짜: {count}개",
+    "waiting": "규칙을 미리 보면 날짜가 표시됩니다.",
+    "end": {
+      "preview": "규칙에 해당하는 날짜가 더 있습니다. 미리보기 개수 제한에 도달했습니다.",
+      "calendar": "지원하는 달력 범위의 끝(9999년)에 도달했습니다."
+    },
+    "errors": {
+      "date": "YYYY-MM-DD 형식으로 유효한 그레고리력 날짜를 입력하세요. 연도는 0001년에서 9999년 사이여야 합니다.",
+      "limit": "미리보기 개수 제한에 1에서 100 사이의 정수를 입력하세요.",
+      "syntax": "FREQ를 포함한 512자 이내의 RRULE 한 줄을 입력하세요. 같은 규칙 항목을 반복할 수 없습니다.",
+      "unsupported": "시간 없는 규칙에서는 이 빈도나 항목을 지원하지 않습니다. 지원 조합은 자주 묻는 질문을 확인하세요.",
+      "value": "규칙 값을 확인하세요. INTERVAL과 COUNT에는 2147483647 이하의 양의 정수를, UNTIL에는 YYYYMMDD 형식을 사용하세요.",
+      "endConflict": "COUNT와 UNTIL 중 하나만 지정하세요.",
+      "beforeStart": "UNTIL은 시작 날짜와 같거나 그 이후여야 합니다.",
+      "startMismatch": "시작 날짜가 BYDAY 또는 BYMONTHDAY와 일치해야 합니다. 날짜나 규칙을 변경하세요.",
+      "weekdays": "MO, TU, WE, TH, FR, SA, SU 중 하나를 사용하세요. BYDAY 값은 쉼표로 구분하고 WKST에는 요일 하나만 지정하세요.",
+      "monthDays": "BYMONTHDAY에는 -31에서 -1 또는 1에서 31 사이의 정수를 쉼표로 구분해 입력하세요. 음수는 월말부터 거꾸로 셉니다."
+    }
+  }
+}

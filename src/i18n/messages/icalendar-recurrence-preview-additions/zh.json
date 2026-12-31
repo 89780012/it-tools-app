@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "iCalendar 重复规则预览器",
+      "description": "展开全天事件的 RRULE，核对事件会在哪些日期发生。",
+      "meta": {
+        "title": "iCalendar RRULE 预览器 – 查看重复事件日期",
+        "description": "预览全天 iCalendar 重复规则生成的最多 100 个日期，核对每周安排、月末和截止日期，并复制或下载列表。",
+        "keywords": "RRULE 预览, iCalendar 重复规则, 重复事件日期, BYDAY, BYMONTHDAY, 全天事件"
+      },
+      "introduction": "共享日历前，可以先核对导出的规则、预约安排或一系列提醒。例如，把账单提醒设在每月最后一天，二月也会落在真正的月末。",
+      "usage": [
+        "在「开始日期」输入事件首次发生的日期，或点「载入示例」试用每月最后一天的规则。",
+        "在「重复规则（RRULE）」粘贴一行规则，设置「预览上限」，再点「预览日期」。",
+        "核对列表后，在「发生日期」下点「复制」或「下载」。点「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "可以预览哪些规则？",
+          "answer": "支持单条纯日期规则，FREQ 可以为 DAILY、WEEKLY、MONTHLY 或 YEARLY。四种频率均支持 INTERVAL，并可用 COUNT 或 UNTIL 之一。WEEKLY 还支持 BYDAY 和 WKST，MONTHLY 还支持 BYMONTHDAY。暂不处理时刻、时区、其他规则项或完整的 ICS 文件。"
+        },
+        {
+          "question": "开始日期会计入吗？遇到天数较少的月份怎么办？",
+          "answer": "开始日期必须符合规则，并计作第一次发生。不存在的日期会跳过，不占用 COUNT。例如，每月 31 日的规则会跳过二月，BYMONTHDAY=-1 则会取二月的最后一天。"
+        },
+        {
+          "question": "下载的文件包含什么？",
+          "answer": "文件按时间顺序列出预览中的日期，每行一条 YYYY-MM-DD 日期，末尾有换行。UNTIL 使用 YYYYMMDD，若该日期符合规则则计入。最多导出 100 条公历 0001–9999 年内的日期。"
+        },
+        {
+          "question": "如何设置隔周重复的日程？",
+          "answer": "开始日期选周一或周三时，FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8 会列出隔周周一、周三的共 8 个日期。未指定 WKST 时，每周从周一开始。"
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "开始日期",
+    "startHint": "按 YYYY-MM-DD 输入首次全天事件的日期（DTSTART）。",
+    "rule": "重复规则（RRULE）",
+    "ruleHint": "粘贴一行规则，可带 RRULE: 前缀。支持 DAILY、WEEKLY、MONTHLY 和 YEARLY。",
+    "limit": "预览上限",
+    "limitHint": "输入 1 到 100 之间的整数。",
+    "preview": "预览日期",
+    "dates": "发生日期",
+    "summary": "已显示 {count} 个日期",
+    "waiting": "预览规则后，这里会显示日期。",
+    "end": {
+      "preview": "规则还有更多日期。列表已达到预览上限。",
+      "calendar": "列表已到达支持的公历范围上限（9999 年）。"
+    },
+    "errors": {
+      "date": "请按 YYYY-MM-DD 输入有效的公历开始日期，年份须在 0001 至 9999 之间。",
+      "limit": "预览上限须为 1 到 100 之间的整数。",
+      "syntax": "请输入一条不超过 512 个字符的 RRULE，包含 FREQ 且没有重复的规则项。",
+      "unsupported": "当前频率或规则项超出纯日期预览的支持范围。请查看常见问题中的支持组合。",
+      "value": "请检查规则值。INTERVAL 和 COUNT 应为不超过 2147483647 的正整数，UNTIL 应为 YYYYMMDD。",
+      "endConflict": "COUNT 和 UNTIL 只能选用其中一个。",
+      "beforeStart": "UNTIL 不能早于开始日期。",
+      "startMismatch": "开始日期必须符合 BYDAY 或 BYMONTHDAY，请调整日期或规则。",
+      "weekdays": "星期代码须为 MO、TU、WE、TH、FR、SA 或 SU。BYDAY 的多个值用逗号分隔，WKST 只填一个星期代码。",
+      "monthDays": "BYMONTHDAY 须为 -31 到 -1 或 1 到 31 的整数，多个值用逗号分隔。负数从月末倒数。"
+    }
+  }
+}

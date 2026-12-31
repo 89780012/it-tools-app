@@ -63,6 +63,7 @@ const socialPreviewTools = new Set([
   'line-ending-converter',
   'json-redactor',
   'fiscal-year-calculator',
+  'icalendar-recurrence-preview',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

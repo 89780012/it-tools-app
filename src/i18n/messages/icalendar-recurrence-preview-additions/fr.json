@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "icalendar-recurrence-preview": {
+      "name": "Aperçu des récurrences iCalendar",
+      "description": "Développez une RRULE pour une journée entière et vérifiez les dates de répétition de l’événement.",
+      "meta": {
+        "title": "Aperçu des règles RRULE iCalendar – Dates des occurrences",
+        "description": "Affichez jusqu’à 100 dates issues d’une règle de récurrence sans heure. Vérifiez les semaines, les fins de mois et la date de fin, puis exportez la liste.",
+        "keywords": "aperçu RRULE, récurrence iCalendar, dates répétées, BYDAY, BYMONTHDAY, événements sur la journée"
+      },
+      "introduction": "Vérifiez un export de calendrier, un planning de réservations ou une série de rappels avant de les partager. Ainsi, une règle de fin de mois garde un rappel de facturation au dernier jour du mois, même en février.",
+      "usage": [
+        "Saisissez la première occurrence dans « Date de début » ou cliquez sur « Charger un exemple » pour essayer une règle de fin de mois.",
+        "Collez une ligne dans « Règle de récurrence (RRULE) », réglez la « Limite de l’aperçu », puis cliquez sur « Afficher les dates ».",
+        "Vérifiez la liste, puis cliquez sur « Copier » ou « Télécharger » sous « Dates des occurrences ». Cliquez sur « Vider » pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Quelles règles puis-je prévisualiser ?",
+          "answer": "Saisissez une seule RRULE sans heure avec FREQ égal à DAILY, WEEKLY, MONTHLY ou YEARLY. Chaque fréquence accepte INTERVAL et l’un des paramètres COUNT ou UNTIL. WEEKLY accepte aussi BYDAY et WKST, MONTHLY accepte BYMONTHDAY. Les heures, les fuseaux horaires, les autres paramètres et les fichiers ICS complets ne sont pas pris en charge."
+        },
+        {
+          "question": "La date de début compte-t-elle ? Que se passe-t-il les mois plus courts ?",
+          "answer": "La date de début doit respecter la règle et compte comme première occurrence. Les jours inexistants sont ignorés sans être décomptés de COUNT. Une règle pour le 31 saute le mois de février, alors que BYMONTHDAY=-1 choisit le dernier jour de février."
+        },
+        {
+          "question": "Que contient le fichier exporté ?",
+          "answer": "Il reprend les dates de l’aperçu dans l’ordre chronologique, une par ligne au format YYYY-MM-DD, avec un saut de ligne final. UNTIL s’écrit au format YYYYMMDD et la date de fin est incluse si elle correspond à une occurrence. Le fichier contient au plus 100 dates des années grégoriennes 0001 à 9999."
+        },
+        {
+          "question": "Comment prévoir des dates une semaine sur deux ?",
+          "answer": "Avec un lundi ou un mercredi comme date de début, FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,WE;COUNT=8 donne huit dates, les lundis et mercredis une semaine sur deux. Sans WKST, la semaine commence le lundi."
+        }
+      ]
+    }
+  },
+  "icalendarRecurrence": {
+    "start": "Date de début",
+    "startHint": "Saisissez la première occurrence sur la journée (DTSTART) au format YYYY-MM-DD.",
+    "rule": "Règle de récurrence (RRULE)",
+    "ruleHint": "Collez une seule ligne, avec ou sans le préfixe RRULE:. Fréquences prises en charge : DAILY, WEEKLY, MONTHLY et YEARLY.",
+    "limit": "Limite de l’aperçu",
+    "limitHint": "Saisissez un entier de 1 à 100.",
+    "preview": "Afficher les dates",
+    "dates": "Dates des occurrences",
+    "summary": "Dates affichées : {count}",
+    "waiting": "Lancez l’aperçu de la règle pour afficher les dates.",
+    "end": {
+      "preview": "La règle comporte d’autres occurrences. La limite de l’aperçu est atteinte.",
+      "calendar": "La liste atteint la fin du calendrier pris en charge (année 9999)."
+    },
+    "errors": {
+      "date": "Saisissez une date de début grégorienne valide au format YYYY-MM-DD, entre les années 0001 et 9999.",
+      "limit": "Saisissez un entier de 1 à 100 pour limiter l’aperçu.",
+      "syntax": "Saisissez une seule RRULE de 512 caractères au maximum, avec FREQ et sans paramètre en double.",
+      "unsupported": "Cette fréquence ou ce paramètre ne s’applique pas aux règles sans heure prises en charge. Consultez la FAQ pour les combinaisons possibles.",
+      "value": "Vérifiez les valeurs. INTERVAL et COUNT doivent être des entiers positifs jusqu’à 2147483647. UNTIL doit être au format YYYYMMDD.",
+      "endConflict": "Choisissez COUNT ou UNTIL. Ils ne peuvent pas figurer dans la même règle.",
+      "beforeStart": "UNTIL doit être égal ou postérieur à la date de début.",
+      "startMismatch": "La date de début doit respecter BYDAY ou BYMONTHDAY. Modifiez la date ou la règle.",
+      "weekdays": "Utilisez MO, TU, WE, TH, FR, SA ou SU. Séparez les valeurs de BYDAY par des virgules et indiquez un seul jour pour WKST.",
+      "monthDays": "Dans BYMONTHDAY, indiquez des entiers de -31 à -1 ou de 1 à 31, séparés par des virgules. Les valeurs négatives se comptent à partir de la fin du mois."
+    }
+  }
+}

@@ -82,7 +82,7 @@ function ToolFAQComponent({ toolId, className }: ToolFAQProps) {
               </CollapsibleTrigger>
             </h3>
             <CollapsibleContent forceMount className="pt-4 pb-2 px-4 data-[state=closed]:hidden">
-              <p data-tool-help="answer" className="text-sm text-muted-foreground leading-relaxed">
+              <p data-tool-help="answer" className="wrap-anywhere text-sm text-muted-foreground leading-relaxed">
                 {item.answer}
               </p>
             </CollapsibleContent>
