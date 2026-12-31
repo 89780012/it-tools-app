@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "Herramienta para ocultar campos JSON",
+      "description": "Oculta o elimina propiedades por nombre en todo el JSON anidado y comprueba cuántas coincidencias tiene cada nombre.",
+      "meta": {
+        "title": "Ocultar o eliminar campos de un documento JSON",
+        "description": "Protege campos de objetos y matrices JSON por nombre exacto, comprueba las coincidencias y descarga el resultado. Todo se procesa en el navegador.",
+        "keywords": "ocultar campos JSON, enmascarar JSON, eliminar propiedades JSON, limpiar registros, proteger datos de API"
+      },
+      "introduction": "Prepara una respuesta de API o un registro JSON para adjuntarlo a un informe de error. Conserva datos útiles como los identificadores de solicitud mientras sustituyes o eliminas los valores de los campos que indiques.",
+      "usage": [
+        "Pega un solo documento en Documento JSON. Selecciona «Cargar ejemplo» para probar con una respuesta de API.",
+        "Introduce un array JSON de cadenas en «Nombres de campo». En «Modo de ocultación», elige «Sustituir valores por [REDACTED]» o «Eliminar los campos coincidentes».",
+        "Selecciona «Ocultar campos» y abre «Coincidencias por nombre de campo» para ver los nombres encontrados. Revisa el JSON resultante y selecciona «Copiar» o «Descargar». Usa «Vaciar» para restablecer el formulario."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se buscan los nombres de campo?",
+          "answer": "El nombre debe coincidir exactamente con la clave de un objeto, incluidas las mayúsculas. Se revisan todos los niveles, también los objetos dentro de arrays. Comprueba por separado las posiciones de los arrays, el contenido de las cadenas y los campos que no figuren en la lista antes de compartir el resultado."
+        },
+        {
+          "question": "¿Qué se incluye en el recuento?",
+          "answer": "Se cuentan todas las propiedades que coinciden en el documento original, incluso las que están dentro de un campo seleccionado para ocultarse. Si todos los nombres tienen cero coincidencias, la exportación queda desactivada. Los números grandes de otros campos conservan su precisión original."
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "Documento JSON",
+    "sourceHint": "Pega hasta {input} unidades de código UTF-16 de JSON con hasta {depth} niveles de anidación.",
+    "rules": "Nombres de campo",
+    "rulesHint": "Introduce hasta {names} cadenas distintas en un array JSON, como {example}. Se distinguen mayúsculas y minúsculas.",
+    "mode": "Modo de ocultación",
+    "mask": "Sustituir valores por {marker}",
+    "remove": "Eliminar los campos coincidentes",
+    "redact": "Ocultar campos",
+    "waiting": "Oculta los campos para previsualizar el resultado.",
+    "summary": "Campos coincidentes en el documento original: {total}.",
+    "unmatched": "Nombres sin coincidencias: {count}.",
+    "noMatches": "No hay campos coincidentes. Revisa cómo están escritos los nombres, incluidas las mayúsculas, para habilitar la exportación.",
+    "counts": "Coincidencias por nombre de campo",
+    "output": "JSON con campos ocultos",
+    "errors": {
+      "emptyJson": "Introduce un documento JSON.",
+      "invalidJson": "Introduce JSON válido. Revisa las comillas, comas y llaves.",
+      "duplicateKey": "El documento contiene una clave repetida. Usa claves únicas dentro de cada objeto.",
+      "inputLimit": "El documento JSON supera las {input} unidades de código UTF-16.",
+      "depthLimit": "El documento JSON supera los {depth} niveles de anidación.",
+      "outputLimit": "El resultado formateado supera las {output} unidades de código UTF-16. Prueba con un documento más pequeño.",
+      "rulesLimit": "La lista de nombres supera las {rules} unidades de código UTF-16.",
+      "invalidRules": "Introduce un array JSON que contenga al menos una cadena.",
+      "tooManyNames": "Introduce como máximo {names} nombres de campo.",
+      "duplicateName": "El elemento {item} repite un nombre de campo anterior."
+    }
+  }
+}

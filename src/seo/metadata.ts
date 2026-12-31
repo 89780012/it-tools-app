@@ -61,6 +61,7 @@ const socialPreviewTools = new Set([
   'feed-inspector',
   'critical-path-calculator',
   'line-ending-converter',
+  'json-redactor',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

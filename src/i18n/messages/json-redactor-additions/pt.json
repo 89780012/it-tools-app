@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "Ocultação de campos JSON",
+      "description": "Oculte ou remova propriedades por nome em JSON aninhado e verifique quantas correspondências existem para cada nome.",
+      "meta": {
+        "title": "Ocultar ou remover campos de um documento JSON",
+        "description": "Trate campos JSON pelo nome exato, confira as correspondências e transfira o resultado. O processamento é feito no navegador.",
+        "keywords": "ocultar campos JSON, mascarar JSON, remover propriedades JSON, limpar registos, ocultar dados de API"
+      },
+      "introduction": "Prepare uma resposta de API ou um registo JSON para anexar a um relatório de erro. Preserve informações úteis ao diagnóstico, como IDs de pedidos, enquanto substitui ou remove valores dos campos indicados.",
+      "usage": [
+        "Cole um único documento em «Documento JSON». Selecione «Carregar exemplo» para testar com uma resposta de API.",
+        "Em «Nomes dos campos», introduza um array JSON de cadeias de texto. Em «Modo de ocultação», selecione «Substituir os valores por [REDACTED]» ou «Remover os campos correspondentes».",
+        "Selecione «Ocultar campos» e abra «Correspondências por nome de campo». Verifique o JSON tratado e selecione «Copiar» ou «Transferir». Use «Limpar» para repor o formulário."
+      ],
+      "faq": [
+        {
+          "question": "Como são comparados os nomes dos campos?",
+          "answer": "Cada nome deve corresponder exatamente a uma chave de objeto, incluindo maiúsculas e minúsculas. A pesquisa abrange todos os níveis, incluindo objetos dentro de arrays. Antes de partilhar, reveja separadamente as posições nos arrays, o conteúdo das cadeias de texto e os campos que não constam da lista."
+        },
+        {
+          "question": "O que entra na contagem de correspondências?",
+          "answer": "São contados todos os campos correspondentes no documento original, incluindo os que estão dentro de um campo principal também selecionado. A exportação fica indisponível quando todos os nomes têm zero correspondências. Os números grandes nos campos intactos mantêm a precisão original."
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "Documento JSON",
+    "sourceHint": "Cole até {input} unidades de código UTF-16 de JSON, com até {depth} níveis de aninhamento.",
+    "rules": "Nomes dos campos",
+    "rulesHint": "Introduza até {names} cadeias de texto distintas num array JSON, por exemplo {example}. Os nomes distinguem maiúsculas de minúsculas.",
+    "mode": "Modo de ocultação",
+    "mask": "Substituir os valores por {marker}",
+    "remove": "Remover os campos correspondentes",
+    "redact": "Ocultar campos",
+    "waiting": "Oculte os campos para pré-visualizar o resultado.",
+    "summary": "Campos correspondentes no documento original: {total}.",
+    "unmatched": "Nomes sem correspondências: {count}.",
+    "noMatches": "Nenhum campo corresponde. Verifique como os nomes estão escritos, incluindo maiúsculas e minúsculas, para ativar a exportação.",
+    "counts": "Correspondências por nome de campo",
+    "output": "JSON com campos ocultos",
+    "errors": {
+      "emptyJson": "Introduza um documento JSON.",
+      "invalidJson": "Introduza JSON válido. Verifique as aspas, vírgulas e chavetas.",
+      "duplicateKey": "O documento contém uma chave repetida. Utilize chaves únicas dentro de cada objeto.",
+      "inputLimit": "O documento JSON excede {input} unidades de código UTF-16.",
+      "depthLimit": "O documento JSON excede {depth} níveis de aninhamento.",
+      "outputLimit": "O resultado formatado excede {output} unidades de código UTF-16. Experimente um documento mais pequeno.",
+      "rulesLimit": "A lista de nomes excede {rules} unidades de código UTF-16.",
+      "invalidRules": "Introduza um array JSON com pelo menos uma cadeia de texto.",
+      "tooManyNames": "Introduza no máximo {names} nomes de campos.",
+      "duplicateName": "O item {item} repete um nome anterior."
+    }
+  }
+}

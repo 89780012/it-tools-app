@@ -157,6 +157,7 @@ export const toolsConfig: ToolCategory[] = [
     ['json-duplicate-keys', 'file-json'],
     ['jsonl-schema-generator', 'file-json'],
     ['json-canonicalizer', 'file-json'],
+    ['json-redactor', 'shield-check'],
   ]),
   category('image', 'image', 'grid-3x3', [
     ['qr-code-generator', 'qr-code'],

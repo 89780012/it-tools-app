@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "Masquage de champs JSON",
+      "description": "Masquez ou supprimez des propriétés par nom dans un JSON imbriqué et vérifiez le nombre de correspondances pour chaque nom.",
+      "meta": {
+        "title": "Masquer ou supprimer des champs JSON",
+        "description": "Traitez les champs JSON par nom exact, vérifiez les correspondances et téléchargez le fichier. Le traitement reste dans votre navigateur.",
+        "keywords": "masquer JSON, supprimer champs JSON, filtrer propriétés JSON, expurger des journaux, masquer une réponse API"
+      },
+      "introduction": "Préparez une réponse d’API ou un journal JSON à joindre à un rapport de bogue. Conservez les identifiants de requête utiles au diagnostic tout en remplaçant ou en supprimant les valeurs des champs que vous indiquez.",
+      "usage": [
+        "Collez un seul document dans « Document JSON ». Sélectionnez « Charger un exemple » pour essayer avec une réponse d’API.",
+        "Dans « Noms de champs », saisissez un tableau JSON de chaînes. Sous « Mode de masquage », sélectionnez « Remplacer les valeurs par [REDACTED] » ou « Supprimer les champs correspondants ».",
+        "Sélectionnez « Masquer les champs », puis ouvrez « Correspondances par nom de champ ». Vérifiez le JSON masqué et sélectionnez « Copier » ou « Télécharger ». Sélectionnez « Vider » pour réinitialiser le formulaire."
+      ],
+      "faq": [
+        {
+          "question": "Comment les noms de champs sont-ils comparés ?",
+          "answer": "Chaque nom doit correspondre exactement à une clé d’objet, casse comprise. La recherche parcourt tous les niveaux, y compris les objets dans les tableaux. Vérifiez séparément les positions dans les tableaux, le contenu des chaînes et les champs non sélectionnés avant de partager le résultat."
+        },
+        {
+          "question": "Que compte le rapport de correspondances ?",
+          "answer": "Il compte tous les champs correspondants dans le document d’origine, y compris ceux qui se trouvent dans un champ parent également sélectionné. L’export est indisponible en l’absence de correspondance. Les grands nombres non modifiés gardent leur précision d’origine."
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "Document JSON",
+    "sourceHint": "Collez jusqu’à {input} unités de code UTF-16 de JSON, avec {depth} niveaux d’imbrication au maximum.",
+    "rules": "Noms de champs",
+    "rulesHint": "Saisissez jusqu’à {names} chaînes distinctes dans un tableau JSON, par exemple {example}. La casse est prise en compte.",
+    "mode": "Mode de masquage",
+    "mask": "Remplacer les valeurs par {marker}",
+    "remove": "Supprimer les champs correspondants",
+    "redact": "Masquer les champs",
+    "waiting": "Masquez les champs pour afficher un aperçu du résultat.",
+    "summary": "Champs correspondants dans le document d’origine : {total}.",
+    "unmatched": "Noms sans correspondance : {count}.",
+    "noMatches": "Aucun champ ne correspond. Vérifiez l’orthographe et la casse pour activer l’export.",
+    "counts": "Correspondances par nom de champ",
+    "output": "JSON masqué",
+    "errors": {
+      "emptyJson": "Saisissez un document JSON.",
+      "invalidJson": "Saisissez du JSON valide. Vérifiez les guillemets, les virgules et les accolades.",
+      "duplicateKey": "Le document contient une clé en double. Utilisez des clés uniques dans chaque objet.",
+      "inputLimit": "Le document JSON dépasse {input} unités de code UTF-16.",
+      "depthLimit": "Le document JSON dépasse {depth} niveaux d’imbrication.",
+      "outputLimit": "Le résultat mis en forme dépasse {output} unités de code UTF-16. Essayez avec un document plus petit.",
+      "rulesLimit": "La liste des noms de champs dépasse {rules} unités de code UTF-16.",
+      "invalidRules": "Saisissez un tableau JSON contenant au moins une chaîne.",
+      "tooManyNames": "Saisissez au maximum {names} noms de champs.",
+      "duplicateName": "L’élément {item} reprend un nom de champ déjà indiqué."
+    }
+  }
+}

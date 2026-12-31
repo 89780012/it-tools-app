@@ -1,4 +1,5 @@
-import { isLosslessNumber, parse, stringify } from 'lossless-json'
+import { isLosslessNumber, stringify } from 'lossless-json'
+import { LosslessJsonDocumentError, readLosslessJsonDocument } from './lossless-json-document'
 
 export const POINTER_MAX_INPUT = 500_000
 export const POINTER_MAX_LENGTH = 4_096
@@ -30,60 +31,12 @@ export class JsonPointerError extends Error {
   }
 }
 
-// lossless-json only reports duplicate keys whose values differ. RFC 6901
-// references must be unambiguous, so also reject equal-value duplicates.
-// Run this token scan only after the full JSON syntax has been validated.
-function assertUniqueKeys(source: string) {
-  const scopes: (Set<string> | null)[] = []
-  for (const match of source.matchAll(/"(?:[^"\\]|\\.)*"|[{}\[\]]/g)) {
-    const token = match[0]
-    if (token === '{') scopes.push(new Set())
-    else if (token === '[') scopes.push(null)
-    else if (token === '}' || token === ']') scopes.pop()
-    else {
-      let next = match.index + token.length
-      while (/[\x20\t\r\n]/.test(source[next] ?? '') && next < source.length)
-        next++
-      if (source[next] !== ':') continue
-      const keys = scopes.at(-1)!
-      const key = JSON.parse(token) as string
-      if (keys!.has(key)) throw new JsonPointerError('duplicateKey', 'json')
-      keys!.add(key)
-    }
-  }
-}
-
 function readJson(source: string): unknown {
-  if (source.length > POINTER_MAX_INPUT)
-    throw new JsonPointerError('inputLimit', 'json')
-  if (/^[\x20\t\r\n]*$/.test(source))
-    throw new JsonPointerError('emptyJson', 'json')
-  let depth = 0
-  let quoted = false
-  let escaped = false
-  // Bound the recursive parser before invoking it; string contents are data.
-  for (const character of source) {
-    if (quoted) {
-      if (escaped) escaped = false
-      else if (character === '\\') escaped = true
-      else if (character === '"') quoted = false
-    } else if (character === '"') quoted = true
-    else if (character === '[' || character === '{') {
-      if (++depth > POINTER_MAX_DEPTH)
-        throw new JsonPointerError('depthLimit', 'json')
-    } else if (character === ']' || character === '}') depth--
-  }
   try {
-    const value = parse(source, null, {
-      onDuplicateKey: () => {
-        throw new JsonPointerError('duplicateKey', 'json')
-      },
-    })
-    assertUniqueKeys(source)
-    return value
+    return readLosslessJsonDocument(source, { input: POINTER_MAX_INPUT, depth: POINTER_MAX_DEPTH })
   } catch (error) {
-    if (error instanceof JsonPointerError) throw error
-    throw new JsonPointerError('invalidJson', 'json')
+    if (error instanceof LosslessJsonDocumentError) throw new JsonPointerError(error.code, 'json')
+    throw error
   }
 }
 

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "JSON Field Redactor",
+      "description": "Mask or remove named properties throughout nested JSON and verify how often each name matched.",
+      "meta": {
+        "title": "JSON Field Redactor – Mask or Remove JSON Properties",
+        "description": "Redact fields across objects and arrays by exact name, check the match counts and download the result. Processing stays in your browser.",
+        "keywords": "JSON redactor, JSON field masking, remove JSON properties, sanitize logs, redact API payload"
+      },
+      "introduction": "Use this tool to prepare an API response or JSON log for a bug report. Keep fields such as request IDs intact while replacing or removing email addresses and other values stored under names you specify.",
+      "usage": [
+        "Paste a single document into JSON document. Use Load example to try a sample API response.",
+        "In Field names, enter a JSON array of strings. Under Redaction mode, choose Replace values with [REDACTED] or Remove matching fields.",
+        "Select Redact fields, then open Matches by field name to check which names were found. Review the redacted JSON, then select Copy or Download. Select Clear to reset the form."
+      ],
+      "faq": [
+        {
+          "question": "How are field names matched?",
+          "answer": "Each name is matched exactly and case-sensitively against object keys at every level, including objects inside arrays. Array positions and text within string values are outside this scope. Review those values and any unlisted fields before sharing."
+        },
+        {
+          "question": "What does the match count include?",
+          "answer": "The count includes all matching properties in the original document, including any inside a parent field selected for redaction. If every name has zero matches, export is unavailable. Large numbers in untouched fields retain their original precision."
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "JSON document",
+    "sourceHint": "Paste up to {input} UTF-16 code units of JSON with up to {depth} levels of nesting.",
+    "rules": "Field names",
+    "rulesHint": "Enter up to {names} distinct strings in a JSON array, such as {example}. Names are case-sensitive.",
+    "mode": "Redaction mode",
+    "mask": "Replace values with {marker}",
+    "remove": "Remove matching fields",
+    "redact": "Redact fields",
+    "waiting": "Redact fields to preview the result.",
+    "summary": "Matching fields in the original document: {total}.",
+    "unmatched": "Names with zero matches: {count}.",
+    "noMatches": "No fields matched. Check spelling and capitalization to enable export.",
+    "counts": "Matches by field name",
+    "output": "Redacted JSON",
+    "errors": {
+      "emptyJson": "Enter a JSON document.",
+      "invalidJson": "Enter valid JSON. Check quotes, commas and brackets.",
+      "duplicateKey": "The document contains a duplicate object key. Use unique keys within each object.",
+      "inputLimit": "The JSON document exceeds {input} UTF-16 code units.",
+      "depthLimit": "The JSON document exceeds {depth} levels of nesting.",
+      "outputLimit": "The formatted result exceeds {output} UTF-16 code units. Try a smaller document.",
+      "rulesLimit": "The field name list exceeds {rules} UTF-16 code units.",
+      "invalidRules": "Enter a JSON array containing at least one string.",
+      "tooManyNames": "Enter no more than {names} field names.",
+      "duplicateName": "Item {item} repeats an earlier field name."
+    }
+  }
+}

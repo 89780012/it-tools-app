@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'json-redactor': 'redact json mask json remove keys remove fields sanitize json hide personal data anonymize logs JSON脱敏 JSON 脱敏 隐藏敏感字段 去除敏感信息',
   'line-ending-converter': 'LF CRLF CR dos2unix unix2dos Windows Unix mixed newlines end of line EOL final newline UTF-8 BOM 换行符转换 行尾转换 统一换行 混合换行 文件末尾换行 回车换行',
   'critical-path-calculator': 'CPM critical path project schedule project planning task dependencies finish-to-start total slack total float 关键路径法 项目排程 工期计算 总时差 浮动时间',
   'feed-inspector': 'RSS Atom feed inspector syndication podcast feed XML news feed duplicate GUID RSS Atom 订阅源检查 播客订阅 重复条目',
@@ -250,6 +251,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['json-redactor', 'json-formatter', 'json-pointer', 'json-patch', 'json-duplicate-keys'],
   ['line-ending-converter', 'text-diff', 'unicode-inspector', 'hex-file-viewer', 'unified-diff-applier'],
   ['feed-inspector', 'xml-formatter', 'xpath-tester', 'xml-sitemap-inspector'],
   ['critical-path-calculator', 'dependency-sorter', 'date-duration-calculator', 'timesheet-calculator'],

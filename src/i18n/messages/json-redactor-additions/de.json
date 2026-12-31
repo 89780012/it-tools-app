@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "JSON-Felder schwärzen",
+      "description": "Maskiere oder entferne benannte Felder in verschachteltem JSON und prüfe die Trefferzahl für jeden Namen.",
+      "meta": {
+        "title": "JSON-Felder maskieren oder entfernen",
+        "description": "Bearbeite JSON-Felder anhand ihres exakten Namens, prüfe die Treffer und lade das Ergebnis herunter. Die Verarbeitung erfolgt im Browser.",
+        "keywords": "JSON schwärzen, JSON-Felder maskieren, JSON-Eigenschaften entfernen, Protokolle bereinigen, API-Daten maskieren"
+      },
+      "introduction": "Bereite eine API-Antwort oder ein JSON-Protokoll für einen Fehlerbericht vor. Behalte Angaben zur Fehlersuche wie Anfrage-IDs bei und ersetze oder entferne die Werte der Felder, die du angibst.",
+      "usage": [
+        "Füge ein einzelnes Dokument in „JSON-Dokument“ ein. Wähle „Beispiel laden“, um eine API-Antwort auszuprobieren.",
+        "Gib unter „Feldnamen“ ein JSON-Array aus Zeichenketten ein. Wähle unter „Schwärzungsmodus“ die Option „Werte durch [REDACTED] ersetzen“ oder „Passende Felder entfernen“.",
+        "Wähle „Felder schwärzen“ und öffne „Treffer pro Feldname“. Prüfe das geschwärzte JSON und wähle „Kopieren“ oder „Herunterladen“. Mit „Leeren“ setzt du das Formular zurück."
+      ],
+      "faq": [
+        {
+          "question": "Wie werden Feldnamen abgeglichen?",
+          "answer": "Das Tool vergleicht den exakten Namen einschließlich Groß- und Kleinschreibung mit Objektschlüsseln auf jeder Ebene, auch in Arrays. Prüfe vor dem Teilen auch Arraypositionen, Texte innerhalb von Zeichenketten und Felder außerhalb der Liste."
+        },
+        {
+          "question": "Was zählt als Treffer?",
+          "answer": "Gezählt werden alle passenden Felder im Original, auch solche innerhalb eines ebenfalls ausgewählten übergeordneten Felds. Ohne Treffer gibt es keinen Export. Große Zahlen in unveränderten Feldern behalten ihre ursprüngliche Genauigkeit."
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "JSON-Dokument",
+    "sourceHint": "Füge JSON bis zu {input} UTF-16-Codeeinheiten und {depth} Verschachtelungsebenen ein.",
+    "rules": "Feldnamen",
+    "rulesHint": "Gib bis zu {names} verschiedene Zeichenketten als JSON-Array ein, zum Beispiel {example}. Groß- und Kleinschreibung werden beachtet.",
+    "mode": "Schwärzungsmodus",
+    "mask": "Werte durch {marker} ersetzen",
+    "remove": "Passende Felder entfernen",
+    "redact": "Felder schwärzen",
+    "waiting": "Schwärze die Felder, um das Ergebnis in der Vorschau zu sehen.",
+    "summary": "Passende Felder im Originaldokument: {total}.",
+    "unmatched": "Namen ohne Treffer: {count}.",
+    "noMatches": "Kein Feld stimmt überein. Prüfe die Schreibweise inklusive Groß- und Kleinschreibung, um den Export zu aktivieren.",
+    "counts": "Treffer pro Feldname",
+    "output": "Geschwärztes JSON",
+    "errors": {
+      "emptyJson": "Gib ein JSON-Dokument ein.",
+      "invalidJson": "Gib gültiges JSON ein. Prüfe Anführungszeichen, Kommas und Klammern.",
+      "duplicateKey": "Das Dokument enthält einen doppelten Schlüssel. Verwende innerhalb jedes Objekts eindeutige Schlüssel.",
+      "inputLimit": "Das JSON-Dokument überschreitet {input} UTF-16-Codeeinheiten.",
+      "depthLimit": "Das JSON-Dokument überschreitet {depth} Verschachtelungsebenen.",
+      "outputLimit": "Das formatierte Ergebnis überschreitet {output} UTF-16-Codeeinheiten. Verwende ein kleineres Dokument.",
+      "rulesLimit": "Die Liste der Feldnamen überschreitet {rules} UTF-16-Codeeinheiten.",
+      "invalidRules": "Gib ein JSON-Array mit mindestens einer Zeichenkette ein.",
+      "tooManyNames": "Gib höchstens {names} Feldnamen ein.",
+      "duplicateName": "Eintrag {item} wiederholt einen bereits angegebenen Feldnamen."
+    }
+  }
+}

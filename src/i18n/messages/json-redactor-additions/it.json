@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "Oscuramento dei campi JSON",
+      "description": "Oscura o rimuovi i campi per nome nel JSON annidato e verifica il numero di corrispondenze per ciascun nome.",
+      "meta": {
+        "title": "Oscurare o rimuovere campi da un documento JSON",
+        "description": "Intervieni sui campi JSON per nome esatto, controlla le corrispondenze e scarica il risultato. L’elaborazione avviene nel browser.",
+        "keywords": "oscurare JSON, mascherare campi JSON, rimuovere proprietà JSON, ripulire log, proteggere dati API"
+      },
+      "introduction": "Prepara una risposta API o un log JSON da allegare a una segnalazione di errore. Conserva informazioni come gli identificativi delle richieste e sostituisci o rimuovi i valori dei campi indicati.",
+      "usage": [
+        "Incolla un singolo documento in «Documento JSON». Seleziona «Carica esempio» per provare con una risposta API.",
+        "In «Nomi dei campi», inserisci un array JSON di stringhe. In «Modalità di oscuramento», scegli «Sostituisci i valori con [REDACTED]» oppure «Rimuovi i campi corrispondenti».",
+        "Seleziona «Oscura campi», quindi apri «Corrispondenze per nome del campo». Esamina il JSON oscurato e seleziona «Copia» o «Scarica». Seleziona «Svuota» per reimpostare il modulo."
+      ],
+      "faq": [
+        {
+          "question": "Come vengono confrontati i nomi dei campi?",
+          "answer": "Ogni nome deve coincidere esattamente con una chiave dell’oggetto, comprese maiuscole e minuscole. La ricerca percorre tutti i livelli, inclusi gli oggetti negli array. Prima di condividere il risultato, controlla a parte le posizioni negli array, il contenuto delle stringhe e i campi omessi dalla lista."
+        },
+        {
+          "question": "Cosa viene incluso nel conteggio?",
+          "answer": "Il conteggio include tutti i campi corrispondenti nel documento originale, anche quelli contenuti in un campo padre selezionato. Senza corrispondenze l’esportazione non è disponibile. I numeri grandi nei campi invariati conservano la precisione originale."
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "Documento JSON",
+    "sourceHint": "Incolla fino a {input} unità di codice UTF-16 di JSON, con un massimo di {depth} livelli di annidamento.",
+    "rules": "Nomi dei campi",
+    "rulesHint": "Inserisci fino a {names} stringhe distinte in un array JSON, ad esempio {example}. I nomi distinguono maiuscole e minuscole.",
+    "mode": "Modalità di oscuramento",
+    "mask": "Sostituisci i valori con {marker}",
+    "remove": "Rimuovi i campi corrispondenti",
+    "redact": "Oscura campi",
+    "waiting": "Oscura i campi per vedere l’anteprima del risultato.",
+    "summary": "Campi corrispondenti nel documento originale: {total}.",
+    "unmatched": "Nomi senza corrispondenze: {count}.",
+    "noMatches": "Nessun campo corrisponde. Controlla l’ortografia dei nomi, comprese maiuscole e minuscole, per abilitare l’esportazione.",
+    "counts": "Corrispondenze per nome del campo",
+    "output": "JSON oscurato",
+    "errors": {
+      "emptyJson": "Inserisci un documento JSON.",
+      "invalidJson": "Inserisci JSON valido. Controlla virgolette, virgole e parentesi.",
+      "duplicateKey": "Il documento contiene una chiave duplicata. Usa chiavi univoche all’interno di ogni oggetto.",
+      "inputLimit": "Il documento JSON supera {input} unità di codice UTF-16.",
+      "depthLimit": "Il documento JSON supera {depth} livelli di annidamento.",
+      "outputLimit": "Il risultato formattato supera {output} unità di codice UTF-16. Prova con un documento più piccolo.",
+      "rulesLimit": "L’elenco dei nomi supera {rules} unità di codice UTF-16.",
+      "invalidRules": "Inserisci un array JSON contenente almeno una stringa.",
+      "tooManyNames": "Inserisci al massimo {names} nomi di campo.",
+      "duplicateName": "L’elemento {item} ripete un nome già indicato."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "json-redactor": {
+      "name": "JSON 字段脱敏工具",
+      "description": "按字段名递归遮盖或删除 JSON 属性，并核对各名称的匹配次数。",
+      "meta": {
+        "title": "JSON 字段脱敏工具｜遮盖或删除 JSON 属性",
+        "description": "按准确的字段名处理 JSON 对象与数组，核对各字段的命中次数并下载结果。处理在浏览器内完成。",
+        "keywords": "JSON 脱敏, JSON 字段遮盖, 删除 JSON 字段, 日志脱敏, API 响应脱敏"
+      },
+      "introduction": "提交缺陷报告时，可用此工具处理 API 响应或 JSON 日志。保留请求 ID 等排查所需的信息，同时替换或删除存放在指定字段中的邮箱及其他值。",
+      "usage": [
+        "将单个 JSON 文档粘贴到「JSON 文档」。点击「载入示例」可试用一份 API 响应。",
+        "在「字段名」中输入由字符串组成的 JSON 数组。在「脱敏方式」中选择「将值替换为 [REDACTED]」或「删除匹配字段」。",
+        "点击「脱敏字段」，再展开「各字段名的匹配次数」核对命中情况。检查脱敏后的 JSON，然后点击「复制」或「下载」。点击「清空」可重置表单。"
+      ],
+      "faq": [
+        {
+          "question": "工具如何匹配字段名？",
+          "answer": "工具逐层检查所有对象的键，包括数组中的对象。字段名必须完全一致，并区分大小写。数组下标和字符串中的文本不在匹配范围内。分享前请检查这些内容及未列出的字段。"
+        },
+        {
+          "question": "匹配次数是如何统计的？",
+          "answer": "统计以原始文档为准，父字段被选中脱敏时，其内部命中的字段也计算在内。所有字段名都未命中时无法导出。未处理字段中的大数值会保留原始精度。"
+        }
+      ]
+    }
+  },
+  "jsonRedactor": {
+    "source": "JSON 文档",
+    "sourceHint": "粘贴最多 {input} 个 UTF-16 代码单元的 JSON，嵌套深度最多 {depth} 层。",
+    "rules": "字段名",
+    "rulesHint": "以 JSON 数组输入最多 {names} 个不同的字符串，例如 {example}。字段名区分大小写。",
+    "mode": "脱敏方式",
+    "mask": "将值替换为 {marker}",
+    "remove": "删除匹配字段",
+    "redact": "脱敏字段",
+    "waiting": "点击「脱敏字段」后可预览结果。",
+    "summary": "原始文档中匹配的字段数：{total}。",
+    "unmatched": "未命中的字段名数量：{count}。",
+    "noMatches": "没有匹配的字段。请核对拼写和大小写，匹配后即可导出。",
+    "counts": "各字段名的匹配次数",
+    "output": "脱敏后的 JSON",
+    "errors": {
+      "emptyJson": "请输入 JSON 文档。",
+      "invalidJson": "请输入有效的 JSON，检查引号、逗号和括号。",
+      "duplicateKey": "文档中有重复的对象键。请确保同一对象内的键各不相同。",
+      "inputLimit": "JSON 文档超过 {input} 个 UTF-16 代码单元。",
+      "depthLimit": "JSON 文档的嵌套深度超过 {depth} 层。",
+      "outputLimit": "格式化后的结果超过 {output} 个 UTF-16 代码单元。请使用较小的文档。",
+      "rulesLimit": "字段名列表超过 {rules} 个 UTF-16 代码单元。",
+      "invalidRules": "请输入至少含有一个字符串的 JSON 数组。",
+      "tooManyNames": "最多可输入 {names} 个字段名。",
+      "duplicateName": "列表中的第 {item} 项与前面的字段名重复。"
+    }
+  }
+}
