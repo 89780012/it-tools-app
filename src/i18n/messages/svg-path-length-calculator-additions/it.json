@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "svg-path-length-calculator": {
+      "name": "Calcolatore della lunghezza di un tracciato SVG",
+      "description": "Misura un tracciato SVG e visualizza punti a distanza regolare lungo il percorso.",
+      "meta": {
+        "title": "Calcolo della lunghezza e dei punti di un tracciato SVG",
+        "description": "Incolla i dati di un tracciato SVG per misurarne la lunghezza, vedere i punti equidistanti ed esportare le coordinate in JSON.",
+        "keywords": "lunghezza tracciato SVG, coordinate del tracciato, animazione del tratto, curva di Bézier, campionamento SVG, getTotalLength"
+      },
+      "introduction": "Usa la lunghezza totale per animare il disegno del contorno, oppure le coordinate per posizionare indicatori lungo una curva. L’anteprima mostra su quali segmenti cadono i punti, anche quando il tracciato contiene più sottotracciati.",
+      "usage": [
+        "Incolla il valore dell’attributo d in «Dati del tracciato (d)» o scegli «Carica esempio» per provare due curve di Bézier.",
+        "Imposta il «Numero di intervalli (1–100)» e seleziona «Misura tracciato». Consulta la lunghezza totale e la distanza e le coordinate di ogni punto.",
+        "In «Report JSON» scegli «Copia» o «Scarica» per salvare il risultato. Scegli «Svuota» per inserire un altro tracciato."
+      ],
+      "faq": [
+        {
+          "question": "Quali unità usa il report?",
+          "answer": "Lunghezze e coordinate usano le unità utente originali dell’SVG. Il browser approssima la lunghezza delle curve. Trasformazioni, scala del viewBox e spessore del tratto non incidono sulla misura."
+        },
+        {
+          "question": "Quanti punti restituisce lo strumento?",
+          "answer": "Un tracciato con lunghezza positiva viene diviso in intervalli della stessa lunghezza. Dieci intervalli danno undici punti, compresi i due estremi. Con una lunghezza pari a zero si ottiene un solo punto. I comandi di spostamento iniziano nuovi sottotracciati senza aggiungere distanza."
+        },
+        {
+          "question": "Che cosa posso incollare nel campo del tracciato?",
+          "answer": "Incolla solo il valore di d senza virgolette. Puoi inserire fino a 12.000 caratteri, con numeri compresi tra −1.000.000 e 1.000.000. I flag dell’arco devono valere 0 o 1."
+        }
+      ]
+    }
+  },
+  "svgPathLength": {
+    "path": "Dati del tracciato (d)",
+    "hint": "Incolla il valore di d senza virgolette. Inizia con M o m.",
+    "intervals": "Numero di intervalli (1–100)",
+    "measure": "Misura tracciato",
+    "waiting": "Misura un tracciato per visualizzare la sua lunghezza e i punti campionati.",
+    "total": "Lunghezza totale: {length} unità SVG",
+    "preview": "I punti indicano le posizioni campionate lungo il tracciato.",
+    "points": "Punti campionati",
+    "distance": "Distanza",
+    "report": "Report JSON",
+    "errors": {
+      "empty": "Inserisci i dati del tracciato SVG da misurare.",
+      "tooLong": "I dati del tracciato possono contenere al massimo 12.000 caratteri.",
+      "syntax": "Controlla la sintassi del tracciato SVG al carattere {position}.",
+      "range": "Al carattere {position}, inserisci un numero tra −1.000.000 e 1.000.000.",
+      "intervals": "Inserisci un numero intero da 1 a 100 usando le cifre da 0 a 9.",
+      "measurement": "Il browser non è riuscito a misurare questo tracciato SVG."
+    }
+  }
+}

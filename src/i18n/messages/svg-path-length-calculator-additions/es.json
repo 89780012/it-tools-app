@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "svg-path-length-calculator": {
+      "name": "Calculadora de longitud de trazados SVG",
+      "description": "Mide un trazado SVG y previsualiza puntos separados por la misma distancia a lo largo del recorrido.",
+      "meta": {
+        "title": "Calculadora de longitud y puntos de un trazado SVG",
+        "description": "Pega los datos de un trazado SVG para medir su longitud, ver puntos equidistantes y exportar sus coordenadas en JSON.",
+        "keywords": "longitud de trazado SVG, puntos de trazado SVG, animación de trazo, curvas de Bézier, muestreo por distancia, getTotalLength"
+      },
+      "introduction": "Usa la longitud total para configurar una animación que vaya mostrando el trazo, o usa las coordenadas para colocar marcas sobre una curva. La vista previa muestra en qué tramos caen los puntos, incluso si el trazado consta de varios subtrazados.",
+      "usage": [
+        "Pega el valor del atributo d en «Datos del trazado (d)» o pulsa «Cargar ejemplo» para probar dos curvas de Bézier.",
+        "Indica el «Número de intervalos (1–100)» y pulsa «Medir trazado». Consulta la longitud total, la distancia recorrida y las coordenadas de cada punto.",
+        "Pulsa «Copiar» o «Descargar» en «Informe JSON» para guardar el resultado. Pulsa «Vaciar» para introducir otro trazado."
+      ],
+      "faq": [
+        {
+          "question": "¿Qué unidades utiliza el informe?",
+          "answer": "Las longitudes y coordenadas se expresan en las unidades originales del SVG. El navegador aproxima la longitud de las curvas. La medida deja fuera las transformaciones, la escala de viewBox y el grosor del trazo."
+        },
+        {
+          "question": "¿Cuántos puntos se obtienen?",
+          "answer": "Un trazado de longitud positiva se divide en intervalos de igual longitud. Diez intervalos dan once puntos, incluidos los dos extremos. Si la longitud es cero, solo se devuelve un punto. Las órdenes de desplazamiento inician otro subtrazado sin sumar distancia."
+        },
+        {
+          "question": "¿Qué debo pegar en el campo del trazado?",
+          "answer": "Pega solo el valor de d, sin comillas. Puedes usar hasta 12.000 caracteres, con valores numéricos entre −1.000.000 y 1.000.000. Los indicadores de arco deben ser 0 o 1."
+        }
+      ]
+    }
+  },
+  "svgPathLength": {
+    "path": "Datos del trazado (d)",
+    "hint": "Pega el valor de d sin comillas. Empieza por M o m.",
+    "intervals": "Número de intervalos (1–100)",
+    "measure": "Medir trazado",
+    "waiting": "Mide un trazado para ver su longitud y los puntos de muestreo.",
+    "total": "Longitud total: {length} unidades SVG",
+    "preview": "Los puntos marcan las posiciones muestreadas a lo largo del trazado.",
+    "points": "Puntos de muestreo",
+    "distance": "Distancia",
+    "report": "Informe JSON",
+    "errors": {
+      "empty": "Introduce los datos del trazado SVG que quieras medir.",
+      "tooLong": "Los datos del trazado pueden tener hasta 12.000 caracteres.",
+      "syntax": "Revisa la sintaxis del trazado SVG en el carácter {position}.",
+      "range": "En el carácter {position}, introduce un número entre −1.000.000 y 1.000.000.",
+      "intervals": "Escribe un número entero del 1 al 100 con los dígitos del 0 al 9.",
+      "measurement": "El navegador no ha podido medir este trazado SVG."
+    }
+  }
+}

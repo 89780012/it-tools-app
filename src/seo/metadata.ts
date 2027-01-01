@@ -65,6 +65,7 @@ const socialPreviewTools = new Set([
   'fiscal-year-calculator',
   'icalendar-recurrence-preview',
   'junit-report-viewer',
+  'svg-path-length-calculator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

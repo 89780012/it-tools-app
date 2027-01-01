@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "svg-path-length-calculator": {
+      "name": "SVG Path Length Calculator",
+      "description": "Measure an SVG path and preview points spaced evenly by distance along it.",
+      "meta": {
+        "title": "SVG Path Length and Point Calculator",
+        "description": "Paste SVG path data to measure its length, preview equal-distance sample points and export their coordinates as JSON.",
+        "keywords": "SVG path length, SVG path points, path distance, stroke-dasharray, SVG motion path, getTotalLength"
+      },
+      "introduction": "Use the total length to set a stroke reveal animation, or sample positions to place markers along a curve. The preview shows how the points follow the drawn segments, including when a path contains several subpaths.",
+      "usage": [
+        "Paste the value of the d attribute into Path data (d), or select Load example to try a pair of Bézier curves.",
+        "Set Sample intervals (1–100), then select Measure path. Read the total length and the distance and coordinates of each point.",
+        "Select Copy or Download under JSON report to export the result. Select Clear for a new path."
+      ],
+      "faq": [
+        {
+          "question": "What units does the report use?",
+          "answer": "Lengths and points use the original SVG user units. The browser approximates curve lengths, and the calculation ignores transforms, viewBox scaling and stroke width."
+        },
+        {
+          "question": "How many points does the tool return?",
+          "answer": "A path with length is split into equal distance intervals. Ten intervals give eleven points, including both ends. A zero-length path returns one point. Move commands start new subpaths without adding distance."
+        },
+        {
+          "question": "What can I paste into the path field?",
+          "answer": "Paste just the value of d, without quotes. The tool accepts up to 12,000 characters, with each numeric argument between −1,000,000 and 1,000,000. Arc flags must be 0 or 1."
+        }
+      ]
+    }
+  },
+  "svgPathLength": {
+    "path": "Path data (d)",
+    "hint": "Paste the value of d without quotes. Start with M or m.",
+    "intervals": "Sample intervals (1–100)",
+    "measure": "Measure path",
+    "waiting": "Measure a path to see its length and sample points.",
+    "total": "Total length: {length} SVG units",
+    "preview": "Dots mark the sampled positions along the path.",
+    "points": "Sample points",
+    "distance": "Distance",
+    "report": "JSON report",
+    "errors": {
+      "empty": "Enter SVG path data to measure.",
+      "tooLong": "Use path data with at most 12,000 characters.",
+      "syntax": "Check the SVG path syntax at character {position}.",
+      "range": "At character {position}, enter a number between −1,000,000 and 1,000,000.",
+      "intervals": "Enter a whole number from 1 to 100 using digits 0–9.",
+      "measurement": "The browser could not measure this SVG path."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'svg-path-length-calculator': 'SVG path length getTotalLength getPointAtLength stroke-dasharray motion path curve sampling SVG 描边动画 路径长度 路径采样 贝塞尔曲线',
   'junit-report-viewer': 'JUnit XML test results CI report Maven Surefire Gradle Pytest test failures 单元测试报告 持续集成 失败用例 测试结果',
   'icalendar-recurrence-preview': 'RRULE viewer recurrence expander RFC 5545 recurring dates all-day events month end DTSTART 日历重复 周期日程 重复日期 全天事件 月末提醒',
   'fiscal-year-calculator': 'fiscal year fiscal quarter financial year budget period fiscal calendar FY Q1 Q2 Q3 Q4 财年 财季 财月 财务季度 会计年度 财年起止日期',
@@ -264,6 +265,7 @@ const workflows = [
   ['xpath-tester', 'xml-formatter', 'xml-to-json', 'xml-sitemap-inspector', 'jsonpath-query'],
   ['html-table-to-csv', 'csv-table-editor', 'csv-to-json', 'css-selector-tester'],
   ['css-selector-tester', 'css-formatter', 'css-grid-areas-generator', 'css-flexbox-generator'],
+  ['svg-path-length-calculator', 'svg-viewbox-calculator', 'css-transform-matrix'],
   ['proportion-confidence-interval-calculator', 'ab-test-sample-size-calculator', 'descriptive-statistics', 'confusion-matrix-calculator'],
   ['robots-txt-tester', 'xml-sitemap-inspector', 'url-query-inspector', 'url-parser'],
   ['xml-sitemap-inspector', 'xml-formatter', 'url-parser'],

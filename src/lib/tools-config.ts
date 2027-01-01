@@ -312,6 +312,7 @@ export const toolsConfig: ToolCategory[] = [
     ['markdown-toc-generator', 'file-text'],
     ['css-selector-tester', 'code'],
     ['html-table-to-csv', 'table'],
+    ['svg-path-length-calculator', 'square-dashed'],
   ]),
 ]
 

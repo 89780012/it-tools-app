@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "svg-path-length-calculator": {
+      "name": "SVG-Pfadlängenrechner",
+      "description": "Miss die Länge eines SVG-Pfads und sieh dir Punkte in gleichen Abständen entlang des Pfads an.",
+      "meta": {
+        "title": "SVG-Pfadlänge und Punktkoordinaten berechnen",
+        "description": "Füge SVG-Pfaddaten ein, miss die Länge und exportiere Punkte in gleichen Abständen mit ihren Koordinaten als JSON.",
+        "keywords": "SVG-Pfadlänge, SVG-Pfadkoordinaten, Stufen entlang eines Pfads, Konturanimation, Bézierkurve, getTotalLength"
+      },
+      "introduction": "Mit der Gesamtlänge kannst du eine Zeichenanimation für die Kontur einstellen. Die berechneten Koordinaten helfen dir, Markierungen entlang einer Kurve zu platzieren. In der Vorschau siehst du auch bei mehreren Teilpfaden, auf welchen Abschnitten die Punkte liegen.",
+      "usage": [
+        "Füge den Wert des Attributs d in „Pfaddaten (d)“ ein oder wähle „Beispiel laden“, um zwei Bézierkurven zu testen.",
+        "Gib die „Anzahl der Abstände (1–100)“ ein und wähle „Pfad messen“. Lies die Gesamtlänge sowie Abstand und Koordinaten der einzelnen Punkte ab.",
+        "Wähle unter „JSON-Bericht“ die Option „Kopieren“ oder „Herunterladen“. Wähle „Leeren“, um einen neuen Pfad einzugeben."
+      ],
+      "faq": [
+        {
+          "question": "Welche Einheiten verwendet der Bericht?",
+          "answer": "Längen und Koordinaten stehen in den ursprünglichen SVG-Benutzereinheiten. Der Browser nähert Kurvenlängen an. Transformationen, viewBox-Skalierung und Konturbreite gehen nicht in die Messung ein."
+        },
+        {
+          "question": "Wie viele Punkte erhalte ich?",
+          "answer": "Ein Pfad mit positiver Länge wird in gleich lange Abschnitte geteilt. Zehn Abschnitte ergeben elf Punkte einschließlich Anfang und Ende. Bei Länge null gibt es einen Punkt. Bewegungsbefehle starten neue Teilpfade ohne zusätzliche Länge."
+        },
+        {
+          "question": "Was gehört in das Pfadfeld?",
+          "answer": "Füge nur den Wert von d ohne Anführungszeichen ein. Erlaubt sind bis zu 12.000 Zeichen und Zahlen zwischen −1.000.000 und 1.000.000. Die Bogen-Flags müssen 0 oder 1 sein."
+        }
+      ]
+    }
+  },
+  "svgPathLength": {
+    "path": "Pfaddaten (d)",
+    "hint": "Füge den Wert von d ohne Anführungszeichen ein. Beginne mit M oder m.",
+    "intervals": "Anzahl der Abstände (1–100)",
+    "measure": "Pfad messen",
+    "waiting": "Miss einen Pfad, um seine Länge und die berechneten Punkte zu sehen.",
+    "total": "Gesamtlänge: {length} SVG-Einheiten",
+    "preview": "Die Punkte markieren die berechneten Positionen entlang des Pfads.",
+    "points": "Berechnete Punkte",
+    "distance": "Abstand",
+    "report": "JSON-Bericht",
+    "errors": {
+      "empty": "Gib die SVG-Pfaddaten ein, die du messen möchtest.",
+      "tooLong": "Die Pfaddaten dürfen höchstens 12.000 Zeichen lang sein.",
+      "syntax": "Prüfe die SVG-Pfadsyntax an Zeichenposition {position}.",
+      "range": "Gib an Zeichenposition {position} eine Zahl zwischen −1.000.000 und 1.000.000 ein.",
+      "intervals": "Gib mit den Ziffern 0–9 eine ganze Zahl von 1 bis 100 ein.",
+      "measurement": "Der Browser konnte diesen SVG-Pfad nicht messen."
+    }
+  }
+}

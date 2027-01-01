@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "svg-path-length-calculator": {
+      "name": "Calculateur de longueur de tracé SVG",
+      "description": "Mesurez un tracé SVG et visualisez des points espacés à intervalles réguliers le long du tracé.",
+      "meta": {
+        "title": "Calculer la longueur et les points d’un tracé SVG",
+        "description": "Collez les données du tracé SVG pour mesurer sa longueur, visualiser des points équidistants et exporter leurs coordonnées en JSON.",
+        "keywords": "longueur de tracé SVG, coordonnées de tracé, animation de contour, courbe de Bézier, échantillonnage de tracé, getTotalLength"
+      },
+      "introduction": "Utilisez la longueur totale pour régler une animation de dessin du contour, ou les coordonnées des points pour placer des repères sur une courbe. L’aperçu indique sur quelles parties du tracé tombent les points, même s’il comporte plusieurs sous-tracés.",
+      "usage": [
+        "Collez la valeur de l’attribut d dans « Données du tracé (d) » ou choisissez « Charger un exemple » pour tester deux courbes de Bézier.",
+        "Renseignez le « Nombre d’intervalles (1–100) », puis cliquez sur « Mesurer le tracé ». Consultez la longueur totale ainsi que la distance et les coordonnées de chaque point.",
+        "Sous « Rapport JSON », cliquez sur « Copier » ou « Télécharger » pour conserver le résultat. Cliquez sur « Vider » pour saisir un nouveau tracé."
+      ],
+      "faq": [
+        {
+          "question": "Quelles unités sont utilisées dans le rapport ?",
+          "answer": "Les longueurs et les coordonnées sont exprimées dans les unités utilisateur d’origine du SVG. Le navigateur calcule une longueur approchée pour les courbes. Les transformations, l’échelle du viewBox et l’épaisseur du trait sont exclues du calcul."
+        },
+        {
+          "question": "Combien de points sont générés ?",
+          "answer": "Un tracé de longueur positive est découpé en intervalles de même longueur. Dix intervalles donnent onze points, dont les deux extrémités. Si la longueur est nulle, un seul point est renvoyé. Les commandes de déplacement commencent un sous-tracé sans ajouter de distance."
+        },
+        {
+          "question": "Que coller dans le champ du tracé ?",
+          "answer": "Collez la valeur de d sans les guillemets. La saisie est limitée à 12 000 caractères et chaque nombre doit être compris entre −1 000 000 et 1 000 000. Les indicateurs d’arc doivent valoir 0 ou 1."
+        }
+      ]
+    }
+  },
+  "svgPathLength": {
+    "path": "Données du tracé (d)",
+    "hint": "Collez la valeur de d sans les guillemets. Commencez par M ou m.",
+    "intervals": "Nombre d’intervalles (1–100)",
+    "measure": "Mesurer le tracé",
+    "waiting": "Mesurez un tracé pour afficher sa longueur et ses points.",
+    "total": "Longueur totale : {length} unités SVG",
+    "preview": "Les points indiquent les positions échantillonnées le long du tracé.",
+    "points": "Points échantillonnés",
+    "distance": "Distance",
+    "report": "Rapport JSON",
+    "errors": {
+      "empty": "Saisissez les données du tracé SVG à mesurer.",
+      "tooLong": "Les données du tracé sont limitées à 12 000 caractères.",
+      "syntax": "Vérifiez la syntaxe du tracé SVG au caractère {position}.",
+      "range": "Au caractère {position}, saisissez un nombre compris entre −1 000 000 et 1 000 000.",
+      "intervals": "Saisissez un nombre entier de 1 à 100 avec les chiffres de 0 à 9.",
+      "measurement": "Le navigateur n’a pas pu mesurer ce tracé SVG."
+    }
+  }
+}

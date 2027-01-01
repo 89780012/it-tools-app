@@ -1,0 +1,53 @@
+{
+  "tools": {
+    "svg-path-length-calculator": {
+      "name": "Calculadora de comprimento de trajetos SVG",
+      "description": "Meça um trajeto SVG e visualize pontos a intervalos iguais ao longo do percurso.",
+      "meta": {
+        "title": "Calculadora de comprimento e pontos de um trajeto SVG",
+        "description": "Cole os dados de um trajeto SVG para medir o comprimento, visualizar pontos equidistantes e exportar as suas coordenadas em JSON.",
+        "keywords": "comprimento de trajeto SVG, coordenadas SVG, animação de traço, curva de Bézier, amostragem de trajetos, getTotalLength"
+      },
+      "introduction": "Use o comprimento total para configurar uma animação que revele o traço, ou use as coordenadas para colocar marcas ao longo de uma curva. A pré-visualização mostra em que segmentos ficam os pontos, mesmo quando há vários subtrajetos.",
+      "usage": [
+        "Cole o valor do atributo d em «Dados do trajeto (d)» ou selecione «Carregar exemplo» para experimentar duas curvas de Bézier.",
+        "Indique o «Número de intervalos (1–100)» e selecione «Medir trajeto». Consulte o comprimento total, a distância percorrida e as coordenadas de cada ponto.",
+        "No «Relatório JSON», selecione «Copiar» ou «Transferir» para guardar o resultado. Selecione «Limpar» para introduzir um novo trajeto."
+      ],
+      "faq": [
+        {
+          "question": "Que unidades são usadas no relatório?",
+          "answer": "Os comprimentos e as coordenadas usam as unidades de utilizador originais do SVG. O navegador aproxima o comprimento das curvas. As transformações, a escala do viewBox e a espessura do traço ficam fora do cálculo."
+        },
+        {
+          "question": "Quantos pontos são devolvidos?",
+          "answer": "Um trajeto com comprimento positivo é dividido em intervalos de igual comprimento. Dez intervalos geram onze pontos, incluindo as duas extremidades. Se o comprimento for zero, é devolvido apenas um ponto. Os comandos de deslocação iniciam um novo subtrajeto sem acrescentar distância."
+        },
+        {
+          "question": "O que devo colar no campo do trajeto?",
+          "answer": "Cole apenas o valor de d, sem aspas. Pode introduzir até 12 000 caracteres, com números entre −1 000 000 e 1 000 000. Os indicadores de arco têm de ser 0 ou 1."
+        }
+      ]
+    }
+  },
+  "svgPathLength": {
+    "path": "Dados do trajeto (d)",
+    "hint": "Cole o valor de d sem aspas. Comece por M ou m.",
+    "intervals": "Número de intervalos (1–100)",
+    "measure": "Medir trajeto",
+    "waiting": "Meça um trajeto para ver o seu comprimento e os pontos de amostragem.",
+    "total": "Comprimento total: {length} unidades SVG",
+    "preview": "Os pontos assinalam as posições amostradas ao longo do trajeto.",
+    "points": "Pontos de amostragem",
+    "distance": "Distância",
+    "report": "Relatório JSON",
+    "errors": {
+      "empty": "Introduza os dados do trajeto SVG a medir.",
+      "tooLong": "Os dados do trajeto podem ter até 12 000 caracteres.",
+      "syntax": "Verifique a sintaxe do trajeto SVG no carácter {position}.",
+      "range": "No carácter {position}, introduza um número entre −1 000 000 e 1 000 000.",
+      "intervals": "Introduza um número inteiro de 1 a 100 com os algarismos de 0 a 9.",
+      "measurement": "O navegador não conseguiu medir este trajeto SVG."
+    }
+  }
+}
