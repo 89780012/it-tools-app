@@ -1,0 +1,72 @@
+{
+  "tools": {
+    "source-map-lookup": {
+      "name": "Source Map Position Lookup",
+      "description": "Find the original file, line and column for a position in bundled or minified code.",
+      "meta": {
+        "title": "Source Map Lookup for Stack Trace Positions",
+        "description": "Open a .map file or paste source map JSON to trace a generated line and column back to the original JavaScript, TypeScript or CSS source.",
+        "keywords": "source map lookup, sourcemap resolver, stack trace position, minified JavaScript, TypeScript debugging, Base64 VLQ"
+      },
+      "introduction": "When a production error points to a minified bundle, use its build’s source map to find the code you wrote. This also helps when production maps are available locally and browser developer tools cannot load them.",
+      "usage": [
+        "Paste your map into Source map JSON, select Open .map file to open a local map, or select Load example.",
+        "Fill in Generated line and Generated column from the stack trace. Select Find original position.",
+        "Check the original source and position. Select Copy or Download under JSON result to save the lookup, or select Clear to start again."
+      ],
+      "faq": [
+        {
+          "question": "Do I enter zero-based or one-based positions?",
+          "answer": "Enter the line and column starting at 1, as shown in a browser stack trace. The results also start at 1. For JavaScript and CSS, columns count UTF-16 code units."
+        },
+        {
+          "question": "How does the lookup handle positions between segments?",
+          "answer": "It selects the closest segment start at or before your column on the same generated line. A segment with no original mapping yields no original position. If several segments share a start, the first one with an original position wins."
+        },
+        {
+          "question": "What source map format can I open?",
+          "answer": "Use flat version 3 JSON from the same build as the trace. Local files must be UTF-8 and at most 2 MiB. Pasted JSON is limited to 2,097,152 UTF-16 code units. Indexed maps with sections are unsupported."
+        },
+        {
+          "question": "Where do the source path and excerpt come from?",
+          "answer": "The tool displays the source path and sourceRoot as recorded in the map, without resolving or fetching them. An excerpt is available if sourcesContent contains the original line. The JSON export includes positions, paths and the mapped name."
+        }
+      ]
+    }
+  },
+  "sourceMapLookup": {
+    "map": "Source map JSON",
+    "mapHint": "Use the map from the same build as the stack trace.",
+    "open": "Open .map file",
+    "line": "Generated line",
+    "column": "Generated column",
+    "positionHint": "Both start at 1, as in a browser stack trace.",
+    "lookup": "Find original position",
+    "waiting": "Enter a generated position to look up its source.",
+    "reading": "Reading the map file…",
+    "found": "Original position found.",
+    "unmapped": "There is no original position for this location.",
+    "requested": "Requested position",
+    "generatedFile": "Generated file",
+    "segment": "Matched segment start",
+    "source": "Original source",
+    "originalPosition": "Original position",
+    "sourceRoot": "Source root (sourceRoot)",
+    "symbol": "Mapped name",
+    "unknownSource": "Unnamed source",
+    "excerpt": "Embedded source excerpt",
+    "report": "JSON result",
+    "errors": {
+      "empty": "Paste or open a source map.",
+      "size": "Pasted JSON must be at most 2,097,152 UTF-16 code units.",
+      "json": "This source map is not valid JSON.",
+      "version": "Use a source map with numeric version 3.",
+      "indexed": "Open a flat source map. This map uses sections.",
+      "structure": "Check that mappings is a string, sources is an array, and the optional fields have the expected types.",
+      "mapping": "Invalid mapping segment on generated line {line}.",
+      "position": "Enter a whole number from 1 to 9,007,199,254,740,991 using digits 0–9.",
+      "fileSize": "Choose a source map file up to 2 MiB.",
+      "fileRead": "Could not read this file as UTF-8."
+    }
+  }
+}

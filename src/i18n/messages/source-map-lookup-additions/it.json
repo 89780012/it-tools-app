@@ -1,0 +1,72 @@
+{
+  "tools": {
+    "source-map-lookup": {
+      "name": "Ricerca della posizione nella source map",
+      "description": "Trova il file, la riga e la colonna originali di una posizione nel codice raccolto in un bundle o minificato.",
+      "meta": {
+        "title": "Source map per risalire alla posizione nello stack trace",
+        "description": "Apri un file .map o incolla la mappa JSON per risalire da una riga e colonna generate al sorgente JavaScript, TypeScript o CSS.",
+        "keywords": "ricerca source map, posizione originale, stack trace, JavaScript minificato, debug TypeScript, Base64 VLQ"
+      },
+      "introduction": "Se un errore in produzione punta a un bundle minificato, usa la source map della stessa build per trovare il codice che hai scritto. Puoi consultare anche le mappe disponibili in locale che gli strumenti di sviluppo del browser non riescono a caricare.",
+      "usage": [
+        "Incolla il contenuto in «Source map JSON», usa «Apri file .map» per scegliere una mappa locale oppure seleziona «Carica esempio».",
+        "Inserisci i valori dello stack trace in «Riga generata» e «Colonna generata». Seleziona «Trova posizione originale».",
+        "Controlla il sorgente e la posizione. Scegli «Copia» o «Scarica» sotto «Risultato JSON», oppure seleziona «Svuota» per iniziare una nuova ricerca."
+      ],
+      "faq": [
+        {
+          "question": "La numerazione delle posizioni parte da 0 o da 1?",
+          "answer": "Inserisci riga e colonna a partire da 1, come nello stack trace del browser. Anche il risultato parte da 1. In JavaScript e CSS le colonne si contano in unità di codice UTF-16."
+        },
+        {
+          "question": "Cosa succede se una posizione cade tra due segmenti?",
+          "answer": "La ricerca sceglie l’inizio di segmento più vicino, nella stessa riga generata, che coincida con la colonna indicata o la preceda. Un segmento senza corrispondenza non ha una posizione originale. A parità di inizio prevale il primo segmento con una posizione nel sorgente."
+        },
+        {
+          "question": "Quali formati di source map posso aprire?",
+          "answer": "Usa una mappa JSON semplice di versione 3 della stessa build dello stack trace. I file locali devono essere in UTF-8 e non superare 2 MiB. Il testo incollato può contenere fino a 2.097.152 unità di codice UTF-16. Le mappe indicizzate con sections non sono supportate."
+        },
+        {
+          "question": "Da dove provengono il percorso e il frammento del sorgente?",
+          "answer": "Il percorso e sourceRoot vengono mostrati così come compaiono nella mappa, senza risolverli né caricarli. Se sourcesContent contiene la riga originale, vedrai un frammento. Il JSON esportato include posizioni, percorsi e il nome associato."
+        }
+      ]
+    }
+  },
+  "sourceMapLookup": {
+    "map": "Source map JSON",
+    "mapHint": "Usa la mappa della stessa build dello stack trace.",
+    "open": "Apri file .map",
+    "line": "Riga generata",
+    "column": "Colonna generata",
+    "positionHint": "Riga e colonna partono da 1, come nello stack trace del browser.",
+    "lookup": "Trova posizione originale",
+    "waiting": "Inserisci una posizione nel codice generato per trovare il sorgente.",
+    "reading": "Lettura del file della mappa…",
+    "found": "Posizione originale trovata.",
+    "unmapped": "Non è disponibile una posizione originale per questo punto.",
+    "requested": "Posizione cercata",
+    "generatedFile": "File generato",
+    "segment": "Inizio del segmento trovato",
+    "source": "Sorgente originale",
+    "originalPosition": "Posizione originale",
+    "sourceRoot": "Radice del sorgente (sourceRoot)",
+    "symbol": "Nome associato",
+    "unknownSource": "Sorgente senza nome",
+    "excerpt": "Frammento di sorgente incorporato",
+    "report": "Risultato JSON",
+    "errors": {
+      "empty": "Incolla o apri una source map.",
+      "size": "Il JSON incollato può contenere fino a 2.097.152 unità di codice UTF-16.",
+      "json": "Il contenuto della mappa non è JSON valido.",
+      "version": "Usa una source map con il numero 3 nel campo version.",
+      "indexed": "Apri una mappa semplice. Questa contiene sections.",
+      "structure": "Verifica che mappings sia una stringa, che sources sia un array e che i campi facoltativi abbiano il tipo corretto.",
+      "mapping": "Segmento non valido nella riga generata {line}.",
+      "position": "Usa le cifre da 0 a 9 per inserire un intero tra 1 e 9.007.199.254.740.991.",
+      "fileSize": "Scegli una mappa di dimensioni non superiori a 2 MiB.",
+      "fileRead": "Impossibile leggere il file come UTF-8."
+    }
+  }
+}

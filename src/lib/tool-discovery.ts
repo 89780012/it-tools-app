@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'source-map-lookup': 'source map sourcemap stack trace symbolication minified JS TypeScript Vite webpack .map 源码映射 堆栈定位 行列号 反查源码',
   'svg-path-length-calculator': 'SVG path length getTotalLength getPointAtLength stroke-dasharray motion path curve sampling SVG 描边动画 路径长度 路径采样 贝塞尔曲线',
   'junit-report-viewer': 'JUnit XML test results CI report Maven Surefire Gradle Pytest test failures 单元测试报告 持续集成 失败用例 测试结果',
   'icalendar-recurrence-preview': 'RRULE viewer recurrence expander RFC 5545 recurring dates all-day events month end DTSTART 日历重复 周期日程 重复日期 全天事件 月末提醒',
@@ -255,6 +256,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['source-map-lookup', 'json-formatter', 'junit-report-viewer'],
   ['junit-report-viewer', 'xml-formatter', 'xpath-tester', 'pairwise-test-generator'],
   ['fiscal-year-calculator', 'date-duration-calculator', 'iso-week-calculator', 'iso-duration-converter'],
   ['json-redactor', 'json-formatter', 'json-pointer', 'json-patch', 'json-duplicate-keys'],

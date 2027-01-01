@@ -1,0 +1,72 @@
+{
+  "tools": {
+    "source-map-lookup": {
+      "name": "Pesquisa de posições no mapa de código-fonte",
+      "description": "Encontre o ficheiro, a linha e a coluna originais de uma posição em código agrupado ou minificado.",
+      "meta": {
+        "title": "Mapa de código-fonte para localizar posições na pilha",
+        "description": "Abra um ficheiro .map ou cole o seu JSON para descobrir a origem de uma linha e coluna geradas em JavaScript, TypeScript ou CSS.",
+        "keywords": "mapa de código-fonte, pesquisa de posição original, rasto da pilha, JavaScript minificado, depuração TypeScript, Base64 VLQ"
+      },
+      "introduction": "Se um erro em produção apontar para um ficheiro minificado, use o mapa da mesma compilação para encontrar o código que escreveu. Também pode consultar um mapa local quando as ferramentas de programador do navegador não o conseguem carregar.",
+      "usage": [
+        "Cole a informação em «JSON do mapa», use «Abrir ficheiro .map» para selecionar um mapa local ou escolha «Carregar exemplo».",
+        "Preencha «Linha gerada» e «Coluna gerada» a partir do rasto da pilha e selecione «Localizar posição original».",
+        "Consulte o código-fonte e a posição. Selecione «Copiar» ou «Transferir» em «Resultado JSON», ou escolha «Limpar» para iniciar outra pesquisa."
+      ],
+      "faq": [
+        {
+          "question": "As posições começam em 0 ou em 1?",
+          "answer": "Introduza a linha e a coluna a partir de 1, como estão no rasto da pilha do navegador. O resultado também começa em 1. Em JavaScript e CSS, as colunas contam unidades de código UTF-16."
+        },
+        {
+          "question": "O que acontece se a posição ficar entre dois segmentos?",
+          "answer": "A pesquisa usa o início de segmento mais próximo que coincida com a coluna indicada ou a anteceda, na mesma linha gerada. Se o segmento não tiver uma origem, não haverá posição original. Se vários segmentos começarem no mesmo lugar, prevalece o primeiro com posição original."
+        },
+        {
+          "question": "Que formato de mapa é possível abrir?",
+          "answer": "Use um mapa JSON simples na versão 3 da mesma compilação do rasto da pilha. Os ficheiros locais devem estar em UTF-8 e ter até 2 MiB. O JSON colado admite até 2 097 152 unidades de código UTF-16. Não é possível usar mapas indexados com sections."
+        },
+        {
+          "question": "De onde vêm o caminho e o excerto de código?",
+          "answer": "O caminho do código-fonte e sourceRoot aparecem tal como registados no mapa, sem resolver nem obter esses caminhos. Existe um excerto quando sourcesContent inclui a linha original. O JSON exportado inclui as posições, os caminhos e o nome associado."
+        }
+      ]
+    }
+  },
+  "sourceMapLookup": {
+    "map": "JSON do mapa",
+    "mapHint": "Use o mapa da mesma compilação do rasto da pilha.",
+    "open": "Abrir ficheiro .map",
+    "line": "Linha gerada",
+    "column": "Coluna gerada",
+    "positionHint": "Ambas começam em 1, como no rasto da pilha do navegador.",
+    "lookup": "Localizar posição original",
+    "waiting": "Introduza uma posição no código gerado para encontrar a sua origem.",
+    "reading": "A ler o ficheiro do mapa…",
+    "found": "Posição original encontrada.",
+    "unmapped": "Não existe uma posição original para este ponto.",
+    "requested": "Posição pedida",
+    "generatedFile": "Ficheiro gerado",
+    "segment": "Início do segmento encontrado",
+    "source": "Código-fonte original",
+    "originalPosition": "Posição original",
+    "sourceRoot": "Raiz do código-fonte (sourceRoot)",
+    "symbol": "Nome associado",
+    "unknownSource": "Origem sem nome",
+    "excerpt": "Excerto de código-fonte incorporado",
+    "report": "Resultado JSON",
+    "errors": {
+      "empty": "Cole ou abra um mapa de código-fonte.",
+      "size": "O JSON colado admite até 2 097 152 unidades de código UTF-16.",
+      "json": "O mapa não contém JSON válido.",
+      "version": "Use um mapa com o número 3 no campo version.",
+      "indexed": "Abra um mapa simples. Este contém sections.",
+      "structure": "Verifique se mappings é uma cadeia de caracteres, se sources é um array e se os campos opcionais têm o tipo certo.",
+      "mapping": "Segmento inválido na linha gerada {line}.",
+      "position": "Introduza um inteiro de 1 a 9 007 199 254 740 991 com algarismos de 0 a 9.",
+      "fileSize": "Escolha um ficheiro de mapa com até 2 MiB.",
+      "fileRead": "Não foi possível ler o ficheiro como UTF-8."
+    }
+  }
+}

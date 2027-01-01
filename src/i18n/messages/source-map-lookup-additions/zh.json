@@ -1,0 +1,72 @@
+{
+  "tools": {
+    "source-map-lookup": {
+      "name": "Source Map 源码位置查找器",
+      "description": "根据打包或压缩后的行列号，查找原始源码文件及对应的行列。",
+      "meta": {
+        "title": "Source Map 源码定位与堆栈行列号反查",
+        "description": "打开本地 .map 文件或粘贴 Source Map JSON，将构建产物的行列号映射回 JavaScript、TypeScript 或 CSS 源码。",
+        "keywords": "Source Map 查找器, 源码映射, 堆栈定位, 压缩代码行列号, TypeScript 调试, Base64 VLQ"
+      },
+      "introduction": "线上报错指向压缩后的脚本时，可以用同一构建产出的映射文件定位当初编写的代码。浏览器开发者工具无法加载映射、手头却有本地文件时，也可以在这里查找。",
+      "usage": [
+        "将映射内容粘贴到「Source Map JSON」，点击「打开 .map 文件」选择本地文件，或点击「载入示例」。",
+        "根据堆栈填写「生成代码行号」和「生成代码列号」，再点击「查找源码位置」。",
+        "查看源码文件和位置。在「JSON 结果」下点击「复制」或「下载」保存，点击「清空」可重新查询。"
+      ],
+      "faq": [
+        {
+          "question": "行号和列号从 0 开始还是从 1 开始？",
+          "answer": "输入采用浏览器堆栈的习惯，从 1 开始，输出也从 1 开始。JavaScript 和 CSS 的列按 UTF-16 代码单元计数。"
+        },
+        {
+          "question": "输入的列落在两个映射段之间时会怎样？",
+          "answer": "工具在同一生成代码行内，选择不超过输入列号且最靠近它的段起点。若该段没有源码映射，结果便没有源码位置。多个段起点相同时，优先采用第一个带源码位置的段。"
+        },
+        {
+          "question": "支持什么格式的映射文件？",
+          "answer": "使用和堆栈来自同一构建的普通第 3 版 JSON 映射。本地文件需采用 UTF-8，最多 2 MiB。粘贴内容最多 2,097,152 个 UTF-16 代码单元。含 sections 的索引式映射暂不支持。"
+        },
+        {
+          "question": "源码路径和代码片段是从哪里取的？",
+          "answer": "源码路径和 sourceRoot 按映射中的原值显示，不解析为完整地址，也不发送请求。只有 sourcesContent 内嵌了对应的源码行才会显示片段。导出的 JSON 包含位置、路径和映射名称。"
+        }
+      ]
+    }
+  },
+  "sourceMapLookup": {
+    "map": "Source Map JSON",
+    "mapHint": "请选择与堆栈对应的同一次构建产出的映射。",
+    "open": "打开 .map 文件",
+    "line": "生成代码行号",
+    "column": "生成代码列号",
+    "positionHint": "与浏览器堆栈一致，行号和列号均从 1 开始。",
+    "lookup": "查找源码位置",
+    "waiting": "输入生成代码的位置，即可查找源码。",
+    "reading": "正在读取映射文件…",
+    "found": "已找到源码位置。",
+    "unmapped": "此处没有对应的源码位置。",
+    "requested": "查询位置",
+    "generatedFile": "生成文件",
+    "segment": "命中的段起点",
+    "source": "源码文件",
+    "originalPosition": "源码位置",
+    "sourceRoot": "源码根路径（sourceRoot）",
+    "symbol": "映射名称",
+    "unknownSource": "未命名的源码",
+    "excerpt": "内嵌的源码片段",
+    "report": "JSON 结果",
+    "errors": {
+      "empty": "请粘贴或打开 Source Map。",
+      "size": "粘贴的 JSON 最多可含 2,097,152 个 UTF-16 代码单元。",
+      "json": "此映射不是有效的 JSON。",
+      "version": "请使用 version 为数字 3 的映射。",
+      "indexed": "当前映射包含 sections，请打开普通映射。",
+      "structure": "请确认 mappings 为字符串、sources 为数组，且可选字段类型正确。",
+      "mapping": "生成代码第 {line} 行的映射段无效。",
+      "position": "请用数字 0–9 输入 1 至 9,007,199,254,740,991 之间的整数。",
+      "fileSize": "请选择不超过 2 MiB 的映射文件。",
+      "fileRead": "无法按 UTF-8 读取此文件。"
+    }
+  }
+}

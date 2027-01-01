@@ -1,0 +1,72 @@
+{
+  "tools": {
+    "source-map-lookup": {
+      "name": "Recherche de positions dans une source map",
+      "description": "Retrouvez le fichier, la ligne et la colonne d’origine d’une position dans du code regroupé ou minifié.",
+      "meta": {
+        "title": "Source map — Retrouver la position d’une trace d’appels",
+        "description": "Ouvrez un fichier .map ou collez sa source map JSON pour retrouver l’origine d’une ligne et d’une colonne dans du code JavaScript, TypeScript ou CSS.",
+        "keywords": "recherche source map, position d’origine, trace d’appels, JavaScript minifié, débogage TypeScript, Base64 VLQ"
+      },
+      "introduction": "Lorsqu’une erreur en production pointe vers un fichier minifié, utilisez la source map de la même version du build pour retrouver le code que vous avez écrit. Vous pouvez aussi consulter une carte locale que les outils de développement du navigateur ne parviennent pas à charger.",
+      "usage": [
+        "Collez la carte dans « Source map au format JSON », ouvrez une carte locale via « Ouvrir un fichier .map » ou utilisez « Charger un exemple ».",
+        "Renseignez « Ligne générée » et « Colonne générée » d’après la trace d’appels, puis sélectionnez « Trouver la position d’origine ».",
+        "Vérifiez le fichier et la position d’origine. Dans « Résultat JSON », sélectionnez « Copier » ou « Télécharger ». Choisissez « Vider » pour lancer une nouvelle recherche."
+      ],
+      "faq": [
+        {
+          "question": "La numérotation commence-t-elle à 0 ou à 1 ?",
+          "answer": "Saisissez les lignes et les colonnes à partir de 1, comme dans une trace d’appels du navigateur. Les résultats commencent aussi à 1. En JavaScript et en CSS, les colonnes sont comptées en unités de code UTF-16."
+        },
+        {
+          "question": "Que se passe-t-il entre deux segments de la carte ?",
+          "answer": "La recherche retient le début de segment le plus proche à la colonne saisie ou avant, sur la même ligne générée. Si ce segment ne correspond à aucune source, aucune position d’origine n’est affichée. En cas d’égalité, le premier segment ayant une position d’origine est retenu."
+        },
+        {
+          "question": "Quel format de carte puis-je ouvrir ?",
+          "answer": "Utilisez une carte JSON simple de version 3, issue du même build que la trace. Le fichier doit être encodé en UTF-8 et ne pas dépasser 2 Mio. Le JSON collé est limité à 2 097 152 unités de code UTF-16. Les cartes indexées contenant sections ne sont pas prises en charge."
+        },
+        {
+          "question": "D’où viennent le chemin et l’extrait du code source ?",
+          "answer": "Le chemin de la source et sourceRoot s’affichent tels qu’ils figurent dans la carte, sans résolution ni chargement. Un extrait apparaît si sourcesContent contient la ligne d’origine. L’export JSON contient les positions, les chemins et le nom associé."
+        }
+      ]
+    }
+  },
+  "sourceMapLookup": {
+    "map": "Source map au format JSON",
+    "mapHint": "Utilisez la carte issue du même build que la trace d’appels.",
+    "open": "Ouvrir un fichier .map",
+    "line": "Ligne générée",
+    "column": "Colonne générée",
+    "positionHint": "La ligne et la colonne commencent à 1, comme dans la trace du navigateur.",
+    "lookup": "Trouver la position d’origine",
+    "waiting": "Saisissez une position dans le code généré pour retrouver sa source.",
+    "reading": "Lecture du fichier de correspondance…",
+    "found": "Position d’origine trouvée.",
+    "unmapped": "Cette position ne correspond à aucune source.",
+    "requested": "Position recherchée",
+    "generatedFile": "Fichier généré",
+    "segment": "Début du segment trouvé",
+    "source": "Source d’origine",
+    "originalPosition": "Position d’origine",
+    "sourceRoot": "Racine des sources (sourceRoot)",
+    "symbol": "Nom associé",
+    "unknownSource": "Source sans nom",
+    "excerpt": "Extrait du code source intégré",
+    "report": "Résultat JSON",
+    "errors": {
+      "empty": "Collez une source map ou ouvrez un fichier.",
+      "size": "Le JSON collé est limité à 2 097 152 unités de code UTF-16.",
+      "json": "Cette source map ne contient pas de JSON valide.",
+      "version": "Utilisez une carte dont le champ version est le nombre 3.",
+      "indexed": "Ouvrez une carte simple. Celle-ci contient sections.",
+      "structure": "Vérifiez que mappings est une chaîne, que sources est un tableau et que les champs facultatifs sont du type attendu.",
+      "mapping": "Segment de correspondance invalide à la ligne générée {line}.",
+      "position": "Saisissez un nombre entier de 1 à 9 007 199 254 740 991 avec les chiffres de 0 à 9.",
+      "fileSize": "Choisissez un fichier de correspondance de 2 Mio maximum.",
+      "fileRead": "Impossible de lire ce fichier en UTF-8."
+    }
+  }
+}

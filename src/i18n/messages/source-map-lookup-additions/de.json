@@ -1,0 +1,72 @@
+{
+  "tools": {
+    "source-map-lookup": {
+      "name": "Quellposition in einer Source Map finden",
+      "description": "Ermittle Datei, Zeile und Spalte im Quellcode für eine Stelle im gebündelten oder minifizierten Code.",
+      "meta": {
+        "title": "Source-Map-Suche für Stacktrace-Positionen",
+        "description": "Öffne eine .map-Datei oder füge Source-Map-JSON ein, um eine Zeile und Spalte im erzeugten Code auf JavaScript-, TypeScript- oder CSS-Quellen zurückzuführen.",
+        "keywords": "Source Map auflösen, Quellposition finden, Stacktrace, minifiziertes JavaScript, TypeScript-Fehlersuche, Base64 VLQ"
+      },
+      "introduction": "Verweist ein Fehler in der Produktion auf ein minifiziertes Bundle, findest du die zugehörige Stelle im selbst geschriebenen Code mit der Source Map desselben Builds. Das ist auch nützlich, wenn die Map lokal vorliegt und die Entwicklerwerkzeuge des Browsers darauf nicht zugreifen können.",
+      "usage": [
+        "Füge die Map in „Source Map als JSON“ ein, verwende „.map-Datei öffnen“ für eine lokale Datei oder wähle „Beispiel laden“.",
+        "Übernimm die Werte aus dem Stacktrace in „Erzeugte Zeile“ und „Erzeugte Spalte“. Wähle „Quellposition suchen“.",
+        "Prüfe Quelldatei und Position. Wähle unter „JSON-Ergebnis“ die Option „Kopieren“ oder „Herunterladen“, oder beginne mit „Leeren“ eine neue Suche."
+      ],
+      "faq": [
+        {
+          "question": "Beginnen Zeilen und Spalten bei 0 oder bei 1?",
+          "answer": "Gib Zeile und Spalte ab 1 ein, wie im Stacktrace des Browsers. Die Ausgabe beginnt ebenfalls bei 1. Spalten in JavaScript und CSS werden in UTF-16-Codeeinheiten gezählt."
+        },
+        {
+          "question": "Was passiert bei einer Position zwischen zwei Segmenten?",
+          "answer": "Es zählt der nächstgelegene Segmentanfang in derselben erzeugten Zeile, der auf oder vor der eingegebenen Spalte liegt. Hat das Segment keine Zuordnung zur Quelle, erscheint keine Quellposition. Beginnen mehrere Segmente an derselben Stelle, zählt das erste mit einer Quellposition."
+        },
+        {
+          "question": "Welches Format muss die Source Map haben?",
+          "answer": "Verwende flaches JSON in Version 3 aus demselben Build wie der Stacktrace. Lokale Dateien müssen UTF-8-kodiert und höchstens 2 MiB groß sein. Eingefügtes JSON darf bis zu 2.097.152 UTF-16-Codeeinheiten enthalten. Indexierte Maps mit sections werden nicht unterstützt."
+        },
+        {
+          "question": "Woher stammen Quellpfad und Codeausschnitt?",
+          "answer": "Quellpfad und sourceRoot erscheinen so, wie sie in der Map stehen. Die Pfade werden weder aufgelöst noch abgerufen. Ein Ausschnitt ist verfügbar, wenn sourcesContent die Quellzeile enthält. Der JSON-Export enthält Positionen, Pfade und den zugeordneten Namen."
+        }
+      ]
+    }
+  },
+  "sourceMapLookup": {
+    "map": "Source Map als JSON",
+    "mapHint": "Verwende die Map aus demselben Build wie der Stacktrace.",
+    "open": ".map-Datei öffnen",
+    "line": "Erzeugte Zeile",
+    "column": "Erzeugte Spalte",
+    "positionHint": "Beide beginnen bei 1, wie im Stacktrace des Browsers.",
+    "lookup": "Quellposition suchen",
+    "waiting": "Gib eine Position im erzeugten Code ein, um die Quellposition zu ermitteln.",
+    "reading": "Source-Map-Datei wird gelesen…",
+    "found": "Quellposition gefunden.",
+    "unmapped": "Für diese Stelle ist keine Quellposition vorhanden.",
+    "requested": "Abgefragte Position",
+    "generatedFile": "Erzeugte Datei",
+    "segment": "Anfang des gefundenen Segments",
+    "source": "Ursprüngliche Quelle",
+    "originalPosition": "Quellposition",
+    "sourceRoot": "Quellstamm (sourceRoot)",
+    "symbol": "Zugeordneter Name",
+    "unknownSource": "Unbenannte Quelle",
+    "excerpt": "Eingebetteter Quelltextausschnitt",
+    "report": "JSON-Ergebnis",
+    "errors": {
+      "empty": "Füge eine Source Map ein oder öffne eine Datei.",
+      "size": "Eingefügtes JSON darf höchstens 2.097.152 UTF-16-Codeeinheiten enthalten.",
+      "json": "Diese Source Map enthält kein gültiges JSON.",
+      "version": "Verwende eine Source Map mit der Ganzzahl 3 im Feld version.",
+      "indexed": "Öffne eine flache Source Map. Diese enthält sections.",
+      "structure": "Prüfe, ob mappings eine Zeichenfolge und sources ein Array ist und ob die optionalen Felder den erwarteten Typ haben.",
+      "mapping": "Ungültiges Zuordnungssegment in erzeugter Zeile {line}.",
+      "position": "Gib eine ganze Zahl von 1 bis 9.007.199.254.740.991 mit den Ziffern 0–9 ein.",
+      "fileSize": "Wähle eine Source-Map-Datei mit höchstens 2 MiB.",
+      "fileRead": "Diese Datei konnte nicht als UTF-8 gelesen werden."
+    }
+  }
+}
