@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "junit-report-viewer": {
+      "name": "JUnit XML Report Viewer",
+      "description": "Review JUnit XML test results, filter failures and errors, and export a JSON report.",
+      "meta": {
+        "title": "JUnit XML Report Viewer and Failure Inspector",
+        "description": "Open a JUnit XML file or paste a CI report to count passed, failed, skipped and errored tests. Inspect stack traces and export JSON locally.",
+        "keywords": "JUnit XML viewer, CI test report, test failures, Maven Surefire, Gradle test results, pytest JUnit, XML to JSON"
+      },
+      "introduction": "Use a JUnit XML artifact from Maven Surefire, Gradle or pytest to investigate a CI run. The viewer connects each case to its suite and exposes the error messages and stack traces you would otherwise have to find in the raw XML.",
+      "usage": [
+        "Paste the report into JUnit XML or use Open XML file. To try the viewer, select Load example.",
+        "Select Analyze report. Under Case status, choose Failures and errors and expand Case details to read the diagnostic text.",
+        "Use Copy or Download to export the complete JSON report. Select Clear to start another report."
+      ],
+      "faq": [
+        { "question": "Which XML reports can I open?", "answer": "Use a JUnit-style report rooted at <testsuite> or <testsuites>, with test cases directly under suites. Nested suites can share the root namespace. Save files as UTF-8 and remove any DOCTYPE declaration before opening them." },
+        { "question": "How are outcomes counted?", "answer": "Each <testcase> counts once. A direct <error> takes priority over <failure> and <skipped>. A case without any of these elements counts as passed. The counts are based on case records, independent of totals declared on suites." },
+        { "question": "Why is a case duration missing?", "answer": "Durations come from the case's time attribute in seconds. If the value is missing, invalid or negative, the duration is omitted on screen and exported as null." },
+        { "question": "Does filtering change the JSON export?", "answer": "The JSON includes all case records and extracted diagnostics, including long text shortened in the preview. Each case refers to its suite by the suite's zero-based index in the suites array." }
+      ]
+    }
+  },
+  "junitViewer": {
+    "source": "JUnit XML",
+    "hint": "Paste XML or open a UTF-8 file. Up to {characters} UTF-16 code units and {cases} test cases.",
+    "analyze": "Analyze report",
+    "openFile": "Open XML file",
+    "reading": "Reading XML file…",
+    "waiting": "Analyze a report to see the test cases.",
+    "summary": "Test cases in XML: {count}",
+    "report": "JSON report",
+    "copyError": "Copy failed. Use Download to save the JSON report.",
+    "filter": "Case status",
+    "all": "All cases",
+    "problems": "Failures and errors",
+    "cases": "Test cases",
+    "matched": "Matching cases: {count}",
+    "noRecords": "This report contains no <testcase> records under suites.",
+    "noMatches": "No cases match this status.",
+    "suite": "Suite",
+    "className": "Class",
+    "duration": "Duration",
+    "unnamed": "Unnamed test case",
+    "details": "Case details",
+    "diagnosticText": "Diagnostic text",
+    "truncated": "Preview shortened. The JSON report includes the full details.",
+    "statuses": { "passed": "Passed", "failed": "Failed", "error": "Error", "skipped": "Skipped" },
+    "errors": {
+      "empty": "Paste a JUnit XML report or open its file.",
+      "tooLong": "The XML exceeds the limit of {characters} UTF-16 code units.",
+      "tooMany": "The report has more than {cases} test cases. Open a smaller report.",
+      "xml": "The input is not well-formed XML. Check its tags and entities.",
+      "doctype": "Remove the DOCTYPE declaration before analyzing the report.",
+      "root": "The root element must be <testsuite> or <testsuites>.",
+      "fileRead": "The browser could not read the file. Try reopening it.",
+      "encoding": "This file is not valid UTF-8. Save it as UTF-8 and reopen it."
+    }
+  }
+}

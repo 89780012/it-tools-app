@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "junit-report-viewer": {
+      "name": "JUnit XML 测试报告查看器",
+      "description": "查看 JUnit XML 测试结果，筛选失败和出错的用例，并导出 JSON 报告。",
+      "meta": {
+        "title": "JUnit XML 测试报告查看器与失败分析",
+        "description": "打开 JUnit XML 文件或粘贴 CI 报告，统计通过、失败、出错和跳过的用例，查看堆栈信息并在本地导出 JSON。",
+        "keywords": "JUnit XML 查看器, CI 测试报告, 单元测试结果, 失败用例, Maven Surefire, Gradle 测试, pytest JUnit, XML 转 JSON"
+      },
+      "introduction": "排查持续集成中的测试失败时，可以直接打开 Maven Surefire、Gradle 或 pytest 生成的 JUnit XML 报告。查看器会标出每条用例所属的测试套件，方便定位错误消息和堆栈信息。",
+      "usage": [
+        "将报告粘贴到「JUnit XML」，或点击「打开 XML 文件」。也可以点击「载入示例」试用。",
+        "点击「分析报告」，在「用例状态」中选择「失败和出错」，再展开「用例详情」查看诊断内容。",
+        "点击「复制」或「下载」导出完整的 JSON 报告。点击「清空」可开始处理下一份报告。"
+      ],
+      "faq": [
+        { "question": "可以打开哪些 XML 报告？", "answer": "支持以 <testsuite> 或 <testsuites> 为根元素的 JUnit 风格报告，测试用例应直接位于测试套件下。嵌套套件可以使用与根元素相同的命名空间。请使用 UTF-8 文件，并在打开前移除 DOCTYPE 声明。" },
+        { "question": "各类用例是怎么计数的？", "answer": "每条 <testcase> 只统计一次。直接子元素中的 <error> 优先于 <failure>，<failure> 优先于 <skipped>。没有这三种元素时计为通过。统计根据实际用例记录计算，与套件上声明的总数无关。" },
+        { "question": "为什么有些用例没有显示耗时？", "answer": "耗时取自用例的 time 属性，单位为秒。缺失、无效或为负数时，页面省略耗时，JSON 中记为 null。" },
+        { "question": "筛选会影响导出的 JSON 吗？", "answer": "JSON 包含全部用例和提取出的诊断内容，也包含预览时缩短的长文本。用例通过从 0 开始的索引引用 suites 数组中的测试套件。" }
+      ]
+    }
+  },
+  "junitViewer": {
+    "source": "JUnit XML",
+    "hint": "粘贴 XML 或打开 UTF-8 文件。上限为 {characters} 个 UTF-16 代码单元和 {cases} 条测试用例。",
+    "analyze": "分析报告",
+    "openFile": "打开 XML 文件",
+    "reading": "正在读取 XML 文件…",
+    "waiting": "分析报告后即可查看测试用例。",
+    "summary": "XML 中的用例数：{count}",
+    "report": "JSON 报告",
+    "copyError": "复制失败，请点击「下载」保存 JSON 报告。",
+    "filter": "用例状态",
+    "all": "全部用例",
+    "problems": "失败和出错",
+    "cases": "测试用例",
+    "matched": "符合条件的用例数：{count}",
+    "noRecords": "这份报告的测试套件下没有 <testcase> 记录。",
+    "noMatches": "没有符合该状态的用例。",
+    "suite": "测试套件",
+    "className": "测试类",
+    "duration": "耗时",
+    "unnamed": "未命名的测试用例",
+    "details": "用例详情",
+    "diagnosticText": "诊断文本",
+    "truncated": "预览已缩短，完整详情可在 JSON 报告中查看。",
+    "statuses": { "passed": "通过", "failed": "失败", "error": "出错", "skipped": "跳过" },
+    "errors": {
+      "empty": "请粘贴 JUnit XML 报告或打开报告文件。",
+      "tooLong": "XML 超过 {characters} 个 UTF-16 代码单元的上限。",
+      "tooMany": "报告中的用例超过 {cases} 条，请打开更小的报告。",
+      "xml": "输入的 XML 格式有误，请检查标签是否闭合、实体引用是否正确。",
+      "doctype": "请先移除 DOCTYPE 声明，再分析报告。",
+      "root": "根元素必须是 <testsuite> 或 <testsuites>。",
+      "fileRead": "浏览器无法读取该文件，请尝试重新打开。",
+      "encoding": "文件的 UTF-8 编码无效，请以 UTF-8 重新保存后打开。"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "junit-report-viewer": {
+      "name": "JUnit-XML-Bericht anzeigen",
+      "description": "JUnit-XML-Testergebnisse ansehen, fehlgeschlagene Tests und Fehler filtern und den Bericht als JSON exportieren.",
+      "meta": {
+        "title": "JUnit-XML-Berichte ansehen und Testfehler untersuchen",
+        "description": "JUnit-XML-Dateien oder eingefügte CI-Berichte auswerten. Teststatus zählen, Stacktraces lesen und die Ergebnisse lokal als JSON exportieren.",
+        "keywords": "JUnit-XML-Viewer, CI-Testbericht, Testergebnisse, fehlgeschlagene Tests, Maven Surefire, Gradle, pytest, XML zu JSON"
+      },
+      "introduction": "Wenn ein CI-Lauf scheitert, können Sie den JUnit-XML-Bericht von Maven Surefire, Gradle oder pytest hier untersuchen. Die Ansicht ordnet jeden Testfall seiner Testsuite zu und macht Fehlermeldungen und Stacktraces direkt zugänglich.",
+      "usage": [
+        "Fügen Sie den Bericht in das Feld „JUnit-XML“ ein oder wählen Sie „XML-Datei öffnen“. Zum Ausprobieren wählen Sie „Beispiel laden“.",
+        "Wählen Sie „Bericht auswerten“. Stellen Sie unter „Teststatus“ den Filter auf „Fehlgeschlagen und Fehler“ und öffnen Sie die „Testfalldetails“.",
+        "Exportieren Sie den vollständigen JSON-Bericht mit „Kopieren“ oder „Herunterladen“. Mit „Leeren“ können Sie einen neuen Bericht eingeben."
+      ],
+      "faq": [
+        { "question": "Welche XML-Berichte kann ich öffnen?", "answer": "Verwenden Sie einen JUnit-Bericht mit <testsuite> oder <testsuites> als Wurzelelement. Testfälle stehen direkt unter einer Suite. Verschachtelte Suites können denselben Namensraum wie die Wurzel verwenden. Speichern Sie die Datei als UTF-8 und entfernen Sie eine gegebenenfalls vorhandene DOCTYPE-Deklaration." },
+        { "question": "Wie werden die Testergebnisse gezählt?", "answer": "Jedes <testcase> zählt einmal. Ein direktes <error> hat Vorrang vor <failure>, danach folgt <skipped>. Fehlen diese Elemente, gilt der Test als bestanden. Die Zähler ergeben sich aus den einzelnen Testfällen, unabhängig von den Summen der Suites." },
+        { "question": "Warum fehlt bei manchen Tests die Dauer?", "answer": "Die Dauer stammt aus dem Attribut time und ist in Sekunden angegeben. Fehlende, ungültige und negative Werte werden in der Ansicht ausgelassen und als null exportiert." },
+        { "question": "Wirkt sich der Filter auf den JSON-Export aus?", "answer": "Der Export enthält alle Testfälle und extrahierten Diagnosen, einschließlich der in der Vorschau gekürzten Texte. Jeder Testfall verweist über den nullbasierten Index im Array suites auf seine Suite." }
+      ]
+    }
+  },
+  "junitViewer": {
+    "source": "JUnit-XML",
+    "hint": "XML einfügen oder eine UTF-8-Datei öffnen. Maximal {characters} UTF-16-Codeeinheiten und {cases} Testfälle.",
+    "analyze": "Bericht auswerten",
+    "openFile": "XML-Datei öffnen",
+    "reading": "XML-Datei wird gelesen…",
+    "waiting": "Werten Sie einen Bericht aus, um die Testfälle zu sehen.",
+    "summary": "Testfälle in der XML-Datei: {count}",
+    "report": "JSON-Bericht",
+    "copyError": "Kopieren fehlgeschlagen. Speichern Sie den JSON-Bericht über „Herunterladen“.",
+    "filter": "Teststatus",
+    "all": "Alle Testfälle",
+    "problems": "Fehlgeschlagen und Fehler",
+    "cases": "Testfälle",
+    "matched": "Passende Testfälle: {count}",
+    "noRecords": "Dieser Bericht enthält keine <testcase>-Einträge in den Suites.",
+    "noMatches": "Kein Testfall hat diesen Status.",
+    "suite": "Testsuite",
+    "className": "Klasse",
+    "duration": "Dauer",
+    "unnamed": "Testfall ohne Namen",
+    "details": "Testfalldetails",
+    "diagnosticText": "Diagnosetext",
+    "truncated": "Die Vorschau wurde gekürzt. Die vollständigen Details stehen im JSON-Bericht.",
+    "statuses": { "passed": "Bestanden", "failed": "Fehlgeschlagen", "error": "Fehler", "skipped": "Übersprungen" },
+    "errors": {
+      "empty": "Fügen Sie einen JUnit-XML-Bericht ein oder öffnen Sie die Datei.",
+      "tooLong": "Das XML überschreitet die Grenze von {characters} UTF-16-Codeeinheiten.",
+      "tooMany": "Der Bericht enthält mehr als {cases} Testfälle. Öffnen Sie einen kleineren Bericht.",
+      "xml": "Die Eingabe ist kein wohlgeformtes XML. Prüfen Sie die Tags und Entitäten.",
+      "doctype": "Entfernen Sie vor der Auswertung die DOCTYPE-Deklaration.",
+      "root": "Das Wurzelelement muss <testsuite> oder <testsuites> sein.",
+      "fileRead": "Der Browser konnte die Datei nicht lesen. Versuchen Sie, sie erneut zu öffnen.",
+      "encoding": "Die Datei enthält ungültiges UTF-8. Speichern Sie sie in UTF-8 und öffnen Sie sie erneut."
+    }
+  }
+}

@@ -114,6 +114,7 @@ export const toolsConfig: ToolCategory[] = [
     ['polygon-area-calculator', 'map-pin'],
     ['histogram-generator', 'table'],
     ['critical-path-calculator', 'git-branch'],
+    ['junit-report-viewer', 'file-code'],
   ]),
   category('json-converters', 'json_converters', 'file-code', [
     ['json-to-csv', 'table'],

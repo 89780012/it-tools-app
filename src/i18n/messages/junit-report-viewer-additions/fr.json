@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "junit-report-viewer": {
+      "name": "Visionneuse de rapports JUnit XML",
+      "description": "Consultez les résultats JUnit XML, filtrez les échecs et les erreurs et exportez un rapport JSON.",
+      "meta": {
+        "title": "Lire un rapport JUnit XML et examiner les échecs",
+        "description": "Ouvrez un fichier JUnit XML ou collez un rapport de CI. Comptez les tests par statut, consultez les traces de pile et exportez les résultats en JSON dans le navigateur.",
+        "keywords": "visionneuse JUnit XML, rapport de tests CI, tests en échec, trace de pile, Maven Surefire, Gradle, pytest, XML vers JSON"
+      },
+      "introduction": "Après une exécution de l’intégration continue, ouvrez le rapport JUnit XML produit par Maven Surefire, Gradle ou pytest. L’outil associe chaque cas à sa suite et facilite la lecture des messages d’erreur et des traces de pile.",
+      "usage": [
+        "Collez le rapport dans « JUnit XML » ou choisissez « Ouvrir un fichier XML ». Utilisez « Charger un exemple » pour essayer l’outil.",
+        "Sélectionnez « Analyser le rapport ». Dans « Statut du test », choisissez « Échecs et erreurs », puis ouvrez les « Détails du test » pour lire le diagnostic.",
+        "Utilisez « Copier » ou « Télécharger » pour exporter le rapport JSON complet. Sélectionnez « Vider » pour passer à un autre rapport."
+      ],
+      "faq": [
+        { "question": "Quels rapports XML puis-je ouvrir ?", "answer": "Utilisez un rapport de type JUnit dont la racine est <testsuite> ou <testsuites>. Les cas de test doivent figurer directement dans les suites. Les suites imbriquées peuvent partager l’espace de noms de la racine. Enregistrez le fichier en UTF-8 et retirez toute déclaration DOCTYPE avant de l’ouvrir." },
+        { "question": "Comment les résultats sont-ils comptabilisés ?", "answer": "Chaque <testcase> compte une fois. Parmi ses éléments enfants directs, <error> prime sur <failure>, qui prime sur <skipped>. En l’absence de ces éléments, le test est considéré comme réussi. Le décompte repose sur les cas eux-mêmes, indépendamment des totaux déclarés par les suites." },
+        { "question": "Pourquoi la durée est-elle absente pour certains tests ?", "answer": "La durée, en secondes, provient de l’attribut time du cas de test. Une valeur absente, non valide ou négative est omise à l’écran et exportée sous la forme null." },
+        { "question": "Le filtre modifie-t-il l’export JSON ?", "answer": "Le JSON contient tous les cas et les diagnostics extraits, y compris les textes longs abrégés dans l’aperçu. Chaque cas indique l’indice de sa suite dans le tableau suites, en commençant à zéro." }
+      ]
+    }
+  },
+  "junitViewer": {
+    "source": "JUnit XML",
+    "hint": "Collez le XML ou ouvrez un fichier UTF-8. Jusqu’à {characters} unités de code UTF-16 et {cases} cas de test.",
+    "analyze": "Analyser le rapport",
+    "openFile": "Ouvrir un fichier XML",
+    "reading": "Lecture du fichier XML…",
+    "waiting": "Analysez un rapport pour voir les cas de test.",
+    "summary": "Cas de test dans le XML : {count}",
+    "report": "Rapport JSON",
+    "copyError": "Échec de la copie. Utilisez « Télécharger » pour enregistrer le rapport JSON.",
+    "filter": "Statut du test",
+    "all": "Tous les cas",
+    "problems": "Échecs et erreurs",
+    "cases": "Cas de test",
+    "matched": "Cas correspondant au filtre : {count}",
+    "noRecords": "Ce rapport ne contient aucun élément <testcase> dans les suites.",
+    "noMatches": "Aucun cas ne correspond à ce statut.",
+    "suite": "Suite",
+    "className": "Classe",
+    "duration": "Durée",
+    "unnamed": "Cas de test sans nom",
+    "details": "Détails du test",
+    "diagnosticText": "Texte du diagnostic",
+    "truncated": "L’aperçu est abrégé. Le rapport JSON contient tous les détails.",
+    "statuses": { "passed": "Réussi", "failed": "Échec", "error": "Erreur", "skipped": "Ignoré" },
+    "errors": {
+      "empty": "Collez un rapport JUnit XML ou ouvrez le fichier correspondant.",
+      "tooLong": "Le XML dépasse la limite de {characters} unités de code UTF-16.",
+      "tooMany": "Le rapport contient plus de {cases} cas de test. Ouvrez un rapport plus petit.",
+      "xml": "Le XML est mal formé. Vérifiez les balises et les entités.",
+      "doctype": "Retirez la déclaration DOCTYPE avant d’analyser le rapport.",
+      "root": "L’élément racine doit être <testsuite> ou <testsuites>.",
+      "fileRead": "Le navigateur n’a pas pu lire le fichier. Essayez de l’ouvrir à nouveau.",
+      "encoding": "Le fichier ne contient pas de texte UTF-8 valide. Enregistrez-le en UTF-8 et rouvrez-le."
+    }
+  }
+}

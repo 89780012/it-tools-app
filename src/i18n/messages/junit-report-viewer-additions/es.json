@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "junit-report-viewer": {
+      "name": "Visor de informes JUnit XML",
+      "description": "Consulta resultados de JUnit XML, filtra pruebas fallidas y con errores y exporta un informe JSON.",
+      "meta": {
+        "title": "Visor JUnit XML y análisis de pruebas fallidas",
+        "description": "Abre un archivo JUnit XML o pega un informe de CI. Cuenta los casos por estado, consulta las trazas de pila y exporta los resultados como JSON en tu navegador.",
+        "keywords": "visor JUnit XML, informe de pruebas CI, pruebas fallidas, trazas de pila, Maven Surefire, Gradle, pytest, XML a JSON"
+      },
+      "introduction": "Si falla una ejecución de integración continua, abre el informe JUnit XML que generó Maven Surefire, Gradle o pytest. El visor identifica la suite de cada caso y facilita la consulta de mensajes de error y trazas de pila.",
+      "usage": [
+        "Pega el informe en «JUnit XML» o pulsa «Abrir archivo XML». Puedes probar la herramienta con «Cargar ejemplo».",
+        "Pulsa «Analizar informe». En «Estado del caso», elige «Fallos y errores» y abre «Detalles del caso» para leer el diagnóstico.",
+        "Usa «Copiar» o «Descargar» para exportar el informe JSON completo. Pulsa «Vaciar» para empezar con otro informe."
+      ],
+      "faq": [
+        { "question": "¿Qué informes XML puedo abrir?", "answer": "Usa un informe de tipo JUnit con <testsuite> o <testsuites> como elemento raíz y los casos directamente dentro de sus suites. Las suites anidadas pueden compartir el espacio de nombres de la raíz. Guarda el archivo en UTF-8 y elimina cualquier declaración DOCTYPE antes de abrirlo." },
+        { "question": "¿Cómo se cuentan los resultados?", "answer": "Cada <testcase> se cuenta una vez. Entre sus hijos directos, <error> prevalece sobre <failure> y <failure> sobre <skipped>. Si faltan los tres, el caso se da por superado. Los totales se calculan a partir de los casos, con independencia de las cifras declaradas por las suites." },
+        { "question": "¿Por qué falta la duración de algunos casos?", "answer": "La duración se toma del atributo time del caso y se mide en segundos. Si falta o contiene un valor no válido o negativo, se omite en pantalla y se exporta como null." },
+        { "question": "¿El filtro cambia lo que se exporta a JSON?", "answer": "El JSON incluye todos los casos y diagnósticos extraídos, incluso los textos largos recortados en la vista previa. Cada caso indica la posición de su suite en el array suites, contando desde cero." }
+      ]
+    }
+  },
+  "junitViewer": {
+    "source": "JUnit XML",
+    "hint": "Pega el XML o abre un archivo UTF-8. Límite de {characters} unidades de código UTF-16 y {cases} casos de prueba.",
+    "analyze": "Analizar informe",
+    "openFile": "Abrir archivo XML",
+    "reading": "Leyendo el archivo XML…",
+    "waiting": "Analiza un informe para ver sus casos de prueba.",
+    "summary": "Casos de prueba en el XML: {count}",
+    "report": "Informe JSON",
+    "copyError": "No se pudo copiar. Pulsa «Descargar» para guardar el informe JSON.",
+    "filter": "Estado del caso",
+    "all": "Todos los casos",
+    "problems": "Fallos y errores",
+    "cases": "Casos de prueba",
+    "matched": "Casos que coinciden: {count}",
+    "noRecords": "El informe no contiene registros <testcase> dentro de las suites.",
+    "noMatches": "Ningún caso tiene este estado.",
+    "suite": "Suite",
+    "className": "Clase",
+    "duration": "Duración",
+    "unnamed": "Caso de prueba sin nombre",
+    "details": "Detalles del caso",
+    "diagnosticText": "Texto de diagnóstico",
+    "truncated": "Vista previa abreviada. El informe JSON incluye todos los detalles.",
+    "statuses": { "passed": "Superado", "failed": "Fallido", "error": "Error", "skipped": "Omitido" },
+    "errors": {
+      "empty": "Pega un informe JUnit XML o abre el archivo correspondiente.",
+      "tooLong": "El XML supera el límite de {characters} unidades de código UTF-16.",
+      "tooMany": "El informe contiene más de {cases} casos de prueba. Abre un informe más pequeño.",
+      "xml": "El XML no está bien formado. Comprueba las etiquetas y las entidades.",
+      "doctype": "Elimina la declaración DOCTYPE antes de analizar el informe.",
+      "root": "El elemento raíz debe ser <testsuite> o <testsuites>.",
+      "fileRead": "El navegador no ha podido leer el archivo. Intenta abrirlo de nuevo.",
+      "encoding": "El archivo no contiene UTF-8 válido. Guárdalo en UTF-8 y vuelve a abrirlo."
+    }
+  }
+}

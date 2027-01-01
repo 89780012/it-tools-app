@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "junit-report-viewer": {
+      "name": "Visualizzatore di report JUnit XML",
+      "description": "Consulta i risultati JUnit XML, filtra i test falliti o con errori ed esporta un report JSON.",
+      "meta": {
+        "title": "Visualizza report JUnit XML e analizza i test falliti",
+        "description": "Apri un file JUnit XML o incolla un report di CI. Conta i test per esito, leggi gli stack trace ed esporta i risultati in JSON direttamente nel browser.",
+        "keywords": "visualizzatore JUnit XML, report test CI, test falliti, stack trace, Maven Surefire, Gradle, pytest, XML in JSON"
+      },
+      "introduction": "Per indagare su una build di integrazione continua, apri il report JUnit XML prodotto da Maven Surefire, Gradle o pytest. Il visualizzatore associa ogni caso alla relativa suite, così puoi individuare rapidamente messaggi di errore e stack trace.",
+      "usage": [
+        "Incolla il report in «JUnit XML» o seleziona «Apri file XML». Per provare lo strumento usa «Carica esempio».",
+        "Seleziona «Analizza report». In «Esito del test» scegli «Test falliti ed errori», poi apri «Dettagli del test» per leggere la diagnostica.",
+        "Usa «Copia» o «Scarica» per esportare il report JSON completo. Seleziona «Svuota» per passare a un altro report."
+      ],
+      "faq": [
+        { "question": "Quali report XML posso aprire?", "answer": "Usa un report in stile JUnit con <testsuite> o <testsuites> come elemento radice. I casi devono trovarsi direttamente nelle suite. Le suite annidate possono condividere lo spazio dei nomi della radice. Salva il file in UTF-8 e rimuovi le eventuali dichiarazioni DOCTYPE prima di aprirlo." },
+        { "question": "Come vengono contati gli esiti?", "answer": "Ogni <testcase> viene contato una sola volta. Tra i suoi elementi figli diretti, <error> ha la precedenza su <failure>, che a sua volta ha la precedenza su <skipped>. In assenza dei tre elementi il test risulta superato. Il conteggio si basa sui singoli casi, a prescindere dai totali dichiarati nelle suite." },
+        { "question": "Perché alcuni test non mostrano la durata?", "answer": "La durata è letta in secondi dall’attributo time del caso. Se il valore manca, è negativo o non è valido, la durata viene omessa a schermo ed esportata come null." },
+        { "question": "Il filtro influisce sull’esportazione JSON?", "answer": "Il JSON comprende tutti i casi e i dati diagnostici estratti, compresi i testi lunghi abbreviati nell’anteprima. Ogni caso indica l’indice della suite nell’array suites, a partire da zero." }
+      ]
+    }
+  },
+  "junitViewer": {
+    "source": "JUnit XML",
+    "hint": "Incolla l’XML o apri un file UTF-8. Fino a {characters} unità di codice UTF-16 e {cases} casi di test.",
+    "analyze": "Analizza report",
+    "openFile": "Apri file XML",
+    "reading": "Lettura del file XML…",
+    "waiting": "Analizza un report per vedere i casi di test.",
+    "summary": "Casi di test nell’XML: {count}",
+    "report": "Report JSON",
+    "copyError": "Impossibile copiare. Usa «Scarica» per salvare il report JSON.",
+    "filter": "Esito del test",
+    "all": "Tutti i casi",
+    "problems": "Test falliti ed errori",
+    "cases": "Casi di test",
+    "matched": "Casi corrispondenti: {count}",
+    "noRecords": "Nelle suite del report non ci sono elementi <testcase>.",
+    "noMatches": "Nessun caso corrisponde a questo esito.",
+    "suite": "Suite",
+    "className": "Classe",
+    "duration": "Durata",
+    "unnamed": "Caso di test senza nome",
+    "details": "Dettagli del test",
+    "diagnosticText": "Testo diagnostico",
+    "truncated": "L’anteprima è abbreviata. Il report JSON include tutti i dettagli.",
+    "statuses": { "passed": "Superato", "failed": "Fallito", "error": "Errore", "skipped": "Saltato" },
+    "errors": {
+      "empty": "Incolla un report JUnit XML o apri il relativo file.",
+      "tooLong": "L’XML supera il limite di {characters} unità di codice UTF-16.",
+      "tooMany": "Il report contiene più di {cases} casi di test. Apri un report più piccolo.",
+      "xml": "L’XML non è ben formato. Controlla i tag e le entità.",
+      "doctype": "Rimuovi la dichiarazione DOCTYPE prima di analizzare il report.",
+      "root": "L’elemento radice deve essere <testsuite> o <testsuites>.",
+      "fileRead": "Il browser non ha potuto leggere il file. Prova ad aprirlo di nuovo.",
+      "encoding": "Il file non è in UTF-8 valido. Salvalo in UTF-8 e riaprilo."
+    }
+  }
+}
