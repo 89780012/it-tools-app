@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "Tester di negoziazione HTTP Accept",
+      "description": "Confronta un'intestazione Accept con i tipi di media disponibili per individuare il formato di risposta preferito.",
+      "meta": {
+        "title": "Tester di negoziazione HTTP Accept con tipi di media e valori q",
+        "description": "Verifica la selezione dei tipi di media a partire da un'intestazione Accept e dai valori di Content-Type. Vedi quale intervallo si applica ed esporta un rapporto JSON.",
+        "keywords": "intestazione HTTP Accept, negoziazione dei contenuti, tipo di media, MIME, valore q, HTTP 406"
+      },
+      "introduction": "Se un'API può rispondere in più formati, come JSON e HTML, riproduci qui la richiesta del client e verifica perché una preferenza generale non si applica a un certo tipo di risposta.",
+      "usage": [
+        "Incolla il valore o l'intera riga in «Intestazione Accept». Inserisci un Content-Type per riga in «Tipi di media disponibili» oppure seleziona «Carica esempio».",
+        "Seleziona «Verifica negoziazione». Confronta il tipo preferito con l'intervallo corrispondente e con il valore q effettivo di ciascun tipo.",
+        "Usa «Copia» o «Scarica» nella sezione «Rapporto JSON» per salvare il risultato. Seleziona «Svuota» prima di un nuovo confronto."
+      ],
+      "faq": [
+        {
+          "question": "Come viene determinato il valore q effettivo?",
+          "answer": "Un tipo e sottotipo esatti hanno precedenza sul carattere jolly del sottotipo, che precede */*. A parità di livello, vince l'intervallo con più parametri corrispondenti. Se due intervalli sono ugualmente specifici, vale il primo nell'intestazione. Vince il valore q positivo più alto. In caso di parità vale l'ordine dei tipi di media disponibili."
+        },
+        {
+          "question": "Perché un tipo è escluso anche se corrisponde a un carattere jolly?",
+          "answer": "L'intervallo più specifico determina il valore q. Per text/html, text/html;q=0 prevale su text/*;q=1. Un valore q=0 esclude il tipo esplicitamente. Se non corrisponde alcun intervallo, il rapporto JSON riporta null."
+        },
+        {
+          "question": "Cosa succede se lascio vuoto il campo Accept?",
+          "answer": "Lascia «Intestazione Accept» vuota per simulare l'assenza dell'intestazione e accettare tutti i tipi. Inserisci solo Accept: per simulare un'intestazione presente ma priva di valore, senza corrispondenze. Il confronto riguarda i tipi di media. Lingua, compressione e regole del server possono influire sulla risposta effettiva."
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "Intestazione Accept",
+    "headerHint": "Una riga di massimo {characters} caratteri e {ranges} intervalli. Lascia il campo vuoto per simulare una richiesta senza Accept.",
+    "offers": "Tipi di media disponibili",
+    "offersHint": "Inserisci un Content-Type per riga, fino a {offers} tipi e {characters} caratteri in totale.",
+    "submit": "Verifica negoziazione",
+    "waiting": "Verifica l'intestazione per vedere il tipo di media preferito.",
+    "preferred": "Tipo di media preferito",
+    "noMatch": "Nessun tipo di media disponibile è accettabile.",
+    "report": "Rapporto JSON",
+    "details": "Risultati per tipo di media",
+    "line": "Riga {position}",
+    "unmatched": "Nessun intervallo corrispondente",
+    "excluded": "Escluso",
+    "acceptable": "Accettabile",
+    "matched": "Intervallo corrispondente",
+    "copyError": "Impossibile copiare il rapporto. Usa «Scarica» per salvarlo.",
+    "errors": {
+      "length": "L'input supera {characters} caratteri.",
+      "headerFormat": "Inserisci una sola riga dell'intestazione Accept con caratteri ASCII stampabili o tabulazioni.",
+      "rangeLimit": "Inserisci al massimo {ranges} intervalli.",
+      "rangeSyntax": "L'intervallo {position} non è valido. Controlla tipo, caratteri jolly e sintassi dei parametri.",
+      "weight": "Il peso dell'intervallo {position} non è valido. Metti q alla fine e usa un valore da 0 a 1 con un punto e al massimo tre cifre decimali.",
+      "offersRequired": "Inserisci almeno un tipo di media disponibile.",
+      "offerLimit": "Inserisci al massimo {offers} tipi di media disponibili.",
+      "offerSyntax": "La riga {position} deve contenere un Content-Type valido con tipo e sottotipo specifici."
+    }
+  }
+}

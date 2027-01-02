@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "HTTP Accept 内容协商测试器",
+      "description": "将 Accept 请求头与服务器可用的媒体类型逐项对照，找出优先返回的格式。",
+      "meta": {
+        "title": "HTTP Accept 内容协商测试器 · 媒体类型匹配和 q 权重",
+        "description": "输入 Accept 请求头和可用的 Content-Type，查看每个候选类型采用的匹配规则和有效权重，并导出 JSON 报告。",
+        "keywords": "HTTP Accept 请求头, HTTP 内容协商, 媒体范围, MIME 类型匹配, q 权重, 406 响应"
+      },
+      "introduction": "当同一个接口可以返回 JSON、HTML 等多种格式时，可用此工具重现客户端请求，排查某个响应类型为何没有采用通用的偏好设置。",
+      "usage": [
+        "在「Accept 请求头」中粘贴头字段值或整行请求头。在「可用媒体类型」中每行输入一个 Content-Type，也可以点击「载入示例」。",
+        "点击「测试协商」，查看首选响应类型，并比较每个候选项的匹配范围与有效 q 值。",
+        "在「JSON 报告」下点击「复制」或「下载」保存结果。开始下一次比较前可点击「清空」。"
+      ],
+      "faq": [
+        {
+          "question": "怎样确定有效权重？",
+          "answer": "精确匹配优先于类型通配符，类型通配符又优先于 */*。同一级别中，匹配参数较多的规则优先。具体程度相同的规则按请求头中的先后顺序选择。最终取最大的正权重。权重相同时，按「可用媒体类型」中的顺序选择。"
+        },
+        {
+          "question": "为什么匹配了通配符，某种类型还是被排除？",
+          "answer": "最具体的规则决定该类型的权重。例如对 text/html 而言，text/html;q=0 会覆盖 text/*;q=1。q=0 表示明确排除。没有匹配任何规则的类型在 JSON 报告中的权重为 null。"
+        },
+        {
+          "question": "Accept 留空时会怎样？",
+          "answer": "清空「Accept 请求头」表示请求没有携带该字段，所有类型均可接受。只输入 Accept: 则表示字段存在但值为空，此时没有匹配项。工具只比较媒体类型。语言、压缩和服务器自定义策略仍可能影响实际 HTTP 响应。"
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "Accept 请求头",
+    "headerHint": "输入一行，最多 {characters} 个字符和 {ranges} 个媒体范围。留空表示请求不含 Accept。",
+    "offers": "可用媒体类型",
+    "offersHint": "每行输入一个 Content-Type，最多 {offers} 种类型，合计不超过 {characters} 个字符。",
+    "submit": "测试协商",
+    "waiting": "测试请求头后即可查看首选媒体类型。",
+    "preferred": "首选媒体类型",
+    "noMatch": "没有可接受的媒体类型。",
+    "report": "JSON 报告",
+    "details": "媒体类型匹配结果",
+    "line": "第 {position} 行",
+    "unmatched": "无匹配范围",
+    "excluded": "已排除",
+    "acceptable": "可接受",
+    "matched": "匹配范围",
+    "copyError": "无法复制报告。请点击「下载」保存。",
+    "errors": {
+      "length": "输入超过 {characters} 个字符。",
+      "headerFormat": "请输入一行 Accept 请求头，仅使用可打印的 ASCII 字符或制表符。",
+      "rangeLimit": "媒体范围不得超过 {ranges} 个。",
+      "rangeSyntax": "第 {position} 个媒体范围无效。请检查类型、通配符和参数格式。",
+      "weight": "第 {position} 个媒体范围的权重无效。请将 q 放在最后，取值为 0 到 1，最多三位小数。",
+      "offersRequired": "请至少输入一种可用媒体类型。",
+      "offerLimit": "可用媒体类型不得超过 {offers} 种。",
+      "offerSyntax": "第 {position} 行应包含一个有效的 Content-Type，类型和子类型须为具体值。"
+    }
+  }
+}

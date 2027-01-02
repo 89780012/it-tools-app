@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "Teste de negociação HTTP Accept",
+      "description": "Compare um cabeçalho Accept com os tipos de mídia disponíveis para descobrir o formato de resposta preferido.",
+      "meta": {
+        "title": "Teste de negociação HTTP Accept com tipos de mídia e pesos q",
+        "description": "Teste a seleção de tipos de mídia com o cabeçalho Accept e os valores de Content-Type oferecidos. Confira a regra aplicada e exporte um relatório JSON.",
+        "keywords": "cabeçalho HTTP Accept, negociação de conteúdo, tipo de mídia, tipo MIME, peso q, HTTP 406"
+      },
+      "introduction": "Quando uma API oferece formatos diferentes, como JSON e HTML, reproduza a solicitação do cliente para entender por que uma preferência geral não se aplicou a determinado tipo de resposta.",
+      "usage": [
+        "Cole o valor ou a linha completa em «Cabeçalho Accept». Em «Tipos de mídia disponíveis», informe um Content-Type por linha ou selecione «Carregar exemplo».",
+        "Selecione «Testar negociação». Compare o formato preferido com a faixa correspondente e o valor q efetivo de cada tipo.",
+        "Use «Copiar» ou «Transferir» em «Relatório JSON» para guardar o resultado. Selecione «Limpar» para iniciar outra comparação."
+      ],
+      "faq": [
+        {
+          "question": "Como o valor q efetivo é determinado?",
+          "answer": "Um tipo e subtipo exatos têm prioridade sobre o curinga de subtipo, que tem prioridade sobre */*. No mesmo nível, vale a faixa com mais parâmetros correspondentes. Se a especificidade for igual, a primeira faixa do cabeçalho prevalece. O maior peso positivo vence. Em caso de empate, vale a ordem dos tipos de mídia disponíveis."
+        },
+        {
+          "question": "Por que um tipo fica de fora se ele corresponde a um curinga?",
+          "answer": "A faixa mais específica define o peso. Para text/html, text/html;q=0 prevalece sobre text/*;q=1. O peso q=0 exclui o tipo explicitamente. Se nenhuma faixa corresponder, o peso aparece como null no relatório JSON."
+        },
+        {
+          "question": "O que acontece quando o campo Accept fica vazio?",
+          "answer": "Deixe «Cabeçalho Accept» vazio para simular uma solicitação sem esse cabeçalho e aceitar todos os tipos. Digite apenas Accept: para simular um cabeçalho presente, mas sem valor, que não corresponde a tipo algum. A comparação abrange os tipos de mídia. Idioma, compressão e regras do servidor podem afetar a resposta real."
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "Cabeçalho Accept",
+    "headerHint": "Uma linha com até {characters} caracteres e {ranges} faixas de mídia. Deixe em branco para simular uma solicitação sem Accept.",
+    "offers": "Tipos de mídia disponíveis",
+    "offersHint": "Informe um Content-Type por linha, com até {offers} tipos e {characters} caracteres no total.",
+    "submit": "Testar negociação",
+    "waiting": "Teste o cabeçalho para ver o tipo de mídia preferido.",
+    "preferred": "Tipo de mídia preferido",
+    "noMatch": "Nenhum tipo de mídia disponível é aceitável.",
+    "report": "Relatório JSON",
+    "details": "Resultados por tipo de mídia",
+    "line": "Linha {position}",
+    "unmatched": "Nenhuma faixa correspondente",
+    "excluded": "Excluído",
+    "acceptable": "Aceitável",
+    "matched": "Faixa correspondente",
+    "copyError": "Não foi possível copiar o relatório. Use «Transferir» para salvá-lo.",
+    "errors": {
+      "length": "A entrada excede {characters} caracteres.",
+      "headerFormat": "Insira uma única linha do cabeçalho Accept com caracteres ASCII imprimíveis ou tabulações.",
+      "rangeLimit": "Insira no máximo {ranges} faixas de mídia.",
+      "rangeSyntax": "A faixa {position} é inválida. Verifique o tipo, o curinga e a sintaxe dos parâmetros.",
+      "weight": "O peso da faixa {position} é inválido. Coloque q no final e use um valor de 0 a 1 com ponto decimal e até três casas decimais.",
+      "offersRequired": "Informe pelo menos um tipo de mídia disponível.",
+      "offerLimit": "Informe no máximo {offers} tipos de mídia disponíveis.",
+      "offerSyntax": "A linha {position} deve conter um Content-Type válido com tipo e subtipo específicos."
+    }
+  }
+}

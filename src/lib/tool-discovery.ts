@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'http-accept-negotiator': 'HTTP Accept header media type negotiation MIME q values quality weights 406 Not Acceptable 媒体类型协商 内容协商 MIME 匹配 Accept 权重',
   'html-heading-outline': 'heading hierarchy heading audit accessibility audit skipped heading levels document outline h1 h2 h3 h4 h5 h6 网页标题层级 标题跳级 标题结构 无障碍检查',
   'png-pixel-diff': 'image diff pixel comparison visual regression compare screenshots diff mask 像素差异 图片对比 截图对比 视觉回归 差异图',
   'source-map-lookup': 'source map sourcemap stack trace symbolication minified JS TypeScript Vite webpack .map 源码映射 堆栈定位 行列号 反查源码',
@@ -258,6 +259,7 @@ export const recommendedToolIds = [
   'dns-lookup', 'url-encoder-decoder', 'image-compressor',
 ]
 const workflows = [
+  ['http-accept-negotiator', 'content-type-parser', 'accept-language-analyzer', 'http-header-parser'],
   ['source-map-lookup', 'json-formatter', 'junit-report-viewer'],
   ['junit-report-viewer', 'xml-formatter', 'xpath-tester', 'pairwise-test-generator'],
   ['fiscal-year-calculator', 'date-duration-calculator', 'iso-week-calculator', 'iso-duration-converter'],

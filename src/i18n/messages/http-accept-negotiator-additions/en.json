@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "HTTP Accept Negotiation Tester",
+      "description": "Compare an Accept header with available media types to see which response format is preferred.",
+      "meta": {
+        "title": "HTTP Accept Negotiation Tester – Media Types and Quality Weights",
+        "description": "Test media type selection with an Accept header and available Content-Type values. See which range governs each candidate and export the results as JSON.",
+        "keywords": "HTTP Accept header, content negotiation, media range, MIME type matching, quality weight, 406 Not Acceptable"
+      },
+      "introduction": "Use this tester when an API can return several formats, such as JSON and HTML. Recreate a request from a client or debug why a general preference did not apply to a particular response type.",
+      "usage": [
+        "Paste a value or a single header line into Accept header. Enter one Content-Type per line in Available media types, or select Load example.",
+        "Select Test negotiation. Compare the preferred response with the matching range and effective q value shown for each type.",
+        "Use Copy or Download under JSON report to keep the results. Select Clear before starting another comparison."
+      ],
+      "faq": [
+        {
+          "question": "How is the effective quality assigned?",
+          "answer": "An exact type and subtype take precedence over a type wildcard, which takes precedence over */*. Within the same level, more matching media parameters win. Equally specific ranges use the first entry in the header. The highest positive quality wins, with ties resolved by the order of Available media types."
+        },
+        {
+          "question": "Why is a type excluded even though it matches a wildcard?",
+          "answer": "The most specific range sets the quality for that type. For example, text/html;q=0 overrides text/*;q=1 for text/html. A type with q=0 is explicitly excluded. A type that matches no range has a null quality in the JSON report."
+        },
+        {
+          "question": "What happens when the Accept field is empty?",
+          "answer": "Leave Accept header blank to simulate an absent header, which accepts all types. Enter just Accept: to simulate a present but empty field, which matches none. Only media types are compared. Language, compression and server-specific policies can affect the actual HTTP response."
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "Accept header",
+    "headerHint": "One line, up to {characters} characters and {ranges} ranges. Leave blank to simulate a request without Accept.",
+    "offers": "Available media types",
+    "offersHint": "Enter one Content-Type per line, up to {offers} types and {characters} characters in total.",
+    "submit": "Test negotiation",
+    "waiting": "Test the header to see which media type is preferred.",
+    "preferred": "Preferred media type",
+    "noMatch": "None of the available media types is acceptable.",
+    "report": "JSON report",
+    "details": "Media type results",
+    "line": "Line {position}",
+    "unmatched": "No matching range",
+    "excluded": "Excluded",
+    "acceptable": "Acceptable",
+    "matched": "Matching range",
+    "copyError": "Could not copy the report. Use Download to save it.",
+    "errors": {
+      "length": "This input exceeds {characters} characters.",
+      "headerFormat": "Enter a single Accept header line using printable ASCII or tabs.",
+      "rangeLimit": "Enter no more than {ranges} media ranges.",
+      "rangeSyntax": "Range {position} is invalid. Check the type, wildcard and parameter syntax.",
+      "weight": "Range {position} has an invalid weight. Put q last and use a value from 0 to 1 with at most three decimal places.",
+      "offersRequired": "Enter at least one available media type.",
+      "offerLimit": "Enter no more than {offers} available media types.",
+      "offerSyntax": "Line {position} must contain a single valid Content-Type with a concrete type and subtype."
+    }
+  }
+}

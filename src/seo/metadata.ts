@@ -69,6 +69,7 @@ const socialPreviewTools = new Set([
   'source-map-lookup',
   'png-pixel-diff',
   'html-heading-outline',
+  'http-accept-negotiator',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

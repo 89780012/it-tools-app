@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "HTTP-Accept-Aushandlung testen",
+      "description": "Vergleichen Sie einen Accept-Header mit den angebotenen Medientypen und ermitteln Sie das bevorzugte Antwortformat.",
+      "meta": {
+        "title": "HTTP-Accept-Aushandlung testen – Medientypen und q-Werte",
+        "description": "Prüfen Sie einen Accept-Header gegen verfügbare Content-Type-Werte. Ermitteln Sie den maßgeblichen Medienbereich und exportieren Sie das Ergebnis als JSON.",
+        "keywords": "HTTP Accept-Header, Inhaltsaushandlung, Medienbereich, MIME-Typ, q-Wert, HTTP 406"
+      },
+      "introduction": "Wenn eine API etwa JSON und HTML anbietet, können Sie hier eine Client-Anfrage nachstellen und prüfen, warum für ein bestimmtes Format eine andere Gewichtung galt als erwartet.",
+      "usage": [
+        "Fügen Sie in Accept-Header den Feldwert oder die ganze Headerzeile ein. Tragen Sie unter Verfügbare Medientypen je einen Content-Type pro Zeile ein oder wählen Sie „Beispiel laden“.",
+        "Wählen Sie „Aushandlung testen“. Vergleichen Sie den bevorzugten Medientyp mit dem zutreffenden Medienbereich und dem wirksamen q-Wert der einzelnen Angebote.",
+        "Wählen Sie unter „JSON-Bericht“ die Aktion „Kopieren“ oder „Herunterladen“. Mit „Leeren“ beginnen Sie einen neuen Vergleich."
+      ],
+      "faq": [
+        {
+          "question": "Wie wird der wirksame q-Wert bestimmt?",
+          "answer": "Ein exakter Typ mit Untertyp hat Vorrang vor einem Platzhalter für den Untertyp, dieser wiederum vor */*. Auf derselben Stufe entscheidet die Zahl der passenden Medienparameter. Bei gleicher Spezifität gilt der erste Eintrag im Header. Der höchste positive q-Wert gewinnt. Bei Gleichstand zählt die Eingabereihenfolge der verfügbaren Medientypen."
+        },
+        {
+          "question": "Warum wird ein Typ trotz passendem Platzhalter ausgeschlossen?",
+          "answer": "Der spezifischste Bereich bestimmt den Wert. Für text/html setzt sich text/html;q=0 gegen text/*;q=1 durch. q=0 schließt den Typ ausdrücklich aus. Ohne passenden Bereich steht im JSON-Bericht null als Gewicht."
+        },
+        {
+          "question": "Was passiert bei einem leeren Accept-Feld?",
+          "answer": "Ein leeres Eingabefeld simuliert einen fehlenden Accept-Header und lässt alle Typen zu. Der Eintrag Accept: simuliert einen vorhandenen Header ohne Wert und lässt keinen Typ zu. Verglichen werden die Medientypen. Sprache, Komprimierung und die Serverkonfiguration können die tatsächliche Antwort beeinflussen."
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "Accept-Header",
+    "headerHint": "Eine Zeile mit bis zu {characters} Zeichen und {ranges} Medienbereichen. Leer lassen, um eine Anfrage ohne Accept zu simulieren.",
+    "offers": "Verfügbare Medientypen",
+    "offersHint": "Je einen Content-Type pro Zeile eingeben, bis zu {offers} Typen und insgesamt {characters} Zeichen.",
+    "submit": "Aushandlung testen",
+    "waiting": "Testen Sie den Header, um den bevorzugten Medientyp zu sehen.",
+    "preferred": "Bevorzugter Medientyp",
+    "noMatch": "Keiner der verfügbaren Medientypen ist zulässig.",
+    "report": "JSON-Bericht",
+    "details": "Ergebnisse nach Medientyp",
+    "line": "Zeile {position}",
+    "unmatched": "Kein passender Bereich",
+    "excluded": "Ausgeschlossen",
+    "acceptable": "Zulässig",
+    "matched": "Passender Bereich",
+    "copyError": "Der Bericht konnte nicht kopiert werden. Speichern Sie ihn mit „Herunterladen“.",
+    "errors": {
+      "length": "Die Eingabe überschreitet {characters} Zeichen.",
+      "headerFormat": "Geben Sie eine einzige Accept-Headerzeile aus druckbaren ASCII-Zeichen oder Tabulatoren ein.",
+      "rangeLimit": "Geben Sie höchstens {ranges} Medienbereiche ein.",
+      "rangeSyntax": "Medienbereich {position} ist ungültig. Prüfen Sie Typ, Platzhalter und Parametersyntax.",
+      "weight": "Medienbereich {position} hat einen ungültigen q-Wert. Setzen Sie q ans Ende und verwenden Sie einen Wert von 0 bis 1 mit höchstens drei Nachkommastellen und einem Punkt als Dezimaltrennzeichen.",
+      "offersRequired": "Geben Sie mindestens einen verfügbaren Medientyp ein.",
+      "offerLimit": "Geben Sie höchstens {offers} verfügbare Medientypen ein.",
+      "offerSyntax": "Zeile {position} muss einen gültigen Content-Type mit einem konkreten Typ und Untertyp enthalten."
+    }
+  }
+}

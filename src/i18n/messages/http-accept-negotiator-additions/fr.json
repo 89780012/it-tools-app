@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "Testeur de négociation HTTP Accept",
+      "description": "Comparez un en-tête Accept aux types de média disponibles pour déterminer le format de réponse préféré.",
+      "meta": {
+        "title": "Testeur de négociation HTTP Accept pour les types de média et les valeurs q",
+        "description": "Testez la sélection d’un type de média à partir de l’en-tête Accept et des valeurs de Content-Type disponibles. Retrouvez la règle appliquée et exportez un rapport JSON.",
+        "keywords": "en-tête HTTP Accept, négociation de contenu, type de média, type MIME, facteur de qualité, HTTP 406"
+      },
+      "introduction": "Lorsqu’une API propose plusieurs formats, par exemple JSON et HTML, reproduisez ici une requête cliente pour comprendre pourquoi une préférence générale ne s’applique pas à un type de réponse.",
+      "usage": [
+        "Collez la valeur ou la ligne complète dans « En-tête Accept ». Saisissez un Content-Type par ligne dans « Types de média disponibles » ou cliquez sur « Charger un exemple ».",
+        "Cliquez sur « Tester la négociation ». Comparez le type préféré à la plage correspondante et à la valeur q effective de chaque type.",
+        "Cliquez sur « Copier » ou « Télécharger » sous « Rapport JSON » pour conserver le résultat. Cliquez sur « Vider » avant de faire une autre comparaison."
+      ],
+      "faq": [
+        {
+          "question": "Comment la valeur q effective est-elle déterminée ?",
+          "answer": "Un type et un sous-type exacts priment sur un joker de sous-type, qui prime lui-même sur */*. Au même niveau, la plage dont le plus de paramètres correspondent l’emporte. À spécificité égale, la première plage de l’en-tête s’applique. La plus grande valeur q positive l’emporte. En cas d’égalité, l’ordre des types de média disponibles départage les résultats."
+        },
+        {
+          "question": "Pourquoi un type est-il exclu alors qu’il correspond à un joker ?",
+          "answer": "La plage la plus précise fixe la valeur q. Pour text/html, text/html;q=0 prime sur text/*;q=1. La valeur q=0 exclut explicitement le type. Si aucune plage ne correspond, le rapport JSON indique une valeur null."
+        },
+        {
+          "question": "Que se passe-t-il si le champ Accept est vide ?",
+          "answer": "Laissez « En-tête Accept » vide pour simuler l’absence de l’en-tête et accepter tous les types. Saisissez uniquement Accept: pour simuler un en-tête présent sans valeur, auquel aucun type ne correspond. Le test compare les types de média. La langue, la compression et les règles du serveur peuvent influer sur la réponse réelle."
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "En-tête Accept",
+    "headerHint": "Une ligne de {characters} caractères et {ranges} plages de médias au maximum. Laissez le champ vide pour simuler une requête sans Accept.",
+    "offers": "Types de média disponibles",
+    "offersHint": "Saisissez un Content-Type par ligne, jusqu’à {offers} types et {characters} caractères au total.",
+    "submit": "Tester la négociation",
+    "waiting": "Testez l’en-tête pour afficher le type de média préféré.",
+    "preferred": "Type de média préféré",
+    "noMatch": "Aucun des types de média disponibles n’est acceptable.",
+    "report": "Rapport JSON",
+    "details": "Résultats par type de média",
+    "line": "Ligne {position}",
+    "unmatched": "Aucune plage correspondante",
+    "excluded": "Exclu",
+    "acceptable": "Acceptable",
+    "matched": "Plage correspondante",
+    "copyError": "Impossible de copier le rapport. Cliquez sur « Télécharger » pour l’enregistrer.",
+    "errors": {
+      "length": "La saisie dépasse {characters} caractères.",
+      "headerFormat": "Saisissez une seule ligne d’en-tête Accept avec des caractères ASCII imprimables ou des tabulations.",
+      "rangeLimit": "Saisissez {ranges} plages de médias au maximum.",
+      "rangeSyntax": "La plage {position} est incorrecte. Vérifiez le type, le joker et la syntaxe des paramètres.",
+      "weight": "Le poids de la plage {position} est incorrect. Placez q à la fin et utilisez une valeur de 0 à 1 avec un point et trois décimales au maximum.",
+      "offersRequired": "Saisissez au moins un type de média disponible.",
+      "offerLimit": "Saisissez {offers} types de média disponibles au maximum.",
+      "offerSyntax": "La ligne {position} doit contenir un Content-Type valide avec un type et un sous-type précis."
+    }
+  }
+}

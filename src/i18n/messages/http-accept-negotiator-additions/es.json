@@ -1,0 +1,61 @@
+{
+  "tools": {
+    "http-accept-negotiator": {
+      "name": "Probador de negociación HTTP Accept",
+      "description": "Compara una cabecera Accept con los tipos de medio disponibles y encuentra el formato de respuesta preferido.",
+      "meta": {
+        "title": "Probador de negociación HTTP Accept con tipos de medio y pesos q",
+        "description": "Prueba la selección de tipos de medio con una cabecera Accept y valores de Content-Type. Consulta qué rango se aplica a cada opción y exporta un informe JSON.",
+        "keywords": "cabecera HTTP Accept, negociación de contenido, rango de medios, tipo MIME, peso q, HTTP 406"
+      },
+      "introduction": "Si una API puede responder en formatos como JSON y HTML, reproduce aquí una petición del cliente para averiguar por qué una preferencia general no se aplicó a determinado formato.",
+      "usage": [
+        "Pega un valor o una línea completa en Cabecera Accept. Introduce un Content-Type por línea en Tipos de medio disponibles o pulsa «Cargar ejemplo».",
+        "Pulsa «Probar negociación». Compara el formato preferido con el rango coincidente y el valor q efectivo de cada opción.",
+        "Usa «Copiar» o «Descargar» en Informe JSON para guardar el resultado. Pulsa «Vaciar» para hacer otra comparación."
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se obtiene el valor q efectivo?",
+          "answer": "El tipo y subtipo exactos prevalecen sobre el comodín de subtipo, que a su vez precede a */*. Para un mismo nivel, se aplica el rango con más parámetros coincidentes. Si son igual de específicos, se usa el primero de la cabecera. Gana el mayor peso positivo. Los empates se resuelven por el orden en Tipos de medio disponibles."
+        },
+        {
+          "question": "¿Por qué se excluye un tipo si coincide con un comodín?",
+          "answer": "El rango más específico fija el peso. Para text/html, text/html;q=0 prevalece sobre text/*;q=1. Un peso q=0 excluye el tipo expresamente. Si no coincide ningún rango, el informe JSON indica null como peso."
+        },
+        {
+          "question": "¿Qué ocurre si se deja Accept vacío?",
+          "answer": "Deja Cabecera Accept en blanco para simular la ausencia de la cabecera y aceptar todos los tipos. Escribe solo Accept: para simular una cabecera presente sin valor y que no coincida ningún tipo. La comparación abarca los tipos de medio. El idioma, la compresión y las reglas del servidor pueden influir en la respuesta real."
+        }
+      ]
+    }
+  },
+  "httpAccept": {
+    "header": "Cabecera Accept",
+    "headerHint": "Una línea de hasta {characters} caracteres y {ranges} rangos de medios. Deja el campo en blanco para simular una petición sin Accept.",
+    "offers": "Tipos de medio disponibles",
+    "offersHint": "Introduce un Content-Type por línea, hasta {offers} tipos y {characters} caracteres en total.",
+    "submit": "Probar negociación",
+    "waiting": "Prueba la cabecera para ver el tipo de medio preferido.",
+    "preferred": "Tipo de medio preferido",
+    "noMatch": "Ningún tipo de medio disponible es aceptable.",
+    "report": "Informe JSON",
+    "details": "Resultados por tipo de medio",
+    "line": "Línea {position}",
+    "unmatched": "Ningún rango coincide",
+    "excluded": "Excluido",
+    "acceptable": "Aceptable",
+    "matched": "Rango coincidente",
+    "copyError": "No se pudo copiar el informe. Usa «Descargar» para guardarlo.",
+    "errors": {
+      "length": "La entrada supera los {characters} caracteres.",
+      "headerFormat": "Introduce una sola línea de cabecera Accept con caracteres ASCII imprimibles o tabulaciones.",
+      "rangeLimit": "Introduce un máximo de {ranges} rangos de medios.",
+      "rangeSyntax": "El rango {position} no es válido. Revisa el tipo, el comodín y la sintaxis de los parámetros.",
+      "weight": "El peso del rango {position} no es válido. Coloca q al final y usa un valor de 0 a 1 con hasta tres decimales separados por un punto.",
+      "offersRequired": "Introduce al menos un tipo de medio disponible.",
+      "offerLimit": "Introduce un máximo de {offers} tipos de medio disponibles.",
+      "offerSyntax": "La línea {position} debe contener un Content-Type válido con un tipo y un subtipo concretos."
+    }
+  }
+}
