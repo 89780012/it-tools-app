@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "HTML 标题大纲检查器",
+      "description": "按顺序列出 HTML 中的 H1–H6 标题，找出标题跳级和空标题。",
+      "meta": {
+        "title": "HTML 标题大纲检查器｜检查 H1–H6 层级",
+        "description": "粘贴 HTML 检查 H1–H6 的大纲、跳级和空标题，可复制或下载 JSON 报告。分析在浏览器内完成。",
+        "keywords": "HTML 标题大纲, 网页标题层级, H1 H2 H3 检查, 标题跳级, 无障碍审查"
+      },
+      "introduction": "审查文章、文档页或 HTML 模板时，可以将标题顺序与预期的章节结构对照，再用 H1 数量判断是否漏写或重复了页面主标题。",
+      "usage": [
+        "在「HTML 源码」中粘贴整个页面或一段 HTML，也可点击「载入示例」查看一份包含两条提示的草稿。",
+        "点击「检查标题」查看大纲。勾选「只显示需复查的标题」可专门查看带提示的条目。",
+        "在「完整 JSON 报告」下点击「复制」或「下载」保存全部标题。点击「清空」可检查下一页。"
+      ],
+      "faq": [
+        {
+          "question": "什么情况下会提示标题跳级？",
+          "answer": "H2 后直接接 H4 会跳过 H3。H4 后回到 H2 表示结束子章节，属于正常结构。如果第一条标题的级别低于 H1，工具会单独提示，便于确认该片段是否从章节中间开始。"
+        },
+        {
+          "question": "如何提取标题文字？",
+          "answer": "工具合并 H1–H6 中的文本和图片的 alt 文本，将连续空白合并后判断标题是否为空。结果反映的是 HTML 结构，实际网页的 CSS 可见性、ARIA 角色和计算出的无障碍名称可能不同。"
+        },
+        {
+          "question": "JSON 报告包含哪些字段？",
+          "answer": "报告记录计数和按文档顺序排列的所有标题。每条包含级别、id、整理空白后的完整文字和提示代码。筛选和翻页只影响页面显示。"
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "HTML 源码",
+    "hint": "粘贴最多含 {characters} 个 UTF-16 码元和 {headings} 个标题的 HTML。",
+    "analyze": "检查标题",
+    "waiting": "检查 HTML 后即可查看标题大纲。",
+    "summary": "共 {total} 个标题 · {h1} 个 H1 · {flagged} 个需复查",
+    "report": "完整 JSON 报告",
+    "flaggedOnly": "只显示需复查的标题",
+    "outline": "标题大纲",
+    "emptyLabel": "（空标题）",
+    "noHeadings": "这段 HTML 中没有 H1–H6 标题。",
+    "noFlags": "没有需要复查的标题。",
+    "issues": {
+      "startsBelowH1": "第一条标题的级别低于 H1。",
+      "skippedLevel": "标题从 {from} 跳到 {to}。",
+      "emptyText": "此标题没有文字。"
+    },
+    "errors": {
+      "empty": "请先粘贴 HTML。",
+      "tooLong": "HTML 超过 {characters} 个 UTF-16 码元。请缩短片段后再试。",
+      "tooManyHeadings": "HTML 包含超过 {headings} 个标题。请缩短片段后再试。"
+    },
+    "copyError": "复制失败。请点击「下载」保存 JSON 文件。"
+  }
+}

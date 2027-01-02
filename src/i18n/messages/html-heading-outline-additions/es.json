@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "Comprobador de la estructura de encabezados HTML",
+      "description": "Enumera los encabezados H1–H6 en orden y detecta saltos de nivel y encabezados vacíos en el HTML pegado.",
+      "meta": {
+        "title": "Comprobador de encabezados HTML – Revisa la estructura H1–H6",
+        "description": "Pega HTML para comprobar la jerarquía H1–H6, detectar saltos de nivel y encabezados vacíos, y copiar o descargar el informe JSON desde el navegador.",
+        "keywords": "estructura de encabezados HTML, jerarquía H1 H2 H3, saltos de nivel, encabezados vacíos, revisión de accesibilidad"
+      },
+      "introduction": "Úsalo al revisar un artículo, una página de documentación o una plantilla HTML. Compara el orden de los encabezados con las secciones previstas y consulta el recuento de H1 para detectar un título principal ausente o repetido.",
+      "usage": [
+        "Pega una página o un fragmento en Código HTML, o pulsa Cargar ejemplo para probar un borrador con dos avisos.",
+        "Pulsa Comprobar encabezados y revisa el esquema. Activa Mostrar solo encabezados con avisos para centrarte en las entradas que merecen revisión.",
+        "Pulsa Copiar o Descargar en Informe JSON completo para guardar todo el esquema. Pulsa Vaciar para revisar otra página."
+      ],
+      "faq": [
+        {
+          "question": "¿Cuándo se señala un salto de nivel?",
+          "answer": "Un H4 después de un H2 se salta el H3. Volver de H4 a H2 cierra una subsección y es correcto. Si el primer encabezado tiene un nivel inferior a H1, aparece un aviso distinto para comprobar si el fragmento continúa una sección anterior."
+        },
+        {
+          "question": "¿Cómo se obtiene el texto de los encabezados?",
+          "answer": "La herramienta combina el texto y los atributos alt de las imágenes de cada H1–H6 y reduce los espacios consecutivos. Así detecta los encabezados vacíos. El esquema se basa en el HTML, por lo que la visibilidad CSS, los roles ARIA y los nombres accesibles de la página pueden diferir."
+        },
+        {
+          "question": "¿Qué incluye el informe JSON?",
+          "answer": "Incluye los recuentos y todos los encabezados en el orden del documento, con su nivel, id, texto normalizado completo y códigos de aviso. El filtro y la paginación solo cambian la vista."
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "Código HTML",
+    "hint": "Pega HTML de hasta {characters} unidades UTF-16 y {headings} encabezados.",
+    "analyze": "Comprobar encabezados",
+    "waiting": "Comprueba el HTML para ver el esquema de encabezados.",
+    "summary": "Encabezados: {total} · H1: {h1} · Con avisos: {flagged}",
+    "report": "Informe JSON completo",
+    "flaggedOnly": "Mostrar solo encabezados con avisos",
+    "outline": "Esquema de encabezados",
+    "emptyLabel": "(Encabezado vacío)",
+    "noHeadings": "El HTML no contiene encabezados H1–H6.",
+    "noFlags": "No se han señalado encabezados.",
+    "issues": {
+      "startsBelowH1": "El primer encabezado tiene un nivel inferior a H1.",
+      "skippedLevel": "El nivel del encabezado salta de {from} a {to}.",
+      "emptyText": "Este encabezado no tiene texto."
+    },
+    "errors": {
+      "empty": "Pega el código HTML antes de comprobar los encabezados.",
+      "tooLong": "El HTML supera las {characters} unidades UTF-16. Pega un fragmento más corto.",
+      "tooManyHeadings": "El HTML contiene más de {headings} encabezados. Pega un fragmento más corto."
+    },
+    "copyError": "No se ha podido copiar el informe. Pulsa Descargar para guardar el archivo JSON."
+  }
+}

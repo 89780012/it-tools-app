@@ -68,6 +68,7 @@ const socialPreviewTools = new Set([
   'svg-path-length-calculator',
   'source-map-lookup',
   'png-pixel-diff',
+  'html-heading-outline',
 ])
 export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
 export type SeoHead = { title: string; tags: HeadTag[] }

@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "Prüfer für HTML-Überschriften",
+      "description": "Listet H1–H6 in der Reihenfolge des Dokuments auf und markiert übersprungene Ebenen und leere Überschriften.",
+      "meta": {
+        "title": "HTML-Überschriften prüfen – Gliederung von H1 bis H6",
+        "description": "Prüfe eingefügtes HTML auf Sprünge in der Überschriftenhierarchie und leere H1–H6-Elemente. Kopiere den JSON-Bericht oder lade ihn herunter.",
+        "keywords": "HTML Überschriften prüfen, H1 H2 H3 Gliederung, Überschriftenhierarchie, fehlende Ebenen, Barrierefreiheit"
+      },
+      "introduction": "Prüfe Artikel, Dokumentationsseiten oder HTML-Vorlagen. Vergleiche die Reihenfolge der Überschriften mit der geplanten Gliederung und nutze die H1-Anzahl, um einen fehlenden oder mehrfach vorhandenen Seitentitel zu erkennen.",
+      "usage": [
+        "Füge eine Seite oder einen Ausschnitt unter HTML-Quelltext ein oder wähle Beispiel laden, um einen Entwurf mit zwei Hinweisen zu testen.",
+        "Wähle Überschriften prüfen und sieh dir die Gliederung an. Mit Nur Überschriften mit Hinweisen anzeigen kannst du dich auf die markierten Einträge konzentrieren.",
+        "Wähle unter Vollständiger JSON-Bericht Kopieren oder Herunterladen, um die gesamte Gliederung zu speichern. Mit Leeren kannst du eine weitere Seite prüfen."
+      ],
+      "faq": [
+        {
+          "question": "Wann gilt eine Überschriftenebene als übersprungen?",
+          "answer": "Wenn auf H2 direkt H4 folgt, fehlt die Zwischenebene H3. Der Wechsel von H4 zurück zu H2 schließt einen Unterabschnitt und ist zulässig. Liegt die erste Überschrift unterhalb von H1, erscheint ein eigener Hinweis. Der Ausschnitt kann mitten in einem Abschnitt beginnen."
+        },
+        {
+          "question": "Wie wird der Überschriftentext ermittelt?",
+          "answer": "Das Werkzeug fügt Text und Bildbeschreibungen aus alt-Attributen innerhalb jedes H1–H6-Elements zusammen und fasst aufeinanderfolgende Leerzeichen zusammen. Damit erkennt es leere Überschriften. Die Gliederung folgt dem HTML. CSS-Sichtbarkeit, ARIA-Rollen und berechnete zugängliche Namen können auf der Seite abweichen."
+        },
+        {
+          "question": "Was enthält der JSON-Bericht?",
+          "answer": "Der Bericht enthält die Anzahlen und alle Überschriften in Dokumentreihenfolge mit Ebene, id, vollständigem Text mit vereinheitlichten Leerzeichen und Hinweiscodes. Filter und Seitenwechsel wirken sich nur auf die Anzeige aus."
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "HTML-Quelltext",
+    "hint": "Füge HTML mit bis zu {characters} UTF-16-Codeeinheiten und {headings} Überschriften ein.",
+    "analyze": "Überschriften prüfen",
+    "waiting": "Prüfe das HTML, um die Gliederung anzuzeigen.",
+    "summary": "Überschriften: {total} · H1: {h1} · Mit Hinweisen: {flagged}",
+    "report": "Vollständiger JSON-Bericht",
+    "flaggedOnly": "Nur Überschriften mit Hinweisen anzeigen",
+    "outline": "Überschriftengliederung",
+    "emptyLabel": "(Leere Überschrift)",
+    "noHeadings": "Das HTML enthält keine H1–H6-Überschriften.",
+    "noFlags": "Keine Überschrift wurde markiert.",
+    "issues": {
+      "startsBelowH1": "Die erste Überschrift liegt unterhalb von H1.",
+      "skippedLevel": "Die Überschriftenebene springt von {from} auf {to}.",
+      "emptyText": "Diese Überschrift hat keinen Text."
+    },
+    "errors": {
+      "empty": "Füge vor der Prüfung HTML ein.",
+      "tooLong": "Das HTML überschreitet {characters} UTF-16-Codeeinheiten. Füge einen kürzeren Ausschnitt ein.",
+      "tooManyHeadings": "Das HTML enthält mehr als {headings} Überschriften. Füge einen kürzeren Ausschnitt ein."
+    },
+    "copyError": "Der Bericht konnte nicht kopiert werden. Wähle Herunterladen, um die JSON-Datei zu speichern."
+  }
+}

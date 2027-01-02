@@ -315,6 +315,7 @@ export const toolsConfig: ToolCategory[] = [
     ['css-selector-tester', 'code'],
     ['html-table-to-csv', 'table'],
     ['svg-path-length-calculator', 'square-dashed'],
+    ['html-heading-outline', 'file-text'],
   ]),
 ]
 

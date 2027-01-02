@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "Controllo della gerarchia dei titoli HTML",
+      "description": "Elenca i titoli da H1 a H6 nell’ordine del documento e segnala salti di livello e titoli vuoti.",
+      "meta": {
+        "title": "Controllo titoli HTML – Verifica la gerarchia da H1 a H6",
+        "description": "Incolla il codice HTML per verificare la gerarchia H1–H6, trovare salti di livello e titoli vuoti e copiare o scaricare il rapporto JSON.",
+        "keywords": "gerarchia titoli HTML, controllo H1 H2 H3, struttura intestazioni, salti di livello, accessibilità web"
+      },
+      "introduction": "Usa questo strumento per rivedere un articolo, una pagina di documentazione o un modello HTML. Confronta l’ordine dei titoli con le sezioni previste e controlla quanti H1 ci sono per individuare un titolo principale mancante o ripetuto.",
+      "usage": [
+        "Incolla una pagina o un frammento in Codice sorgente HTML oppure scegli Carica esempio per provare una bozza con due segnalazioni.",
+        "Scegli Controlla titoli e consulta lo schema. Attiva Mostra solo i titoli segnalati per concentrarti sulle voci da rivedere.",
+        "In Rapporto JSON completo scegli Copia o Scarica per conservare l’intero schema. Scegli Svuota per controllare un’altra pagina."
+      ],
+      "faq": [
+        {
+          "question": "Quando viene segnalato un salto di livello?",
+          "answer": "Un H4 subito dopo un H2 salta il livello H3. Tornare da H4 a H2 chiude una sottosezione ed è corretto. Se il primo titolo è sotto il livello H1, compare un avviso separato per verificare se il frammento inizia a sezione già avviata."
+        },
+        {
+          "question": "Come viene ricavato il testo dei titoli?",
+          "answer": "Lo strumento unisce il testo e gli attributi alt delle immagini all’interno di ciascun H1–H6 e compatta gli spazi consecutivi. In questo modo rileva i titoli vuoti. Lo schema riflette il codice HTML. Nella pagina visualizzata, la visibilità CSS, i ruoli ARIA e i nomi accessibili calcolati possono essere diversi."
+        },
+        {
+          "question": "Che cosa contiene il rapporto JSON?",
+          "answer": "Contiene i conteggi e tutti i titoli nell’ordine del documento con livello, id, testo integrale con spazi normalizzati e codici delle segnalazioni. Il filtro e la paginazione modificano solo la vista."
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "Codice sorgente HTML",
+    "hint": "Incolla codice HTML con un massimo di {characters} unità UTF-16 e {headings} titoli.",
+    "analyze": "Controlla titoli",
+    "waiting": "Controlla il codice HTML per vedere lo schema dei titoli.",
+    "summary": "Titoli: {total} · H1: {h1} · Segnalati: {flagged}",
+    "report": "Rapporto JSON completo",
+    "flaggedOnly": "Mostra solo i titoli segnalati",
+    "outline": "Schema dei titoli",
+    "emptyLabel": "(Titolo vuoto)",
+    "noHeadings": "Il codice HTML non contiene titoli da H1 a H6.",
+    "noFlags": "Nessun titolo è stato segnalato.",
+    "issues": {
+      "startsBelowH1": "Il primo titolo è sotto il livello H1.",
+      "skippedLevel": "Il livello del titolo passa da {from} a {to}.",
+      "emptyText": "Questo titolo non contiene testo."
+    },
+    "errors": {
+      "empty": "Incolla il codice HTML prima di controllare i titoli.",
+      "tooLong": "Il codice HTML supera {characters} unità UTF-16. Incolla un frammento più breve.",
+      "tooManyHeadings": "Il codice HTML contiene più di {headings} titoli. Incolla un frammento più breve."
+    },
+    "copyError": "Impossibile copiare il rapporto. Scegli Scarica per salvare il file JSON."
+  }
+}

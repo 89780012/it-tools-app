@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "Vérificateur de la hiérarchie des titres HTML",
+      "description": "Listez les titres H1 à H6 dans l’ordre du document et repérez les sauts de niveau et les titres vides.",
+      "meta": {
+        "title": "Vérifier les titres HTML et leur hiérarchie de H1 à H6",
+        "description": "Collez du HTML pour vérifier la hiérarchie des titres H1 à H6, repérer les sauts et les titres vides, puis copier ou télécharger un rapport JSON.",
+        "keywords": "structure des titres HTML, hiérarchie H1 H2 H3, saut de niveau, titres vides, vérification accessibilité"
+      },
+      "introduction": "Utilisez cet outil pour relire un article, une page de documentation ou un modèle HTML. Comparez l’ordre des titres avec le plan prévu et comptez les H1 pour repérer un titre principal manquant ou répété.",
+      "usage": [
+        "Collez une page ou un extrait dans Code source HTML, ou choisissez Charger un exemple pour essayer un brouillon comportant deux signalements.",
+        "Choisissez Vérifier les titres et parcourez le plan. Cochez Afficher uniquement les titres signalés pour vous concentrer sur les points à revoir.",
+        "Choisissez Copier ou Télécharger sous Rapport JSON complet pour conserver tout le plan. Choisissez Vider pour vérifier une autre page."
+      ],
+      "faq": [
+        {
+          "question": "Quand un saut de niveau est-il signalé ?",
+          "answer": "Un H4 placé juste après un H2 saute le niveau H3. Revenir de H4 à H2 clôt une sous-section et suit la hiérarchie. Si le premier titre est en dessous de H1, un signalement distinct vous invite à vérifier si l’extrait commence au milieu d’une section."
+        },
+        {
+          "question": "Comment le texte des titres est-il extrait ?",
+          "answer": "L’outil réunit le texte et les attributs alt des images de chaque titre H1 à H6, puis réduit les suites d’espaces. Il peut ainsi repérer les titres vides. Le plan reflète le HTML. La visibilité CSS, les rôles ARIA et les noms accessibles calculés peuvent différer sur la page affichée."
+        },
+        {
+          "question": "Que contient le rapport JSON ?",
+          "answer": "Il contient les totaux et tous les titres dans l’ordre du document, avec leur niveau, leur id, leur texte complet après normalisation des espaces et les codes de signalement. Le filtre et la pagination modifient uniquement l’affichage."
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "Code source HTML",
+    "hint": "Collez du HTML comportant jusqu’à {characters} unités UTF-16 et {headings} titres.",
+    "analyze": "Vérifier les titres",
+    "waiting": "Vérifiez le HTML pour afficher le plan des titres.",
+    "summary": "Titres : {total} · H1 : {h1} · Titres signalés : {flagged}",
+    "report": "Rapport JSON complet",
+    "flaggedOnly": "Afficher uniquement les titres signalés",
+    "outline": "Plan des titres",
+    "emptyLabel": "(Titre vide)",
+    "noHeadings": "Le HTML ne contient aucun titre H1 à H6.",
+    "noFlags": "Aucun titre n’a été signalé.",
+    "issues": {
+      "startsBelowH1": "Le premier titre est en dessous du niveau H1.",
+      "skippedLevel": "Le niveau de titre passe de {from} à {to}.",
+      "emptyText": "Ce titre ne contient aucun texte."
+    },
+    "errors": {
+      "empty": "Collez du HTML avant de lancer la vérification.",
+      "tooLong": "Le HTML dépasse {characters} unités UTF-16. Collez un extrait plus court.",
+      "tooManyHeadings": "Le HTML contient plus de {headings} titres. Collez un extrait plus court."
+    },
+    "copyError": "Impossible de copier le rapport. Cliquez sur Télécharger pour enregistrer le fichier JSON."
+  }
+}

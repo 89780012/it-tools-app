@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'html-heading-outline': 'heading hierarchy heading audit accessibility audit skipped heading levels document outline h1 h2 h3 h4 h5 h6 网页标题层级 标题跳级 标题结构 无障碍检查',
   'png-pixel-diff': 'image diff pixel comparison visual regression compare screenshots diff mask 像素差异 图片对比 截图对比 视觉回归 差异图',
   'source-map-lookup': 'source map sourcemap stack trace symbolication minified JS TypeScript Vite webpack .map 源码映射 堆栈定位 行列号 反查源码',
   'svg-path-length-calculator': 'SVG path length getTotalLength getPointAtLength stroke-dasharray motion path curve sampling SVG 描边动画 路径长度 路径采样 贝塞尔曲线',
@@ -267,6 +268,7 @@ const workflows = [
   ['histogram-generator', 'descriptive-statistics', 'time-series-aggregator', 'csv-table-editor'],
   ['xpath-tester', 'xml-formatter', 'xml-to-json', 'xml-sitemap-inspector', 'jsonpath-query'],
   ['html-table-to-csv', 'csv-table-editor', 'csv-to-json', 'css-selector-tester'],
+  ['html-heading-outline', 'css-selector-tester', 'markdown-toc-generator', 'html-table-to-csv'],
   ['css-selector-tester', 'css-formatter', 'css-grid-areas-generator', 'css-flexbox-generator'],
   ['svg-path-length-calculator', 'svg-viewbox-calculator', 'css-transform-matrix'],
   ['proportion-confidence-interval-calculator', 'ab-test-sample-size-calculator', 'descriptive-statistics', 'confusion-matrix-calculator'],

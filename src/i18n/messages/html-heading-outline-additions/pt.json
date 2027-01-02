@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "Verificador da estrutura de títulos HTML",
+      "description": "Lista os títulos H1 a H6 pela ordem do documento e assinala saltos de nível e títulos vazios.",
+      "meta": {
+        "title": "Verificar a estrutura dos títulos HTML de H1 a H6",
+        "description": "Cole HTML para verificar a hierarquia de H1 a H6, encontrar saltos e títulos vazios e copiar ou transferir um relatório JSON.",
+        "keywords": "estrutura de títulos HTML, hierarquia H1 H2 H3, saltos de nível, títulos vazios, revisão de acessibilidade"
+      },
+      "introduction": "Use a ferramenta ao rever um artigo, uma página de documentação ou um modelo HTML. Compare a ordem dos títulos com a estrutura prevista e use a contagem de H1 para detetar um título principal em falta ou repetido.",
+      "usage": [
+        "Cole uma página ou um excerto em Código-fonte HTML ou selecione Carregar exemplo para experimentar um rascunho com dois avisos.",
+        "Selecione Verificar títulos e consulte a estrutura. Marque Mostrar apenas títulos com avisos para se concentrar nos pontos a rever.",
+        "Em Relatório JSON completo, selecione Copiar ou Transferir para guardar toda a estrutura. Selecione Limpar para verificar outra página."
+      ],
+      "faq": [
+        {
+          "question": "Quando é assinalado um salto de nível?",
+          "answer": "Um H4 logo após um H2 salta o nível H3. Voltar de H4 para H2 fecha uma subsecção e é válido. Se o primeiro título estiver abaixo de H1, surge um aviso separado para verificar se o excerto começa a meio de uma secção."
+        },
+        {
+          "question": "Como é obtido o texto dos títulos?",
+          "answer": "A ferramenta combina o texto e os atributos alt das imagens em cada H1 a H6 e reduz os espaços consecutivos para detetar títulos vazios. A estrutura reflete o HTML. A visibilidade definida pelo CSS, os papéis ARIA e os nomes acessíveis calculados podem ser diferentes na página visível."
+        },
+        {
+          "question": "O que inclui o relatório JSON?",
+          "answer": "Inclui as contagens e todos os títulos pela ordem do documento, com nível, id, texto integral com espaços normalizados e códigos de aviso. O filtro e a paginação apenas afetam a apresentação."
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "Código-fonte HTML",
+    "hint": "Cole HTML com até {characters} unidades UTF-16 e {headings} títulos.",
+    "analyze": "Verificar títulos",
+    "waiting": "Verifique o HTML para ver a estrutura dos títulos.",
+    "summary": "Títulos: {total} · H1: {h1} · Com avisos: {flagged}",
+    "report": "Relatório JSON completo",
+    "flaggedOnly": "Mostrar apenas títulos com avisos",
+    "outline": "Estrutura dos títulos",
+    "emptyLabel": "(Título vazio)",
+    "noHeadings": "O HTML não contém títulos H1 a H6.",
+    "noFlags": "Nenhum título foi assinalado.",
+    "issues": {
+      "startsBelowH1": "O primeiro título está abaixo de H1.",
+      "skippedLevel": "O nível do título passa de {from} para {to}.",
+      "emptyText": "Este título não tem texto."
+    },
+    "errors": {
+      "empty": "Cole HTML antes de verificar os títulos.",
+      "tooLong": "O HTML ultrapassa {characters} unidades UTF-16. Cole um excerto mais curto.",
+      "tooManyHeadings": "O HTML contém mais de {headings} títulos. Cole um excerto mais curto."
+    },
+    "copyError": "Não foi possível copiar o relatório. Selecione Transferir para guardar o ficheiro JSON."
+  }
+}

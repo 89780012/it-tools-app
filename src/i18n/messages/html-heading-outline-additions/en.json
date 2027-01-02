@@ -1,0 +1,57 @@
+{
+  "tools": {
+    "html-heading-outline": {
+      "name": "HTML Heading Outline Checker",
+      "description": "List H1–H6 headings in order and find skipped levels and empty headings in pasted HTML.",
+      "meta": {
+        "title": "HTML Heading Outline Checker – Review H1–H6 Structure",
+        "description": "Paste HTML to inspect the H1–H6 outline, flag jumps and empty headings, and copy or download a JSON report. Analysis runs in your browser.",
+        "keywords": "HTML heading outline, H1 H2 H3 checker, heading hierarchy, skipped heading levels, accessibility review"
+      },
+      "introduction": "Use this tool when reviewing an article, documentation page, or HTML template. Compare the heading order with the sections you intended, and use the H1 count to spot a missing or repeated page title.",
+      "usage": [
+        "Paste a page or fragment into HTML source, or select Load example to try a draft with two flagged headings.",
+        "Select Check headings, then review the outline. Turn on Show only flagged headings to find entries that need a closer look.",
+        "Select Copy or Download under Full JSON report to keep the complete outline. Select Clear to check another page."
+      ],
+      "faq": [
+        {
+          "question": "When is a heading level flagged as skipped?",
+          "answer": "An H4 following an H2 skips H3. Returning from H4 to H2 closes a subsection and is allowed. If the first heading is below H1, the tool flags it separately so you can check whether the snippet belongs under an earlier heading."
+        },
+        {
+          "question": "How is heading text extracted?",
+          "answer": "The tool combines text and image alt text inside each H1–H6 and collapses whitespace. It checks those strings for empty headings. The outline reflects markup, so CSS visibility, ARIA roles and calculated accessible names may differ in the live page."
+        },
+        {
+          "question": "What does the JSON report include?",
+          "answer": "It includes counts and every heading in document order, with its level, id, full normalized text and any issue codes. The on-screen filter and pagination only change what you see."
+        }
+      ]
+    }
+  },
+  "headingOutline": {
+    "source": "HTML source",
+    "hint": "Paste HTML up to {characters} UTF-16 code units and {headings} headings.",
+    "analyze": "Check headings",
+    "waiting": "Check the HTML to see the heading outline.",
+    "summary": "{total} headings · {h1} at H1 · {flagged} flagged",
+    "report": "Full JSON report",
+    "flaggedOnly": "Show only flagged headings",
+    "outline": "Heading outline",
+    "emptyLabel": "(Empty heading)",
+    "noHeadings": "The HTML contains no H1–H6 headings.",
+    "noFlags": "No headings were flagged.",
+    "issues": {
+      "startsBelowH1": "The first heading is below H1.",
+      "skippedLevel": "Heading level skips from {from} to {to}.",
+      "emptyText": "This heading has no text."
+    },
+    "errors": {
+      "empty": "Paste HTML before checking headings.",
+      "tooLong": "The HTML exceeds {characters} UTF-16 code units. Paste a smaller excerpt.",
+      "tooManyHeadings": "The HTML contains more than {headings} headings. Paste a smaller excerpt."
+    },
+    "copyError": "Could not copy the report. Use Download to save the JSON file."
+  }
+}
