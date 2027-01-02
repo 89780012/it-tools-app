@@ -182,6 +182,7 @@ export const toolsConfig: ToolCategory[] = [
     ['wav-audio-trimmer', 'scissors'],
     ['png-dpi-editor', 'file-input'],
     ['bounding-box-iou-calculator', 'square-dashed'],
+    ['png-pixel-diff', 'file-diff'],
   ]),
   category('generators', 'generators', 'code', [
     ['password-generator', 'key'],

@@ -1,5 +1,6 @@
 import { visibleTools as allTools, type Tool } from './tools-config'
 const aliases: Record<string, string> = {
+  'png-pixel-diff': 'image diff pixel comparison visual regression compare screenshots diff mask 像素差异 图片对比 截图对比 视觉回归 差异图',
   'source-map-lookup': 'source map sourcemap stack trace symbolication minified JS TypeScript Vite webpack .map 源码映射 堆栈定位 行列号 反查源码',
   'svg-path-length-calculator': 'SVG path length getTotalLength getPointAtLength stroke-dasharray motion path curve sampling SVG 描边动画 路径长度 路径采样 贝塞尔曲线',
   'junit-report-viewer': 'JUnit XML test results CI report Maven Surefire Gradle Pytest test failures 单元测试报告 持续集成 失败用例 测试结果',
@@ -315,6 +316,7 @@ const workflows = [
   ['gpx-to-geojson', 'gpx-track-statistics', 'geojson-bbox-calculator', 'encoded-polyline-converter', 'coordinate-format-converter'],
   ['wkt-to-geojson', 'geojson-bbox-calculator', 'coordinate-format-converter', 'gpx-to-geojson'],
   ['webp-animation-inspector', 'image-compressor', 'png-chunk-inspector', 'png-dpi-editor', 'png-sprite-sheet-generator'],
+  ['png-pixel-diff', 'png-chunk-inspector', 'bounding-box-iou-calculator', 'image-compressor'],
   ['image-palette-extractor', 'color-converter', 'color-contrast-checker', 'css-gradient-generator'],
   ['mac-address-converter', 'ipv6-subnet-calculator', 'subnet-calculator', 'number-base-converter'],
   ['roman-numeral-converter', 'number-base-converter', 'isbn-converter'],

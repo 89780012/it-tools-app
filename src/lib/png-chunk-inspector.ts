@@ -19,7 +19,7 @@ interface PngChunk {
   crcMatches: boolean
 }
 
-export function inspectPng(bytes: Uint8Array) {
+export function inspectPng(bytes: Uint8Array, chunkLimit = PNG_MAX_CHUNKS) {
   if (bytes.length > PNG_MAX_BYTES) throw new PngError('size')
   if (!PNG_SIGNATURE.every((byte, index) => byte === bytes[index])) throw new PngError('signature')
 
@@ -30,7 +30,7 @@ export function inspectPng(bytes: Uint8Array) {
   let crcMismatches = 0
   let offset: number = PNG_SIGNATURE.length
   while (offset < bytes.length) {
-    if (chunks.length === PNG_MAX_CHUNKS) throw new PngError('chunkLimit', offset)
+    if (chunks.length === chunkLimit) throw new PngError('chunkLimit', offset)
     // Each chunk has a length, a type, its payload, and a final CRC.
     if (bytes.length - offset < 12) throw new PngError('truncated', offset)
     const length = view.getUint32(offset)

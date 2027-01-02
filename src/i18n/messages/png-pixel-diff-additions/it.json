@@ -1,0 +1,68 @@
+{
+  "tools": {
+    "png-pixel-diff": {
+      "name": "Confronto pixel PNG",
+      "description": "Confronta due PNG delle stesse dimensioni ed esporta una maschera dei pixel modificati.",
+      "meta": {
+        "title": "Confronto pixel PNG per schermate",
+        "description": "Confronta due schermate PNG pixel per pixel. Regola la tolleranza, misura l’area modificata e scarica una maschera PNG trasparente o un report JSON.",
+        "keywords": "confronto PNG, differenze tra pixel, confronto schermate, maschera differenze, regressione visiva"
+      },
+      "introduction": "Individua regressioni visive nelle schermate o verifica le modifiche agli sprite e alla grafica esportata. Il conteggio e il rettangolo che racchiude i pixel modificati aiutano a trovare piccoli ritocchi nelle immagini grandi.",
+      "usage": [
+        "Apri due immagini statiche della stessa dimensione con Scegli PNG di riferimento e Scegli PNG da confrontare, oppure seleziona Carica esempio.",
+        "Imposta la Tolleranza per pixel e seleziona Confronta PNG. Controlla il conteggio, la percentuale e il rettangolo dei pixel modificati.",
+        "Seleziona Scarica maschera PNG per salvare l’immagine. In Report JSON, usa Copia o Scarica per salvare le misure. Seleziona Svuota per ricominciare."
+      ],
+      "faq": [
+        {
+          "question": "Come funziona la tolleranza per pixel?",
+          "answer": "Un pixel risulta diverso quando lo scarto dell’opacità o di un canale sRGB decodificato e pesato per l’opacità supera la tolleranza sulla scala da 0 a 255. Con zero conta ogni scarto di questo tipo. I valori RGB dei pixel completamente trasparenti vengono ignorati."
+        },
+        {
+          "question": "Cosa contengono le esportazioni PNG e JSON?",
+          "answer": "La maschera PNG mostra in rosa opaco i pixel modificati e lascia trasparenti gli altri. Il JSON contiene dimensioni, tolleranza, conteggi, quota di cambiamento e rettangolo minimo che racchiude le modifiche, oppure null se non ci sono differenze. Le coordinate x e y partono da zero nell’angolo in alto a sinistra."
+        },
+        {
+          "question": "Posso confrontare immagini di dimensioni diverse o PNG animati?",
+          "answer": "Usa due PNG statici con larghezza e altezza uguali. Il confronto usa la posizione dei pixel, senza ridimensionare o riallineare. Il browser usa il rendering sRGB a 8 bit. I metadati incidono solo se cambiano i pixel decodificati."
+        }
+      ]
+    }
+  },
+  "pngPixelDiff": {
+    "reference": "Scegli PNG di riferimento",
+    "candidate": "Scegli PNG da confrontare",
+    "noFile": "Nessun file selezionato",
+    "fileHint": "Ogni file deve essere un PNG statico di massimo {mib} MiB, {side} pixel per lato e {chunks} blocchi.",
+    "tolerance": "Tolleranza per pixel",
+    "toleranceHint": "Inserisci un intero da 0 a 255. Contano solo le differenze superiori a questo valore.",
+    "compare": "Confronta PNG",
+    "loadingExample": "Caricamento dell’esempio…",
+    "comparing": "Confronto dei pixel…",
+    "waiting": "Seleziona e confronta due PNG per vedere il risultato.",
+    "ready": "Confronto completato.",
+    "identical": "Con questa tolleranza non ci sono pixel diversi.",
+    "changed": "Pixel modificati",
+    "percentage": "Percentuale modificata",
+    "size": "Dimensioni immagine (px)",
+    "bounds": "Rettangolo dei cambiamenti (px)",
+    "noBounds": "Nessuno",
+    "maskAlt": "Maschera dei pixel modificati",
+    "maskHint": "Il rosa indica i pixel modificati. La scacchiera segnala la trasparenza.",
+    "downloadMask": "Scarica maschera PNG",
+    "report": "Report JSON",
+    "errors": {
+      "missingReference": "Scegli prima il PNG di riferimento.",
+      "missingCandidate": "Scegli prima il PNG da confrontare.",
+      "tolerance": "Inserisci un intero da 0 a 255.",
+      "fileSize": "Il file supera {mib} MiB.",
+      "imageSize": "Almeno un lato supera {side} pixel.",
+      "chunkLimit": "Questo PNG contiene più di {chunks} blocchi.",
+      "invalidImage": "Non è stato possibile leggere il file come PNG valido.",
+      "animated": "Scegli un PNG statico. Il file contiene blocchi di animazione.",
+      "dimensions": "Le due immagini devono avere la stessa larghezza e altezza.",
+      "render": "Il browser non è riuscito a visualizzare l’immagine o a generare il PNG."
+    }
+  }
+}

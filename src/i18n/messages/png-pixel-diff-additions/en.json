@@ -1,0 +1,68 @@
+{
+  "tools": {
+    "png-pixel-diff": {
+      "name": "PNG Pixel Diff",
+      "description": "Compare two same-size PNGs and locate changed pixels in a downloadable difference mask.",
+      "meta": {
+        "title": "PNG Pixel Diff Tool for Screenshot Comparison",
+        "description": "Compare two PNG screenshots pixel by pixel. Adjust the tolerance, measure the changed area and download a transparent PNG mask or JSON report.",
+        "keywords": "PNG pixel diff, compare screenshots, image difference mask, visual regression, pixel comparison"
+      },
+      "introduction": "Use this tool to review screenshot regressions, sprite revisions or changes to exported artwork. The count and bounding rectangle help you locate small edits on a large canvas.",
+      "usage": [
+        "Use Choose reference PNG and Choose candidate PNG to select two static images of the same size, or select Load example.",
+        "Set Pixel tolerance and select Compare PNGs. Check the count, percentage and rectangle enclosing the changed pixels.",
+        "Select Download mask PNG to save the mask. Under JSON report, use Copy or Download for the measurements. Select Clear to start over."
+      ],
+      "faq": [
+        {
+          "question": "How does pixel tolerance work?",
+          "answer": "A pixel changes if its opacity or any decoded sRGB color channel weighted by opacity differs by more than the tolerance on a 0–255 scale. At zero, any such difference counts. RGB values in fully transparent pixels are ignored."
+        },
+        {
+          "question": "What is in the PNG and JSON exports?",
+          "answer": "The PNG uses opaque pink for changed pixels and transparency elsewhere. The JSON includes image size, tolerance, pixel counts, changed fraction and the smallest enclosing rectangle, or null when no pixels change. Its x and y coordinates start at zero in the top-left corner."
+        },
+        {
+          "question": "Can I compare images of different sizes or animated PNGs?",
+          "answer": "Use two static PNGs with the same width and height. Comparison lines up pixels by position without resizing or alignment. It uses the browser’s 8-bit sRGB rendering, so metadata changes count only when they affect the decoded pixels."
+        }
+      ]
+    }
+  },
+  "pngPixelDiff": {
+    "reference": "Choose reference PNG",
+    "candidate": "Choose candidate PNG",
+    "noFile": "No file selected",
+    "fileHint": "Each file must be a static PNG up to {mib} MiB, {side} pixels per side and {chunks} chunks.",
+    "tolerance": "Pixel tolerance",
+    "toleranceHint": "Enter a whole number from 0 to 255. Only differences above this value count.",
+    "compare": "Compare PNGs",
+    "loadingExample": "Loading the example…",
+    "comparing": "Comparing pixels…",
+    "waiting": "Select two PNGs and compare them to see the result.",
+    "ready": "Comparison complete.",
+    "identical": "No pixels differ at this tolerance.",
+    "changed": "Changed pixels",
+    "percentage": "Changed percentage",
+    "size": "Image size (px)",
+    "bounds": "Bounding rectangle (px)",
+    "noBounds": "None",
+    "maskAlt": "Mask of changed pixels",
+    "maskHint": "Pink marks changed pixels. The checkerboard shows transparency.",
+    "downloadMask": "Download mask PNG",
+    "report": "JSON report",
+    "errors": {
+      "missingReference": "Choose a reference PNG first.",
+      "missingCandidate": "Choose a candidate PNG first.",
+      "tolerance": "Enter a whole number from 0 to 255.",
+      "fileSize": "This file exceeds {mib} MiB.",
+      "imageSize": "This image exceeds {side} pixels on at least one side.",
+      "chunkLimit": "This PNG contains more than {chunks} chunks.",
+      "invalidImage": "This file could not be read as a valid PNG.",
+      "animated": "Choose a static PNG. This file contains animation chunks.",
+      "dimensions": "Both images must have the same width and height.",
+      "render": "The browser could not render the image or create the PNG."
+    }
+  }
+}

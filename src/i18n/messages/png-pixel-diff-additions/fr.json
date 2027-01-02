@@ -1,0 +1,68 @@
+{
+  "tools": {
+    "png-pixel-diff": {
+      "name": "Comparateur de pixels PNG",
+      "description": "Comparez deux PNG de même taille et exportez un masque qui indique les pixels modifiés.",
+      "meta": {
+        "title": "Comparateur de pixels PNG pour captures d’écran",
+        "description": "Comparez deux captures PNG pixel par pixel, réglez la tolérance et mesurez les changements. Exportez un masque PNG transparent ou un rapport JSON.",
+        "keywords": "comparaison PNG, différence de pixels, comparaison de captures, masque de différence, régression visuelle"
+      },
+      "introduction": "Repérez les régressions visuelles dans des captures ou vérifiez les retouches d’un sprite ou d’un visuel exporté. Le nombre de pixels modifiés et leur rectangle englobant aident à retrouver les petites retouches dans les grandes images.",
+      "usage": [
+        "Ouvrez deux images fixes de même taille avec Choisir le PNG de référence et Choisir le PNG à comparer, ou sélectionnez Charger un exemple.",
+        "Réglez la Tolérance par pixel et sélectionnez Comparer les PNG. Consultez le nombre, le pourcentage et le rectangle des pixels modifiés.",
+        "Sélectionnez Télécharger le masque PNG pour enregistrer l’image. Dans Rapport JSON, utilisez Copier ou Télécharger pour enregistrer les mesures. Sélectionnez Vider pour recommencer."
+      ],
+      "faq": [
+        {
+          "question": "Comment fonctionne la tolérance par pixel ?",
+          "answer": "Un pixel est considéré comme modifié si l’opacité ou une composante sRGB décodée et pondérée par l’opacité diffère de plus que la tolérance, sur une échelle de 0 à 255. À zéro, tout écart de ce type est compté. Les valeurs RVB des pixels entièrement transparents sont ignorées."
+        },
+        {
+          "question": "Que contiennent les exports PNG et JSON ?",
+          "answer": "Le masque PNG affiche en rose opaque les pixels modifiés et laisse les autres transparents. Le JSON contient les dimensions, la tolérance, les nombres de pixels, la proportion modifiée et le plus petit rectangle englobant, ou null en l’absence de changement. Les coordonnées x et y partent de zéro dans le coin supérieur gauche."
+        },
+        {
+          "question": "Puis-je comparer des tailles différentes ou des PNG animés ?",
+          "answer": "Les deux PNG doivent être fixes et avoir la même largeur et la même hauteur. Le navigateur compare les pixels à la même position, sans redimensionnement ni alignement. Le rendu est en sRGB 8 bits. Les métadonnées ont un effet seulement si elles modifient les pixels décodés."
+        }
+      ]
+    }
+  },
+  "pngPixelDiff": {
+    "reference": "Choisir le PNG de référence",
+    "candidate": "Choisir le PNG à comparer",
+    "noFile": "Aucun fichier sélectionné",
+    "fileHint": "Chaque PNG doit être fixe et respecter ces limites : {mib} Mio, {side} pixels par côté et {chunks} blocs.",
+    "tolerance": "Tolérance par pixel",
+    "toleranceHint": "Saisissez un entier de 0 à 255. Seuls les écarts supérieurs à cette valeur sont comptés.",
+    "compare": "Comparer les PNG",
+    "loadingExample": "Chargement de l’exemple…",
+    "comparing": "Comparaison des pixels…",
+    "waiting": "Sélectionnez puis comparez deux PNG pour voir le résultat.",
+    "ready": "Comparaison terminée.",
+    "identical": "Aucun pixel ne diffère à cette tolérance.",
+    "changed": "Pixels modifiés",
+    "percentage": "Pourcentage modifié",
+    "size": "Dimensions (px)",
+    "bounds": "Rectangle englobant (px)",
+    "noBounds": "Aucun",
+    "maskAlt": "Masque des pixels modifiés",
+    "maskHint": "Le rose signale les pixels modifiés. Le damier indique la transparence.",
+    "downloadMask": "Télécharger le masque PNG",
+    "report": "Rapport JSON",
+    "errors": {
+      "missingReference": "Choisissez d’abord le PNG de référence.",
+      "missingCandidate": "Choisissez d’abord le PNG à comparer.",
+      "tolerance": "Saisissez un entier de 0 à 255.",
+      "fileSize": "Ce fichier dépasse {mib} Mio.",
+      "imageSize": "Au moins un côté dépasse {side} pixels.",
+      "chunkLimit": "Ce PNG contient plus de {chunks} blocs.",
+      "invalidImage": "Ce fichier n’a pas pu être lu comme un PNG valide.",
+      "animated": "Choisissez un PNG fixe. Ce fichier contient des blocs d’animation.",
+      "dimensions": "La largeur et la hauteur doivent être identiques pour les deux images.",
+      "render": "Le navigateur n’a pas pu afficher l’image ou créer le PNG."
+    }
+  }
+}

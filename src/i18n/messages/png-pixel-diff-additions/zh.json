@@ -1,0 +1,68 @@
+{
+  "tools": {
+    "png-pixel-diff": {
+      "name": "PNG 像素差异比较器",
+      "description": "逐像素比较两张同尺寸 PNG，定位发生变化的像素，并导出差异图。",
+      "meta": {
+        "title": "PNG 像素差异比较器：在线对比截图",
+        "description": "逐像素比较两张 PNG 截图，设置差异容差，查看变化像素的数量、占比和范围，下载透明 PNG 差异图或 JSON 报告。",
+        "keywords": "PNG 像素差异, 截图对比, 图片比较, 视觉回归, PNG 差异图"
+      },
+      "introduction": "可用于检查网页截图的视觉回归、核对精灵图修改，或比较两次导出的设计稿。即使画布很大，也能借助变化像素数和外接矩形找到细小改动。",
+      "usage": [
+        "通过「选择参考 PNG」和「选择待比较 PNG」打开两张同尺寸静态图片，也可以点击「载入示例」。",
+        "设定「像素容差」，点击「比较 PNG」，查看变化像素的数量、占比及其外接矩形。",
+        "点击「下载 PNG 差异图」保存图像，或在「JSON 报告」中点击「复制」或「下载」保存数据。点击「清空」可重新开始。"
+      ],
+      "faq": [
+        {
+          "question": "像素容差是怎么算的？",
+          "answer": "工具比较解码后的不透明度，以及按不透明度加权的各个 sRGB 通道。任一通道的差值超过容差（范围为 0 至 255）即计为变化。容差为 0 时，任何这类差值都会计入；完全透明的像素会忽略 RGB 值。"
+        },
+        {
+          "question": "PNG 和 JSON 分别包含什么？",
+          "answer": "PNG 用不透明的粉色标记变化像素，其余像素透明。JSON 包含图像尺寸、容差、像素数量、变化比例和最小外接矩形。没有变化时矩形为 null，坐标 x、y 从图像左上角的 0 开始。"
+        },
+        {
+          "question": "可以比较不同尺寸的图片或动画 PNG 吗？",
+          "answer": "两张图片必须是宽高完全相同的静态 PNG。工具根据像素位置直接比较，不缩放或校准位置。比较使用浏览器渲染的 8 位 sRGB 像素，元数据只有影响解码后像素时才会体现为变化。"
+        }
+      ]
+    }
+  },
+  "pngPixelDiff": {
+    "reference": "选择参考 PNG",
+    "candidate": "选择待比较 PNG",
+    "noFile": "尚未选择文件",
+    "fileHint": "每个文件须为静态 PNG，最多 {mib} MiB、每边 {side} 像素、{chunks} 个数据块。",
+    "tolerance": "像素容差",
+    "toleranceHint": "输入 0 至 255 的整数。只有超过此值的差异才会计入。",
+    "compare": "比较 PNG",
+    "loadingExample": "正在载入示例…",
+    "comparing": "正在比较像素…",
+    "waiting": "选择两张 PNG 并比较，即可查看结果。",
+    "ready": "比较完成。",
+    "identical": "在当前容差下，没有变化像素。",
+    "changed": "变化像素",
+    "percentage": "变化占比",
+    "size": "图像尺寸（像素）",
+    "bounds": "外接矩形（像素）",
+    "noBounds": "无",
+    "maskAlt": "变化像素差异图",
+    "maskHint": "粉色表示变化的像素，棋盘格表示透明。",
+    "downloadMask": "下载 PNG 差异图",
+    "report": "JSON 报告",
+    "errors": {
+      "missingReference": "请先选择参考 PNG。",
+      "missingCandidate": "请先选择待比较 PNG。",
+      "tolerance": "请输入 0 至 255 的整数。",
+      "fileSize": "此文件超过 {mib} MiB。",
+      "imageSize": "此图片至少一边超过 {side} 像素。",
+      "chunkLimit": "此 PNG 包含超过 {chunks} 个数据块。",
+      "invalidImage": "无法将此文件读取为有效的 PNG。",
+      "animated": "该文件包含动画数据块，请选择静态 PNG。",
+      "dimensions": "两张图片的宽和高必须分别相同。",
+      "render": "浏览器无法渲染图像或生成 PNG。"
+    }
+  }
+}

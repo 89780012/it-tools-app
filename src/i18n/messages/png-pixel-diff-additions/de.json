@@ -1,0 +1,68 @@
+{
+  "tools": {
+    "png-pixel-diff": {
+      "name": "PNG-Pixelvergleich",
+      "description": "Vergleiche zwei gleich große PNGs und speichere eine Maske, die geänderte Pixel sichtbar macht.",
+      "meta": {
+        "title": "PNG-Pixelvergleich für Screenshots",
+        "description": "Vergleiche zwei PNG-Screenshots Pixel für Pixel. Lege die Toleranz fest, miss die Änderungen und lade eine transparente PNG-Maske oder einen JSON-Bericht herunter.",
+        "keywords": "PNG-Pixelvergleich, Screenshots vergleichen, Bildunterschiede, Differenzmaske, visuelle Regression"
+      },
+      "introduction": "Prüfe Screenshots auf visuelle Regressionen oder vergleiche überarbeitete Sprites und Grafikexporte. Die Anzahl und das umschließende Rechteck helfen dir, kleine Änderungen in großen Bildern zu finden.",
+      "usage": [
+        "Öffne mit Referenz-PNG auswählen und Vergleichs-PNG auswählen zwei gleich große statische Bilder oder wähle Beispiel laden.",
+        "Lege die Pixeltoleranz fest und wähle PNGs vergleichen. Prüfe die Anzahl, den Anteil und das Rechteck der geänderten Pixel.",
+        "Speichere die Maske mit PNG-Maske herunterladen. Im JSON-Bericht kannst du die Messwerte mit Kopieren oder Herunterladen sichern. Mit Leeren beginnst du von vorn."
+      ],
+      "faq": [
+        {
+          "question": "Wie wirkt sich die Pixeltoleranz aus?",
+          "answer": "Ein Pixel gilt als geändert, wenn die Deckkraft oder einer der dekodierten, mit der Deckkraft gewichteten sRGB-Kanäle um mehr als die Toleranz auf der Skala von 0 bis 255 abweicht. Bei null zählt jede solche Abweichung. Die RGB-Werte vollständig transparenter Pixel werden ignoriert."
+        },
+        {
+          "question": "Was steht in den PNG- und JSON-Exporten?",
+          "answer": "Die PNG-Maske stellt geänderte Pixel in deckendem Pink dar und lässt den Rest transparent. JSON enthält Bildgröße, Toleranz, Pixelanzahlen, Änderungsanteil und das kleinste umschließende Rechteck. Ohne Änderungen ist das Rechteck null. Die x- und y-Koordinaten beginnen oben links bei null."
+        },
+        {
+          "question": "Kann ich unterschiedliche Bildgrößen oder animierte PNGs vergleichen?",
+          "answer": "Verwende zwei statische PNGs mit gleicher Breite und Höhe. Die Pixel werden anhand ihrer Position verglichen, ohne die Bilder zu skalieren oder auszurichten. Die Darstellung des Browsers erfolgt in 8-Bit-sRGB. Metadaten wirken sich nur aus, wenn sie die dekodierten Pixel ändern."
+        }
+      ]
+    }
+  },
+  "pngPixelDiff": {
+    "reference": "Referenz-PNG auswählen",
+    "candidate": "Vergleichs-PNG auswählen",
+    "noFile": "Keine Datei ausgewählt",
+    "fileHint": "Jede Datei muss ein statisches PNG mit höchstens {mib} MiB, {side} Pixeln pro Seite und {chunks} Datenblöcken sein.",
+    "tolerance": "Pixeltoleranz",
+    "toleranceHint": "Gib eine ganze Zahl zwischen 0 und 255 ein. Nur größere Abweichungen zählen.",
+    "compare": "PNGs vergleichen",
+    "loadingExample": "Beispiel wird geladen …",
+    "comparing": "Pixel werden verglichen …",
+    "waiting": "Wähle zwei PNGs aus und vergleiche sie, um das Ergebnis zu sehen.",
+    "ready": "Vergleich abgeschlossen.",
+    "identical": "Bei dieser Toleranz gibt es keine Pixelunterschiede.",
+    "changed": "Geänderte Pixel",
+    "percentage": "Anteil geändert",
+    "size": "Bildgröße (px)",
+    "bounds": "Umschließendes Rechteck (px)",
+    "noBounds": "Keines",
+    "maskAlt": "Maske der geänderten Pixel",
+    "maskHint": "Pink kennzeichnet geänderte Pixel. Das Schachbrettmuster zeigt Transparenz.",
+    "downloadMask": "PNG-Maske herunterladen",
+    "report": "JSON-Bericht",
+    "errors": {
+      "missingReference": "Wähle zuerst ein Referenz-PNG aus.",
+      "missingCandidate": "Wähle zuerst ein Vergleichs-PNG aus.",
+      "tolerance": "Gib eine ganze Zahl zwischen 0 und 255 ein.",
+      "fileSize": "Die Datei ist größer als {mib} MiB.",
+      "imageSize": "Mindestens eine Seite ist länger als {side} Pixel.",
+      "chunkLimit": "Das PNG enthält mehr als {chunks} Datenblöcke.",
+      "invalidImage": "Die Datei konnte nicht als gültiges PNG gelesen werden.",
+      "animated": "Wähle ein statisches PNG. Diese Datei enthält Animationsblöcke.",
+      "dimensions": "Beide Bilder müssen gleich breit und gleich hoch sein.",
+      "render": "Der Browser konnte das Bild nicht darstellen oder die PNG-Datei nicht erstellen."
+    }
+  }
+}
